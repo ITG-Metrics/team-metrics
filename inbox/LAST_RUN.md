@@ -1,10 +1,7 @@
-# Last inbox run: Nov 30, 2026 10:25 AM (Eastern)
+# Last inbox run: Dec 01, 2026 09:48 AM (Eastern)
 
-## ✅ ontrac_pull_through_2026-11-28.csv
-- Dillon: top tech (last 30 days) changed from I08Y to I0N1.
-- Dillon: BP-Ontrac through Nov 28, 2026 — 6 month rows, 56 week rows, 6 last-30-day rows.
-- Jim: BP-Ontrac through Nov 28, 2026 — 11 month rows, 97 week rows, 11 last-30-day rows.
-- Broward market: through Nov 28, 2026, 52 techs this month.
-- Dade market: through Nov 28, 2026, 51 techs this month.
+## ✅ qc_progress_2026-12-01.csv
+- Dillon: 8 QCs this fiscal month (Nov 22, 2026 – Dec 21, 2026), +0.
+- Jim: 3 QCs this fiscal month (Nov 22, 2026 – Dec 21, 2026), +3.
 
-Changed: data/dillon.js, data/jim.js, data/market-leaders.js, data/market.json
+Changed: data/jim.js
