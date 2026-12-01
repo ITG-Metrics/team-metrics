@@ -942,12 +942,10 @@ html[lang="es"] .sc-l-es, html[lang="ht"] .sc-l-ht { display: inline; }
       </div>
     </div>
     <button class="sc-spot-bar" id="spot-bar" type="button" aria-expanded="false" aria-controls="spotlight">
-      <span class="it"><span aria-hidden="true">🏆</span><span class="k">Top tech</span><b data-draw="spotchamp" data-source="top_tech">—</b></span>
-      <span class="it"><span aria-hidden="true">🏁</span><span class="k">Race leader</span><b data-draw="spotlead" data-source="race">—</b><span class="pts" data-draw="spotpts" data-source="race"></span></span>
-      <span class="more"><span class="lbl-show">Show</span><span class="lbl-hide">Hide</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>
+      <span class="it"><span aria-hidden="true">🏆</span><span class="k">Top tech</span><b data-draw="spotchamp" data-source="top_tech">—</b></span>      <span class="more"><span class="lbl-show">Show</span><span class="lbl-hide">Hide</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>
     </button>
     <div class="sc-spot" id="spotlight" hidden>
-    <section class="sc-champ" id="top-tech" aria-label="Top tech of the last 30 days">
+    <section class="sc-champ" id="top-tech" aria-label="Top tech of the last 3 months">
       <svg class="sc-confetti" viewBox="0 0 300 160" preserveAspectRatio="xMaxYMin slice" aria-hidden="true">
         <g fill="#e8b931"><rect x="40" y="18" width="8" height="4" rx="1" transform="rotate(25 44 20)"/><rect x="250" y="120" width="8" height="4" rx="1" transform="rotate(-30 254 122)"/><circle cx="210" cy="30" r="3"/><circle cx="120" cy="140" r="2.5"/></g>
         <g fill="#4a86e8"><rect x="170" y="70" width="7" height="3.5" rx="1" transform="rotate(-20 173 72)"/><circle cx="280" cy="40" r="2.5"/><rect x="80" y="95" width="7" height="3.5" rx="1" transform="rotate(40 83 97)"/></g>
@@ -957,7 +955,7 @@ html[lang="es"] .sc-l-es, html[lang="ht"] .sc-l-ht { display: inline; }
       <div class="sc-champ-top">
         <div class="sc-champ-badge" data-draw="champav" data-source="top_tech"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg></div>
         <div>
-          <p class="sc-champ-eyebrow">Top tech · last 30 days · <span data-draw="champrange" data-source="top_tech">—</span></p>
+          <p class="sc-champ-eyebrow">Top tech · last 3 months · <span data-draw="champrange" data-source="top_tech">—</span></p>
           <div class="sc-champ-namerow"><h2 class="sc-champ-name" data-draw="champname" data-source="top_tech" data-field="tech_id" data-row="0">—</h2><span class="sc-no1 off" data-draw="champno1" data-source="top_tech">🏆 #1</span></div>
           <p class="sc-champ-person" data-draw="champperson" data-source="top_tech" data-no-tr></p>
           <p class="sc-champ-msg" data-draw="champmsg" data-source="top_tech">—</p>
@@ -965,16 +963,7 @@ html[lang="es"] .sc-l-es, html[lang="ht"] .sc-l-ht { display: inline; }
       </div>
       <div class="sc-champ-stats" data-draw="champstats" data-source="top_tech"></div>
       <p class="sc-champ-foot" data-draw="champfoot" data-source="top_tech">—</p>
-    </section>
-    <section class="sc-race" id="race" aria-label="Race for first place">
-      <div class="sc-race-head">
-        <h2 class="sc-race-title">🏁 Race for first place</h2>
-        <p class="sc-race-eyebrow">Last 3 fiscal months · <span data-draw="racerange" data-source="race">—</span></p>
-      </div>
-      <div class="sc-race-lanes" data-draw="racelanes" data-source="race"></div>
-      <p class="sc-race-foot">Race score: 60% FTR, 30% tNPS and 10% tool usage over the last 3 fiscal months. A tech needs at least 40 jobs and 5 surveys to race. It moves with every scorecard update.</p>
-    </section>
-    </div>
+    </section>    </div>
   </header>
   <p class="sc-lastmo" id="sc-lastmo" role="note" hidden></p>
   <script>
@@ -1588,32 +1577,39 @@ html[lang="es"] .sc-l-es, html[lang="ht"] .sc-l-ht { display: inline; }
   });
 
   dash.calc('top_tech', {
-    inputs: ['last30'],
-    title: 'Top tech, last 30 days',
-    description: 'Among techs with at least 40 jobs who met all three targets over the last 30 days (tNPS needs at least 5 surveys), the one with the highest FTR, then tNPS, then jobs. Team average jobs counts techs with at least 40 jobs.',
-    fn: (last30) => {
+    inputs: ['tech_periods', 'tech_table'],
+    title: 'Top tech, last 3 fiscal months',
+    description: 'Among techs with at least 40 jobs who met all three targets over the last 3 fiscal months combined (tNPS needs at least 5 surveys), the one with the highest FTR, then tNPS, then jobs. Team average jobs counts techs with at least 40 jobs.',
+    fn: (tp, tt) => {
       const T = { tu: 99.5, tnps: 95, ftr: 93 };
-      const n = (v) => +v || 0;
       const rate = (a, b) => b > 0 ? Math.round(1000 * a / b) / 10 : null;
-      const sum = (k) => last30.reduce((a, r) => a + n(r[k]), 0);
+      const ps = [...new Set(tp.map((r) => r.period_start))].sort(), win = ps.slice(-3);
+      const rows = tp.filter((r) => win.includes(r.period_start));
+      const start = win[0] || '', end = rows.reduce((a, r) => r.period_end > a ? r.period_end : a, '');
+      const sum = (k) => rows.reduce((a, r) => a + (+r[k] || 0), 0);
       const team = {
-        ftr: rate(sum('ftr_total_jobs') - sum('ftr_fail_jobs'), sum('ftr_total_jobs')), tnps: rate(sum('promoters') - sum('detractors'), sum('tnps_surveys')),
-        tu: rate(sum('tu_result'), sum('tu_eligible')), repeat: rate(sum('repeat_count'), sum('tcs')), met: rate(sum('met_appts'), sum('total_appts')),
-        avg_jobs: (() => { const f = last30.filter((r) => n(r.total_jobs) >= 40); return f.length ? Math.round(f.reduce((a, r) => a + n(r.total_jobs), 0) / f.length) : 0; })()
+        ftr: rate(sum('ftr_total') - sum('ftr_fail'), sum('ftr_total')), tnps: rate(sum('promoters') - sum('detractors'), sum('tnps_surveys')),
+        tu: rate(sum('tu_n'), sum('tu_e')), repeat: rate(sum('repeat_n'), sum('tcs')), met: rate(sum('met_n'), sum('appts'))
       };
-      const techs = last30.map((r) => ({
-        tech_id: r.tech_id, jobs: n(r.total_jobs), tu: n(r.tool_usage), tnps: n(r.tnps_rate), surveys: n(r.tnps_surveys), ftr: n(r.ftr_pct),
-        repeat: rate(n(r.repeat_count), n(r.tcs)), met: rate(n(r.met_appts), n(r.total_appts))
-      }));
-      const ok = techs.filter((t) => t.jobs >= 40 && t.tu >= T.tu && t.surveys >= 5 && t.tnps >= T.tnps && t.ftr >= T.ftr)
+      const ids = [...new Set(tt.map((r) => r.tech_id))];
+      const techs = ids.map((id) => {
+        const mine = rows.filter((r) => r.tech_id === id), s = (k) => mine.reduce((a, r) => a + (+r[k] || 0), 0);
+        const jobs = s('jobs'), surveys = s('tnps_surveys'), ft = s('ftr_total');
+        return {
+          tech_id: id, jobs, surveys,
+          tu: rate(s('tu_n'), s('tu_e')), tnps: rate(s('promoters') - s('detractors'), surveys), ftr: rate(ft - s('ftr_fail'), ft),
+          repeat: rate(s('repeat_n'), s('tcs')), met: rate(s('met_n'), s('appts'))
+        };
+      });
+      team.avg_jobs = (() => { const f = techs.filter((t) => t.jobs >= 40); return f.length ? Math.round(f.reduce((a, t) => a + t.jobs, 0) / f.length) : 0; })();
+      const ok = techs.filter((t) => t.jobs >= 40 && t.tu != null && t.tu >= T.tu && t.surveys >= 5 && t.tnps != null && t.tnps >= T.tnps && t.ftr != null && t.ftr >= T.ftr)
         .sort((a, b) => b.ftr - a.ftr || b.tnps - a.tnps || b.jobs - a.jobs);
       const w = ok[0] || {};
-      const first = last30[0] || {};
       return [{
         tech_id: w.tech_id || null, jobs: w.jobs ?? null, tu: w.tu ?? null, tnps: w.tnps ?? null, surveys: w.surveys ?? null, ftr: w.ftr ?? null, repeat: w.repeat ?? null, met: w.met ?? null,
         team_ftr: team.ftr, team_tnps: team.tnps, team_tu: team.tu, team_repeat: team.repeat, team_met: team.met, team_avg_jobs: team.avg_jobs,
-        also: ok.slice(1).map((t) => t.tech_id).join(', '), qualified: ok.length, best_ftr: !!w.tech_id && techs.filter((t) => t.jobs >= 40).every((t) => t.ftr <= w.ftr),
-        period_start: first.period_start || '', period_end: first.period_end || ''
+        also: ok.slice(1).map((t) => t.tech_id).join(', '), qualified: ok.length, best_ftr: !!w.tech_id && techs.filter((t) => t.jobs >= 40 && t.ftr != null).every((t) => t.ftr <= w.ftr),
+        period_start: start, period_end: end
       }];
     }
   });
@@ -1788,7 +1784,7 @@ html[lang="es"] .sc-l-es, html[lang="ht"] .sc-l-ht { display: inline; }
       if (show && !was && !SC.still) { s.classList.remove('sc-enter'); void s.offsetWidth; s.classList.add('sc-enter'); }
     }
     for (const b of document.querySelectorAll('.sc-tab')) b.setAttribute('aria-selected', String(b.dataset.page === name));
-    /* The top tech banner, the race and their slim bar show on Overview only (Dillon, Nov 8), and start folded into the bar (Dillon, Nov 11). */
+    /* The top tech banner and its slim bar show on Overview only (Dillon, Nov 8), and start folded into the bar (Dillon, Nov 11). */
     const bar = document.getElementById('spot-bar'), spot = document.getElementById('spotlight');
     if (bar && spot) { const ov = name === 'overview'; bar.hidden = !ov; spot.hidden = true; bar.setAttribute('aria-expanded', 'false'); }
   };
@@ -1797,7 +1793,7 @@ html[lang="es"] .sc-l-es, html[lang="ht"] .sc-l-ht { display: inline; }
   for (const b of document.querySelectorAll('.sc-tab')) b.addEventListener('click', () => { showPage(b.dataset.page); dash.setLink(b.dataset.page); });
   /* Visit stats (GoatCounter on the public site): count each tab opened as its own view, e.g. /tech-scorecard/#market. */
   for (const b of document.querySelectorAll('.sc-tab')) b.addEventListener('click', () => { try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: location.pathname + '#' + b.dataset.page, title: b.textContent.trim() }); } catch (e) {} });
-  /* The top tech and race no longer fold on scroll (Dillon, Nov 9); the Hide/Show button on the gold bar still folds them. */
+  /* The top tech banner no longer folds on scroll (Dillon, Nov 9); the Hide/Show button on the gold bar still folds it. */
   const named = (location.hash || '').slice(1);
   if (['overview', 'techs', 'weekly', 'feedback', 'qc', 'market', 'repeats'].includes(named)) showPage(named);
   if (named) { try { history.scrollRestoration = 'manual'; } catch (e) {} window.scrollTo(0, 0); }
@@ -2431,8 +2427,8 @@ html[lang="es"] .sc-l-es, html[lang="ht"] .sc-l-ht { display: inline; }
   dash.draw('champmsg', (el) => {
     const c = champ(); if (!c) { el.textContent = '—'; return; }
     el.textContent = c.tech_id
-      ? (c.best_ftr ? `Congratulations! Met every target over the last 30 days with the team’s best first-time-fix rate, ${SC.pct(c.ftr)} on ${c.jobs} jobs.` : `Congratulations! Met every target over the last 30 days, with ${SC.pct(c.ftr)} first-time fixes on ${c.jobs} jobs.`)
-      : 'No tech met all three targets with at least 40 jobs over the last 30 days.';
+      ? (c.best_ftr ? `Congratulations! Met every target over the last 3 months with the team’s best first-time-fix rate, ${SC.pct(c.ftr)} on ${c.jobs} jobs.` : `Congratulations! Met every target over the last 3 months, with ${SC.pct(c.ftr)} first-time fixes on ${c.jobs} jobs.`)
+      : 'No tech met all three targets with at least 40 jobs over the last 3 months.';
   });
   /* Top tech stats count up from 0 once, on a shared clock, so a redraw mid-count keeps counting (Dillon, Nov 8). */
   SC.champCount = { state: SC.still ? 'done' : 'idle', t0: 0, dur: 1400 };
@@ -2469,39 +2465,6 @@ html[lang="es"] .sc-l-es, html[lang="ht"] .sc-l-ht { display: inline; }
     }
     SC.champStart(el);
   });
-  /* Race for first place: top 3 by race score over the last 3 fiscal months. */
-  dash.calc('race', {
-    inputs: ['tech_periods', 'tech_table'],
-    title: 'Race for first place',
-    description: 'Top 3 techs by race score (60% FTR, 30% tNPS, 10% tool usage) over the last 3 fiscal months, with at least 40 jobs and 5 surveys.',
-    fn: (tp, tt) => {
-      const W = { ftr: 0.6, tnps: 0.3, tu: 0.1 };
-      const ps = [...new Set(tp.map((r) => r.period_start))].sort(), win = ps.slice(-3);
-      const rows = tp.filter((r) => win.includes(r.period_start));
-      const start = win[0], end = rows.reduce((a, r) => r.period_end > a ? r.period_end : a, '');
-      const ids = new Set(tt.map((r) => r.tech_id));
-      const out = [];
-      for (const id of ids) {
-        const mine = rows.filter((r) => r.tech_id === id); const s = (k) => mine.reduce((a, r) => a + (r[k] || 0), 0);
-        const jobs = s('jobs'), surveys = s('tnps_surveys'), ft = s('ftr_total'), ff = s('ftr_fail'), tue = s('tu_e');
-        if (jobs < 40 || surveys < 5 || ft === 0 || tue === 0) continue;
-        const ftr = 100 * (ft - ff) / ft, tnps = 100 * (s('promoters') - s('detractors')) / surveys, tu = 100 * s('tu_n') / tue;
-        out.push({ tech_id: id, jobs, surveys, ftr_total: ft, ftr_fail: ff, ftr, tnps, tu, score: W.ftr * ftr + W.tnps * tnps + W.tu * tu });
-      }
-      out.sort((a, b) => b.score - a.score || b.ftr - a.ftr || b.jobs - a.jobs);
-      const top = out.slice(0, 3);
-      top.forEach((r, i) => {
-        r.rank = i + 1; r.start = start; r.end = end; r.racers = out.length;
-        if (i === 0) { r.gap = 0; r.fixes = null; return; }
-        const ahead = top[i - 1]; r.gap = ahead.score - r.score;
-        /* How many fewer FTR fails over the window would have put this tech's score past the one ahead. */
-        const need = (ahead.score + 0.001 - W.tnps * r.tnps - W.tu * r.tu) / (W.ftr * 100);
-        const fewer = Math.max(1, Math.ceil(need * r.ftr_total - (r.ftr_total - r.ftr_fail)));
-        r.fixes = fewer <= r.ftr_fail ? fewer : null;
-      });
-      return top;
-    }
-  });
   const withName = (el, id, empty) => { el.replaceChildren(document.createTextNode(id ? 'Tech ' + id : empty)); const n = id && SC.names[id]; if (n) { const s = document.createElement('span'); s.className = 'nm'; s.textContent = n; el.append(' ', s); } };
   dash.draw('champav', (el) => {
     const c = champ(); if (!c || !c.tech_id) return;
@@ -2531,51 +2494,9 @@ html[lang="es"] .sc-l-es, html[lang="ht"] .sc-l-ht { display: inline; }
   });
   dash.draw('champno1', (el) => { const c = champ(); el.classList.toggle('off', !(c && c.tech_id)); });
   dash.draw('pickav', (el) => { el.replaceChildren(SC.picked ? SC.av(SC.picked, 40) : ''); });
-  dash.draw('spotchamp', (el) => { const c = champ(); withName(el, c && c.tech_id, c ? 'No winner this period' : '—'); if (c && c.tech_id) el.prepend(SC.av(c.tech_id, 22)); });
-  dash.draw('spotlead', (el) => { const d = dash.data('race'); const r = d.status === 'ok' ? d.data[0] : null; withName(el, r && r.tech_id, '—'); if (r && r.tech_id) el.prepend(SC.av(r.tech_id, 22)); });
-  dash.draw('champperson', (el) => { const c = champ(); el.textContent = (c && c.tech_id && SC.names[c.tech_id]) || ''; });
-  dash.draw('spotpts', (el) => { const d = dash.data('race'); const r = d.status === 'ok' ? d.data[0] : null; el.textContent = r ? d3.format('.1f')(r.score) + ' pts' : ''; });
-  dash.draw('racerange', (el) => { const d = dash.data('race'); const r = d.status === 'ok' ? d.data[0] : null; el.textContent = r ? md(r.start) + ' – ' + md(r.end) : '—'; });
-  dash.draw('racelanes', (el) => {
-    el.replaceChildren();
-    const d = dash.data('race'); if (d.status !== 'ok') return;
-    const top = d.data;
-    if (!top.length) { const p = document.createElement('p'); p.className = 'sc-race-foot'; p.textContent = 'Not enough techs qualify yet.'; el.appendChild(p); return; }
-    const mk = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
-    const hi = top[0].score, lo = Math.min(...top.map((r) => r.score)) - 3;
-    const pos = (v) => 6 + 78 * (hi === lo ? 1 : (v - lo) / (hi - lo));
-    const medals = ['🥇', '🥈', '🥉'];
-    top.forEach((r, i) => {
-      const lane = mk('div', 'sc-lane' + (i === 0 ? ' first' : ''));
-      lane.appendChild(mk('span', 'medal', medals[i]));
-      const who = mk('div', 'who'); const nb = mk('b', null, 'Tech ' + r.tech_id); if (SC.names[r.tech_id]) nb.append(' ', mk('span', 'nm', SC.names[r.tech_id])); who.append(nb, mk('span', null, 'FTR ' + SC.pct(r.ftr) + ' · tNPS ' + SC.pct(r.tnps) + ' · ' + d3.format(',')(r.jobs) + ' jobs'));
-      const wb = mk('div', 'whobox'); wb.append(SC.av(r.tech_id, 42), who); lane.appendChild(wb);
-      const track = mk('div', 'track'); track.setAttribute('aria-hidden', 'true');
-      track.appendChild(mk('span', 'flag', '🏁'));
-      const car = mk('span', 'car', '🏎️'); track.appendChild(car);
-      if (SC.raceDriven || SC.still) car.style.left = pos(r.score) + '%';
-      else { car.style.left = '6%'; car.dataset.to = pos(r.score); car.style.transitionDelay = (i * 0.18) + 's'; }
-      lane.appendChild(track);
-      lane.appendChild(mk('span', 'pts', d3.format('.1f')(r.score) + ' pts'));
-      let gap;
-      if (i === 0) { const lead = top[1] ? r.score - top[1].score : null; gap = '👑 In the lead' + (lead != null ? ' by ' + d3.format(lead < 0.1 ? '.2f' : '.1f')(lead) + ' pts' : ''); }
-      else {
-        gap = '🔥 ' + d3.format(r.gap < 0.1 ? '.2f' : '.1f')(r.gap) + ' pts behind ' + (i === 1 ? '🥇' : '🥈');
-        gap += r.fixes != null ? ' · ' + r.fixes + ' fewer FTR ' + (r.fixes === 1 ? 'fail' : 'fails') + (i === 1 ? ' would take the lead' : ' would move into 2nd') : ' · needs a tNPS or tool usage boost to pass';
-      }
-      lane.appendChild(mk('p', 'gap', gap));
-      el.appendChild(lane);
-    });
-    /* First time the race is on screen, the cars drive from the start line to their spots (Dillon, Nov 8). */
-    if (!SC.raceDriven && !SC.still && !SC.raceIO) {
-      const drive = () => { SC.raceDriven = true; requestAnimationFrame(() => { for (const c of el.querySelectorAll('.car[data-to]')) { c.classList.add('drive'); c.style.left = c.dataset.to + '%'; } }); };
-      if (!('IntersectionObserver' in window)) drive();
-      else { SC.raceIO = new IntersectionObserver((ents) => { if (ents.some((x) => x.isIntersecting)) { SC.raceIO.disconnect(); drive(); } }, { threshold: 0.4 }); SC.raceIO.observe(el); }
-    }
-  });
-  dash.draw('champfoot', (el) => {
+  dash.draw('spotchamp', (el) => { const c = champ(); withName(el, c && c.tech_id, c ? 'No winner this period' : '—'); if (c && c.tech_id) el.prepend(SC.av(c.tech_id, 22)); });  dash.draw('champperson', (el) => { const c = champ(); el.textContent = (c && c.tech_id && SC.names[c.tech_id]) || ''; });  dash.draw('champfoot', (el) => {
     const c = champ(); if (!c) { el.textContent = '—'; return; }
-    el.textContent = (c.also ? 'Also met every target: ' + c.also + '. ' : '') + 'To qualify, a tech needs at least 40 jobs and has to meet all three targets over the 30 days.';
+    el.textContent = (c.also ? 'Also met every target: ' + c.also + '. ' : '') + 'To qualify, a tech needs at least 40 jobs and has to meet all three targets over the last 3 months.';
   });
 
   /* Weekly */
@@ -3898,8 +3819,8 @@ html[lang="es"] .sc-l-es, html[lang="ht"] .sc-l-ht { display: inline; }
     'No jobs this month': 'Sin trabajos este mes',
     'Above team avg': 'Arriba del promedio', 'Below team avg': 'Debajo del promedio', 'Worse than team': 'Peor que el equipo', 'Better than team': 'Mejor que el equipo',
     'Lower is better': 'Más bajo es mejor', 'In line with team': 'En línea con el equipo',
-    'Top tech · last 30 days ·': 'Mejor técnico · últimos 30 días ·', 'No winner this period': 'Sin ganador este periodo',
-    'Top tech of the last 30 days': 'Mejor técnico de los últimos 30 días',
+    'Top tech · last 3 months ·': 'Mejor técnico · últimos 3 meses ·', 'No winner this period': 'Sin ganador este periodo',
+    'Top tech of the last 3 months': 'Mejor técnico de los últimos 3 meses',
     'Market leaders': 'Líderes del mercado', 'Broward market leaders': 'Líderes del mercado de Broward', 'Dade market leaders': 'Líderes del mercado de Dade',
     'This month': 'Este mes', '3 months': '3 meses', '6 months': '6 meses', 'Market': 'Mercado', 'Timeframe': 'Periodo',
     'Rank': 'Puesto', 'Supervisor': 'Supervisor', 'Our team': 'Nuestro equipo', 'Techs ranked': 'Técnicos clasificados', 'Market leader': 'Líder del mercado',
@@ -3917,7 +3838,7 @@ html[lang="es"] .sc-l-es, html[lang="ht"] .sc-l-ht { display: inline; }
     'Newest first. Select Photos to see the pictures from each QC. Photos that show a house number or other customer details are left out.': 'Los más recientes primero. Selecciona Fotos para ver las fotos de cada QC. No se incluyen las fotos que muestran un número de casa u otros datos del cliente.', 'Photos': 'Fotos', 'Close': 'Cerrar', 'Previous photo': 'Foto anterior', 'Next photo': 'Foto siguiente',
     'QCs': 'QC', 'Techs with a QC': 'Técnicos con QC', 'Out of 100': 'De 100', 'TQI alerts': 'Alertas TQI', 'Completed': 'Completado',
     'Job': 'Trabajo', 'Observer': 'Observador', 'Open QC': 'Abrir QC', 'No QCs by other observers in the last 30 days.': 'No hay QC de otros observadores en los últimos 30 días.',
-    'No tech met all three targets with at least 40 jobs over the last 30 days.': 'Ningún técnico cumplió las tres metas con al menos 40 trabajos en los últimos 30 días.',
+    'No tech met all three targets with at least 40 jobs over the last 3 months.': 'Ningún técnico cumplió las tres metas con al menos 40 trabajos en los últimos 3 meses.',
     'Lines mark where a new fiscal month starts. A week that crosses the 22nd goes with the month that has most of its days.': 'Las líneas marcan dónde empieza un nuevo mes fiscal. Una semana que cruza el día 22 va con el mes que tiene la mayoría de sus días.', 'tNPS, last 3 months': 'tNPS, últimos 3 meses', 'Timeframe': 'Período', 'Weeks are grouped under their fiscal month. A week that crosses the 22nd goes with the month that has most of its days.': 'Las semanas se agrupan bajo su mes fiscal. Una semana que cruza el día 22 va con el mes que tiene la mayoría de sus días.', 'Feedback': 'Comentarios', 'Surveys by tech': 'Encuestas por técnico', 'Number of surveys and tNPS for each tech. Select a tech to see only theirs.': 'Número de encuestas y tNPS de cada técnico. Selecciona un técnico para ver solo las suyas.', 'Newest first, as customers wrote them. Passives and detractors always show, with or without a comment.': 'Las más recientes primero, tal como las escribieron los clientes. Los pasivos y detractores siempre aparecen, con o sin comentario.', 'Surveys': 'Encuestas', 'Passives (7–8)': 'Pasivos (7–8)', 'Detractors (0–6)': 'Detractores (0–6)', 'No comment left': 'Sin comentario', 'Hide promoter surveys with no comment': 'Ocultar encuestas de promotores sin comentario', 'All surveys': 'Todas las encuestas', 'No surveys yet.': 'Aún no hay encuestas.', 'All time': 'Todo', '1 day': '1 día', '3 days': '3 días', 'Time range': 'Período', 'Customer feedback': 'Comentarios de clientes', 'Comments by tech': 'Comentarios por técnico', 'Select a tech to see only their comments.': 'Selecciona un técnico para ver solo sus comentarios.', 'What customers mention': 'Lo que mencionan los clientes', 'How many comments bring up each theme. Select one to filter; matching words are highlighted.': 'Cuántos comentarios mencionan cada tema. Selecciona uno para filtrar; las palabras que coinciden se resaltan.', 'All comments': 'Todos los comentarios', 'Newest first, as customers wrote them.': 'Los más recientes primero, tal como los escribieron los clientes.', 'Comments': 'Comentarios', 'Average score': 'Puntuación promedio', 'Out of 10': 'De 10', 'Promoters (9–10)': 'Promotores (9–10)', 'Passives and detractors (0–8)': 'Pasivos y detractores (0–8)', 'All': 'Todos', 'Promoters': 'Promotores', 'Passives': 'Pasivos', 'Detractors': 'Detractores', 'No comments match.': 'Ningún comentario coincide.', 'No survey comments yet.': 'Aún no hay comentarios de encuestas.', 'Knowledgeable': 'Conocedor', 'Professional': 'Profesional', 'Friendly and pleasant': 'Amable y agradable', 'Helpful': 'Servicial', 'Quick and on time': 'Rápido y puntual', 'Explained things': 'Explicó todo', 'Fixed the problem': 'Resolvió el problema', 'Score': 'Puntuación', 'Slide left to look further back.': 'Desliza a la izquierda para ver más atrás.', '1 month': '1 mes',
     'Color theme': 'Tema de color', '⭐ QC showcase': '⭐ Vitrina de QC', "Comcast Field QC's": 'QC de campo de Comcast', 'Photos from Comcast field QCs on our techs in the last 30 days.': 'Fotos de los QC de campo de Comcast a nuestros técnicos en los últimos 30 días.', 'Jobs from our techs that show good craftsmanship and the right standards.': 'Trabajos de nuestros técnicos que muestran buena mano de obra y los estándares correctos.', '🏁 Race for first place': '🏁 Carrera por el primer lugar', 'Last 3 fiscal months ·': 'Últimos 3 meses fiscales ·', 'Not enough techs qualify yet.': 'Todavía no hay suficientes técnicos que califiquen.', 'Race score: 60% FTR, 30% tNPS and 10% tool usage over the last 3 fiscal months. A tech needs at least 40 jobs and 5 surveys to race. It moves with every scorecard update.': 'Puntaje de la carrera: 60% FTR, 30% tNPS y 10% uso de herramienta en los últimos 3 meses fiscales. Un técnico necesita al menos 40 trabajos y 5 encuestas para competir. Se mueve con cada actualización del tablero.', 'BP-Ontrac Team Metrics for Jim’s team, pulled one fiscal month at a time and one week at a time.': 'Métricas de equipo de BP-Ontrac para el equipo de Jim, descargadas por mes fiscal y por semana.', 'Language': 'Idioma', 'Scorecard pages': 'Páginas del tablero', 'no data': 'sin datos'
   };
@@ -4027,8 +3948,8 @@ html[lang="es"] .sc-l-es, html[lang="ht"] .sc-l-ht { display: inline; }
     'No jobs this month': 'Pa gen travay mwa sa a',
     'Above team avg': 'Pi wo pase mwayèn ekip la', 'Below team avg': 'Pi ba pase mwayèn ekip la', 'Worse than team': 'Pi mal pase ekip la', 'Better than team': 'Pi bon pase ekip la',
     'Lower is better': 'Pi ba pi bon', 'In line with team': 'Menm jan ak ekip la',
-    'Top tech · last 30 days ·': 'Pi bon teknisyen · 30 dènye jou ·', 'No winner this period': 'Pa gen gayan pou peryòd sa a',
-    'Top tech of the last 30 days': 'Pi bon teknisyen 30 dènye jou yo',
+    'Top tech · last 3 months ·': 'Pi bon teknisyen · 3 dènye mwa ·', 'No winner this period': 'Pa gen gayan pou peryòd sa a',
+    'Top tech of the last 3 months': 'Pi bon teknisyen 3 dènye mwa yo',
     'Market leaders': 'Lidè mache a', 'Broward market leaders': 'Lidè mache Broward', 'Dade market leaders': 'Lidè mache Dade',
     'This month': 'Mwa sa a', '3 months': '3 mwa', '6 months': '6 mwa', 'Market': 'Mache', 'Timeframe': 'Peryòd',
     'Rank': 'Plas', 'Supervisor': 'Sipèvizè', 'Our team': 'Ekip nou', 'Techs ranked': 'Teknisyen ki klase', 'Market leader': 'Lidè mache a',
@@ -4039,7 +3960,7 @@ html[lang="es"] .sc-l-es, html[lang="ht"] .sc-l-ht { display: inline; }
     'Score: 60% FTR, 30% tNPS and 10% tool usage, the same as the race. A tech needs at least 40 jobs and 5 surveys in the timeframe to be ranked; the rest are in the drop-down below the ranking. Highlighted rows are techs on this team. Select a column heading to sort by it.': 'Pwen: 60% FTR, 30% tNPS ak 10% itilizasyon zouti, menm jan ak kous la. Yon teknisyen bezwen omwen 40 travay ak 5 sondaj nan peryòd la pou l klase; lòt yo nan lis ki ka louvri anba klasman an. Liy ki an koulè yo se teknisyen ekip sa a. Chwazi tit yon kolòn pou ranje lis la dapre li.',
     'Badges this month:': 'Badj mwa sa a:', 'Perfect tool usage': 'Itilizasyon zouti pafè', '5 promoters in a row': '5 pwomotè youn dèyè lòt', 'Zero repeats': 'Zewo repetisyon', 'Most improved FTR': 'FTR ki pi amelyore', 'Comment of the week': 'Kòmantè semèn nan', 'Team tNPS this month': 'tNPS ekip la mwa sa a', 'new': 'nouvo',
     'Top tech': 'Pi bon teknisyen', 'Race leader': 'Premye nan kous la', 'Show': 'Montre', 'Hide': 'Kache',
-    'No tech met all three targets with at least 40 jobs over the last 30 days.': 'Pa gen teknisyen ki rive nan twa objektif yo ak omwen 40 travay nan 30 dènye jou yo.',
+    'No tech met all three targets with at least 40 jobs over the last 3 months.': 'Pa gen teknisyen ki rive nan twa objektif yo ak omwen 40 travay nan 3 dènye mwa yo.',
     'Lines mark where a new fiscal month starts. A week that crosses the 22nd goes with the month that has most of its days.': 'Liy yo montre kote yon nouvo mwa fiskal kòmanse. Yon semèn ki travèse 22 a ale ak mwa ki gen plis nan jou li yo.',
     'tNPS, last 3 months': 'tNPS, 3 dènye mwa', 'Timeframe': 'Peryòd', 'Weeks are grouped under their fiscal month. A week that crosses the 22nd goes with the month that has most of its days.': 'Semèn yo gwoupe anba mwa fiskal yo. Yon semèn ki travèse 22 a ale ak mwa ki gen plis nan jou li yo.',
     'Slide left to look further back.': 'Glise sou bò goch pou gade pi lwen dèyè.', 'Slide or tap a month to see that fiscal month.': 'Glise oswa peze yon mwa pou wè mwa fiskal sa a.', 'latest': 'dènye a', '1 month back': '1 mwa anvan', '1 month': '1 mwa',
@@ -4157,12 +4078,12 @@ html[lang="es"] .sc-l-es, html[lang="ht"] .sc-l-ht { display: inline; }
     [/^([A-Z][a-z]{2}) (\d{1,2}) – ([A-Z][a-z]{2}) (\d{1,2})$/, (m) => `${m[2]} ${moh(m[1])} – ${m[4]} ${moh(m[3])}`],
     [/^Every tech in the (Broward|Dade) market, ([A-Z][a-z]{2}) (\d{1,2}) – ([A-Z][a-z]{2}) (\d{1,2})\. From BP-Ontrac Team Metrics\.$/, (m) => `Tout teknisyen nan mache ${m[1]}, ${m[3]} ${moh(m[2])} – ${m[5]} ${moh(m[4])}. Soti nan mezi ekip BP-Ontrac.`],
     [/^of (\d+) ranked$/, (m) => `sou ${m[1]} ki klase`],
-    [/^Congratulations! Met every target over the last 30 days with the team’s best first-time-fix rate, ([\d.]+%) on (\d+) jobs\.$/, (m) => `Konpliman! Li rive nan tout objektif yo nan 30 dènye jou yo ak pi bon to reparasyon premye fwa nan ekip la: ${m[1]} sou ${m[2]} travay.`],
+    [/^Congratulations! Met every target over the last 3 months with the team’s best first-time-fix rate, ([\d.]+%) on (\d+) jobs\.$/, (m) => `Konpliman! Li rive nan tout objektif yo nan 3 dènye mwa yo ak pi bon to reparasyon premye fwa nan ekip la: ${m[1]} sou ${m[2]} travay.`],
     [/^([+−±][\d.]+) pts vs team$/, (m) => `${m[1]} pwen konpare ak ekip la`],
-    [/^Congratulations! Met every target over the last 30 days, with ([\d.]+%) first-time fixes on (\d+) jobs\.$/, (m) => `Konpliman! Li rive nan tout objektif yo nan 30 dènye jou yo, ak ${m[1]} reparasyon premye fwa sou ${m[2]} travay.`],
+    [/^Congratulations! Met every target over the last 3 months, with ([\d.]+%) first-time fixes on (\d+) jobs\.$/, (m) => `Konpliman! Li rive nan tout objektif yo nan 3 dènye mwa yo, ak ${m[1]} reparasyon premye fwa sou ${m[2]} travay.`],
     [/^Team avg (.+)$/, (m) => `Mwayèn ekip la ${m[1]}`],
     [/^Team ([\d.]+%)$/, (m) => `Ekip ${m[1]}`],
-    [/^(?:Also met every target: (.+)\. )?To qualify, a tech needs at least 40 jobs and has to meet all three targets over the 30 days\.$/, (m) => (m[1] ? `Te rive nan tout objektif yo tou: ${m[1]}. ` : '') + 'Pou kalifye, yon teknisyen bezwen omwen 40 travay epi rive nan twa objektif yo pandan 30 jou yo.'],
+    [/^(?:Also met every target: (.+)\. )?To qualify, a tech needs at least 40 jobs and has to meet all three targets over the last 3 months\.$/, (m) => (m[1] ? `Te rive nan tout objektif yo tou: ${m[1]}. ` : '') + 'Pou kalifye, yon teknisyen bezwen omwen 40 travay epi rive nan twa objektif yo pandan 3 dènye mwa yo.'],
     [/^([A-Z][a-z]{2}) (\d{1,2}) – ([A-Z][a-z]{2}) (\d{1,2}), counted in (.+)$/, (m) => `${m[2]} ${moh(m[1])} – ${m[4]} ${moh(m[3])}, konte nan ${labelHT(m[5]) || m[5]}`],
     [/^Tech (\w+) has no jobs this fiscal month\. The numbers shown are from (.+)\.$/, (m) => `Teknisyen ${m[1]} pa gen travay mwa fiskal sa a. Chif yo soti nan ${labelHT(m[2]) || m[2]}.`],
     [/^Last jobs in (.+); numbers shown are from then\.$/, (m) => `Dènye travay nan ${labelHT(m[1]) || m[1]}; chif yo soti nan mwa sa a.`],
@@ -4301,12 +4222,12 @@ html[lang="es"] .sc-l-es, html[lang="ht"] .sc-l-ht { display: inline; }
     [/^Every tech in the (Broward|Dade) market, ([A-Z][a-z]{2}) (\d{1,2}) – ([A-Z][a-z]{2}) (\d{1,2})\. From BP-Ontrac Team Metrics\.$/, (m) => `Todos los técnicos del mercado de ${m[1]}, ${m[3]} ${mo(m[2])} – ${m[5]} ${mo(m[4])}. De las métricas de equipo de BP-Ontrac.`],
     [/^of (\d+) ranked$/, (m) => `de ${m[1]} clasificados`],
     [/^#(\d+)$/, (m) => `#${m[1]}`],
-    [/^Congratulations! Met every target over the last 30 days with the team’s best first-time-fix rate, ([\d.]+%) on (\d+) jobs\.$/, (m) => `¡Felicidades! Cumplió todas las metas en los últimos 30 días con la mejor tasa de reparación a la primera del equipo: ${m[1]} en ${m[2]} trabajos.`],
+    [/^Congratulations! Met every target over the last 3 months with the team’s best first-time-fix rate, ([\d.]+%) on (\d+) jobs\.$/, (m) => `¡Felicidades! Cumplió todas las metas en los últimos 3 meses con la mejor tasa de reparación a la primera del equipo: ${m[1]} en ${m[2]} trabajos.`],
     [/^([+−±][\d.]+) pts vs team$/, (m) => `${m[1]} pts vs. equipo`],
-    [/^Congratulations! Met every target over the last 30 days, with ([\d.]+%) first-time fixes on (\d+) jobs\.$/, (m) => `¡Felicidades! Cumplió todas las metas en los últimos 30 días, con ${m[1]} de reparaciones a la primera en ${m[2]} trabajos.`],
+    [/^Congratulations! Met every target over the last 3 months, with ([\d.]+%) first-time fixes on (\d+) jobs\.$/, (m) => `¡Felicidades! Cumplió todas las metas en los últimos 3 meses, con ${m[1]} de reparaciones a la primera en ${m[2]} trabajos.`],
     [/^Team avg (.+)$/, (m) => `Promedio del equipo ${m[1]}`],
     [/^Team ([\d.]+%)$/, (m) => `Equipo ${m[1]}`],
-    [/^(?:Also met every target: (.+)\. )?To qualify, a tech needs at least 40 jobs and has to meet all three targets over the 30 days\.$/, (m) => (m[1] ? `También cumplió todas las metas: ${m[1]}. ` : '') + 'Para calificar, un técnico necesita al menos 40 trabajos y cumplir las tres metas en los 30 días.'],
+    [/^(?:Also met every target: (.+)\. )?To qualify, a tech needs at least 40 jobs and has to meet all three targets over the last 3 months\.$/, (m) => (m[1] ? `También cumplió todas las metas: ${m[1]}. ` : '') + 'Para calificar, un técnico necesita al menos 40 trabajos y cumplir las tres metas en los últimos 3 meses.'],
     [/^([A-Z][a-z]{2}) (\d{1,2}) – ([A-Z][a-z]{2}) (\d{1,2}), counted in (.+)$/, (m) => `${m[2]} ${mo(m[1])} – ${m[4]} ${mo(m[3])}, cuenta en ${label(m[5]) || m[5]}`],
     [/^Tech (\w+) has no jobs this fiscal month\. The numbers shown are from (.+)\.$/, (m) => `El técnico ${m[1]} no tiene trabajos este mes fiscal. Los números que se muestran son de ${label(m[2]) || m[2]}.`],
     [/^Last jobs in (.+); numbers shown are from then\.$/, (m) => `Últimos trabajos en ${label(m[1]) || m[1]}; los números son de ese mes.`],
