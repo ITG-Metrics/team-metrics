@@ -213,6 +213,7 @@ html[lang="es"] .sc-l-es, html[lang="ht"] .sc-l-ht { display: inline; }
   .sc-table tbody tr.click:focus-visible { outline: 2px solid var(--cds-chart-axis); outline-offset: -2px; }
   .sc-table td.miss { color: var(--color-bad); }
   .sc-table td.good { color: var(--color-ok); }
+  .sc-table td.warn { color: var(--color-warn); }
   .sc-table td.dim { color: var(--color-fg-muted); }
   .sc-table .tech { font-weight: 600; }
   .sc-table tr.away td { color: var(--color-fg-muted); }
@@ -2151,6 +2152,8 @@ html[lang="es"] .sc-l-es, html[lang="ht"] .sc-l-ht { display: inline; }
       a.className = 'sc-tr ' + (better ? 'up' : 'down'); a.textContent = d > 0 ? '▲' : '▼';
       a.title = (d > 0 ? '+' : '−') + d3.format('.1f')(Math.abs(d)) + ' pts vs ' + prevLabel; cell.appendChild(a);
     };
+    /* Dec 1 (Dillon): color the rate cells — green at/above goal, red below, yellow when tNPS or FTR is within 0.5 pt of goal; too few surveys stays muted. */
+    const goalCls = (met, v, low) => v == null ? '' : low ? 'dim' : (met !== 'tu' && Math.abs(v - SC.T[met]) <= 0.5) ? 'warn' : v >= SC.T[met] ? 'good' : 'miss';
     for (const r of rows) {
       const pv = r.away ? null : prevOf(r.tech_id), pc = pv && pv.jobs ? pv : null;
       const tr = document.createElement('tr');
@@ -2167,14 +2170,14 @@ html[lang="es"] .sc-l-es, html[lang="ht"] .sc-l-ht { display: inline; }
       const mc = td(null, 'hide-sm'); const bar = document.createElement('div'); bar.className = 'sc-mix'; bar.title = r.mix;
       [r.install_share, r.tc_share, r.sro_share].forEach((s, i) => { const seg = document.createElement('span'); seg.style.width = s + '%'; seg.style.background = mixColors()[i]; bar.appendChild(seg); });
       mc.appendChild(bar);
-      trend(td(SC.pct(r.tu), 'grp' + (r.tu_miss ? ' miss' : '')), r.tu, pc && pc.tu, 'tu');
+      trend(td(SC.pct(r.tu), ('grp ' + goalCls('tu', r.tu)).trim()), r.tu, pc && pc.tu, 'tu');
       { const c = td(r.tu_fails == null ? '—' : String(r.tu_fails), 'hide-sm' + (r.tu_fails > 0 ? ' miss' : '')); if (r.tu_fails == null && !r.away) c.title = 'Shown for the current month only'; }
-      const tn = td(SC.pct(r.tnps), r.tnps_miss ? 'miss' : r.low_sample ? 'dim' : ''); trend(tn, r.tnps, pc && pc.tnps_surveys ? pc.tnps : null, 'tnps');
+      const tn = td(SC.pct(r.tnps), goalCls('tnps', r.tnps, r.low_sample)); trend(tn, r.tnps, pc && pc.tnps_surveys ? pc.tnps : null, 'tnps');
       if (r.low_sample) { const s = document.createElement('span'); s.className = 'sc-low'; s.textContent = 'low'; s.title = r.tnps_surveys + ' surveys'; tn.appendChild(s); }
       /* tNPS 3 mo column removed (Dillon, Nov 12). */
       { const c = td(r.tnps_fails == null ? '—' : String(r.tnps_fails), 'hide-sm' + (r.tnps_fails > 0 ? ' miss' : '')); if (r.tnps_fails == null && !r.away) c.title = 'Shown for the current month only'; }
       { const c = td(r.tnps_needed > 0 ? String(r.tnps_needed) : '—', 'hide-sm' + (r.tnps_needed > 0 ? ' miss' : '')); if (r.tnps_needed == null && !r.away) c.title = r.tnps_surveys === 0 ? 'No surveys yet this month' : 'Shown for the current month only'; }
-      trend(td(SC.pct(r.ftr), r.ftr_miss ? 'miss' : ''), r.ftr, pc && pc.ftr, 'ftr');
+      trend(td(SC.pct(r.ftr), goalCls('ftr', r.ftr)), r.ftr, pc && pc.ftr, 'ftr');
       { const c = td(r.ftr_fails == null ? '—' : String(r.ftr_fails), 'hide-sm' + (r.ftr_fails > 0 ? ' miss' : '')); if (r.ftr_fails == null && !r.away) c.title = 'Shown for the current month only'; }
       { const c = td(r.ftr_needed > 0 ? String(r.ftr_needed) : '—', 'hide-sm' + (r.ftr_needed > 0 ? ' miss' : '')); if (r.ftr_needed == null) c.title = 'Shown for the current month only';
         if (r.ftr_needed > 0 && r.ftr != null) { const q = Math.max(0.03, Math.min(1, (r.ftr - 80) / (SC.T.ftr - 80))); /* ring runs from 80% FTR to the target */ const NS = 'http://www.w3.org/2000/svg', sv = document.createElementNS(NS, 'svg'); sv.setAttribute('class', 'sc-ring'); sv.setAttribute('viewBox', '0 0 20 20');
@@ -2192,7 +2195,6 @@ html[lang="es"] .sc-l-es, html[lang="ht"] .sc-l-ht { display: inline; }
       const teamRows = (tpd.status === 'ok' ? tpd.data : []).filter((x) => x.period_start === curStart);
       if (teamRows.length) {
         const T = compile(teamRows);
-        const miss = (v, t) => v != null && v < t ? ' miss' : '';
         const tr = document.createElement('tr'); tr.className = 'total';
         const td = (text, cls) => { const c = document.createElement('td'); if (cls) c.className = cls; if (text != null) c.textContent = text; tr.appendChild(c); return c; };
         td('—', 'rk l hide-sm');
@@ -2201,12 +2203,12 @@ html[lang="es"] .sc-l-es, html[lang="ht"] .sc-l-ht { display: inline; }
         td(d3.format(',')(T.jobs), 'hide-sm');
         { const mc = td(null, 'hide-sm'); const bar = document.createElement('div'); bar.className = 'sc-mix'; bar.title = d3.format(',')(T.installs) + ' installs · ' + d3.format(',')(T.tcs) + ' TCs · ' + d3.format(',')(T.sros) + ' SROs';
           [T.install_share, T.tc_share, T.sro_share].forEach((s, i) => { const seg = document.createElement('span'); seg.style.width = s + '%'; seg.style.background = mixColors()[i]; bar.appendChild(seg); }); mc.appendChild(bar); }
-        td(SC.pct(T.tu), 'grp' + miss(T.tu, SC.T.tu));
+        td(SC.pct(T.tu), ('grp ' + goalCls('tu', T.tu)).trim());
         td(T.tu_fails == null ? '—' : d3.format(',')(T.tu_fails), 'hide-sm' + (T.tu_fails > 0 ? ' miss' : ''));
-        td(SC.pct(T.tnps), miss(T.tnps, SC.T.tnps));
+        td(SC.pct(T.tnps), goalCls('tnps', T.tnps));
         td(d3.format(',')(T.detractors), 'hide-sm' + (T.detractors > 0 ? ' miss' : ''));
         td('—', 'hide-sm');
-        td(SC.pct(T.ftr), miss(T.ftr, SC.T.ftr));
+        td(SC.pct(T.ftr), goalCls('ftr', T.ftr));
         td(d3.format(',')(T.ftr_fail), 'hide-sm' + (T.ftr_fail > 0 ? ' miss' : ''));
         td('—', 'hide-sm');
         tbody.appendChild(tr);
