@@ -973,6 +973,7 @@ html[lang="es"] .sc-l-es, html[lang="ht"] .sc-l-ht { display: inline; }
       if (!el || !rows.length) return;
       const L = rows.reduce((a, r) => (r.period_end > a.period_end ? r : a), rows[0]);
       const pad = (n) => String(n).padStart(2, '0'), d = new Date(), today = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+      const dom = d.getDate(); if (dom < 22 || dom > 25) return;   // only in the first days of a new fiscal month, the 22nd–25th (Dillon, Dec 1)
       if (L.period_end >= today) return;
       const MO = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], md = (iso) => MO[+iso.slice(5, 7) - 1] + ' ' + (+iso.slice(8, 10));
       el.textContent = `Showing last month's final results (${String(L.period_label).replace(' (to date)', '')}, ${md(L.period_start)} – ${md(L.period_end)}). This month starts with the next BP-Ontrac pull.`;
