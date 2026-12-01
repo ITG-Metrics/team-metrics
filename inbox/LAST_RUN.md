@@ -1,9 +1,10 @@
-# Last inbox run: Dec 01, 2026 12:18 PM (Eastern)
+# Last inbox run: Dec 01, 2026 05:13 PM (Eastern)
 
-## ✅ ontrac_pull_through_2026-11-29.csv
-- Dillon: BP-Ontrac through Nov 29, 2026 — 6 month rows, 18 week rows, 6 last-30-day rows.
-- Jim: BP-Ontrac through Nov 29, 2026 — 11 month rows, 32 week rows, 11 last-30-day rows.
-- Broward market: through Nov 29, 2026, 52 techs this month.
-- Dade market: through Nov 29, 2026, 51 techs this month.
+## ❌ ftr_repeats_2026-12-01.csv
+- Not used: this file has customer account numbers, which must never go on GitHub. It was removed from the inbox without being used. Use the Tampermonkey repeats button that makes repeats_locked_….json, or send it to Claude.
 
-Changed: data/dillon.js, data/jim.js, data/market-leaders.js, data/market.json
+## ✅ medallia_surveys_2026-12-01.csv
+- Dillon: surveys through Dec 1, 2026 — 16 new, 32 this fiscal month.
+- Jim: surveys through Dec 1, 2026 — 47 new, 78 this fiscal month.
+
+Changed: data/dillon.js, data/jim.js
