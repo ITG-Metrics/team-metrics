@@ -261,13 +261,14 @@ html[lang="es"] .sc-l-es, html[lang="ht"] .sc-l-ht { display: inline; }
   .sc-span .ticks { position: relative; height: 16px; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
   .sc-span .ticks span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
   .sc-span .ticks span.on { color: var(--color-fg); font-weight: var(--cds-font-weight-medium); }
-  /* Fiscal month picker (Nov 25), the market site's look: one tick block per month, the picked one lit */
+  /* Fiscal month picker (Nov 25; Dec 1 goal bar): one bar per month, split into thirds for Tool usage, tNPS and FTR, each colored by how the team finished that month vs goal (green met, red missed; yellow when tNPS or FTR landed within 0.5 pt of goal). The picked month is lit. */
   .sc-span .picks { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 8px; margin-top: 4px; }
   .sc-span .picks button { display: grid; gap: 6px; justify-items: center; padding: 2px 0 4px; min-height: 44px; background: none; border: 0; box-shadow: none; font: inherit; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); cursor: pointer; white-space: nowrap; }
-  .sc-span .picks .blk { display: block; width: 100%; height: 26px; border-radius: 3px; background: repeating-linear-gradient(90deg, color-mix(in srgb, var(--color-fg) 22%, transparent) 0 2px, transparent 2px 5px); }
-  .sc-span .picks button:hover .blk { background: repeating-linear-gradient(90deg, color-mix(in srgb, var(--color-fg) 45%, transparent) 0 2px, transparent 2px 5px); }
+  .sc-span .picks .gbar { display: flex; width: 100%; height: 26px; border-radius: 3px; overflow: hidden; gap: 1px; opacity: .5; transition: opacity .15s ease, filter .15s ease; }
+  .sc-span .picks .gseg { flex: 1 1 0; min-width: 0; background: var(--c, var(--color-fg-muted)); }
+  .sc-span .picks button:hover .gbar { opacity: .8; }
   .sc-span .picks button.on { color: var(--color-fg); font-weight: var(--cds-font-weight-medium); }
-  .sc-span .picks button.on .blk { background: repeating-linear-gradient(90deg, var(--sc-accent) 0 2px, transparent 2px 5px); filter: drop-shadow(0 0 5px var(--sc-accent)); }
+  .sc-span .picks button.on .gbar { opacity: 1; filter: drop-shadow(0 0 5px color-mix(in srgb, var(--sc-accent) 50%, transparent)); box-shadow: 0 0 0 2px var(--sc-accent); }
   .sc-span .picks button:focus-visible { outline: 2px solid var(--sc-accent); outline-offset: 2px; border-radius: 6px; }
   @media (max-width: 44rem) { .sc-span .picks .fm { display: none; } .sc-span .picks { gap: 4px; } }
   .sc-qc-sum { display: grid; gap: var(--cds-gap-sm); grid-template-columns: repeat(4, minmax(0, 1fr)); }
@@ -2224,10 +2225,28 @@ html[lang="es"] .sc-l-es, html[lang="ht"] .sc-l-ht { display: inline; }
          only the picked one lit. Arrow keys move between months. */
       const top = mk('div', 'top'), read = mk('span', 'read'), rTxt = mk('span'), rN = mk('span', 'n'); read.append(rTxt, rN); top.append(mk('span', 'k', 'Fiscal month'), read);
       const row = mk('div', 'picks'); row.setAttribute('role', 'radiogroup'); row.setAttribute('aria-label', 'Fiscal month');
-      const btns = ms.map(([, l], i) => {
-        const b = mk('button'); b.type = 'button'; b.setAttribute('role', 'radio'); b.title = l;
+      /* Dec 1 (Dillon): each month is a bar split into thirds — Tool usage, tNPS, FTR — colored by how the team finished
+         that month vs goal (green met, red missed; yellow when tNPS or FTR landed within 0.5 pt of goal). */
+      const TGT = { tu: 99.5, tnps: 95, ftr: 93 };
+      const monthTeam = (() => {
+        const tp = dash.data('tech_periods'), by = {};
+        if (tp.status === 'ok') tp.data.forEach((r) => { const m = by[r.period_start] || (by[r.period_start] = { tn: 0, te: 0, pr: 0, dt: 0, sv: 0, ft: 0, ff: 0 });
+          m.tn += r.tu_n || 0; m.te += r.tu_e || 0; m.pr += r.promoters || 0; m.dt += r.detractors || 0; m.sv += r.tnps_surveys || 0; m.ft += r.ftr_total || 0; m.ff += r.ftr_fail || 0; });
+        const rate = (a, b) => b > 0 ? Math.round(1000 * a / b) / 10 : null, out = {};
+        Object.keys(by).forEach((k) => { const m = by[k]; out[k] = { tu: rate(m.tn, m.te), tnps: rate(m.pr - m.dt, m.sv), ftr: rate(m.ft - m.ff, m.ft) }; });
+        return out;
+      })();
+      const segColor = (met, v) => v == null ? 'var(--color-fg-muted)' : (met !== 'tu' && Math.abs(v - TGT[met]) <= 0.5) ? 'var(--color-warn)' : v >= TGT[met] ? 'var(--color-ok)' : 'var(--color-bad)';
+      const fmtPct = (v) => v == null ? 'n/a' : v + '%';
+      const btns = ms.map(([ps, l], i) => {
+        const b = mk('button'); b.type = 'button'; b.setAttribute('role', 'radio');
+        const t = monthTeam[ps] || {};
+        b.title = l + ' — Tool usage ' + fmtPct(t.tu) + ', tNPS ' + fmtPct(t.tnps) + ', FTR ' + fmtPct(t.ftr);
         const short = l.replace(/ \(to date\)$/, ''), nm = mk('span', 'nm', short.replace(/ FM$/, '')), fm = mk('span', 'fm', / FM$/.test(short) ? ' FM' : '');
-        nm.appendChild(fm); b.append(mk('i', 'blk'), nm);
+        nm.appendChild(fm);
+        const bar = mk('span', 'gbar'); bar.setAttribute('aria-hidden', 'true');
+        [['tu', t.tu], ['tnps', t.tnps], ['ftr', t.ftr]].forEach(([met, v]) => { const s = document.createElement('i'); s.className = 'gseg'; s.style.setProperty('--c', segColor(met, v)); s.title = (met === 'tu' ? 'Tool usage ' : met === 'tnps' ? 'tNPS ' : 'FTR ') + fmtPct(v); bar.appendChild(s); });
+        b.append(bar, nm);
         b.onclick = () => { SC.toff = N - 1 - i; paint(); redraw(); };
         row.appendChild(b); return b;
       });
