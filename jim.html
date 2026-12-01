@@ -581,6 +581,8 @@ html[lang="es"] .sc-l-es, html[lang="ht"] .sc-l-ht { display: inline; }
   .sc-mk-sum .sc-tile .v { font-size: calc(var(--cds-font-size-title) * .8); }
   .sc-mk-table td.rk { font-weight: 700; width: 3.5rem; white-space: nowrap; }
   @media (max-width: 44rem) { #sc-techtable { font-size: var(--cds-font-size-caption); } #sc-techtable th, #sc-techtable td, #sc-techtable th button { padding-left: 5px; padding-right: 5px; } #sc-techtable .sc-av { --av: 24px !important; } #sc-techtable td.tech .tw { gap: 6px; } #sc-techtable th button { white-space: normal; line-height: 1.2; width: 100%; box-sizing: border-box; } .sc-tt-card { padding-left: 10px; padding-right: 10px; } #sc-techtable .sc-bdg { display: none; } }
+  #sc-techtable tbody tr.total td { border-top: 2px solid var(--color-border-line); font-weight: var(--cds-font-weight-medium); background: color-mix(in srgb, var(--color-fg) 4%, transparent); }
+  #sc-techtable tbody tr.total td.tech { font-weight: var(--cds-font-weight-medium); }
   #sc-techtable td.rk { font-weight: 700; white-space: nowrap; width: 1%; padding-right: 2px; }
   #sc-techtable th[data-col="rank"] { width: 1%; white-space: nowrap; }
   #sc-techtable .rk-sm { display: none; }
@@ -2184,6 +2186,31 @@ html[lang="es"] .sc-l-es, html[lang="ht"] .sc-l-ht { display: inline; }
       tr.addEventListener('click', () => { pickTech(r.tech_id); snap(); });
       tr.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pickTech(r.tech_id); snap(); } });
       tbody.appendChild(tr);
+    }
+    /* Group totals row (Dillon, Dec 1): the team's numbers for the picked fiscal month. Hidden while searching. */
+    if (curStart && !q) {
+      const teamRows = (tpd.status === 'ok' ? tpd.data : []).filter((x) => x.period_start === curStart);
+      if (teamRows.length) {
+        const T = compile(teamRows);
+        const miss = (v, t) => v != null && v < t ? ' miss' : '';
+        const tr = document.createElement('tr'); tr.className = 'total';
+        const td = (text, cls) => { const c = document.createElement('td'); if (cls) c.className = cls; if (text != null) c.textContent = text; tr.appendChild(c); return c; };
+        td('—', 'rk l hide-sm');
+        td('Team total', 'tech l');
+        td(teamRows.length + ' techs', 'l hide-sm');
+        td(d3.format(',')(T.jobs), 'hide-sm');
+        { const mc = td(null, 'hide-sm'); const bar = document.createElement('div'); bar.className = 'sc-mix'; bar.title = d3.format(',')(T.installs) + ' installs · ' + d3.format(',')(T.tcs) + ' TCs · ' + d3.format(',')(T.sros) + ' SROs';
+          [T.install_share, T.tc_share, T.sro_share].forEach((s, i) => { const seg = document.createElement('span'); seg.style.width = s + '%'; seg.style.background = mixColors()[i]; bar.appendChild(seg); }); mc.appendChild(bar); }
+        td(SC.pct(T.tu), 'grp' + miss(T.tu, SC.T.tu));
+        td(T.tu_fails == null ? '—' : d3.format(',')(T.tu_fails), 'hide-sm' + (T.tu_fails > 0 ? ' miss' : ''));
+        td(SC.pct(T.tnps), miss(T.tnps, SC.T.tnps));
+        td(d3.format(',')(T.detractors), 'hide-sm' + (T.detractors > 0 ? ' miss' : ''));
+        td('—', 'hide-sm');
+        td(SC.pct(T.ftr), miss(T.ftr, SC.T.ftr));
+        td(d3.format(',')(T.ftr_fail), 'hide-sm' + (T.ftr_fail > 0 ? ' miss' : ''));
+        td('—', 'hide-sm');
+        tbody.appendChild(tr);
+      }
     }
   });
   for (const th of document.querySelectorAll('#sc-techtable th[data-col]')) {
