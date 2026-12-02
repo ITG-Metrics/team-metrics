@@ -603,12 +603,13 @@ html[lang="es"] .sc-l-es, html[lang="ht"] .sc-l-ht { display: inline; }
 .sc-tc-kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
 .sc-tc-kpi { border: 1px solid var(--color-border-line); border-radius: 10px; padding: 10px 12px; display: grid; gap: 4px; background: var(--color-panel); border-left: 4px solid var(--color-ok); }
 .sc-tc-kpi.miss { border-left-color: var(--color-bad); }
+.sc-tc-kpi.near { border-left-color: var(--color-warn); }
 .sc-tc-kpi.dim { border-left-color: var(--color-border-line); }
 .sc-tc-kpi .k { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
 .sc-tc-kpi .v { font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums; }
-.sc-tc-kpi.miss .v { color: var(--color-bad); } .sc-tc-kpi:not(.miss):not(.dim) .v { color: var(--color-ok); }
+.sc-tc-kpi.miss .v { color: var(--color-bad); } .sc-tc-kpi.near .v { color: var(--color-warn); } .sc-tc-kpi:not(.miss):not(.dim):not(.near) .v { color: var(--color-ok); }
 .sc-tc-kpi .need { font-size: var(--cds-font-size-caption); line-height: 1.35; }
-.sc-tc-kpi { --hc: var(--color-ok); } .sc-tc-kpi.miss { --hc: var(--color-bad); }
+.sc-tc-kpi { --hc: var(--color-ok); } .sc-tc-kpi.miss { --hc: var(--color-bad); } .sc-tc-kpi.near { --hc: var(--color-warn); }
 .sc-tc-ticks { display: block; width: 100%; height: 46px; margin: 2px 0 2px; }
 .sc-tc-kpi.miss .need { color: var(--color-fg); font-weight: 600; }
 .sc-tc-cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; }
@@ -1986,7 +1987,7 @@ html[lang="es"] .sc-l-es, html[lang="ht"] .sc-l-ht { display: inline; }
     if (!r) { el.textContent = '—'; return; }
     const v = r[el.dataset.kpi], t = SC.T[el.dataset.kpi];
     const p = document.createElement('span');
-    p.className = 'sc-pill ' + (v >= t ? 'ok' : v >= t - 1 ? 'warn' : 'bad');
+    p.className = 'sc-pill ' + (v >= t ? 'ok' : (el.dataset.kpi !== 'tu' && v >= t - 0.5) ? 'warn' : 'bad');
     p.textContent = v >= t ? 'On target' : 'Below target';
     el.appendChild(p);
   });
@@ -2153,7 +2154,7 @@ html[lang="es"] .sc-l-es, html[lang="ht"] .sc-l-ht { display: inline; }
       a.title = (d > 0 ? '+' : '−') + d3.format('.1f')(Math.abs(d)) + ' pts vs ' + prevLabel; cell.appendChild(a);
     };
     /* Dec 1 (Dillon): color the rate cells — green at/above goal, red below, yellow when tNPS or FTR is within 0.5 pt of goal; too few surveys stays muted. */
-    const goalCls = (met, v, low) => v == null ? '' : low ? 'dim' : (met !== 'tu' && Math.abs(v - SC.T[met]) <= 0.5) ? 'warn' : v >= SC.T[met] ? 'good' : 'miss';
+    const goalCls = (met, v, low) => v == null ? '' : low ? 'dim' : v >= SC.T[met] ? 'good' : (met !== 'tu' && v >= SC.T[met] - 0.5) ? 'warn' : 'miss';
     for (const r of rows) {
       const pv = r.away ? null : prevOf(r.tech_id), pc = pv && pv.jobs ? pv : null;
       const tr = document.createElement('tr');
@@ -2265,7 +2266,7 @@ html[lang="es"] .sc-l-es, html[lang="ht"] .sc-l-ht { display: inline; }
         Object.keys(by).forEach((k) => { const m = by[k]; out[k] = { tu: rate(m.tn, m.te), tnps: rate(m.pr - m.dt, m.sv), ftr: rate(m.ft - m.ff, m.ft) }; });
         return out;
       })();
-      const segColor = (met, v) => v == null ? 'var(--color-fg-muted)' : (met !== 'tu' && Math.abs(v - TGT[met]) <= 0.5) ? 'var(--color-warn)' : v >= TGT[met] ? 'var(--color-ok)' : 'var(--color-bad)';
+      const segColor = (met, v) => v == null ? 'var(--color-fg-muted)' : v >= TGT[met] ? 'var(--color-ok)' : (met !== 'tu' && v >= TGT[met] - 0.5) ? 'var(--color-warn)' : 'var(--color-bad)';
       const fmtPct = (v) => v == null ? 'n/a' : v + '%';
       const btns = ms.map(([ps, l], i) => {
         const b = mk('button'); b.type = 'button'; b.setAttribute('role', 'radio');
@@ -3093,17 +3094,19 @@ html[lang="es"] .sc-l-es, html[lang="ht"] .sc-l-ht { display: inline; }
       d.append(fbEl('span', 'k', k), fbEl('span', 'v', v));
       if (key && !r.away && !(key === 'tnps' && !r.tnps_surveys) && r[key] != null) d.appendChild(SC.tickGauge(r[key], SC.T[key]));
       d.append(fbEl('span', 'need', need)); kp.appendChild(d); };
+    // Same green/yellow/red goal logic as the table: green at/above goal, yellow within 0.5 under (tNPS/FTR only), red below; dim when too few surveys (Dillon, Dec 2).
+    const kcls = (key, v, low) => low ? 'dim' : v == null ? '' : v >= SC.T[key] ? '' : (key !== 'tu' && v >= SC.T[key] - 0.5) ? 'near' : 'miss';
     if (r.away) { kpi('This month', '—', 'dim', 'No jobs this fiscal month. Numbers below are from ' + r.last_label + '.'); }
     else {
-      kpi('FTR · target ' + SC.tgt(SC.T.ftr), SC.pct(r.ftr), r.ftr_miss ? 'miss' : '', r.ftr_needed > 0 ? r.ftr_needed + ' first-time fixes in a row, no repeats, to reach ' + SC.tgt(SC.T.ftr) + '.' + (r.ftr_fails != null ? ' ' + r.ftr_fails + (r.ftr_fails === 1 ? ' FTR fail' : ' FTR fails') + ' so far.' : '') : 'On target' + (r.ftr_fails != null ? ' · ' + r.ftr_fails + (r.ftr_fails === 1 ? ' fail' : ' fails') + ' on ' + r.ftr_jobs + ' jobs.' : '.'));
+      kpi('FTR · target ' + SC.tgt(SC.T.ftr), SC.pct(r.ftr), kcls('ftr', r.ftr, false), r.ftr_needed > 0 ? r.ftr_needed + ' first-time fixes in a row, no repeats, to reach ' + SC.tgt(SC.T.ftr) + '.' + (r.ftr_fails != null ? ' ' + r.ftr_fails + (r.ftr_fails === 1 ? ' FTR fail' : ' FTR fails') + ' so far.' : '') : 'On target' + (r.ftr_fails != null ? ' · ' + r.ftr_fails + (r.ftr_fails === 1 ? ' fail' : ' fails') + ' on ' + r.ftr_jobs + ' jobs.' : '.'));
       const pas = (r.tnps_surveys || 0) - (r.promoters || 0) - (r.detractors || 0);
-      kpi('tNPS · target ' + SC.tgt(SC.T.tnps), r.tnps_surveys ? SC.pct(r.tnps) : '—', !r.tnps_surveys ? 'dim' : r.tnps_miss ? 'miss' : (r.tnps_needed > 0 ? 'miss' : ''),
+      kpi('tNPS · target ' + SC.tgt(SC.T.tnps), r.tnps_surveys ? SC.pct(r.tnps) : '—', kcls('tnps', r.tnps, !r.tnps_surveys),
         !r.tnps_surveys ? 'No surveys yet this month.' : r.tnps_needed > 0 ? r.tnps_needed + ' promoter surveys (9–10) in a row to reach ' + SC.tgt(SC.T.tnps) + '. ' + r.tnps_surveys + ' surveys: ' + (r.detractors || 0) + ((r.detractors || 0) === 1 ? ' detractor, ' : ' detractors, ') + pas + (pas === 1 ? ' passive.' : ' passives.') : 'On target on ' + r.tnps_surveys + ' surveys.');
       /* Tool usage jobs in a row (passing) to get back to target: (passed + n) / (eligible + n) >= target. */
       let tuNeed = 0; try { const tp = dash.data('tech_periods'); if (tp.status === 'ok') { const last = tp.data.reduce((a, x) => x.period_start > a ? x.period_start : a, '');
         const me = tp.data.find((x) => x.tech_id === r.tech_id && x.period_start === last); const T = SC.T.tu;
         if (me && me.tu_e > 0 && 100 * me.tu_n / me.tu_e < T) tuNeed = Math.max(1, Math.ceil((T * me.tu_e - 100 * me.tu_n) / (100 - T) - 1e-9)); } } catch (e) { console.error('techcard tu', e); }
-      kpi('Tool usage · target ' + SC.tgt(SC.T.tu), SC.pct(r.tu), r.tu_miss ? 'miss' : '', r.tu_miss ? (tuNeed ? tuNeed + ' passed tool usage ' + (tuNeed === 1 ? 'job' : 'jobs') + ' in a row to get back to ' + SC.tgt(SC.T.tu) + '.' : 'Run the tool on every eligible job.') + (r.tu_fails ? ' ' + r.tu_fails + ' missed ' + (r.tu_fails === 1 ? 'job' : 'jobs') + ' so far.' : '') : 'On target' + (r.tu_fails ? ' · ' + r.tu_fails + ' missed.' : '.'));
+      kpi('Tool usage · target ' + SC.tgt(SC.T.tu), SC.pct(r.tu), kcls('tu', r.tu, false), r.tu_miss ? (tuNeed ? tuNeed + ' passed tool usage ' + (tuNeed === 1 ? 'job' : 'jobs') + ' in a row to get back to ' + SC.tgt(SC.T.tu) + '.' : 'Run the tool on every eligible job.') + (r.tu_fails ? ' ' + r.tu_fails + ' missed ' + (r.tu_fails === 1 ? 'job' : 'jobs') + ' so far.' : '') : 'On target' + (r.tu_fails ? ' · ' + r.tu_fails + ' missed.' : '.'));
     }
     el.appendChild(kp);
     const cols = fbEl('div', 'sc-tc-cols');
