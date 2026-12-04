@@ -1,11 +1,7 @@
-# Last inbox run: Dec 03, 2026 07:11 PM (Eastern)
+# Last inbox run: Dec 04, 2026 08:14 AM (Eastern)
 
-## ✅ medallia_surveys_2026-12-03 (1).csv
-- Dillon: surveys through Dec 3, 2026 — 0 new, 41 this fiscal month.
-- Jim: surveys through Dec 3, 2026 — 0 new, 104 this fiscal month.
+## ✅ qc_progress_2026-12-04.csv
+- Dillon: 24 QCs this fiscal month (Nov 22, 2026 – Dec 21, 2026), +8.
+- Jim: 22 QCs this fiscal month (Nov 22, 2026 – Dec 21, 2026), +1.
 
-## ✅ repeats_locked_2026-12-03 (1).json
-- Dillon: 19 repeats through Dec 1, 2026 (0 new, 0 no longer in the report).
-- Jim: 25 repeats through Dec 1, 2026 (0 new, 0 no longer in the report).
-
-Changed: nothing
+Changed: data/dillon.js, data/jim.js
