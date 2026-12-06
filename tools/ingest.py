@@ -38,10 +38,10 @@ import set_data as S  # noqa: E402
 TEAMS = {'27746': 'dillon', '28717': 'jim'}
 MARKETS = {'28718': 'Broward', '28716': 'Dade'}
 EXCLUDE = {'7026', '7189'}         # never shown (7189 Ernst Jourdain termed Nov 23)
-NOT_ON = {'dillon': {'7044'}}      # 7044 moved to Jim's team (Nov 10)
+NOT_ON = {'jim': {'7044'}}         # 7044 moved back to Dillon's team (Dec 5; was on Jim's from Nov 10)
 CHECK = ['total_jobs', 'tnps_surveys', 'ftr_total_jobs', 'ftr_fail_jobs', 'promoters', 'detractors', 'tu_eligible', 'tu_result']
 MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
-QC_WHO = {'dillon': 'Dillon Defaria', 'jim': 'Jim Blanco Mitchell (and Dillon Defaria for 7044)'}
+QC_WHO = {'dillon': 'Dillon Defaria (and Jim Blanco Mitchell for 7044)', 'jim': 'Jim Blanco Mitchell'}
 
 
 class Bad(Exception):
@@ -242,10 +242,14 @@ def do_ontrac(path, pages, state, log):
     _, mparts = S.load(os.path.join(ROOT, 'data', 'market-leaders.js'))
     mk = state.get('market_csv') or mparts['SC_MARKET'][0]
     F = list(mk[0].keys())
-    sup = {(r['market'], r['tech_id']): r['supervisor'] for r in mk}
+    # Dec 5: the roster in market.json is the source of truth for supervisors (so a tech moved between teams follows the
+    # roster); the previous market rows only fill in techs that aren't on a roster any more.
+    sup = {}
     for m in mj['markets']:
         for t in mj['markets'][m]['roster']:
             sup.setdefault((m, t['id']), t['sup'])
+    for r in mk:
+        sup.setdefault((r['market'], r['tech_id']), r['supervisor'])
     nmk = []
     for r in mrows:
         m = MARKETS[r['team_id']]
@@ -385,8 +389,9 @@ def do_repeats(path, pages, log):
                 raise Bad(f'{who}: row {i + 1} doesn\'t have the expected columns.')
         if re.search(r'\d{12,}', json.dumps(rows)):
             raise Bad('a long number (possibly an account number) is in the rows. Nothing was used.')
-        if who == 'dillon' and any(r['tech_id'] in NOT_ON['dillon'] | EXCLUDE for r in rows):
-            raise Bad('Dillon\'s repeats include a tech who isn\'t on his team (7044 or 7026).')
+        off = NOT_ON.get(who, set()) | EXCLUDE
+        if any(r['tech_id'] in off for r in rows):
+            raise Bad(f'{who}: the repeats include a tech who isn\'t on that team ({", ".join(sorted(off))}).')
         T[who] = (rows, {'salt': lk['salt'], 'iv': lk['iv'], 'ct': lk['ct'], 'iter': int(lk.get('iter') or 310000)})
     key = lambda r: (r['tech_id'], r['wo1_date'], r['wo2_date'], r['wo1_job'], r['wo2_reason'])  # noqa: E731
     for who, other in (('dillon', 'jim'), ('jim', 'dillon')):
