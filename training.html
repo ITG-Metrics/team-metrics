@@ -616,22 +616,24 @@ button.on{background:color-mix(in srgb,var(--acc) 16%,var(--panel2));border-colo
       [-2,0,2].forEach(function(b){
         svg.appendChild(el('line',{x1:cx(b),y1:pad,x2:cx(b),y2:S-pad,stroke:'var(--line)','stroke-width':b===0?1.2:0.8,'stroke-dasharray':b===0?'':'3 4'}));
         svg.appendChild(el('line',{x1:pad,y1:cy(b),x2:S-pad,y2:cy(b),stroke:'var(--line)','stroke-width':b===0?1.2:0.8,'stroke-dasharray':b===0?'':'3 4'})); });
-      var weak = lv<-15 || lv>15;
       // 16 points drawn, but scaled (−12.3 dB) to behave like a real 256-point channel at this MER
       var sigma=Math.sqrt(10/(2*Math.pow(10,(mer-12.3)/10)));
-      if(lv<-9) sigma*=1+(-9-lv)*0.12;                  // weak signal sinks toward the noise floor
+      if(lv<-9) sigma*=1+(-9-lv)*0.12;                  // weak: sinking toward the noise floor
+      if(lv>12) sigma*=1+(lv-12)*0.10;                  // hot: overload distortion                  // weak signal sinks toward the noise floor
       var n=0, bad=0;
       LV.forEach(function(ix){ LV.forEach(function(iy){
         for(var k=0;k<22;k++){ var x=ix+rn()*sigma, y=iy+rn()*sigma, ok=(dec(x)===ix && dec(y)===iy); n++; if(!ok) bad++;
           if(Math.abs(x)<4 && Math.abs(y)<4) svg.appendChild(el('circle',{cx:cx(x),cy:cy(y),r:2,fill:ok?'var(--dot)':'var(--bad)',opacity:ok?0.75:0.95})); }
         svg.appendChild(el('circle',{cx:cx(ix),cy:cy(iy),r:4.5,fill:'none',stroke:'#fff','stroke-width':1.2,opacity:0.55}));
       }); });
-      var errPct = weak ? 100 : bad/n*100;
-      $('q-err').textContent = weak ? 'No lock' : errPct.toFixed(errPct<1?1:0)+'%';
+      var errPct = bad/n*100;
+      $('q-err').textContent = errPct.toFixed(errPct<1?1:0)+'%';
       var st=$('q-status'), why=$('q-why');
-      if(weak){ pill(st,'st-r','Won\'t lock'); why.textContent = lv<0 ? 'Level is so low the modem can\'t hold the channel at all.' : 'Level is so hot the modem\'s receiver is overloaded.'; }
-      else if(mer<24){ pill(st,'st-r','Can\'t hold lock'); why.textContent='So noisy the modem can\'t hold the channel — dropouts and no service, however strong the level is.'; }
-      else if(lv<=-12 || lv>=12){ pill(st,'st-r','Level fails PHT'); why.textContent = lv<0 ? 'Past the −12 dBmV fail line. Clean or not, the PHT fails it — find the extra loss.' : 'Past the +12 dBmV fail line — too hot, even if it\'s clean. Pad it down.'; }
+      if(mer<24){ pill(st,'st-r','Can\'t hold lock'); why.textContent='So noisy the modem can\'t hold the channel — dropouts and no service, however strong the level is.'; }
+      else if(lv<=-12 || lv>=12){ pill(st,'st-r','Level fails PHT');
+        if(lv>15) why.textContent='The modem will usually still lock up here — but it fails the PHT, and past the +15 dBmV it\'s rated for, overload distortion starts smearing the dots and eating your MER. Pad it down.';
+        else if(lv<-15) why.textContent='The modem may still lock — but it fails the PHT, and down here the noise floor starts eating your MER. Find the extra loss.';
+        else why.textContent = lv<0 ? 'Past the −12 dBmV fail line. The modem still locks, but the PHT fails it — find the extra loss.' : 'Past the +12 dBmV fail line. The modem still locks, but the PHT fails it — pad it down.'; }
       else if(mer<30){ pill(st,'st-r','Locked, but errors'); why.textContent = lv>5 ? 'Plenty of signal — but it\'s dirty. Turning it up won\'t help: uncorrectables, pixelation, slow speeds.' : 'MER is too low — the symbols blur together and the modem guesses wrong.'; }
       else if(mer<33 || lv<-9 || lv>9){ pill(st,'st-a','Marginal'); why.textContent = mer<33 ? 'Works for now, but any extra noise or loss will tip it into errors.' : (lv<-9 ? 'Clean, but weak — close to the −12 PHT fail line.' : 'Clean, but running hot — close to the +12 PHT fail line.'); }
       else { pill(st,'st-g','Clean & solid'); why.textContent='Good level, good MER — tight dot clouds and nothing read wrong.'; }
