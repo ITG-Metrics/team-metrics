@@ -22,7 +22,8 @@ button.on{background:color-mix(in srgb,var(--acc) 16%,var(--panel2));border-colo
 .tag{display:inline-block;font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--mut);background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:3px 10px}
 .take{margin-top:14px;padding:12px 14px;border-left:3px solid var(--acc);background:color-mix(in srgb,var(--acc) 7%,transparent);border-radius:0 10px 10px 0;color:var(--ink)}
 .take.bad{border-left-color:var(--bad);background:color-mix(in srgb,var(--bad) 8%,transparent)}
-.svgwrap{width:100%;overflow:hidden;border-radius:10px;background:var(--panel2);border:1px solid var(--line)} svg{display:block;width:100%;height:auto}
+.svgwrap{position:relative;width:100%;overflow:hidden;border-radius:10px;background:var(--panel2);border:1px solid var(--line)} svg{display:block;width:100%;height:auto}
+.ctip{position:absolute;pointer-events:none;display:none;z-index:5;background:color-mix(in srgb,#0d121b 94%,transparent);border:1px solid var(--line);border-radius:9px;padding:7px 10px;font-size:12.5px;line-height:1.45;color:var(--ink);white-space:nowrap;box-shadow:0 6px 18px rgb(0 0 0/.35)} .ctip b{font-variant-numeric:tabular-nums} .ctip .ok{color:var(--acc);font-weight:700} .ctip .no{color:#ff8a8e;font-weight:700} .ctip .m{color:var(--mut)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -618,6 +619,42 @@ button.on{background:color-mix(in srgb,var(--acc) 16%,var(--panel2));border-colo
     segs.forEach(function(s){ if(s.length<2) return;
       svg.appendChild(el('polyline',{points:s.map(function(d){return xF(d.f)+','+yM(d.mer);}).join(' '),fill:'none',stroke:'var(--dot)','stroke-width':1.8,'stroke-linejoin':'round',opacity:0.9})); });
     data.forEach(function(d){ if(d.mer!=null) svg.appendChild(el('circle',{cx:xF(d.f),cy:yM(d.mer),r:2.3,fill:'var(--dot)'})); });
+    finish(svg,data,opts);
+  }
+  /* ---- channel tooltips on every scan chart ---- */
+  function finish(svg,data,opts){ svg._data=data; svg._opts=opts||{}; if(svg._hi!=null) drawHi(svg); hookTip(svg); }
+  function bandOf(f){ return f<639?'SC-QAM':(f<807?'OFDM 1':(f<813?'between OFDM blocks':'OFDM 2')); }
+  function drawHi(svg){ var d=svg._data&&svg._data[svg._hi]; if(!d) return; var o=svg.querySelector('.hi'); if(o) o.remove();
+    var g=el('g',{class:'hi'}), x=xF(d.f), bw=(W-P.l-P.r)/svg._data.length*0.72;
+    g.appendChild(el('line',{x1:x,y1:P.t,x2:x,y2:H-P.b,stroke:'#fff','stroke-width':1,opacity:0.35,'stroke-dasharray':'3 3'}));
+    g.appendChild(el('rect',{x:x-bw/2-1.5,y:yL(d.level)-1.5,width:bw+3,height:Math.max(1,yL(LMIN)-yL(d.level))+3,fill:'none',stroke:'#fff','stroke-width':1.5,rx:2}));
+    if(d.mer!=null && svg._opts.dots!==false) g.appendChild(el('circle',{cx:x,cy:yM(d.mer),r:4.5,fill:'var(--dot)',stroke:'#fff','stroke-width':1.5}));
+    svg.appendChild(g); }
+  function hookTip(svg){
+    if(svg._hooked) return; svg._hooked=true;
+    var tip=document.createElement('div'); tip.className='ctip'; svg.parentNode.appendChild(tip);
+    function hide(){ tip.style.display='none'; svg._hi=null; var o=svg.querySelector('.hi'); if(o) o.remove(); }
+    function move(e){
+      var r=svg.getBoundingClientRect(), vb=svg.viewBox.baseVal, x=(e.clientX-r.left)/r.width*vb.width;
+      var data=svg._data; if(!data||x<P.l||x>W-P.r){ hide(); return; }
+      var f=FMIN+(x-P.l)/(W-P.l-P.r)*(FMAX-FMIN), bi=0, bd=1e9;
+      data.forEach(function(d,i){ var dd=Math.abs(d.f-f); if(dd<bd){ bd=dd; bi=i; } });
+      if(bd>14){ hide(); return; }
+      var d=data[bi], o=svg._opts; svg._hi=bi; drawHi(svg);
+      var floor = d.level<=LMIN+0.6;
+      var lvl = floor ? '≤ −40 dBmV <span class="m">(in the noise floor)</span>' : fmt(d.level)+' dBmV';
+      var ph='';
+      if(o.limits){ var fail = d.f<639 ? (d.level>=12||d.level<=-12) : d.level<-15;
+        ph='<br>PHT: '+(fail?'<span class="no">FAIL</span> <span class="m">('+(d.f<639?'±12 limit':'below −15')+')</span>':'<span class="ok">pass</span>'); }
+      var mer = o.dots===false ? '' : '<br>MER <b>'+(d.mer!=null?d.mer.toFixed(1)+' dB':'—')+'</b>'+(d.mer==null?' <span class="m">(can\'t qualify)</span>':'');
+      tip.innerHTML='<b>~'+Math.round(d.f)+' MHz</b> <span class="m">· '+bandOf(d.f)+'</span><br>Level <b>'+lvl+'</b>'+mer+ph;
+      tip.style.display='block';
+      var px=xF(d.f)/vb.width*r.width, tw=tip.offsetWidth, th=tip.offsetHeight, py=Math.max(6,Math.min(r.height-th-6,(yL(Math.max(d.level,-30))/vb.height)*r.height-th-12));
+      tip.style.left=Math.max(6,Math.min(r.width-tw-6, px<r.width/2 ? px+12 : px-tw-12))+'px'; tip.style.top=py+'px';
+    }
+    svg.addEventListener('pointermove',move); svg.addEventListener('pointerdown',move);
+    svg.addEventListener('pointerleave',function(e){ if(e.pointerType==='mouse') hide(); });
+    document.addEventListener('pointerdown',function(e){ if(!svg.contains(e.target)) hide(); });
   }
   function animate(svg,from,to,opts){
     var token=(svg._tok=(svg._tok||0)+1);
