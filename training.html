@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RF Field Training — Cable &amp; DOCSIS Basics</title>
+<meta name="robots" content="noindex">
+<meta name="claude:search" content="An interactive training library for cable field technicians covering DOCSIS and RF basics in seven hands-on modules: decibels and signal-path math, downstream versus upstream, signal strength versus quality (MER) with a live constellation, level windows with gauges, cable loss and tilt on a channel scan, a catalog of impairment signatures, and fault localization from tap to modem. Dark RF-meter styling with animated charts, sliders and voiceover scripts.">
+<style>
+/* Design: dark RF-meter look (matches the Channel Scan widget). Tokens, base type, shared components. */
+:root{--bg:#1b2230;--panel:#222b3c;--panel2:#1f2838;--ink:#e6edf3;--mut:#9fb0c3;--line:#33405a;--bar:#cdd8e6;--dot:#3fb0c0;--acc:#37e29a;--warn:#f0b000;--bad:#e5565b;--r:14px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3{line-height:1.2;margin:0 0 .35em}
+h2{font-size:clamp(22px,3.6vw,30px)} h3{font-size:17px}
+p{margin:0 0 1em;color:var(--mut)} .k{color:var(--ink);font-weight:600}
+.wrap{max-width:920px;margin:0 auto;padding:18px 16px 90px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:18px 18px 20px;margin:16px 0}
+button{font:inherit;color:var(--ink);background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:9px 14px;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+button:hover{border-color:color-mix(in srgb,var(--acc) 45%,var(--line));background:color-mix(in srgb,var(--acc) 8%,var(--panel2))}
+button.on{background:color-mix(in srgb,var(--acc) 16%,var(--panel2));border-color:var(--acc);color:#fff}
+.tag{display:inline-block;font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--mut);background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:3px 10px}
+.take{margin-top:14px;padding:12px 14px;border-left:3px solid var(--acc);background:color-mix(in srgb,var(--acc) 7%,transparent);border-radius:0 10px 10px 0;color:var(--ink)}
+.take.bad{border-left-color:var(--bad);background:color-mix(in srgb,var(--bad) 8%,transparent)}
+.svgwrap{width:100%;overflow:hidden;border-radius:10px;background:var(--panel2);border:1px solid var(--line)} svg{display:block;width:100%;height:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="top" id="top">
+  <style>
+    .top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+    .top .in{max-width:920px;margin:0 auto;padding:10px 16px 8px}
+    .brand{font-weight:700;font-size:15px;letter-spacing:.01em;display:flex;align-items:center;gap:8px;margin-bottom:8px}
+    .brand b{color:var(--acc)}
+    .nav{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+    .nav::-webkit-scrollbar{display:none}
+    .nav a{flex:0 0 auto;text-decoration:none;color:var(--mut);font-size:13px;padding:6px 11px;border-radius:999px;border:1px solid var(--line);background:var(--panel2);white-space:nowrap;transition:all .15s}
+    .nav a:hover{color:var(--ink);border-color:color-mix(in srgb,var(--acc) 45%,var(--line))}
+    .nav a.on{color:#fff;border-color:var(--acc);background:color-mix(in srgb,var(--acc) 18%,var(--panel2))}
+    .nav a span{opacity:.7;margin-right:4px}
+  </style>
+  <div class="in">
+    <div class="brand" style="justify-content:space-between">📡 <span style="flex:1">RF Field <b>Training</b></span><a id="backsc" href="./" style="font-size:13px;font-weight:600;color:var(--mut);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:5px 11px;background:var(--panel2)">← Scorecard</a></div>
+    <nav class="nav" id="nav" aria-label="Modules"></nav>
+  </div>
+</header>
+
+<main class="wrap">
+<style>
+  section.mod{display:none} section.mod.on{display:block;animation:fadeIn .35s ease}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .mhead{margin:14px 0 6px} .mhead .tag{margin-bottom:10px}
+  .ctl{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:4px 0 12px}
+  .ctl label{color:var(--mut);font-size:14px;min-width:120px}
+  .ctl input[type=range]{flex:1 1 200px;accent-color:var(--acc)}
+  .ctl output{min-width:84px;text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+  .stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+  .stat{flex:1 1 140px;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+  .stat b{display:block;font-size:22px;font-variant-numeric:tabular-nums} .stat span{font-size:12px;color:var(--mut)}
+  .seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-bottom:12px}
+  .seg button{border:0;border-radius:0;background:var(--panel2)} .seg button+button{border-left:1px solid var(--line)}
+  .seg button.on{background:color-mix(in srgb,var(--acc) 18%,var(--panel2));color:#fff;box-shadow:inset 0 -2px 0 var(--acc)}
+  .pnav{display:flex;justify-content:space-between;gap:10px;margin-top:22px}
+  .pnav button{flex:0 1 auto}
+  .scriptbtn{margin-top:4px}
+  .script{display:none;margin-top:12px;padding:14px 16px;border-radius:10px;background:var(--panel2);border:1px dashed color-mix(in srgb,var(--acc) 40%,var(--line))}
+  .script.open{display:block} .script p{color:var(--ink);margin:0} .script .lbl{font-size:12px;color:var(--acc);text-transform:uppercase;letter-spacing:.05em;display:block;margin-bottom:6px}
+  .pill{display:inline-block;padding:4px 11px;border-radius:999px;font-size:13px;font-weight:600}
+  .st-g{background:color-mix(in srgb,var(--acc) 18%,transparent);color:var(--acc)}
+  .st-a{background:color-mix(in srgb,var(--warn) 18%,transparent);color:var(--warn)}
+  .st-r{background:color-mix(in srgb,var(--bad) 18%,transparent);color:#ff8a8e}
+  .meter{position:relative;height:16px;border-radius:8px;background:var(--panel2);border:1px solid var(--line);margin:22px 0 6px}
+  .meter .z{position:absolute;top:0;bottom:0}
+  .z.zg{background:color-mix(in srgb,var(--acc) 55%,transparent)} .z.za{background:color-mix(in srgb,var(--warn) 50%,transparent)} .z.zr{background:color-mix(in srgb,var(--bad) 45%,transparent)}
+  .meter .z:first-of-type{border-radius:8px 0 0 8px}
+  .needle{position:absolute;top:-9px;bottom:-9px;width:4px;margin-left:-2px;background:#fff;border-radius:2px;box-shadow:0 0 0 3px color-mix(in srgb,#000 35%,transparent);transition:left .25s ease}
+  .ticks{position:relative;height:16px;font-size:11px;color:var(--mut);font-variant-numeric:tabular-nums}.ticks span{position:absolute;top:0;transform:translateX(-50%);white-space:nowrap}
+  .co{display:none;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:10px;background:var(--panel2);border:1px solid var(--line);margin-top:8px}
+  .co.show{display:flex;animation:coIn .4s ease both} @keyframes coIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .co i{font-style:normal;color:var(--bad);font-weight:700}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:12px} @media (max-width:600px){.two{grid-template-columns:1fr}}
+  .box{padding:14px;border-radius:10px;border:1px solid var(--line);background:var(--panel2)} .box p{margin:0;font-size:14px}
+</style>
+
+<!-- ===================== START ===================== -->
+<section class="mod" id="m-start" data-title="Start here">
+  <style>
+    .hero h1{font-size:clamp(28px,5.4vw,42px);margin-top:10px}
+    .mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin-top:6px}
+    .mcard{text-align:left;padding:14px 15px;border-radius:12px;display:block;width:100%}
+    .mcard .n{font-size:12px;color:var(--acc);font-weight:700;letter-spacing:.05em}
+    .mcard .t{display:block;font-weight:700;font-size:16px;margin:2px 0 4px;color:var(--ink)}
+    .mcard .d{display:block;font-size:13.5px;color:var(--mut);line-height:1.45}
+  </style>
+  <div class="hero mhead">
+    <span class="tag">Cable &amp; DOCSIS basics · 7 modules</span>
+    <h1>See the problem before you leave the house.</h1>
+    <p style="font-size:clamp(16px,2.4vw,18px);max-width:64ch">Seven short, hands-on modules that take you from “I read RX and TX” to “I can look at a scan and tell you where the problem is.” Everything here moves — drag it, flip it, tap it.</p>
+  </div>
+  <div class="card">
+    <h3>Why this matters</h3>
+    <p style="margin:0">Most repeats and FTR fails trace back to RF problems that were <span class="k">already visible on the meter</span> before the tech left. Learn to read what the meter is telling you and you stop coming back to the same house.</p>
+  </div>
+  <div class="mgrid" id="mgrid"></div>
+  <div class="card">
+    <h3>How to use it</h3>
+    <p style="margin:0">First time through, go in order — each module builds on the last. Every module has a <span class="k">🎙 voiceover script</span> you can read over a screen recording. Hit a term you don't know? The <a href="#glossary">📖 Glossary</a> has it.</p>
+    <button class="scriptbtn" data-script="s-start">🎙 Voiceover script</button>
+    <div class="script" id="s-start"><span class="lbl">Start here · ~0:20</span><p>This is your RF library — seven short modules. Everything on these pages moves, so play with it. Go in order the first time. The goal is simple: see the problem on the meter before you leave, and stop coming back to the same house.</p></div>
+  </div>
+</section>
+
+<!-- ===================== 1. DECIBEL ===================== -->
+<section class="mod" id="m-decibel" data-title="The decibel">
+  <style>
+    .cheat{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin-top:4px}
+    .cheat div{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:13px;color:var(--mut)}
+    .cheat b{display:block;font-size:18px;color:var(--ink);font-variant-numeric:tabular-nums}
+    .pal{display:flex;flex-wrap:wrap;gap:7px;margin:6px 0 12px}
+    .pal button{font-size:13px;padding:7px 11px}
+    .pal button .db{font-variant-numeric:tabular-nums;color:var(--mut);margin-left:6px}
+    .pal button.gain .db{color:var(--acc)}
+    .chain{display:flex;flex-wrap:wrap;align-items:center;gap:6px;min-height:42px;padding:8px;border-radius:10px;background:var(--panel2);border:1px solid var(--line)}
+    .chip{font-size:12.5px;padding:5px 10px;border-radius:8px;border:1px solid var(--line);background:var(--panel);white-space:nowrap}
+    .chip.src{border-color:color-mix(in srgb,var(--dot) 60%,var(--line))}
+    .chip.gain{border-color:color-mix(in srgb,var(--acc) 60%,var(--line))}
+    .chain .ar{color:var(--mut);font-size:12px}
+    .eq{font-variant-numeric:tabular-nums;color:var(--mut);font-size:14px;margin-top:10px;word-break:break-word}
+    .big{font-size:34px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.1}
+  </style>
+  <div class="mhead"><span class="tag">Module 1 · Foundations</span><h2>The decibel, demystified</h2>
+  <p><span class="k">dB is a ratio</span> — how much more or less. <span class="k">dBmV is an actual level</span>, measured against 1 millivolt, so 0 dBmV = 1 mV. Because it's logarithmic, huge power swings become small, friendly numbers — and the best part: <span class="k">gains and losses just add and subtract.</span></p></div>
+  <div class="card">
+    <h3>The only cheat sheet you need</h3>
+    <div class="cheat">
+      <div><b>+3 dB</b>≈ double the power</div><div><b>−3 dB</b>≈ half the power</div>
+      <div><b>+10 dB</b>10× the power</div><div><b>−10 dB</b>1/10 the power</div><div><b>−20 dB</b>1/100 the power</div>
+    </div>
+  </div>
+  <div class="card">
+    <h3>Build a signal path</h3>
+    <p>Set what's at the tap, then add parts between the tap and the modem. Watch the math — it's just adding.</p>
+    <div class="ctl"><label for="db-start">Signal at the tap</label><input type="range" id="db-start" min="0" max="25" step="0.5" value="15"><output id="db-startv">15.0 dBmV</output></div>
+    <div class="pal" id="db-pal"></div>
+    <div class="chain" id="db-chain"></div>
+    <div style="display:flex;gap:8px;margin-top:8px"><button id="db-undo">↶ Undo</button><button id="db-clear">Clear</button></div>
+    <div class="eq" id="db-eq"></div>
+    <div style="display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-top:12px">
+      <div><div style="font-size:12px;color:var(--mut)">What the modem sees</div><div class="big" id="db-final">–</div></div>
+      <span class="pill" id="db-status"></span>
+    </div>
+    <div id="db-meter"></div>
+    <div class="eq" id="db-power"></div>
+    <p style="font-size:12px;margin:10px 0 0">Part losses are typical mid-band values — real parts vary a little by brand and frequency.</p>
+  </div>
+  <div class="take">In dB you never multiply. <span class="k">Tap level − every loss + every gain = what the modem sees.</span></div>
+  <button class="scriptbtn" data-script="s-decibel" style="margin-top:14px">🎙 Voiceover script</button>
+  <div class="script" id="s-decibel"><span class="lbl">Module 1 · ~0:45</span><p>A dB is a ratio — how much more or less. dBmV is an actual level, measured against one millivolt. Because it's logarithmic, three dB is double or half the power, and ten dB is ten times. And here's the best part — in dB, gains and losses just add up. Start with what's at the tap, subtract every splitter and every foot of cable, add any amp, and that's what the modem sees. Build a path and watch the number.</p></div>
+</section>
+
+<!-- ===================== 2. RX / TX ===================== -->
+<section class="mod" id="m-rx-tx" data-title="Downstream vs upstream">
+  <style>
+    .flowrow{display:grid;grid-template-columns:auto 1fr auto 1fr auto;align-items:center;gap:10px;margin:18px 0 6px}
+    .node{font-size:12.5px;text-align:center;padding:9px 10px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);min-width:76px}
+    .node b{display:block;font-size:20px}
+    .flow{position:relative;height:6px;background:var(--line);border-radius:3px;overflow:hidden}
+    .flow i{position:absolute;top:-3px;width:12px;height:12px;border-radius:50%;background:var(--dot);box-shadow:0 0 8px var(--dot);animation:runR 1.8s linear infinite}
+    .flow i:nth-child(2){animation-delay:.6s}.flow i:nth-child(3){animation-delay:1.2s}
+    .flow.us i{animation-name:runL;background:var(--warn);box-shadow:0 0 8px var(--warn)}
+    @keyframes runR{from{left:-6%}to{left:100%}} @keyframes runL{from{left:100%}to{left:-6%}}
+    .info{margin-top:12px;padding:14px;border-radius:10px;background:var(--panel2);border:1px solid var(--line)}
+    .info .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+    .info .row div{flex:1 1 160px;font-size:13.5px;color:var(--mut)} .info .row b{display:block;color:var(--ink);font-size:15px}
+  </style>
+  <div class="mhead"><span class="tag">Module 2 · Foundations</span><h2>Downstream vs upstream</h2>
+  <p>One cable carries <span class="k">two directions at once</span>, split up by frequency. The high band comes <span class="k">to</span> the house; the low band goes <span class="k">back</span>. Flip between them.</p></div>
+  <div class="card">
+    <div class="seg"><button id="rt-ds" class="on">⬇ Downstream (RX)</button><button id="rt-us">⬆ Upstream (TX)</button></div>
+    <div class="svgwrap"><svg id="rt-band" viewBox="0 0 760 150"></svg></div>
+    <div class="flowrow">
+      <div class="node"><b>🏢</b>Headend / node</div>
+      <div class="flow" id="rt-f1"><i></i><i></i><i></i></div>
+      <div class="node"><b>🔌</b>Tap</div>
+      <div class="flow" id="rt-f2"><i></i><i></i><i></i></div>
+      <div class="node"><b>🏠</b>Modem</div>
+    </div>
+    <div class="info" id="rt-info"></div>
+    <p style="font-size:12px;margin:10px 0 0">OFDM block edges are from our PHT results. Other plant can differ — older plant splits the upstream at 42 MHz, and newer plant runs the downstream past 1 GHz.</p>
+  </div>
+  <div class="take">RX tells you <span class="k">what's arriving</span>. TX tells you <span class="k">how hard the modem works to answer</span>. A problem in the line usually shows up in both.</div>
+  <button class="scriptbtn" data-script="s-rx-tx" style="margin-top:14px">🎙 Voiceover script</button>
+  <div class="script" id="s-rx-tx"><span class="lbl">Module 2 · ~0:35</span><p>One cable, two directions, split by frequency. Downstream comes to the house on the high band — that's your RX. Upstream goes back on the low band — that's your TX, how loud the modem has to talk to be heard. If the line has a problem, you'll usually see it in both.</p></div>
+</section>
+
+<!-- ===================== 3. QUALITY ===================== -->
+<section class="mod" id="m-quality" data-title="Strength vs quality">
+  <style>
+    .qgrid{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:18px;align-items:start}
+    @media (max-width:680px){.qgrid{grid-template-columns:1fr}}
+    .const{max-width:300px;margin:0 auto;width:100%}
+    .qstat{padding:12px 14px;border-radius:10px;background:var(--panel2);border:1px solid var(--line);margin-top:10px}
+    .qstat .lbl{font-size:12px;color:var(--mut)}
+  </style>
+  <div class="mhead"><span class="tag">Module 3 · Foundations</span><h2>Strength vs quality</h2>
+  <p><span class="k">Level is how loud. MER is how clear.</span> They're two separate things — noise doesn't care how loud the signal is. Each dot cloud below is one symbol the modem has to recognize. <span class="k">Red dots</span> are symbols the modem read wrong.</p></div>
+  <div class="card">
+    <div class="qgrid">
+      <div>
+        <div class="svgwrap const"><svg id="q-const" viewBox="0 0 300 300"></svg></div>
+        <p style="font-size:12px;margin:8px 0 0;text-align:center">Simplified to 16 points so you can see it — scaled to behave like a real 256-point channel.</p>
+      </div>
+      <div>
+        <div class="ctl"><label for="q-level">Signal level (RX)</label><input type="range" id="q-level" min="-20" max="20" step="0.5" value="0"><output id="q-levelv"></output></div>
+        <div class="ctl"><label for="q-mer">MER (clarity)</label><input type="range" id="q-mer" min="14" max="44" step="0.5" value="38"><output id="q-merv"></output></div>
+        <div class="qstat"><div class="lbl">Modem status</div><span class="pill" id="q-status"></span><div style="margin-top:8px;font-size:14px;color:var(--ink)" id="q-why"></div></div>
+        <div class="stats"><div class="stat"><b id="q-err">–</b><span>symbols read wrong</span></div></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+          <button data-qp="0,38">Clean &amp; solid</button><button data-qp="10,26">Strong but dirty</button><button data-qp="-10,38">Clean but weak</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="take bad">Turning the level up <span class="k">doesn't fix a noisy signal</span>. Try it: “Strong but dirty” stays broken no matter how hot it is. Fix the noise — the fitting, the ingress, the bad cable.</div>
+  <button class="scriptbtn" data-script="s-quality" style="margin-top:14px">🎙 Voiceover script</button>
+  <div class="script" id="s-quality"><span class="lbl">Module 3 · ~0:45</span><p>Level is how loud. MER is how clear. They're not the same thing. Each of these dot clouds is a symbol the modem has to recognize. Clean signal, tight dots. Drop the MER and they smear together — that's where uncorrectables and pixelation come from. Now crank the level way up with bad MER. Still bad. Turning it up doesn't fix noise. Fixing the noise does.</p></div>
+</section>
+
+<!-- ===================== 4. WINDOWS ===================== -->
+<section class="mod" id="m-windows" data-title="Levels in spec">
+  <style>.gtitle{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.gval{font-size:28px;font-weight:700;font-variant-numeric:tabular-nums}.cons{font-size:14px;color:var(--ink);margin-top:10px}</style>
+  <div class="mhead"><span class="tag">Module 4 · Foundations</span><h2>Levels in spec</h2>
+  <p>Both directions have a window. <span class="k">Too low and too high are both problems</span> — the goal is the middle, with room on both sides. Slide each needle.</p></div>
+  <div class="card">
+    <div class="gtitle"><h3 style="margin:0">⬇ RX — downstream power, per SC-QAM channel</h3><span class="pill" id="w-rx-st"></span></div>
+    <div class="gval" id="w-rx-v"></div>
+    <div id="w-rx-m"></div>
+    <div class="ctl" style="margin-top:12px"><input type="range" id="w-rx" min="-16" max="16" step="0.5" value="0" aria-label="RX level"></div>
+    <div class="cons" id="w-rx-c"></div>
+  </div>
+  <div class="card">
+    <div class="gtitle"><h3 style="margin:0">⬆ TX — upstream transmit level</h3><span class="pill" id="w-tx-st"></span></div>
+    <div class="gval" id="w-tx-v"></div>
+    <div id="w-tx-m"></div>
+    <div class="ctl" style="margin-top:12px"><input type="range" id="w-tx" min="28" max="58" step="0.5" value="44" aria-label="TX level"></div>
+    <div class="cons" id="w-tx-c"></div>
+  </div>
+  <div class="card">
+    <h3 style="margin:0 0 6px">⬇ OFDM — the two DOCSIS 3.1 blocks</h3>
+    <p style="margin-bottom:4px">OFDM 1 (639–807 MHz) and OFDM 2 (813–999 MHz) are graded differently from SC-QAM: <span class="k">every 6 MHz slice</span> is checked for level, and <span class="k">each whole block</span> for MER.</p>
+    <div class="gtitle" style="margin-top:14px"><span class="k">Slice level (RX)</span><span class="pill" id="w-of-st"></span></div>
+    <div class="gval" id="w-of-v"></div>
+    <div id="w-of-m"></div>
+    <div class="ctl" style="margin-top:12px"><input type="range" id="w-of" min="-40" max="15" step="0.5" value="0" aria-label="OFDM slice level"></div>
+    <div class="cons" id="w-of-c"></div>
+    <div class="gtitle" style="margin-top:22px"><span class="k">Block mean MER</span><span class="pill" id="w-om-st"></span></div>
+    <div class="gval" id="w-om-v"></div>
+    <div id="w-om-m"></div>
+    <div class="ctl" style="margin-top:12px"><input type="range" id="w-om" min="20" max="50" step="0.5" value="42" aria-label="OFDM mean MER"></div>
+    <div class="cons" id="w-om-c"></div>
+  </div>
+  <p style="font-size:12px">Fail lines match the PHT. SC-QAM RX fails at ±12 dBmV. OFDM slices fail below −15 dBmV, and an OFDM block fails if its mean MER is under 33 dB. TX fails under 33 or at 53 and up. The upper OFDM level limit isn't shown.</p>
+  <div class="take">In window isn't “as high as possible.” It's <span class="k">in the middle, with room either way.</span></div>
+  <button class="scriptbtn" data-script="s-windows" style="margin-top:14px">🎙 Voiceover script</button>
+  <div class="script" id="s-windows"><span class="lbl">Module 4 · ~0:55</span><p>Levels have a window, and the PHT grades you on it. For RX, every SC-QAM channel fails at plus or minus twelve — so aim near zero and give yourself room. For the OFDM blocks it's different: each slice fails below minus fifteen, and the whole block fails if its mean MER drops under thirty-three. For TX, the PHT fails under thirty-three, or at fifty-three and up. Up near fifty-three, the modem's shouting through loss in the upstream path. Passing by a hair isn't the goal — the middle of the window is, so it still passes next week.</p></div>
+</section>
+
+<!-- ===================== 5. SCAN / TILT ===================== -->
+<section class="mod" id="m-scan" data-title="Loss, tilt & the scan">
+  <style>.legend{display:flex;gap:20px;flex-wrap:wrap;margin-top:10px}.legend div{display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--mut)}.sw{width:20px;height:11px;border-radius:3px}</style>
+  <div class="mhead"><span class="tag">Module 5 · The spectrum</span><h2>Loss, tilt &amp; reading the scan</h2>
+  <p>A full-band scan shows every channel at once. Learn its normal shape and the bad ones jump out.</p></div>
+  <div class="card">
+    <h3>How to read it</h3>
+    <div class="legend">
+      <div><span class="sw" style="background:var(--bar)"></span><span><b class="k">Bars</b> = level (dBmV, left axis) — strength</span></div>
+      <div><span class="sw" style="background:var(--dot);border-radius:999px;width:11px"></span><span><b class="k">Line of dots</b> = MER (right axis) — clarity</span></div>
+    </div>
+  </div>
+  <div class="card">
+    <h3>Loss climbs with frequency — but smoothly</h3>
+    <p>Coax eats more signal as frequency goes up, so high channels always sit a little lower. That slope is <span class="k">tilt</span>, and some is normal. Drag the run length.</p>
+    <div class="ctl"><label for="sc-len">RG6 run length</label><input type="range" id="sc-len" min="20" max="180" step="5" value="100"><output id="sc-lenv"></output></div>
+    <div class="svgwrap"><svg id="sc-tilt" viewBox="0 0 760 300"></svg></div>
+    <div class="stats"><div class="stat"><b id="sc-lo">–</b><span>loss at 100 MHz</span></div><div class="stat"><b id="sc-hi">–</b><span>loss at 1000 MHz</span></div><div class="stat"><b id="sc-tl">–</b><span>end-to-end tilt</span></div></div>
+    <div class="take" id="sc-take"></div>
+  </div>
+  <div class="card">
+    <h3>Normal tilt vs a fault</h3>
+    <p>This is the one that settles arguments. Flip between a healthy run and a faulted one and watch the top end.</p>
+    <div class="seg"><button id="sc-h" class="on">Healthy run</button><button id="sc-f">Faulted run</button></div>
+    <div class="svgwrap"><svg id="sc-cmp" viewBox="0 0 760 300"></svg></div>
+    <div id="sc-co">
+      <div class="co"><i>▸</i><div>The top end <span class="k">falls off a cliff</span> above ~850 MHz — not a gentle ramp.</div></div>
+      <div class="co"><i>▸</i><div>The highest channels drop <span class="k">into the noise floor</span> — signal essentially gone.</div></div>
+      <div class="co"><i>▸</i><div>The <span class="k">MER line quits</span> early — the modem can't even qualify those channels.</div></div>
+    </div>
+    <div class="take bad" id="sc-ft" style="display:none"><span class="k">Loss tilts. Faults cliff.</span> A steep roll-off like this is water, a bad fitting, a damaged cable or an out-of-spec part — <span class="k">not</span> normal cable loss.</div>
+    <p style="font-size:12px;margin:10px 0 0">Scans in this library are illustrative teaching data — except the real result below.</p>
+  </div>
+  <div class="card">
+    <h3>A real one: OFDM 2 off an actual PHT</h3>
+    <p>These are the per-slice levels from a real PHT result. Tap any bar to read it.</p>
+    <div class="svgwrap"><svg id="sc-real" viewBox="0 0 760 270"></svg></div>
+    <div class="stats"><div class="stat"><b id="sc-rf">–</b><span>tapped slice</span></div><div class="stat"><b style="color:#ff8a8e">8 of 32</b><span>slices fail (&lt; −15 dBmV)</span></div><div class="stat"><b style="color:#ff8a8e">30.5 dB</b><span>block mean MER — fails (&lt; 33)</span></div></div>
+    <div class="take bad">Same shape as the faulted run above. The levels slide from <span class="k">+4</span> down to <span class="k">−11</span> and still pass, then crash to <span class="k">−36</span> above 951 MHz. One roll-off, <span class="k">two PHT fails</span>: the dead slices fail on level, and they drag the block's mean MER under 33.</div>
+  </div>
+  <button class="scriptbtn" data-script="s-scan">🎙 Voiceover script</button>
+  <div class="script" id="s-scan"><span class="lbl">Module 5 · ~1:00</span><p>Two things on every scan: the bars are your levels, the line of dots is MER. Coax loss goes up with frequency, so the high channels sit a little lower — that's tilt, and it's a smooth ramp. Slide the length — even at 150 feet, it's only a handful of dB. Now flip to the fault: the top falls off a wall, channels drop into the floor, the MER line quits. That's not cable loss. Loss tilts. Faults cliff.</p></div>
+</section>
+
+<!-- ===================== 6. IMPAIRMENTS ===================== -->
+<section class="mod" id="m-impairments" data-title="Impairment catalog">
+  <style>
+    .imps{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:12px}
+    .imps button{font-size:13.5px}
+    .ifacts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+    @media (max-width:700px){.ifacts{grid-template-columns:1fr}}
+    .ifacts div{padding:12px;border-radius:10px;background:var(--panel2);border:1px solid var(--line);font-size:14px;color:var(--ink)}
+    .ifacts .h{display:block;font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;margin-bottom:5px;color:var(--mut)}
+    .ifacts .see .h{color:var(--dot)} .ifacts .why .h{color:var(--warn)} .ifacts .fix .h{color:var(--acc)}
+  </style>
+  <div class="mhead"><span class="tag">Module 6 · The spectrum</span><h2>The impairment catalog</h2>
+  <p>Every fault leaves a <span class="k">fingerprint</span> on the scan. Learn these five shapes and you can call most problems straight from the meter. Pick one:</p></div>
+  <div class="card">
+    <div class="imps" id="imp-btns"></div>
+    <div class="svgwrap"><svg id="imp-chart" viewBox="0 0 760 300"></svg></div>
+    <h3 style="margin:14px 0 0" id="imp-t"></h3>
+    <div class="ifacts">
+      <div class="see"><span class="h">What you see</span><span id="imp-see"></span></div>
+      <div class="why"><span class="h">Usual causes</span><span id="imp-why"></span></div>
+      <div class="fix"><span class="h">What to do</span><span id="imp-fix"></span></div>
+    </div>
+  </div>
+  <div class="take">Same five shapes, every house. <span class="k">Normal ramp · steep slide · cliff · ripple · MER dip.</span> Name the shape, and you've half-found the fault.</div>
+  <button class="scriptbtn" data-script="s-imp" style="margin-top:14px">🎙 Voiceover script</button>
+  <div class="script" id="s-imp"><span class="lbl">Module 6 · ~1:00</span><p>Every fault leaves a fingerprint. Excessive tilt is a steep but smooth slide. A suck-out is flat, then a cliff. Standing waves make the levels ripple like a wave — that's signal bouncing off a bad fitting or an open port. And ingress hides in the MER — the levels look fine, but the line dips where outside signal is leaking in. Learn these five shapes and you can call most problems right from the meter.</p></div>
+</section>
+
+<!-- ===================== 7. LOCALIZE ===================== -->
+<section class="mod" id="m-localize" data-title="Find it & make the call">
+  <style>
+    .pts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:4px 0 12px}
+    .pts button{width:100%} .pts small{display:block;color:var(--mut);font-size:11px;margin-top:4px;text-align:center}
+    .verdict{margin-top:12px;padding:12px 14px;border-radius:10px;background:var(--panel2);border:1px solid var(--line);color:var(--mut)}
+    .check{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:7px}
+    .check li{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;color:var(--ink);cursor:pointer;padding:9px 11px;border-radius:9px;background:var(--panel2);border:1px solid var(--line);user-select:none}
+    .check li .bx{flex:0 0 18px;height:18px;border-radius:5px;border:2px solid var(--line);margin-top:2px;display:grid;place-items:center;font-size:12px;color:#06210f}
+    .check li.done .bx{background:var(--acc);border-color:var(--acc)} .check li.done{color:var(--mut)}
+  </style>
+  <div class="mhead"><span class="tag">Module 7 · Field logic</span><h2>Find it &amp; make the call</h2>
+  <p>A scan tells you <i>that</i> there's a problem. To find <i>where</i>, <span class="k">test at the tap first, then work toward the house.</span> The spot where it goes bad is the piece you just passed. Tap each test point:</p></div>
+  <div class="card">
+    <div class="pts">
+      <div><button data-pt="tap" class="on">① Tap</button><small>plant side</small></div>
+      <div><button data-pt="gb">② Ground block</button><small>drop enters house</small></div>
+      <div><button data-pt="modem">③ Modem</button><small>after inside wiring</small></div>
+    </div>
+    <div class="svgwrap"><svg id="loc-chart" viewBox="0 0 760 300"></svg></div>
+    <div class="verdict" id="loc-v"></div>
+  </div>
+  <div class="card">
+    <h3>The call: fix it or RTM</h3>
+    <div class="two">
+      <div class="box"><h3 style="color:var(--acc)">✓ Fix it yourself</h3><p>Cleans up with new fittings and a fresh ground block off the tap? It was the drop — your work. Fix it and close it.</p></div>
+      <div class="box"><h3 style="color:var(--warn)">↗ Open an RTM</h3><p>Still cliffing with brand-new connectors straight off the tap port? Now it's plant — and you've got the before/after scans to prove it.</p></div>
+    </div>
+  </div>
+  <div class="card">
+    <h3>Before you ask for an RTM</h3>
+    <p style="margin-bottom:6px">Tick these off — if they're all done and it's still bad, you've earned it.</p>
+    <ul class="check" id="loc-check">
+      <li><span class="bx"></span>Re-made the connectors at the tap and the ground block</li>
+      <li><span class="bx"></span>Swapped the ground block (and any splitter in the path)</li>
+      <li><span class="bx"></span>Checked the drop for water, kinks, cracks or rodent damage</li>
+      <li><span class="bx"></span>Scanned straight off the tap port with a known-good jumper</li>
+      <li><span class="bx"></span>Saved the tap and ground-block scans to show the difference</li>
+    </ul>
+    <div class="verdict" id="loc-cv" style="margin-top:10px"></div>
+  </div>
+  <div class="take">An RTM with evidence beats an RTM with a guess. <span class="k">The scan is your proof either way.</span></div>
+  <button class="scriptbtn" data-script="s-loc" style="margin-top:14px">🎙 Voiceover script</button>
+  <div class="script" id="s-loc"><span class="lbl">Module 7 · ~0:50</span><p>A scan tells you there's a problem. To find where, test at the tap, then work toward the house. Where it goes bad is the piece you just passed. Clean at the tap, bad at the ground block — it's the drop, your work. If new fittings straight off the tap port still don't clean it up, that's plant — RTM it, with the scans to prove it.</p></div>
+</section>
+
+<!-- ===================== GLOSSARY ===================== -->
+<section class="mod" id="m-glossary" data-title="Glossary">
+  <style>
+    .gtools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+    .gsearch{flex:1 1 240px;font:inherit;color:var(--ink);background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px 13px}
+    .gsearch:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 18%,transparent)}
+    .gcount{font-size:13px;color:var(--mut);font-variant-numeric:tabular-nums}
+    .gcats{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+    .gcats button{font-size:13px;padding:6px 11px;border-radius:999px}
+    .gcats button b{font-weight:600;color:var(--mut);margin-left:5px;font-size:12px}
+    .glist{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:10px}
+    .gi{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:13px 14px;display:flex;flex-direction:column;gap:7px}
+    .gi .hd{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+    .gi h3{margin:0;font-size:17px}
+    .gi .al{font-size:12px;color:var(--mut);margin-top:2px}
+    .gi .ct{flex:0 0 auto;font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--dot);border:1px solid color-mix(in srgb,var(--dot) 45%,var(--line));border-radius:999px;padding:2px 8px;white-space:nowrap}
+    .gi .gd{color:var(--ink);font-size:14.5px;margin:0;transition:filter .2s}
+    .gi .tip{font-size:13px;color:var(--mut);margin:0;transition:filter .2s}
+    .gi .tip b{color:var(--acc)}
+    .gi .go{align-self:flex-start;font-size:12.5px;padding:5px 10px;margin-top:auto}
+    .glist.quiz .gi{cursor:pointer}
+    .glist.quiz .gi:not(.rev) .gd,.glist.quiz .gi:not(.rev) .tip{filter:blur(7px);user-select:none}
+    .glist.quiz .gi:not(.rev) .hint{display:block}
+    .gi .hint{display:none;font-size:12px;color:var(--acc)}
+    mark{background:color-mix(in srgb,var(--warn) 38%,transparent);color:inherit;border-radius:3px;padding:0 1px}
+    .gempty{display:none;color:var(--mut);padding:22px;text-align:center}
+  </style>
+  <div class="mhead"><span class="tag">Reference</span><h2>📖 Glossary</h2>
+  <p>Plain-English definitions for the terms you'll hear on the job. Search it, filter it, or hit <span class="k">Quiz me</span> to test yourself — definitions hide until you tap a card.</p></div>
+  <div class="card">
+    <div class="gtools">
+      <input type="search" class="gsearch" id="g-q" placeholder="Search a term — e.g. MER, tap, T3…" autocomplete="off" spellcheck="false" aria-label="Search the glossary">
+      <button id="g-quiz">🃏 Quiz me</button>
+      <span class="gcount" id="g-n"></span>
+    </div>
+    <div class="gcats" id="g-cats"></div>
+    <div class="glist" id="g-list"></div>
+    <div class="gempty" id="g-empty">No terms match. Try a shorter search, or pick “All”.</div>
+  </div>
+  <p style="font-size:12px">Level targets are common field values — your company spec wins where they differ.</p>
+</section>
+
+<div class="pnav" id="pnav"><button id="prev">← Previous</button><button id="next">Next →</button></div>
+<p style="text-align:center;color:var(--mut);font-size:12px;margin-top:28px">RF Field Training · built for ITG field techs · scans and values are illustrative teaching data</p>
+</main>
+
+<script>
+(function(){
+  "use strict";
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var NS = "http://www.w3.org/2000/svg";
+  function $(id){ return document.getElementById(id); }
+  function el(n,a){ var e=document.createElementNS(NS,n); if(a) for(var k in a) e.setAttribute(k,a[k]); return e; }
+  function txt(x,y,s,anchor,fill,size){ var t=el('text',{x:x,y:y,'text-anchor':anchor,fill:fill,'font-size':size}); t.textContent=s; return t; }
+  function clamp(v,a,b){ return Math.max(a,Math.min(b,v)); }
+  function fmt(v){ return (v>0?'+':'')+v.toFixed(1); }
+
+  /* ================= Scan engine ================= */
+  var FMIN=0,FMAX=1050,LMIN=-40,LMAX=60,MMIN=10,MMAX=55, P={l:44,r:44,t:18,b:34}, W=760, H=300;
+  function xF(f){ return P.l+(f-FMIN)/(FMAX-FMIN)*(W-P.l-P.r); }
+  function yL(v){ return H-P.b-(v-LMIN)/(LMAX-LMIN)*(H-P.t-P.b); }
+  function yM(v){ return H-P.b-(v-MMIN)/(MMAX-MMIN)*(H-P.t-P.b); }
+  var FREQS=[]; for(var i=0;i<72;i++) FREQS.push(108+i*(894/71));
+  function lossPer100(f){ return 0.2435*Math.sqrt(f); }                 // ~RG6, dB per 100 ft
+  function gauss(f,c,w){ return Math.exp(-Math.pow((f-c)/w,2)); }
+  // MER as a smooth line, like real tap scans: rises to a mid-band peak, eases back down
+  function merAt(f){ var t=(f-108)/894; return 40 + 5*Math.sin(t*Math.PI*0.9) + 0.35*Math.sin(t*19); }
+  function cliff(f){ if(f<=850) return 0; return Math.pow((f-850)/160,1.6)*47; }
+  function mk(fn){ return FREQS.map(function(f){ var r=fn(f); if(r.level<LMIN+0.5) r.level=LMIN+0.5; r.f=f; return r; }); }
+  function lvl(f,len,L0){ return L0-lossPer100(f)*len/100; }
+
+  var SIG = {
+    healthy:  function(){ return mk(function(f){ return {level:lvl(f,100,16), mer:merAt(f)}; }); },
+    fault:    function(){ return mk(function(f){ return {level:lvl(f,100,16)-cliff(f), mer:f>815?null:merAt(f)-9*gauss(f,760,14)}; }); },
+    tilt:     function(){ return mk(function(f){ var t=(f-108)/894; return {level:lvl(f,320,21), mer:merAt(f)-4.5*t}; }); },
+    ripple:   function(){ return mk(function(f){ var s=Math.sin((f-108)/16); return {level:lvl(f,100,16)+3.2*s, mer:merAt(f)-1.6*(0.5-0.5*s)}; }); },
+    ingress:  function(){ return mk(function(f){ return {level:lvl(f,100,16), mer:merAt(f)-13*gauss(f,660,48)}; }); },
+    tap:      function(){ return mk(function(f){ return {level:lvl(f,40,17), mer:merAt(f)+0.5}; }); },
+    gb:       function(){ return SIG.fault(); },
+    modem:    function(){ return mk(function(f){ return {level:lvl(f,150,9)-cliff(f)-(f>850?7:0), mer:f>790?null:merAt(f)-3-9*gauss(f,760,14)}; }); }
+  };
+
+  function grid(svg){
+    var g=el('g'), v;
+    for(v=LMIN; v<=LMAX; v+=10){ var y=yL(v);
+      g.appendChild(el('line',{x1:P.l,y1:y,x2:W-P.r,y2:y,stroke:'var(--line)','stroke-width':v===0?1.3:0.7,opacity:v===0?0.9:0.5}));
+      g.appendChild(txt(P.l-7,y+3,v,'end','var(--mut)',11)); }
+    for(v=MMIN; v<=MMAX; v+=5) g.appendChild(txt(W-P.r+7,yM(v)+3,v,'start','var(--dot)',11));
+    for(v=0; v<=1000; v+=200){ var x=xF(v);
+      g.appendChild(el('line',{x1:x,y1:P.t,x2:x,y2:H-P.b,stroke:'var(--line)','stroke-width':0.6,opacity:0.35}));
+      g.appendChild(txt(x,H-P.b+16,v,'middle','var(--mut)',11)); }
+    g.appendChild(txt(6,P.t-6,'dBmV','start','var(--mut)',10));
+    g.appendChild(txt(W-6,P.t-6,'MER dB','end','var(--dot)',10));
+    g.appendChild(txt(W/2,H-4,'Frequency (MHz)','middle','var(--mut)',11));
+    svg.appendChild(g);
+  }
+  function draw(svg,data,opts){
+    opts=opts||{}; svg.innerHTML=''; grid(svg);
+    if(opts.band){ var b=opts.band; svg.appendChild(el('rect',{x:xF(b[0]),y:P.t,width:xF(b[1])-xF(b[0]),height:H-P.t-P.b,fill:b[2],opacity:0.13})); }
+    var bw=(W-P.l-P.r)/data.length*0.72, gb=el('g');
+    data.forEach(function(d){ var x=xF(d.f), y0=yL(LMIN), y=yL(d.level);
+      gb.appendChild(el('rect',{x:x-bw/2,y:Math.min(y,y0),width:bw,height:Math.max(1,Math.abs(y0-y)),fill:'var(--bar)',opacity:0.92,rx:1})); });
+    svg.appendChild(gb);
+    if(opts.dots===false) return;
+    var segs=[],cur=[];
+    data.forEach(function(d){ if(d.mer==null){ if(cur.length){segs.push(cur);cur=[];} } else cur.push(d); });
+    if(cur.length) segs.push(cur);
+    segs.forEach(function(s){ if(s.length<2) return;
+      svg.appendChild(el('polyline',{points:s.map(function(d){return xF(d.f)+','+yM(d.mer);}).join(' '),fill:'none',stroke:'var(--dot)','stroke-width':1.8,'stroke-linejoin':'round',opacity:0.9})); });
+    data.forEach(function(d){ if(d.mer!=null) svg.appendChild(el('circle',{cx:xF(d.f),cy:yM(d.mer),r:2.3,fill:'var(--dot)'})); });
+  }
+  function animate(svg,from,to,opts){
+    var token=(svg._tok=(svg._tok||0)+1);
+    if(reduce){ draw(svg,to,opts); return; }
+    var t0=null, dur=650;
+    function step(ts){ if(svg._tok!==token) return; if(!t0) t0=ts;
+      var p=Math.min(1,(ts-t0)/dur), e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;
+      var mix=to.map(function(d,i){ var a=from[i], m;
+        if(a.mer!=null && d.mer!=null) m=a.mer+(d.mer-a.mer)*e; else m=(p<0.5?a.mer:d.mer);
+        return {f:d.f, level:a.level+(d.level-a.level)*e, mer:m}; });
+      draw(svg,mix,opts); if(p<1) requestAnimationFrame(step); }
+    requestAnimationFrame(step);
+  }
+
+  /* ================= Meter (gauge) ================= */
+  function makeMeter(host,cfg){
+    host.innerHTML='';
+    var pct=function(v){ return (clamp(v,cfg.min,cfg.max)-cfg.min)/(cfg.max-cfg.min)*100; };
+    var bar=document.createElement('div'); bar.className='meter';
+    cfg.zones.forEach(function(z){ var s=document.createElement('span'); s.className='z '+z[2]; s.style.left=pct(z[0])+'%'; s.style.width=(pct(z[1])-pct(z[0]))+'%'; bar.appendChild(s); });
+    var nd=document.createElement('i'); nd.className='needle'; bar.appendChild(nd);
+    var tk=document.createElement('div'); tk.className='ticks';
+    cfg.ticks.forEach(function(t){ var s=document.createElement('span'); s.textContent=(t>0&&cfg.signed?'+':'')+String(t).replace('-','−'); s.style.left=pct(t)+'%'; tk.appendChild(s); });
+    host.appendChild(bar); host.appendChild(tk);
+    return { set:function(v){ nd.style.left=pct(v)+'%'; } };
+  }
+  function pill(node,cls,text){ node.className='pill '+cls; node.textContent=text; }
+
+  /* ================= 1. Decibel ================= */
+  (function(){
+    var parts=[
+      {k:'gb',  n:'Ground block',      db:-0.5},
+      {k:'c50', n:'50 ft RG6',         db:-3.0},
+      {k:'c100',n:'100 ft RG6',        db:-6.0},
+      {k:'s2',  n:'2-way splitter',    db:-3.5},
+      {k:'s3',  n:'3-way (low leg)',   db:-7.0},
+      {k:'s4',  n:'4-way splitter',    db:-7.0},
+      {k:'amp', n:'Drop amp',          db:+15.0}
+    ];
+    var byK={}; parts.forEach(function(p){ byK[p.k]=p; });
+    var chain=['gb','c100','s2'];
+    var pal=$('db-pal');
+    parts.forEach(function(p){ var b=document.createElement('button'); if(p.db>0) b.className='gain';
+      b.innerHTML='+ '+p.n+'<span class="db">'+fmt(p.db)+' dB</span>';
+      b.addEventListener('click',function(){ if(chain.length<10){ chain.push(p.k); render(); } }); pal.appendChild(b); });
+    var meter=makeMeter($('db-meter'),{min:-20,max:20,signed:true,zones:[[-20,-12,'zr'],[-12,-9,'za'],[-9,9,'zg'],[9,12,'za'],[12,20,'zr']],ticks:[-20,-12,0,12,20]});
+    function render(){
+      var start=+$('db-start').value; $('db-startv').textContent=start.toFixed(1)+' dBmV';
+      var c=$('db-chain'); c.innerHTML='';
+      var src=document.createElement('span'); src.className='chip src'; src.textContent='Tap '+start.toFixed(1)+' dBmV'; c.appendChild(src);
+      var total=start, eq=[start.toFixed(1)];
+      chain.forEach(function(k){ var p=byK[k]; total+=p.db;
+        var a=document.createElement('span'); a.className='ar'; a.textContent='→'; c.appendChild(a);
+        var s=document.createElement('span'); s.className='chip'+(p.db>0?' gain':''); s.textContent=p.n+' '+fmt(p.db); c.appendChild(s);
+        eq.push((p.db<0?'− ':'+ ')+Math.abs(p.db).toFixed(1)); });
+      var a2=document.createElement('span'); a2.className='ar'; a2.textContent='→ 🏠 modem'; c.appendChild(a2);
+      $('db-eq').textContent=eq.join(' ')+' = '+total.toFixed(1)+' dBmV';
+      $('db-final').textContent=total.toFixed(1)+' dBmV';
+      meter.set(total);
+      var st=$('db-status');
+      if(total>-9 && total<9) pill(st,'st-g','In window — good');
+      else if(total>-12 && total<12) pill(st,'st-a', total<0?'Passes — close to the −12 fail line':'Passes — close to the +12 fail line');
+      else pill(st,'st-r', total<0?'Fails PHT — too low':'Fails PHT — too hot');
+      var net=total-start, ratio=Math.pow(10,net/10), rs;
+      if(Math.abs(net)<0.05) rs='no change in power';
+      else if(ratio<1) rs='about 1/'+(1/ratio<10?(1/ratio).toFixed(1):Math.round(1/ratio))+' of the power that left the tap';
+      else rs='about '+(ratio<10?ratio.toFixed(1):Math.round(ratio))+'× the power that left the tap';
+      $('db-power').innerHTML='Net change <span class="k">'+fmt(net)+' dB</span> → '+rs+'.';
+    }
+    $('db-start').addEventListener('input',render);
+    $('db-undo').addEventListener('click',function(){ chain.pop(); render(); });
+    $('db-clear').addEventListener('click',function(){ chain=[]; render(); });
+    render();
+  })();
+
+  /* ================= 2. RX / TX ================= */
+  (function(){
+    var svg=$('rt-band'), mode='ds', BW=760, BH=150, x0=30, x1=730, FM=1050;
+    function bx(f){ return x0+f/FM*(x1-x0); }
+    function band(){
+      svg.innerHTML='';
+      svg.appendChild(el('line',{x1:x0,y1:110,x2:x1,y2:110,stroke:'var(--line)','stroke-width':1}));
+      for(var f=0; f<=1000; f+=200){ svg.appendChild(el('line',{x1:bx(f),y1:110,x2:bx(f),y2:115,stroke:'var(--mut)'})); svg.appendChild(txt(bx(f),130,f,'middle','var(--mut)',11)); }
+      svg.appendChild(txt(BW/2,146,'Frequency (MHz)','middle','var(--mut)',11));
+      var us=mode==='us', ds=mode==='ds';
+      svg.appendChild(el('rect',{x:bx(5),y:44,width:bx(85)-bx(5),height:60,rx:5,fill:'var(--warn)',opacity:us?0.85:0.16}));
+      [[108,633,'SC-QAM','108–633',0.85],[639,807,'OFDM 1','639–807',1],[813,999,'OFDM 2','813–999',1]].forEach(function(b){
+        svg.appendChild(el('rect',{x:bx(b[0]),y:44,width:bx(b[1])-bx(b[0]),height:60,rx:5,fill:b[4]===1?'#56c8d6':'var(--dot)',opacity:ds?0.85:0.16}));
+        svg.appendChild(txt((bx(b[0])+bx(b[1]))/2,71,b[2],'middle',ds?'#0d2a30':'var(--mut)',12));
+        svg.appendChild(txt((bx(b[0])+bx(b[1]))/2,89,b[3],'middle',ds?'#0d2a30':'var(--mut)',10.5)); });
+      svg.appendChild(txt(bx(45),36,'⬆ Upstream','middle',us?'var(--warn)':'var(--mut)',12));
+      svg.appendChild(txt(bx(45),80,'5–85','middle',us?'#1b2230':'var(--mut)',11));
+      svg.appendChild(txt(bx(555),36,'⬇ Downstream','middle',ds?'var(--dot)':'var(--mut)',12));
+    }
+    var info={
+      ds:'<b class="k" style="font-size:16px">⬇ Downstream — headend → home</b><div class="row"><div><b>Band</b>SC-QAM channels from 108 MHz up to just under 639, then two wide OFDM blocks: 639–807 and 813–999 MHz.</div><div><b>You read it as</b>RX — power per channel (or per 6 MHz OFDM slice), plus MER for clarity.</div><div><b>Think of it as</b>What\'s arriving at the house, and how clean it got there.</div></div>',
+      us:'<b class="k" style="font-size:16px">⬆ Upstream — home → headend</b><div class="row"><div><b>Band</b>The low side: 5–85 MHz on mid-split plant (5–42 on older).</div><div><b>You read it as</b>TX — how loud the modem has to transmit to be heard.</div><div><b>Think of it as</b>High TX = the modem is shouting through loss somewhere.</div></div>'
+    };
+    function set(m){ mode=m; band(); $('rt-info').innerHTML=info[m];
+      $('rt-ds').classList.toggle('on',m==='ds'); $('rt-us').classList.toggle('on',m==='us');
+      ['rt-f1','rt-f2'].forEach(function(id){ $(id).classList.toggle('us',m==='us'); }); }
+    $('rt-ds').addEventListener('click',function(){ set('ds'); });
+    $('rt-us').addEventListener('click',function(){ set('us'); });
+    set('ds');
+  })();
+
+  /* ================= 3. Quality (constellation) ================= */
+  (function(){
+    var svg=$('q-const'), S=300, pad=18;
+    function cx(v){ return pad+(v+4)/8*(S-2*pad); }
+    function cy(v){ return S-pad-(v+4)/8*(S-2*pad); }
+    function rn(){ var u=0,v=0; while(!u) u=Math.random(); while(!v) v=Math.random(); return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v); }
+    function dec(v){ return clamp(Math.round((v+3)/2)*2-3,-3,3); }
+    var LV=[-3,-1,1,3];
+    function render(){
+      var lv=+$('q-level').value, mer=+$('q-mer').value;
+      $('q-levelv').textContent=fmt(lv)+' dBmV'; $('q-merv').textContent=mer.toFixed(1)+' dB';
+      svg.innerHTML='';
+      [-2,0,2].forEach(function(b){
+        svg.appendChild(el('line',{x1:cx(b),y1:pad,x2:cx(b),y2:S-pad,stroke:'var(--line)','stroke-width':b===0?1.2:0.8,'stroke-dasharray':b===0?'':'3 4'}));
+        svg.appendChild(el('line',{x1:pad,y1:cy(b),x2:S-pad,y2:cy(b),stroke:'var(--line)','stroke-width':b===0?1.2:0.8,'stroke-dasharray':b===0?'':'3 4'})); });
+      var weak = lv<-15 || lv>15;
+      // 16 points drawn, but scaled (−12.3 dB) to behave like a real 256-point channel at this MER
+      var sigma=Math.sqrt(10/(2*Math.pow(10,(mer-12.3)/10)));
+      if(lv<-9) sigma*=1+(-9-lv)*0.12;                  // weak signal sinks toward the noise floor
+      var n=0, bad=0;
+      LV.forEach(function(ix){ LV.forEach(function(iy){
+        for(var k=0;k<22;k++){ var x=ix+rn()*sigma, y=iy+rn()*sigma, ok=(dec(x)===ix && dec(y)===iy); n++; if(!ok) bad++;
+          if(Math.abs(x)<4 && Math.abs(y)<4) svg.appendChild(el('circle',{cx:cx(x),cy:cy(y),r:2,fill:ok?'var(--dot)':'var(--bad)',opacity:ok?0.75:0.95})); }
+        svg.appendChild(el('circle',{cx:cx(ix),cy:cy(iy),r:4.5,fill:'none',stroke:'#fff','stroke-width':1.2,opacity:0.55}));
+      }); });
+      var errPct = weak ? 100 : bad/n*100;
+      $('q-err').textContent = weak ? 'No lock' : errPct.toFixed(errPct<1?1:0)+'%';
+      var st=$('q-status'), why=$('q-why');
+      if(weak){ pill(st,'st-r','Won\'t lock'); why.textContent = lv<0 ? 'Level is so low the modem can\'t hold the channel at all.' : 'Level is so hot the modem\'s receiver is overloaded.'; }
+      else if(mer<24){ pill(st,'st-r','Can\'t hold lock'); why.textContent='So noisy the modem can\'t hold the channel — dropouts and no service, however strong the level is.'; }
+      else if(lv<=-12 || lv>=12){ pill(st,'st-r','Level fails PHT'); why.textContent = lv<0 ? 'Past the −12 dBmV fail line. Clean or not, the PHT fails it — find the extra loss.' : 'Past the +12 dBmV fail line — too hot, even if it\'s clean. Pad it down.'; }
+      else if(mer<30){ pill(st,'st-r','Locked, but errors'); why.textContent = lv>5 ? 'Plenty of signal — but it\'s dirty. Turning it up won\'t help: uncorrectables, pixelation, slow speeds.' : 'MER is too low — the symbols blur together and the modem guesses wrong.'; }
+      else if(mer<33 || lv<-9 || lv>9){ pill(st,'st-a','Marginal'); why.textContent = mer<33 ? 'Works for now, but any extra noise or loss will tip it into errors.' : (lv<-9 ? 'Clean, but weak — close to the −12 PHT fail line.' : 'Clean, but running hot — close to the +12 PHT fail line.'); }
+      else { pill(st,'st-g','Clean & solid'); why.textContent='Good level, good MER — tight dot clouds and nothing read wrong.'; }
+    }
+    var presets=document.querySelectorAll('[data-qp]');
+    function clearP(){ presets.forEach(function(p){ p.classList.remove('on'); }); }
+    $('q-level').addEventListener('input',function(){ clearP(); render(); }); $('q-mer').addEventListener('input',function(){ clearP(); render(); });
+    presets.forEach(function(b){ b.addEventListener('click',function(){
+      var v=this.getAttribute('data-qp').split(','); $('q-level').value=v[0]; $('q-mer').value=v[1]; clearP(); this.classList.add('on'); render(); }); });
+    render();
+  })();
+
+  /* ================= 4. Windows ================= */
+  (function(){
+    var rx=makeMeter($('w-rx-m'),{min:-16,max:16,signed:true,zones:[[-16,-12,'zr'],[-12,-9,'za'],[-9,9,'zg'],[9,12,'za'],[12,16,'zr']],ticks:[-16,-12,-9,0,9,12,16]});
+    var tx=makeMeter($('w-tx-m'),{min:28,max:58,zones:[[28,33,'zr'],[33,35,'za'],[35,51,'zg'],[51,53,'za'],[53,58,'zr']],ticks:[28,33,35,43,51,53,58]});
+    function rxR(){ var v=+$('w-rx').value; $('w-rx-v').textContent=fmt(v)+' dBmV'; rx.set(v);
+      var st=$('w-rx-st'), c=$('w-rx-c');
+      if(v<=-12){ pill(st,'st-r','Fails PHT — too low'); c.textContent='At or past −12 dBmV the PHT fails it. Too weak: errors, pixelation, dropouts. Hunt the loss — splitters, bad cable, bad fittings.'; }
+      else if(v>=12){ pill(st,'st-r','Fails PHT — too hot'); c.textContent='At or past +12 dBmV the PHT fails it. Overdriving the modem: distortion and errors even though it looks “strong.” Pad it down.'; }
+      else if(v<-9){ pill(st,'st-a','Passes — close to the line'); c.textContent='Passes, but within 3 dB of the −12 fail line. One more split or a bit of weather and it fails — find the extra loss now.'; }
+      else if(v>9){ pill(st,'st-a','Passes — close to the line'); c.textContent='Passes, but within 3 dB of the +12 fail line. Check for a missing pad or an amp the house doesn\'t need.'; }
+      else { pill(st,'st-g','In window'); c.textContent = Math.abs(v)<=3 ? 'Right where you want it — room in both directions.' : 'In window, with room before either fail line.'; } }
+    function txR(){ var v=+$('w-tx').value; $('w-tx-v').textContent=v.toFixed(1)+' dBmV'; tx.set(v);
+      var st=$('w-tx-st'), c=$('w-tx-c');
+      if(v>=53){ pill(st,'st-r','Fails PHT — too high'); c.textContent='The PHT fails TX at 53 and up. The modem is near max power fighting loss in the upstream path — splitters, fittings, bad cable. Expect drops and T3 timeouts.'; }
+      else if(v<33){ pill(st,'st-r','Fails PHT — too low'); c.textContent='The PHT fails TX under 33. The upstream path is too hot — look for a missing return pad or a short, direct run.'; }
+      else if(v>51){ pill(st,'st-a','Passes — close to the line'); c.textContent='Passes, but within 2 dB of the 53 fail line. Find the extra upstream loss before it tips over.'; }
+      else if(v<35){ pill(st,'st-a','Passes — close to the line'); c.textContent='Passes, but within 2 dB of the 33 fail line. The path is running hot — often a missing pad.'; }
+      else { pill(st,'st-g','In window'); c.textContent='Healthy — the modem is talking at a comfortable volume, with room before either fail line.'; } }
+    var of=makeMeter($('w-of-m'),{min:-40,max:15,signed:true,zones:[[-40,-15,'zr'],[-15,-12,'za'],[-12,15,'zg']],ticks:[-40,-30,-15,0,15]});
+    var om=makeMeter($('w-om-m'),{min:20,max:50,zones:[[20,33,'zr'],[33,36,'za'],[36,50,'zg']],ticks:[20,33,40,50]});
+    function ofR(){ var v=+$('w-of').value; $('w-of-v').textContent=fmt(v)+' dBmV'; of.set(v);
+      var st=$('w-of-st'), c=$('w-of-c');
+      if(v<-15){ pill(st,'st-r','Fails PHT — slice too low'); c.textContent='Below −15 dBmV the PHT fails that slice. When the top slices of OFDM 2 fail together, it\'s almost always a high-end roll-off — water, a bad fitting or an under-rated part.'; }
+      else if(v<-12){ pill(st,'st-a','Passes — close to the line'); c.textContent='Passes, but within 3 dB of the −15 fail line. If it\'s the top of OFDM 2 sliding down, the roll-off is already starting.'; }
+      else { pill(st,'st-g','In window'); c.textContent='Healthy slice level.'; } }
+    function omR(){ var v=+$('w-om').value; $('w-om-v').textContent=v.toFixed(1)+' dB'; om.set(v);
+      var st=$('w-om-st'), c=$('w-om-c');
+      if(v<33){ pill(st,'st-r','Fails PHT — MER too low'); c.textContent='Mean MER under 33 dB fails the whole block. Dead slices at the top of the band drag the mean down, and so does ingress landing in the block.'; }
+      else if(v<36){ pill(st,'st-a','Passes — close to the line'); c.textContent='Passes, but within 3 dB of the 33 fail line — not much room for noise.'; }
+      else { pill(st,'st-g','In window'); c.textContent='Clean block — plenty of room above 33.'; } }
+    $('w-rx').addEventListener('input',rxR); $('w-tx').addEventListener('input',txR); $('w-of').addEventListener('input',ofR); $('w-om').addEventListener('input',omR); rxR(); txR(); ofR(); omR();
+  })();
+
+  /* ================= 5. Scan / tilt ================= */
+  (function(){
+    var tsvg=$('sc-tilt');
+    function tilt(){ var ft=+$('sc-len').value, data=FREQS.map(function(f){ return {f:f,level:lvl(f,ft,16),mer:null}; });
+      draw(tsvg,data,{dots:false});
+      var lo=lossPer100(100)*ft/100, hi=lossPer100(1000)*ft/100;
+      $('sc-lenv').textContent=ft+' ft'; $('sc-lo').textContent=lo.toFixed(1)+' dB'; $('sc-hi').textContent=hi.toFixed(1)+' dB'; $('sc-tl').textContent=(hi-lo).toFixed(1)+' dB';
+      $('sc-take').innerHTML='Even at <span class="k">'+ft+' ft</span>, the top end sits only <span class="k">'+(hi-lo).toFixed(1)+' dB</span> below the bottom — a gentle ramp. Anything much steeper than this isn\'t cable length.'; }
+    $('sc-len').addEventListener('input',tilt); tilt();
+    (function(){ var R=[[813,3.4],[819,4.1],[825,4.4],[831,4.2],[837,3.5],[843,3.7],[849,3.6],[855,3.2],[861,2.9],[867,2.9],[873,2.6],[879,1.9],[885,1.8],[891,1.4],[897,0.7],[903,0],[909,-1],[915,-1.9],[921,-3.2],[927,-4.8],[933,-6.7],[939,-8.5],[945,-11.2],[951,-14.7],[957,-20.9],[963,-23.5],[969,-30.2],[975,-34.4],[981,-36.5],[987,-36.7],[993,-36.6],[999,-36.4]];
+      var svg=$('sc-real'), w=760, h=270, l=46, r=16, t=28, b=34, F0=806, F1=1006, Y0=-40, Y1=10, sel=23;
+      function X(f){ return l+(f-F0)/(F1-F0)*(w-l-r); } function Y(v){ return h-b-(v-Y0)/(Y1-Y0)*(h-t-b); }
+      function paint(){ svg.innerHTML='';
+        for(var v=Y0; v<=Y1; v+=10){ svg.appendChild(el('line',{x1:l,y1:Y(v),x2:w-r,y2:Y(v),stroke:'var(--line)','stroke-width':v===0?1.3:0.7,opacity:v===0?0.9:0.5})); svg.appendChild(txt(l-7,Y(v)+3,v,'end','var(--mut)',11)); }
+        for(var f=820; f<=1000; f+=30) svg.appendChild(txt(X(f),h-b+16,f,'middle','var(--mut)',11));
+        svg.appendChild(txt(6,13,'dBmV','start','var(--mut)',10)); svg.appendChild(txt(w/2,h-4,'Frequency (MHz)','middle','var(--mut)',11));
+        var bw=(w-l-r)/R.length*0.72;
+        R.forEach(function(d,i){ var fail=d[1]<-15, y=Y(d[1]), y0=Y(Y0);
+          var rc=el('rect',{x:X(d[0])-bw/2,y:Math.min(y,y0),width:bw,height:Math.max(1,y0-y),rx:1,fill:fail?'var(--bad)':'var(--bar)',opacity:i===sel?1:0.82,stroke:i===sel?'#fff':'none','stroke-width':1.5,style:'cursor:pointer'});
+          rc.addEventListener('click',function(){ sel=i; paint(); }); svg.appendChild(rc); });
+        svg.appendChild(el('line',{x1:l,y1:Y(-15),x2:w-r,y2:Y(-15),stroke:'var(--bad)','stroke-width':1.6,'stroke-dasharray':'6 4'}));
+        svg.appendChild(txt(w-r-6,Y(-15)-7,'PHT fail line: −15 dBmV','end','#ff8a8e',11.5));
+        var d=R[sel]; $('sc-rf').innerHTML=d[0]+' MHz: '+fmt(d[1])+' <span style="font-size:13px;color:'+(d[1]<-15?'#ff8a8e':'var(--acc)')+'">'+(d[1]<-15?'FAIL':'pass')+'</span>'; }
+      paint(); })();
+    var csvg=$('sc-cmp'), Hd=SIG.healthy(), Fd=SIG.fault(), cur='h';
+    draw(csvg,Hd);
+    function cos(show){ document.querySelectorAll('#sc-co .co').forEach(function(c,i){ setTimeout(function(){ c.classList.toggle('show',show); }, show&&!reduce?250+i*180:0); }); $('sc-ft').style.display=show?'block':'none'; }
+    $('sc-h').addEventListener('click',function(){ if(cur==='h') return; cur='h'; this.classList.add('on'); $('sc-f').classList.remove('on'); animate(csvg,Fd,Hd); cos(false); });
+    $('sc-f').addEventListener('click',function(){ if(cur==='f') return; cur='f'; this.classList.add('on'); $('sc-h').classList.remove('on'); animate(csvg,Hd,Fd); cos(true); });
+  })();
+
+  /* ================= 6. Impairments ================= */
+  (function(){
+    var C={
+      healthy:{n:'Normal',t:'Normal — your baseline',band:null,
+        see:'A gentle downhill ramp in the bars and a smooth MER line all the way across.',
+        why:'Nothing. This is what a good drop looks like.',
+        fix:'Nothing to fix. Know this shape cold — it makes every bad one jump out.'},
+      tilt:{n:'Excessive tilt',t:'Excessive tilt — a steep but smooth slide',band:null,
+        see:'Bars slide downhill much harder than normal, but still smoothly — no cliff. MER sags at the top.',
+        why:'A long or undersized run, old degraded cable, RG59 where RG6 belongs, or too many splits on a long drop.',
+        fix:'Shorten or replace the run, use RG6 (RG11 for long runs), cut unnecessary splits, and amplify only where the run truly needs it.'},
+      fault:{n:'Suck-out / roll-off',t:'Suck-out / roll-off — flat, then a cliff',band:[850,1010,'var(--bad)'],
+        see:'Normal across most of the band, then the top falls off a wall into the noise floor. The MER line quits early.',
+        why:'Water in the cable or a fitting, a corroded or loose connector, a kinked or crushed cable, or a part not rated for the full band (an old 860 MHz splitter).',
+        fix:'Re-make the fittings, swap the ground block and splitter, check the drop for water or damage, then re-scan from the tap inward.'},
+      ripple:{n:'Standing waves',t:'Standing waves — a repeating ripple',band:null,
+        see:'The bars wave up and down in a regular, repeating pattern across the band.',
+        why:'Signal bouncing back off an impedance mismatch — a loose or bad fitting, an unterminated splitter port, a kinked cable or a damaged part.',
+        fix:'Tighten or replace fittings, terminate every unused port, replace kinked cable. Tip: tighter ripples mean the reflection is farther away; wide ripples mean it\'s close.'},
+      ingress:{n:'Ingress',t:'Ingress — the levels look fine, the MER doesn\'t',band:[560,760,'var(--warn)'],
+        see:'Bars look normal, but the MER line dips in one region of the band — outside signal is landing on top of yours.',
+        why:'Off-air signal leaking in through a loose fitting, cracked shield, cheap cable or open port. Cell/LTE around 600–800 MHz is a common culprit.',
+        fix:'Tighten and replace fittings, terminate open ports, swap cheap or damaged cable, and check connections at the TVs and devices.'}
+    };
+    var order=['healthy','tilt','fault','ripple','ingress'], svg=$('imp-chart'), cur='healthy', data=SIG.healthy(), wrap=$('imp-btns');
+    order.forEach(function(k){ var b=document.createElement('button'); b.textContent=C[k].n; b.setAttribute('data-imp',k); if(k===cur) b.className='on';
+      b.addEventListener('click',function(){ show(k); }); wrap.appendChild(b); });
+    function info(k){ var c=C[k]; $('imp-t').textContent=c.t; $('imp-see').textContent=c.see; $('imp-why').textContent=c.why; $('imp-fix').textContent=c.fix; }
+    function show(k){ if(k===cur) return; var to=SIG[k](); animate(svg,data,to,{band:C[k].band}); data=to; cur=k; info(k);
+      wrap.querySelectorAll('button').forEach(function(b){ b.classList.toggle('on',b.getAttribute('data-imp')===k); }); }
+    draw(svg,data); info(cur);
+  })();
+
+  /* ================= 7. Localize ================= */
+  (function(){
+    var svg=$('loc-chart'), cur='tap', data=SIG.tap();
+    var V={
+      tap:'<span class="k">At the tap:</span> strong, gentle tilt, MER line all the way across. The signal leaving the plant is good — so whatever is wrong is downstream of here, on your side.',
+      gb:'<span class="k">At the ground block:</span> the top end has rolled off hard. It was clean at the tap and bad here, so the fault is in the <span class="k">drop between them</span> — the fittings, the ground block, or the cable. <b style="color:var(--bad)">That\'s your work, not an RTM.</b>',
+      modem:'<span class="k">At the modem:</span> worse again — inside wiring and splitters pile more loss on top. Fix the drop first, then re-check inside; don\'t chase the inside wiring while the drop is still bad.'
+    };
+    function go(k){ if(k===cur) return; var to=SIG[k](); animate(svg,data,to); data=to; cur=k; $('loc-v').innerHTML=V[k];
+      document.querySelectorAll('[data-pt]').forEach(function(b){ b.classList.toggle('on',b.getAttribute('data-pt')===k); }); }
+    document.querySelectorAll('[data-pt]').forEach(function(b){ b.addEventListener('click',function(){ go(this.getAttribute('data-pt')); }); });
+    draw(svg,data); $('loc-v').innerHTML=V.tap;
+    var items=document.querySelectorAll('#loc-check li');
+    function cv(){ var d=document.querySelectorAll('#loc-check li.done').length, n=items.length, v=$('loc-cv');
+      if(d===n) v.innerHTML='<b style="color:var(--acc)">All done and still bad?</b> <span class="k">That\'s a real RTM</span> — attach the tap and ground-block scans.';
+      else v.innerHTML='<span class="k">'+d+' of '+n+'</span> done. Finish the list before calling it plant.'; }
+    items.forEach(function(li){ li.addEventListener('click',function(){ li.classList.toggle('done'); li.querySelector('.bx').textContent=li.classList.contains('done')?'✓':''; cv(); }); });
+    cv();
+  })();
+
+  /* ================= Glossary ================= */
+  (function(){
+    var CAT={levels:"Levels & units",quality:"Signal quality",spectrum:"Spectrum & DOCSIS",plant:"Plant & hardware",faults:"Impairments",modem:"Modem & errors",field:"Field & metrics"};
+    var G=[
+      {t:"dB",a:"decibel",c:"levels",m:"decibel",d:"A ratio, not an amount — how much stronger or weaker one signal is than another. Every 3 dB doubles or halves the power; every 10 dB is ten times.",tip:"Losses and gains in dB just add and subtract — no multiplying."},
+      {t:"dBmV",a:"decibel-millivolt",c:"levels",m:"decibel",d:"An actual signal level, measured against 1 millivolt (0 dBmV = 1 mV). It's the unit your meter reads RX and TX in.",tip:"Negative dBmV is fine — it just means less than 1 mV."},
+      {t:"Attenuation",a:"loss",c:"levels",m:"decibel",d:"Signal lost along the way — through cable, splitters, fittings and ground blocks. Coax loses more at high frequencies than low.",tip:"Every part between the tap and the modem has a loss. Add them up."},
+      {t:"Gain",a:"",c:"levels",m:"decibel",d:"Signal added by an amplifier. The opposite of loss.",tip:"An amp can hide a bad drop instead of fixing it — find the loss first."},
+      {t:"Tilt",a:"slope",c:"levels",m:"scan",d:"The natural downhill slope across a scan. High channels sit a little lower than low ones because cable loses more at high frequencies. A gentle, smooth slope is normal.",tip:"Loss tilts; faults cliff. A smooth ramp is fine — a sudden drop is not."},
+      {t:"RX",a:"downstream power, receive level",c:"levels",m:"windows",d:"The power of each downstream channel arriving at the modem. The PHT fails any SC-QAM channel at ±12 dBmV — aim near 0 to keep room on both sides.",tip:"Too hot fails just like too low — both cause errors."},
+      {t:"TX",a:"upstream power, transmit level",c:"levels",m:"windows",d:"How loud the modem has to transmit for the headend to hear it. The PHT fails TX under 33 dBmV or at 53 and up.",tip:"High TX means the modem is shouting through loss in the upstream path."},
+      {t:"Window",a:"in spec, in range",c:"levels",m:"windows",d:"The passing range for a level or reading. In window means it passes — ideally near the middle, with room on both sides.",tip:""},
+      {t:"PHT",a:"",c:"field",m:"windows",d:"The test run at the end of a job that grades the modem's levels and signal pass/fail. SC-QAM RX fails at ±12 dBmV; OFDM slices fail below −15 dBmV; OFDM mean MER fails under 33 dB; TX fails under 33 or at 53 and up.",tip:"Passing by a hair isn't a fix — aim for the middle so it still passes next week."},
+      {t:"MER",a:"modulation error ratio, mean MER",c:"quality",m:"quality",d:"How clean the signal is — how close each received symbol lands to where it should. Higher is better. On the PHT, an OFDM block fails if its mean MER is under 33 dB.",tip:"Level is how loud; MER is how clear. A strong signal can still have bad MER."},
+      {t:"MER 2nd percentile",a:"MER low 2nd percentile",c:"quality",m:"windows",d:"The MER of the worst 2% of an OFDM block's subcarriers. It catches a narrow bad spot that a healthy-looking mean can hide.",tip:"Good mean, bad 2nd percentile? Look for a narrow notch or ingress inside the block."},
+      {t:"SNR",a:"signal-to-noise ratio",c:"quality",m:"quality",d:"How far the signal sits above the noise. A close cousin of MER — many modems and meters label downstream MER as SNR.",tip:""},
+      {t:"Noise floor",a:"",c:"quality",m:"scan",d:"The background level of random noise on the line. A signal sinking toward the noise floor can't be read.",tip:"Channels that drop to the bottom of a scan are at or near the noise floor — essentially gone."},
+      {t:"Constellation",a:"",c:"quality",m:"quality",d:"A picture of where received symbols land. Each tight dot cloud is one symbol; smeared clouds mean noise and errors.",tip:""},
+      {t:"Codeword",a:"codewords",c:"modem",m:"quality",d:"A block of data the modem receives, with extra error-correction bits attached so small errors can be repaired.",tip:""},
+      {t:"Correctables",a:"corrected codewords",c:"modem",m:"quality",d:"Codewords that arrived with errors the modem managed to fix. A few are normal; a fast-climbing count is an early warning.",tip:""},
+      {t:"Uncorrectables",a:"uncorrected codewords",c:"modem",m:"quality",d:"Codewords too damaged to repair — that data is lost. Shows up as pixelation, buffering and slow speeds.",tip:"Rising uncorrectables point at noise or a level problem — check MER and the scan."},
+      {t:"FEC",a:"forward error correction",c:"modem",m:"quality",d:"The extra bits added to each codeword that let the modem repair small errors on its own.",tip:""},
+      {t:"Ranging",a:"",c:"modem",m:"windows",d:"The ongoing back-and-forth where the CMTS tells the modem how loud to transmit and exactly when.",tip:""},
+      {t:"T3 timeout",a:"T3",c:"modem",m:"windows",d:"The modem asked the CMTS for ranging and got no answer. Usually an upstream problem — noise, ingress or TX maxed out.",tip:""},
+      {t:"T4 timeout",a:"T4",c:"modem",m:"windows",d:"The modem stopped getting its regular check-ins from the CMTS, so it resets. Often a sign of a severe upstream or level problem.",tip:""},
+      {t:"Partial service",a:"",c:"modem",m:"impairments",d:"The modem lost some of its bonded channels and is running on fewer. Usually a level or noise problem on part of the band.",tip:"It still works, just slower — easy to miss if you only check that it's online."},
+      {t:"Downstream",a:"DS, forward path",c:"spectrum",m:"rx-tx",d:"Signal traveling from the headend to the home, on the high frequencies. Read as RX.",tip:""},
+      {t:"Upstream",a:"US, return path",c:"spectrum",m:"rx-tx",d:"Signal traveling from the home back to the headend, on the low frequencies. Read as TX.",tip:""},
+      {t:"Split",a:"sub-split, mid-split, high-split, diplex",c:"spectrum",m:"rx-tx",d:"Where the plant divides upstream from downstream. Sub-split runs upstream at 5–42 MHz, mid-split at 5–85 MHz, high-split at 5–204 MHz.",tip:"Amps, splitters and filters have to match the plant's split, or they'll block part of the upstream."},
+      {t:"Channel",a:"",c:"spectrum",m:"rx-tx",d:"One slice of the spectrum carrying data. Classic downstream channels are 6 MHz wide; a modem bonds many of them together.",tip:""},
+      {t:"QAM",a:"256-QAM, quadrature amplitude modulation",c:"spectrum",m:"quality",d:"How data is packed onto a channel. 256-QAM fits 8 bits in every symbol — fast, but it needs a clean signal.",tip:""},
+      {t:"SC-QAM",a:"single-carrier QAM",c:"spectrum",m:"rx-tx",d:"The traditional DOCSIS 3.0 channel: one carrier per 6 MHz downstream channel.",tip:""},
+      {t:"OFDM",a:"OFDMA, OFDM 1, OFDM 2",c:"spectrum",m:"windows",d:"DOCSIS 3.1's wide channels, built from thousands of tiny subcarriers. On our plant: OFDM 1 is 639–807 MHz and OFDM 2 is 813–999 MHz. OFDMA is the upstream version.",tip:"The PHT checks every 6 MHz slice (fails below −15 dBmV) and each block's mean MER (fails under 33 dB)."},
+      {t:"Bonding",a:"channel bonding",c:"spectrum",m:"rx-tx",d:"A modem using many channels at once to reach its speed.",tip:"Lose some bonded channels and you get partial service."},
+      {t:"DOCSIS",a:"Data Over Cable Service Interface Specification",c:"spectrum",m:"rx-tx",d:"The standard cable modems run on. 3.0 bonds SC-QAM channels; 3.1 adds OFDM and OFDMA; 4.0 pushes the spectrum further.",tip:""},
+      {t:"Full-band scan",a:"spectrum scan, channel scan, full-band capture",c:"spectrum",m:"scan",d:"A picture of every channel at once: bars for level, a line for MER. The fastest way to see a fault's shape.",tip:""},
+      {t:"Headend",a:"hub",c:"plant",m:"rx-tx",d:"The facility where the signal starts and the CMTS lives.",tip:""},
+      {t:"CMTS",a:"cable modem termination system",c:"plant",m:"rx-tx",d:"The equipment at the headend or hub that every modem talks to. It controls each modem's levels and timing.",tip:""},
+      {t:"Node",a:"",c:"plant",m:"rx-tx",d:"Where fiber from the headend converts to RF for a neighborhood. Every home on the node shares the same upstream.",tip:"Noise leaking in at one house can hurt the whole node."},
+      {t:"Hardline",a:"trunk, feeder",c:"plant",m:"localize",d:"The thick, rigid coax on the poles or underground that carries signal down the street to the taps.",tip:""},
+      {t:"Tap",a:"",c:"plant",m:"localize",d:"The device on the hardline with ports that feed each home's drop. Its value (in dB) sets how much signal comes off.",tip:"Always test at the tap first — it tells you whether it's plant or drop."},
+      {t:"Drop",a:"",c:"plant",m:"localize",d:"The coax from the tap to the house — the tech's work and responsibility.",tip:""},
+      {t:"Ground block",a:"",c:"plant",m:"localize",d:"Where the drop enters the house. It bonds the cable shield to the home's electrical ground for safety — and it's another connection that can fail.",tip:"Swapping it is one of the first fixes for a high-end roll-off."},
+      {t:"Splitter",a:"2-way, 3-way, 4-way",c:"plant",m:"decibel",d:"Divides one signal into several outputs, with loss on each leg: about 3.5 dB on a 2-way and 7 dB on a 4-way. A 3-way usually has one 3.5 dB leg and two 7 dB legs.",tip:"Put the modem on the low-loss leg, and only split as much as the house needs."},
+      {t:"Attenuator",a:"pad",c:"plant",m:"windows",d:"A fitting that deliberately lowers the level by a set number of dB, to bring a hot signal back into window.",tip:"Some pads only work in one direction — check the label."},
+      {t:"Terminator",a:"75-ohm terminator, cap",c:"plant",m:"impairments",d:"A cap for unused ports. Stops signal from bouncing back and outside signal from leaking in.",tip:"Every open port is a door for ingress."},
+      {t:"Fitting",a:"F-connector, compression fitting, connector",c:"plant",m:"localize",d:"The connector on the end of the coax. Bad prep, loose or corroded fittings cause most RF problems.",tip:"Re-make the fittings before you blame anything else."},
+      {t:"RG6",a:"RG59, RG11, coax",c:"plant",m:"scan",d:"The standard drop cable. RG59 is thinner with more loss and doesn't belong on modern service; RG11 is thicker with less loss, for long runs.",tip:""},
+      {t:"Jumper",a:"",c:"plant",m:"localize",d:"A short coax cable with fittings on both ends.",tip:"Test off the tap with a known-good jumper so you're not measuring a bad one."},
+      {t:"Drop amp",a:"house amp, amplifier",c:"plant",m:"decibel",d:"Adds gain to make up for loss inside the house. It needs power, has to match the plant's split, and can hide a bad drop.",tip:""},
+      {t:"Impedance",a:"75 ohm",c:"faults",m:"impairments",d:"Coax systems are built for 75 ohms everywhere. Any spot that breaks that — a bad fitting, a kink, an open port — bounces signal back.",tip:""},
+      {t:"Standing waves",a:"micro-reflections, ripple",c:"faults",m:"impairments",d:"Signal bouncing off an impedance mismatch and mixing with itself, so levels ripple up and down across the scan.",tip:"Tight ripples mean the reflection is farther away; wide ripples mean it's close."},
+      {t:"Suck-out",a:"roll-off",c:"faults",m:"impairments",d:"Levels look normal, then fall off a cliff at the high end. A classic sign of water, a bad fitting, damaged cable or an under-rated part.",tip:""},
+      {t:"Ingress",a:"",c:"faults",m:"impairments",d:"Outside signal leaking into the cable through a weak spot and landing on top of ours. Shows up as an MER dip or upstream noise.",tip:"Cell/LTE around 600–800 MHz is a common source."},
+      {t:"Egress",a:"leakage, CLI",c:"faults",m:"impairments",d:"Our signal leaking out of the cable. The same weak spots that let ingress in let egress out — and leakage is regulated by the FCC.",tip:""},
+      {t:"FTR",a:"first time right",c:"field",m:"localize",d:"A job that doesn't need a second visit for the same problem within the follow-up window.",tip:"Reading the scan right the first time is how you protect it."},
+      {t:"Repeat",a:"callback, repeat visit",c:"field",m:"localize",d:"The customer needed another visit soon after your job.",tip:""},
+      {t:"RTM",a:"maintenance referral",c:"field",m:"localize",d:"Sends a problem to the maintenance (plant) team instead of fixing it on the drop.",tip:"Open one with proof: the fault shows up right at the tap port, even with new fittings and a known-good jumper."}
+    ];
+    G.sort(function(x,y){ return x.t.toLowerCase()<y.t.toLowerCase()?-1:1; });
+    var secs=[].slice.call(document.querySelectorAll('section.mod')), modName={};
+    secs.forEach(function(s,i){ var id=s.id.slice(2); modName[id]=(i&&id!=='glossary'?'Module '+i+': ':'')+s.getAttribute('data-title'); });
+    var cat='all', q='', quiz=false, list=$('g-list'), cats=$('g-cats'), order=G.slice();
+    function esc(s){ return String(s).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+    function hl(s){ s=esc(s); if(!q) return s; var re=new RegExp('('+esc(q).replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','ig'); return s.replace(re,'<mark>$1</mark>'); }
+    function match(g){ if(cat!=='all' && g.c!==cat) return false; if(!q) return true; var s=q.toLowerCase();
+      return (g.t+' '+g.a+' '+g.d+' '+g.tip).toLowerCase().indexOf(s)>=0; }
+    function chips(){ cats.innerHTML='';
+      [['all','All']].concat(Object.keys(CAT).map(function(k){ return [k,CAT[k]]; })).forEach(function(p){
+        var n=p[0]==='all'?G.length:G.filter(function(g){ return g.c===p[0]; }).length;
+        var b=document.createElement('button'); b.innerHTML=esc(p[1])+'<b>'+n+'</b>'; if(p[0]===cat) b.className='on';
+        b.addEventListener('click',function(){ cat=p[0]; chips(); render(); }); cats.appendChild(b); }); }
+    function render(){
+      var rows=order.filter(match);
+      list.innerHTML=rows.map(function(g){
+        return '<div class="gi"><div class="hd"><div><h3>'+hl(g.t)+'</h3>'+(g.a?'<div class="al">also: '+hl(g.a)+'</div>':'')+'</div><span class="ct">'+esc(CAT[g.c])+'</span></div>'+
+          '<p class="gd">'+hl(g.d)+'</p>'+(g.tip?'<p class="tip"><b>In the field:</b> '+hl(g.tip)+'</p>':'')+
+          '<span class="hint">Tap to reveal</span>'+
+          (g.m&&modName[g.m]?'<button class="go" data-go="'+g.m+'">→ '+esc(modName[g.m])+'</button>':'')+'</div>';
+      }).join('');
+      $('g-n').textContent=rows.length+(rows.length===1?' term':' terms');
+      $('g-empty').style.display=rows.length?'none':'block';
+    }
+    list.addEventListener('click',function(e){
+      var go=e.target.closest('[data-go]'); if(go){ location.hash=go.getAttribute('data-go'); return; }
+      if(!quiz) return; var c=e.target.closest('.gi'); if(c) c.classList.toggle('rev'); });
+    $('g-q').addEventListener('input',function(){ q=this.value.trim(); render(); });
+    $('g-q').addEventListener('keydown',function(e){ if(e.key==='Escape'){ this.value=''; q=''; render(); } });
+    $('g-quiz').addEventListener('click',function(){ quiz=!quiz; list.classList.toggle('quiz',quiz); this.classList.toggle('on',quiz);
+      this.textContent=quiz?'✓ Show all definitions':'🃏 Quiz me';
+      if(quiz){ order=G.slice(); for(var i=order.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)), t=order[i]; order[i]=order[j]; order[j]=t; } }
+      else order=G.slice();
+      render(); });
+    chips(); render();
+  })();
+
+  /* ================= Script toggles ================= */
+  document.querySelectorAll('[data-script]').forEach(function(b){
+    b.addEventListener('click',function(){ var s=$(this.getAttribute('data-script')), o=s.classList.toggle('open');
+      this.textContent=o?'🎙 Hide script':'🎙 Voiceover script'; });
+  });
+
+  /* ================= Router ================= */
+  var MODS=[].slice.call(document.querySelectorAll('section.mod')).map(function(s){ return {id:s.id.replace(/^m-/,''), el:s, title:s.getAttribute('data-title')}; });
+  var nav=$('nav'), mgridEl=$('mgrid');
+  var blurbs={decibel:'dB vs dBmV, and why signal math is just adding.',
+    'rx-tx':'Two directions on one cable, split by frequency.',
+    quality:'Level vs MER — why loud isn\'t the same as clean.',
+    windows:'RX and TX windows, and what happens outside them.',
+    scan:'Tilt, the normal shape, and spotting a fault.',
+    impairments:'The five fingerprints faults leave on a scan.',
+    localize:'Test at the tap, work in — fix it or RTM.',
+    glossary:'Plain-English definitions for 50+ terms — search it or quiz yourself.'};
+  function num(m,i){ return (i && m.id!=='glossary') ? i : 0; }
+  function label(i){ var m=MODS[i], n=num(m,i); return (n?n+'. ':'')+(m.id==='glossary'?'📖 ':'')+m.title; }
+  MODS.forEach(function(m,i){
+    var a=document.createElement('a'); a.href='#'+m.id; a.innerHTML=(num(m,i)?'<span>'+i+'</span>':'')+(m.id==='glossary'?'📖 ':'')+m.title; a.setAttribute('data-id',m.id); nav.appendChild(a);
+    if(i){ var b=document.createElement('button'); b.className='mcard';
+      b.innerHTML='<span class="n">'+(m.id==='glossary'?'REFERENCE':'MODULE '+i)+'</span><span class="t">'+(m.id==='glossary'?'📖 ':'')+m.title+'</span><span class="d">'+(blurbs[m.id]||'')+'</span>';
+      b.addEventListener('click',function(){ location.hash=m.id; }); mgridEl.appendChild(b); }
+  });
+  function show(){
+    var id=(location.hash||'').replace('#',''); var idx=MODS.findIndex(function(m){ return m.id===id; }); if(idx<0) idx=0;
+    MODS.forEach(function(m,i){ m.el.classList.toggle('on',i===idx); });
+    nav.querySelectorAll('a').forEach(function(a){ var on=a.getAttribute('data-id')===MODS[idx].id; a.classList.toggle('on',on); if(on && a.scrollIntoView) a.scrollIntoView({block:'nearest',inline:'center'}); });
+    var pv=$('prev'), nx=$('next');
+    pv.style.visibility=idx>0?'visible':'hidden'; nx.style.visibility=idx<MODS.length-1?'visible':'hidden';
+    pv.textContent= idx>0 ? '← '+label(idx-1) : '';
+    nx.textContent= idx<MODS.length-1 ? label(idx+1)+' →' : '';
+    pv.onclick=function(){ location.hash=MODS[idx-1].id; }; nx.onclick=function(){ location.hash=MODS[idx+1].id; };
+    window.scrollTo(0,0);
+  }
+  window.addEventListener('hashchange',show); show();
+  try { if (/jim\.html/.test(document.referrer)) $('backsc').href='jim.html'; } catch(e){}
+})();
+</script>
+</body>
+</html>
