@@ -105,7 +105,11 @@ body { margin: 0; background: var(--color-bg); color: var(--color-fg); font-fami
     new MutationObserver((recs) => {
       if (recs.some((r) => r.oldValue !== null && !r.target.hasAttribute('hidden') && r.target.querySelector('[data-draw]'))) runAll();
     }).observe(document.getElementById('dash-root'), { attributes: true, attributeFilter: ['hidden'], attributeOldValue: true, subtree: true });
-    let t; window.addEventListener('resize', () => { clearTimeout(t); t = setTimeout(runAll, 150); });
+    let t, lastInnerW = window.innerWidth; window.addEventListener('resize', () => {
+      const w = window.innerWidth, widthChanged = Math.abs(w - lastInnerW) > 2; lastInnerW = w;
+      const ae = document.activeElement, typing = ae && (ae.tagName === 'INPUT' || ae.tagName === 'TEXTAREA' || ae.isContentEditable);
+      if (typing && !widthChanged) return; /* mobile keyboard / URL-bar: a height-only resize shouldn't rebuild and wipe a focused field (Dec 7) */
+      clearTimeout(t); t = setTimeout(runAll, 150); });
     window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', runAll);
   });
 })();
@@ -3192,13 +3196,13 @@ html[lang="es"] .sc-l-es, html[lang="ht"] .sc-l-ht { display: inline; }
   const repLockBox = (el) => {
     if (!repLockData()) return;
     const box = fbEl('div', 'sc-rep-lock');
-    if (SC.repAcct) { box.appendChild(fbEl('span', 'ok', '🔓 Account numbers shown')); const h = fbEl('button', 'lk', 'Hide account numbers'); h.type = 'button'; h.onclick = () => { SC.repAcct = null; repRefresh(); }; box.appendChild(h); el.appendChild(box); return; }
-    const open = fbEl('button', 'lk', '🔒 Show account numbers'); open.type = 'button'; box.appendChild(open);
-    open.onclick = () => { box.replaceChildren(); const f = fbEl('form'); const inp = fbEl('input'); inp.type = 'password'; inp.autocomplete = 'off'; inp.placeholder = 'Passcode'; inp.setAttribute('aria-label', 'Passcode'); inp.className = 'dash-select';
-      const go = fbEl('button', 'lk', 'Unlock'); go.type = 'submit'; const msg = fbEl('span', 'msg'); msg.setAttribute('aria-live', 'polite');
-      f.onsubmit = async (e) => { e.preventDefault(); msg.textContent = 'Checking…'; const ok = await repUnlock(inp.value); inp.value = ''; if (ok) repRefresh(); else { msg.textContent = 'Wrong passcode'; inp.focus(); } };
-      f.append(inp, go, msg); box.appendChild(f); inp.focus(); };
-    el.appendChild(box); };
+    if (SC.repAcct) { box.appendChild(fbEl('span', 'ok', '🔓 Account numbers shown')); const h = fbEl('button', 'lk', 'Hide account numbers'); h.type = 'button'; h.onclick = () => { SC.repAcct = null; SC.repAsk = false; SC.repAskVal = ''; repRefresh(); }; box.appendChild(h); el.appendChild(box); return; }
+    /* "Asking" is kept in state (SC.repAsk) so a redraw — e.g. the mobile keyboard firing a resize — re-renders the passcode field (value preserved) instead of wiping it back to the button (Dec 7). */
+    if (!SC.repAsk) { const open = fbEl('button', 'lk', '🔒 Show account numbers'); open.type = 'button'; open.onclick = () => { SC.repAsk = true; SC.repAskVal = ''; repRefresh(); requestAnimationFrame(() => { const i = [...document.querySelectorAll('.sc-rep-lock input')].find((x) => x.offsetParent !== null); if (i) i.focus(); }); }; box.appendChild(open); el.appendChild(box); return; }
+    const f = fbEl('form'); const inp = fbEl('input'); inp.type = 'password'; inp.autocomplete = 'off'; inp.placeholder = 'Passcode'; inp.setAttribute('aria-label', 'Passcode'); inp.className = 'dash-select'; inp.value = SC.repAskVal || ''; inp.oninput = () => { SC.repAskVal = inp.value; };
+    const go = fbEl('button', 'lk', 'Unlock'); go.type = 'submit'; const cancel = fbEl('button', 'lk', 'Cancel'); cancel.type = 'button'; cancel.onclick = () => { SC.repAsk = false; SC.repAskVal = ''; repRefresh(); }; const msg = fbEl('span', 'msg'); msg.setAttribute('aria-live', 'polite');
+    f.onsubmit = async (e) => { e.preventDefault(); msg.textContent = 'Checking…'; const ok = await repUnlock(inp.value); if (ok) { SC.repAsk = false; SC.repAskVal = ''; repRefresh(); } else { SC.repAskVal = ''; inp.value = ''; msg.textContent = 'Wrong passcode'; inp.focus(); } };
+    f.append(inp, go, cancel, msg); box.appendChild(f); el.appendChild(box); };
   /* Pop-up with every repeat on one account, oldest first, linking each repeat visit to our tech's job when it is one (Dillon, Nov 10). */
   const repChain = (acct, opener) => {
     const all = repAll().filter((r) => repAcctOf(r) === acct).sort((a, b) => a.d1 < b.d1 ? -1 : a.d1 > b.d1 ? 1 : a.d2 < b.d2 ? -1 : a.d2 > b.d2 ? 1 : 0); if (!all.length) return;
