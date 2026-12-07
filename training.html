@@ -106,10 +106,90 @@ button.on{background:color-mix(in srgb,var(--acc) 16%,var(--panel2));border-colo
   <div class="mgrid" id="mgrid"></div>
   <div class="card">
     <h3>How to use it</h3>
-    <p style="margin:0">First time through, go in order — each module builds on the last. Every module has a <span class="k">🎙 voiceover script</span> you can read over a screen recording. Hit a term you don't know? The <a href="#glossary">📖 Glossary</a> has it.</p>
+    <p style="margin:0">First time through, start with <a href="#basics">🧭 The big picture</a>, then go in order — each module builds on the last. Every module has a <span class="k">🎙 voiceover script</span> you can read over a screen recording. Hit a term you don't know? The <a href="#glossary">📖 Glossary</a> has it.</p>
     <button class="scriptbtn" data-script="s-start">🎙 Voiceover script</button>
-    <div class="script" id="s-start"><span class="lbl">Start here · ~0:20</span><p>This is your RF library — seven short modules. Everything on these pages moves, so play with it. Go in order the first time. The goal is simple: see the problem on the meter before you leave, and stop coming back to the same house.</p></div>
+    <div class="script" id="s-start"><span class="lbl">Start here · ~0:20</span><p>This is your RF library. Start with the big picture — how the signal gets from the headend to the house — then seven short modules. Everything on these pages moves, so play with it. Go in order the first time. The goal is simple: see the problem on the meter before you leave, and stop coming back to the same house.</p></div>
   </div>
+</section>
+
+<!-- ===================== THE BIG PICTURE ===================== -->
+<section class="mod" id="m-basics" data-title="The big picture">
+  <style>
+    .stops{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:4px 0 12px}
+    .stops button{font-size:13px;padding:7px 10px;display:flex;align-items:center;gap:6px}
+    .stops button .ic{font-size:16px;line-height:1}
+    .stops .sep{color:var(--mut);font-size:12px}
+    .stops button.own-plant{border-left:3px solid var(--dot)}
+    .stops button.own-you{border-left:3px solid var(--acc)}
+    .stops button.own-line{border-left:3px solid var(--warn)}
+    .stopcard{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start;padding:14px;border-radius:10px;background:var(--panel2);border:1px solid var(--line);margin-bottom:12px;min-height:118px}
+    .stopcard .big{font-size:40px;line-height:1}
+    .stopcard h3{margin:0 0 4px}
+    .stopcard p{margin:0;color:var(--ink);font-size:14.5px}
+    .own{display:inline-block;font-size:11px;letter-spacing:.05em;text-transform:uppercase;border-radius:999px;padding:2px 9px;margin-left:8px;vertical-align:middle}
+    .own.plant{color:var(--dot);border:1px solid color-mix(in srgb,var(--dot) 50%,var(--line))}
+    .own.you{color:var(--acc);border:1px solid color-mix(in srgb,var(--acc) 50%,var(--line))}
+    .own.line{color:var(--warn);border:1px solid color-mix(in srgb,var(--warn) 50%,var(--line))}
+    .stepbar{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+    .dialstrip{position:relative;height:56px;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:var(--panel2);margin:6px 0 4px}
+    .dialstrip .bd{position:absolute;top:0;bottom:0;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;color:#0d2a30;text-align:center;line-height:1.15;overflow:hidden}
+    .dialstrip .nd{position:absolute;top:-2px;bottom:-2px;width:3px;margin-left:-1.5px;background:#fff;box-shadow:0 0 0 3px color-mix(in srgb,#000 35%,transparent);transition:left .12s}
+    .dialticks{position:relative;height:16px;font-size:11px;color:var(--mut)} .dialticks span{position:absolute;transform:translateX(-50%)}
+    .dialinfo{padding:12px 14px;border-radius:10px;background:var(--panel2);border:1px solid var(--line);color:var(--ink);font-size:14.5px;min-height:70px;margin-top:8px}
+    .dialinfo b{font-size:16px}
+    #bp-node.leak .nodebox{fill:color-mix(in srgb,var(--warn) 55%,var(--panel2));stroke:var(--warn)}
+    #bp-node .wire{stroke:var(--dot);stroke-width:2;fill:none;opacity:.55}
+    #bp-node.leak .wire{stroke:var(--warn);opacity:.9;stroke-dasharray:6 6;animation:upflow 0.9s linear infinite}
+    #bp-node.leak .wire.src{stroke:var(--bad);stroke-width:3.5}
+    @keyframes upflow{to{stroke-dashoffset:-24}}
+    #bp-node .warn{opacity:0;transition:opacity .4s}
+    #bp-node.leak .warn{opacity:1}
+    #bp-node .leakmark{opacity:0;transition:opacity .3s} #bp-node.leak .leakmark{opacity:1}
+  </style>
+  <div class="mhead"><span class="tag">Before you start · ~5 minutes</span><h2>🧭 The big picture: how cable works</h2>
+  <p>Everything in this course makes more sense once you can picture the whole trip the signal takes. Here's the short version, then we'll walk it.</p></div>
+  <div class="card">
+    <h3>The one-paragraph version</h3>
+    <p style="margin:0;color:var(--ink)">A cable system is <span class="k">one shared wire carrying hundreds of signals at once</span>, each on its own frequency — like every radio station sharing the same air. The <span class="k">headend</span> sends everything out over fiber to a <span class="k">node</span> in each neighborhood, which turns it into RF on coax. Amplifiers keep it strong down the street, a <span class="k">tap</span> peels off a piece for each house, and the <span class="k">modem</span> picks out the channels it needs. At the same time, the modem <span class="k">talks back</span> on a separate, lower set of frequencies on the very same wire.</p>
+  </div>
+
+  <div class="card">
+    <h3>Follow the signal</h3>
+    <p>Tap a stop, or step through with Next. The colored edge shows who owns each piece: <span style="color:var(--dot)">plant</span> (maintenance), <span style="color:var(--warn)">the hand-off</span>, or <span style="color:var(--acc)">you</span>.</p>
+    <div class="stops" id="bp-stops"></div>
+    <div class="stopcard"><div class="big" id="bp-ic"></div><div><h3 id="bp-t"></h3><p id="bp-d"></p></div></div>
+    <div class="svgwrap"><svg id="bp-level" viewBox="0 0 760 250"></svg></div>
+    <p style="font-size:12px;margin:8px 0 0">Signal level along the way (illustrative). Cable and splits pull it down; amplifiers push it back up. By the time it reaches the modem it should land in the PHT window (shaded).</p>
+    <div class="stepbar"><button id="bp-prev">← Back</button><button id="bp-next">Next stop →</button><button id="bp-play">▶ Play the whole trip</button></div>
+  </div>
+
+  <div class="card">
+    <h3>One wire, many channels</h3>
+    <p>Think of the cable like a radio dial: every service lives at its own frequency, all on the same copper. Slide the dial and see what lives where.</p>
+    <div class="ctl"><label for="bp-f">Frequency</label><input type="range" id="bp-f" min="5" max="1000" step="1" value="300"><output id="bp-fv"></output></div>
+    <div class="dialstrip" id="bp-strip"></div>
+    <div class="dialticks" id="bp-dt"></div>
+    <div class="dialinfo" id="bp-di"></div>
+  </div>
+
+  <div class="card">
+    <h3>The upstream is shared — so your work affects the neighborhood</h3>
+    <p>Downstream, every home gets its own copy of the signal. But upstream, <span class="k">every modem on the node funnels into one shared return path</span>. Noise that leaks in at one house rides up to the node and lands on everyone's upstream.</p>
+    <div class="svgwrap" style="max-width:620px;margin:0 auto"><svg id="bp-node" viewBox="0 0 620 250"></svg></div>
+    <div class="stepbar" style="justify-content:center"><button id="bp-leak">💧 Add a leaky fitting at one house</button></div>
+    <div class="take bad" id="bp-leaktxt" style="display:none">One loose fitting or open port lets outside noise in. It rides <span class="k">up</span> to the node, and now <span class="k">every modem on that node</span> has to talk over it — slow speeds and dropouts for houses you never touched. That's why a clean drop matters beyond the one customer.</div>
+  </div>
+
+  <div class="card">
+    <h3>Where you fit</h3>
+    <div class="two">
+      <div class="box"><h3 style="color:var(--dot)">Plant — headend to the tap</h3><p>Fiber, nodes, amplifiers, hardline, taps. Maintenance owns it. If the signal is already bad <span class="k">at the tap port</span>, it's theirs.</p></div>
+      <div class="box"><h3 style="color:var(--acc)">Yours — tap port to the modem</h3><p>Drop, fittings, ground block, splitters, inside wiring, modem. Almost every problem this course teaches you to find lives here.</p></div>
+    </div>
+    <div class="take">The rest of the course in one line: <span class="k">get the right level, keep it clean, and prove where a problem starts.</span></div>
+  </div>
+  <button class="scriptbtn" data-script="s-basics">🎙 Voiceover script</button>
+  <div class="script" id="s-basics"><span class="lbl">The big picture · ~1:30</span><p>Before we touch a meter, picture the whole trip. Cable is one wire carrying hundreds of signals at once, each on its own frequency — like radio stations sharing the air. The headend sends it all over fiber to a node in your neighborhood, where it turns into RF on coax. Amps keep it strong down the street, the tap peels off a piece for the house, and from the tap port in, it's yours: the drop, the ground block, the splitters, the modem. Every foot of cable and every split costs signal, so the goal is to land the modem in the window. And the modem talks back on the low frequencies of the same wire — into an upstream every house on the node shares. One leaky fitting can slow down the whole neighborhood. Get the level right, keep it clean, and prove where a problem starts. That's the course.</p></div>
 </section>
 
 <!-- ===================== 1. DECIBEL ===================== -->
@@ -535,6 +615,102 @@ button.on{background:color-mix(in srgb,var(--acc) 16%,var(--panel2));border-colo
   }
   function pill(node,cls,text){ node.className='pill '+cls; node.textContent=text; }
 
+  /* ================= The big picture ================= */
+  (function(){
+    var STOPS=[
+      {ic:'🏢',t:'Headend / hub',o:'plant',d:'Where it all starts. TV, internet and phone are gathered here, and the CMTS — the box every modem talks to — lives here.'},
+      {ic:'💡',t:'Fiber',o:'plant',d:'The signal travels as light over fiber for miles with almost no loss. No RF yet — that comes at the node.'},
+      {ic:'📦',t:'Node',o:'plant',d:'Turns light into RF on coax for one neighborhood — a few hundred homes. Every home on the node shares the same upstream.'},
+      {ic:'📶',t:'Hardline & amps',o:'plant',d:'Thick hardline coax runs down the street. Coax loses signal with distance, so amplifiers boost it back up every so often.'},
+      {ic:'🔌',t:'Tap',o:'line',d:'Peels off a measured slice of signal for each house. The tap port is the hand-off: everything before it is plant, everything after it is yours.'},
+      {ic:'〰️',t:'Drop',o:'you',d:'The RG6 from the tap to the house. It loses more signal the longer it is — and more at high frequencies than low.'},
+      {ic:'⏚',t:'Ground block',o:'you',d:'Where the drop enters the home. It bonds the cable to the house ground for safety, and it\'s one more connection that can fail.'},
+      {ic:'🔀',t:'Splitter & inside wiring',o:'you',d:'Divides the signal to the rooms that need it. Every split costs signal, so only split what the house actually uses.'},
+      {ic:'🏠',t:'Modem',o:'you',d:'Tunes dozens of channels at once to build the customer\'s speed, and talks back upstream to the CMTS on the low frequencies.'}
+    ];
+    // level trace: [x-position, dBmV, stop index] (x in "stations"; null = optical, no RF)
+    var TR=[[2,46,2],[3,30,3],[3,46,3],[4,36,3],[4,13,4],[5,7,5],[6,6.5,6],[7,3,7],[8,3,8]];
+    var cur=0, svg=$('bp-level'), wrap=$('bp-stops'), timer=null;
+    STOPS.forEach(function(st,i){
+      if(i){ var sp=document.createElement('span'); sp.className='sep'; sp.textContent='›'; wrap.appendChild(sp); }
+      var b=document.createElement('button'); b.className='own-'+st.o; b.innerHTML='<span class="ic">'+st.ic+'</span>'+st.t; b.setAttribute('data-stop',i);
+      b.addEventListener('click',function(){ stop(); go(i); }); wrap.appendChild(b); });
+    var W=760,H=250,l=46,r=16,t=18,b=34, X0=-0.4, X1=8.4, Y0=-20, Y1=55;
+    function size(){ var n=window.innerWidth<560; W=n?430:760; H=n?260:250; l=n?34:46; svg.setAttribute('viewBox','0 0 '+W+' '+H); }
+    function X(v){ return l+(v-X0)/(X1-X0)*(W-l-r); } function Y(v){ return H-b-(v-Y0)/(Y1-Y0)*(H-t-b); }
+    function paint(){
+      size(); svg.innerHTML='';
+      svg.appendChild(el('rect',{x:X(7.6),y:Y(12),width:X(8.4)-X(7.6),height:Y(-12)-Y(12),fill:'var(--acc)',opacity:0.12}));
+      [-20,0,20,40].forEach(function(v){ svg.appendChild(el('line',{x1:l,y1:Y(v),x2:W-r,y2:Y(v),stroke:'var(--line)','stroke-width':v===0?1.2:0.7,opacity:0.55})); svg.appendChild(txt(l-6,Y(v)+3,v,'end','var(--mut)',11)); });
+      svg.appendChild(txt(6,13,'dBmV','start','var(--mut)',10));
+      STOPS.forEach(function(st,i){ var x=X(i);
+        svg.appendChild(el('line',{x1:x,y1:t,x2:x,y2:H-b,stroke:i===cur?'var(--acc)':'var(--line)','stroke-width':i===cur?1.6:0.6,opacity:i===cur?0.9:0.35}));
+        var tx=txt(x,H-b+16,st.ic,'middle','var(--ink)',15); tx.style.cursor='pointer'; tx.addEventListener('click',function(){ stop(); go(i); }); svg.appendChild(tx); });
+      // optical span
+      svg.appendChild(el('line',{x1:X(0),y1:Y(46),x2:X(2),y2:Y(46),stroke:'#56c8d6','stroke-width':2.5,'stroke-dasharray':'2 6',opacity:0.8}));
+      svg.appendChild(txt(X(1),Y(46)-9,W<600?'fiber: light, no loss':'light on fiber — no RF loss','middle','#56c8d6',10.5));
+      var pts=TR.map(function(p){ return X(p[0])+','+Y(p[1]); }).join(' ');
+      svg.appendChild(el('polyline',{points:pts,fill:'none',stroke:'var(--bar)','stroke-width':2.4,'stroke-linejoin':'round',opacity:0.9}));
+      // highlight the part of the trace that belongs to the current stop
+      var seg=TR.filter(function(p){ return p[2]===cur; });
+      if(cur>=2){ var prev=TR.filter(function(p){ return p[2]===cur-1; }).pop(); if(prev) seg=[prev].concat(seg); }
+      if(seg.length>1) svg.appendChild(el('polyline',{points:seg.map(function(p){ return X(p[0])+','+Y(p[1]); }).join(' '),fill:'none',stroke:'var(--acc)','stroke-width':4,'stroke-linejoin':'round'}));
+      TR.forEach(function(p){ svg.appendChild(el('circle',{cx:X(p[0]),cy:Y(p[1]),r:p[2]===cur?4.5:3,fill:p[2]===cur?'var(--acc)':'var(--bar)'})); });
+      var notes={3:['+16 amp','−16 cable'],4:['−23 tap'],5:['−6 drop'],7:['−3.5 split']};
+      if(cur===3){ svg.appendChild(txt(X(3)+6,Y(38),'amp +16','start','var(--acc)',11)); svg.appendChild(txt(X(2.5),Y(36),'cable loss','middle','var(--mut)',10.5)); }
+      if(cur===4){ svg.appendChild(txt(X(4)+6,Y(24),'tap takes −23','start','var(--acc)',11)); }
+      if(cur===5){ svg.appendChild(txt(X(4.5),Y(14),'100 ft: −6','middle','var(--acc)',11)); }
+      if(cur===7){ svg.appendChild(txt(X(6.5),Y(9),'2-way: −3.5','middle','var(--acc)',11)); }
+      if(cur===8){ svg.appendChild(txt(X(8)-6,Y(12)-6,'in window','end','var(--acc)',11)); }
+    }
+    function go(i){ cur=clamp(i,0,STOPS.length-1); var st=STOPS[cur];
+      $('bp-ic').textContent=st.ic;
+      $('bp-t').innerHTML=st.t+'<span class="own '+st.o+'">'+(st.o==='plant'?'Plant':st.o==='line'?'Hand-off':'Yours')+'</span>';
+      $('bp-d').textContent=st.d;
+      wrap.querySelectorAll('button').forEach(function(bt){ bt.classList.toggle('on',+bt.getAttribute('data-stop')===cur); });
+      $('bp-prev').disabled=cur===0; $('bp-next').disabled=cur===STOPS.length-1; paint(); }
+    function stop(){ if(timer){ clearInterval(timer); timer=null; $('bp-play').textContent='▶ Play the whole trip'; } }
+    $('bp-prev').addEventListener('click',function(){ stop(); go(cur-1); });
+    $('bp-next').addEventListener('click',function(){ stop(); go(cur+1); });
+    $('bp-play').addEventListener('click',function(){
+      if(timer){ stop(); return; }
+      go(0); this.textContent='■ Stop'; var self=this;
+      timer=setInterval(function(){ if(cur>=STOPS.length-1){ stop(); return; } go(cur+1); }, reduce?1200:1800); });
+    go(0);
+    var rt; window.addEventListener('resize',function(){ clearTimeout(rt); rt=setTimeout(paint,150); });
+
+    // ---- radio dial
+    var BANDS=[
+      [5,85,'US','var(--warn)','<b>Upstream (5–85 MHz).</b> The low end of the wire carries the modem\'s replies back to the CMTS. This is your <span class="k">TX</span>.'],
+      [85,108,'','#3a4660','<b>The gap (85–108 MHz).</b> A buffer between the two directions so they don\'t step on each other. Filters in the plant split the wire here.'],
+      [108,639,'SC-QAM','var(--dot)','<b>SC-QAM channels (108–633 MHz).</b> Classic 6 MHz downstream channels — dozens of them. Video and DOCSIS 3.0 data live here. Graded on the PHT at ±12 dBmV.'],
+      [639,807,'OFDM 1','#56c8d6','<b>OFDM 1 (639–807 MHz).</b> One wide DOCSIS 3.1 block made of thousands of tiny subcarriers — this is where the big speeds come from.'],
+      [807,813,'','#3a4660','<b>Between blocks.</b> A sliver of space between the two OFDM blocks.'],
+      [813,999,'OFDM 2','#56c8d6','<b>OFDM 2 (813–999 MHz).</b> The second 3.1 block, at the very top of the wire. Highest frequency = most cable loss, so it\'s the first thing to suffer from a long or wet drop.']
+    ];
+    var strip=$('bp-strip'), FMAX=1000;
+    function pc(f){ return f/FMAX*100; }
+    BANDS.forEach(function(bd){ var d=document.createElement('div'); d.className='bd'; d.style.left=pc(bd[0])+'%'; d.style.width=(pc(bd[1])-pc(bd[0]))+'%'; d.style.background=bd[3]; d.textContent=bd[2]; strip.appendChild(d); });
+    var nd=document.createElement('i'); nd.className='nd'; strip.appendChild(nd);
+    [0,200,400,600,800,1000].forEach(function(f){ var s=document.createElement('span'); s.style.left=pc(f)+'%'; s.textContent=f; $('bp-dt').appendChild(s); });
+    function dial(){ var f=+$('bp-f').value; $('bp-fv').textContent=f+' MHz'; nd.style.left=pc(f)+'%';
+      var bd=BANDS.filter(function(x){ return f>=x[0] && f<x[1]; })[0] || BANDS[BANDS.length-1]; $('bp-di').innerHTML=bd[4]; }
+    $('bp-f').addEventListener('input',dial); dial();
+
+    // ---- shared upstream
+    var ns=$('bp-node');
+    ns.appendChild(el('rect',{x:250,y:22,width:120,height:52,rx:10,class:'nodebox',fill:'var(--panel)',stroke:'var(--dot)','stroke-width':1.5}));
+    ns.appendChild(txt(310,46,'📦 Node','middle','var(--ink)',15)); ns.appendChild(txt(310,64,'shared upstream','middle','var(--mut)',11));
+    var w=txt(310,14,'⚠ noise on everyone\'s upstream','middle','var(--warn)',12); w.setAttribute('class','warn'); ns.appendChild(w);
+    for(var i=0;i<6;i++){ var hx=60+i*100, hy=205;
+      ns.appendChild(el('path',{d:'M'+hx+' '+(hy-22)+' C '+hx+' 130, 310 120, 310 74',class:'wire'+(i===1?' src':'')}));
+      ns.appendChild(txt(hx,hy,'🏠','middle','var(--ink)',26));
+      var hw=txt(hx,hy+28,i===1?'leak here':'⚠ slow','middle',i===1?'var(--bad)':'var(--warn)',11); hw.setAttribute('class',i===1?'leakmark':'warn'); ns.appendChild(hw);
+      if(i===1){ var dr=txt(hx+22,hy-24,'💧','middle','var(--ink)',16); dr.setAttribute('class','leakmark'); ns.appendChild(dr); } }
+    $('bp-leak').addEventListener('click',function(){ var on=ns.classList.toggle('leak'); $('bp-leaktxt').style.display=on?'block':'none';
+      this.textContent=on?'🔧 Fix the fitting':'💧 Add a leaky fitting at one house'; this.classList.toggle('on',on); });
+  })();
+
   /* ================= 1. Decibel ================= */
   (function(){
     var parts=[
@@ -868,7 +1044,7 @@ button.on{background:color-mix(in srgb,var(--acc) 16%,var(--panel2));border-colo
     ];
     G.sort(function(x,y){ return x.t.toLowerCase()<y.t.toLowerCase()?-1:1; });
     var secs=[].slice.call(document.querySelectorAll('section.mod')), modName={};
-    secs.forEach(function(s,i){ var id=s.id.slice(2); modName[id]=(i&&id!=='glossary'?'Module '+i+': ':'')+s.getAttribute('data-title'); });
+    var gn=0; secs.forEach(function(s){ var id=s.id.slice(2), num=(['start','basics','glossary'].indexOf(id)<0)?++gn:0; modName[id]=(num?'Module '+num+': ':'')+s.getAttribute('data-title'); });
     var cat='all', q='', quiz=false, list=$('g-list'), cats=$('g-cats'), order=G.slice();
     function esc(s){ return String(s).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
     function hl(s){ s=esc(s); if(!q) return s; var re=new RegExp('('+esc(q).replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','ig'); return s.replace(re,'<mark>$1</mark>'); }
@@ -912,7 +1088,8 @@ button.on{background:color-mix(in srgb,var(--acc) 16%,var(--panel2));border-colo
   /* ================= Router ================= */
   var MODS=[].slice.call(document.querySelectorAll('section.mod')).map(function(s){ return {id:s.id.replace(/^m-/,''), el:s, title:s.getAttribute('data-title')}; });
   var nav=$('nav'), mgridEl=$('mgrid');
-  var blurbs={decibel:'dB vs dBmV, and why signal math is just adding.',
+  var blurbs={basics:'How cable works, end to end — headend to modem. Start here.',
+    decibel:'dB vs dBmV, and why signal math is just adding.',
     'rx-tx':'Two directions on one cable, split by frequency.',
     quality:'Level vs MER — why loud isn\'t the same as clean.',
     windows:'RX and TX windows, and what happens outside them.',
@@ -920,12 +1097,14 @@ button.on{background:color-mix(in srgb,var(--acc) 16%,var(--panel2));border-colo
     impairments:'The five fingerprints faults leave on a scan.',
     localize:'Test at the tap, work in — fix it or RTM.',
     glossary:'Plain-English definitions for 50+ terms — search it or quiz yourself.'};
-  function num(m,i){ return (i && m.id!=='glossary') ? i : 0; }
-  function label(i){ var m=MODS[i], n=num(m,i); return (n?n+'. ':'')+(m.id==='glossary'?'📖 ':'')+m.title; }
+  var ICON={basics:'🧭 ',glossary:'📖 '}, KICK={basics:'BEFORE YOU START',glossary:'REFERENCE'}, cnt=0;
+  MODS.forEach(function(m){ m.num = (['start','basics','glossary'].indexOf(m.id)<0) ? ++cnt : 0; });
+  function num(m){ return m.num; }
+  function label(i){ var m=MODS[i]; return (m.num?m.num+'. ':'')+(ICON[m.id]||'')+m.title; }
   MODS.forEach(function(m,i){
-    var a=document.createElement('a'); a.href='#'+m.id; a.innerHTML=(num(m,i)?'<span>'+i+'</span>':'')+(m.id==='glossary'?'📖 ':'')+m.title; a.setAttribute('data-id',m.id); nav.appendChild(a);
+    var a=document.createElement('a'); a.href='#'+m.id; a.innerHTML=(m.num?'<span>'+m.num+'</span>':'')+(ICON[m.id]||'')+m.title; a.setAttribute('data-id',m.id); nav.appendChild(a);
     if(i){ var b=document.createElement('button'); b.className='mcard';
-      b.innerHTML='<span class="n">'+(m.id==='glossary'?'REFERENCE':'MODULE '+i)+'</span><span class="t">'+(m.id==='glossary'?'📖 ':'')+m.title+'</span><span class="d">'+(blurbs[m.id]||'')+'</span>';
+      b.innerHTML='<span class="n">'+(KICK[m.id]||'MODULE '+m.num)+'</span><span class="t">'+(ICON[m.id]||'')+m.title+'</span><span class="d">'+(blurbs[m.id]||'')+'</span>';
       b.addEventListener('click',function(){ location.hash=m.id; }); mgridEl.appendChild(b); }
   });
   function show(){
