@@ -132,6 +132,8 @@ button.on{background:color-mix(in srgb,var(--acc) 16%,var(--panel2));border-colo
     .own.line{color:var(--warn);border:1px solid color-mix(in srgb,var(--warn) 50%,var(--line))}
     .stepbar{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
     .dialstrip{position:relative;height:56px;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:var(--panel2);margin:6px 0 4px}
+    .dialstrip.zoom{height:46px}
+    .dialstrip .bd.q{box-shadow:inset -1px 0 0 #1b2230}
     .dialstrip .bd{position:absolute;top:0;bottom:0;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;color:#0d2a30;text-align:center;line-height:1.15;overflow:hidden}
     .dialstrip .nd{position:absolute;top:-2px;bottom:-2px;width:3px;margin-left:-1.5px;background:#fff;box-shadow:0 0 0 3px color-mix(in srgb,#000 35%,transparent);transition:left .12s}
     .dialticks{position:relative;height:16px;font-size:11px;color:var(--mut)} .dialticks span{position:absolute;transform:translateX(-50%)}
@@ -166,9 +168,12 @@ button.on{background:color-mix(in srgb,var(--acc) 16%,var(--panel2));border-colo
   <div class="card">
     <h3>One wire, many channels</h3>
     <p>Think of the cable like a radio dial: every service lives at its own frequency, all on the same copper. Slide the dial and see what lives where.</p>
-    <div class="ctl"><label for="bp-f">Frequency</label><input type="range" id="bp-f" min="5" max="1000" step="1" value="300"><output id="bp-fv"></output></div>
+    <div class="ctl"><label for="bp-f">Frequency</label><input type="range" id="bp-f" min="5" max="1000" step="0.5" value="300"><output id="bp-fv"></output></div>
     <div class="dialstrip" id="bp-strip"></div>
     <div class="dialticks" id="bp-dt"></div>
+    <div style="font-size:12px;color:var(--mut);margin:10px 0 2px">🔍 Zoomed in on the upstream (0–100 MHz)</div>
+    <div class="dialstrip zoom" id="bp-zs"></div>
+    <div class="dialticks" id="bp-zt"></div>
     <div class="dialinfo" id="bp-di"></div>
   </div>
 
@@ -268,7 +273,7 @@ button.on{background:color-mix(in srgb,var(--acc) 16%,var(--panel2));border-colo
       <div class="node"><b>🏠</b>Modem</div>
     </div>
     <div class="info" id="rt-info"></div>
-    <p style="font-size:12px;margin:10px 0 0">OFDM block edges are from our PHT results. Other plant can differ — older plant splits the upstream at 42 MHz, and newer plant runs the downstream past 1 GHz.</p>
+    <p style="font-size:12px;margin:10px 0 0">Downstream block edges are from our PHT results; upstream carriers are from the modem's DOCSIS page. Other plant can differ — older plant splits the upstream at 42 MHz, and newer plant runs the downstream past 1 GHz.</p>
   </div>
   <div class="take">RX tells you <span class="k">what's arriving</span>. TX tells you <span class="k">how hard the modem works to answer</span>. A problem in the line usually shows up in both.</div>
   <button class="scriptbtn" data-script="s-rx-tx" style="margin-top:14px">🎙 Voiceover script</button>
@@ -615,6 +620,10 @@ button.on{background:color-mix(in srgb,var(--acc) 16%,var(--panel2));border-colo
   }
   function pill(node,cls,text){ node.className='pill '+cls; node.textContent=text; }
 
+  /* ================= Upstream plan (from the modem's DOCSIS page) ================= */
+  var USQ=[16.4,22.8,29.2,35.6], USW=6.4, OFA=[39.9,84.3], OFA_C=62.1, OFA_W=44.4;
+  var QAMC='var(--warn)', OFAC='#e8844a';
+
   /* ================= The big picture ================= */
   (function(){
     var STOPS=[
@@ -681,19 +690,32 @@ button.on{background:color-mix(in srgb,var(--acc) 16%,var(--panel2));border-colo
 
     // ---- radio dial
     var BANDS=[
-      [5,85,'US','var(--warn)','<b>Upstream (5–85 MHz).</b> The low end of the wire carries the modem\'s replies back to the CMTS. This is your <span class="k">TX</span>.'],
-      [85,108,'','#3a4660','<b>The gap (85–108 MHz).</b> A buffer between the two directions so they don\'t step on each other. Filters in the plant split the wire here.'],
+      [5,13.2,'','#3a4660','<b>Upstream — the unused low end (5–13 MHz).</b> The bottom of the band is the noisiest part of the wire, so the carriers start a little higher.'],
+      [13.2,19.6,'','var(--warn)','<b>Upstream SC-QAM carrier #1 — 16.4 MHz.</b> One of four 6.4 MHz-wide channels the modem transmits on. Each one has its own <span class="k">TX</span> reading.'],
+      [19.6,26,'','var(--warn)','<b>Upstream SC-QAM carrier #2 — 22.8 MHz.</b> One of four 6.4 MHz-wide channels the modem transmits on. Each one has its own <span class="k">TX</span> reading.'],
+      [26,32.4,'','var(--warn)','<b>Upstream SC-QAM carrier #3 — 29.2 MHz.</b> One of four 6.4 MHz-wide channels the modem transmits on. Each one has its own <span class="k">TX</span> reading.'],
+      [32.4,38.8,'','var(--warn)','<b>Upstream SC-QAM carrier #4 — 35.6 MHz.</b> One of four 6.4 MHz-wide channels the modem transmits on. Each one has its own <span class="k">TX</span> reading.'],
+      [38.8,39.9,'','#3a4660','<b>Upstream — a sliver of space</b> between the SC-QAM carriers and the OFDMA block.'],
+      [39.9,84.3,'','#e8844a','<b>Upstream OFDMA block (~40–84 MHz).</b> The DOCSIS 3.1 upstream: one wide 44.4 MHz block centered at 62.1 MHz, made of many small subcarriers. On the modem\'s DOCSIS page it\'s the row marked OFDMA, with its own TX.'],
+      [84.3,108,'','#3a4660','<b>The gap (85–108 MHz).</b> A buffer between the two directions so they don\'t step on each other. Filters in the plant split the wire here.'],
       [108,639,'SC-QAM','var(--dot)','<b>SC-QAM channels (108–633 MHz).</b> Classic 6 MHz downstream channels — dozens of them. Video and DOCSIS 3.0 data live here. Graded on the PHT at ±12 dBmV.'],
       [639,807,'OFDM 1','#56c8d6','<b>OFDM 1 (639–807 MHz).</b> One wide DOCSIS 3.1 block made of thousands of tiny subcarriers — this is where the big speeds come from.'],
       [807,813,'','#3a4660','<b>Between blocks.</b> A sliver of space between the two OFDM blocks.'],
       [813,999,'OFDM 2','#56c8d6','<b>OFDM 2 (813–999 MHz).</b> The second 3.1 block, at the very top of the wire. Highest frequency = most cable loss, so it\'s the first thing to suffer from a long or wet drop.']
     ];
-    var strip=$('bp-strip'), FMAX=1000;
-    function pc(f){ return f/FMAX*100; }
-    BANDS.forEach(function(bd){ var d=document.createElement('div'); d.className='bd'; d.style.left=pc(bd[0])+'%'; d.style.width=(pc(bd[1])-pc(bd[0]))+'%'; d.style.background=bd[3]; d.textContent=bd[2]; strip.appendChild(d); });
+    var strip=$('bp-strip'), zs=$('bp-zs'), FMAX=1000, ZMAX=100;
+    function pc(f){ return f/FMAX*100; } function pz(f){ return f/ZMAX*100; }
+    function fill(host,pfn,max,labels){ BANDS.forEach(function(bd){ if(bd[0]>=max) return; var hi=Math.min(bd[1],max);
+      var d=document.createElement('div'); d.className='bd'+(bd[3]==='var(--warn)'?' q':''); d.style.left=pfn(bd[0])+'%'; d.style.width=(pfn(hi)-pfn(bd[0]))+'%'; d.style.background=bd[3];
+      d.textContent = labels ? (bd[3]==='var(--warn)' ? bd[4].match(/— ([\d.]+) MHz/)[1] : (bd[3]==='#e8844a' ? 'OFDMA' : (bd[0]>=84.3?'gap → DS':''))) : bd[2];
+      host.appendChild(d); }); }
+    fill(strip,pc,FMAX,false); fill(zs,pz,ZMAX,true);
     var nd=document.createElement('i'); nd.className='nd'; strip.appendChild(nd);
+    var zn=document.createElement('i'); zn.className='nd'; zs.appendChild(zn);
     [0,200,400,600,800,1000].forEach(function(f){ var s=document.createElement('span'); s.style.left=pc(f)+'%'; s.textContent=f; $('bp-dt').appendChild(s); });
-    function dial(){ var f=+$('bp-f').value; $('bp-fv').textContent=f+' MHz'; nd.style.left=pc(f)+'%';
+    [0,20,40,60,80,100].forEach(function(f){ var s=document.createElement('span'); s.style.left=pz(f)+'%'; s.textContent=f; $('bp-zt').appendChild(s); });
+    function dial(){ var f=+$('bp-f').value; $('bp-fv').textContent=(f%1?f.toFixed(1):f)+' MHz'; nd.style.left=pc(f)+'%';
+      zn.style.display=f<=ZMAX?'block':'none'; zn.style.left=pz(Math.min(f,ZMAX))+'%';
       var bd=BANDS.filter(function(x){ return f>=x[0] && f<x[1]; })[0] || BANDS[BANDS.length-1]; $('bp-di').innerHTML=bd[4]; }
     $('bp-f').addEventListener('input',dial); dial();
 
@@ -762,30 +784,48 @@ button.on{background:color-mix(in srgb,var(--acc) 16%,var(--panel2));border-colo
   (function(){
     var svg=$('rt-band'), mode='ds', BW=760, BH=150, x0=30, x1=730, FM=1050;
     function bx(f){ return x0+f/FM*(x1-x0); }
+    function axis(ticks){ svg.appendChild(el('line',{x1:x0,y1:110,x2:x1,y2:110,stroke:'var(--line)','stroke-width':1}));
+      ticks.forEach(function(f){ svg.appendChild(el('line',{x1:bx(f),y1:110,x2:bx(f),y2:115,stroke:'var(--mut)'})); svg.appendChild(txt(bx(f),130,f,'middle','var(--mut)',11)); });
+      svg.appendChild(txt(BW/2,146,'Frequency (MHz)','middle','var(--mut)',11)); }
+    var NAR=false;
+    function size(){ NAR=window.innerWidth<560; BW=NAR?430:760; x1=BW-(NAR?16:30); x0=NAR?16:30; svg.setAttribute('viewBox','0 0 '+BW+' '+BH); }
+    function usCarriers(op,labels){
+      USQ.forEach(function(c,i){ svg.appendChild(el('rect',{x:bx(c-USW/2)+0.5,y:44,width:Math.max(1,bx(c+USW/2)-bx(c-USW/2)-1),height:60,rx:labels?4:1,fill:QAMC,opacity:op}));
+        if(labels){ if(!NAR) svg.appendChild(txt(bx(c),66,'QAM','middle','#1b2230',10.5)); svg.appendChild(txt(bx(c),NAR?72:82,NAR?String(c):c.toFixed(1),'middle','#1b2230',NAR?10:11)); svg.appendChild(txt(bx(c),NAR?88:97,'#'+(i+1),'middle','#1b2230',10)); } });
+      svg.appendChild(el('rect',{x:bx(OFA[0]),y:44,width:bx(OFA[1])-bx(OFA[0]),height:60,rx:labels?5:1,fill:OFAC,opacity:op,
+        'fill-opacity':1}));
+      if(labels){ svg.appendChild(txt(bx(OFA_C),70,'OFDMA','middle','#1b2230',13)); svg.appendChild(txt(bx(OFA_C),88,NAR?OFA_C+' · '+OFA_W+' wide':'center '+OFA_C+' · '+OFA_W+' MHz wide','middle','#1b2230',10.5)); }
+    }
     function band(){
-      svg.innerHTML='';
-      svg.appendChild(el('line',{x1:x0,y1:110,x2:x1,y2:110,stroke:'var(--line)','stroke-width':1}));
-      for(var f=0; f<=1000; f+=200){ svg.appendChild(el('line',{x1:bx(f),y1:110,x2:bx(f),y2:115,stroke:'var(--mut)'})); svg.appendChild(txt(bx(f),130,f,'middle','var(--mut)',11)); }
-      svg.appendChild(txt(BW/2,146,'Frequency (MHz)','middle','var(--mut)',11));
-      var us=mode==='us', ds=mode==='ds';
-      svg.appendChild(el('rect',{x:bx(5),y:44,width:bx(85)-bx(5),height:60,rx:5,fill:'var(--warn)',opacity:us?0.85:0.16}));
+      size(); svg.innerHTML='';
+      if(mode==='us'){
+        FM=92; axis(NAR?[0,20,40,60,80]:[0,10,20,30,40,50,60,70,80,90]);
+        svg.appendChild(txt(x0,30,NAR?'⬆ Upstream, zoomed in':'⬆ Upstream, zoomed in to 0–92 MHz','start','var(--warn)',12));
+        svg.appendChild(txt(x1,30,NAR?'DS from 108 →':'downstream starts at 108 →','end','var(--mut)',11));
+        svg.appendChild(el('rect',{x:bx(5),y:44,width:bx(OFA[1])-bx(5),height:60,rx:4,fill:'none',stroke:'var(--line)','stroke-dasharray':'3 4'}));
+        usCarriers(0.95,true);
+        if(!NAR){ svg.appendChild(txt(bx(8.6),80,'noisy','middle','var(--mut)',10)); svg.appendChild(txt(bx(8.6),93,'low end','middle','var(--mut)',10)); }
+        return;
+      }
+      FM=1050; axis(NAR?[0,250,500,750,1000]:[0,200,400,600,800,1000]);
+      usCarriers(0.22,false);
       [[108,633,'SC-QAM','108–633',0.85],[639,807,'OFDM 1','639–807',1],[813,999,'OFDM 2','813–999',1]].forEach(function(b){
-        svg.appendChild(el('rect',{x:bx(b[0]),y:44,width:bx(b[1])-bx(b[0]),height:60,rx:5,fill:b[4]===1?'#56c8d6':'var(--dot)',opacity:ds?0.85:0.16}));
-        svg.appendChild(txt((bx(b[0])+bx(b[1]))/2,71,b[2],'middle',ds?'#0d2a30':'var(--mut)',12));
-        svg.appendChild(txt((bx(b[0])+bx(b[1]))/2,89,b[3],'middle',ds?'#0d2a30':'var(--mut)',10.5)); });
-      svg.appendChild(txt(bx(45),36,'⬆ Upstream','middle',us?'var(--warn)':'var(--mut)',12));
-      svg.appendChild(txt(bx(45),80,'5–85','middle',us?'#1b2230':'var(--mut)',11));
-      svg.appendChild(txt(bx(555),36,'⬇ Downstream','middle',ds?'var(--dot)':'var(--mut)',12));
+        svg.appendChild(el('rect',{x:bx(b[0]),y:44,width:bx(b[1])-bx(b[0]),height:60,rx:5,fill:b[4]===1?'#56c8d6':'var(--dot)',opacity:0.85}));
+        svg.appendChild(txt((bx(b[0])+bx(b[1]))/2,71,b[2],'middle','#0d2a30',12));
+        svg.appendChild(txt((bx(b[0])+bx(b[1]))/2,89,b[3],'middle','#0d2a30',NAR?9:10.5)); });
+      svg.appendChild(txt(NAR?x0:bx(45),36,NAR?'⬆ US':'⬆ Upstream','start'===''?'':(NAR?'start':'middle'),'var(--mut)',12));
+      svg.appendChild(txt(bx(555),36,'⬇ Downstream','middle','var(--dot)',12));
     }
     var info={
       ds:'<b class="k" style="font-size:16px">⬇ Downstream — headend → home</b><div class="row"><div><b>Band</b>SC-QAM channels from 108 MHz up to just under 639, then two wide OFDM blocks: 639–807 and 813–999 MHz.</div><div><b>You read it as</b>RX — power per channel (or per 6 MHz OFDM slice), plus MER for clarity.</div><div><b>Think of it as</b>What\'s arriving at the house, and how clean it got there.</div></div>',
-      us:'<b class="k" style="font-size:16px">⬆ Upstream — home → headend</b><div class="row"><div><b>Band</b>The low side: 5–85 MHz on mid-split plant (5–42 on older).</div><div><b>You read it as</b>TX — how loud the modem has to transmit to be heard.</div><div><b>Think of it as</b>High TX = the modem is shouting through loss somewhere.</div></div>'
+      us:'<b class="k" style="font-size:16px">⬆ Upstream — home → headend</b><div class="row"><div><b>Band</b>The low side. Four 6.4 MHz <span style="color:var(--warn)">SC-QAM carriers</span> at 16.4, 22.8, 29.2 and 35.6 MHz, plus one wide <span style="color:#e8844a">OFDMA block</span> from about 40 to 84 MHz.</div><div><b>You read it as</b>TX — one reading per carrier, plus one for the OFDMA block. On the modem\'s DOCSIS page they\'re the four QAM rows and the OFDMA row.</div><div><b>Think of it as</b>High TX = the modem is shouting through loss somewhere.</div></div>'
     };
     function set(m){ mode=m; band(); $('rt-info').innerHTML=info[m];
       $('rt-ds').classList.toggle('on',m==='ds'); $('rt-us').classList.toggle('on',m==='us');
       ['rt-f1','rt-f2'].forEach(function(id){ $(id).classList.toggle('us',m==='us'); }); }
     $('rt-ds').addEventListener('click',function(){ set('ds'); });
     $('rt-us').addEventListener('click',function(){ set('us'); });
+    var rtz; window.addEventListener('resize',function(){ clearTimeout(rtz); rtz=setTimeout(band,150); });
     set('ds');
   })();
 
@@ -1010,12 +1050,12 @@ button.on{background:color-mix(in srgb,var(--acc) 16%,var(--panel2));border-colo
       {t:"T4 timeout",a:"T4",c:"modem",m:"windows",d:"The modem stopped getting its regular check-ins from the CMTS, so it resets. Often a sign of a severe upstream or level problem.",tip:""},
       {t:"Partial service",a:"",c:"modem",m:"impairments",d:"The modem lost some of its bonded channels and is running on fewer. Usually a level or noise problem on part of the band.",tip:"It still works, just slower — easy to miss if you only check that it's online."},
       {t:"Downstream",a:"DS, forward path",c:"spectrum",m:"rx-tx",d:"Signal traveling from the headend to the home, on the high frequencies. Read as RX.",tip:""},
-      {t:"Upstream",a:"US, return path",c:"spectrum",m:"rx-tx",d:"Signal traveling from the home back to the headend, on the low frequencies. Read as TX.",tip:""},
+      {t:"Upstream",a:"US, return path, upstream carriers",c:"spectrum",m:"rx-tx",d:"Signal traveling from the home back to the headend, on the low frequencies. On our plant: four 6.4 MHz SC-QAM carriers at 16.4, 22.8, 29.2 and 35.6 MHz, plus an OFDMA block from about 40 to 84 MHz. Read as TX.",tip:"Each carrier has its own TX reading on the modem's DOCSIS page — check all of them, not just one."},
       {t:"Split",a:"sub-split, mid-split, high-split, diplex",c:"spectrum",m:"rx-tx",d:"Where the plant divides upstream from downstream. Sub-split runs upstream at 5–42 MHz, mid-split at 5–85 MHz, high-split at 5–204 MHz.",tip:"Amps, splitters and filters have to match the plant's split, or they'll block part of the upstream."},
       {t:"Channel",a:"",c:"spectrum",m:"rx-tx",d:"One slice of the spectrum carrying data. Classic downstream channels are 6 MHz wide; a modem bonds many of them together.",tip:""},
       {t:"QAM",a:"256-QAM, quadrature amplitude modulation",c:"spectrum",m:"quality",d:"How data is packed onto a channel. 256-QAM fits 8 bits in every symbol — fast, but it needs a clean signal.",tip:""},
-      {t:"SC-QAM",a:"single-carrier QAM",c:"spectrum",m:"rx-tx",d:"The traditional DOCSIS 3.0 channel: one carrier per 6 MHz downstream channel.",tip:""},
-      {t:"OFDM",a:"OFDMA, OFDM 1, OFDM 2",c:"spectrum",m:"windows",d:"DOCSIS 3.1's wide channels, built from thousands of tiny subcarriers. On our plant: OFDM 1 is 639–807 MHz and OFDM 2 is 813–999 MHz. OFDMA is the upstream version.",tip:"The PHT checks every 6 MHz slice (fails below −15 dBmV) and each block's mean MER (fails under 33 dB)."},
+      {t:"SC-QAM",a:"single-carrier QAM",c:"spectrum",m:"rx-tx",d:"The traditional DOCSIS 3.0 channel, one carrier per channel: 6 MHz wide downstream, and 6.4 MHz wide for the four upstream carriers.",tip:""},
+      {t:"OFDM",a:"OFDMA, OFDM 1, OFDM 2",c:"spectrum",m:"windows",d:"DOCSIS 3.1's wide channels, built from thousands of tiny subcarriers. On our plant: OFDM 1 is 639–807 MHz and OFDM 2 is 813–999 MHz. OFDMA is the upstream version — one block centered at 62.1 MHz, 44.4 MHz wide (about 40–84 MHz).",tip:"The PHT checks every 6 MHz slice (fails below −15 dBmV) and each block's mean MER (fails under 33 dB)."},
       {t:"Bonding",a:"channel bonding",c:"spectrum",m:"rx-tx",d:"A modem using many channels at once to reach its speed.",tip:"Lose some bonded channels and you get partial service."},
       {t:"DOCSIS",a:"Data Over Cable Service Interface Specification",c:"spectrum",m:"rx-tx",d:"The standard cable modems run on. 3.0 bonds SC-QAM channels; 3.1 adds OFDM and OFDMA; 4.0 pushes the spectrum further.",tip:""},
       {t:"Full-band scan",a:"spectrum scan, channel scan, full-band capture",c:"spectrum",m:"scan",d:"A picture of every channel at once: bars for level, a line for MER. The fastest way to see a fault's shape.",tip:""},
