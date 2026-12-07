@@ -145,7 +145,11 @@ body { margin: 0; background: var(--color-bg); color: var(--color-fg); font-fami
   .sc-tab { font: inherit; font-size: 16px; font-weight: 600; letter-spacing: .01em; background: none; border: 0; border-radius: 10px; color: var(--color-fg-muted); padding: 10px 20px; cursor: pointer; transition: background .15s, color .15s; }
   .sc-tab:hover { color: var(--color-fg); background: color-mix(in srgb, var(--color-fg) 8%, transparent); }
   .sc-tab[aria-selected="true"] { background: var(--color-fg); color: var(--color-bg); }
-  @media (max-width: 44rem) { .sc-tabs { display: flex; width: 100%; } .sc-tab { flex: 1 1 auto; padding: 9px 8px; font-size: 14px; } }
+  /* Training: a link to training.html styled like a tab (Dec 7) */
+  .sc-tablink { font-size: 16px; font-weight: 600; letter-spacing: .01em; border-radius: 10px; color: var(--color-fg-muted); padding: 10px 20px; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; transition: background .15s, color .15s; }
+  .sc-tablink:hover { color: var(--color-fg); background: color-mix(in srgb, var(--color-fg) 8%, transparent); }
+  .sc-tablink:focus-visible { outline: 2px solid var(--cds-chart-axis); outline-offset: 2px; }
+  @media (max-width: 44rem) { .sc-tabs { display: flex; width: 100%; } .sc-tab, .sc-tablink { flex: 1 1 auto; justify-content: center; padding: 9px 8px; font-size: 14px; } }
   @media (prefers-reduced-motion: reduce) { .sc-tab { transition: none; } }
   .sc-tab:focus-visible { outline: 2px solid var(--cds-chart-axis); outline-offset: 2px; }
   .sc-page { display: grid; gap: var(--cds-gap-lg); }
@@ -948,6 +952,7 @@ html[lang="es"] .sc-l-es, html[lang="ht"] .sc-l-ht { display: inline; }
         <button class="sc-tab" role="tab" type="button" id="tab-qc" data-page="qc" aria-selected="false">QC</button>
         <button class="sc-tab" role="tab" type="button" id="tab-market" data-page="market" aria-selected="false">Market leaders</button>
         <button class="sc-tab" role="tab" type="button" id="tab-repeats" data-page="repeats" aria-selected="false">Repeats</button>
+        <a class="sc-tablink" href="training.html" id="tab-training">📖 <span>Training</span></a>
       </div>
     </div>
     <button class="sc-spot-bar" id="spot-bar" type="button" aria-expanded="false" aria-controls="spotlight">
@@ -3768,7 +3773,7 @@ html[lang="es"] .sc-l-es, html[lang="ht"] .sc-l-ht { display: inline; }
   const mo = (m) => M[m] || m;
   const ES = {
     /* Repeat jobs (Nov 10) */
-    'Repeats': 'Repeticiones', 'Repeat jobs': 'Trabajos repetidos',
+    'Repeats': 'Repeticiones', 'Repeat jobs': 'Trabajos repetidos', 'Training': 'Capacitación',
     'Jobs of ours that failed FTR: the customer needed another visit within 30 days. From BP-Ontrac’s NSR FTR Detail report.': 'Trabajos nuestros que fallaron el FTR: el cliente necesitó otra visita en menos de 30 días. Del reporte NSR FTR Detail de BP-Ontrac.',
     'Patterns worth a look': 'Patrones que vale la pena revisar', 'What stands out in each tech’s repeats. Select a tech to see only theirs.': 'Lo que resalta en las repeticiones de cada técnico. Selecciona un técnico para ver solo las suyas.',
     'Repeats by tech': 'Repeticiones por técnico', 'Select a tech to see only theirs. The red number is how many came back within 7 days.': 'Selecciona un técnico para ver solo las suyas. El número en rojo es cuántas volvieron en 7 días o menos.',
@@ -3902,7 +3907,7 @@ html[lang="es"] .sc-l-es, html[lang="ht"] .sc-l-ht { display: inline; }
   const moh = (m) => MH[m] || m;
   const HT = {
     /* Repeat jobs (Nov 10) */
-    'Repeats': 'Repetisyon', 'Repeat jobs': 'Travay ki repete',
+    'Repeats': 'Repetisyon', 'Repeat jobs': 'Travay ki repete', 'Training': 'Fòmasyon',
     'Jobs of ours that failed FTR: the customer needed another visit within 30 days. From BP-Ontrac’s NSR FTR Detail report.': 'Travay nou yo ki pa pase FTR: kliyan an te bezwen yon lòt vizit anvan 30 jou. Soti nan rapò NSR FTR Detail BP-Ontrac la.',
     'Patterns worth a look': 'Sa ki merite atansyon', 'What stands out in each tech’s repeats. Select a tech to see only theirs.': 'Sa ki parèt nan repetisyon chak teknisyen. Chwazi yon teknisyen pou wè sa pa l yo sèlman.',
     'Repeats by tech': 'Repetisyon pa teknisyen', 'Select a tech to see only theirs. The red number is how many came back within 7 days.': 'Chwazi yon teknisyen pou wè sa pa l yo sèlman. Chif wouj la se konbyen ki tounen nan 7 jou oswa mwens.',
