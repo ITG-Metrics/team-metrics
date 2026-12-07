@@ -198,34 +198,46 @@ button.on{background:color-mix(in srgb,var(--acc) 16%,var(--panel2));border-colo
 <!-- ===================== 3. QUALITY ===================== -->
 <section class="mod" id="m-quality" data-title="Strength vs quality">
   <style>
-    .qgrid{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:18px;align-items:start}
-    @media (max-width:680px){.qgrid{grid-template-columns:1fr}}
-    .const{max-width:300px;margin:0 auto;width:100%}
+    .qgrid{display:grid;grid-template-columns:minmax(0,320px) 1fr;gap:18px;align-items:start}
+    @media (max-width:700px){.qgrid{grid-template-columns:1fr}}
+    .const{max-width:320px;margin:0 auto;width:100%}
     .qstat{padding:12px 14px;border-radius:10px;background:var(--panel2);border:1px solid var(--line);margin-top:10px}
     .qstat .lbl{font-size:12px;color:var(--mut)}
+    .qeff{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px 14px;border-radius:10px;background:var(--panel2);border:1px solid var(--line)}
+    .qeff .lbl{display:block;font-size:12px;color:var(--mut)}
+    .qeff b{font-size:28px;font-variant-numeric:tabular-nums;line-height:1.15}
+    .qdrop{font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px}
+    .qdrop.none{color:var(--mut);background:transparent;padding-left:0}
+    .qdrop.hot{color:#ff8a8e;background:color-mix(in srgb,var(--bad) 16%,transparent)}
+    .qdrop.weak{color:var(--warn);background:color-mix(in srgb,var(--warn) 16%,transparent)}
+    .tubcap{font-size:12px;margin:8px 0 0}
   </style>
   <div class="mhead"><span class="tag">Module 3 · Foundations</span><h2>Strength vs quality</h2>
-  <p><span class="k">Level is how loud. MER is how clear.</span> They're two separate things — noise doesn't care how loud the signal is. Each dot cloud below is one symbol the modem has to recognize. <span class="k">Red dots</span> are symbols the modem read wrong.</p></div>
+  <p><span class="k">Level is how loud. MER is how clear.</span> Two different things — but they're connected at the edges. Each dot cloud is one symbol the modem has to recognize; <span class="k">red dots</span> are symbols it read wrong. Slide the level all the way up or down and watch what happens to the MER.</p></div>
   <div class="card">
     <div class="qgrid">
       <div>
         <div class="svgwrap const"><svg id="q-const" viewBox="0 0 300 300"></svg></div>
-        <p style="font-size:12px;margin:8px 0 0;text-align:center">Simplified to 16 points so you can see it — scaled to behave like a real 256-point channel.</p>
+        <p style="font-size:12px;margin:8px 0 14px;text-align:center">16 points so you can see it — scaled to behave like a real 256-point channel.</p>
+        <div class="svgwrap const"><svg id="q-tub" viewBox="0 0 320 190"></svg></div>
+        <p class="tubcap">The “bathtub”: MER the modem sees vs. level. Too weak and the <span style="color:var(--warn)">noise floor</span> eats it; too hot and <span style="color:#ff8a8e">distortion</span> does. Shaded = PHT window (±12).</p>
       </div>
       <div>
         <div class="ctl"><label for="q-level">Signal level (RX)</label><input type="range" id="q-level" min="-20" max="20" step="0.5" value="0"><output id="q-levelv"></output></div>
-        <div class="ctl"><label for="q-mer">MER (clarity)</label><input type="range" id="q-mer" min="14" max="44" step="0.5" value="38"><output id="q-merv"></output></div>
+        <div class="ctl"><label for="q-mer">MER on the line</label><input type="range" id="q-mer" min="14" max="44" step="0.5" value="38"><output id="q-merv"></output></div>
+        <p style="font-size:12px;margin:-4px 0 12px">“On the line” = how clean the cable delivers it (noise, ingress, fittings). The modem can only do worse than that, never better.</p>
+        <div class="qeff"><div><span class="lbl">MER the modem actually sees</span><b id="q-eff">–</b></div><span class="qdrop none" id="q-drop"></span></div>
         <div class="qstat"><div class="lbl">Modem status</div><span class="pill" id="q-status"></span><div style="margin-top:8px;font-size:14px;color:var(--ink)" id="q-why"></div></div>
         <div class="stats"><div class="stat"><b id="q-err">–</b><span>symbols read wrong</span></div></div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
-          <button data-qp="0,38">Clean &amp; solid</button><button data-qp="10,26">Strong but dirty</button><button data-qp="-10,38">Clean but weak</button>
+          <button data-qp="0,38">Clean &amp; solid</button><button data-qp="10,26">Strong but dirty</button><button data-qp="-10,38">Clean but weak</button><button data-qp="19,40">Way too hot</button>
         </div>
       </div>
     </div>
   </div>
-  <div class="take bad">Turning the level up <span class="k">doesn't fix a noisy signal</span>. Try it: “Strong but dirty” stays broken no matter how hot it is. Fix the noise — the fitting, the ingress, the bad cable.</div>
+  <div class="take bad">Turning the level up <span class="k">doesn't fix a noisy signal</span> — “Strong but dirty” stays broken. And pushing it too far the other way <span class="k">creates</span> a quality problem: too hot and distortion drags the MER down; too weak and the noise floor does. <span class="k">Aim for the middle of the bathtub.</span></div>
   <button class="scriptbtn" data-script="s-quality" style="margin-top:14px">🎙 Voiceover script</button>
-  <div class="script" id="s-quality"><span class="lbl">Module 3 · ~0:45</span><p>Level is how loud. MER is how clear. They're not the same thing. Each of these dot clouds is a symbol the modem has to recognize. Clean signal, tight dots. Drop the MER and they smear together — that's where uncorrectables and pixelation come from. Now crank the level way up with bad MER. Still bad. Turning it up doesn't fix noise. Fixing the noise does.</p></div>
+  <div class="script" id="s-quality"><span class="lbl">Module 3 · ~1:00</span><p>Level is how loud. MER is how clear. Each of these dot clouds is a symbol the modem has to recognize. Clean signal, tight dots. Drop the line MER and they smear together — that's uncorrectables and pixelation. Now crank the level up with bad MER: still bad. Turning it up doesn't fix noise. But watch the bathtub. Push the level too hot and distortion drags the MER down, and the corners of the grid squash in. Drop it too low and the noise floor drags it down. Strength and quality are different things — but get the level wrong and it turns into a quality problem. Aim for the middle.</p></div>
 </section>
 
 <!-- ===================== 4. WINDOWS ===================== -->
@@ -601,47 +613,79 @@ button.on{background:color-mix(in srgb,var(--acc) 16%,var(--panel2));border-colo
     set('ds');
   })();
 
-  /* ================= 3. Quality (constellation) ================= */
+  /* ================= 3. Quality (constellation + bathtub) ================= */
   (function(){
-    var svg=$('q-const'), S=300, pad=18;
+    var svg=$('q-const'), tub=$('q-tub'), S=300, pad=18;
     function cx(v){ return pad+(v+4)/8*(S-2*pad); }
     function cy(v){ return S-pad-(v+4)/8*(S-2*pad); }
     function rn(){ var u=0,v=0; while(!u) u=Math.random(); while(!v) v=Math.random(); return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v); }
     function dec(v){ return clamp(Math.round((v+3)/2)*2-3,-3,3); }
     var LV=[-3,-1,1,3];
+    // Modem's own limits, in dB below the carrier:
+    //  noise floor: falls dB-for-dB as the level drops (≈47 dB at 0 dBmV)
+    //  distortion: overload products rise ~2.5 dB per dB above +12 dBmV
+    function nf(lv){ return 47+lv; }
+    function cd(lv){ return 50-2.5*(lv-12); }
+    function sum(){ var t=0; for(var i=0;i<arguments.length;i++) t+=Math.pow(10,-arguments[i]/10); return -10*Math.log10(t); }
+    function eff(lv,m){ return sum(m,nf(lv),cd(lv)); }
+    function squash(lv){ return lv>15 ? Math.min(0.22,0.035*(lv-15)) : 0; }   // corner compression when overdriven
+    function comp(x,y,k){ if(!k) return [x,y]; var r=Math.sqrt(x*x+y*y)/4.25; var g=1-k*r*r; return [x*g,y*g]; }
+
+    function bathtub(lv,m){
+      var W=320,H=190,l=34,r=12,t=18,b=26, L0=-20,L1=20, M0=14,M1=50;
+      function X(v){ return l+(v-L0)/(L1-L0)*(W-l-r); } function Y(v){ return H-b-(clamp(v,M0,M1)-M0)/(M1-M0)*(H-t-b); }
+      tub.innerHTML='';
+      tub.appendChild(el('rect',{x:X(-12),y:t,width:X(12)-X(-12),height:H-t-b,fill:'var(--acc)',opacity:0.07}));
+      [20,30,40,50].forEach(function(v){ tub.appendChild(el('line',{x1:l,y1:Y(v),x2:W-r,y2:Y(v),stroke:'var(--line)','stroke-width':0.7,opacity:0.6})); tub.appendChild(txt(l-5,Y(v)+3,v,'end','var(--dot)',10)); });
+      [-20,-12,0,12,20].forEach(function(v){ tub.appendChild(txt(X(v),H-b+14,(v>0?'+':'')+v,'middle','var(--mut)',10)); });
+      tub.appendChild(el('line',{x1:l,y1:Y(30),x2:W-r,y2:Y(30),stroke:'var(--bad)','stroke-width':1,'stroke-dasharray':'4 4',opacity:0.8}));
+      tub.appendChild(txt(l+4,Y(30)+12,'errors below ~30','start','#ff8a8e',9.5));
+      tub.appendChild(txt(l+4,t-3,'MER the modem sees','start','var(--dot)',9.5)); tub.appendChild(txt(W-r,H-3,'level (dBmV)','end','var(--mut)',9.5));
+      var pts=[]; for(var v=L0; v<=L1; v+=0.5) pts.push(X(v)+','+Y(eff(v,m)));
+      tub.appendChild(el('polyline',{points:pts.join(' '),fill:'none',stroke:'var(--dot)','stroke-width':2.2,'stroke-linejoin':'round'}));
+      tub.appendChild(el('line',{x1:l,y1:Y(m),x2:W-r,y2:Y(m),stroke:'var(--mut)','stroke-width':0.8,'stroke-dasharray':'2 3',opacity:0.7}));
+      var e=eff(lv,m), col = (nf(lv)<cd(lv) && m-e>1) ? 'var(--warn)' : (m-e>1 ? 'var(--bad)' : 'var(--acc)');
+      tub.appendChild(el('line',{x1:X(lv),y1:t,x2:X(lv),y2:H-b,stroke:col,'stroke-width':1,opacity:0.5}));
+      tub.appendChild(el('circle',{cx:X(lv),cy:Y(e),r:6,fill:col,stroke:'#fff','stroke-width':1.5}));
+    }
+
     function render(){
-      var lv=+$('q-level').value, mer=+$('q-mer').value;
-      $('q-levelv').textContent=fmt(lv)+' dBmV'; $('q-merv').textContent=mer.toFixed(1)+' dB';
+      var lv=+$('q-level').value, m=+$('q-mer').value, e=eff(lv,m), drop=m-e, k=squash(lv);
+      $('q-levelv').textContent=fmt(lv)+' dBmV'; $('q-merv').textContent=m.toFixed(1)+' dB';
+      $('q-eff').textContent=e.toFixed(1)+' dB';
+      var dEl=$('q-drop'), cause = nf(lv)<cd(lv) ? 'weak' : 'hot';
+      if(drop<0.8){ dEl.className='qdrop none'; dEl.textContent='≈ same as the line'; }
+      else { dEl.className='qdrop '+cause; dEl.textContent='−'+drop.toFixed(1)+' dB '+(cause==='hot'?'from overload':'from the noise floor'); }
+
       svg.innerHTML='';
-      [-2,0,2].forEach(function(b){
-        svg.appendChild(el('line',{x1:cx(b),y1:pad,x2:cx(b),y2:S-pad,stroke:'var(--line)','stroke-width':b===0?1.2:0.8,'stroke-dasharray':b===0?'':'3 4'}));
-        svg.appendChild(el('line',{x1:pad,y1:cy(b),x2:S-pad,y2:cy(b),stroke:'var(--line)','stroke-width':b===0?1.2:0.8,'stroke-dasharray':b===0?'':'3 4'})); });
-      // 16 points drawn, but scaled (−12.3 dB) to behave like a real 256-point channel at this MER
-      var sigma=Math.sqrt(10/(2*Math.pow(10,(mer-12.3)/10)));
-      if(lv<-9) sigma*=1+(-9-lv)*0.12;                  // weak: sinking toward the noise floor
-      if(lv>12) sigma*=1+(lv-12)*0.10;                  // hot: overload distortion                  // weak signal sinks toward the noise floor
+      [-2,0,2].forEach(function(bb){
+        svg.appendChild(el('line',{x1:cx(bb),y1:pad,x2:cx(bb),y2:S-pad,stroke:'var(--line)','stroke-width':bb===0?1.2:0.8,'stroke-dasharray':bb===0?'':'3 4'}));
+        svg.appendChild(el('line',{x1:pad,y1:cy(bb),x2:S-pad,y2:cy(bb),stroke:'var(--line)','stroke-width':bb===0?1.2:0.8,'stroke-dasharray':bb===0?'':'3 4'})); });
+      // 16 points drawn, scaled (−12.3 dB) to behave like a 256-point channel; compression handled geometrically, not as noise
+      var mNoise = e;
+      var sigma=Math.sqrt(10/(2*Math.pow(10,(mNoise-12.3)/10)));
       var n=0, bad=0;
       LV.forEach(function(ix){ LV.forEach(function(iy){
-        for(var k=0;k<22;k++){ var x=ix+rn()*sigma, y=iy+rn()*sigma, ok=(dec(x)===ix && dec(y)===iy); n++; if(!ok) bad++;
+        var c=comp(ix,iy,k);
+        for(var j=0;j<22;j++){ var x=c[0]+rn()*sigma, y=c[1]+rn()*sigma, ok=(dec(x)===ix && dec(y)===iy); n++; if(!ok) bad++;
           if(Math.abs(x)<4 && Math.abs(y)<4) svg.appendChild(el('circle',{cx:cx(x),cy:cy(y),r:2,fill:ok?'var(--dot)':'var(--bad)',opacity:ok?0.75:0.95})); }
         svg.appendChild(el('circle',{cx:cx(ix),cy:cy(iy),r:4.5,fill:'none',stroke:'#fff','stroke-width':1.2,opacity:0.55}));
       }); });
-      var errPct = bad/n*100;
-      $('q-err').textContent = errPct.toFixed(errPct<1?1:0)+'%';
-      var st=$('q-status'), why=$('q-why');
-      if(mer<24){ pill(st,'st-r','Can\'t hold lock'); why.textContent='So noisy the modem can\'t hold the channel — dropouts and no service, however strong the level is.'; }
+      var errPct=bad/n*100; $('q-err').textContent=errPct.toFixed(errPct<1?1:0)+'%';
+      bathtub(lv,m);
+
+      var st=$('q-status'), why=$('q-why'), dTxt = drop>=0.8 ? ' The modem is reading '+drop.toFixed(1)+' dB worse than the line because of it.' : '';
+      if(e<24){ pill(st,'st-r','Can\'t hold lock'); why.textContent = drop>=3 ? (cause==='hot' ? 'Overloaded so hard the distortion swamps the signal — dropouts, even though the line itself is clean.' : 'So weak it\'s sunk into the noise floor — the modem can\'t hold the channel.') : 'So noisy the modem can\'t hold the channel — dropouts and no service, however strong the level is.'; }
       else if(lv<=-12 || lv>=12){ pill(st,'st-r','Level fails PHT');
-        if(lv>15) why.textContent='The modem will usually still lock up here — but it fails the PHT, and past the +15 dBmV it\'s rated for, overload distortion starts smearing the dots and eating your MER. Pad it down.';
-        else if(lv<-15) why.textContent='The modem may still lock — but it fails the PHT, and down here the noise floor starts eating your MER. Find the extra loss.';
-        else why.textContent = lv<0 ? 'Past the −12 dBmV fail line. The modem still locks, but the PHT fails it — find the extra loss.' : 'Past the +12 dBmV fail line. The modem still locks, but the PHT fails it — pad it down.'; }
-      else if(mer<30){ pill(st,'st-r','Locked, but errors'); why.textContent = lv>5 ? 'Plenty of signal — but it\'s dirty. Turning it up won\'t help: uncorrectables, pixelation, slow speeds.' : 'MER is too low — the symbols blur together and the modem guesses wrong.'; }
-      else if(mer<33 || lv<-9 || lv>9){ pill(st,'st-a','Marginal'); why.textContent = mer<33 ? 'Works for now, but any extra noise or loss will tip it into errors.' : (lv<-9 ? 'Clean, but weak — close to the −12 PHT fail line.' : 'Clean, but running hot — close to the +12 PHT fail line.'); }
-      else { pill(st,'st-g','Clean & solid'); why.textContent='Good level, good MER — tight dot clouds and nothing read wrong.'; }
+        why.textContent = (lv>0 ? 'Past the +12 dBmV fail line — pad it down.' : 'Past the −12 dBmV fail line — find the extra loss.') + dTxt + (k ? ' The squashed corners on the grid are the overload.' : ''); }
+      else if(e<30){ pill(st,'st-r','Locked, but errors'); why.textContent = lv>5 ? 'Plenty of signal — but it\'s dirty. Turning it up won\'t help: uncorrectables, pixelation, slow speeds.' : 'MER is too low — the symbols blur together and the modem guesses wrong.'; }
+      else if(e<33 || lv<-9 || lv>9){ pill(st,'st-a','Marginal'); why.textContent = e<33 ? 'Works for now, but any extra noise or loss will tip it into errors.'+dTxt : (lv<-9 ? 'Clean, but weak — close to the −12 PHT fail line.' : 'Clean, but running hot — close to the +12 PHT fail line.'); }
+      else { pill(st,'st-g','Clean & solid'); why.textContent='Good level, good MER — the middle of the bathtub. Tight dot clouds, nothing read wrong.'; }
     }
     var presets=document.querySelectorAll('[data-qp]');
     function clearP(){ presets.forEach(function(p){ p.classList.remove('on'); }); }
     $('q-level').addEventListener('input',function(){ clearP(); render(); }); $('q-mer').addEventListener('input',function(){ clearP(); render(); });
-    presets.forEach(function(b){ b.addEventListener('click',function(){
+    presets.forEach(function(bt){ bt.addEventListener('click',function(){
       var v=this.getAttribute('data-qp').split(','); $('q-level').value=v[0]; $('q-mer').value=v[1]; clearP(); this.classList.add('on'); render(); }); });
     render();
   })();
