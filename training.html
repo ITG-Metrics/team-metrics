@@ -527,7 +527,7 @@ button.on{background:color-mix(in srgb,var(--acc) 16%,var(--panel2));border-colo
     <div id="sc-co">
       <div class="co"><i>▸</i><div>The top end <span class="k">falls away</span> above ~850 MHz — a <span class="k">roll-off</span>, not a gentle ramp.</div></div>
       <div class="co"><i>▸</i><div>The highest channels drop <span class="k">into the noise floor</span> — signal essentially gone.</div></div>
-      <div class="co"><i>▸</i><div>The <span class="k">MER line quits</span> early — the modem can't even qualify those channels.</div></div>
+      <div class="co"><i>▸</i><div>The <span class="k">MER falls with the level</span> — the weaker those channels get, the closer they sit to the noise, and the less clean they read.</div></div>
     </div>
     <div class="take bad" id="sc-ft" style="display:none"><span class="k">Loss tilts. Faults cliff.</span> A steep roll-off like this is water, a bad fitting, a damaged cable or an out-of-spec part — <span class="k">not</span> normal cable loss.</div>
     <p style="font-size:12px;margin:10px 0 0">Scans in this library are illustrative teaching data — except the real result below.</p>
@@ -812,14 +812,14 @@ button.on{background:color-mix(in srgb,var(--acc) 16%,var(--panel2));border-colo
 
   var SIG = {
     healthy:  function(){ return mk(function(f){ return {level:lvl(f,100,16), mer:merAt(f)}; }); },
-    fault:    function(){ return mk(function(f){ return {level:lvl(f,100,16)-cliff(f), mer:f>815?null:merAt(f)-9*gauss(f,760,14)}; }); },
+    fault:    function(){ return mk(function(f){ return {level:lvl(f,100,16)-cliff(f), mer:merAt(f)-0.55*cliff(f)}; }); },
     tilt:     function(){ return mk(function(f){ var t=(f-108)/894; return {level:lvl(f,320,21), mer:merAt(f)-4.5*t}; }); },
     suck:     function(){ return mk(function(f){ return {level:lvl(f,100,16)-19*gauss(f,560,24), mer:merAt(f)-14*gauss(f,560,26)}; }); },
     ripple:   function(){ return mk(function(f){ var s=Math.sin((f-108)/16); return {level:lvl(f,100,16)+3.2*s, mer:merAt(f)-1.6*(0.5-0.5*s)}; }); },
     ingress:  function(){ return mk(function(f){ return {level:lvl(f,100,16), mer:merAt(f)-16*gauss(f,633,16)}; }); },
     tap:      function(){ return mk(function(f){ return {level:lvl(f,40,17), mer:merAt(f)+0.5}; }); },
     gb:       function(){ return SIG.fault(); },
-    modem:    function(){ return mk(function(f){ return {level:lvl(f,150,9)-cliff(f)-(f>850?7:0), mer:f>790?null:merAt(f)-3-9*gauss(f,760,14)}; }); }
+    modem:    function(){ return mk(function(f){ var c=cliff(f)+(f>850?7:0); return {level:lvl(f,150,9)-c, mer:merAt(f)-3-0.55*c}; }); }
   };
 
   function grid(svg,opts){ opts=opts||{};
@@ -1378,7 +1378,7 @@ button.on{background:color-mix(in srgb,var(--acc) 16%,var(--panel2));border-colo
         var mer=merAt(f);
         if(F.ripple){ var w=Math.sin((f-108)/16); lv+=3.2*w; mer-=1.6*(0.5-0.5*w); }
         if(F.suck){ lv-=19*gauss(f,560,24); if(mer!=null) mer-=14*gauss(f,560,26); }
-        if(F.roll){ lv-=cliff(f); mer = f>815 ? null : (mer==null?null:mer-9*gauss(f,760,14)); }
+        if(F.roll){ lv-=cliff(f); mer = mer==null?null:mer-0.55*cliff(f); }
         if(F.ingress && mer!=null) mer-=16*gauss(f,633,16);
         if(lv<LMIN+0.5) lv=LMIN+0.5;
         return {f:f, level:lv, mer:mer}; }); }
@@ -1461,7 +1461,7 @@ button.on{background:color-mix(in srgb,var(--acc) 16%,var(--panel2));border-colo
         why:'A long or undersized run, old degraded cable, RG59 where RG6 belongs, or too many splits on a long drop.',
         fix:'Shorten or replace the run, use RG6 (RG11 for long runs), cut unnecessary splits, and amplify only where the run truly needs it.'},
       fault:{n:'Roll-off',t:'Roll-off — the top of the band falls away',band:[850,1010,'var(--bad)'],
-        see:'Normal across most of the band, then the high end drops off toward the noise floor and stays down. The MER line quits early.',
+        see:'Normal across most of the band, then the high end drops off toward the noise floor and stays down. The MER line falls right along with it — as the level sinks toward the noise, the signal gets less clean, channel by channel.',
         why:'Water in the cable or a fitting (it hurts the high end first), a corroded or loose connector, or a part not rated for the full band — like an old 860 MHz splitter.',
         fix:'Re-make the fittings, swap the ground block and splitter, check the drop for water, then re-scan from the tap inward.'},
       suck:{n:'Suck-out',t:'Suck-out — a notch in the band',band:[505,615,'var(--bad)'],
