@@ -295,7 +295,7 @@ button.on{background:color-mix(in srgb,var(--acc) 16%,var(--panel2));border-colo
   </div>
   <div class="take">RX tells you <span class="k">what's arriving</span>. TX tells you <span class="k">how hard the modem works to answer</span>. A problem in the line usually shows up in both.</div>
   <button class="scriptbtn" data-script="s-rx-tx" style="margin-top:14px">🎙 Voiceover script</button>
-  <div class="script" id="s-rx-tx"><span class="lbl">Module 2 · ~0:35</span><p>One cable, two directions, split by frequency. Downstream comes to the house on the high band — that's your RX. Upstream goes back on the low band — that's your TX, how loud the modem has to talk to be heard. If the line has a problem, you'll usually see it in both.</p></div>
+  <div class="script" id="s-rx-tx"><span class="lbl">Module 2 · ~0:45</span><p>One cable, two directions, split by frequency. Downstream comes to the house on the high band — SC-QAM channels first, then two wide OFDM blocks near the top. That's your RX. Upstream goes back on the low band — four QAM carriers and one wide OFDMA block, each with its own TX reading. TX is how loud the modem has to talk to be heard. If the line has a problem, you'll usually see it in both.</p></div>
 </section>
 
 <!-- ===================== 3. QUALITY ===================== -->
@@ -447,7 +447,7 @@ button.on{background:color-mix(in srgb,var(--acc) 16%,var(--panel2));border-colo
     <div class="take bad">Same shape as the faulted run above. The levels slide from <span class="k">+4</span> down to <span class="k">−11</span> and still pass, then crash to <span class="k">−36</span> above 951 MHz. One roll-off, <span class="k">two PHT fails</span>: the dead slices fail on level, and they drag the block's mean MER under 33.</div>
   </div>
   <button class="scriptbtn" data-script="s-scan">🎙 Voiceover script</button>
-  <div class="script" id="s-scan"><span class="lbl">Module 5 · ~1:15</span><p>Two things on every scan: the bars are your levels, the line of dots is MER. Coax loss goes up with frequency, so a long run tilts downhill — a smooth ramp. The tap can arrive tilted too: uphill near an amp, flatter at the end of the line. Downhill? An equalizer knocks the low end down to match. Uphill? A cable simulator knocks the top down. But no part fixes a fault — add water or a bad fitting and the EQ can't save it. Now flip to the fault: the top falls off a wall, channels drop into the floor, the MER line quits. That's not cable loss. Loss tilts. Faults cliff.</p></div>
+  <div class="script" id="s-scan"><span class="lbl">Module 5 · ~1:15</span><p>Two things on every scan: the bars are your levels, the line of dots is MER. Coax loss goes up with frequency, so a long run tilts downhill — a smooth ramp. The tap can arrive tilted too: uphill near an amp, flatter at the end of the line. Downhill? An equalizer knocks the low end down to match. Uphill? A cable simulator knocks the top down. But no part fixes a fault — add water or a bad fitting and the EQ can't save it. Now flip to the fault: the top of the band falls away — that's a roll-off. Channels drop into the noise floor, and the MER line quits. That's not cable loss. Loss tilts. Faults cliff.</p></div>
 </section>
 
 <!-- ===================== 6. IMPAIRMENTS ===================== -->
