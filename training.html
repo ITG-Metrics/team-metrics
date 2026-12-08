@@ -306,9 +306,9 @@ button.on{background:color-mix(in srgb,var(--acc) 16%,var(--panel2));border-colo
     <div id="db-meter"></div>
     <div class="eq" id="db-power"></div>
     <h3 style="margin:20px 0 4px">The whole spectrum at the modem</h3>
-    <p style="margin:0 0 10px">Cable doesn't lose the same amount everywhere: <span class="k">the higher the frequency, the more it loses</span>. Splitters and the ground block cost about the same across the band. Add parts and watch the high end drop faster than the low end. Hover or tap a channel for its level and PHT result.</p>
+    <p style="margin:0 0 10px">Cable doesn't lose the same amount everywhere: <span class="k">the higher the frequency, the more it loses</span>. Splitters and the ground block cost about the same across the band. Add a run of cable and the orange shows what it took off each channel: a little at the bottom, a lot at the top. Add a splitter and the orange is nearly even. Hover or tap a channel for its level and PHT result.</p>
     <div class="svgwrap"><svg id="db-spec" viewBox="0 0 760 300" role="img" aria-label="Downstream spectrum at the modem for the path you built"></svg></div>
-    <div class="legend"><div><span class="sw" style="background:var(--bar)"></span>Level at the modem</div><div><span class="sw" style="background:none;border-top:2px dashed var(--warn);height:0;border-radius:0"></span>Level that left the tap</div><div><span class="sw" style="background:none;border-top:2px dashed var(--bad);height:0;border-radius:0"></span>PHT fail lines</div></div>
+    <div class="legend"><div><span class="sw" style="background:var(--bar)"></span>Level at the modem</div><div><span class="sw" style="background:none;border-top:2px dashed var(--warn);height:0;border-radius:0"></span>Level that left the tap</div><div><span class="sw" style="background:#ff5c61;height:2px;border-radius:0"></span>PHT fail lines</div><div><span class="sw" style="background:var(--warn);opacity:.55"></span>What the last part took off</div></div>
     <div class="eq" id="db-band"></div>
     <p style="font-size:12px;margin:10px 0 0">Part losses are typical values at about 600 MHz. Cable loss is scaled by frequency; the tap is shown flat so you only see what the path does. Real parts vary a little by brand.</p>
   </div>
@@ -472,7 +472,7 @@ button.on{background:color-mix(in srgb,var(--acc) 16%,var(--panel2));border-colo
     </div></div>
     <div class="svgwrap"><svg id="sc-tilt" viewBox="0 0 760 300"></svg></div>
     <div class="stats"><div class="stat"><b id="sc-lo">–</b><span>low end (108 MHz)</span></div><div class="stat"><b id="sc-hi">–</b><span>high end (~1 GHz)</span></div><div class="stat"><b id="sc-tl">–</b><span>tilt at the modem (high − low)</span></div></div>
-    <div class="tiltstat"><span class="pill" id="sc-st"></span><span style="font-size:12px;color:var(--mut)">Dashed red = PHT fail lines (±12 below 639 MHz, −15 on OFDM)</span></div>
+    <div class="tiltstat"><span class="pill" id="sc-st"></span><span style="font-size:12px;color:var(--mut)">Solid red = PHT fail lines (±12 below 639 MHz, −15 on OFDM)</span></div>
     <div class="take" id="sc-take"></div>
     <div class="two" style="margin-top:14px">
       <div class="box"><h3 style="color:var(--acc);font-size:15px">Equalizer (EQ)</h3><p>Knocks down the <span class="k">low end</span> to match a sagging high end — flattens a <span class="k">downhill</span> signal from a long drop. It can't add signal, so it costs you level at the bottom: only use it when there's room.</p></div>
@@ -663,7 +663,8 @@ button.on{background:color-mix(in srgb,var(--acc) 16%,var(--panel2));border-colo
 
   function grid(svg,opts){ opts=opts||{};
     var g=el('g'), v;
-    for(v=LMIN; v<=LMAX; v+=10){ var y=yL(v);
+    var step=(LMAX-LMIN)>60?10:5;
+    for(v=LMIN; v<=LMAX; v+=step){ var y=yL(v);
       g.appendChild(el('line',{x1:P.l,y1:y,x2:W-P.r,y2:y,stroke:'var(--line)','stroke-width':v===0?1.3:0.7,opacity:v===0?0.9:0.5}));
       g.appendChild(txt(P.l-7,y+3,v,'end','var(--mut)',11)); }
     if(opts.dots!==false) for(v=MMIN; v<=MMAX; v+=5) g.appendChild(txt(W-P.r+7,yM(v)+3,v,'start','var(--dot)',11));
@@ -675,17 +676,21 @@ button.on{background:color-mix(in srgb,var(--acc) 16%,var(--panel2));border-colo
     g.appendChild(txt(W/2,H-4,'Frequency (MHz)','middle','var(--mut)',11));
     svg.appendChild(g);
   }
-  function draw(svg,data,opts){
-    opts=opts||{}; svg.innerHTML=''; grid(svg,opts);
+  function withRange(o,fn){ var a=LMIN,b=LMAX; if(o&&o.range){ LMIN=o.range[0]; LMAX=o.range[1]; } try{ return fn(); } finally{ LMIN=a; LMAX=b; } }
+  function draw(svg,data,opts){ opts=opts||{}; withRange(opts,function(){ draw0(svg,data,opts); }); }
+  function draw0(svg,data,opts){
+    svg.innerHTML=''; grid(svg,opts);
     if(opts.band){ var b=opts.band; svg.appendChild(el('rect',{x:xF(b[0]),y:P.t,width:xF(b[1])-xF(b[0]),height:H-P.t-P.b,fill:b[2],opacity:0.13})); }
     var bw=(W-P.l-P.r)/data.length*0.72, gb=el('g');
     data.forEach(function(d){ var x=xF(d.f), y0=yL(LMIN), y=yL(d.level);
       gb.appendChild(el('rect',{x:x-bw/2,y:Math.min(y,y0),width:bw,height:Math.max(1,Math.abs(y0-y)),fill:'var(--bar)',opacity:0.92,rx:1})); });
     svg.appendChild(gb);
+    if(opts.ghost){ var gg=el('g'); opts.ghost.forEach(function(d){ var y=yL(Math.max(LMIN,d.level)), yb=yL(Math.max(LMIN,data.filter(function(q){return q.f===d.f;})[0].level));
+        if(y<yb-0.5) gg.appendChild(el('rect',{x:xF(d.f)-bw/2,y:y,width:bw,height:yb-y,fill:'var(--warn)',opacity:0.45,rx:1})); }); svg.appendChild(gg); }
     if(opts.ref!=null){ svg.appendChild(el('line',{x1:xF(108),y1:yL(opts.ref),x2:xF(1002),y2:yL(opts.ref),stroke:'var(--warn)','stroke-width':1.6,'stroke-dasharray':'7 4',opacity:0.95}));
       svg.appendChild(txt(xF(1002),yL(opts.ref)-6,'at the tap','end','var(--warn)',11)); }
     if(opts.limits){ [[108,639,12],[108,639,-12],[639,1002,-15]].forEach(function(L){
-      svg.appendChild(el('line',{x1:xF(L[0]),y1:yL(L[2]),x2:xF(L[1]),y2:yL(L[2]),stroke:'var(--bad)','stroke-width':1.2,'stroke-dasharray':'5 4',opacity:0.8})); }); }
+      svg.appendChild(el('line',{x1:xF(L[0]),y1:yL(L[2]),x2:xF(L[1]),y2:yL(L[2]),stroke:'#ff5c61','stroke-width':2,opacity:1})); }); }
     if(opts.dots===false){ finish(svg,data,opts); return; }
     var segs=[],cur=[];
     data.forEach(function(d){ if(d.mer==null){ if(cur.length){segs.push(cur);cur=[];} } else cur.push(d); });
@@ -698,7 +703,8 @@ button.on{background:color-mix(in srgb,var(--acc) 16%,var(--panel2));border-colo
   /* ---- channel tooltips on every scan chart ---- */
   function finish(svg,data,opts){ svg._data=data; svg._opts=opts||{}; if(svg._hi!=null) drawHi(svg); hookTip(svg); }
   function bandOf(f){ return f<639?'SC-QAM':(f<807?'OFDM 1':(f<813?'between OFDM blocks':'OFDM 2')); }
-  function drawHi(svg){ var d=svg._data&&svg._data[svg._hi]; if(!d) return; var o=svg.querySelector('.hi'); if(o) o.remove();
+  function drawHi(svg){ withRange(svg._opts,function(){ drawHi0(svg); }); }
+  function drawHi0(svg){ var d=svg._data&&svg._data[svg._hi]; if(!d) return; var o=svg.querySelector('.hi'); if(o) o.remove();
     var g=el('g',{class:'hi'}), x=xF(d.f), bw=(W-P.l-P.r)/svg._data.length*0.72;
     g.appendChild(el('line',{x1:x,y1:P.t,x2:x,y2:H-P.b,stroke:'#fff','stroke-width':1,opacity:0.35,'stroke-dasharray':'3 3'}));
     g.appendChild(el('rect',{x:x-bw/2-1.5,y:yL(d.level)-1.5,width:bw+3,height:Math.max(1,yL(LMIN)-yL(d.level))+3,fill:'none',stroke:'#fff','stroke-width':1.5,rx:2}));
@@ -708,7 +714,8 @@ button.on{background:color-mix(in srgb,var(--acc) 16%,var(--panel2));border-colo
     if(svg._hooked) return; svg._hooked=true;
     var tip=document.createElement('div'); tip.className='ctip'; svg.parentNode.appendChild(tip);
     function hide(){ tip.style.display='none'; svg._hi=null; var o=svg.querySelector('.hi'); if(o) o.remove(); }
-    function move(e){
+    function move(e){ withRange(svg._opts,function(){ move0(e); }); }
+    function move0(e){
       var r=svg.getBoundingClientRect(), vb=svg.viewBox.baseVal, x=(e.clientX-r.left)/r.width*vb.width;
       var data=svg._data; if(!data||x<P.l||x>W-P.r){ hide(); return; }
       var f=FMIN+(x-P.l)/(W-P.l-P.r)*(FMAX-FMIN), bi=0, bd=1e9;
@@ -716,7 +723,7 @@ button.on{background:color-mix(in srgb,var(--acc) 16%,var(--panel2));border-colo
       if(bd>14){ hide(); return; }
       var d=data[bi], o=svg._opts; svg._hi=bi; drawHi(svg);
       var floor = d.level<=LMIN+0.6;
-      var lvl = floor ? '≤ −40 dBmV <span class="m">(in the noise floor)</span>' : fmt(d.level)+' dBmV';
+      var lvl = floor ? '≤ '+String(LMIN).replace('-','−')+' dBmV <span class="m">'+(LMIN<=-40?'(in the noise floor)':'(below the chart)')+'</span>' : fmt(d.level)+' dBmV';
       var ph='';
       if(o.limits){ var fail = d.f<639 ? (d.level>=12||d.level<=-12) : d.level<-15;
         ph='<br>PHT: '+(fail?'<span class="no">FAIL</span> <span class="m">('+(d.f<639?'±12 limit':'below −15')+')</span>':'<span class="ok">pass</span>'); }
@@ -912,7 +919,7 @@ button.on{background:color-mix(in srgb,var(--acc) 16%,var(--panel2));border-colo
       var total=start, eq=[start.toFixed(1)];
       chain.forEach(function(k){ var p=byK[k]; total+=p.db;
         var a=document.createElement('span'); a.className='ar'; a.textContent='→'; c.appendChild(a);
-        var s=document.createElement('span'); s.className='chip'+(p.db>0?' gain':''); s.textContent=p.n+' '+fmt(p.db); c.appendChild(s);
+        var s=document.createElement('span'); s.className='chip'+(p.db>0?' gain':''); s.textContent=p.n+' '+fmt(p.db)+(p.cable?'  (low '+fmt(lossAt(p,108))+' / high '+fmt(lossAt(p,1002))+')':''); c.appendChild(s);
         eq.push((p.db<0?'− ':'+ ')+Math.abs(p.db).toFixed(1)); });
       var a2=document.createElement('span'); a2.className='ar'; a2.textContent='→ 🏠 modem'; c.appendChild(a2);
       $('db-eq').textContent=eq.join(' ')+' = '+total.toFixed(1)+' dBmV';
@@ -928,9 +935,10 @@ button.on{background:color-mix(in srgb,var(--acc) 16%,var(--panel2));border-colo
       else rs='about '+(ratio<10?ratio.toFixed(1):Math.round(ratio))+'× the power that left the tap';
       $('db-power').innerHTML='Net change <span class="k">'+fmt(net)+' dB</span> → '+rs+'.';
       var data=FREQS.map(function(f){ var L=start;
-        chain.forEach(function(k){ var p=byK[k]; L+= p.cable ? p.db*Math.sqrt(f/REF) : p.db*(1+0.12*(f-REF)/(1002-REF)); });
-        return {f:f, level:Math.max(LMIN+0.5,L), mer:null}; });
-      var spec=$('db-spec'), opts={limits:true,dots:false,ref:start};
+        chain.forEach(function(k){ L+=lossAt(byK[k],f); });
+        return {f:f, level:Math.max(-29.5,L), mer:null}; });
+      var spec=$('db-spec'), prevPath=chain.length?specAt(start,chain.slice(0,-1)):null,
+          opts={limits:true,dots:false,ref:start,range:[-30,25],ghost:prevPath};
       if(animOK && specPrev) animate(spec,specPrev,data,opts); else draw(spec,data,opts);
       specPrev=data; animOK=false;
       var lo=data[0].level, hi=data[data.length-1].level, nf=0;
@@ -940,6 +948,8 @@ button.on{background:color-mix(in srgb,var(--acc) 16%,var(--panel2));border-colo
         (nf?'<span style="color:#ff8a8e;font-weight:700">'+nf+' of '+data.length+' channels fail PHT.</span>':'<span style="color:var(--acc);font-weight:700">Every channel passes PHT.</span>');
     }
     var REF=607, specPrev=null, animOK=false;
+    function lossAt(p,f){ return p.cable ? p.db*Math.sqrt(f/REF) : p.db*(1+0.12*(f-REF)/(1002-REF)); }
+    function specAt(start,ch){ return FREQS.map(function(f){ var L=start; ch.forEach(function(k){ L+=lossAt(byK[k],f); }); return {f:f, level:Math.max(-29.5,L)}; }); }
     $('db-start').addEventListener('input',render);
     $('db-undo').addEventListener('click',function(){ chain.pop(); animOK=true; render(); });
     $('db-clear').addEventListener('click',function(){ chain=[]; animOK=true; render(); });
@@ -1176,7 +1186,7 @@ button.on{background:color-mix(in srgb,var(--acc) 16%,var(--panel2));border-colo
         R.forEach(function(d,i){ var fail=d[1]<-15, y=Y(d[1]), y0=Y(Y0);
           var rc=el('rect',{x:X(d[0])-bw/2,y:Math.min(y,y0),width:bw,height:Math.max(1,y0-y),rx:1,fill:fail?'var(--bad)':'var(--bar)',opacity:i===sel?1:0.82,stroke:i===sel?'#fff':'none','stroke-width':1.5,style:'cursor:pointer'});
           rc.addEventListener('click',function(){ sel=i; paint(); }); svg.appendChild(rc); });
-        svg.appendChild(el('line',{x1:l,y1:Y(-15),x2:w-r,y2:Y(-15),stroke:'var(--bad)','stroke-width':1.6,'stroke-dasharray':'6 4'}));
+        svg.appendChild(el('line',{x1:l,y1:Y(-15),x2:w-r,y2:Y(-15),stroke:'#ff5c61','stroke-width':2}));
         svg.appendChild(txt(w-r-6,Y(-15)-7,'PHT fail line: −15 dBmV','end','#ff8a8e',11.5));
         var d=R[sel]; $('sc-rf').innerHTML=d[0]+' MHz: '+fmt(d[1])+' <span style="font-size:13px;color:'+(d[1]<-15?'#ff8a8e':'var(--acc)')+'">'+(d[1]<-15?'FAIL':'pass')+'</span>'; }
       paint(); })();
