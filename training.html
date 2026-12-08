@@ -1923,7 +1923,7 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
     MODS.forEach(function(m){ var h=m.el.querySelector('.mhead'); if(!h) return; h.setAttribute('data-n', m.num?String(m.num).padStart(2,'0'):(m.id==='glossary'?'A–Z':'★'));
       if(m.num){ var p=document.createElement('span'); p.className='mprog'; p.innerHTML='<i style="width:'+(m.num/total*100)+'%"></i>'; var l=document.createElement('span'); l.className='mprog-l'; l.textContent='Module '+m.num+' of '+total; h.appendChild(p); h.appendChild(l); } });
     document.querySelectorAll('.nav a').forEach(function(a){ var id=a.getAttribute('data-id'), sec=document.getElementById('m-'+id); if(sec) a.style.setProperty('--nh',getComputedStyle(sec).getPropertyValue('--hue')); });
-    var TH=[['color','Color-coded'],['current','Classic'],['manual','Field manual'],['meter','Meter']], th='color';
+    var TH=[['color','Color-coded'],['manual','Field manual']], th='color';
     try{ th=localStorage.getItem('rf-theme')||'color'; }catch(e){}
     var sel=document.createElement('select'); sel.className='thsel'; sel.setAttribute('aria-label','Page style');
     TH.forEach(function(t){ var o=document.createElement('option'); o.value=t[0]; o.textContent='🎨 '+t[1]; sel.appendChild(o); });
