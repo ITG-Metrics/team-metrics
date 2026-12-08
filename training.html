@@ -307,9 +307,9 @@ button.on{background:color-mix(in srgb,var(--acc) 16%,var(--panel2));border-colo
     <div class="eq" id="db-power"></div>
     <p style="font-size:12px;margin:10px 0 0">Part losses are typical mid-band values — real parts vary a little by brand and frequency.</p>
   </div>
-  <div class="take">In dB you never multiply. <span class="k">Tap level − every loss + every gain = what the modem sees.</span></div>
+  <div class="take">In dB you never multiply. <span class="k">Tap level − every loss = what the modem sees.</span></div>
   <button class="scriptbtn" data-script="s-decibel" style="margin-top:14px">🎙 Voiceover script</button>
-  <div class="script" id="s-decibel"><span class="lbl">Module 1 · ~0:45</span><p>A dB is a ratio — how much more or less. dBmV is an actual level, measured against one millivolt. Because it's logarithmic, three dB is double or half the power, and ten dB is ten times. And here's the best part — in dB, gains and losses just add up. Start with what's at the tap, subtract every splitter and every foot of cable, add any amp, and that's what the modem sees. Build a path and watch the number.</p></div>
+  <div class="script" id="s-decibel"><span class="lbl">Module 1 · ~0:45</span><p>A dB is a ratio — how much more or less. dBmV is an actual level, measured against one millivolt. Because it's logarithmic, three dB is double or half the power, and ten dB is ten times. And here's the best part — in dB, gains and losses just add up. Start with what's at the tap, subtract every splitter and every foot of cable, and that's what the modem sees. Build a path and watch the number.</p></div>
 </section>
 
 <!-- ===================== 2. RX / TX ===================== -->
@@ -885,10 +885,11 @@ button.on{background:color-mix(in srgb,var(--acc) 16%,var(--panel2));border-colo
       {k:'gb',  n:'Ground block',      db:-0.5},
       {k:'c50', n:'50 ft RG6',         db:-3.0},
       {k:'c100',n:'100 ft RG6',        db:-6.0},
+      {k:'r50', n:'50 ft RG11',        db:-1.9},
+      {k:'r100',n:'100 ft RG11',       db:-3.8},
       {k:'s2',  n:'2-way splitter',    db:-3.5},
       {k:'s3',  n:'3-way (low leg)',   db:-7.0},
-      {k:'s4',  n:'4-way splitter',    db:-7.0},
-      {k:'amp', n:'Drop amp',          db:+15.0}
+      {k:'s4',  n:'4-way splitter',    db:-7.0}
     ];
     var byK={}; parts.forEach(function(p){ byK[p.k]=p; });
     var chain=['gb','c100','s2'];
