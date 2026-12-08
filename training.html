@@ -1057,6 +1057,16 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
       <div><b>Pre-errors</b> (pre-FEC) — bits the signal got wrong but error correction fixed. A few can happen; a count that keeps climbing means trouble is building.</div>
       <div><b>Post-errors</b> (post-FEC) — errors error correction <i>couldn't</i> fix. Those are what the customer sees as pixelation. There should be none.</div>
     </div>
+    <div class="two" style="margin-top:12px">
+      <div class="box" style="border-left:4px solid #7cc8ff;border-radius:0 10px 10px 0"><p style="margin:0 0 6px"><b style="color:#3a9be0">Pre-errors: a warning</b></p><ul style="margin:0;padding-left:18px;font-size:14.5px">
+        <li>The signal got some bits wrong, but error correction <b>caught and fixed them</b>.</li>
+        <li>A few can be tolerated: the customer <b>doesn't see them</b>, because they're fixed before the picture.</li>
+        <li>If they <b>keep rising</b>, error correction is falling behind. Sooner or later it can't keep up, and service suffers.</li></ul></div>
+      <div class="box" style="border-left:4px solid #ff5c61;border-radius:0 10px 10px 0"><p style="margin:0 0 6px"><b style="color:#e0444a">Post-errors: a red flag</b></p><ul style="margin:0;padding-left:18px;font-size:14.5px">
+        <li>Errors that error correction <b>could not fix</b>.</li>
+        <li>They go straight into the picture: <b>pixelation, freezing, dropped audio</b>, slow internet.</li>
+        <li><b>Any</b> post-errors at the tap mean the signal is already degraded. Don't pass it.</li></ul></div>
+    </div>
     <p style="margin-top:12px">Any one of these at the tap means the signal is degraded. Pick a case and watch it run:</p>
     <div class="px-scen" id="px-scen"><button data-s="clean" class="on">Clean carrier</button><button data-s="prestep">Pre-errors climbing</button><button data-s="spike">Sudden post-error spike</button><button data-s="burst">Intermittent hits</button><button data-s="low">Low MER</button></div>
     <div class="px-live" id="px-live"></div>
