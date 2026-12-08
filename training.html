@@ -711,7 +711,22 @@ button.on{background:color-mix(in srgb,var(--acc) 16%,var(--panel2));border-colo
   </div>
 
   <div class="card">
-    <h3>7 · Fails that aren't RF</h3>
+    <h3>7 · The WAN Score — a week-long health check</h3>
+    <p>Every other section of the PHT grades the moment you hit Submit. The <b>Wan Score</b> looks back. It rates how steady the gateway's connection has been, on a 0–100 scale where <span class="k">higher is healthier</span>, and it shows two numbers:</p>
+    <div class="collist">
+      <div><b>Wan Score</b> — how the connection is doing now.</div>
+      <div><b>Minimum (7 Days)</b> — the worst it got over the past week.</div>
+      <div><b>Overall Status</b> — a color summary. Healthy homes show green.</div>
+      <div><b>Message</b> — what the PHT wants you to check when something's off.</div>
+    </div>
+    <p style="margin-top:12px">Four real readings. Tap one to see how to read it.</p>
+    <div class="svgwrap"><svg id="ph-wan" viewBox="0 0 760 236" role="img" aria-label="Four real WAN Score readings: current score and 7-day minimum"></svg></div>
+    <div class="codebox" id="ph-wan-read" style="margin-top:10px"></div>
+    <div class="take">Read it as a trend, not a pass/fail number. <span class="k">High and steady</span> means the connection has been healthy all week. <span class="k">A gap between now and the 7-day low</span> means something happened this week. <span class="k">A noticeably lower score with a warning</span> means the customer has been having trouble on and off — even if every RF section passes today. Treat it as a heads-up: re-make the fittings, check the drop and tap levels, and look for damaged cable before you leave, because that's the job that turns into a repeat.</div>
+  </div>
+
+  <div class="card">
+    <h3>8 · Fails that aren't RF</h3>
     <div class="collist">
       <div><b>MoCA · POE_FILTER</b> — “Possible missing POE filter.” Install a point-of-entry filter at the ground block so the home's MoCA network stays inside the house.</div>
       <div><b>Unexpected eSTB</b> — a set-top on the line that isn't on the account. Find it: a box that wasn't removed, a wrong account, or one that needs provisioning.</div>
@@ -721,7 +736,7 @@ button.on{background:color-mix(in srgb,var(--acc) 16%,var(--panel2));border-colo
   </div>
   <div class="take">Read the device line's message first — it names the section. Open only what failed, read the numbers against the windows you know, and <span class="k">prove where it goes bad before you fix or RTM.</span></div>
   <button class="scriptbtn" data-script="s-pht" style="margin-top:14px">🎙 Voiceover script</button>
-  <div class="script" id="s-pht"><span class="lbl">Module 8 · ~1:00</span><p>Time to read a real PHT. It's a tree: start at the top, follow the fails down, and skip everything that passed. Find the device that failed — its message column is your summary. DSRX is a downstream level problem, DSSNR is downstream noise, USREG means upstream channels didn't register, and RANGING STATUS means the modem couldn't range on a channel. Levels fine but SNR dead on a few channels, like 627 and 633? That's the 600 megahertz cell band leaking in — tighten fittings and terminate ports. The top of OFDM 2 failing on level and MER together? That's high-end loss — scan at the tap to prove where. Online on only one of four upstream channels? Look at the one that works, then check fittings and low-band ingress. And a Flux or ICFR fail is a reflection — re-make that leg's connectors. Read the code, open what failed, and prove it before you fix or RTM.</p></div>
+  <div class="script" id="s-pht"><span class="lbl">Module 8 · ~1:00</span><p>Time to read a real PHT. It's a tree: start at the top, follow the fails down, and skip everything that passed. Find the device that failed — its message column is your summary. DSRX is a downstream level problem, DSSNR is downstream noise, USREG means upstream channels didn't register, and RANGING STATUS means the modem couldn't range on a channel. Levels fine but SNR dead on a few channels, like 627 and 633? That's the 600 megahertz cell band leaking in — tighten fittings and terminate ports. The top of OFDM 2 failing on level and MER together? That's high-end loss — scan at the tap to prove where. Online on only one of four upstream channels? Look at the one that works, then check fittings and low-band ingress. And a Flux or ICFR fail is a reflection — re-make that leg's connectors. Then check the WAN Score: it looks back a whole week, so a low or dipping score means the customer's been having trouble on and off, even if everything passes today. Read the code, open what failed, and prove it before you fix or RTM.</p></div>
 </section>
 
 <!-- ===================== GLOSSARY ===================== -->
@@ -1112,7 +1127,8 @@ button.on{background:color-mix(in srgb,var(--acc) 16%,var(--panel2));border-colo
       ["RANGING_STATUS","The modem couldn't finish ranging on a channel (e.g. “OFDMA Ranging Status not active”).","D3.0 Upstreams or D3.1 OFDMA Upstreams — T3 counts climbing go with it.","Usually upstream: noise, ingress, or TX too high or low. Check TX in window, fittings and open ports."],
       ["UNRESPONSIVE","The PHT couldn't reach the modem at all.","The device line shows no stats.","Power and lights, online state, levels at the modem. Reboot and re-run before you chase RF."],
       ["Flux / ICFR","The upstream equalizer sees a reflection.","Flux Result — “ICFR > 3.0” with a PMT value.","Find the mismatch on that device's leg: fittings, kinks, open ports, a bad splitter."],
-      ["POE_FILTER","Possible missing point-of-entry filter (MoCA).","Analysis — Category MOCA.","Install a PoE filter at the ground block."]
+      ["POE_FILTER","Possible missing point-of-entry filter (MoCA).","Analysis — Category MOCA.","Install a PoE filter at the ground block."],
+      ["Wan Score","A week-long health score for the gateway's connection, with a color status.","Wan Score Result — current score, 7-day minimum, Overall Status and Message.","Read it as a trend. A low or dipping score with an intermittent-issue warning = re-make fittings, check drop and tap, look for damaged cable."]
     ];
     var wrap=$('ph-codes'), box=$('ph-code'); if(!wrap) return;
     function pick(i){ var c=CODES[i]; wrap.querySelectorAll('button').forEach(function(b,k){ b.classList.toggle('on',k===i); });
@@ -1150,6 +1166,29 @@ button.on{background:color-mix(in srgb,var(--acc) 16%,var(--panel2));border-colo
       document.addEventListener('pointerdown',function(e){ if(!svg.contains(e.target)) tip.style.display='none'; });
     })();
 
+
+    // WAN Score: four real readings (gateway IDs removed)
+    (function(){ var svg=$('ph-wan'), box=$('ph-wan-read'); if(!svg) return;
+      var R=[{n:97.61,m:97.61,s:'green',msg:'Pass',r:'High and steady: now and the 7-day low are the same. This connection has been healthy all week.'},
+             {n:95.68,m:95.61,s:'green',msg:'Pass',r:'High, with barely any gap. A healthy week with only normal small wobble.'},
+             {n:89.89,m:86.73,s:'green',msg:'Pass',r:'Still green, but the 7-day low sits a few points under today. Something dipped this week. Worth a closer look at fittings while you\u2019re there.'},
+             {n:75.72,m:75.72,s:'gray',msg:'Intermittent issue detected \u2014 verify drop and tap signals, wiring intact, connectors secure and tight',r:'Noticeably lower than the healthy homes, and the PHT came back \u201cPass w Warnings\u201d with an intermittent-issue message. The customer has likely been having trouble on and off. The RF sections can all pass and this still points at a loose fitting or damaged cable: re-make connectors, check the drop and tap, and look for cuts or scratches.'}];
+      var W,H,P,X,rowH,sel=0,NAR;
+      function paint(){ NAR=window.innerWidth<560; W=NAR?430:760; H=NAR?300:236; P=NAR?{l:62,r:14,t:28,b:30}:{l:120,r:200,t:28,b:30}; X=function(v){ return P.l+(v-50)/50*(W-P.l-P.r); }; rowH=(H-P.t-P.b)/R.length;
+        svg.setAttribute('viewBox','0 0 '+W+' '+H); svg.innerHTML='';
+        [50,60,70,80,90,100].forEach(function(v){ svg.appendChild(el('line',{x1:X(v),y1:P.t-6,x2:X(v),y2:H-P.b,stroke:'var(--line)','stroke-width':0.7,opacity:0.6})); svg.appendChild(txt(X(v),H-P.b+16,v,'middle','var(--mut)',11)); });
+        svg.appendChild(txt(P.l,14,'Wan Score (0\u2013100, axis starts at 50) \u00b7 white tick = 7-day low','start','var(--mut)',11));
+        R.forEach(function(d,i){ var y=P.t+i*rowH+rowH/2, g=el('g',{style:'cursor:pointer'}), col=d.s==='green'?'var(--acc)':'#9aa6b8';
+          if(i===sel) g.appendChild(el('rect',{x:4,y:y-rowH/2+3,width:W-8,height:rowH-6,rx:8,fill:'color-mix(in srgb,var(--acc) 9%,transparent)',stroke:'var(--line)'}));
+          g.appendChild(txt(NAR?8:14,y+4,'Home '+(i+1),'start','var(--ink)',13));
+          if(!NAR) g.appendChild(el('circle',{cx:P.l-20,cy:y,r:6,fill:col}));
+          g.appendChild(el('rect',{x:X(50),y:y-7,width:X(d.n)-X(50),height:14,rx:3,fill:col,opacity:0.85}));
+          if(d.n-d.m>0.3) g.appendChild(el('rect',{x:X(d.m),y:y-7,width:X(d.n)-X(d.m),height:14,fill:'var(--warn)',opacity:0.55}));
+          g.appendChild(el('line',{x1:X(d.m),y1:y-12,x2:X(d.m),y2:y+12,stroke:'var(--ink)','stroke-width':2}));
+          if(NAR) g.appendChild(txt(X(50),y+24,d.n.toFixed(2)+' \u00b7 7-day low '+d.m.toFixed(2),'start','var(--mut)',12)); else g.appendChild(txt(X(100)+12,y+4,d.n.toFixed(2)+'  (7-day low '+d.m.toFixed(2)+')','start','var(--mut)',12));
+          g.addEventListener('click',function(){ sel=i; paint(); }); svg.appendChild(g); });
+        var d=R[sel]; box.innerHTML='<p><b>Home '+(sel+1)+'</b> \u2014 now <b>'+d.n.toFixed(2)+'</b>, 7-day low <b>'+d.m.toFixed(2)+'</b>, status <b>'+d.s+'</b>, message: '+d.msg+'</p><p>'+d.r+'</p>'; }
+      paint(); window.addEventListener('resize',function(){ if((window.innerWidth<560)!==NAR) paint(); }); })();
     // ICFR ripple across one 6.4 MHz channel
     (function(){ var svg=$('ph-icfr'), W=760,H=210,P={l:44,r:20,t:20,b:34}, a=axes(svg,W,H,P,32.4,38.8,-3,3,[33,34,35,36,37,38],[-3,-2,-1,0,1,2,3],'Frequency (MHz) — one 6.4 MHz upstream channel at 35.6','dB');
       svg.appendChild(el('rect',{x:P.l,y:a.Y(1.5),width:W-P.l-P.r,height:a.Y(-1.5)-a.Y(1.5),fill:'var(--acc)',opacity:0.08}));
@@ -1504,6 +1543,7 @@ button.on{background:color-mix(in srgb,var(--acc) 16%,var(--panel2));border-colo
       {t:"RANGING_STATUS",a:"ranging",c:"field",m:"pht",d:"PHT message: the modem couldn't finish ranging on an upstream channel, so it can't transmit there.",tip:"Usually upstream noise or ingress, or TX out of window."},
       {t:"POE filter",a:"point-of-entry filter, MoCA filter",c:"plant",m:"pht",d:"A filter at the ground block that keeps the home's MoCA network inside the house. The PHT flags \u201cPossible missing POE filter\u201d under MoCA.",tip:""},
       {t:"MoCA",a:"",c:"plant",m:"pht",d:"Networking over the home's coax between the gateway and boxes, on frequencies above our signals.",tip:""},
+      {t:"WAN Score",a:"Wan Score",c:"field",m:"pht",d:"A 0\u2013100 health score for the gateway's connection over the past week, shown with the current score, the 7-day minimum and a color status. Higher and steadier is healthier.",tip:"Even with every RF section passing, a warning here means on-and-off trouble \u2014 check fittings and the drop before you leave."},
       {t:"T3 timeout",a:"T3",c:"modem",m:"windows",d:"The modem asked the CMTS for ranging and got no answer. Usually an upstream problem — noise, ingress or TX maxed out.",tip:""},
       {t:"T4 timeout",a:"T4",c:"modem",m:"windows",d:"The modem stopped getting its regular check-ins from the CMTS, so it resets. Often a sign of a severe upstream or level problem.",tip:""},
       {t:"Partial service",a:"",c:"modem",m:"impairments",d:"The modem lost some of its bonded channels and is running on fewer. Usually a level or noise problem on part of the band.",tip:"It still works, just slower — easy to miss if you only check that it's online."},
