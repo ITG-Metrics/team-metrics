@@ -61,7 +61,7 @@ button.on{background:color-mix(in srgb,var(--acc) 16%,var(--panel2));border-colo
 <style id="themes">
 /* per-module hue (decorative only; pass/fail colours unchanged) */
 #m-start{--hue:#37e29a} #m-basics{--hue:#3fb0c0} #m-talk{--hue:#7aa2ff} #m-decibel{--hue:#f0b000} #m-rx-tx{--hue:#ff8a4c}
-#m-quality{--hue:#c58cff} #m-tap{--hue:#e07ad0} #m-windows{--hue:#37e29a} #m-scan{--hue:#3fb0c0} #m-impairments{--hue:#ff6b8b} #m-localize{--hue:#f0b000} #m-pht{--hue:#7aa2ff} #m-glossary{--hue:#9fb0c3}
+#m-quality{--hue:#c58cff} #m-tap{--hue:#e07ad0} #m-quiz{--hue:#37e29a} #m-windows{--hue:#37e29a} #m-scan{--hue:#3fb0c0} #m-impairments{--hue:#ff6b8b} #m-localize{--hue:#f0b000} #m-pht{--hue:#7aa2ff} #m-glossary{--hue:#9fb0c3}
 
 .mprog,.mprog-l{display:none}
 /* ===== A · COLOR-CODED ===== */
@@ -136,7 +136,7 @@ html[data-theme="meter"] .gval{color:#38f28f;text-shadow:0 0 10px rgba(56,242,14
 html[data-theme="color"][data-mode="light"]{--bg:#eef2f7;--panel:#ffffff;--panel2:#f4f7fb;--ink:#172033;--mut:#56637a;--line:#d3dae6;--acc:#0f9d63;--warn:#b77900;--bad:#d1343d}
 html[data-mode="light"] body{background:var(--bg)}
 html[data-mode="light"] #m-start{--hue:#10a86a} html[data-mode="light"] #m-basics{--hue:#138ea0} html[data-mode="light"] #m-talk{--hue:#3f6be0}
-html[data-mode="light"] #m-decibel{--hue:#d49400} html[data-mode="light"] #m-rx-tx{--hue:#e5672a} html[data-mode="light"] #m-quality{--hue:#9a5ae6} html[data-mode="light"] #m-tap{--hue:#b8449f}
+html[data-mode="light"] #m-decibel{--hue:#d49400} html[data-mode="light"] #m-rx-tx{--hue:#e5672a} html[data-mode="light"] #m-quality{--hue:#9a5ae6} html[data-mode="light"] #m-tap{--hue:#b8449f} html[data-mode="light"] #m-quiz{--hue:#10a86a}
 html[data-mode="light"] #m-windows{--hue:#10a86a} html[data-mode="light"] #m-scan{--hue:#138ea0} html[data-mode="light"] #m-impairments{--hue:#e0446a}
 html[data-mode="light"] #m-localize{--hue:#d49400} html[data-mode="light"] #m-pht{--hue:#3f6be0} html[data-mode="light"] #m-glossary{--hue:#6b7a90}
 html[data-mode="light"] .card{box-shadow:0 1px 2px rgba(20,30,50,.06),0 6px 18px rgba(20,30,50,.06)}
@@ -992,6 +992,30 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
   <div class="script" id="s-pht"><span class="lbl">Module 9 · ~1:00</span><p>Time to read a real PHT. It's a tree: start at the top, follow the fails down, and skip everything that passed. Find the device that failed — its message column is your summary. DSRX is a downstream level problem, DSSNR is downstream noise, USREG means upstream channels didn't register, and RANGING STATUS means the modem couldn't range on a channel. Levels fine but SNR dead on a few channels, like 627 and 633? That's the 600 megahertz cell band leaking in — tighten fittings and terminate ports. The top of OFDM 2 failing on level and MER together? That's high-end loss — scan at the tap to prove where. Online on only one of four upstream channels? Look at the one that works, then check fittings and low-band ingress. And a Flux or ICFR fail is a reflection — re-make that leg's connectors. Then check the WAN Score: it looks back a whole week, so a low or dipping score means the customer's been having trouble on and off, even if everything passes today. Read the code, open what failed, and prove it before you fix or RTM.</p></div>
 </section>
 
+<!-- ===================== FINAL QUIZ ===================== -->
+<section class="mod" id="m-quiz" data-title="Final quiz">
+  <style>
+    .fq-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+    .fq-bar{flex:1 1 200px;height:8px;border-radius:4px;background:color-mix(in srgb,var(--ink) 12%,transparent);overflow:hidden} .fq-bar i{display:block;height:100%;background:var(--hue,var(--acc));width:0;transition:width .3s}
+    .fq-meta{font-size:13px;color:var(--mut);white-space:nowrap}
+    .fq-tag{display:inline-block;font-size:11px;letter-spacing:.04em;text-transform:uppercase;font-weight:700;padding:3px 9px;border-radius:999px;background:color-mix(in srgb,var(--hue,var(--acc)) 18%,transparent);color:var(--ink);margin-bottom:8px}
+    .fq-q{font-size:17px;color:var(--ink);margin:4px 0 12px;line-height:1.5}
+    .fq-opts{display:grid;gap:8px} .fq-opts button{text-align:left;padding:12px 14px;font-size:15px;line-height:1.4}
+    .fq-opts button.right{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 18%,var(--panel2))} .fq-opts button.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 15%,var(--panel2))}
+    .fq-why{margin-top:12px;display:none} .fq-why.show{display:block}
+    .fq-nav{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+    .fq-score{font-size:44px;font-weight:800;line-height:1;margin:6px 0}
+    .fq-rev{display:grid;gap:8px;margin-top:12px} .fq-rev div{padding:10px 12px;border-radius:10px;background:var(--panel2);border:1px solid var(--line);font-size:14px}
+    .fq-rev b.no{color:#ff8a8e} .fq-rev a{color:var(--dot)}
+  </style>
+  <div class="mhead"><span class="tag">Check yourself</span><h2>🏁 Final quiz</h2>
+  <p>Questions from every module, plus <span class="k">real-world troubleshooting scenarios</span>. Pick an answer to see why it's right or wrong. At the end you'll see your score and which modules to go back to.</p></div>
+  <div class="card" id="fq-card">
+    <div class="fq-top"><span class="fq-meta" id="fq-pos"></span><div class="fq-bar"><i id="fq-prog"></i></div><span class="fq-meta" id="fq-pts"></span></div>
+    <div id="fq-body"></div>
+  </div>
+</section>
+
 <!-- ===================== GLOSSARY ===================== -->
 <section class="mod" id="m-glossary" data-title="Glossary">
   <style>
@@ -1820,6 +1844,65 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
       qw.appendChild(d); });
   })();
 
+  /* ================= Final quiz ================= */
+  (function(){
+    var body=$('fq-body'); if(!body) return;
+    // [module id, tag, question, options, correct index, why, scan signature or null]
+    var Q=[
+      ['decibel','The decibel','Signal goes up by 3 dB. Roughly what happened to the power?',['It doubled','It went up 3 times','It went up 30%'],0,'+3 dB is about double the power, and −3 dB is about half. +10 dB is ten times.'],
+      ['decibel','The decibel','The tap port reads +15 dBmV. You add a 2-way splitter (−3.5) and 100 ft of RG6 (about −6). About what reaches the modem?',['+5.5 dBmV','+24.5 dBmV','+9 dBmV'],0,'In dB you just add and subtract: 15 − 3.5 − 6 = 5.5 dBmV.'],
+      ['rx-tx','Downstream vs upstream','On a mid-split node, where does the upstream (modem talking back) live?',['On the low frequencies, below the downstream','On the highest frequencies, above 1 GHz','Mixed in between the downstream channels'],0,'Upstream uses the low end of the cable (up to about 85 MHz on mid-split). Downstream starts above it, at 108 MHz.'],
+      ['rx-tx','Downstream vs upstream','What does RX measure?',['The power of each downstream channel arriving at the modem','How loud the modem transmits','How clean the signal is'],0,'RX is downstream receive level, per channel. TX is how loud the modem transmits upstream. MER is how clean.'],
+      ['quality','Strength vs quality','A channel reads +2 dBmV, right in the middle of the window, but its MER is 27 dB. What’s going on?',['Plenty of signal, but it’s dirty: noise or interference is getting in','The level is too low','Nothing, MER doesn’t matter if the level is good'],0,'Strength and quality are different things. A good level with poor MER means noise is mixed in, often ingress.'],
+      ['windows','Levels in spec','An SC-QAM channel reads exactly +12.0 dBmV. Another reads +12.1. What does the PHT say?',['+12.0 passes, +12.1 fails','Both fail','Both pass'],0,'The SC-QAM fail line is past ±12. Exactly 12.0 passes, even 12.1 over fails.'],
+      ['windows','Levels in spec','The modem’s TX is 54 dBmV. What does that tell you?',['It fails: the modem is shouting, there’s too much upstream loss','It’s healthy, higher TX is better','It fails because TX is too low'],0,'TX fails at 53 and above, and below 33. A high TX means the modem has to work hard to be heard: too much loss on the way back.'],
+      ['windows','Levels in spec','Which of these fails the PHT on the downstream?',['An SC-QAM channel with SNR of 31 dB','An OFDM slice at −14 dBmV','An SC-QAM channel at −11.5 dBmV'],0,'SC-QAM SNR fails under 33 dB. OFDM slices fail below −15, and SC-QAM levels fail past ±12, so the other two pass.'],
+      ['tap','The tap','What does a bigger tap number (23 vs 8) mean?',['The tap takes more off the hardline, so the house gets less','The tap gives the house more signal','The tap has more ports'],0,'The tap value is how much it takes away. Big numbers go where the hardline is strongest, right after an amp.'],
+      ['tap','The tap','Two houses, both with TX at 47 dBmV. One is on a 23 tap, one on an 8 tap. Which one is a concern?',['The house on the 8 tap','The house on the 23 tap','Neither'],0,'The tap value costs the same on the way back up. TX in the high 40s is normal on a 23 tap; on an 8 tap it means extra loss in the house.'],
+      ['scan','Loss, tilt & the scan','You hook up after a long run of RG6. What does the scan usually look like?',['A smooth downhill slope: highs lower than lows','A flat line','A sharp drop at one channel'],0,'Coax loses more at high frequencies, so a long run tilts the scan downhill in a smooth ramp.','tilt'],
+      ['impairments','Impairment catalog','What is this scan showing?',['Roll-off: the top of the band falls away','Suck-out','Standing waves'],0,'Levels are normal, then fall off a cliff near the top, and the MER drops with them. Classic roll-off: a bad fitting, water, or a part not rated for the full band.','fault'],
+      ['impairments','Impairment catalog','What is this scan showing?',['A suck-out: a chunk of channels dips, then recovers','Roll-off','Normal tilt'],0,'A notch in the middle that comes back on the other side is a suck-out, usually from a damaged cable or bad fitting.','suck'],
+      ['impairments','Impairment catalog','Levels look fine everywhere, but the MER dives on a couple of channels. What is it?',['Ingress: outside signal leaking in','Roll-off','The modem is bad'],0,'Normal levels with a sharp MER dip on a few channels means something is getting in, like cell signal in the 600 MHz band.','ingress'],
+      ['impairments','Impairment catalog','The bars go up and down in a regular wave across the band. What does that point to?',['Standing waves: a reflection from a bad fitting, kink or open port','Too much amplification','Normal for every house'],0,'A regular ripple is signal bouncing off a mismatch and coming back. Find the loose fitting, kinked cable or unterminated port.','ripple'],
+      ['talk','Modem & CMTS','A modem locks the downstream but never finishes ranging. Where do you look?',['The upstream: TX level, fittings, low-band ingress','Downstream levels','The customer’s Wi-Fi'],0,'Locking the downstream is step 1. Ranging is the modem talking back, so a ranging problem lives on the upstream (T3 timeouts, TX out of window).'],
+      ['talk','Modem & CMTS','Port SNR is low, and the neighbors on the same node are having trouble too. What is it most likely?',['The node: noise is getting into the shared upstream somewhere on the plant','The house you’re in','The modem'],0,'Port SNR is shared by every home on the node. Low port SNR plus struggling neighbors points to the plant. Note it and escalate.'],
+      ['pht','Reading a real PHT','The PHT message says USREG. What does that mean?',['Some upstream channels didn’t register, so the modem is on fewer upstream channels','Downstream levels are out of window','The modem is offline'],0,'USREG = partial upstream. Look for “Partial, Reg State <> 4” in the D3.0 upstream table.'],
+      ['pht','Reading a real PHT','Every RF section passes, but the WAN Score came back “Pass w Warnings” with an intermittent-issue message. What do you do?',['Treat it as a heads-up: re-make fittings, check the drop and tap, look for damaged cable','Ignore it, the PHT passed','Replace the modem'],0,'The WAN Score looks back over a week. A warning means on-and-off trouble even if today looks fine, which is how repeats happen.'],
+      ['localize','Scenario','PHT fails DSRX: the SC-QAM channels read −13 to −10 at the modem. At the tap, the port reads +11 at the low end. Inside, a 3-way feeds a 2-way, then 150 ft of RG6 and a corroded fitting at the modem. What’s your call?',['Fix it in the house: too much loss between the tap and the modem (splitter and cable)','RTM: the plant is low','Replace the modem'],0,'The tap reads fine, so the plant is healthy. Over 20 dB disappears between the tap and the modem: two splitters in a row, a long run and a bad fitting. Cut the extra splitting, shorten or replace the run, re-make the fitting, then re-test.'],
+      ['localize','Scenario','The scan at the tap shows the top of the band rolling off above 850 MHz, and the other ports on that tap look the same.',['RTM: it’s the plant, with the tap scan as proof','Replace the drop','Swap the modem'],0,'Every port on the tap shows it, so the signal is already bad when it reaches the tap. That’s plant, so document it and RTM.'],
+      ['localize','Scenario','A modem shows TX 55 dBmV and fails the PHT. The house is on an 8 tap. Inside you find a 4-way splitter feeding a 2-way, and an old fitting at the ground block.',['Remove the extra splitting and replace the fitting, then re-test TX','Call it plant and RTM','Turn the modem’s power down'],0,'On an 8 tap the tap barely costs anything, so a TX that high means loss in the house. Every splitter costs upstream too.'],
+      ['pht','Scenario','Levels are fine, but the PHT fails DSSNR on 627 and 633 MHz: SNR 27.5 and 0. Everything else is clean.',['Cell-phone ingress: tighten fittings, terminate open ports, replace damaged cable','Roll-off','The modem is bad'],0,'627 and 633 sit in the 600 MHz cell band. Good level with dead SNR on just those channels means outside signal is getting in.'],
+      ['tap','Scenario','You’re on a 14 tap. Your port reads 10 dB below the ports of the taps on both sides of it. The other ports on your tap read the same low level.',['The tap itself: document it and RTM for a tap replacement','Your drop','Your modem'],0,'The taps before and after yours read normal, so the hardline is healthy. But every port on this tap is low, so the problem is the tap itself.']
+    ];
+    var SCN={tilt:SIG.tilt,fault:SIG.fault,suck:SIG.suck,ingress:SIG.ingress,ripple:SIG.ripple};
+    var i=0, answers=[], best=0; try{ best=+(localStorage.getItem('rf-quiz-best')||0); }catch(e){}
+    function title(id){ var m=MODS.filter(function(x){ return x.id===id; })[0]; return m?((m.num?'Module '+m.num+': ':'')+m.el.getAttribute('data-title')):id; }
+    function head(){ $('fq-pos').textContent=i<Q.length?'Question '+(i+1)+' of '+Q.length:'Done'; $('fq-prog').style.width=(Math.min(i,Q.length)/Q.length*100)+'%';
+      var right=answers.filter(function(a){ return a.ok; }).length; $('fq-pts').textContent=right+' right'+(best?' · best '+best+'/'+Q.length:''); }
+    function shuffle(n){ var a=[]; for(var k=0;k<n;k++) a.push(k); for(k=n-1;k>0;k--){ var j=Math.floor(Math.random()*(k+1)); var t=a[k]; a[k]=a[j]; a[j]=t; } return a; }
+    function show(){ head(); if(i>=Q.length) return done();
+      var q=Q[i], ord=shuffle(q[3].length);
+      body.innerHTML='<span class="fq-tag">'+q[1]+'</span><div class="fq-q">'+q[2]+'</div>'+(q[6]?'<div class="svgwrap" style="margin-bottom:12px"><svg id="fq-scan" viewBox="0 0 760 300" role="img" aria-label="Spectrum scan for this question"></svg></div>':'')+
+        '<div class="fq-opts"></div><div class="take fq-why"></div><div class="fq-nav"><button id="fq-next" style="display:none">Next question →</button></div>';
+      if(q[6]) draw($('fq-scan'),SCN[q[6]](),{limits:true});
+      var box=body.querySelector('.fq-opts'), why=body.querySelector('.fq-why');
+      ord.forEach(function(k){ var b=document.createElement('button'); b.textContent=q[3][k]; b.addEventListener('click',function(){ if(answers[i]) return;
+        var ok=k===q[4]; answers[i]={ok:ok}; box.querySelectorAll('button').forEach(function(x,n){ if(ord[n]===q[4]) x.classList.add('right'); });
+        if(!ok) b.classList.add('wrong'); why.className='take fq-why show'+(ok?'':' bad'); why.innerHTML=(ok?'<b>Right.</b> ':'<b>Not quite.</b> ')+q[5]+' <a href="#'+q[0]+'" style="color:var(--dot)">Review '+title(q[0])+' →</a>';
+        var nx=$('fq-next'); nx.style.display=''; nx.textContent=i<Q.length-1?'Next question →':'See my score →'; head(); }); box.appendChild(b); });
+      $('fq-next').addEventListener('click',function(){ i++; show(); var c=$('fq-card'); if(c.scrollIntoView) c.scrollIntoView({block:'start',behavior:reduce?'auto':'smooth'}); });
+    }
+    function done(){ var right=answers.filter(function(a){ return a.ok; }).length; if(right>best){ best=right; try{ localStorage.setItem('rf-quiz-best',String(best)); }catch(e){} } head();
+      var pct=Math.round(right/Q.length*100), miss={};
+      Q.forEach(function(q,k){ if(answers[k] && !answers[k].ok) (miss[q[0]]=miss[q[0]]||[]).push(k+1); });
+      var msg=pct>=90?'Excellent — you’re ready for the field.':pct>=75?'Solid. Brush up on the modules below.':'Worth another pass through the modules below.';
+      body.innerHTML='<div class="fq-score">'+right+' / '+Q.length+'</div><p style="color:var(--ink);font-size:16px">'+pct+'% — '+msg+'</p>'+
+        (Object.keys(miss).length?'<h3 style="margin-top:14px">Go back to</h3><div class="fq-rev">'+Object.keys(miss).map(function(id){ return '<div><a href="#'+id+'"><b>'+title(id)+'</b></a> — missed question'+(miss[id].length>1?'s ':' ')+miss[id].join(', ')+'</div>'; }).join('')+'</div>':'<div class="take">You got every one. 🎉</div>')+
+        '<div class="fq-nav"><button id="fq-again">↻ Take it again</button></div>';
+      $('fq-again').addEventListener('click',function(){ i=0; answers=[]; show(); }); }
+    show();
+  })();
+
   /* ================= 5. Scan / tilt ================= */
   (function(){
     var tsvg=$('sc-tilt'), comp=0, F={};
@@ -2041,7 +2124,7 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
     ];
     G.sort(function(x,y){ return x.t.toLowerCase()<y.t.toLowerCase()?-1:1; });
     var secs=[].slice.call(document.querySelectorAll('section.mod')), modName={};
-    var gn=0; secs.forEach(function(s){ var id=s.id.slice(2), num=(['start','basics','talk','glossary'].indexOf(id)<0)?++gn:0; modName[id]=(num?'Module '+num+': ':'')+s.getAttribute('data-title'); });
+    var gn=0; secs.forEach(function(s){ var id=s.id.slice(2), num=(['start','basics','talk','quiz','glossary'].indexOf(id)<0)?++gn:0; modName[id]=(num?'Module '+num+': ':'')+s.getAttribute('data-title'); });
     var cat='all', q='', quiz=false, list=$('g-list'), cats=$('g-cats'), order=G.slice();
     function esc(s){ return String(s).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
     function hl(s){ s=esc(s); if(!q) return s; var re=new RegExp('('+esc(q).replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','ig'); return s.replace(re,'<mark>$1</mark>'); }
@@ -2098,9 +2181,10 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
     impairments:'The six fingerprints faults leave on a scan.',
     localize:'Test at the tap, work in — fix it or RTM.',
     pht:'Real PHT results, decoded: message codes, upstream tables, Flux.',
+    quiz:'24 questions and field scenarios from every module, with your score.',
     glossary:'Plain-English definitions for 60+ terms — search it or quiz yourself.'};
-  var ICON={basics:'🧭 ',talk:'🔁 ',glossary:'📖 '}, KICK={basics:'BEFORE YOU START',talk:'BEFORE YOU START · PART 2',glossary:'REFERENCE'}, cnt=0;
-  MODS.forEach(function(m){ m.num = (['start','basics','talk','glossary'].indexOf(m.id)<0) ? ++cnt : 0; });
+  var ICON={basics:'🧭 ',talk:'🔁 ',quiz:'🏁 ',glossary:'📖 '}, KICK={basics:'BEFORE YOU START',talk:'BEFORE YOU START · PART 2',quiz:'CHECK YOURSELF',glossary:'REFERENCE'}, cnt=0;
+  MODS.forEach(function(m){ m.num = (['start','basics','talk','quiz','glossary'].indexOf(m.id)<0) ? ++cnt : 0; });
   function num(m){ return m.num; }
   function label(i){ var m=MODS[i]; return (m.num?m.num+'. ':'')+(ICON[m.id]||'')+m.title; }
   MODS.forEach(function(m,i){
