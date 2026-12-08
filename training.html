@@ -32,6 +32,7 @@ button.on{background:color-mix(in srgb,var(--acc) 16%,var(--panel2));border-colo
 .vo .vop i{position:absolute;left:0;top:0;bottom:0;border-radius:3px;background:var(--acc);width:0}
 .vo label{font-size:12.5px;color:var(--mut);display:inline-flex;align-items:center;gap:6px;cursor:pointer;white-space:nowrap}
 .vo .vohint{flex-basis:100%;font-size:12.5px;color:var(--warn);display:none}
+.vo .vol{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden} .vo .vlb{border:0;border-radius:0;padding:4px 10px;font-size:12px;background:transparent;color:var(--mut)} .vo .vlb.on{background:color-mix(in srgb,var(--acc) 22%,transparent);color:var(--ink);font-weight:700}
 </style>
 </head>
 <body>
@@ -1410,27 +1411,40 @@ button.on{background:color-mix(in srgb,var(--acc) 16%,var(--panel2));border-colo
     var VO={start:1,basics:1,decibel:1,'rx-tx':1,quality:1,windows:1,scan:1,impairments:1,localize:1};
     var audio=new Audio(); audio.preload='none'; var curId=null, ui={};
     var auto=true; try{ auto=localStorage.getItem('rf-vo-auto')!=='0'; }catch(e){}
+    var LANGS={en:'EN',es:'ES'}, lang='en', want=false;
+    try{ var sl=localStorage.getItem('sc-lang'); if(sl) lang=sl; else if(/^es/i.test(navigator.language||'')) lang='es'; }catch(e){ if(/^es/i.test(navigator.language||'')) lang='es'; }
+    if(!LANGS[lang]) lang='en';
     function mm(t){ t=Math.max(0,Math.floor(t||0)); return Math.floor(t/60)+':'+String(t%60).padStart(2,'0'); }
     MODS.forEach(function(m){ if(!VO[m.id]) return;
       var bar=document.createElement('div'); bar.className='vo';
-      bar.innerHTML='<button class="vob" aria-label="Play voiceover">▶</button><span class="vot"><b>🎙 Voiceover</b> <span class="tm">0:00</span></span><div class="vop" role="slider" aria-label="Voiceover position"><i></i></div><label><input type="checkbox" class="voa"> Auto-play</label><span class="vohint">Tap ▶ to hear this module — your browser needs one tap before it plays sound.</span>';
+      bar.innerHTML='<button class="vob" aria-label="Play voiceover">▶</button><span class="vot"><b>🎙 Voiceover</b> <span class="tm">0:00</span></span><div class="vop" role="slider" aria-label="Voiceover position"><i></i></div><span class="vol"></span><label><input type="checkbox" class="voa"> Auto-play</label><span class="vohint">Tap ▶ to hear this module — your browser needs one tap before it plays sound.</span>';
       var head=m.el.querySelector('.mhead'); if(head && head.nextSibling) m.el.insertBefore(bar,head.nextSibling); else m.el.insertBefore(bar,m.el.firstChild);
       var o={bar:bar,btn:bar.querySelector('.vob'),tm:bar.querySelector('.tm'),fill:bar.querySelector('.vop i'),hint:bar.querySelector('.vohint'),chk:bar.querySelector('.voa')};
-      o.chk.checked=auto;
-      o.btn.addEventListener('click',function(){ if(curId!==m.id) load(m.id); if(audio.paused){ audio.play().then(sync,function(){}); } else audio.pause(); });
+      o.chk.checked=auto; o.lang=bar.querySelector('.vol');
+      Object.keys(LANGS).forEach(function(L){ var b=document.createElement('button'); b.type='button'; b.className='vlb'; b.textContent=LANGS[L]; b.setAttribute('data-l',L);
+        b.addEventListener('click',function(){ if(L===lang) return; var playing=curId===m.id&&!audio.paused; lang=L; try{ localStorage.setItem('sc-lang',L); }catch(e){} paintLang();
+          if(curId===m.id){ load(m.id); if(playing){ want=true; audio.play().catch(function(){}); } } }); o.lang.appendChild(b); });
+      o.btn.addEventListener('click',function(){ if(curId!==m.id) load(m.id); if(audio.paused){ want=true; audio.play().then(sync,function(){}); } else { want=false; audio.pause(); } });
       bar.querySelector('.vop').addEventListener('click',function(e){ if(curId!==m.id) load(m.id); var r=this.getBoundingClientRect(); var go=function(){ if(audio.duration) audio.currentTime=(e.clientX-r.left)/r.width*audio.duration; };
         if(audio.readyState>=1) go(); else audio.addEventListener('loadedmetadata',go,{once:true}); });
       o.chk.addEventListener('change',function(){ auto=this.checked; try{ localStorage.setItem('rf-vo-auto',auto?'1':'0'); }catch(e){} Object.keys(ui).forEach(function(k){ ui[k].chk.checked=auto; }); });
       ui[m.id]=o; });
-    function load(id){ audio.pause(); curId=id; audio.src='voice/'+id+'.mp4'; audio.load(); sync(); }
+    function load(id){ audio.pause(); curId=id; audio._fb=false; audio.src=lang==='en'?'voice/'+id+'.mp4':'voice/'+lang+'/'+id+'.mp4'; audio.load(); sync(); }
+    audio.addEventListener('error',function(){ if(audio._fb||!curId||lang==='en') return; audio._fb=true;
+      var u=ui[curId]; if(u){ u.hint.textContent='No '+({es:'Spanish'}[lang]||lang)+' voiceover for this module yet — playing English.'; u.hint.style.display='block'; }
+      audio.src='voice/'+curId+'.mp4'; audio.load(); if(want) audio.play().catch(function(){}); });
+    function paintLang(){ Object.keys(ui).forEach(function(k){ ui[k].lang.querySelectorAll('.vlb').forEach(function(b){ b.classList.toggle('on',b.getAttribute('data-l')===lang); }); }); }
+    paintLang();
     function sync(){ Object.keys(ui).forEach(function(k){ var o=ui[k], on=k===curId, play=on&&!audio.paused;
       o.btn.textContent=play?'❚❚':'▶'; o.btn.setAttribute('aria-label',play?'Pause voiceover':'Play voiceover');
       var d=on&&audio.duration?audio.duration:0, t=on?audio.currentTime:0;
-      o.tm.textContent=mm(t)+(d?' / '+mm(d):''); o.fill.style.width=(d?t/d*100:0)+'%'; if(play) o.hint.style.display='none'; }); }
+      o.tm.textContent=mm(t)+(d?' / '+mm(d):''); o.fill.style.width=(d?t/d*100:0)+'%'; if(play && !audio._fb) o.hint.style.display='none'; }); }
     ['play','pause','timeupdate','loadedmetadata','ended'].forEach(function(ev){ audio.addEventListener(ev,sync); });
     function onOpen(){ var id=(location.hash||'').replace('#','')||'start'; if(!MODS.some(function(m){return m.id===id;})) id='start';
       audio.pause(); curId=null; sync();
       if(!ui[id]) return; load(id);
+      ui[id].hint.textContent='Tap ▶ to hear this module — your browser needs one tap before it plays sound.'; ui[id].hint.style.display='none';
+      want=auto;
       if(auto){ var p=audio.play(); if(p&&p.catch) p.catch(function(){ ui[id].hint.style.display='block'; sync(); }); } }
     window.addEventListener('hashchange',onOpen); onOpen();
   })();
