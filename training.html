@@ -613,7 +613,7 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
 
 <!-- ===================== 4. WINDOWS ===================== -->
 <section class="mod" id="m-windows" data-title="Levels in spec">
-  <style>.gtitle{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.gval{font-size:28px;font-weight:700;font-variant-numeric:tabular-nums}.cons{font-size:14px;color:var(--ink);margin-top:10px}</style>
+  <style>.gtitle{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.gval{font-size:28px;font-weight:700;font-variant-numeric:tabular-nums}.cons{font-size:14px;color:var(--ink);margin-top:10px}.wviz{display:block;width:100%;max-width:720px;height:auto;margin-top:12px;border-radius:10px;background:var(--panel2);border:1px solid var(--line)}.wviz text{font:11.5px -apple-system,Segoe UI,Roboto,sans-serif;fill:var(--mut)} .wviz .lb{fill:var(--ink);font-weight:700}.wcap{font-size:12.5px;color:var(--mut);margin:4px 2px 0}.whatis{margin-top:14px;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:color-mix(in srgb,var(--dot) 8%,var(--panel2))} .whatis h4{margin:0 0 6px;font-size:15px;color:var(--ink)} .whatis p{margin:6px 0 0;font-size:14px}</style>
   <div class="mhead"><span class="tag">Module 4 · Foundations</span><h2>Levels in spec</h2>
   <p>Both directions have a window. <span class="k">Too low and too high are both problems</span> — the goal is the middle, with room on both sides. Slide each needle.</p></div>
   <div class="card">
@@ -621,6 +621,7 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
     <div class="gval" id="w-rx-v"></div>
     <div id="w-rx-m"></div>
     <div class="ctl" style="margin-top:12px"><input type="range" id="w-rx" min="-16" max="16" step="0.1" value="0" aria-label="RX level"></div>
+    <svg class="wviz" id="w-rx-g" viewBox="0 0 600 170" role="img" aria-label="Every SC-QAM channel is checked on its own. The green band is the pass window."></svg><p class="wcap">Every SC-QAM channel is checked on its own. The green band is the pass window.</p>
     <div class="cons" id="w-rx-c"></div>
   </div>
   <div class="card">
@@ -628,6 +629,7 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
     <div class="gval" id="w-tx-v"></div>
     <div id="w-tx-m"></div>
     <div class="ctl" style="margin-top:12px"><input type="range" id="w-tx" min="28" max="58" step="0.5" value="44" aria-label="TX level"></div>
+    <svg class="wviz" id="w-tx-g" viewBox="0 0 600 170" role="img" aria-label="The four upstream carriers the modem talks on. The green band is the pass window."></svg><p class="wcap">The four upstream carriers the modem talks on. The green band is the pass window.</p>
     <div class="cons" id="w-tx-c"></div>
   </div>
   <div class="card">
@@ -636,20 +638,30 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
     <div class="gval" id="w-qm-v"></div>
     <div id="w-qm-m"></div>
     <div class="ctl" style="margin-top:12px"><input type="range" id="w-qm" min="20" max="50" step="0.5" value="41" aria-label="SC-QAM SNR"></div>
+    <svg class="wviz" id="w-qm-g" viewBox="0 0 600 170" role="img" aria-label="SNR is the gap between the top of the channel and the noise under it. Less gap = dirtier channel."></svg><p class="wcap">SNR is the gap between the top of the channel and the noise under it. Less gap = dirtier channel.</p>
     <div class="cons" id="w-qm-c"></div>
   </div>
   <div class="card">
     <h3 style="margin:0 0 6px">⬇ OFDM — the two DOCSIS 3.1 blocks</h3>
     <p style="margin-bottom:4px">OFDM 1 (639–807 MHz) and OFDM 2 (813–999 MHz) are graded differently from SC-QAM: <span class="k">every 6 MHz slice</span> is checked for level, and <span class="k">each whole block</span> for MER.</p>
+    <div class="whatis"><h4>What's a “block”?</h4>
+      <p>Old-style SC-QAM sends data on lots of separate <b>6 MHz channels</b>, side by side. DOCSIS 3.1 uses <b>OFDM</b> instead: one <b>wide block</b> (about 168 MHz here) packed with <b>thousands of tiny subcarriers</b>. The modem treats the whole block as one big channel.</p>
+      <svg class="wviz" id="w-blk-g" viewBox="0 0 600 150" role="img" aria-label="SC-QAM channels next to an OFDM block"></svg>
+      <p>The PHT checks each block two ways: the <b>level of every 6 MHz slice</b> (the dotted lines) and the <b>MER of the whole block</b>.</p></div>
     <div class="gtitle" style="margin-top:14px"><span class="k">Slice level (RX)</span><span class="pill" id="w-of-st"></span></div>
     <div class="gval" id="w-of-v"></div>
     <div id="w-of-m"></div>
     <div class="ctl" style="margin-top:12px"><input type="range" id="w-of" min="-40" max="15" step="0.5" value="0" aria-label="OFDM slice level"></div>
+    <svg class="wviz" id="w-of-g" viewBox="0 0 600 170" role="img" aria-label="One OFDM block, split into 6 MHz slices. The slider sets the weakest slice; here the top of the block is rolling off."></svg><p class="wcap">One OFDM block, split into 6 MHz slices. The slider sets the weakest slice; here the top of the block is rolling off.</p>
     <div class="cons" id="w-of-c"></div>
+    <div class="whatis"><h4>What's “mean MER”?</h4>
+      <p>MER is measured on <b>every subcarrier</b> in the block. That's thousands of readings, so the PHT boils them down to one number: the <b>mean</b> (average). Mean MER under 33 dB fails the whole block.</p>
+      <p>Because it's an average, a <b>narrow dip</b> (a little ingress, one bad spot) can hide inside a passing mean, while a <b>wide problem</b> like a roll-off drags the whole average under 33. A passing mean doesn't prove every part of the block is clean; check the scan too.</p></div>
     <div class="gtitle" style="margin-top:22px"><span class="k">Block mean MER</span><span class="pill" id="w-om-st"></span></div>
     <div class="gval" id="w-om-v"></div>
     <div id="w-om-m"></div>
     <div class="ctl" style="margin-top:12px"><input type="range" id="w-om" min="20" max="50" step="0.5" value="42" aria-label="OFDM mean MER"></div>
+    <svg class="wviz" id="w-om-g" viewBox="0 0 600 170" role="img" aria-label="Each bar is a group of subcarriers in the block, with its own MER. The purple line is the mean the PHT grades."></svg><p class="wcap">Each bar is a group of subcarriers in the block, with its own MER. The purple line is the mean the PHT grades.</p>
     <div class="cons" id="w-om-c"></div>
   </div>
   <p style="font-size:12px">Fail lines match the PHT. SC-QAM RX fails past ±12 dBmV (12.0 passes, 12.1 fails), and an SC-QAM channel fails if its SNR is under 33 dB. OFDM slices fail below −15 dBmV, and an OFDM block fails if its mean MER is under 33 dB. TX fails under 33 or at 53 and up. The upper OFDM level limit isn't shown.</p>
@@ -2066,14 +2078,14 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
   (function(){
     var rx=makeMeter($('w-rx-m'),{min:-16,max:16,signed:true,zones:[[-16,-12,'zr'],[-12,-9,'za'],[-9,9,'zg'],[9,12,'za'],[12,16,'zr']],ticks:[-16,-12,-9,0,9,12,16]});
     var tx=makeMeter($('w-tx-m'),{min:28,max:58,zones:[[28,33,'zr'],[33,35,'za'],[35,51,'zg'],[51,53,'za'],[53,58,'zr']],ticks:[28,33,35,43,51,53,58]});
-    function rxR(){ var v=+$('w-rx').value; $('w-rx-v').textContent=fmt(v)+' dBmV'; rx.set(v);
+    function rxR(){ var v=+$('w-rx').value; $('w-rx-v').textContent=fmt(v)+' dBmV'; rx.set(v); rxV(v);
       var st=$('w-rx-st'), c=$('w-rx-c');
       if(Math.round(v*10)/10<-12){ pill(st,'st-r','Fails PHT — too low'); c.textContent='Past −12 dBmV the PHT fails it — even −12.1. (−12.0 itself still passes.) Too weak: errors, pixelation, dropouts. Hunt the loss — splitters, bad cable, bad fittings.'; }
       else if(Math.round(v*10)/10>12){ pill(st,'st-r','Fails PHT — too hot'); c.textContent='Past +12 dBmV the PHT fails it — even +12.1. (+12.0 itself still passes.) Overdriving the modem: distortion and errors even though it looks “strong.” Pad it down.'; }
       else if(v<-9){ pill(st,'st-a','Passes — close to the line'); c.textContent='Passes, but within 3 dB of the −12 fail line. One more split or a bit of weather and it fails — find the extra loss now.'; }
       else if(v>9){ pill(st,'st-a','Passes — close to the line'); c.textContent='Passes, but within 3 dB of the +12 fail line. Check for a missing pad or an amp the house doesn\'t need.'; }
       else { pill(st,'st-g','In window'); c.textContent = Math.abs(v)<=3 ? 'Right where you want it — room in both directions.' : 'In window, with room before either fail line.'; } }
-    function txR(){ var v=+$('w-tx').value; $('w-tx-v').textContent=v.toFixed(1)+' dBmV'; tx.set(v);
+    function txR(){ var v=+$('w-tx').value; $('w-tx-v').textContent=v.toFixed(1)+' dBmV'; tx.set(v); txV(v);
       var st=$('w-tx-st'), c=$('w-tx-c');
       if(v>=53){ pill(st,'st-r','Fails PHT — too high'); c.textContent='The PHT fails TX at 53 and up. The modem is near max power fighting loss in the upstream path — splitters, fittings, bad cable. Expect drops and T3 timeouts.'; }
       else if(v<33){ pill(st,'st-r','Fails PHT — too low'); c.textContent='The PHT fails TX under 33. The upstream path is too hot — look for a missing return pad or a short, direct run.'; }
@@ -2082,22 +2094,87 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
       else { pill(st,'st-g','In window'); c.textContent='Healthy — the modem is talking at a comfortable volume, with room before either fail line.'; } }
     var of=makeMeter($('w-of-m'),{min:-40,max:15,signed:true,zones:[[-40,-15,'zr'],[-15,-12,'za'],[-12,15,'zg']],ticks:[-40,-30,-15,0,15]});
     var om=makeMeter($('w-om-m'),{min:20,max:50,zones:[[20,33,'zr'],[33,36,'za'],[36,50,'zg']],ticks:[20,33,40,50]});
-    function ofR(){ var v=+$('w-of').value; $('w-of-v').textContent=fmt(v)+' dBmV'; of.set(v);
+    function ofR(){ var v=+$('w-of').value; $('w-of-v').textContent=fmt(v)+' dBmV'; of.set(v); ofV(v);
       var st=$('w-of-st'), c=$('w-of-c');
       if(v<-15){ pill(st,'st-r','Fails PHT — slice too low'); c.textContent='Below −15 dBmV the PHT fails that slice. When the top slices of OFDM 2 fail together, it\'s almost always a high-end roll-off — water, a bad fitting or an under-rated part.'; }
       else if(v<-12){ pill(st,'st-a','Passes — close to the line'); c.textContent='Passes, but within 3 dB of the −15 fail line. If it\'s the top of OFDM 2 sliding down, the roll-off is already starting.'; }
       else { pill(st,'st-g','In window'); c.textContent='Healthy slice level.'; } }
-    function omR(){ var v=+$('w-om').value; $('w-om-v').textContent=v.toFixed(1)+' dB'; om.set(v);
+    function omR(){ var v=+$('w-om').value; $('w-om-v').textContent=v.toFixed(1)+' dB'; om.set(v); omV(v);
       var st=$('w-om-st'), c=$('w-om-c');
       if(v<33){ pill(st,'st-r','Fails PHT — MER too low'); c.textContent='Mean MER under 33 dB fails the whole block. Dead slices at the top of the band drag the mean down, and so does ingress landing in the block.'; }
       else if(v<36){ pill(st,'st-a','Passes — close to the line'); c.textContent='Passes, but within 3 dB of the 33 fail line — not much room for noise.'; }
       else { pill(st,'st-g','In window'); c.textContent='Clean block — plenty of room above 33.'; } }
     var qm=makeMeter($('w-qm-m'),{min:20,max:50,zones:[[20,33,'zr'],[33,36,'za'],[36,50,'zg']],ticks:[20,33,40,50]});
-    function qmR(){ var v=+$('w-qm').value; $('w-qm-v').textContent=v.toFixed(1)+' dB'; qm.set(v);
+    function qmR(){ var v=+$('w-qm').value; $('w-qm-v').textContent=v.toFixed(1)+' dB'; qm.set(v); qmV(v);
       var st=$('w-qm-st'), c=$('w-qm-c');
       if(v<33){ pill(st,'st-r','Fails PHT — SNR too low'); c.textContent='Under 33 dB the PHT fails that channel (“Ds Snr < 33.0 dB”). If the level is fine and only a few channels fail, think ingress — 627 and 633 MHz sit in the 600 MHz cell band.'; }
       else if(v<36){ pill(st,'st-a','Passes — close to the line'); c.textContent='Passes, but within 3 dB of the 33 fail line — a little more noise and it fails.'; }
       else { pill(st,'st-g','In window'); c.textContent='Clean channel — most healthy SC-QAM channels read about 38–45 dB.'; } }
+
+    /* --- live visuals under each gauge --- */
+    function vz(id){ var g=$(id); g.innerHTML=''; return g; }
+    var NARROW=innerWidth<640, W=NARROW?380:600,H=NARROW?190:170,L=NARROW?36:46,R=10,T=24,B=26;
+    document.querySelectorAll('#m-windows .wviz').forEach(function(g){ g.setAttribute('viewBox','0 0 '+W+' '+(g.id==='w-blk-g'?150:H)); });
+    function tag(g,x,y,txt,anchor,col){ var w=txt.length*6.4+8, x0=anchor==='end'?x-w+4:(anchor==='middle'?x-w/2:x-4);
+      g.appendChild(el('rect',{x:x0,y:y-11,width:w,height:15,rx:4,fill:'var(--panel)',opacity:.92}));
+      var t=el('text',{x:x,y:y,'text-anchor':anchor||'start','font-weight':700}); t.textContent=txt; t.setAttribute('style','fill:'+(col||'var(--ink)')); g.appendChild(t); }
+    function sx(f,a,b){ return L+(f-a)/(b-a)*(W-L-R); }
+    function sy(v,a,b){ return T+(b-v)/(b-a)*(H-T-B); }
+    function stc(v,ok,amb){ return ok(v)?'var(--acc)':(amb(v)?'var(--warn)':'var(--bad)'); }
+    function axes(g,ya,yb,ticks,xa,xb,xt,unit){
+      ticks.forEach(function(t){ var y=sy(t,ya,yb); g.appendChild(el('line',{x1:L,x2:W-R,y1:y,y2:y,stroke:'var(--line)','stroke-width':.7}));
+        var tx=el('text',{x:L-6,y:y+4,'text-anchor':'end'}); tx.textContent=t; g.appendChild(tx); });
+      xt.forEach(function(f,i){ var last=i===xt.length-1, x=sx(f,xa,xb), tx=el('text',{x:last&&x>W-R-30?W-R:x,y:H-8,'text-anchor':last&&x>W-R-30?'end':'middle'}); tx.textContent=last?f+' MHz':f; g.appendChild(tx); });
+      var u2=el('text',{x:4,y:12}); u2.textContent=unit; g.appendChild(u2); }
+    function band(g,lo,hi,ya,yb,col,op){ var y1=sy(Math.min(hi,yb),ya,yb), y2=sy(Math.max(lo,ya),ya,yb); g.appendChild(el('rect',{x:L,y:y1,width:W-L-R,height:Math.max(0,y2-y1),fill:col,opacity:op})); }
+    function hline(g,v,ya,yb,col,dash,label,pos){ var y=sy(v,ya,yb); g.appendChild(el('line',{x1:L,x2:W-R,y1:y,y2:y,stroke:col,'stroke-width':1.6,'stroke-dasharray':dash||''}));
+      if(label){ if(pos==='L') tag(g,L+6,y-5,label,'start',col); else tag(g,W-R-4,pos==='Rb'?y+14:y-5,label,'end',col); } }
+    function chan(g,f0,f1,lv,floor,xa,xb,ya,yb,col){ var a=sx(f0,xa,xb),b=sx(f1,xa,xb),w=b-a,yt=sy(Math.min(lv,yb),ya,yb),yf=sy(Math.max(floor,ya),ya,yb);
+      g.appendChild(el('path',{d:'M'+a+' '+yf+' L'+(a+w*.12)+' '+yt+' L'+(b-w*.12)+' '+yt+' L'+b+' '+yf+' Z',fill:col,opacity:.85})); }
+    var JIT=[0.4,-0.6,0.2,-0.3,0.7,-0.2,0.1,-0.5,0.3,-0.1,0.5,-0.4];
+    function rxV(v){ var g=vz('w-rx-g'),ya=-20,yb=20,xa=400,xb=448;
+      band(g,-12,12,ya,yb,'var(--acc)',.13); axes(g,ya,yb,[-20,-12,0,12,20],xa,xb,NARROW?[405,423,441]:[405,417,429,441],'dBmV');
+      for(var i=0;i<7;i++){ var lv=v+JIT[i]; chan(g,402+i*6+.3,408+i*6-.3,lv,ya,xa,xb,ya,yb,stc(Math.round(lv*10)/10,function(x){return Math.abs(x)<=9;},function(x){return Math.abs(x)<=12;})); }
+      hline(g,12,ya,yb,'var(--bad)','5 4','+12 fail'); hline(g,-12,ya,yb,'var(--bad)','5 4','−12 fail'); }
+    function txV(v){ var g=vz('w-tx-g'),ya=20,yb=60,xa=10,xb=42;
+      band(g,33,53,ya,yb,'var(--acc)',.13); axes(g,ya,yb,[20,33,43,53,60],xa,xb,[16.4,22.8,29.2,35.6],'dBmV');
+      [16.4,22.8,29.2,35.6].forEach(function(f,i){ var lv=v+JIT[i]*.6; chan(g,f-3,f+3,lv,ya,xa,xb,ya,yb,stc(lv,function(x){return x>=35&&x<=51;},function(x){return x>=33&&x<53;})); });
+      hline(g,53,ya,yb,'var(--bad)','5 4','53 fail'); hline(g,33,ya,yb,'var(--bad)','5 4','33 fail'); }
+    var NZ=[]; for(var i=0;i<60;i++) NZ.push((Math.sin(i*2.3)+Math.sin(i*5.1))*1.1);
+    function qmV(v){ var g=vz('w-qm-g'),ya=-55,yb=5,xa=0,xb=30;
+      axes(g,ya,yb,[-50,-33,0],xa,xb,[],'dB'); var fl=-v;
+      var d='M'+L+' '+sy(ya,ya,yb); NZ.forEach(function(n,i){ d+=' L'+(L+i/(NZ.length-1)*(W-L-R))+' '+sy(fl+n,ya,yb); }); d+=' L'+(W-R)+' '+sy(ya,ya,yb)+' Z';
+      g.appendChild(el('path',{d:d,fill:'var(--mut)',opacity:.35}));
+      chan(g,12,18,0,fl,xa,xb,ya,yb,stc(v,function(x){return x>=36;},function(x){return x>=33;}));
+      hline(g,-33,ya,yb,'var(--warn)','6 4','fail line (SNR 33)','Rb');
+      var x=sx(20.5,xa,xb); g.appendChild(el('line',{x1:x,x2:x,y1:sy(0,ya,yb),y2:sy(fl,ya,yb),stroke:'var(--ink)','stroke-width':1.5,'marker-end':''}));
+      [0,fl].forEach(function(yv){ g.appendChild(el('line',{x1:x-6,x2:x+6,y1:sy(yv,ya,yb),y2:sy(yv,ya,yb),stroke:'var(--ink)','stroke-width':1.5})); });
+      var t=el('text',{x:x+10,y:sy(fl/2,ya,yb)+4,'class':'lb'}); t.textContent='SNR '+v.toFixed(1)+' dB'; g.appendChild(t);
+      var t2=el('text',{x:sx(15,xa,xb),y:sy(0,ya,yb)-4,'text-anchor':'middle','class':'lb'}); t2.textContent='channel'; g.appendChild(t2);
+      var t3=el('text',{x:sx(1,xa,xb),y:Math.min(sy(ya,ya,yb)-4,sy(fl,ya,yb)+16),'class':'lb'}); t3.textContent='noise floor'; g.appendChild(t3); }
+    function ofLv(v){ var a=[]; for(var i=0;i<28;i++){ var base=(v>=0?v:0)+JIT[i%12]*.8; if(v<0 && i>=18) base=JIT[i%12]*.4+(v)*Math.pow((i-17)/10,1.4); a.push(base); } a[27]=v; return a; }
+    function ofV(v){ var g=vz('w-of-g'),ya=-40,yb=15,xa=639,xb=807;
+      band(g,-15,15,ya,yb,'var(--acc)',.1); axes(g,ya,yb,[-40,-15,0,15],xa,xb,NARROW?[639,723,807]:[639,675,711,747,783,807],'dBmV');
+      ofLv(v).forEach(function(lv,i){ var f0=639+i*6, a=sx(f0,xa,xb)+.6,b=sx(f0+6,xa,xb)-.6,y=sy(Math.max(ya,Math.min(yb,lv)),ya,yb);
+        g.appendChild(el('rect',{x:a,y:y,width:b-a,height:sy(ya,ya,yb)-y,fill:stc(lv,function(x){return x>=-12;},function(x){return x>=-15;}),opacity:.85})); });
+      hline(g,-15,ya,yb,'var(--bad)','5 4','−15 fail'); }
+    var OMO=(function(){ var o=[]; for(var i=0;i<56;i++) o.push(Math.sin(i*1.7)*0.8+Math.sin(i*.37)*0.6); [21,22,23].forEach(function(i,k){ o[i]-=[7,11,7][k]; }); for(var i=46;i<56;i++) o[i]-=(i-45)*0.9; var m=o.reduce(function(a,b){return a+b;},0)/o.length; return o.map(function(x){ return x-m; }); })();
+    function omV(v){ var g=vz('w-om-g'),ya=15,yb=50,xa=639,xb=807;
+      axes(g,ya,yb,[20,33,40,50],xa,xb,NARROW?[639,723,807]:[639,675,711,747,783,807],'dB');
+      OMO.forEach(function(o,i){ var lv=v+o, f0=639+i*3, a=sx(f0,xa,xb)+.4,b=sx(f0+3,xa,xb)-.4,y=sy(Math.max(ya,Math.min(yb,lv)),ya,yb);
+        g.appendChild(el('rect',{x:a,y:y,width:b-a,height:sy(ya,ya,yb)-y,fill:stc(lv,function(x){return x>=36;},function(x){return x>=33;}),opacity:.8})); });
+      hline(g,33,ya,yb,'#ff8c1a','6 4','33 fail'); hline(g,v,ya,yb,'#a855f7','','mean '+v.toFixed(1),'L');
+      tag(g,sx(705,xa,xb),sy(Math.max(ya+3,v+OMO[22]),ya,yb)+16,'narrow dip','middle'); }
+    (function(){ var g=vz('w-blk-g'),xa=600,xb=820,H2=150,yb2=110;
+      function X(f){ return 20+(f-xa)/(xb-xa)*(W-40); }
+      for(var i=0;i<6;i++){ var a=X(603+i*6),b=X(609+i*6); g.appendChild(el('path',{d:'M'+a+' 110 L'+(a+3)+' 50 L'+(b-3)+' 50 L'+b+' 110 Z',fill:'var(--dot)',opacity:.8})); }
+      var bx0=X(639),bx1=X(807); g.appendChild(el('rect',{x:bx0,y:46,width:bx1-bx0,height:64,fill:'#a855f7',opacity:.12,stroke:'#a855f7','stroke-width':1.2,rx:3}));
+      for(var x=bx0+1.5;x<bx1;x+=2.2) g.appendChild(el('line',{x1:x,x2:x,y1:54,y2:110,stroke:'#a855f7','stroke-width':.8,opacity:.7}));
+      for(var f=645;f<807;f+=6){ var xx=X(f); g.appendChild(el('line',{x1:xx,x2:xx,y1:46,y2:110,stroke:'var(--ink)','stroke-width':.6,'stroke-dasharray':'2 3',opacity:.45})); }
+      g.appendChild(el('line',{x1:20,x2:W-20,y1:110,y2:110,stroke:'var(--line)'}));
+      [[X(601),NARROW?'SC-QAM':'SC-QAM: 6 MHz channels',34,'start'],[X(723),NARROW?'OFDM 1: one block':'OFDM 1: one block, thousands of subcarriers',34,'middle']].forEach(function(a){ var t=el('text',{x:a[0],y:a[2],'text-anchor':a[3],'class':'lb'}); t.textContent=a[1]; g.appendChild(t); });
+      [[X(603),'603'],[X(639),'639'],[X(807)-(NARROW?14:0),'807 MHz']].forEach(function(a){ var t=el('text',{x:a[0],y:128,'text-anchor':'middle'}); t.textContent=a[1]; g.appendChild(t); });
+      var t=el('text',{x:X(723),y:144,'text-anchor':'middle'}); t.textContent=NARROW?'dotted = 6 MHz slices':'dotted lines = the 6 MHz slices the PHT checks for level'; g.appendChild(t); })();
     $('w-qm').addEventListener('input',qmR); qmR();
     $('w-rx').addEventListener('input',rxR); $('w-tx').addEventListener('input',txR); $('w-of').addEventListener('input',ofR); $('w-om').addEventListener('input',omR); rxR(); txR(); ofR(); omR();
   })();
