@@ -1818,7 +1818,7 @@ button.on{background:color-mix(in srgb,var(--acc) 16%,var(--panel2));border-colo
 
   /* ---- voiceovers: play when a module opens ---- */
   (function(){
-    var VO={start:1,basics:1,decibel:1,'rx-tx':1,quality:1,windows:1,scan:1,impairments:1,localize:1};
+    var VO={start:1,basics:1,talk:1,decibel:1,'rx-tx':1,quality:1,windows:1,scan:1,impairments:1,localize:1,pht:1};
     var audio=new Audio(); audio.preload='none'; var curId=null, ui={};
     var auto=true; try{ auto=localStorage.getItem('rf-vo-auto')!=='0'; }catch(e){}
     var LANGS={en:'EN',es:'ES'}, lang='en', want=false;
