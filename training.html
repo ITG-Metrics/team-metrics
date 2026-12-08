@@ -159,6 +159,7 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
 .modebtn{display:inline-flex;align-items:center;gap:4px;font-size:12.5px;padding:5px 11px;border-radius:999px;margin-left:8px}
 @media (max-width:560px){.modebtn .lb{display:none}}
 @media (min-width:1100px){body.pcok .brand .modebtn{order:4;flex-basis:100%;justify-content:center;margin:0}}
+.fig{margin:0} .fig img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line);background:#1d2533} .fig figcaption{font-size:13.5px;color:var(--mut);margin-top:6px;line-height:1.45}
 </style>
 </head>
 <body>
@@ -818,6 +819,21 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
       <div class="why"><span class="h">Usual causes</span><span id="imp-why"></span></div>
       <div class="fix"><span class="h">What to do</span><span id="imp-fix"></span></div>
     </div>
+  </div>
+  <div class="card">
+    <h3>From the field: FM radio ingress at the bottom of the band</h3>
+    <p>One of the most common ingress shapes we see, from real meter scans. It shows up <span class="k">just below where the downstream starts (108 MHz)</span>, right in the FM radio band (88–108 MHz).</p>
+    <div class="two" style="margin-top:10px">
+      <figure class="fig"><img src="training-img/fm-clean.png" alt="Clean tap scan: flat low floor up to about 108 MHz, then a clean step up to the downstream" loading="lazy"><figcaption><b style="color:var(--acc)">Clean tap.</b> The floor stays flat and low, then one clean step up at about 108 MHz.</figcaption></figure>
+      <figure class="fig"><img src="training-img/fm-ingress.png" alt="Scan with a tall spike around 104 MHz, just below the start of the downstream" loading="lazy"><figcaption><b style="color:#ff8a8e">Ingress.</b> A tall spike around 104 MHz, poking up <i>above</i> the downstream itself.</figcaption></figure>
+    </div>
+    <figure class="fig" style="margin:12px auto 0;max-width:560px"><img src="training-img/fm-ingress-zoom.png" alt="Zoomed view of the same scan: ragged spikes between about 93 and 105 MHz" loading="lazy"><figcaption><b>Zoomed in:</b> instead of a clean step, the rise is ragged, with spikes between about 93 and 105 MHz. That's off-air radio getting into the cable.</figcaption></figure>
+    <div class="collist">
+      <div><b>Why it matters</b> — it sits right next to the first downstream channels and can spill into them. And it proves there's a hole in the shielding: the same hole lets noise <i>out</i> into the shared upstream.</div>
+      <div><b>Usual causes</b> — a loose or corroded fitting, a cracked or damaged cable shield, an open splitter port, a cheap splitter.</div>
+      <div><b>What to do</b> — check all the tap's ports. On every port = plant: save the scan and RTM. Only on your drop = tighten or replace fittings, terminate open ports, replace damaged cable, then scan again.</div>
+    </div>
+    <p style="font-size:12px;margin:10px 0 0">On these meter graphs, compare the <b>shape</b>, not the numbers: the dBmV scale is measured in thin slices of bandwidth, so −7 here isn't the channel level you'd see on a PHT.</p>
   </div>
   <div class="take">Same six shapes, every house. <span class="k">Normal ramp · steep slide · top falls away · notch · ripple · MER dip.</span> Name the shape, and you've half-found the fault.</div>
   <button class="scriptbtn" data-script="s-imp" style="margin-top:14px">🎙 Voiceover script</button>
