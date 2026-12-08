@@ -300,12 +300,17 @@ button.on{background:color-mix(in srgb,var(--acc) 16%,var(--panel2));border-colo
     <div style="display:flex;gap:8px;margin-top:8px"><button id="db-undo">↶ Undo</button><button id="db-clear">Clear</button></div>
     <div class="eq" id="db-eq"></div>
     <div style="display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-top:12px">
-      <div><div style="font-size:12px;color:var(--mut)">What the modem sees</div><div class="big" id="db-final">–</div></div>
+      <div><div style="font-size:12px;color:var(--mut)">What the modem sees (mid-band, ~600 MHz)</div><div class="big" id="db-final">–</div></div>
       <span class="pill" id="db-status"></span>
     </div>
     <div id="db-meter"></div>
     <div class="eq" id="db-power"></div>
-    <p style="font-size:12px;margin:10px 0 0">Part losses are typical mid-band values — real parts vary a little by brand and frequency.</p>
+    <h3 style="margin:20px 0 4px">The whole spectrum at the modem</h3>
+    <p style="margin:0 0 10px">Cable doesn't lose the same amount everywhere: <span class="k">the higher the frequency, the more it loses</span>. Splitters and the ground block cost about the same across the band. Add parts and watch the high end drop faster than the low end. Hover or tap a channel for its level and PHT result.</p>
+    <div class="svgwrap"><svg id="db-spec" viewBox="0 0 760 300" role="img" aria-label="Downstream spectrum at the modem for the path you built"></svg></div>
+    <div class="legend"><div><span class="sw" style="background:var(--bar)"></span>Level at the modem</div><div><span class="sw" style="background:none;border-top:2px dashed var(--warn);height:0;border-radius:0"></span>Level that left the tap</div><div><span class="sw" style="background:none;border-top:2px dashed var(--bad);height:0;border-radius:0"></span>PHT fail lines</div></div>
+    <div class="eq" id="db-band"></div>
+    <p style="font-size:12px;margin:10px 0 0">Part losses are typical values at about 600 MHz. Cable loss is scaled by frequency; the tap is shown flat so you only see what the path does. Real parts vary a little by brand.</p>
   </div>
   <div class="take">In dB you never multiply. <span class="k">Tap level − every loss = what the modem sees.</span></div>
   <button class="scriptbtn" data-script="s-decibel" style="margin-top:14px">🎙 Voiceover script</button>
@@ -656,30 +661,32 @@ button.on{background:color-mix(in srgb,var(--acc) 16%,var(--panel2));border-colo
     modem:    function(){ return mk(function(f){ return {level:lvl(f,150,9)-cliff(f)-(f>850?7:0), mer:f>790?null:merAt(f)-3-9*gauss(f,760,14)}; }); }
   };
 
-  function grid(svg){
+  function grid(svg,opts){ opts=opts||{};
     var g=el('g'), v;
     for(v=LMIN; v<=LMAX; v+=10){ var y=yL(v);
       g.appendChild(el('line',{x1:P.l,y1:y,x2:W-P.r,y2:y,stroke:'var(--line)','stroke-width':v===0?1.3:0.7,opacity:v===0?0.9:0.5}));
       g.appendChild(txt(P.l-7,y+3,v,'end','var(--mut)',11)); }
-    for(v=MMIN; v<=MMAX; v+=5) g.appendChild(txt(W-P.r+7,yM(v)+3,v,'start','var(--dot)',11));
+    if(opts.dots!==false) for(v=MMIN; v<=MMAX; v+=5) g.appendChild(txt(W-P.r+7,yM(v)+3,v,'start','var(--dot)',11));
     for(v=0; v<=1000; v+=200){ var x=xF(v);
       g.appendChild(el('line',{x1:x,y1:P.t,x2:x,y2:H-P.b,stroke:'var(--line)','stroke-width':0.6,opacity:0.35}));
       g.appendChild(txt(x,H-P.b+16,v,'middle','var(--mut)',11)); }
     g.appendChild(txt(6,P.t-6,'dBmV','start','var(--mut)',10));
-    g.appendChild(txt(W-6,P.t-6,'MER dB','end','var(--dot)',10));
+    if(opts.dots!==false) g.appendChild(txt(W-6,P.t-6,'MER dB','end','var(--dot)',10));
     g.appendChild(txt(W/2,H-4,'Frequency (MHz)','middle','var(--mut)',11));
     svg.appendChild(g);
   }
   function draw(svg,data,opts){
-    opts=opts||{}; svg.innerHTML=''; grid(svg);
+    opts=opts||{}; svg.innerHTML=''; grid(svg,opts);
     if(opts.band){ var b=opts.band; svg.appendChild(el('rect',{x:xF(b[0]),y:P.t,width:xF(b[1])-xF(b[0]),height:H-P.t-P.b,fill:b[2],opacity:0.13})); }
     var bw=(W-P.l-P.r)/data.length*0.72, gb=el('g');
     data.forEach(function(d){ var x=xF(d.f), y0=yL(LMIN), y=yL(d.level);
       gb.appendChild(el('rect',{x:x-bw/2,y:Math.min(y,y0),width:bw,height:Math.max(1,Math.abs(y0-y)),fill:'var(--bar)',opacity:0.92,rx:1})); });
     svg.appendChild(gb);
+    if(opts.ref!=null){ svg.appendChild(el('line',{x1:xF(108),y1:yL(opts.ref),x2:xF(1002),y2:yL(opts.ref),stroke:'var(--warn)','stroke-width':1.6,'stroke-dasharray':'7 4',opacity:0.95}));
+      svg.appendChild(txt(xF(1002),yL(opts.ref)-6,'at the tap','end','var(--warn)',11)); }
     if(opts.limits){ [[108,639,12],[108,639,-12],[639,1002,-15]].forEach(function(L){
       svg.appendChild(el('line',{x1:xF(L[0]),y1:yL(L[2]),x2:xF(L[1]),y2:yL(L[2]),stroke:'var(--bad)','stroke-width':1.2,'stroke-dasharray':'5 4',opacity:0.8})); }); }
-    if(opts.dots===false) return;
+    if(opts.dots===false){ finish(svg,data,opts); return; }
     var segs=[],cur=[];
     data.forEach(function(d){ if(d.mer==null){ if(cur.length){segs.push(cur);cur=[];} } else cur.push(d); });
     if(cur.length) segs.push(cur);
@@ -883,10 +890,10 @@ button.on{background:color-mix(in srgb,var(--acc) 16%,var(--panel2));border-colo
   (function(){
     var parts=[
       {k:'gb',  n:'Ground block',      db:-0.5},
-      {k:'c50', n:'50 ft RG6',         db:-3.0},
-      {k:'c100',n:'100 ft RG6',        db:-6.0},
-      {k:'r50', n:'50 ft RG11',        db:-1.9},
-      {k:'r100',n:'100 ft RG11',       db:-3.8},
+      {k:'c50', n:'50 ft RG6',         db:-3.0, cable:1},
+      {k:'c100',n:'100 ft RG6',        db:-6.0, cable:1},
+      {k:'r50', n:'50 ft RG11',        db:-1.9, cable:1},
+      {k:'r100',n:'100 ft RG11',       db:-3.8, cable:1},
       {k:'s2',  n:'2-way splitter',    db:-3.5},
       {k:'s3',  n:'3-way (low leg)',   db:-7.0},
       {k:'s4',  n:'4-way splitter',    db:-7.0}
@@ -896,7 +903,7 @@ button.on{background:color-mix(in srgb,var(--acc) 16%,var(--panel2));border-colo
     var pal=$('db-pal');
     parts.forEach(function(p){ var b=document.createElement('button'); if(p.db>0) b.className='gain';
       b.innerHTML='+ '+p.n+'<span class="db">'+fmt(p.db)+' dB</span>';
-      b.addEventListener('click',function(){ if(chain.length<10){ chain.push(p.k); render(); } }); pal.appendChild(b); });
+      b.addEventListener('click',function(){ if(chain.length<10){ chain.push(p.k); animOK=true; render(); } }); pal.appendChild(b); });
     var meter=makeMeter($('db-meter'),{min:-20,max:20,signed:true,zones:[[-20,-12,'zr'],[-12,-9,'za'],[-9,9,'zg'],[9,12,'za'],[12,20,'zr']],ticks:[-20,-12,0,12,20]});
     function render(){
       var start=+$('db-start').value; $('db-startv').textContent=start.toFixed(1)+' dBmV';
@@ -920,10 +927,22 @@ button.on{background:color-mix(in srgb,var(--acc) 16%,var(--panel2));border-colo
       else if(ratio<1) rs='about 1/'+(1/ratio<10?(1/ratio).toFixed(1):Math.round(1/ratio))+' of the power that left the tap';
       else rs='about '+(ratio<10?ratio.toFixed(1):Math.round(ratio))+'× the power that left the tap';
       $('db-power').innerHTML='Net change <span class="k">'+fmt(net)+' dB</span> → '+rs+'.';
+      var data=FREQS.map(function(f){ var L=start;
+        chain.forEach(function(k){ var p=byK[k]; L+= p.cable ? p.db*Math.sqrt(f/REF) : p.db*(1+0.12*(f-REF)/(1002-REF)); });
+        return {f:f, level:Math.max(LMIN+0.5,L), mer:null}; });
+      var spec=$('db-spec'), opts={limits:true,dots:false,ref:start};
+      if(animOK && specPrev) animate(spec,specPrev,data,opts); else draw(spec,data,opts);
+      specPrev=data; animOK=false;
+      var lo=data[0].level, hi=data[data.length-1].level, nf=0;
+      data.forEach(function(d){ if(d.f<639 ? (d.level>=12||d.level<=-12) : d.level<-15) nf++; });
+      $('db-band').innerHTML='Low end (108 MHz) <span class="k">'+lo.toFixed(1)+' dBmV</span> · high end (~1 GHz) <span class="k">'+hi.toFixed(1)+' dBmV</span> · '+
+        'the path took <span class="k">'+(start-lo).toFixed(1)+' dB</span> off the bottom and <span class="k">'+(start-hi).toFixed(1)+' dB</span> off the top. '+
+        (nf?'<span style="color:#ff8a8e;font-weight:700">'+nf+' of '+data.length+' channels fail PHT.</span>':'<span style="color:var(--acc);font-weight:700">Every channel passes PHT.</span>');
     }
+    var REF=607, specPrev=null, animOK=false;
     $('db-start').addEventListener('input',render);
-    $('db-undo').addEventListener('click',function(){ chain.pop(); render(); });
-    $('db-clear').addEventListener('click',function(){ chain=[]; render(); });
+    $('db-undo').addEventListener('click',function(){ chain.pop(); animOK=true; render(); });
+    $('db-clear').addEventListener('click',function(){ chain=[]; animOK=true; render(); });
     render();
   })();
 
