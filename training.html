@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RF Field Training — Cable &amp; DOCSIS Basics</title>
 <meta name="robots" content="noindex">
-<meta name="claude:search" content="An interactive training library for cable field technicians covering DOCSIS and RF basics in nine hands-on modules: decibels and signal-path math, downstream versus upstream, signal strength versus quality (MER) with a live constellation, level windows with gauges, cable loss and tilt on a channel scan, a catalog of impairment signatures, fault localization, and reading real PHT results from tap to modem. Dark RF-meter styling with animated charts, sliders and voiceover scripts.">
+<meta name="claude:search" content="An interactive training library for cable field technicians covering DOCSIS and RF basics in ten hands-on modules: decibels and signal-path math, downstream versus upstream, signal strength versus quality (MER) with a live constellation, level windows with gauges, cable loss and tilt on a channel scan, a catalog of impairment signatures, fault localization, and reading real PHT results from tap to modem. Dark RF-meter styling with animated charts, sliders and voiceover scripts.">
 <style>
 /* Design: dark RF-meter look (matches the Channel Scan widget). Tokens, base type, shared components. */
 :root{--bg:#1b2230;--panel:#222b3c;--panel2:#1f2838;--ink:#e6edf3;--mut:#9fb0c3;--line:#33405a;--bar:#cdd8e6;--dot:#3fb0c0;--acc:#37e29a;--warn:#f0b000;--bad:#e5565b;--r:14px}
@@ -61,7 +61,7 @@ button.on{background:color-mix(in srgb,var(--acc) 16%,var(--panel2));border-colo
 <style id="themes">
 /* per-module hue (decorative only; pass/fail colours unchanged) */
 #m-start{--hue:#37e29a} #m-basics{--hue:#3fb0c0} #m-talk{--hue:#7aa2ff} #m-decibel{--hue:#f0b000} #m-rx-tx{--hue:#ff8a4c}
-#m-quality{--hue:#c58cff} #m-tap{--hue:#e07ad0} #m-quiz{--hue:#37e29a} #m-windows{--hue:#37e29a} #m-scan{--hue:#3fb0c0} #m-impairments{--hue:#ff6b8b} #m-localize{--hue:#f0b000} #m-pht{--hue:#7aa2ff} #m-glossary{--hue:#9fb0c3}
+#m-quality{--hue:#c58cff} #m-tap{--hue:#e07ad0} #m-quiz{--hue:#37e29a} #m-pixel{--hue:#ff6b8b} #m-windows{--hue:#37e29a} #m-scan{--hue:#3fb0c0} #m-impairments{--hue:#ff6b8b} #m-localize{--hue:#f0b000} #m-pht{--hue:#7aa2ff} #m-glossary{--hue:#9fb0c3}
 
 .mprog,.mprog-l{display:none}
 /* ===== A · COLOR-CODED ===== */
@@ -136,7 +136,7 @@ html[data-theme="meter"] .gval{color:#38f28f;text-shadow:0 0 10px rgba(56,242,14
 html[data-theme="color"][data-mode="light"]{--bg:#eef2f7;--panel:#ffffff;--panel2:#f4f7fb;--ink:#172033;--mut:#56637a;--line:#d3dae6;--acc:#0f9d63;--warn:#b77900;--bad:#d1343d}
 html[data-mode="light"] body{background:var(--bg)}
 html[data-mode="light"] #m-start{--hue:#10a86a} html[data-mode="light"] #m-basics{--hue:#138ea0} html[data-mode="light"] #m-talk{--hue:#3f6be0}
-html[data-mode="light"] #m-decibel{--hue:#d49400} html[data-mode="light"] #m-rx-tx{--hue:#e5672a} html[data-mode="light"] #m-quality{--hue:#9a5ae6} html[data-mode="light"] #m-tap{--hue:#b8449f} html[data-mode="light"] #m-quiz{--hue:#10a86a}
+html[data-mode="light"] #m-decibel{--hue:#d49400} html[data-mode="light"] #m-rx-tx{--hue:#e5672a} html[data-mode="light"] #m-quality{--hue:#9a5ae6} html[data-mode="light"] #m-tap{--hue:#b8449f} html[data-mode="light"] #m-quiz{--hue:#10a86a} html[data-mode="light"] #m-pixel{--hue:#e0446a}
 html[data-mode="light"] #m-windows{--hue:#10a86a} html[data-mode="light"] #m-scan{--hue:#138ea0} html[data-mode="light"] #m-impairments{--hue:#e0446a}
 html[data-mode="light"] #m-localize{--hue:#d49400} html[data-mode="light"] #m-pht{--hue:#3f6be0} html[data-mode="light"] #m-glossary{--hue:#6b7a90}
 html[data-mode="light"] .card{box-shadow:0 1px 2px rgba(20,30,50,.06),0 6px 18px rgba(20,30,50,.06)}
@@ -230,9 +230,9 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
     .mcard .d{display:block;font-size:13.5px;color:var(--mut);line-height:1.45}
   </style>
   <div class="hero mhead">
-    <span class="tag">Cable &amp; DOCSIS basics · 9 modules</span>
+    <span class="tag">Cable &amp; DOCSIS basics · 10 modules</span>
     <h1>See the problem before you leave the house.</h1>
-    <p style="font-size:clamp(16px,2.4vw,18px);max-width:64ch">Nine short, hands-on modules that take you from “I read RX and TX” to “I can look at a scan and tell you where the problem is.” Everything here moves — drag it, flip it, tap it.</p>
+    <p style="font-size:clamp(16px,2.4vw,18px);max-width:64ch">Ten short, hands-on modules that take you from “I read RX and TX” to “I can look at a scan and tell you where the problem is.” Everything here moves — drag it, flip it, tap it.</p>
   </div>
   <div class="card">
     <h3>Why this matters</h3>
@@ -990,6 +990,92 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
   <div class="take">Read the device line's message first — it names the section. Open only what failed, read the numbers against the windows you know, and <span class="k">prove where it goes bad before you fix or RTM.</span></div>
   <button class="scriptbtn" data-script="s-pht" style="margin-top:14px">🎙 Voiceover script</button>
   <div class="script" id="s-pht"><span class="lbl">Module 9 · ~1:00</span><p>Time to read a real PHT. It's a tree: start at the top, follow the fails down, and skip everything that passed. Find the device that failed — its message column is your summary. DSRX is a downstream level problem, DSSNR is downstream noise, USREG means upstream channels didn't register, and RANGING STATUS means the modem couldn't range on a channel. Levels fine but SNR dead on a few channels, like 627 and 633? That's the 600 megahertz cell band leaking in — tighten fittings and terminate ports. The top of OFDM 2 failing on level and MER together? That's high-end loss — scan at the tap to prove where. Online on only one of four upstream channels? Look at the one that works, then check fittings and low-band ingress. And a Flux or ICFR fail is a reflection — re-make that leg's connectors. Then check the WAN Score: it looks back a whole week, so a low or dipping score means the customer's been having trouble on and off, even if everything passes today. Read the code, open what failed, and prove it before you fix or RTM.</p></div>
+</section>
+
+<!-- ===================== PIXELATION ===================== -->
+<section class="mod" id="m-pixel" data-title="Pixelation troubleshooting">
+  <style>
+    .px-wrap{display:grid;max-width:860px;grid-template-columns:minmax(0,1fr) 190px;gap:16px;align-items:start} @media (max-width:640px){.px-wrap{grid-template-columns:1fr}}
+    .px-tv{position:relative;aspect-ratio:16/10;border-radius:12px;border:6px solid #1a1f29;background:#0b0f16;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+    .px-scr{position:absolute;inset:0;font:12px/1.35 system-ui,sans-serif;color:#1d2533}
+    .px-pix{position:absolute;inset:0;display:grid;grid-template-columns:repeat(16,1fr);grid-template-rows:repeat(10,1fr)} .px-pix i{display:block}
+    .px-menu{position:absolute;inset:0;background:#e9eef5;padding:10px 12px;display:none}
+    .px-menu h5{margin:0 0 8px;text-align:right;font-size:14px;color:#34405a} .px-cols{display:grid;grid-template-columns:42% 58%;gap:8px;height:calc(100% - 28px)}
+    .px-list{overflow:hidden;max-height:100%} .px-list div{padding:3px 6px;border-radius:3px;font-size:11.5px;color:#2b3550} .px-list div.sub{padding-left:16px;color:#1a73c7} .px-list div.on{background:#f3e27a;color:#1d2533} .px-list div.open{background:#5b6b82;color:#fff}
+    .px-det{background:#fff;border-radius:4px;overflow:hidden;align-self:start;display:none} .px-det b{display:block;background:#1a8fe0;color:#fff;font-size:11px;padding:4px 6px}
+    .px-det div{display:grid;grid-template-columns:48% 52%;font-size:11px;border-top:1px solid #e3e8ef} .px-det div span{padding:3px 6px} .px-det div span:first-child{text-align:right;color:#55627a;background:#f2f5f9} .px-det .hl{background:#fff4b0 !important;font-weight:700}
+    .px-remote{background:#20252e;border-radius:28px;padding:14px 12px 18px;display:grid;justify-items:center;gap:8px;box-shadow:inset 0 1px 0 rgba(255,255,255,.06);max-width:190px;margin:0 auto;width:100%}
+    .px-led{width:12px;height:5px;border-radius:3px;background:#2a313c} .px-led.on{background:#37e29a;box-shadow:0 0 10px #37e29a} .px-led.blink{animation:pxb .35s 4 alternate}
+    @keyframes pxb{from{background:#2a313c;box-shadow:none}to{background:#37e29a;box-shadow:0 0 10px #37e29a}}
+    .px-remote button{background:#2c333f;color:#e6edf3;border:1px solid #3a4352;border-radius:10px;padding:7px 0;font-size:13px;width:100%;box-shadow:none}
+    .px-remote button:active,.px-remote button.press{background:#37e29a;color:#10151f}
+    .px-row{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;width:100%} .px-dpad{display:grid;grid-template-columns:repeat(3,44px);grid-template-rows:repeat(3,36px);gap:4px}
+    .px-step{font-size:14.5px;min-height:44px} .px-step b{color:var(--ink)}
+    .px-ok{color:var(--acc);font-weight:700}
+    .px-conv{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px} .px-conv input{width:170px;font:inherit;padding:7px 10px;border-radius:8px;border:1px solid var(--line);background:var(--panel2);color:var(--ink)}
+    .px-scen{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 10px} .px-live{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:10px 0}
+    .px-live .stat b{font-size:20px;font-variant-numeric:tabular-nums} .px-live .stat small{display:block;color:var(--mut);font-size:12.5px}
+  </style>
+  <div class="mhead"><span class="tag">Module 10 · Field logic</span><h2>Pixelation troubleshooting</h2>
+  <p>Pixelation on one channel is almost never “the whole signal.” Each TV channel rides on <span class="k">one specific carrier frequency</span>. Find that frequency from the TV box, then check that exact frequency at the tap with the meter's QAM tool. That tells you if the problem is the plant or the house.</p></div>
+
+  <div class="card">
+    <h3>The plan</h3>
+    <div class="two">
+      <div class="box"><p><b>1 · Find the carrier.</b> On the customer's TV box, tune the channel that's pixelating and open the hidden diagnostics menu. It shows the exact frequency that channel is coming in on.</p></div>
+      <div class="box"><p><b>2 · Test it at the tap.</b> On the XM2-M, run the QAM analysis / quality-over-time tool on that frequency and watch it for a few minutes.</p></div>
+      <div class="box"><p><b>3 · Read it.</b> Rising pre-errors, <i>any</i> post-errors, or MER that's low or dips under 33 dB = trouble on that carrier.</p></div>
+      <div class="box"><p><b>4 · Make the call.</b> Bad at the tap = plant, so RTM with the readings. Clean at the tap = the problem is inside: work in toward the box.</p></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Step 1 · Find the channel's frequency on the TV box</h3>
+    <p>Practice on this box. <span class="k">Tune the pixelating channel first</span> — the menu shows the frequency of whatever is on screen.</p>
+    <div class="px-wrap">
+      <div><div class="px-tv"><div class="px-scr" id="px-scr"><div class="px-pix" id="px-pix"></div><div class="px-menu" id="px-menu"><h5 id="px-mt">Press OK button to display</h5><div class="px-cols"><div class="px-list" id="px-list"></div><div class="px-det" id="px-det"></div></div></div></div></div>
+        <div class="tk-cap px-step" id="px-step" style="margin-top:10px"></div>
+        <div class="tk-ctl"><button id="px-reset">↺ Start over</button><button id="px-auto">▶ Show me</button></div></div>
+      <div class="px-remote" aria-label="TV remote">
+        <span class="px-led" id="px-led"></span>
+        <button id="px-exit" title="Press and hold">Exit <small>(hold)</small></button>
+        <div class="px-dpad"><span></span><button data-k="up" aria-label="Up">▲</button><span></span><span></span><button data-k="ok">OK</button><span></span><span></span><button data-k="down" aria-label="Down">▼</button><span></span></div>
+        <div class="px-row"><button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button><button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button><button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button></div>
+      </div>
+    </div>
+    <div class="take">The steps: <b>hold Exit until the remote's light flashes</b> → press <b>Down</b> twice → press <b>2</b>. In the menu, go to <b>OSD Diagnostics</b> → <b>Diag Details Page 2/2</b>. The <b>Frequency</b> line shows the carrier in hertz.</div>
+    <h3 style="margin-top:16px">Hertz to MHz</h3>
+    <p>The box shows hertz; the meter wants MHz. <span class="k">Drop the last six zeros</span>: 153,000,000 hertz = 153 MHz. Try it:</p>
+    <div class="px-conv"><input id="px-hz" inputmode="numeric" placeholder="153000000" aria-label="Frequency in hertz"><span id="px-mhz" class="eq" style="margin:0"></span></div>
+  </div>
+
+  <div class="card">
+    <h3>Step 2 · Run the QAM tool on that frequency at the tap</h3>
+    <p>On the XM2-M, open the <b>QAM analysis / quality-over-time</b> tool, enter the frequency in MHz, and let it run for a few minutes. Three things to watch:</p>
+    <div class="collist">
+      <div><b>MER</b> — how clean the carrier is. It should sit steady in the mid-to-high 30s or better. Low, or dipping under 33 dB, is a fail.</div>
+      <div><b>Pre-errors</b> (pre-FEC) — bits the signal got wrong but error correction fixed. A few can happen; a count that keeps climbing means trouble is building.</div>
+      <div><b>Post-errors</b> (post-FEC) — errors error correction <i>couldn't</i> fix. Those are what the customer sees as pixelation. There should be none.</div>
+    </div>
+    <p style="margin-top:12px">Pick a case and watch it run:</p>
+    <div class="px-scen" id="px-scen"><button data-s="clean" class="on">Clean carrier</button><button data-s="burst">Intermittent hits</button><button data-s="low">Low MER</button></div>
+    <div class="px-live" id="px-live"></div>
+    <div class="svgwrap"><svg id="px-qot" viewBox="0 0 760 260" role="img" aria-label="MER over time on one carrier, with the 33 dB line"></svg></div>
+    <div class="take" id="px-take"></div>
+    <p style="font-size:12px;margin:10px 0 0">The menu names and button presses on the XM2-M can differ by software version. Follow the meter's own screens to open its QAM analysis or quality-over-time view.</p>
+  </div>
+
+  <div class="card">
+    <h3>Step 3 · Make the call</h3>
+    <div class="two">
+      <div class="box"><p><b>Bad at the tap</b> (errors or low MER on that carrier) → the problem is already there before your drop. Check the other ports too, save the readings, and <span class="k">RTM</span>.</p></div>
+      <div class="box"><p><b>Clean at the tap, pixelating at the TV</b> → it's between the tap and the box. Re-test at the ground block, then each splitter, then at the box. <span class="k">Where it goes from clean to bad is your problem.</span></p></div>
+    </div>
+    <p style="margin-top:12px">Inside the house the usual suspects are a loose or corroded fitting, a damaged cable, an open splitter port, or ingress landing right on that carrier. One carrier going bad while the rest are fine often points to ingress at that frequency.</p>
+  </div>
+  <div class="take">Find the channel's carrier on the box, test that exact frequency at the tap, and watch it over time. <span class="k">Post-errors at the tap = plant. Clean at the tap = work your way in.</span></div>
+  <button class="scriptbtn" data-script="s-pixel" style="margin-top:14px">🎙 Voiceover script</button>
+  <div class="script" id="s-pixel"><span class="lbl">Module 10 · ~1:00</span><p>Pixelation on one channel is usually one carrier, not the whole signal. So first, find which carrier that channel rides on. Tune the box to the channel that's pixelating, hold Exit on the remote until the light flashes, press down twice, then press 2. Go to OSD Diagnostics, then Diag Details page 2 of 2. The frequency line shows it in hertz — drop the last six zeros to get megahertz, so 153 million hertz is 153 megahertz. Now go to the tap, open the QAM tool on your meter, enter that frequency, and let it run a few minutes. Watch three things: MER should stay steady in the mid to high thirties — under 33, or dipping, is a fail. Pre-errors that keep climbing mean trouble is building. And any post-errors at all are what the customer sees as pixelation. Bad at the tap? That's the plant — save the readings and R-T-M. Clean at the tap? The problem is inside — test your way in until it goes bad.</p></div>
 </section>
 
 <!-- ===================== FINAL QUIZ ===================== -->
@@ -1844,6 +1930,75 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
       qw.appendChild(d); });
   })();
 
+  /* ================= Pixelation ================= */
+  (function(){
+    var pix=$('px-pix'); if(!pix) return;
+    var cells=[]; for(var k=0;k<160;k++){ var c=document.createElement('i'); pix.appendChild(c); cells.push(c); }
+    var PAL=['#3d5a3a','#6c8a4a','#a3b47a','#2f4058','#8a6a4a','#c9b48a','#556b7a','#9aa6b8'], ptok=null;
+    function tvPix(on){ if(ptok){ clearInterval(ptok); ptok=null; } function paint(){ cells.forEach(function(c,i){ var r=Math.floor(i/16), q=i%16; var base=PAL[(r*3+q*7)%PAL.length];
+        c.style.background=(on && Math.random()<0.22)?PAL[Math.floor(Math.random()*PAL.length)]:base; c.style.filter=(on&&Math.random()<0.12)?'brightness(1.6)':''; }); }
+      paint(); if(on && !reduce) ptok=setInterval(paint,260); }
+    var MENU=['Summary','Manufacturer','System','Card','DVR Info','Reboot STB','OSD Diagnostics','System Debug','MoCA Diagnostics','Remote Controls'];
+    var SUB=['Diag Details Page 1/2','Diag Details Page 2/2','Init History'];
+    var st, sel, open, pressSeq, shown;
+    var STEP=['Hold <b>Exit</b> on the remote until its light flashes.','Light flashed. Now press <b>▼ Down</b> twice…','One more <b>▼ Down</b>…','Now press <b>2</b> on the keypad.','You’re in the menu. Use <b>▼</b> to go down to <b>OSD Diagnostics</b>, then press <b>OK</b>.','Use <b>▼</b> to go to <b>Diag Details Page 2/2</b>, then press <b>OK</b>.','<span class="px-ok">Found it.</span> The <b>Frequency</b> line says <b>153000000 hertz</b> = <b>153 MHz</b>. That’s the number you enter on the meter.'];
+    function reset(){ st=0; sel=0; open=false; shown=false; $('px-menu').style.display='none'; $('px-det').style.display='none'; tvPix(true); led(false); render(); }
+    function led(on){ var l=$('px-led'); l.className='px-led'+(on?' on':''); }
+    function render(){ $('px-step').innerHTML='<b>Step:</b> '+STEP[Math.min(st,STEP.length-1)];
+      if(st<4) return; $('px-menu').style.display='block'; if(ptok){ clearInterval(ptok); ptok=null; }
+      var rows=[]; MENU.forEach(function(m,i){ rows.push({t:m,i:i}); if(open && i===6) SUB.forEach(function(s,j){ rows.push({t:s,sub:j}); }); });
+      $('px-mt').textContent=open?'OSD Diagnostics':'Press OK button to display';
+      $('px-list').innerHTML=rows.map(function(r,n){ var cls=(r.sub!=null?'sub':'')+(n===sel?' on':'')+(open&&r.i===6?' open':''); return '<div class="'+cls+'">'+r.t+'</div>'; }).join('');
+      var d=$('px-det'); if(shown){ d.style.display='block'; d.innerHTML='<b>OSD Diagnostics Details – Page 2 of 2</b><div><span>S/W Ver</span><span>PX022AN_5.6p49s1</span></div><div><span>Audio PID</span><span>0</span></div><div><span>Video PID</span><span>0</span></div><div><span>Frequency</span><span class="hl">153000000 hertz</span></div><div><span>Channel Modulation</span><span>qam256</span></div><div><span>Channel PCR</span><span>0</span></div>'; } else d.style.display='none';
+      render.rows=rows; var on=$('px-list').querySelector('.on'); if(on){ var L=$('px-list'); L.scrollTop=Math.max(0,on.offsetTop-L.offsetTop-L.clientHeight/2); } }
+    function key(k){ var b=document.querySelector('.px-remote [data-k="'+k+'"]'); if(b){ b.classList.add('press'); setTimeout(function(){ b.classList.remove('press'); },140); }
+      if(st===1||st===2){ if(k==='down'){ st++; render(); } else { st=0; led(false); render(); } return; }
+      if(st===3){ if(k==='2'){ st=4; sel=0; render(); } else { st=0; led(false); render(); } return; }
+      if(st>=4){ var rows=render.rows||[];
+        if(k==='down') sel=Math.min(rows.length-1,sel+1); else if(k==='up') sel=Math.max(0,sel-1);
+        else if(k==='ok'){ var r=rows[sel]; if(r && r.i===6 && !open){ open=true; st=5; sel=7; } else if(r && r.sub===1){ shown=true; st=6; } }
+        render(); } }
+    document.querySelectorAll('.px-remote [data-k]').forEach(function(b){ b.addEventListener('click',function(){ key(b.getAttribute('data-k')); }); });
+    var hold=null; var ex=$('px-exit');
+    function down(e){ e.preventDefault(); ex.classList.add('press'); hold=setTimeout(function(){ var l=$('px-led'); l.className='px-led blink'; setTimeout(function(){ led(true); },1500); if(st<4){ st=1; render(); } },1100); }
+    function up(){ ex.classList.remove('press'); if(hold){ clearTimeout(hold); hold=null; } }
+    ex.addEventListener('pointerdown',down); ex.addEventListener('pointerup',up); ex.addEventListener('pointerleave',up);
+    ex.addEventListener('keydown',function(e){ if(e.key===' '||e.key==='Enter'){ if(!hold) down(e); } }); ex.addEventListener('keyup',up);
+    $('px-reset').addEventListener('click',reset);
+    $('px-auto').addEventListener('click',function(){ reset(); var seq=[function(){ ex.classList.add('press'); },function(){ ex.classList.remove('press'); var l=$('px-led'); l.className='px-led blink'; st=1; render(); },
+      function(){ key('down'); },function(){ key('down'); },function(){ key('2'); },function(){ led(true); }];
+      for(var n=0;n<6;n++) seq.push(function(){ key('down'); }); seq.push(function(){ key('ok'); }); seq.push(function(){ key('down'); }); seq.push(function(){ key('ok'); });
+      seq.forEach(function(f,i){ setTimeout(f,(i+1)*(i<2?900:650)); }); });
+    reset();
+    // Hz -> MHz
+    var hz=$('px-hz'), mo=$('px-mhz');
+    function conv(){ var v=(hz.value||'').replace(/[^0-9]/g,''); if(!v){ mo.textContent='Type the number from the box.'; return; } var m=+v/1e6;
+      mo.innerHTML='= <b>'+(+m.toFixed(3))+' MHz</b>'+(m<54||m>1002?' <span style="color:#ff8a8e">— that’s outside the downstream (about 108–1002 MHz). Count the zeros again.</span>':''); }
+    hz.addEventListener('input',conv); conv();
+    // QAM quality over time
+    var svg=$('px-qot'), sc='clean', tk=null, t=0, hist=[], pre=0, post=0, low=99;
+    var SC={clean:{base:40.5,jit:0.4},burst:{base:39.5,jit:0.6},low:{base:31.2,jit:1.0}};
+    function sample(){ var s=SC[sc], m=s.base+(Math.random()*2-1)*s.jit;
+      if(sc==='burst' && (t%28>20)){ m-=7+Math.random()*5; }
+      var p=m<34?Math.round((34-m)*40*Math.random()+5):(Math.random()<0.05?1:0), q=m<29?Math.round((29-m)*3*Math.random()+1):0;
+      pre+=p; post+=q; low=Math.min(low,m); hist.push(m); if(hist.length>120) hist.shift(); t++; }
+    function drawQ(){ var W=760,H=260,P={l:44,r:20,t:20,b:34}, X=function(i){ return P.l+i/119*(W-P.l-P.r); }, Y=function(v){ return H-P.b-(v-20)/25*(H-P.t-P.b); }; svg.innerHTML='';
+      [20,25,30,35,40,45].forEach(function(v){ svg.appendChild(el('line',{x1:P.l,y1:Y(v),x2:W-P.r,y2:Y(v),stroke:'var(--line)','stroke-width':0.7,opacity:0.6})); svg.appendChild(txt(P.l-7,Y(v)+4,v,'end','var(--mut)',11)); });
+      svg.appendChild(el('line',{x1:P.l,y1:Y(33),x2:W-P.r,y2:Y(33),stroke:'#ff5c61','stroke-width':2})); svg.appendChild(txt(W-P.r-4,Y(33)-6,'33 dB fail line','end','#ff8a8e',11.5));
+      svg.appendChild(txt(6,P.t-6,'MER dB','start','var(--mut)',10)); svg.appendChild(txt(W/2,H-6,'time → (last ~2 minutes)','middle','var(--mut)',11));
+      if(hist.length>1) svg.appendChild(el('polyline',{points:hist.map(function(v,i){ return X(i+120-hist.length)+','+Y(Math.max(20,v)); }).join(' '),fill:'none',stroke:'var(--dot)','stroke-width':2}));
+      var m=hist[hist.length-1]||0;
+      $('px-live').innerHTML='<div class="stat"><small>MER now</small><b style="color:'+(m<33?'#ff8a8e':'var(--ink)')+'">'+m.toFixed(1)+' dB</b></div><div class="stat"><small>Lowest MER</small><b style="color:'+(low<33?'#ff8a8e':'var(--ink)')+'">'+(low<99?low.toFixed(1):'—')+' dB</b></div><div class="stat"><small>Pre-errors</small><b>'+pre.toLocaleString()+'</b><small>'+(pre>200?'climbing':'quiet')+'</small></div><div class="stat"><small>Post-errors</small><b style="color:'+(post?'#ff8a8e':'var(--acc)')+'">'+post+'</b><small>'+(post?'customer sees this':'none — good')+'</small></div>';
+      var tkx=$('px-take'); tkx.className='take'+(sc==='clean'?'':' bad');
+      tkx.innerHTML= sc==='clean'?'Steady MER around 40, almost no pre-errors, <span class="k">zero post-errors</span>. This carrier is healthy at the tap — if the TV still pixelates, work your way inside.'
+        : sc==='burst'?'Looks fine most of the time, then the MER dives under 33 and the error counts jump. That’s an <span class="k">intermittent hit</span> — often ingress or a loose fitting. A one-time reading could have missed it; that’s why you watch it over time.'
+        : 'MER sits around 31 — under the 33 line the whole time — with pre-errors piling up and <span class="k">post-errors showing</span>. That carrier is bad at the tap. Check the other ports and RTM with these readings.'; }
+    function start(s){ sc=s; t=0; hist=[]; pre=0; post=0; low=99; if(tk) clearInterval(tk);
+      for(var n=0;n<120;n++) sample(); if(sc==='burst' && hist.slice(-120).every(function(v){return v>33;})) { for(n=0;n<8;n++) sample(); } drawQ(); tk=setInterval(function(){ if(!$('m-pixel').classList.contains('on')) return; sample(); drawQ(); }, reduce?1500:500); }
+    $('px-scen').querySelectorAll('button').forEach(function(b){ b.addEventListener('click',function(){ $('px-scen').querySelectorAll('button').forEach(function(x){ x.classList.toggle('on',x===b); }); start(b.getAttribute('data-s')); }); });
+    start('clean');
+  })();
+
   /* ================= Final quiz ================= */
   (function(){
     var body=$('fq-body'); if(!body) return;
@@ -2181,6 +2336,7 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
     impairments:'The six fingerprints faults leave on a scan.',
     localize:'Test at the tap, work in — fix it or RTM.',
     pht:'Real PHT results, decoded: message codes, upstream tables, Flux.',
+    pixel:'Find the carrier a pixelating channel rides on, then test it at the tap.',
     quiz:'24 questions and field scenarios from every module, with your score.',
     glossary:'Plain-English definitions for 60+ terms — search it or quiz yourself.'};
   var ICON={basics:'🧭 ',talk:'🔁 ',quiz:'🏁 ',glossary:'📖 '}, KICK={basics:'BEFORE YOU START',talk:'BEFORE YOU START · PART 2',quiz:'CHECK YOURSELF',glossary:'REFERENCE'}, cnt=0;
@@ -2241,7 +2397,7 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
     var pref='pc'; try{ pref=localStorage.getItem('rf-layout')||'pc'; }catch(e){}
     if(pref!=='phone') document.body.classList.add('pcok');
     MODS.forEach(function(m){ var kids=[].slice.call(m.el.children).filter(function(c){ return c.tagName!=='STYLE'&&c.tagName!=='SCRIPT'; });
-      function narrow(c){ return c.classList.contains('card') && !c.querySelector('svg,.svgwrap,.glist,.gtools,#lg-grid,.chain,.ptree,.tabwrap,#bp-words') ; }
+      function narrow(c){ return c.classList.contains('card') && !c.querySelector('svg,.svgwrap,.glist,.gtools,#lg-grid,.chain,.ptree,.tabwrap,#bp-words,.px-wrap') ; }
       for(var i=0;i<kids.length-1;i++){ if(narrow(kids[i])&&narrow(kids[i+1])){ kids[i].classList.add('half'); kids[i+1].classList.add('half'); i++; } } });
     var b=document.createElement('button'); b.className='pclay';
     function lab(){ b.textContent=document.body.classList.contains('pcok')?'📱 Switch to phone layout':'🖥 Switch to PC layout'; }
