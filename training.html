@@ -598,7 +598,7 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
     <div class="gtitle"><h3 style="margin:0">⬇ RX — downstream power, per SC-QAM channel</h3><span class="pill" id="w-rx-st"></span></div>
     <div class="gval" id="w-rx-v"></div>
     <div id="w-rx-m"></div>
-    <div class="ctl" style="margin-top:12px"><input type="range" id="w-rx" min="-16" max="16" step="0.5" value="0" aria-label="RX level"></div>
+    <div class="ctl" style="margin-top:12px"><input type="range" id="w-rx" min="-16" max="16" step="0.1" value="0" aria-label="RX level"></div>
     <div class="cons" id="w-rx-c"></div>
   </div>
   <div class="card">
@@ -630,7 +630,7 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
     <div class="ctl" style="margin-top:12px"><input type="range" id="w-om" min="20" max="50" step="0.5" value="42" aria-label="OFDM mean MER"></div>
     <div class="cons" id="w-om-c"></div>
   </div>
-  <p style="font-size:12px">Fail lines match the PHT. SC-QAM RX fails at ±12 dBmV, and an SC-QAM channel fails if its SNR is under 33 dB. OFDM slices fail below −15 dBmV, and an OFDM block fails if its mean MER is under 33 dB. TX fails under 33 or at 53 and up. The upper OFDM level limit isn't shown.</p>
+  <p style="font-size:12px">Fail lines match the PHT. SC-QAM RX fails past ±12 dBmV (12.0 passes, 12.1 fails), and an SC-QAM channel fails if its SNR is under 33 dB. OFDM slices fail below −15 dBmV, and an OFDM block fails if its mean MER is under 33 dB. TX fails under 33 or at 53 and up. The upper OFDM level limit isn't shown.</p>
   <div class="take">In window isn't “as high as possible.” It's <span class="k">in the middle, with room either way.</span></div>
   <button class="scriptbtn" data-script="s-windows" style="margin-top:14px">🎙 Voiceover script</button>
   <div class="script" id="s-windows"><span class="lbl">Module 4 · ~0:55</span><p>Levels have a window, and the PHT grades you on it. For RX, every SC-QAM channel fails at plus or minus twelve — so aim near zero and give yourself room. For the OFDM blocks it's different: each slice fails below minus fifteen, and the whole block fails if its mean MER drops under thirty-three. For TX, the PHT fails under thirty-three, or at fifty-three and up. Up near fifty-three, the modem's shouting through loss in the upstream path. Passing by a hair isn't the goal — the middle of the window is, so it still passes next week.</p></div>
@@ -672,7 +672,7 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
     </div></div>
     <div class="svgwrap"><svg id="sc-tilt" viewBox="0 0 760 300"></svg></div>
     <div class="stats"><div class="stat"><b id="sc-lo">–</b><span>low end (108 MHz)</span></div><div class="stat"><b id="sc-hi">–</b><span>high end (~1 GHz)</span></div><div class="stat"><b id="sc-tl">–</b><span>tilt at the modem (high − low)</span></div></div>
-    <div class="tiltstat"><span class="pill" id="sc-st"></span><span style="font-size:12px;color:var(--mut)">Solid red = PHT fail lines (±12 below 639 MHz, −15 on OFDM)</span></div>
+    <div class="tiltstat"><span class="pill" id="sc-st"></span><span style="font-size:12px;color:var(--mut)">Solid red = PHT fail lines (past ±12 below 639 MHz, −15 on OFDM)</span></div>
     <div class="take" id="sc-take"></div>
     <div class="two" style="margin-top:14px">
       <div class="box"><h3 style="color:var(--acc);font-size:15px">Equalizer (EQ)</h3><p>Knocks down the <span class="k">low end</span> to match a sagging high end — flattens a <span class="k">downhill</span> signal from a long drop. It can't add signal, so it costs you level at the bottom: only use it when there's room.</p></div>
@@ -1047,8 +1047,8 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
       var floor = d.level<=LMIN+0.6;
       var lvl = floor ? '≤ '+String(LMIN).replace('-','−')+' dBmV <span class="m">'+(LMIN<=-40?'(in the noise floor)':'(below the chart)')+'</span>' : fmt(d.level)+' dBmV';
       var ph='';
-      if(o.limits){ var lf = d.f<639 ? (d.level>=12||d.level<=-12) : d.level<-15, mf = d.f<639 && d.mer!=null && o.dots!==false && d.mer<33, fail=lf||mf;
-        ph='<br>PHT: '+(fail?'<span class="no">FAIL</span> <span class="m">('+(lf?(d.f<639?'±12 limit':'below −15'):'SNR under 33')+')</span>':'<span class="ok">pass</span>'); }
+      if(o.limits){ var lf = d.f<639 ? (Math.abs(Math.round(d.level*10)/10)>12) : d.level<-15, mf = d.f<639 && d.mer!=null && o.dots!==false && d.mer<33, fail=lf||mf;
+        ph='<br>PHT: '+(fail?'<span class="no">FAIL</span> <span class="m">('+(lf?(d.f<639?'past ±12':'below −15'):'SNR under 33')+')</span>':'<span class="ok">pass</span>'); }
       var mer = o.dots===false ? '' : '<br>MER <b>'+(d.mer!=null?d.mer.toFixed(1)+' dB':'—')+'</b>'+(d.mer==null?' <span class="m">(can\'t qualify)</span>':'');
       tip.innerHTML='<b>~'+Math.round(d.f)+' MHz</b> <span class="m">· '+bandOf(d.f)+'</span><br>Level <b>'+lvl+'</b>'+mer+ph;
       tip.style.display='block';
@@ -1180,7 +1180,7 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
       [38.8,39.9,'','#3a4660','<b>Upstream — a sliver of space</b> between the SC-QAM carriers and the OFDMA block.'],
       [39.9,84.3,'','#e8844a','<b>Upstream OFDMA block (~40–84 MHz).</b> The DOCSIS 3.1 upstream: one wide 44.4 MHz block centered at 62.1 MHz, made of many small subcarriers. On the modem\'s DOCSIS page it\'s the row marked OFDMA, with its own TX.'],
       [84.3,108,'','#3a4660','<b>The gap (85–108 MHz).</b> A buffer between the two directions so they don\'t step on each other. Filters in the plant split the wire here.'],
-      [108,639,'SC-QAM','var(--dot)','<b>SC-QAM channels (108–633 MHz).</b> Classic 6 MHz downstream channels — dozens of them. Video and DOCSIS 3.0 data live here. Graded on the PHT at ±12 dBmV.'],
+      [108,639,'SC-QAM','var(--dot)','<b>SC-QAM channels (108–633 MHz).</b> Classic 6 MHz downstream channels — dozens of them. Video and DOCSIS 3.0 data live here. Graded on the PHT: anything past ±12 dBmV fails.'],
       [639,807,'OFDM 1','#56c8d6','<b>OFDM 1 (639–807 MHz).</b> One wide DOCSIS 3.1 block made of thousands of tiny subcarriers — this is where the big speeds come from.'],
       [807,813,'','#3a4660','<b>Between blocks.</b> A sliver of space between the two OFDM blocks.'],
       [813,999,'OFDM 2','#56c8d6','<b>OFDM 2 (813–999 MHz).</b> The second 3.1 block, at the very top of the wire. Highest frequency = most cable loss, so it\'s the first thing to suffer from a long or wet drop.']
@@ -1264,7 +1264,7 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
       if(animOK && specPrev) animate(spec,specPrev,data,opts); else draw(spec,data,opts);
       specPrev=data; animOK=false;
       var lo=data[0].level, hi=data[data.length-1].level, nf=0;
-      data.forEach(function(d){ if(d.f<639 ? (d.level>=12||d.level<=-12) : d.level<-15) nf++; });
+      data.forEach(function(d){ if(d.f<639 ? (Math.abs(Math.round(d.level*10)/10)>12) : d.level<-15) nf++; });
       $('db-band').innerHTML='Low end (108 MHz) <span class="k">'+lo.toFixed(1)+' dBmV</span> · high end (~1 GHz) <span class="k">'+hi.toFixed(1)+' dBmV</span> · '+
         'the path took <span class="k">'+(start-lo).toFixed(1)+' dB</span> off the bottom and <span class="k">'+(start-hi).toFixed(1)+' dB</span> off the top. '+
         (nf?'<span style="color:#ff8a8e;font-weight:700">'+nf+' of '+data.length+' channels fail PHT.</span>':'<span style="color:var(--acc);font-weight:700">Every channel passes PHT.</span>');
@@ -1282,7 +1282,7 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
   /* ================= 8. Reading a real PHT ================= */
   (function(){
     var CODES=[
-      ["DSRX","Downstream level (RX) out of window.","Look at D3.0 Downstreams (SC-QAM, ±12) and D3.1 Downstreams (OFDM slices, below −15).","Scan at the tap and walk in, like Module 7. A steady slope = loss; a cliff = roll-off."],
+      ["DSRX","Downstream level (RX) out of window.","Look at D3.0 Downstreams (SC-QAM, past ±12) and D3.1 Downstreams (OFDM slices, below −15).","Scan at the tap and walk in, like Module 7. A steady slope = loss; a cliff = roll-off."],
       ["DSSNR","Downstream SNR / MER too low.","SC-QAM channels fail under 33 dB SNR; an OFDM block fails if its mean MER is under 33.","Levels fine but SNR bad on a few channels = ingress. Level and MER both low at the top = high-end loss."],
       ["USREG","Upstream channels didn't all register (partial upstream).","D3.0 Upstreams — look for “Partial, Reg State <> 4”.","Check the working channel's TX and SNR, re-make fittings, look for low-band ingress; compare with neighbors."],
       ["RANGING_STATUS","The modem couldn't finish ranging on a channel (e.g. “OFDMA Ranging Status not active”).","D3.0 Upstreams or D3.1 OFDMA Upstreams — T3 counts climbing go with it.","Usually upstream: noise, ingress, or TX too high or low. Check TX in window, fittings and open ports."],
@@ -1554,7 +1554,7 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
 
       var st=$('q-status'), why=$('q-why'), dTxt = drop>=0.8 ? ' The modem is reading '+drop.toFixed(1)+' dB worse than the line because of it.' : '';
       if(e<24){ pill(st,'st-r','Can\'t hold lock'); why.textContent = drop>=3 ? (cause==='hot' ? 'Overloaded so hard the distortion swamps the signal — dropouts, even though the line itself is clean.' : 'So weak it\'s sunk into the noise floor — the modem can\'t hold the channel.') : 'So noisy the modem can\'t hold the channel — dropouts and no service, however strong the level is.'; }
-      else if(lv<=-12 || lv>=12){ pill(st,'st-r','Level fails PHT');
+      else if(Math.abs(Math.round(lv*10)/10)>12){ pill(st,'st-r','Level fails PHT');
         why.textContent = (lv>0 ? 'Past the +12 dBmV fail line — pad it down.' : 'Past the −12 dBmV fail line — find the extra loss.') + dTxt + (k ? ' The squashed corners on the grid are the overload.' : ''); }
       else if(e<30){ pill(st,'st-r','Locked, but errors'); why.textContent = lv>5 ? 'Plenty of signal — but it\'s dirty. Turning it up won\'t help: uncorrectables, pixelation, slow speeds.' : 'MER is too low — the symbols blur together and the modem guesses wrong.'; }
       else if(e<33 || lv<-9 || lv>9){ pill(st,'st-a','Marginal'); why.textContent = e<33 ? 'Works for now, but any extra noise or loss will tip it into errors.'+dTxt : (lv<-9 ? 'Clean, but weak — close to the −12 PHT fail line.' : 'Clean, but running hot — close to the +12 PHT fail line.'); }
@@ -1574,8 +1574,8 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
     var tx=makeMeter($('w-tx-m'),{min:28,max:58,zones:[[28,33,'zr'],[33,35,'za'],[35,51,'zg'],[51,53,'za'],[53,58,'zr']],ticks:[28,33,35,43,51,53,58]});
     function rxR(){ var v=+$('w-rx').value; $('w-rx-v').textContent=fmt(v)+' dBmV'; rx.set(v);
       var st=$('w-rx-st'), c=$('w-rx-c');
-      if(v<=-12){ pill(st,'st-r','Fails PHT — too low'); c.textContent='At or past −12 dBmV the PHT fails it. Too weak: errors, pixelation, dropouts. Hunt the loss — splitters, bad cable, bad fittings.'; }
-      else if(v>=12){ pill(st,'st-r','Fails PHT — too hot'); c.textContent='At or past +12 dBmV the PHT fails it. Overdriving the modem: distortion and errors even though it looks “strong.” Pad it down.'; }
+      if(Math.round(v*10)/10<-12){ pill(st,'st-r','Fails PHT — too low'); c.textContent='Past −12 dBmV the PHT fails it — even −12.1. (−12.0 itself still passes.) Too weak: errors, pixelation, dropouts. Hunt the loss — splitters, bad cable, bad fittings.'; }
+      else if(Math.round(v*10)/10>12){ pill(st,'st-r','Fails PHT — too hot'); c.textContent='Past +12 dBmV the PHT fails it — even +12.1. (+12.0 itself still passes.) Overdriving the modem: distortion and errors even though it looks “strong.” Pad it down.'; }
       else if(v<-9){ pill(st,'st-a','Passes — close to the line'); c.textContent='Passes, but within 3 dB of the −12 fail line. One more split or a bit of weather and it fails — find the extra loss now.'; }
       else if(v>9){ pill(st,'st-a','Passes — close to the line'); c.textContent='Passes, but within 3 dB of the +12 fail line. Check for a missing pad or an amp the house doesn\'t need.'; }
       else { pill(st,'st-g','In window'); c.textContent = Math.abs(v)<=3 ? 'Right where you want it — room in both directions.' : 'In window, with room before either fail line.'; } }
@@ -1630,7 +1630,7 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
       $('sc-ttv').textContent = T===0 ? 'flat' : (T>0?'+'+T+' dB uphill':T+' dB downhill');
       var lo=d[0].level, hi=d[d.length-1].level, tl=hi-lo;
       $('sc-lo').textContent=fmt(lo)+' dBmV'; $('sc-hi').textContent=fmt(hi)+' dBmV'; $('sc-tl').textContent=fmt(tl)+' dB';
-      var fail=d.some(function(x){ return x.f<639 ? (x.level>=12||x.level<=-12) : x.level<-15; });
+      var fail=d.some(function(x){ return x.f<639 ? (Math.abs(Math.round(x.level*10)/10)>12) : x.level<-15; });
       var st=$('sc-st'), tk=$('sc-take'), flts=Object.keys(F).filter(function(k){ return F[k]; });
       var shape = Math.abs(tl)<=3 ? 'flat' : (tl<0 ? (tl>=-7?'normal':'down') : 'up');
       if(fail) pill(st,'st-r','PHT fail — channels past a fail line');
@@ -1758,10 +1758,10 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
       {t:"Tilt",a:"slope, uphill, downhill, positive tilt, negative tilt",c:"levels",m:"scan",d:"The slope across the band. Downhill (negative) means the high channels sit lower — what a long cable run does. Uphill (positive) means the high channels sit higher — common right after an amplifier. Flat at the modem is the goal.",tip:"Loss tilts; faults cliff. A smooth ramp can be corrected — a sudden drop can't."},
       {t:"Equalizer",a:"EQ, tilt compensator",c:"plant",m:"scan",d:"An inline part that knocks down the low end of the band to match a sagging high end — it flattens a downhill signal. It can't add signal, so it costs level at the bottom.",tip:"Only use one when the low end has room to give, and make sure it passes your plant's upstream."},
       {t:"Cable simulator",a:"cable sim",c:"plant",m:"scan",d:"An inline part that knocks down the high end — it acts like extra cable. Flattens an uphill signal, like a short drop off a tap near an amp.",tip:""},
-      {t:"RX",a:"downstream power, receive level",c:"levels",m:"windows",d:"The power of each downstream channel arriving at the modem. The PHT fails any SC-QAM channel at ±12 dBmV — aim near 0 to keep room on both sides.",tip:"Too hot fails just like too low — both cause errors."},
+      {t:"RX",a:"downstream power, receive level",c:"levels",m:"windows",d:"The power of each downstream channel arriving at the modem. The PHT fails any SC-QAM channel past ±12 dBmV (12.0 passes, 12.1 fails) — aim near 0 to keep room on both sides.",tip:"Too hot fails just like too low — both cause errors."},
       {t:"TX",a:"upstream power, transmit level",c:"levels",m:"windows",d:"How loud the modem has to transmit for the headend to hear it. The PHT fails TX under 33 dBmV or at 53 and up.",tip:"High TX means the modem is shouting through loss in the upstream path."},
       {t:"Window",a:"in spec, in range",c:"levels",m:"windows",d:"The passing range for a level or reading. In window means it passes — ideally near the middle, with room on both sides.",tip:""},
-      {t:"PHT",a:"",c:"field",m:"windows",d:"The test run at the end of a job that grades the modem's levels and signal pass/fail. SC-QAM RX fails at ±12 dBmV and SC-QAM SNR under 33 dB; OFDM slices fail below −15 dBmV; OFDM mean MER fails under 33 dB; TX fails under 33 or at 53 and up.",tip:"Passing by a hair isn't a fix — aim for the middle so it still passes next week."},
+      {t:"PHT",a:"",c:"field",m:"windows",d:"The test run at the end of a job that grades the modem's levels and signal pass/fail. SC-QAM RX fails past ±12 dBmV and SC-QAM SNR under 33 dB; OFDM slices fail below −15 dBmV; OFDM mean MER fails under 33 dB; TX fails under 33 or at 53 and up.",tip:"Passing by a hair isn't a fix — aim for the middle so it still passes next week."},
       {t:"MER",a:"modulation error ratio, mean MER",c:"quality",m:"quality",d:"How clean the signal is — how close each received symbol lands to where it should. Higher is better. On the PHT, an OFDM block fails if its mean MER is under 33 dB.",tip:"Level is how loud; MER is how clear. A strong signal can still have bad MER."},
       {t:"MER 2nd percentile",a:"MER low 2nd percentile",c:"quality",m:"windows",d:"The MER of the worst 2% of an OFDM block's subcarriers. It catches a narrow bad spot that a healthy-looking mean can hide.",tip:"Good mean, bad 2nd percentile? Look for a narrow notch or ingress inside the block."},
       {t:"SNR",a:"signal-to-noise ratio",c:"quality",m:"quality",d:"How far the signal sits above the noise. A close cousin of MER — many modems and meters label downstream MER as SNR.",tip:""},
