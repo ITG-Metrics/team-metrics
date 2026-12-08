@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RF Field Training — Cable &amp; DOCSIS Basics</title>
 <meta name="robots" content="noindex">
-<meta name="claude:search" content="An interactive training library for cable field technicians covering DOCSIS and RF basics in eight hands-on modules: decibels and signal-path math, downstream versus upstream, signal strength versus quality (MER) with a live constellation, level windows with gauges, cable loss and tilt on a channel scan, a catalog of impairment signatures, fault localization, and reading real PHT results from tap to modem. Dark RF-meter styling with animated charts, sliders and voiceover scripts.">
+<meta name="claude:search" content="An interactive training library for cable field technicians covering DOCSIS and RF basics in nine hands-on modules: decibels and signal-path math, downstream versus upstream, signal strength versus quality (MER) with a live constellation, level windows with gauges, cable loss and tilt on a channel scan, a catalog of impairment signatures, fault localization, and reading real PHT results from tap to modem. Dark RF-meter styling with animated charts, sliders and voiceover scripts.">
 <style>
 /* Design: dark RF-meter look (matches the Channel Scan widget). Tokens, base type, shared components. */
 :root{--bg:#1b2230;--panel:#222b3c;--panel2:#1f2838;--ink:#e6edf3;--mut:#9fb0c3;--line:#33405a;--bar:#cdd8e6;--dot:#3fb0c0;--acc:#37e29a;--warn:#f0b000;--bad:#e5565b;--r:14px}
@@ -61,7 +61,7 @@ button.on{background:color-mix(in srgb,var(--acc) 16%,var(--panel2));border-colo
 <style id="themes">
 /* per-module hue (decorative only; pass/fail colours unchanged) */
 #m-start{--hue:#37e29a} #m-basics{--hue:#3fb0c0} #m-talk{--hue:#7aa2ff} #m-decibel{--hue:#f0b000} #m-rx-tx{--hue:#ff8a4c}
-#m-quality{--hue:#c58cff} #m-windows{--hue:#37e29a} #m-scan{--hue:#3fb0c0} #m-impairments{--hue:#ff6b8b} #m-localize{--hue:#f0b000} #m-pht{--hue:#7aa2ff} #m-glossary{--hue:#9fb0c3}
+#m-quality{--hue:#c58cff} #m-tap{--hue:#e07ad0} #m-windows{--hue:#37e29a} #m-scan{--hue:#3fb0c0} #m-impairments{--hue:#ff6b8b} #m-localize{--hue:#f0b000} #m-pht{--hue:#7aa2ff} #m-glossary{--hue:#9fb0c3}
 
 .mprog,.mprog-l{display:none}
 /* ===== A · COLOR-CODED ===== */
@@ -136,7 +136,7 @@ html[data-theme="meter"] .gval{color:#38f28f;text-shadow:0 0 10px rgba(56,242,14
 html[data-theme="color"][data-mode="light"]{--bg:#eef2f7;--panel:#ffffff;--panel2:#f4f7fb;--ink:#172033;--mut:#56637a;--line:#d3dae6;--acc:#0f9d63;--warn:#b77900;--bad:#d1343d}
 html[data-mode="light"] body{background:var(--bg)}
 html[data-mode="light"] #m-start{--hue:#10a86a} html[data-mode="light"] #m-basics{--hue:#138ea0} html[data-mode="light"] #m-talk{--hue:#3f6be0}
-html[data-mode="light"] #m-decibel{--hue:#d49400} html[data-mode="light"] #m-rx-tx{--hue:#e5672a} html[data-mode="light"] #m-quality{--hue:#9a5ae6}
+html[data-mode="light"] #m-decibel{--hue:#d49400} html[data-mode="light"] #m-rx-tx{--hue:#e5672a} html[data-mode="light"] #m-quality{--hue:#9a5ae6} html[data-mode="light"] #m-tap{--hue:#b8449f}
 html[data-mode="light"] #m-windows{--hue:#10a86a} html[data-mode="light"] #m-scan{--hue:#138ea0} html[data-mode="light"] #m-impairments{--hue:#e0446a}
 html[data-mode="light"] #m-localize{--hue:#d49400} html[data-mode="light"] #m-pht{--hue:#3f6be0} html[data-mode="light"] #m-glossary{--hue:#6b7a90}
 html[data-mode="light"] .card{box-shadow:0 1px 2px rgba(20,30,50,.06),0 6px 18px rgba(20,30,50,.06)}
@@ -230,9 +230,9 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
     .mcard .d{display:block;font-size:13.5px;color:var(--mut);line-height:1.45}
   </style>
   <div class="hero mhead">
-    <span class="tag">Cable &amp; DOCSIS basics · 8 modules</span>
+    <span class="tag">Cable &amp; DOCSIS basics · 9 modules</span>
     <h1>See the problem before you leave the house.</h1>
-    <p style="font-size:clamp(16px,2.4vw,18px);max-width:64ch">Eight short, hands-on modules that take you from “I read RX and TX” to “I can look at a scan and tell you where the problem is.” Everything here moves — drag it, flip it, tap it.</p>
+    <p style="font-size:clamp(16px,2.4vw,18px);max-width:64ch">Nine short, hands-on modules that take you from “I read RX and TX” to “I can look at a scan and tell you where the problem is.” Everything here moves — drag it, flip it, tap it.</p>
   </div>
   <div class="card">
     <h3>Why this matters</h3>
@@ -636,10 +636,101 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
   <div class="script" id="s-windows"><span class="lbl">Module 4 · ~0:55</span><p>Levels have a window, and the PHT grades you on it. For RX, every SC-QAM channel fails at plus or minus twelve — so aim near zero and give yourself room. For the OFDM blocks it's different: each slice fails below minus fifteen, and the whole block fails if its mean MER drops under thirty-three. For TX, the PHT fails under thirty-three, or at fifty-three and up. Up near fifty-three, the modem's shouting through loss in the upstream path. Passing by a hair isn't the goal — the middle of the window is, so it still passes next week.</p></div>
 </section>
 
+<!-- ===================== TAP ===================== -->
+<section class="mod" id="m-tap" data-title="The tap">
+  <style>
+    .tp-read{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
+    .tp-read .stat b{font-size:20px;font-variant-numeric:tabular-nums} .tp-read .stat small{color:var(--mut);display:block;font-size:12.5px}
+    .tp-faults{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 10px}
+    .tp-swipe{display:none;font-size:12.5px;margin:0 0 6px;text-align:center}
+    @media (max-width:640px){.tp-mapwrap{overflow-x:auto !important;-webkit-overflow-scrolling:touch} .tp-mapwrap svg{min-width:700px} .tp-swipe{display:block}}
+    .tp-key{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:6px 14px;margin-top:12px;font-size:13.5px;color:var(--mut)} .tp-key b{color:var(--ink)} .tp-key .kk{display:inline-block;width:26px;height:26px;vertical-align:middle;margin-right:8px;background:#f4f1ea;border-radius:5px} .tp-key .kk svg{width:100%;height:100%}
+    .tp-q{margin:12px 0;padding:12px 14px;border-radius:10px;background:var(--panel2);border:1px solid var(--line)}
+    .tp-q .opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px} .tp-q .ans{margin-top:8px;font-size:14.5px;display:none} .tp-q .ans.show{display:block}
+    .tp-q button.right{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 16%,var(--panel2))} .tp-q button.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,var(--panel2))}
+  </style>
+  <div class="mhead"><span class="tag">Module 5 · The plant</span><h2>The tap</h2>
+  <p>The tap is where the plant hands the signal to your drop. <span class="k">The number on it tells you how much it takes off the hardline for the house</span> — and once you know how to read it, one tap tells you where you are on the street and whether a problem is yours or the plant's.</p></div>
+
+  <div class="card">
+    <h3>Two numbers on every tap</h3>
+    <div class="two">
+      <div class="box"><p><span class="k">Tap value</span> (23, 20, 17, 14, 11, 8) — how many dB the tap drops from the hardline to its house ports. A 23 tap gives the house the hardline level minus 23 dB.</p></div>
+      <div class="box"><p><span class="k">Through loss</span> — what the tap costs everyone <i>farther down</i> the street. High-value taps pass almost everything on; low-value taps take a bigger bite.</p></div>
+    </div>
+    <p style="margin-top:12px">So why do values change along the street? Right after an amp the hardline is hot, so it takes a big tap value to bring a house down to a good level. Every span of hardline and every tap weakens it, so each tap after that needs a smaller value. On our maps that shows up as a run like <span class="k">23 → 20 → 17 → 14 → 11 → 8</span>, stepping down by 3 until the line ends. The goal: <span class="k">every house gets about the same level</span>, no matter where it sits.</p>
+  </div>
+
+  <div class="card">
+    <h3>Reading the plant map</h3>
+    <p>This is how taps look on the plant map you use to find them (redrawn on made-up streets). <span class="k">Follow the blue triangle's point</span> — values start high right after an amp and step down until the ~ at the end of the line. Tap any symbol.</p>
+    <p class="tp-swipe">← Swipe the map to see all of it →</p><div class="svgwrap tp-mapwrap" style="background:#f4f1ea"><svg id="tp-map" viewBox="0 0 760 440" role="img" aria-label="Redrawn plant map with a node, amplifiers, taps, a coupler, a splitter and line terminators"></svg></div>
+    <div class="codebox" id="tp-map-info" style="margin-top:10px"></div>
+    <div class="tp-key">
+      <div><span class="kk"><svg viewBox="0 0 28 28"><rect x="3" y="3" width="22" height="22" fill="#fff" stroke="#a33bd0" stroke-width="2"/><text x="14" y="18.5" text-anchor="middle" font-size="11" fill="#a33bd0">20</text></svg></span><b>Tap</b> · number = tap value. ◯ 2-port · ▢ 4-port · ⬡ 8-port</div>
+      <div><span class="kk"><svg viewBox="0 0 28 28"><path d="M4 4 L26 14 L4 24 Z" fill="rgba(47,111,214,.15)" stroke="#2f6fd6" stroke-width="2"/></svg></span><b>Amplifier</b> · points the way the signal flows</div>
+      <div><span class="kk"><svg viewBox="0 0 28 28"><path d="M3 14 q5.5 -8 11 0 t11 0" fill="none" stroke="#a33bd0" stroke-width="2.2"/></svg></span><b>Line terminator</b> · end of the run</div>
+      <div><span class="kk"><svg viewBox="0 0 28 28"><circle cx="14" cy="14" r="10" fill="#fff" stroke="#a33bd0" stroke-width="2"/><path d="M14 4 A10 10 0 0 1 14 24 Z" fill="#a33bd0"/></svg></span><b>Directional coupler</b> · uneven split to a branch</div>
+      <div><span class="kk"><svg viewBox="0 0 28 28"><circle cx="14" cy="14" r="10" fill="#fff" stroke="#a33bd0" stroke-width="2"/><path d="M8 11 q6 8 12 0" fill="none" stroke="#a33bd0" stroke-width="1.8"/></svg></span><b>2-way splitter</b> · even split</div>
+      <div><span class="kk"><svg viewBox="0 0 28 28"><rect x="3" y="6" width="22" height="16" fill="#fff" stroke="#e0383e" stroke-width="2"/><text x="9" y="17" font-size="7" fill="#e0383e">A C</text></svg></span><b>Node</b> · fiber becomes RF here</div>
+      <div><span class="kk"><svg viewBox="0 0 28 28"><path d="M7 5 h14 l-14 18 h14 Z" fill="#e0383e"/></svg></span><b>Power supply</b> · powers amps, not signal</div>
+      <div><span class="kk"><svg viewBox="0 0 28 28"><line x1="2" y1="14" x2="26" y2="14" stroke="#a33bd0" stroke-width="2.2" stroke-dasharray="7 2 2 2"/></svg></span><b>RF cable</b> (hardline)</div>
+      <div><span class="kk"><svg viewBox="0 0 28 28"><line x1="2" y1="14" x2="26" y2="14" stroke="#2bc4d8" stroke-width="2.6"/></svg></span><b>Fiber</b></div>
+      <div><span class="kk"><svg viewBox="0 0 28 28"><text x="14" y="20" text-anchor="middle" font-size="18" font-weight="700" fill="#e0782a">×</text></svg></span><b>Pole</b> · orange numbers = span footage</div>
+      <div><span class="kk"><svg viewBox="0 0 28 28"><rect x="8" y="8" width="12" height="12" fill="#fff" stroke="#3db04b" stroke-width="2"/><line x1="0" y1="25" x2="28" y2="25" stroke="#3db04b" stroke-width="1.6" stroke-dasharray="5 3"/></svg></span><b>Pedestal</b> · green dashed = underground</div>
+      <div><span class="kk"><svg viewBox="0 0 28 28"><line x1="2" y1="14" x2="26" y2="14" stroke="#8e2a5a" stroke-width="3" stroke-dasharray="8 4"/></svg></span><b>Node boundary</b></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Walk the street</h3>
+    <p>An amp feeds six taps, about 150 ft apart. Tap one to see what its port puts out — and watch the hardline weaken while the port levels stay steady.</p>
+    <div class="tp-faults" id="tp-faults"><button data-f="none" class="on">Healthy line</button><button data-f="plant">Plant problem after tap 2</button><button data-f="port">Bad port on tap 4</button></div>
+    <div class="svgwrap"><svg id="tp-street" viewBox="0 0 760 250" role="img" aria-label="An amplifier feeding six taps down a street, with the hardline level and each tap's port level"></svg></div>
+    <div class="tp-read" id="tp-read"></div>
+    <div class="svgwrap"><svg id="tp-scan" viewBox="0 0 760 300" role="img" aria-label="Downstream scan at the selected tap port"></svg></div>
+    <div class="take" id="tp-take"></div>
+    <p style="font-size:12px;margin:10px 0 0">Amp output, cable loss and through losses are example design numbers to show the pattern — real lines vary. The tap values and spacing match our local maps.</p>
+  </div>
+
+  <div class="card">
+    <h3>Tilt starts on the hardline</h3>
+    <p>Amps send the signal out <span class="k">tilted uphill</span> — the high channels hotter than the low — because hardline loses more at high frequencies. Down the street that loss flattens the tilt out. So:</p>
+    <div class="two" style="margin-top:8px">
+      <div class="box"><p><b>Near the amp (23, 20)</b> — the port reads clearly uphill. That's normal there.</p></div>
+      <div class="box"><p><b>Near the end of the line (11, 8)</b> — the port reads flatter. Also normal.</p></div>
+    </div>
+    <p style="margin-top:10px">That's the “tap tilt” you'll set in the drop simulator in Module 6. A port whose tilt doesn't fit its spot on the street is telling you something upstream of it changed.</p>
+  </div>
+
+  <div class="card">
+    <h3>Upstream works in reverse</h3>
+    <p>The tap value costs the same on the way back up. A modem on a <span class="k">23 tap has to shout louder</span> to reach the amp than one on an 8 tap. So a TX in the high 40s on a 23 tap can be perfectly normal — while that same TX on an 8 tap points to extra loss in the house.</p>
+  </div>
+
+  <div class="card">
+    <h3>What one tap tells you about the plant</h3>
+    <div class="two">
+      <div class="box"><p><b>The value says where you are.</b> 23 or 20 = close to an amp, hot hardline. 11 or 8 = near the end of the line, less headroom.</p></div>
+      <div class="box"><p><b>The reading says if the plant is healthy.</b> Every port on a line should land in about the same range. One well below its neighbors' range, or tilted wrong for its spot, means trouble <i>upstream of that tap</i>.</p></div>
+      <div class="box"><p><b>All ports on the tap low?</b> The problem is on the hardline before it — note the tap value and readings and RTM.</p></div>
+      <div class="box"><p><b>Only your port low?</b> The other ports are fine, so it's that port or its fitting. Try another port, or have the tap replaced.</p></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Quick check</h3>
+    <div id="tp-quiz"></div>
+  </div>
+  <div class="take">Read the value, read the port, compare it with what that spot on the street should give. <span class="k">Normal for its spot = the plant is fine, look at the drop. Wrong for its spot = prove it and RTM.</span></div>
+  <button class="scriptbtn" data-script="s-tap" style="margin-top:14px">🎙 Voiceover script</button>
+  <div class="script" id="s-tap"><span class="lbl">Module 5 · ~1:00</span><p>The tap is where the plant hands the signal to your drop. The number on it — 23, 20, 17, 14, 11 or 8 — is how many dB it takes off the hardline for the house. Right after an amp the hardline is hot, so the first tap needs a big value. Every span and every tap weakens the line, so each tap after it needs a smaller one, stepping down by three until the line ends. The goal is for every house to get about the same level. Amps also send the signal out tilted uphill, and the hardline flattens it out down the street — so a tap near the amp reads uphill, and one near the end reads flatter. Upstream works in reverse: a modem on a 23 tap has to transmit louder than one on an 8. Put it together and one tap tells you a lot. If the port reads what that spot on the street should give, the plant is fine — look at your drop. If every port is low or tilted wrong for its spot, the problem is upstream of the tap — prove it and R-T-M.</p></div>
+</section>
+
 <!-- ===================== 5. SCAN / TILT ===================== -->
 <section class="mod" id="m-scan" data-title="Loss, tilt & the scan">
   <style>.legend{display:flex;gap:20px;flex-wrap:wrap;margin-top:10px}.legend div{display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--mut)}.sw{width:20px;height:11px;border-radius:3px}</style>
-  <div class="mhead"><span class="tag">Module 5 · The spectrum</span><h2>Loss, tilt &amp; reading the scan</h2>
+  <div class="mhead"><span class="tag">Module 6 · The spectrum</span><h2>Loss, tilt &amp; reading the scan</h2>
   <p>A full-band scan shows every channel at once. Learn its normal shape and the bad ones jump out.</p></div>
   <div class="card">
     <h3>How to read it</h3>
@@ -701,7 +792,7 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
     <div class="take bad">Same shape as the faulted run above. The levels slide from <span class="k">+4</span> down to <span class="k">−11</span> and still pass, then crash to <span class="k">−36</span> above 951 MHz. One roll-off, <span class="k">two PHT fails</span>: the dead slices fail on level, and they drag the block's mean MER under 33.</div>
   </div>
   <button class="scriptbtn" data-script="s-scan">🎙 Voiceover script</button>
-  <div class="script" id="s-scan"><span class="lbl">Module 5 · ~1:15</span><p>Two things on every scan: the bars are your levels, the line of dots is MER. Coax loss goes up with frequency, so a long run tilts downhill — a smooth ramp. The tap can arrive tilted too: uphill near an amp, flatter at the end of the line. Downhill? An equalizer knocks the low end down to match. Uphill? A cable simulator knocks the top down. But no part fixes a fault — add water or a bad fitting and the EQ can't save it. Now flip to the fault: the top of the band falls away — that's a roll-off. Channels drop toward the noise floor, and the MER drops right along with them. That's not cable loss. Loss tilts. Faults cliff.</p></div>
+  <div class="script" id="s-scan"><span class="lbl">Module 6 · ~1:15</span><p>Two things on every scan: the bars are your levels, the line of dots is MER. Coax loss goes up with frequency, so a long run tilts downhill — a smooth ramp. The tap can arrive tilted too: uphill near an amp, flatter at the end of the line. Downhill? An equalizer knocks the low end down to match. Uphill? A cable simulator knocks the top down. But no part fixes a fault — add water or a bad fitting and the EQ can't save it. Now flip to the fault: the top of the band falls away — that's a roll-off. Channels drop toward the noise floor, and the MER drops right along with them. That's not cable loss. Loss tilts. Faults cliff.</p></div>
 </section>
 
 <!-- ===================== 6. IMPAIRMENTS ===================== -->
@@ -715,7 +806,7 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
     .ifacts .h{display:block;font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;margin-bottom:5px;color:var(--mut)}
     .ifacts .see .h{color:var(--dot)} .ifacts .why .h{color:var(--warn)} .ifacts .fix .h{color:var(--acc)}
   </style>
-  <div class="mhead"><span class="tag">Module 6 · The spectrum</span><h2>The impairment catalog</h2>
+  <div class="mhead"><span class="tag">Module 7 · The spectrum</span><h2>The impairment catalog</h2>
   <p>Every fault leaves a <span class="k">fingerprint</span> on the scan. Learn these six shapes and you can call most problems straight from the meter. Pick one:</p></div>
   <div class="card">
     <div class="imps" id="imp-btns"></div>
@@ -729,7 +820,7 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
   </div>
   <div class="take">Same six shapes, every house. <span class="k">Normal ramp · steep slide · top falls away · notch · ripple · MER dip.</span> Name the shape, and you've half-found the fault.</div>
   <button class="scriptbtn" data-script="s-imp" style="margin-top:14px">🎙 Voiceover script</button>
-  <div class="script" id="s-imp"><span class="lbl">Module 6 · ~1:10</span><p>Every fault leaves a fingerprint. Excessive tilt is a steep but smooth slide. A roll-off is the top of the band falling away. A suck-out is a notch — a chunk of channels dips, then comes back. Standing waves make the levels ripple like a wave — that's signal bouncing off a bad fitting or an open port. And ingress hides in the MER — the levels look fine, but the line dips where outside signal is leaking in. Learn these six shapes and you can call most problems right from the meter.</p></div>
+  <div class="script" id="s-imp"><span class="lbl">Module 7 · ~1:10</span><p>Every fault leaves a fingerprint. Excessive tilt is a steep but smooth slide. A roll-off is the top of the band falling away. A suck-out is a notch — a chunk of channels dips, then comes back. Standing waves make the levels ripple like a wave — that's signal bouncing off a bad fitting or an open port. And ingress hides in the MER — the levels look fine, but the line dips where outside signal is leaking in. Learn these six shapes and you can call most problems right from the meter.</p></div>
 </section>
 
 <!-- ===================== 7. LOCALIZE ===================== -->
@@ -743,7 +834,7 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
     .check li .bx{flex:0 0 18px;height:18px;border-radius:5px;border:2px solid var(--line);margin-top:2px;display:grid;place-items:center;font-size:12px;color:#06210f}
     .check li.done .bx{background:var(--acc);border-color:var(--acc)} .check li.done{color:var(--mut)}
   </style>
-  <div class="mhead"><span class="tag">Module 7 · Field logic</span><h2>Find it &amp; make the call</h2>
+  <div class="mhead"><span class="tag">Module 8 · Field logic</span><h2>Find it &amp; make the call</h2>
   <p>A scan tells you <i>that</i> there's a problem. To find <i>where</i>, <span class="k">test at the tap first, then work toward the house.</span> The spot where it goes bad is the piece you just passed. Tap each test point:</p></div>
   <div class="card">
     <div class="pts">
@@ -775,7 +866,7 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
   </div>
   <div class="take">An RTM with evidence beats an RTM with a guess. <span class="k">The scan is your proof either way.</span></div>
   <button class="scriptbtn" data-script="s-loc" style="margin-top:14px">🎙 Voiceover script</button>
-  <div class="script" id="s-loc"><span class="lbl">Module 7 · ~0:50</span><p>A scan tells you there's a problem. To find where, test at the tap, then work toward the house. Where it goes bad is the piece you just passed. Clean at the tap, bad at the ground block — it's the drop, your work. If new fittings straight off the tap port still don't clean it up, that's plant — RTM it, with the scans to prove it.</p></div>
+  <div class="script" id="s-loc"><span class="lbl">Module 8 · ~0:50</span><p>A scan tells you there's a problem. To find where, test at the tap, then work toward the house. Where it goes bad is the piece you just passed. Clean at the tap, bad at the ground block — it's the drop, your work. If new fittings straight off the tap port still don't clean it up, that's plant — RTM it, with the scans to prove it.</p></div>
 </section>
 
 <!-- ===================== 8. READING A REAL PHT ===================== -->
@@ -791,7 +882,7 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
     .mers{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0} .mers .stat{flex:1 1 200px} .mers .stat b{font-size:20px;font-variant-numeric:tabular-nums}
     .collist{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px;margin:10px 0} .collist div{font-size:13.5px;padding:8px 10px;border-radius:9px;background:var(--panel2);border:1px solid var(--line)} .collist b{font-family:ui-monospace,Menlo,Consolas,monospace}
   </style>
-  <div class="mhead"><span class="tag">Module 8 · Field logic</span><h2>Reading a real PHT</h2>
+  <div class="mhead"><span class="tag">Module 9 · Field logic</span><h2>Reading a real PHT</h2>
   <p>Everything so far, on the real thing. The cases below use readings from actual PHT results (customer details removed). <span class="k">Read it top-down, open only what failed, and let the message code tell you where to look.</span></p></div>
 
   <div class="card">
@@ -897,7 +988,7 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
   </div>
   <div class="take">Read the device line's message first — it names the section. Open only what failed, read the numbers against the windows you know, and <span class="k">prove where it goes bad before you fix or RTM.</span></div>
   <button class="scriptbtn" data-script="s-pht" style="margin-top:14px">🎙 Voiceover script</button>
-  <div class="script" id="s-pht"><span class="lbl">Module 8 · ~1:00</span><p>Time to read a real PHT. It's a tree: start at the top, follow the fails down, and skip everything that passed. Find the device that failed — its message column is your summary. DSRX is a downstream level problem, DSSNR is downstream noise, USREG means upstream channels didn't register, and RANGING STATUS means the modem couldn't range on a channel. Levels fine but SNR dead on a few channels, like 627 and 633? That's the 600 megahertz cell band leaking in — tighten fittings and terminate ports. The top of OFDM 2 failing on level and MER together? That's high-end loss — scan at the tap to prove where. Online on only one of four upstream channels? Look at the one that works, then check fittings and low-band ingress. And a Flux or ICFR fail is a reflection — re-make that leg's connectors. Then check the WAN Score: it looks back a whole week, so a low or dipping score means the customer's been having trouble on and off, even if everything passes today. Read the code, open what failed, and prove it before you fix or RTM.</p></div>
+  <div class="script" id="s-pht"><span class="lbl">Module 9 · ~1:00</span><p>Time to read a real PHT. It's a tree: start at the top, follow the fails down, and skip everything that passed. Find the device that failed — its message column is your summary. DSRX is a downstream level problem, DSSNR is downstream noise, USREG means upstream channels didn't register, and RANGING STATUS means the modem couldn't range on a channel. Levels fine but SNR dead on a few channels, like 627 and 633? That's the 600 megahertz cell band leaking in — tighten fittings and terminate ports. The top of OFDM 2 failing on level and MER together? That's high-end loss — scan at the tap to prove where. Online on only one of four upstream channels? Look at the one that works, then check fittings and low-band ingress. And a Flux or ICFR fail is a reflection — re-make that leg's connectors. Then check the WAN Score: it looks back a whole week, so a low or dipping score means the customer's been having trouble on and off, even if everything passes today. Read the code, open what failed, and prove it before you fix or RTM.</p></div>
 </section>
 
 <!-- ===================== GLOSSARY ===================== -->
@@ -1282,7 +1373,7 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
   /* ================= 8. Reading a real PHT ================= */
   (function(){
     var CODES=[
-      ["DSRX","Downstream level (RX) out of window.","Look at D3.0 Downstreams (SC-QAM, past ±12) and D3.1 Downstreams (OFDM slices, below −15).","Scan at the tap and walk in, like Module 7. A steady slope = loss; a cliff = roll-off."],
+      ["DSRX","Downstream level (RX) out of window.","Look at D3.0 Downstreams (SC-QAM, past ±12) and D3.1 Downstreams (OFDM slices, below −15).","Scan at the tap and walk in, like Module 8. A steady slope = loss; a cliff = roll-off."],
       ["DSSNR","Downstream SNR / MER too low.","SC-QAM channels fail under 33 dB SNR; an OFDM block fails if its mean MER is under 33.","Levels fine but SNR bad on a few channels = ingress. Level and MER both low at the top = high-end loss."],
       ["USREG","Upstream channels didn't all register (partial upstream).","D3.0 Upstreams — look for “Partial, Reg State <> 4”.","Check the working channel's TX and SNR, re-make fittings, look for low-band ingress; compare with neighbors."],
       ["RANGING_STATUS","The modem couldn't finish ranging on a channel (e.g. “OFDMA Ranging Status not active”).","D3.0 Upstreams or D3.1 OFDMA Upstreams — T3 counts climbing go with it.","Usually upstream: noise, ingress, or TX too high or low. Check TX in window, fittings and open ports."],
@@ -1608,6 +1699,126 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
     $('w-rx').addEventListener('input',rxR); $('w-tx').addEventListener('input',txR); $('w-of').addEventListener('input',ofR); $('w-om').addEventListener('input',omR); rxR(); txR(); ofR(); omR();
   })();
 
+
+  /* ================= The tap ================= */
+  (function(){
+    var svg=$('tp-street'); if(!svg) return;
+    var VALS=[23,20,17,14,11,8], THRU={23:0.6,20:0.8,17:1.0,14:1.4,11:2.0,8:0}, SPAN=150, CAB=1.3, AMPH=46, AMPL=34, sel=0, fault='none';
+    function cab(f){ return CAB*Math.sqrt(f/1002); }
+    function line(){ var hi=AMPH, lo=AMPL, out=[];
+      VALS.forEach(function(v,i){ hi-=cab(1002)*SPAN/100; lo-=cab(108)*SPAN/100;
+        if(fault==='plant' && i===2){ hi-=9; lo-=2.5; }
+        var ph=hi-v, pl=lo-v; if(fault==='port' && i===3){ ph-=10; pl-=10; }
+        out.push({v:v,inH:hi,inL:lo,pH:ph,pL:pl,tx:Math.round(30+v*0.75)});
+        hi-=THRU[v]; lo-=THRU[v]; });
+      return out; }
+    function fmt1(x){ return (x>0?'+':'')+x.toFixed(1); }
+    function paint(){ var L=line(), W=760,H=250, x0=110, dx=(W-x0-40)/6; svg.innerHTML='';
+      svg.appendChild(el('line',{x1:60,y1:70,x2:W-24,y2:70,stroke:'var(--mut)','stroke-width':5,'stroke-linecap':'round',opacity:0.55}));
+      svg.appendChild(txt(88,62,'hardline','start','var(--mut)',10.5));
+      svg.appendChild(el('path',{d:'M34 48 L84 70 L34 92 Z',fill:'color-mix(in srgb,var(--dot) 22%,var(--panel2))',stroke:'var(--dot)','stroke-width':2}));
+      svg.appendChild(txt(52,112,'AMP','middle','var(--dot)',12));
+      L.forEach(function(t,i){ var cx=x0+dx*i+dx/2, g=el('g',{style:'cursor:pointer'}), on=i===sel;
+        var expected=Math.abs(t.pH-21.5)<2.5, bad=!expected;
+        g.appendChild(el('rect',{x:cx-24,y:52,width:48,height:36,rx:7,fill:on?'color-mix(in srgb,var(--acc) 22%,var(--panel2))':'var(--panel2)',stroke:on?'var(--acc)':'var(--line)','stroke-width':on?2.5:1.5}));
+        g.appendChild(txt(cx,76,String(t.v),'middle','var(--ink)',16));
+        g.appendChild(el('line',{x1:cx,y1:88,x2:cx,y2:142,stroke:bad?'#ff5c61':'var(--warn)','stroke-width':2,'stroke-dasharray':'4 3'}));
+        g.appendChild(txt(cx,40,'line '+fmt1(t.inH),'middle','var(--mut)',10.5));
+        g.appendChild(txt(cx,162,'🏠','middle','var(--ink)',18));
+        g.appendChild(txt(cx,186,'hi '+fmt1(t.pH),'middle',bad?'#ff8a8e':'var(--ink)',12));
+        g.appendChild(txt(cx,202,'lo '+fmt1(t.pL),'middle',bad?'#ff8a8e':'var(--mut)',12));
+        g.appendChild(txt(cx,220,'tilt '+fmt1(t.pH-t.pL),'middle','var(--mut)',11));
+        g.addEventListener('click',function(){ sel=i; paint(); }); svg.appendChild(g); });
+      svg.appendChild(txt(60,236,'Levels in dBmV · “line” = hardline into the tap at ~1 GHz · hi/lo = tap port at ~1 GHz / 108 MHz','start','var(--mut)',10.5));
+      var t=L[sel];
+      $('tp-read').innerHTML=
+        '<div class="stat"><small>Tap value</small><b>'+t.v+'</b><small>'+(sel<2?'near the amp':sel>3?'near the end of the line':'mid-line')+'</small></div>'+
+        '<div class="stat"><small>Port at ~1 GHz</small><b>'+fmt1(t.pH)+' dBmV</b></div>'+
+        '<div class="stat"><small>Port at 108 MHz</small><b>'+fmt1(t.pL)+' dBmV</b></div>'+
+        '<div class="stat"><small>Port tilt</small><b>'+fmt1(t.pH-t.pL)+' dB</b><small>'+(t.pH-t.pL>8?'clearly uphill':'flatter')+'</small></div>'+
+        '<div class="stat"><small>Typical modem TX here</small><b>~'+t.tx+' dBmV</b><small>higher tap value = louder</small></div>';
+      var data=FREQS.map(function(f){ var u=(Math.sqrt(f)-Math.sqrt(108))/(Math.sqrt(1002)-Math.sqrt(108)); return {f:f,level:t.pL+(t.pH-t.pL)*u,mer:null}; });
+      draw($('tp-scan'),data,{dots:false,range:[-5,30]});
+      var tk=$('tp-take'), ok=Math.abs(t.pH-21.5)<2.5;
+      tk.className='take'+(ok?'':' bad');
+      if(fault==='none') tk.innerHTML='Every port lands around <span class="k">+21 at the high end</span> even though the hardline drops from about +44 to +28. That’s the tap values doing their job. Notice the tilt: uphill near the amp, flatter near the end.';
+      else if(fault==='plant') tk.innerHTML= sel<2 ? 'Taps 1 and 2 still read normal — they’re before the problem. Now tap 3, 4, 5 or 6.' : 'Every tap from 3 on reads low at the high end and flatter than its spot should be. <span class="k">The problem is on the hardline between tap 2 and tap 3</span> — not in any house. Note the readings and RTM.';
+      else tk.innerHTML= sel===3 ? 'Tap 4’s port reads 10 dB under where a 14 tap on this line should be — but the taps on both sides are fine, so the hardline is healthy. <span class="k">It’s this tap or its port.</span> Try another port; if they all read low, the tap gets replaced.' : 'This tap reads normal. Tap 4 to compare.';
+    }
+    $('tp-faults').querySelectorAll('button').forEach(function(b){ b.addEventListener('click',function(){ fault=b.getAttribute('data-f'); $('tp-faults').querySelectorAll('button').forEach(function(x){ x.classList.toggle('on',x===b); }); sel=fault==='plant'?2:fault==='port'?3:0; paint(); }); });
+    paint();
+
+    // ---- plant map (redrawn, fictional streets) ----
+    (function(){
+      var svg=$('tp-map'); if(!svg) return;
+      var P='#a33bd0', O='#e0782a', CY='#2bc4d8', RED='#e0383e', G='#3db04b', B='#2f6fd6';
+      var info=$('tp-map-info'), hit=[];
+      function add(tag,a){ var e=el(tag,a); svg.appendChild(e); return e; }
+      function T(x,y,s,anchor,col,size,w){ var t=txt(x,y,s,anchor||'middle',col,size||12); if(w) t.setAttribute('font-weight',w); svg.appendChild(t); return t; }
+      // background, blocks, houses
+      add('rect',{x:0,y:0,width:760,height:440,fill:'#f4f1ea'});
+      [[20,20,330,150],[410,20,330,150],[20,250,330,170],[410,250,330,170]].forEach(function(b){ add('rect',{x:b[0],y:b[1],width:b[2],height:b[3],rx:14,fill:'#fbfaf6',stroke:'#e7a77a','stroke-width':1});
+        for(var i=0;i<6;i++){ var x=b[0]+10+i*(b[2]-20)/6, w=(b[2]-20)/6; add('line',{x1:x,y1:b[1],x2:x,y2:b[1]+b[3],stroke:'#efc9ab','stroke-width':0.8});
+          add('rect',{x:x+w*0.2,y:b[1]+18,width:w*0.6,height:34,fill:'#cfcfcf',rx:2}); add('rect',{x:x+w*0.2,y:b[1]+b[3]-52,width:w*0.6,height:34,fill:'#cfcfcf',rx:2}); } });
+      T(52,240,'MAIN ST','middle','#8a8a8a',10.5);
+      T(376,140,'OAK AVE','middle','#8a8a8a',10).setAttribute('transform','rotate(-90 376 140)');
+      // node boundary
+      add('path',{d:'M6 6 H754 V434 H6 Z',fill:'none',stroke:'#8e2a5a','stroke-width':2.5,'stroke-dasharray':'12 6',opacity:0.8});
+      // fiber
+      add('path',{d:'M380 0 V196',fill:'none',stroke:CY,'stroke-width':2.5});
+      // strand + RF cable along MAIN ST (y=200) and OAK AVE
+      add('line',{x1:30,y1:196,x2:735,y2:196,stroke:O,'stroke-width':1.2});
+      add('line',{x1:30,y1:205,x2:735,y2:205,stroke:P,'stroke-width':2,'stroke-dasharray':'9 3 2 3'});
+      add('line',{x1:30,y1:420,x2:735,y2:420,stroke:G,'stroke-width':1.4,'stroke-dasharray':'6 4'});
+      add('line',{x1:388,y1:205,x2:388,y2:420,stroke:P,'stroke-width':2,'stroke-dasharray':'9 3 2 3'});
+      // poles + footage
+      [60,175,290,470,585,700].forEach(function(x,i,a){ T(x,201,'×','middle',O,16,'700'); if(i<a.length-1 && i!==2) T((x+a[i+1])/2,190,String([115,115,0,115,115][i]||118),'middle',O,12); });
+      T(330,190,'90','middle',O,12); T(430,190,'82','middle',O,12);
+      // pedestals underground
+      [120,260,520,660].forEach(function(x){ add('rect',{x:x-6,y:414,width:12,height:12,fill:'#fff',stroke:G,'stroke-width':1.6}); });
+      // node box
+      var nd=add('g',{}); nd.appendChild(el('rect',{x:358,y:176,width:60,height:40,fill:'#fff',stroke:RED,'stroke-width':2}));
+      nd.appendChild(txt(374,192,'A','middle',RED,10)); nd.appendChild(txt(402,192,'C','middle',RED,10)); nd.appendChild(txt(374,208,'B','middle',RED,10)); nd.appendChild(txt(402,208,'D','middle',RED,10));
+      hit.push([nd,'Node','Where fiber (cyan) turns into RF. Every amp, tap and home inside the dashed boundary is fed from this box. Ports A–D are its RF outputs.']);
+      // power supply
+      var ps=add('path',{d:'M430 150 l14 0 l-14 18 l14 0 Z',fill:RED}); hit.push([ps,'Power supply','Feeds AC power down the coax to the node and amps. It has nothing to do with the signal level at your tap.']);
+      // amps (triangles) pointing away from node
+      function amp(x,y,dir,lab){ var g=add('g',{}); var d=dir==='down'?'M'+(x-14)+' '+(y-14)+' L'+x+' '+(y+16)+' L'+(x+14)+' '+(y-14)+' Z':dir>0?'M'+(x-14)+' '+(y-14)+' L'+(x+16)+' '+y+' L'+(x-14)+' '+(y+14)+' Z':'M'+(x+14)+' '+(y-14)+' L'+(x-16)+' '+y+' L'+(x+14)+' '+(y+14)+' Z';
+        g.appendChild(el('path',{d:d,fill:'rgba(47,111,214,.15)',stroke:B,'stroke-width':2})); hit.push([g,'Amplifier'+(lab?' ('+lab+')':''),'The blue triangle points the way the signal travels. Right after it the line is hot — that’s where the highest tap values (23, 20) go.']); }
+      amp(470,205,1,'line extender'); amp(300,205,-1,'line extender'); amp(388,300,'down','bridger');
+      // taps
+      function tap(x,y,v,shape,note){ var g=add('g',{}); var s=13;
+        if(shape==='c') g.appendChild(el('circle',{cx:x,cy:y,r:s,fill:'#fff',stroke:P,'stroke-width':1.6}));
+        else if(shape==='s') g.appendChild(el('rect',{x:x-s,y:y-s,width:2*s,height:2*s,fill:'#fff',stroke:P,'stroke-width':1.6}));
+        else { var pts=[]; for(var k=0;k<6;k++){ var a=Math.PI/3*k; pts.push((x+s*1.1*Math.cos(a))+','+(y+s*1.1*Math.sin(a))); } g.appendChild(el('polygon',{points:pts.join(' '),fill:'#fff',stroke:P,'stroke-width':1.6})); }
+        g.appendChild(txt(x,y+4.5,String(v),'middle',P,12.5)); var ports={c:'2-port',s:'4-port',h:'8-port'}[shape];
+        hit.push([g,'Tap '+v+' ('+ports+')','Tap value '+v+' — the port gets the hardline level minus '+v+' dB. '+note]); }
+      tap(520,228,23,'s','First tap after the amp, so it has the highest value.'); tap(585,228,20,'s','One step down: the line has lost about 3 dB since the 23.'); tap(645,228,17,'h','8 ports because it feeds more homes here.'); tap(700,228,14,'c','Getting toward the end of the run.');
+      tap(250,228,23,'s','First tap on the amp going west.'); tap(175,228,20,'c','Values step down by 3 as you move away from the amp.'); tap(110,228,17,'s','');
+      tap(420,330,23,'s','First tap after the amp heading south.'); tap(420,380,20,'h','');
+      // terminators ~
+      function term(x,y){ var g=add('g',{}); g.appendChild(el('path',{d:'M'+(x-9)+' '+y+' q4.5 -7 9 0 t9 0',fill:'none',stroke:P,'stroke-width':2})); hit.push([g,'Line terminator','The ~ marks the end of a run. The taps just before it are the lowest values (11, 8) and have the least headroom.']); }
+      term(735,205); term(52,205);
+      // directional coupler
+      var dc=add('g',{}); dc.appendChild(el('circle',{cx:388,cy:250,r:10,fill:'#fff',stroke:P,'stroke-width':1.6})); dc.appendChild(el('path',{d:'M388 240 A10 10 0 0 1 388 260 Z',fill:P}));
+      hit.push([dc,'Directional coupler','Splits the hardline unevenly: most of the signal keeps going straight, a smaller share feeds the branch. Like a tap for a whole street instead of a house.']);
+      // 2 way splitter
+      var sp=add('g',{}); sp.appendChild(el('circle',{cx:388,cy:410,r:9,fill:'#fff',stroke:P,'stroke-width':1.6})); sp.appendChild(el('path',{d:'M382 406 q6 8 12 0',fill:'none',stroke:P,'stroke-width':1.4}));
+      hit.push([sp,'2-way splitter','Splits the hardline evenly into two directions (about 3.5 dB each way).']);
+      hit.forEach(function(h){ h[0].style.cursor='pointer'; h[0].addEventListener('click',function(){ info.innerHTML='<b>'+h[1]+'</b> — '+h[2]; hit.forEach(function(o){ o[0].style.filter=''; }); h[0].style.filter='drop-shadow(0 0 4px rgba(0,0,0,.55))'; }); });
+      info.innerHTML='Tap any symbol on the map.';
+    })();
+    var Q=[
+      ['You’re on a 23 tap, two spans from the amp. The port reads clearly uphill, about +11 dB of tilt. What does that tell you?',['Normal for a tap near the amp','The amp is bad','The drop is bad'],0,'Near the amp the hardline still carries the amp’s uphill tilt. That’s expected there.'],
+      ['Every port on an 8 tap reads about 8 dB lower than the 11 tap before it. Where’s the problem?',['In the house','On the hardline between the two taps','In the modem'],1,'All ports low means the signal arriving at the tap is low — the hardline before it. Prove it with both readings and RTM.'],
+      ['Same house drop, same TX: 47 dBmV. On which tap is that more worrying?',['A 23 tap','An 8 tap'],1,'A 23 tap adds a lot of upstream loss, so high TX is normal there. On an 8 tap that TX means extra loss somewhere else — usually in the house.']];
+    var qw=$('tp-quiz');
+    Q.forEach(function(q){ var d=document.createElement('div'); d.className='tp-q'; d.innerHTML='<div>'+q[0]+'</div><div class="opts"></div><div class="ans"></div>';
+      q[1].forEach(function(o,i){ var b=document.createElement('button'); b.textContent=o; b.addEventListener('click',function(){ d.querySelectorAll('.opts button').forEach(function(x,k){ x.classList.remove('right','wrong'); if(k===q[2]) x.classList.add('right'); });
+        if(i!==q[2]) b.classList.add('wrong'); var a=d.querySelector('.ans'); a.innerHTML=(i===q[2]?'<b style="color:var(--acc)">Right.</b> ':'<b style="color:#ff8a8e">Not quite.</b> ')+q[3]; a.classList.add('show'); }); d.querySelector('.opts').appendChild(b); });
+      qw.appendChild(d); });
+  })();
+
   /* ================= 5. Scan / tilt ================= */
   (function(){
     var tsvg=$('sc-tilt'), comp=0, F={};
@@ -1785,6 +1996,10 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
       {t:"POE filter",a:"point-of-entry filter, MoCA filter",c:"plant",m:"pht",d:"A filter at the ground block that keeps the home's MoCA network inside the house. The PHT flags \u201cPossible missing POE filter\u201d under MoCA.",tip:""},
       {t:"MoCA",a:"",c:"plant",m:"pht",d:"Networking over the home's coax between the gateway and boxes, on frequencies above our signals.",tip:""},
       {t:"WAN Score",a:"Wan Score",c:"field",m:"pht",d:"A 0\u2013100 health score for the gateway's connection over the past week, shown with the current score, the 7-day minimum and a color status. Higher and steadier is healthier.",tip:"Even with every RF section passing, a warning here means on-and-off trouble \u2014 check fittings and the drop before you leave."},
+      {t:"Tap value",a:"tap",c:"plant",m:"tap",d:"How many dB a tap drops from the hardline to its house ports \u2014 23, 20, 17, 14, 11 or 8 on our plant. High values sit near an amp; values step down toward the end of the line.",tip:"Know the value before you judge the reading."},
+      {t:"Through loss",a:"insertion loss",c:"plant",m:"tap",d:"What a tap costs the signal passing through it to the rest of the street. Low-value taps take a bigger bite.",tip:""},
+      {t:"Hardline",a:"feeder, trunk",c:"plant",m:"tap",d:"The thick plant cable running down the street that amps drive and taps hang on.",tip:""},
+      {t:"End of line",a:"EOL, terminating tap",c:"plant",m:"tap",d:"The last tap on a run, usually an 11 or 8. Lowest hardline level, least headroom.",tip:""},
       {t:"T3 timeout",a:"T3",c:"modem",m:"windows",d:"The modem asked the CMTS for ranging and got no answer. Usually an upstream problem — noise, ingress or TX maxed out.",tip:""},
       {t:"T4 timeout",a:"T4",c:"modem",m:"windows",d:"The modem stopped getting its regular check-ins from the CMTS, so it resets. Often a sign of a severe upstream or level problem.",tip:""},
       {t:"Partial service",a:"",c:"modem",m:"impairments",d:"The modem lost some of its bonded channels and is running on fewer. Usually a level or noise problem on part of the band.",tip:"It still works, just slower — easy to miss if you only check that it's online."},
@@ -1815,7 +2030,7 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
       {t:"Drop amp",a:"house amp, amplifier",c:"plant",m:"decibel",d:"Rarely used now. When one goes in, it's mostly to steady the level on a long or heavily split run, not to boost a weak signal. It needs power and has to match the plant's split.",tip:"An amp can hide a bad drop. Fix the drop first."},
       {t:"Impedance",a:"75 ohm",c:"faults",m:"impairments",d:"Coax systems are built for 75 ohms everywhere. Any spot that breaks that — a bad fitting, a kink, an open port — bounces signal back.",tip:""},
       {t:"Standing waves",a:"micro-reflections, ripple",c:"faults",m:"impairments",d:"Signal bouncing off an impedance mismatch and mixing with itself, so levels ripple up and down across the scan.",tip:"Tight ripples mean the reflection is farther away; wide ripples mean it's close."},
-      {t:"Roll-off",a:"high-end roll-off",c:"faults",m:"impairments",d:"The high end of the band falls away: levels look normal, then drop toward the noise floor near the top and stay down. A classic sign of water, a bad fitting or a part not rated for the full band.",tip:"The real OFDM 2 example in Module 5 is a roll-off — it passes to about 945 MHz, then crashes."},
+      {t:"Roll-off",a:"high-end roll-off",c:"faults",m:"impairments",d:"The high end of the band falls away: levels look normal, then drop toward the noise floor near the top and stay down. A classic sign of water, a bad fitting or a part not rated for the full band.",tip:"The real OFDM 2 example in Module 6 is a roll-off — it passes to about 945 MHz, then crashes."},
       {t:"Suck-out",a:"suckout, notch",c:"faults",m:"impairments",d:"A notch: a chunk of channels somewhere in the band dips sharply, then the levels recover above it. Usually a damaged or wet splitter or fitting, a crushed cable, or a bad tap port.",tip:"Swap parts one at a time and re-scan — the notch disappears when you replace the bad piece."},
       {t:"Ingress",a:"",c:"faults",m:"impairments",d:"Outside signal leaking into the cable through a weak spot and landing on top of ours. Shows up as an MER dip or upstream noise.",tip:"Cell/LTE around 600–800 MHz is a common source."},
       {t:"Egress",a:"leakage, CLI",c:"faults",m:"impairments",d:"Our signal leaking out of the cable. The same weak spots that let ingress in let egress out — and leakage is regulated by the FCC.",tip:""},
@@ -1877,6 +2092,7 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
     'rx-tx':'Two directions on one cable, split by frequency.',
     quality:'Level vs MER — why loud isn\'t the same as clean.',
     windows:'RX and TX windows, and what happens outside them.',
+    tap:'Tap values, why they step down the street, and what one tap says about the plant.',
     scan:'Tilt, the normal shape, and spotting a fault.',
     impairments:'The six fingerprints faults leave on a scan.',
     localize:'Test at the tap, work in — fix it or RTM.',
