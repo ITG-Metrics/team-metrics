@@ -1897,7 +1897,7 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
       Q.forEach(function(q,k){ if(answers[k] && !answers[k].ok) (miss[q[0]]=miss[q[0]]||[]).push(k+1); });
       var msg=pct>=90?'Excellent — you’re ready for the field.':pct>=75?'Solid. Brush up on the modules below.':'Worth another pass through the modules below.';
       body.innerHTML='<div class="fq-score">'+right+' / '+Q.length+'</div><p style="color:var(--ink);font-size:16px">'+pct+'% — '+msg+'</p>'+
-        (Object.keys(miss).length?'<h3 style="margin-top:14px">Go back to</h3><div class="fq-rev">'+Object.keys(miss).map(function(id){ return '<div><a href="#'+id+'"><b>'+title(id)+'</b></a> — missed question'+(miss[id].length>1?'s ':' ')+miss[id].join(', ')+'</div>'; }).join('')+'</div>':'<div class="take">You got every one. 🎉</div>')+
+        (Object.keys(miss).length?'<h3 style="margin-top:14px">Go back to</h3><div class="fq-rev">'+Object.keys(miss).sort(function(x,y){ var ix=MODS.findIndex(function(m){return m.id===x;}), iy=MODS.findIndex(function(m){return m.id===y;}); return ix-iy; }).map(function(id){ return '<div><a href="#'+id+'"><b>'+title(id)+'</b></a> — missed question'+(miss[id].length>1?'s ':' ')+miss[id].join(', ')+'</div>'; }).join('')+'</div>':'<div class="take">You got every one. 🎉</div>')+
         '<div class="fq-nav"><button id="fq-again">↻ Take it again</button></div>';
       $('fq-again').addEventListener('click',function(){ i=0; answers=[]; show(); }); }
     show();
