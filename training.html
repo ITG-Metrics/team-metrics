@@ -149,11 +149,28 @@ button.on{background:color-mix(in srgb,var(--acc) 16%,var(--panel2));border-colo
     #bp-node.leak .warn{opacity:1}
     #bp-node .leakmark{opacity:0;transition:opacity .3s} #bp-node.leak .leakmark{opacity:1}
   </style>
-  <div class="mhead"><span class="tag">Before you start · ~5 minutes</span><h2>🧭 The big picture: how cable works</h2>
-  <p>Everything in this course makes more sense once you can picture the whole trip the signal takes. Here's the short version, then we'll walk it.</p></div>
+  <div class="mhead"><span class="tag">Before you start · ~7 minutes</span><h2>🧭 The big picture: how cable works</h2>
+  <p>Everything in this course makes more sense once you can picture the whole trip the signal takes. Here's the short version, the words you'll hear, and then we'll walk it.</p></div>
   <div class="card">
     <h3>The one-paragraph version</h3>
     <p style="margin:0;color:var(--ink)">A cable system is <span class="k">one shared wire carrying hundreds of signals at once</span>, each on its own frequency — like every radio station sharing the same air. The <span class="k">headend</span> sends everything out over fiber to a <span class="k">node</span> in each neighborhood, which turns it into RF on coax. Amplifiers keep it strong down the street, a <span class="k">tap</span> peels off a piece for each house, and the <span class="k">modem</span> picks out the channels it needs. At the same time, the modem <span class="k">talks back</span> on a separate, lower set of frequencies on the very same wire.</p>
+  </div>
+
+  <div class="card">
+    <style>
+      .wgrp{font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--acc);font-weight:700;margin:14px 0 8px}
+      .wgrp:first-of-type{margin-top:4px}
+      .wgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px} @media (max-width:700px){.wgrid{grid-template-columns:repeat(2,minmax(0,1fr))}} @media (max-width:360px){.wgrid{grid-template-columns:1fr}}
+      .wcard{text-align:left;padding:10px 12px;border-radius:10px;display:flex;flex-direction:column;gap:3px;width:100%}
+      .wcard b{font-size:15px;color:var(--ink)}
+      .wcard span{font-size:13px;color:var(--mut);line-height:1.4}
+      .wcard i{font-style:normal;font-size:11.5px;color:var(--acc);opacity:0;transition:opacity .15s;margin-top:2px}
+      .wcard:hover i,.wcard:focus-visible i{opacity:1}
+      @media (hover:none){.wcard i{opacity:.8}}
+    </style>
+    <h3>Words you'll hear in this course</h3>
+    <p>Don't memorize these — just get familiar. Every one comes back later. Tap a card for the full definition in the glossary.</p>
+    <div id="bp-words"></div>
   </div>
 
   <div class="card">
@@ -397,7 +414,7 @@ button.on{background:color-mix(in srgb,var(--acc) 16%,var(--panel2));border-colo
       <button data-c="-6">Cable sim −6</button><button data-c="0" class="on">None</button><button data-c="3">EQ +3</button><button data-c="6">EQ +6</button><button data-c="9">EQ +9</button>
     </div></div>
     <div class="crow"><span class="clab">Add a fault</span><div class="flts" id="sc-flt">
-      <button data-f="suck">💧 Suck-out</button><button data-f="ripple">〰 Standing waves</button><button data-f="ingress">📡 Ingress</button>
+      <button data-f="roll">📉 Roll-off</button><button data-f="suck">🕳 Suck-out</button><button data-f="ripple">〰 Standing waves</button><button data-f="ingress">📡 Ingress</button>
     </div></div>
     <div class="svgwrap"><svg id="sc-tilt" viewBox="0 0 760 300"></svg></div>
     <div class="stats"><div class="stat"><b id="sc-lo">–</b><span>low end (108 MHz)</span></div><div class="stat"><b id="sc-hi">–</b><span>high end (~1 GHz)</span></div><div class="stat"><b id="sc-tl">–</b><span>tilt at the modem (high − low)</span></div></div>
@@ -415,7 +432,7 @@ button.on{background:color-mix(in srgb,var(--acc) 16%,var(--panel2));border-colo
     <div class="seg"><button id="sc-h" class="on">Healthy run</button><button id="sc-f">Faulted run</button></div>
     <div class="svgwrap"><svg id="sc-cmp" viewBox="0 0 760 300"></svg></div>
     <div id="sc-co">
-      <div class="co"><i>▸</i><div>The top end <span class="k">falls off a cliff</span> above ~850 MHz — not a gentle ramp.</div></div>
+      <div class="co"><i>▸</i><div>The top end <span class="k">falls away</span> above ~850 MHz — a <span class="k">roll-off</span>, not a gentle ramp.</div></div>
       <div class="co"><i>▸</i><div>The highest channels drop <span class="k">into the noise floor</span> — signal essentially gone.</div></div>
       <div class="co"><i>▸</i><div>The <span class="k">MER line quits</span> early — the modem can't even qualify those channels.</div></div>
     </div>
@@ -445,7 +462,7 @@ button.on{background:color-mix(in srgb,var(--acc) 16%,var(--panel2));border-colo
     .ifacts .see .h{color:var(--dot)} .ifacts .why .h{color:var(--warn)} .ifacts .fix .h{color:var(--acc)}
   </style>
   <div class="mhead"><span class="tag">Module 6 · The spectrum</span><h2>The impairment catalog</h2>
-  <p>Every fault leaves a <span class="k">fingerprint</span> on the scan. Learn these five shapes and you can call most problems straight from the meter. Pick one:</p></div>
+  <p>Every fault leaves a <span class="k">fingerprint</span> on the scan. Learn these six shapes and you can call most problems straight from the meter. Pick one:</p></div>
   <div class="card">
     <div class="imps" id="imp-btns"></div>
     <div class="svgwrap"><svg id="imp-chart" viewBox="0 0 760 300"></svg></div>
@@ -456,9 +473,9 @@ button.on{background:color-mix(in srgb,var(--acc) 16%,var(--panel2));border-colo
       <div class="fix"><span class="h">What to do</span><span id="imp-fix"></span></div>
     </div>
   </div>
-  <div class="take">Same five shapes, every house. <span class="k">Normal ramp · steep slide · cliff · ripple · MER dip.</span> Name the shape, and you've half-found the fault.</div>
+  <div class="take">Same six shapes, every house. <span class="k">Normal ramp · steep slide · top falls away · notch · ripple · MER dip.</span> Name the shape, and you've half-found the fault.</div>
   <button class="scriptbtn" data-script="s-imp" style="margin-top:14px">🎙 Voiceover script</button>
-  <div class="script" id="s-imp"><span class="lbl">Module 6 · ~1:00</span><p>Every fault leaves a fingerprint. Excessive tilt is a steep but smooth slide. A suck-out is flat, then a cliff. Standing waves make the levels ripple like a wave — that's signal bouncing off a bad fitting or an open port. And ingress hides in the MER — the levels look fine, but the line dips where outside signal is leaking in. Learn these five shapes and you can call most problems right from the meter.</p></div>
+  <div class="script" id="s-imp"><span class="lbl">Module 6 · ~1:10</span><p>Every fault leaves a fingerprint. Excessive tilt is a steep but smooth slide. A roll-off is the top of the band falling away. A suck-out is a notch — a chunk of channels dips, then comes back. Standing waves make the levels ripple like a wave — that's signal bouncing off a bad fitting or an open port. And ingress hides in the MER — the levels look fine, but the line dips where outside signal is leaking in. Learn these six shapes and you can call most problems right from the meter.</p></div>
 </section>
 
 <!-- ===================== 7. LOCALIZE ===================== -->
@@ -582,6 +599,7 @@ button.on{background:color-mix(in srgb,var(--acc) 16%,var(--panel2));border-colo
     healthy:  function(){ return mk(function(f){ return {level:lvl(f,100,16), mer:merAt(f)}; }); },
     fault:    function(){ return mk(function(f){ return {level:lvl(f,100,16)-cliff(f), mer:f>815?null:merAt(f)-9*gauss(f,760,14)}; }); },
     tilt:     function(){ return mk(function(f){ var t=(f-108)/894; return {level:lvl(f,320,21), mer:merAt(f)-4.5*t}; }); },
+    suck:     function(){ return mk(function(f){ return {level:lvl(f,100,16)-19*gauss(f,560,24), mer:merAt(f)-14*gauss(f,560,26)}; }); },
     ripple:   function(){ return mk(function(f){ var s=Math.sin((f-108)/16); return {level:lvl(f,100,16)+3.2*s, mer:merAt(f)-1.6*(0.5-0.5*s)}; }); },
     ingress:  function(){ return mk(function(f){ return {level:lvl(f,100,16), mer:merAt(f)-13*gauss(f,660,48)}; }); },
     tap:      function(){ return mk(function(f){ return {level:lvl(f,40,17), mer:merAt(f)+0.5}; }); },
@@ -688,6 +706,22 @@ button.on{background:color-mix(in srgb,var(--acc) 16%,var(--panel2));border-colo
   var QAMC='var(--warn)', OFAC='#e8844a';
 
   /* ================= The big picture ================= */
+  (function(){
+    var WORDS=[
+      ['The signal',[['Frequency','MHz — where on the wire a signal lives. Higher MHz = higher up the band.'],['Channel','One slice of frequency carrying data. A modem uses many at once.'],['Downstream','Headend → home, on the high frequencies.'],['Upstream','Home → headend, on the low frequencies.'],['SC-QAM','Classic single channels — 6 MHz wide down, 6.4 MHz up.'],['OFDM','DOCSIS 3.1\'s wide blocks: OFDM downstream, OFDMA upstream.']]],
+      ['Measuring it',[['dB','A ratio. +3 dB ≈ double, −3 dB ≈ half, +10 dB = 10×.'],['dBmV','An actual level. 0 dBmV = 1 millivolt.'],['RX','Downstream power the modem receives, per channel.'],['TX','How loud the modem has to transmit upstream.'],['MER','How clean the signal is. Higher is better.'],['Tilt','The slope from low to high channels — downhill, flat or uphill.']]],
+      ['The path',[['Node','Turns fiber into RF for one neighborhood.'],['CMTS','The headend box every modem talks to.'],['Tap','Feeds each house\'s drop — where plant ends and your work starts.'],['Drop','The coax from the tap to the house.'],['Ground block','Where the drop enters the house; bonds it to house ground.'],['Splitter','Divides signal to rooms. Every split costs dB.']]],
+      ['Problems & tests',[['Attenuation','Loss — signal eaten by cable, splits and fittings.'],['Noise floor','Background noise. Signal down here can\'t be read.'],['Ingress','Outside signal leaking in through a weak spot.'],['Roll-off','The high end of the band falls away.'],['Suck-out','A notch: a chunk of channels dips, then recovers.'],['PHT','The end-of-job test that grades levels and MER pass/fail.']]]
+    ];
+    var wh=$('bp-words');
+    WORDS.forEach(function(g){ var h=document.createElement('div'); h.className='wgrp'; h.textContent=g[0]; wh.appendChild(h);
+      var gr=document.createElement('div'); gr.className='wgrid';
+      g[1].forEach(function(w){ var b=document.createElement('button'); b.className='wcard';
+        b.innerHTML='<b>'+w[0]+(w[0]==='Attenuation'?' <span style="font-size:13px;color:var(--mut);font-weight:400">(loss)</span>':'')+'</b><span>'+w[1]+'</span><i>Full definition →</i>';
+        b.addEventListener('click',function(){ location.hash='glossary'; setTimeout(function(){ if(window.__glossOpen) window.__glossOpen(w[0]); },0); });
+        gr.appendChild(b); });
+      wh.appendChild(gr); });
+  })();
   (function(){
     var STOPS=[
       {ic:'🏢',t:'Headend / hub',o:'plant',d:'Where it all starts. TV, internet and phone are gathered here, and the CMTS — the box every modem talks to — lives here.'},
@@ -1012,7 +1046,8 @@ button.on{background:color-mix(in srgb,var(--acc) 16%,var(--panel2));border-colo
         if(comp>0) lv -= comp*(1-sl(f))+0.8; else if(comp<0) lv -= (-comp)*sl(f)+0.8;
         var mer=merAt(f);
         if(F.ripple){ var w=Math.sin((f-108)/16); lv+=3.2*w; mer-=1.6*(0.5-0.5*w); }
-        if(F.suck){ lv-=cliff(f); mer = f>815 ? null : mer-9*gauss(f,760,14); }
+        if(F.suck){ lv-=19*gauss(f,560,24); if(mer!=null) mer-=14*gauss(f,560,26); }
+        if(F.roll){ lv-=cliff(f); mer = f>815 ? null : (mer==null?null:mer-9*gauss(f,760,14)); }
         if(F.ingress && mer!=null) mer-=13*gauss(f,660,48);
         if(lv<LMIN+0.5) lv=LMIN+0.5;
         return {f:f, level:lv, mer:mer}; }); }
@@ -1034,7 +1069,8 @@ button.on{background:color-mix(in srgb,var(--acc) 16%,var(--panel2));border-colo
       var msg;
       if(flts.length){
         msg='<span class="k">A compensator can\'t fix a fault.</span> '+
-          (F.suck?'The cliff at the top is water, a bad fitting or an under-rated part — no EQ brings that back. ':'')+
+          (F.roll?'The top falling away is a <span class="k">roll-off</span> — water, a bad fitting or an under-rated part. No EQ brings that back. ':'')+
+          (F.suck?'The notch is a <span class="k">suck-out</span> — a bad splitter, fitting or crushed cable swallowing those channels. An EQ can\'t fill a notch. ':'')+
           (F.ripple?'The ripple is a reflection — tighten or replace fittings and terminate open ports. ':'')+
           (F.ingress?'The MER dip is outside signal leaking in — find the weak spot. ':'')+
           'Fix the fault first, then judge the tilt.';
@@ -1093,10 +1129,14 @@ button.on{background:color-mix(in srgb,var(--acc) 16%,var(--panel2));border-colo
         see:'Bars slide downhill much harder than normal, but still smoothly — no cliff. MER sags at the top.',
         why:'A long or undersized run, old degraded cable, RG59 where RG6 belongs, or too many splits on a long drop.',
         fix:'Shorten or replace the run, use RG6 (RG11 for long runs), cut unnecessary splits, and amplify only where the run truly needs it.'},
-      fault:{n:'Suck-out / roll-off',t:'Suck-out / roll-off — flat, then a cliff',band:[850,1010,'var(--bad)'],
-        see:'Normal across most of the band, then the top falls off a wall into the noise floor. The MER line quits early.',
-        why:'Water in the cable or a fitting, a corroded or loose connector, a kinked or crushed cable, or a part not rated for the full band (an old 860 MHz splitter).',
-        fix:'Re-make the fittings, swap the ground block and splitter, check the drop for water or damage, then re-scan from the tap inward.'},
+      fault:{n:'Roll-off',t:'Roll-off — the top of the band falls away',band:[850,1010,'var(--bad)'],
+        see:'Normal across most of the band, then the high end drops off toward the noise floor and stays down. The MER line quits early.',
+        why:'Water in the cable or a fitting (it hurts the high end first), a corroded or loose connector, or a part not rated for the full band — like an old 860 MHz splitter.',
+        fix:'Re-make the fittings, swap the ground block and splitter, check the drop for water, then re-scan from the tap inward.'},
+      suck:{n:'Suck-out',t:'Suck-out — a notch in the band',band:[505,615,'var(--bad)'],
+        see:'Levels look normal on both sides, but a chunk of channels dips sharply and then recovers. MER falls in the notch too, so those channels error or fail.',
+        why:'A damaged, corroded or water-logged splitter or fitting, a crushed or kinked cable, or a bad tap port — something swallowing a specific range of frequencies.',
+        fix:'Swap splitters and fittings one at a time and re-scan — the notch disappears when you replace the bad piece. If it\'s there right off the tap port, it\'s plant.'},
       ripple:{n:'Standing waves',t:'Standing waves — a repeating ripple',band:null,
         see:'The bars wave up and down in a regular, repeating pattern across the band.',
         why:'Signal bouncing back off an impedance mismatch — a loose or bad fitting, an unterminated splitter port, a kinked cable or a damaged part.',
@@ -1106,7 +1146,7 @@ button.on{background:color-mix(in srgb,var(--acc) 16%,var(--panel2));border-colo
         why:'Off-air signal leaking in through a loose fitting, cracked shield, cheap cable or open port. Cell/LTE around 600–800 MHz is a common culprit.',
         fix:'Tighten and replace fittings, terminate open ports, swap cheap or damaged cable, and check connections at the TVs and devices.'}
     };
-    var order=['healthy','tilt','fault','ripple','ingress'], svg=$('imp-chart'), cur='healthy', data=SIG.healthy(), wrap=$('imp-btns');
+    var order=['healthy','tilt','fault','suck','ripple','ingress'], svg=$('imp-chart'), cur='healthy', data=SIG.healthy(), wrap=$('imp-btns');
     order.forEach(function(k){ var b=document.createElement('button'); b.textContent=C[k].n; b.setAttribute('data-imp',k); if(k===cur) b.className='on';
       b.addEventListener('click',function(){ show(k); }); wrap.appendChild(b); });
     function info(k){ var c=C[k]; $('imp-t').textContent=c.t; $('imp-see').textContent=c.see; $('imp-why').textContent=c.why; $('imp-fix').textContent=c.fix; }
@@ -1166,6 +1206,7 @@ button.on{background:color-mix(in srgb,var(--acc) 16%,var(--panel2));border-colo
       {t:"Downstream",a:"DS, forward path",c:"spectrum",m:"rx-tx",d:"Signal traveling from the headend to the home, on the high frequencies. Read as RX.",tip:""},
       {t:"Upstream",a:"US, return path, upstream carriers",c:"spectrum",m:"rx-tx",d:"Signal traveling from the home back to the headend, on the low frequencies. On our plant: four 6.4 MHz SC-QAM carriers at 16.4, 22.8, 29.2 and 35.6 MHz, plus an OFDMA block from about 40 to 84 MHz. Read as TX.",tip:"Each carrier has its own TX reading on the modem's DOCSIS page — check all of them, not just one."},
       {t:"Split",a:"sub-split, mid-split, high-split, diplex",c:"spectrum",m:"rx-tx",d:"Where the plant divides upstream from downstream. Sub-split runs upstream at 5–42 MHz, mid-split at 5–85 MHz, high-split at 5–204 MHz.",tip:"Amps, splitters and filters have to match the plant's split, or they'll block part of the upstream."},
+      {t:"Frequency",a:"MHz, megahertz",c:"spectrum",m:"basics",d:"Where on the wire a signal lives, measured in MHz. Every service on the cable has its own frequency, like stations on a radio dial — upstream at the low end, downstream above it.",tip:"Higher frequencies lose more signal in coax, so the top of the band is the first to suffer."},
       {t:"Channel",a:"",c:"spectrum",m:"rx-tx",d:"One slice of the spectrum carrying data. Classic downstream channels are 6 MHz wide; a modem bonds many of them together.",tip:""},
       {t:"QAM",a:"256-QAM, quadrature amplitude modulation",c:"spectrum",m:"quality",d:"How data is packed onto a channel. 256-QAM fits 8 bits in every symbol — fast, but it needs a clean signal.",tip:""},
       {t:"SC-QAM",a:"single-carrier QAM",c:"spectrum",m:"rx-tx",d:"The traditional DOCSIS 3.0 channel, one carrier per channel: 6 MHz wide downstream, and 6.4 MHz wide for the four upstream carriers.",tip:""},
@@ -1189,7 +1230,8 @@ button.on{background:color-mix(in srgb,var(--acc) 16%,var(--panel2));border-colo
       {t:"Drop amp",a:"house amp, amplifier",c:"plant",m:"decibel",d:"Adds gain to make up for loss inside the house. It needs power, has to match the plant's split, and can hide a bad drop.",tip:""},
       {t:"Impedance",a:"75 ohm",c:"faults",m:"impairments",d:"Coax systems are built for 75 ohms everywhere. Any spot that breaks that — a bad fitting, a kink, an open port — bounces signal back.",tip:""},
       {t:"Standing waves",a:"micro-reflections, ripple",c:"faults",m:"impairments",d:"Signal bouncing off an impedance mismatch and mixing with itself, so levels ripple up and down across the scan.",tip:"Tight ripples mean the reflection is farther away; wide ripples mean it's close."},
-      {t:"Suck-out",a:"roll-off",c:"faults",m:"impairments",d:"Levels look normal, then fall off a cliff at the high end. A classic sign of water, a bad fitting, damaged cable or an under-rated part.",tip:""},
+      {t:"Roll-off",a:"high-end roll-off",c:"faults",m:"impairments",d:"The high end of the band falls away: levels look normal, then drop toward the noise floor near the top and stay down. A classic sign of water, a bad fitting or a part not rated for the full band.",tip:"The real OFDM 2 example in Module 5 is a roll-off — it passes to about 945 MHz, then crashes."},
+      {t:"Suck-out",a:"suckout, notch",c:"faults",m:"impairments",d:"A notch: a chunk of channels somewhere in the band dips sharply, then the levels recover above it. Usually a damaged or wet splitter or fitting, a crushed cable, or a bad tap port.",tip:"Swap parts one at a time and re-scan — the notch disappears when you replace the bad piece."},
       {t:"Ingress",a:"",c:"faults",m:"impairments",d:"Outside signal leaking into the cable through a weak spot and landing on top of ours. Shows up as an MER dip or upstream noise.",tip:"Cell/LTE around 600–800 MHz is a common source."},
       {t:"Egress",a:"leakage, CLI",c:"faults",m:"impairments",d:"Our signal leaking out of the cable. The same weak spots that let ingress in let egress out — and leakage is regulated by the FCC.",tip:""},
       {t:"FTR",a:"first time right",c:"field",m:"localize",d:"A job that doesn't need a second visit for the same problem within the follow-up window.",tip:"Reading the scan right the first time is how you protect it."},
@@ -1209,8 +1251,10 @@ button.on{background:color-mix(in srgb,var(--acc) 16%,var(--panel2));border-colo
         var n=p[0]==='all'?G.length:G.filter(function(g){ return g.c===p[0]; }).length;
         var b=document.createElement('button'); b.innerHTML=esc(p[1])+'<b>'+n+'</b>'; if(p[0]===cat) b.className='on';
         b.addEventListener('click',function(){ cat=p[0]; chips(); render(); }); cats.appendChild(b); }); }
+    window.__glossOpen=function(term){ cat='all'; q=term; $('g-q').value=term; chips(); render(); };
     function render(){
       var rows=order.filter(match);
+      if(q){ var ql=q.toLowerCase(); rows.sort(function(x,y){ return (y.t.toLowerCase()===ql)-(x.t.toLowerCase()===ql); }); }
       list.innerHTML=rows.map(function(g){
         return '<div class="gi"><div class="hd"><div><h3>'+hl(g.t)+'</h3>'+(g.a?'<div class="al">also: '+hl(g.a)+'</div>':'')+'</div><span class="ct">'+esc(CAT[g.c])+'</span></div>'+
           '<p class="gd">'+hl(g.d)+'</p>'+(g.tip?'<p class="tip"><b>In the field:</b> '+hl(g.tip)+'</p>':'')+
@@ -1248,7 +1292,7 @@ button.on{background:color-mix(in srgb,var(--acc) 16%,var(--panel2));border-colo
     quality:'Level vs MER — why loud isn\'t the same as clean.',
     windows:'RX and TX windows, and what happens outside them.',
     scan:'Tilt, the normal shape, and spotting a fault.',
-    impairments:'The five fingerprints faults leave on a scan.',
+    impairments:'The six fingerprints faults leave on a scan.',
     localize:'Test at the tap, work in — fix it or RTM.',
     glossary:'Plain-English definitions for 50+ terms — search it or quiz yourself.'};
   var ICON={basics:'🧭 ',glossary:'📖 '}, KICK={basics:'BEFORE YOU START',glossary:'REFERENCE'}, cnt=0;
