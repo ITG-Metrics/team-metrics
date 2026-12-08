@@ -1422,7 +1422,7 @@ button.on{background:color-mix(in srgb,var(--acc) 16%,var(--panel2));border-colo
         if(audio.readyState>=1) go(); else audio.addEventListener('loadedmetadata',go,{once:true}); });
       o.chk.addEventListener('change',function(){ auto=this.checked; try{ localStorage.setItem('rf-vo-auto',auto?'1':'0'); }catch(e){} Object.keys(ui).forEach(function(k){ ui[k].chk.checked=auto; }); });
       ui[m.id]=o; });
-    function load(id){ audio.pause(); curId=id; audio.src='voice/'+id+'.m4a'; audio.load(); sync(); }
+    function load(id){ audio.pause(); curId=id; audio.src='voice/'+id+'.mp4'; audio.load(); sync(); }
     function sync(){ Object.keys(ui).forEach(function(k){ var o=ui[k], on=k===curId, play=on&&!audio.paused;
       o.btn.textContent=play?'❚❚':'▶'; o.btn.setAttribute('aria-label',play?'Pause voiceover':'Play voiceover');
       var d=on&&audio.duration?audio.duration:0, t=on?audio.currentTime:0;
