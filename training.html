@@ -246,6 +246,64 @@ button.on{background:color-mix(in srgb,var(--acc) 16%,var(--panel2));border-colo
   <div class="script" id="s-basics"><span class="lbl">The big picture · ~1:30</span><p>Before we touch a meter, picture the whole trip. Cable is one wire carrying hundreds of signals at once, each on its own frequency — like radio stations sharing the air. The headend sends it all over fiber to a node in your neighborhood, where it turns into RF on coax. Amps keep it strong down the street, the tap peels off a piece for the house, and from the tap port in, it's yours: the drop, the ground block, the splitters, the modem. Every foot of cable and every split costs signal, so the goal is to land the modem in the window. And the modem talks back on the low frequencies of the same wire — into an upstream every house on the node shares. One leaky fitting can slow down the whole neighborhood. Get the level right, keep it clean, and prove where a problem starts. That's the course.</p></div>
 </section>
 
+<!-- ===================== HOW THE MODEM & CMTS TALK ===================== -->
+<section class="mod" id="m-talk" data-title="How the modem &amp; CMTS talk">
+  <style>
+    .tk-seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-bottom:12px}
+    .tk-seg button{border:0;border-radius:0;background:var(--panel2)} .tk-seg button+button{border-left:1px solid var(--line)} .tk-seg button.on{background:color-mix(in srgb,var(--acc) 18%,var(--panel2));color:var(--ink);font-weight:700}
+    .tk-steps{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 12px} .tk-steps button{padding:6px 10px;font-size:13px} .tk-steps button.on{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 16%,var(--panel2));color:var(--ink)} .tk-steps button.done{color:var(--acc)}
+    .tk-step{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:14px} @media (max-width:700px){.tk-step{grid-template-columns:1fr}}
+    .tk-step .box{min-height:150px} .tk-step h4{margin:0 0 6px;font-size:16px} .tk-step .fail{border-color:color-mix(in srgb,var(--bad) 45%,var(--line))} .tk-step .fail b{color:#ff8a8e}
+    .tk-ctl{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+    .tk-cap{margin-top:10px;min-height:48px;padding:10px 12px;border-radius:10px;background:var(--panel2);border:1px solid var(--line);font-size:14.5px}
+  </style>
+  <div class="mhead"><span class="tag">Before you start · part 2</span><h2>🔁 How the modem &amp; CMTS talk</h2>
+  <p>The big picture showed the road. This is the conversation on it. Every modem on a node is in a constant back-and-forth with one box at the headend — the <span class="k">CMTS</span>. Know what they're saying to each other and the PHT stops being a wall of numbers.</p></div>
+
+  <div class="card">
+    <h3>What the CMTS does</h3>
+    <p>Think of it as the <span class="k">traffic cop</span> for every modem on the node. It talks to all of them at once on the way down, and makes them take turns on the way up.</p>
+    <div class="tk-seg" id="tk-mode"><button data-m="ds" class="on">⬇ Downstream: one to all</button><button data-m="us">⬆ Upstream: taking turns</button></div>
+    <div class="svgwrap"><svg id="tk-net" viewBox="0 0 760 270" role="img" aria-label="The CMTS talking to four homes on a node"></svg></div>
+    <div class="tk-cap" id="tk-net-cap"></div>
+  </div>
+
+  <div class="card">
+    <h3>How a modem gets online</h3>
+    <p>Every time a modem boots, it walks the same steps in order. <span class="k">Where it gets stuck tells you where to look.</span> Step through it:</p>
+    <div class="tk-steps" id="tk-steps"></div>
+    <div class="tk-step">
+      <div class="box"><h4 id="tk-st-t"></h4><p id="tk-st-d" style="margin:0;font-size:14.5px"></p></div>
+      <div class="box fail"><h4>If it gets stuck here</h4><p id="tk-st-f" style="margin:0;font-size:14.5px"></p></div>
+    </div>
+    <div class="tk-ctl"><button id="tk-prev">← Back</button><button id="tk-next">Next step →</button><button id="tk-play">▶ Play all</button></div>
+  </div>
+
+  <div class="card">
+    <h3>One click, round trip</h3>
+    <p>A customer taps a link. Here's the trip that request takes — and why upstream problems feel like “the internet is slow” even when downstream is perfect.</p>
+    <div class="svgwrap"><svg id="tk-trip" viewBox="0 0 760 200" role="img" aria-label="A request travelling from a phone to the internet and back"></svg></div>
+    <div class="tk-cap" id="tk-trip-cap">Tap “Load a page” to send a request.</div>
+    <div class="tk-ctl"><button id="tk-go">▶ Load a page</button></div>
+  </div>
+
+  <div class="card">
+    <h3>Port SNR vs. CM SNR — one home or the whole node?</h3>
+    <p>Every home on a node shares the <span class="k">same upstream</span> back to the CMTS, so noise that leaks in at one house is heard by everyone (that's the leak demo in The big picture). The PHT gives you two numbers to tell them apart:</p>
+    <div class="two" style="margin-top:10px">
+      <div class="box"><p><span class="k">Port SNR</span> — how clean the whole upstream port is. Every modem on the node shares it.</p></div>
+      <div class="box"><p><span class="k">CM SNR</span> — how clean <i>this</i> modem's signal is when it arrives.</p></div>
+    </div>
+    <div class="two" style="margin-top:10px">
+      <div class="box"><p><b>Port SNR low, neighbors struggling too</b> → it's the node. Noise is coming in somewhere on the plant. Note it and escalate.</p></div>
+      <div class="box"><p><b>Port SNR fine, only this modem bad</b> → it's this home. Re-make fittings, terminate open ports, check the drop.</p></div>
+    </div>
+  </div>
+  <div class="take">The CMTS runs the show: it <span class="k">talks to everyone at once going down</span>, and <span class="k">makes everyone take turns going up</span>. A modem that can't hear it clearly, or can't be heard, never gets online — or keeps falling off.</div>
+  <button class="scriptbtn" data-script="s-talk" style="margin-top:14px">🎙 Voiceover script</button>
+  <div class="script" id="s-talk"><span class="lbl">Before you start · part 2 · ~1:00</span><p>Every modem on a node is in a constant conversation with one box at the headend: the CMTS. Going down, the CMTS talks to every modem at once, and each modem keeps only what's addressed to it. Going up, it makes them take turns, and it tells each one how loud to talk and exactly when. When a modem boots, it walks the same steps every time: lock the downstream, learn the upstream, range, get an address, download its settings, register, and stay online. Where it gets stuck tells you where to look — can't lock is a downstream level problem, can't range is upstream, and a channel that won't register shows up as a partial upstream. And because every home on a node shares the same upstream, noise leaking in at one house is heard by all of them. Low port SNR with neighbors struggling is the node. Port SNR fine but one bad modem? That's the home you're standing in.</p></div>
+</section>
+
 <!-- ===================== 1. DECIBEL ===================== -->
 <section class="mod" id="m-decibel" data-title="The decibel">
   <style>
@@ -1201,6 +1259,86 @@ button.on{background:color-mix(in srgb,var(--acc) 16%,var(--panel2));border-colo
     })();
   })();
 
+
+  /* ================= How the modem & CMTS talk ================= */
+  (function(){
+    var svg=$('tk-net'); if(!svg) return;
+    var mode='ds', COL=['#37e29a','#3fb0c0','#f0b000','#c58cff'], HN=['A','B','C','D'], tok=0;
+    var HX=[640,640,640,640], HY=[40,100,160,220], CX=90, CY=130, NX=360;
+    function base(){ svg.innerHTML='';
+      svg.appendChild(el('rect',{x:CX-62,y:CY-36,width:124,height:72,rx:10,fill:'var(--panel)',stroke:'var(--acc)','stroke-width':1.5}));
+      svg.appendChild(txt(CX,CY-4,'CMTS','middle','var(--ink)',16)); svg.appendChild(txt(CX,CY+16,'headend','middle','var(--mut)',11));
+      svg.appendChild(el('line',{x1:CX+62,y1:CY,x2:NX,y2:CY,stroke:'var(--line)','stroke-width':4}));
+      svg.appendChild(el('circle',{cx:NX,cy:CY,r:16,fill:'var(--panel2)',stroke:'var(--mut)'})); svg.appendChild(txt(NX,CY+34,'node','middle','var(--mut)',11));
+      HY.forEach(function(y,i){ svg.appendChild(el('path',{d:'M'+(NX+16)+' '+CY+' C '+(NX+120)+' '+CY+', '+(HX[i]-140)+' '+y+', '+(HX[i]-36)+' '+y,fill:'none',stroke:'var(--line)','stroke-width':3}));
+        var g=el('g',{id:'tk-h'+i}); g.appendChild(el('rect',{x:HX[i]-34,y:y-20,width:110,height:40,rx:8,fill:'var(--panel2)',stroke:COL[i],'stroke-width':1.5}));
+        g.appendChild(txt(HX[i]+21,y+5,'🏠 Home '+HN[i],'middle','var(--ink)',13)); svg.appendChild(g); }); }
+    function pathPt(i,t,dir){ // t 0..1 from CMTS to home i (dir ds) or reverse
+      if(dir==='us') t=1-t; var a=0.45; // first 45% CMTS->node
+      if(t<a){ var u=t/a; return [CX+62+(NX-CX-62)*u, CY]; }
+      var u=(t-a)/(1-a), x0=NX+16,y0=CY,x1=NX+120,y1=CY,x2=HX[i]-140,y2=HY[i],x3=HX[i]-36,y3=HY[i], m=1-u;
+      return [m*m*m*x0+3*m*m*u*x1+3*m*u*u*x2+u*u*u*x3, m*m*m*y0+3*m*m*u*y1+3*m*u*u*y2+u*u*u*y3]; }
+    function cap(s){ $('tk-net-cap').innerHTML=s; }
+    function runDS(){ var my=++tok; base(); var k=0;
+      cap('The CMTS sends <b>everything to every home</b> on the node at the same time. Each packet carries an address, and each modem <span class="k">keeps only its own</span> and ignores the rest.');
+      function send(){ if(my!==tok) return; var who=k%4; k++;
+        var dots=HY.map(function(_,i){ var c=el('circle',{r:7,fill:COL[who],stroke:'#0d121b','stroke-width':1}); svg.appendChild(c); return c; });
+        var t0=null; function step(ts){ if(my!==tok) return; if(!t0) t0=ts; var t=Math.min(1,(ts-t0)/1500);
+          dots.forEach(function(c,i){ var p=pathPt(i,t,'ds'); c.setAttribute('cx',p[0]); c.setAttribute('cy',p[1]); if(t>0.8 && i!==who) c.setAttribute('opacity',String(Math.max(0,1-(t-0.8)*5))); });
+          if(t<1) requestAnimationFrame(step); else { dots.forEach(function(c){ c.remove(); }); var h=$('tk-h'+who); if(h){ var r=h.querySelector('rect'); r.setAttribute('fill','color-mix(in srgb,'+COL[who]+' 30%,var(--panel2))'); setTimeout(function(){ r.setAttribute('fill','var(--panel2)'); },500); } } }
+        requestAnimationFrame(step); setTimeout(send, reduce?1600:900); }
+      send(); }
+    function runUS(){ var my=++tok; base(); var k=0;
+      var sx=CX-60, sw=120; svg.appendChild(txt(CX,24,'Schedule (MAP)','middle','var(--mut)',11));
+      var slots=[0,1,2,3].map(function(i){ var r=el('rect',{x:sx+i*sw/4+1,y:32,width:sw/4-2,height:16,rx:3,fill:COL[i],opacity:0.35}); svg.appendChild(r); svg.appendChild(txt(sx+i*sw/4+sw/8,44,HN[i],'middle','#0d121b',11)); return r; });
+      cap('Going up, they <b>share one return path</b>. The CMTS hands out a schedule — a <span class="k">MAP</span> — that says who talks when, and tells each modem <span class="k">how loud</span> to transmit so they all arrive at about the same level. Modems take turns, never talking over each other.');
+      function send(){ if(my!==tok) return; var who=k%4; k++; slots.forEach(function(r,i){ r.setAttribute('opacity',i===who?'1':'0.35'); });
+        var c=el('circle',{r:7,fill:COL[who],stroke:'#0d121b','stroke-width':1}); svg.appendChild(c);
+        var t0=null; function step(ts){ if(my!==tok) return; if(!t0) t0=ts; var t=Math.min(1,(ts-t0)/1300); var p=pathPt(who,t,'us'); c.setAttribute('cx',p[0]); c.setAttribute('cy',p[1]);
+          if(t<1) requestAnimationFrame(step); else c.remove(); }
+        requestAnimationFrame(step); setTimeout(send, reduce?1800:1450); }
+      send(); }
+    function setMode(m){ mode=m; $('tk-mode').querySelectorAll('button').forEach(function(b){ b.classList.toggle('on',b.getAttribute('data-m')===m); }); (m==='ds'?runDS:runUS)(); }
+    $('tk-mode').querySelectorAll('button').forEach(function(b){ b.addEventListener('click',function(){ setMode(b.getAttribute('data-m')); }); });
+    function vis(){ if($('m-talk').classList.contains('on')) setMode(mode); else tok++; }
+    window.addEventListener('hashchange',function(){ setTimeout(vis,30); }); setTimeout(vis,30);
+
+    // boot-up steps
+    var ST=[
+      ['1 · Lock the downstream','The modem scans the downstream until it finds a channel it can read, then locks on and adds the rest of its channels.','Downstream levels or MER are out of window, or the signal is missing entirely. Check DS levels and MER at the modem and the tap — this is where DSRX and DSSNR live.'],
+      ['2 · Learn the upstream','Listening on the downstream, the modem learns which upstream channels exist and reads the schedule (MAP) of when it may talk.','It keeps falling back to step 1. An unstable downstream — intermittent fittings, ingress — knocks it off before it gets further.'],
+      ['3 · Range','The modem calls out at a starting level. The CMTS answers “louder, softer, earlier, later” until it lands right — this sets the TX level you see on the meter.','No answer = T3 timeouts. TX climbing toward the top of the window means too much upstream loss. This is RANGING_STATUS territory — check TX, fittings and low-band ingress.'],
+      ['4 · Get an address','Ranged and talking, the modem asks the network for an IP address.','Stuck here is usually provisioning or the network, not your RF — especially if levels and ranging look fine. Verify the account and device.'],
+      ['5 · Download its settings','It downloads its configuration file: speed plan, services, which channels to use.','Also provisioning. A modem not on the account, or the wrong one swapped in, can stall here.'],
+      ['6 · Register','The CMTS confirms the modem and bonds its channels together for full speed. Each upstream channel that joins shows Reg State 4.','Some channels register and some don’t — “Partial, Reg State <> 4”. The PHT calls it USREG. Look at the channels that failed: usually upstream noise or level on part of the band.'],
+      ['7 · Stay online','Online isn’t the end: the modem keeps re-ranging every few seconds (station maintenance) so the CMTS can adjust it as conditions change.','Missed check-ins = T4 timeouts, and the modem resets and starts over at step 1. A climbing Resets count on the PHT is the clue — intermittent problems live here.']];
+    var cur=0, done=-1, play=null, stw=$('tk-steps');
+    ST.forEach(function(s,i){ var b=document.createElement('button'); b.textContent=(i+1)+'. '+s[0].split('· ')[1]; b.addEventListener('click',function(){ stop(); go(i); }); stw.appendChild(b); });
+    function go(i){ cur=Math.max(0,Math.min(ST.length-1,i)); done=Math.max(done,cur-1);
+      stw.querySelectorAll('button').forEach(function(b,k){ b.classList.toggle('on',k===cur); b.classList.toggle('done',k<cur); });
+      $('tk-st-t').textContent=ST[cur][0]; $('tk-st-d').textContent=ST[cur][1]; $('tk-st-f').textContent=ST[cur][2];
+      $('tk-prev').style.visibility=cur?'visible':'hidden'; $('tk-next').textContent=cur<ST.length-1?'Next step →':'✓ Online'; }
+    function stop(){ if(play){ clearInterval(play); play=null; $('tk-play').textContent='▶ Play all'; } }
+    $('tk-prev').addEventListener('click',function(){ stop(); go(cur-1); });
+    $('tk-next').addEventListener('click',function(){ stop(); go(cur+1); });
+    $('tk-play').addEventListener('click',function(){ if(play){ stop(); return; } go(0); this.textContent='❚❚ Pause'; play=setInterval(function(){ if(cur>=ST.length-1){ stop(); return; } go(cur+1); },4200); });
+    go(0);
+
+    // round trip
+    var tsvg=$('tk-trip'), N=[['📱','Phone',40],['📶','Gateway',170],['⏳','Waits its turn',300],['🔀','Node',420],['🏢','CMTS',540],['🌐','Internet',690]];
+    function tdraw(){ tsvg.innerHTML=''; tsvg.appendChild(el('line',{x1:40,y1:90,x2:690,y2:90,stroke:'var(--line)','stroke-width':3}));
+      N.forEach(function(n){ tsvg.appendChild(el('circle',{cx:n[2],cy:90,r:24,fill:'var(--panel2)',stroke:'var(--line)'})); tsvg.appendChild(txt(n[2],97,n[0],'middle','var(--ink)',20)); tsvg.appendChild(txt(n[2],136,n[1],'middle','var(--mut)',12)); });
+      tsvg.appendChild(txt(365,40,'⬆ request goes up (upstream)','middle','var(--warn)',12)); tsvg.appendChild(txt(365,172,'⬇ answer comes back (downstream)','middle','var(--acc)',12)); }
+    tdraw();
+    var CAPS=['The phone sends the request to the gateway over Wi-Fi.','The gateway turns it into an upstream burst…','…and waits for its slot in the CMTS schedule (MAP).','It rides the shared upstream to the node…','…and on to the CMTS, which hands it to the internet.','The website answers. The CMTS sends the reply downstream, addressed to this one modem, and it’s back on the phone — usually in a few hundredths of a second.'];
+    var ttok=0;
+    $('tk-go').addEventListener('click',function(){ var my=++ttok; tdraw(); var dot=el('circle',{r:9,fill:'var(--warn)',stroke:'#0d121b'}); tsvg.appendChild(dot);
+      var seg=0; function leg(a,b,y,col,ms,cb){ var t0=null; dot.setAttribute('fill',col); function st(ts){ if(my!==ttok) return; if(!t0) t0=ts; var t=Math.min(1,(ts-t0)/ms); dot.setAttribute('cx',a+(b-a)*t); dot.setAttribute('cy',y); if(t<1) requestAnimationFrame(st); else cb(); } requestAnimationFrame(st); }
+      function next(){ if(my!==ttok) return; if(seg<5){ $('tk-trip-cap').textContent=CAPS[seg]; var a=N[seg][2], b=N[seg+1][2], wait=seg===2?900:0; seg++; setTimeout(function(){ leg(a,b,62,'var(--warn)',reduce?1:700,next); },wait); }
+        else { $('tk-trip-cap').textContent=CAPS[5]; leg(690,40,118,'var(--acc)',reduce?1:1600,function(){}); } }
+      next(); });
+  })();
+
   /* ================= 2. RX / TX ================= */
   (function(){
     var svg=$('rt-band'), mode='ds', BW=760, BH=150, x0=30, x1=730, FM=1050;
@@ -1584,7 +1722,7 @@ button.on{background:color-mix(in srgb,var(--acc) 16%,var(--panel2));border-colo
     ];
     G.sort(function(x,y){ return x.t.toLowerCase()<y.t.toLowerCase()?-1:1; });
     var secs=[].slice.call(document.querySelectorAll('section.mod')), modName={};
-    var gn=0; secs.forEach(function(s){ var id=s.id.slice(2), num=(['start','basics','glossary'].indexOf(id)<0)?++gn:0; modName[id]=(num?'Module '+num+': ':'')+s.getAttribute('data-title'); });
+    var gn=0; secs.forEach(function(s){ var id=s.id.slice(2), num=(['start','basics','talk','glossary'].indexOf(id)<0)?++gn:0; modName[id]=(num?'Module '+num+': ':'')+s.getAttribute('data-title'); });
     var cat='all', q='', quiz=false, list=$('g-list'), cats=$('g-cats'), order=G.slice();
     function esc(s){ return String(s).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
     function hl(s){ s=esc(s); if(!q) return s; var re=new RegExp('('+esc(q).replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','ig'); return s.replace(re,'<mark>$1</mark>'); }
@@ -1631,6 +1769,7 @@ button.on{background:color-mix(in srgb,var(--acc) 16%,var(--panel2));border-colo
   var MODS=[].slice.call(document.querySelectorAll('section.mod')).map(function(s){ return {id:s.id.replace(/^m-/,''), el:s, title:s.getAttribute('data-title')}; });
   var nav=$('nav'), mgridEl=$('mgrid');
   var blurbs={basics:'How cable works, end to end — headend to modem. Start here.',
+    talk:'What the CMTS does, how a modem gets online, and why one bad house hurts the node.',
     decibel:'dB vs dBmV, and why signal math is just adding.',
     'rx-tx':'Two directions on one cable, split by frequency.',
     quality:'Level vs MER — why loud isn\'t the same as clean.',
@@ -1640,8 +1779,8 @@ button.on{background:color-mix(in srgb,var(--acc) 16%,var(--panel2));border-colo
     localize:'Test at the tap, work in — fix it or RTM.',
     pht:'Real PHT results, decoded: message codes, upstream tables, Flux.',
     glossary:'Plain-English definitions for 60+ terms — search it or quiz yourself.'};
-  var ICON={basics:'🧭 ',glossary:'📖 '}, KICK={basics:'BEFORE YOU START',glossary:'REFERENCE'}, cnt=0;
-  MODS.forEach(function(m){ m.num = (['start','basics','glossary'].indexOf(m.id)<0) ? ++cnt : 0; });
+  var ICON={basics:'🧭 ',talk:'🔁 ',glossary:'📖 '}, KICK={basics:'BEFORE YOU START',talk:'BEFORE YOU START · PART 2',glossary:'REFERENCE'}, cnt=0;
+  MODS.forEach(function(m){ m.num = (['start','basics','talk','glossary'].indexOf(m.id)<0) ? ++cnt : 0; });
   function num(m){ return m.num; }
   function label(i){ var m=MODS[i]; return (m.num?m.num+'. ':'')+(ICON[m.id]||'')+m.title; }
   MODS.forEach(function(m,i){
