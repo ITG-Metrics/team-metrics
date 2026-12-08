@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RF Field Training — Cable &amp; DOCSIS Basics</title>
 <meta name="robots" content="noindex">
-<meta name="claude:search" content="An interactive training library for cable field technicians covering DOCSIS and RF basics in seven hands-on modules: decibels and signal-path math, downstream versus upstream, signal strength versus quality (MER) with a live constellation, level windows with gauges, cable loss and tilt on a channel scan, a catalog of impairment signatures, and fault localization from tap to modem. Dark RF-meter styling with animated charts, sliders and voiceover scripts.">
+<meta name="claude:search" content="An interactive training library for cable field technicians covering DOCSIS and RF basics in eight hands-on modules: decibels and signal-path math, downstream versus upstream, signal strength versus quality (MER) with a live constellation, level windows with gauges, cable loss and tilt on a channel scan, a catalog of impairment signatures, fault localization, and reading real PHT results from tap to modem. Dark RF-meter styling with animated charts, sliders and voiceover scripts.">
 <style>
 /* Design: dark RF-meter look (matches the Channel Scan widget). Tokens, base type, shared components. */
 :root{--bg:#1b2230;--panel:#222b3c;--panel2:#1f2838;--ink:#e6edf3;--mut:#9fb0c3;--line:#33405a;--bar:#cdd8e6;--dot:#3fb0c0;--acc:#37e29a;--warn:#f0b000;--bad:#e5565b;--r:14px}
@@ -104,7 +104,7 @@ button.on{background:color-mix(in srgb,var(--acc) 16%,var(--panel2));border-colo
     .mcard .d{display:block;font-size:13.5px;color:var(--mut);line-height:1.45}
   </style>
   <div class="hero mhead">
-    <span class="tag">Cable &amp; DOCSIS basics · 7 modules</span>
+    <span class="tag">Cable &amp; DOCSIS basics · 8 modules</span>
     <h1>See the problem before you leave the house.</h1>
     <p style="font-size:clamp(16px,2.4vw,18px);max-width:64ch">Seven short, hands-on modules that take you from “I read RX and TX” to “I can look at a scan and tell you where the problem is.” Everything here moves — drag it, flip it, tap it.</p>
   </div>
@@ -425,6 +425,14 @@ button.on{background:color-mix(in srgb,var(--acc) 16%,var(--panel2));border-colo
     <div class="cons" id="w-tx-c"></div>
   </div>
   <div class="card">
+    <div class="gtitle"><h3 style="margin:0">⬇ SNR / MER — per SC-QAM channel</h3><span class="pill" id="w-qm-st"></span></div>
+    <p style="margin:4px 0 0;font-size:14px">The PHT grades every SC-QAM channel's cleanliness too — shown as <b>DsSnr</b> in the D3.0 downstream table.</p>
+    <div class="gval" id="w-qm-v"></div>
+    <div id="w-qm-m"></div>
+    <div class="ctl" style="margin-top:12px"><input type="range" id="w-qm" min="20" max="50" step="0.5" value="41" aria-label="SC-QAM SNR"></div>
+    <div class="cons" id="w-qm-c"></div>
+  </div>
+  <div class="card">
     <h3 style="margin:0 0 6px">⬇ OFDM — the two DOCSIS 3.1 blocks</h3>
     <p style="margin-bottom:4px">OFDM 1 (639–807 MHz) and OFDM 2 (813–999 MHz) are graded differently from SC-QAM: <span class="k">every 6 MHz slice</span> is checked for level, and <span class="k">each whole block</span> for MER.</p>
     <div class="gtitle" style="margin-top:14px"><span class="k">Slice level (RX)</span><span class="pill" id="w-of-st"></span></div>
@@ -438,7 +446,7 @@ button.on{background:color-mix(in srgb,var(--acc) 16%,var(--panel2));border-colo
     <div class="ctl" style="margin-top:12px"><input type="range" id="w-om" min="20" max="50" step="0.5" value="42" aria-label="OFDM mean MER"></div>
     <div class="cons" id="w-om-c"></div>
   </div>
-  <p style="font-size:12px">Fail lines match the PHT. SC-QAM RX fails at ±12 dBmV. OFDM slices fail below −15 dBmV, and an OFDM block fails if its mean MER is under 33 dB. TX fails under 33 or at 53 and up. The upper OFDM level limit isn't shown.</p>
+  <p style="font-size:12px">Fail lines match the PHT. SC-QAM RX fails at ±12 dBmV, and an SC-QAM channel fails if its SNR is under 33 dB. OFDM slices fail below −15 dBmV, and an OFDM block fails if its mean MER is under 33 dB. TX fails under 33 or at 53 and up. The upper OFDM level limit isn't shown.</p>
   <div class="take">In window isn't “as high as possible.” It's <span class="k">in the middle, with room either way.</span></div>
   <button class="scriptbtn" data-script="s-windows" style="margin-top:14px">🎙 Voiceover script</button>
   <div class="script" id="s-windows"><span class="lbl">Module 4 · ~0:55</span><p>Levels have a window, and the PHT grades you on it. For RX, every SC-QAM channel fails at plus or minus twelve — so aim near zero and give yourself room. For the OFDM blocks it's different: each slice fails below minus fifteen, and the whole block fails if its mean MER drops under thirty-three. For TX, the PHT fails under thirty-three, or at fifty-three and up. Up near fifty-three, the modem's shouting through loss in the upstream path. Passing by a hair isn't the goal — the middle of the window is, so it still passes next week.</p></div>
@@ -586,6 +594,113 @@ button.on{background:color-mix(in srgb,var(--acc) 16%,var(--panel2));border-colo
   <div class="script" id="s-loc"><span class="lbl">Module 7 · ~0:50</span><p>A scan tells you there's a problem. To find where, test at the tap, then work toward the house. Where it goes bad is the piece you just passed. Clean at the tap, bad at the ground block — it's the drop, your work. If new fittings straight off the tap port still don't clean it up, that's plant — RTM it, with the scans to prove it.</p></div>
 </section>
 
+<!-- ===================== 8. READING A REAL PHT ===================== -->
+<section class="mod" id="m-pht" data-title="Reading a real PHT">
+  <style>
+    .ptree{font:13.5px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:12px 14px;overflow-x:auto}
+    .ptree div{white-space:nowrap} .ptree .i1{padding-left:18px} .ptree .i2{padding-left:36px} .ptree .i3{padding-left:54px}
+    .ptree .f{color:#ff8a8e;font-weight:700} .ptree .p{color:var(--acc)} .ptree .m{color:var(--mut)} .ptree .hl{background:color-mix(in srgb,var(--warn) 18%,transparent);border-radius:4px;padding:0 4px}
+    .codes{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 10px} .codes button.on{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 14%,var(--panel2))}
+    .codebox{padding:12px 14px;border-radius:10px;background:var(--panel2);border:1px solid var(--line)} .codebox p{margin:4px 0;font-size:14.5px} .codebox b.c{font-family:ui-monospace,Menlo,Consolas,monospace}
+    .ptab{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums} .ptab th,.ptab td{padding:6px 7px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap} .ptab th{color:var(--mut);font-weight:600} .ptab td:last-child,.ptab th:last-child{text-align:left}
+    .ptab tr.bad td{color:#ff8a8e} .tabwrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--panel2)}
+    .mers{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0} .mers .stat{flex:1 1 200px} .mers .stat b{font-size:20px;font-variant-numeric:tabular-nums}
+    .collist{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px;margin:10px 0} .collist div{font-size:13.5px;padding:8px 10px;border-radius:9px;background:var(--panel2);border:1px solid var(--line)} .collist b{font-family:ui-monospace,Menlo,Consolas,monospace}
+  </style>
+  <div class="mhead"><span class="tag">Module 8 · Field logic</span><h2>Reading a real PHT</h2>
+  <p>Everything so far, on the real thing. The cases below use readings from actual PHT results (customer details removed). <span class="k">Read it top-down, open only what failed, and let the message code tell you where to look.</span></p></div>
+
+  <div class="card">
+    <h3>1 · Read it top-down</h3>
+    <p>A PHT is a tree. Start at the top and follow the <span class="k">Fail</span> lines down — skip everything that passed.</p>
+    <div class="ptree">
+      <div>− Account Result: <span class="f">Fail</span></div>
+      <div class="i1">+ MoCA Result: <span class="p">Pass</span></div>
+      <div class="i1">− Docsis Result: <span class="f">Fail</span></div>
+      <div class="i2">− CGM4981COM · 3.1 · <span class="hl f">USREG | DSSNR</span> <span class="m">← the message names the problem</span></div>
+      <div class="i3">+ Spectra Result: <span class="p">Pass</span></div>
+      <div class="i3">+ Flux Result: <span class="p">Pass</span></div>
+      <div class="i3">− D3.0 Upstreams Result: <span class="f">Fail</span> <span class="m">← USREG lives here</span></div>
+      <div class="i3">+ D3.1 OFDMA Upstreams Result: <span class="p">Pass</span></div>
+      <div class="i3">− D3.0 Downstreams Result: <span class="f">Fail</span> <span class="m">← DSSNR lives here</span></div>
+      <div class="i3">+ D3.1 Downstreams Result: <span class="p">Pass</span></div>
+    </div>
+    <p style="margin-top:10px">The account can have several devices (gateway, set-tops, a TV box). <span class="k">Find the device line that says Fail</span> — its message column is your summary. “D3.0” means the SC-QAM channels; “D3.1” means the OFDM / OFDMA blocks.</p>
+  </div>
+
+  <div class="card">
+    <h3>2 · The message codes</h3>
+    <p>Tap a code to see what it means and your first move.</p>
+    <div class="codes" id="ph-codes"></div>
+    <div class="codebox" id="ph-code"></div>
+  </div>
+
+  <div class="card">
+    <h3>3 · Case: levels fine, SNR dead — cell-phone ingress</h3>
+    <p>From a real D3.0 downstream table: every channel's level is in window, but the top two SC-QAM channels fail <span class="k">Ds Snr &lt; 33.0 dB</span>.</p>
+    <div class="tabwrap"><table class="ptab"><tr><th>Freq</th><th>DsRx</th><th>DsSnr</th><th>Message</th></tr>
+      <tr class="bad"><td>627.0</td><td>1.9</td><td>27.5</td><td>Ds Snr &lt; 33.0 dB</td></tr><tr class="bad"><td>633.0</td><td>2.0</td><td>0.0</td><td>Ds Snr &lt; 33.0 dB</td></tr></table></div>
+    <div class="svgwrap" style="margin-top:12px"><svg id="ph-lte" viewBox="0 0 760 230" role="img" aria-label="SC-QAM SNR across the band with a dip at 627 and 633 MHz"></svg></div>
+    <div class="take">627 and 633 MHz sit inside the <span class="k">600 MHz cell band (617–652 MHz)</span>. Strong level + dead SNR on just those channels = outside signal leaking in. Tighten and replace fittings, terminate open ports, and swap cheap or cracked cable — then re-run. <span class="m" style="color:var(--mut)">The 627/633 readings are real; the other channels are typical values for context.</span></div>
+  </div>
+
+  <div class="card">
+    <h3>4 · Case: the top of the band fails on level and MER</h3>
+    <p>Real OFDM 2 slice levels from a failing modem (DSSNR | DSRX). Every slice is under −15, sliding further down as frequency goes up. Hover or tap a bar.</p>
+    <div class="svgwrap"><svg id="ph-ofdm" viewBox="0 0 760 250" role="img" aria-label="OFDM 2 slice levels from 813 to 999 MHz, all below the -15 dBmV fail line"></svg></div>
+    <div class="mers">
+      <div class="stat"><small style="color:var(--mut)">OFDM 1 (639–807) · same modem</small><br><b>Mean MER 38.6</b> <span class="pill st-g">Pass</span><br><small style="color:var(--mut)">2nd percentile 36.3</small></div>
+      <div class="stat"><small style="color:var(--mut)">OFDM 2 (813–999)</small><br><b>Mean MER 31.6</b> <span class="pill st-r">Fail</span><br><small style="color:var(--mut)">2nd percentile 27.8 · fails under 33</small></div>
+    </div>
+    <div class="take bad">Level and MER failing together, only at the top of the band, with OFDM 1 healthy: that's <span class="k">high-end loss</span> — a long or old drop, water in the line, a bad fitting, or a splitter not rated to 1 GHz. Scan at the tap: if OFDM 2 is healthy there, the problem is between the tap and the modem — fix it. If it's low at the tap too, it's the plant — RTM with the tap scan as proof.</div>
+  </div>
+
+  <div class="card">
+    <h3>5 · Case: online, but on 1 of 4 upstream channels</h3>
+    <p>A real D3.0 upstream table. The modem is online, but only 35.6 MHz registered — the other three show <span class="k">Partial, Reg State &lt;&gt; 4</span>. The PHT calls this <b>USREG</b>.</p>
+    <div class="tabwrap"><table class="ptab"><tr><th>Freq</th><th>Tx Pwr</th><th>Rx Pwr</th><th>Cm SNR</th><th>Port SNR</th><th>T3</th><th>T4</th><th>Icfr</th><th>Reg St</th><th>Message</th></tr>
+      <tr class="bad"><td>16.4</td><td>0.0</td><td>—</td><td>—</td><td>40.4</td><td></td><td></td><td></td><td>2</td><td>Partial, Reg State &lt;&gt; 4</td></tr>
+      <tr class="bad"><td>22.8</td><td>0.0</td><td>—</td><td>—</td><td>40.2</td><td></td><td></td><td></td><td>2</td><td>Partial, Reg State &lt;&gt; 4</td></tr>
+      <tr class="bad"><td>29.2</td><td>0.0</td><td>—</td><td>—</td><td>40.4</td><td></td><td></td><td></td><td>2</td><td>Partial, Reg State &lt;&gt; 4</td></tr>
+      <tr><td>35.6</td><td>46.8</td><td>−0.3</td><td>40.0</td><td>40.3</td><td>0</td><td>0</td><td>0.869</td><td>4</td><td>Pass</td></tr></table></div>
+    <div class="collist">
+      <div><b>Tx Pwr</b> — how loud the modem transmits (window 33–53).</div>
+      <div><b>Rx Pwr</b> — what the CMTS hears. It's set to land near <b>0</b>.</div>
+      <div><b>Cm SNR</b> — how clean this modem's signal is at the CMTS.</div>
+      <div><b>Port SNR</b> — how clean the whole upstream port is (every home on the node).</div>
+      <div><b>T3 / T4</b> — missed ranging replies / missed check-ins. Should be 0.</div>
+      <div><b>Icfr</b> — ripple inside the channel (see case 6). Under 3 is good.</div>
+      <div><b>Reg St 4</b> — fully registered. Anything else = that channel isn't carrying data.</div>
+    </div>
+    <div class="take">The one working channel looks healthy (TX 46.8, Rx −0.3, SNR 40, no T3/T4), and the port SNR is fine on all four, so the node isn't noisy — <span class="k">this modem's connection is</span>. Re-make the fittings from the tap in, check for low-band ingress (loose fittings, open ports), and compare TX at the tap with a meter. If neighbors on the same tap show the same partial upstream, it's the plant.</div>
+  </div>
+
+  <div class="card">
+    <h3>6 · Case: Flux / ICFR — a reflection in the line</h3>
+    <p>The <b>Flux</b> section reads the modem's upstream equalizer. A real set-top box failed it while the gateway passed: <span class="k">PMT = 9, ICFR = 3.45 → “ICFR &gt; 3.0 (Moderate)”</span> at 35.6 MHz.</p>
+    <div class="svgwrap"><svg id="ph-icfr" viewBox="0 0 760 210" role="img" aria-label="In-channel frequency response ripple across one 6.4 MHz upstream channel"></svg></div>
+    <div class="collist">
+      <div><b>ICFR</b> — in-channel frequency response: how much the level ripples inside one 6.4 MHz channel, top to bottom. Flat is good; over 3 dB fails.</div>
+      <div><b>PMT</b> — where the equalizer's main tap sits. It's normal for it to be near the middle; the energy around it is what the reflection adds.</div>
+      <div><b>Why it ripples</b> — part of the signal bounces off a mismatch and arrives late, adding and cancelling across the channel.</div>
+    </div>
+    <div class="take">Flux failing on one box but not the gateway puts the problem <span class="k">on that box's leg</span>: a loose or corroded fitting, a kinked or crushed cable, an unterminated splitter port, or a bad splitter. Re-make that run's connectors and terminate every open port, then re-run.</div>
+  </div>
+
+  <div class="card">
+    <h3>7 · Fails that aren't RF</h3>
+    <div class="collist">
+      <div><b>MoCA · POE_FILTER</b> — “Possible missing POE filter.” Install a point-of-entry filter at the ground block so the home's MoCA network stays inside the house.</div>
+      <div><b>Unexpected eSTB</b> — a set-top on the line that isn't on the account. Find it: a box that wasn't removed, a wrong account, or one that needs provisioning.</div>
+      <div><b>UNRESPONSIVE</b> — the PHT couldn't reach the modem. Check power and lights, that it's online, and levels at the modem; reboot and re-run.</div>
+      <div><b>Warnings</b> — “Call to FM Poller failed” or “Spectra Live failed” are tool hiccups, not your install. Re-run the PHT.</div>
+    </div>
+  </div>
+  <div class="take">Read the device line's message first — it names the section. Open only what failed, read the numbers against the windows you know, and <span class="k">prove where it goes bad before you fix or RTM.</span></div>
+  <button class="scriptbtn" data-script="s-pht" style="margin-top:14px">🎙 Voiceover script</button>
+  <div class="script" id="s-pht"><span class="lbl">Module 8 · ~1:00</span><p>Time to read a real PHT. It's a tree: start at the top, follow the fails down, and skip everything that passed. Find the device that failed — its message column is your summary. DSRX is a downstream level problem, DSSNR is downstream noise, USREG means upstream channels didn't register, and RANGING STATUS means the modem couldn't range on a channel. Levels fine but SNR dead on a few channels, like 627 and 633? That's the 600 megahertz cell band leaking in — tighten fittings and terminate ports. The top of OFDM 2 failing on level and MER together? That's high-end loss — scan at the tap to prove where. Online on only one of four upstream channels? Look at the one that works, then check fittings and low-band ingress. And a Flux or ICFR fail is a reflection — re-make that leg's connectors. Read the code, open what failed, and prove it before you fix or RTM.</p></div>
+</section>
+
 <!-- ===================== GLOSSARY ===================== -->
 <section class="mod" id="m-glossary" data-title="Glossary">
   <style>
@@ -663,7 +778,7 @@ button.on{background:color-mix(in srgb,var(--acc) 16%,var(--panel2));border-colo
     tilt:     function(){ return mk(function(f){ var t=(f-108)/894; return {level:lvl(f,320,21), mer:merAt(f)-4.5*t}; }); },
     suck:     function(){ return mk(function(f){ return {level:lvl(f,100,16)-19*gauss(f,560,24), mer:merAt(f)-14*gauss(f,560,26)}; }); },
     ripple:   function(){ return mk(function(f){ var s=Math.sin((f-108)/16); return {level:lvl(f,100,16)+3.2*s, mer:merAt(f)-1.6*(0.5-0.5*s)}; }); },
-    ingress:  function(){ return mk(function(f){ return {level:lvl(f,100,16), mer:merAt(f)-13*gauss(f,660,48)}; }); },
+    ingress:  function(){ return mk(function(f){ return {level:lvl(f,100,16), mer:merAt(f)-16*gauss(f,633,16)}; }); },
     tap:      function(){ return mk(function(f){ return {level:lvl(f,40,17), mer:merAt(f)+0.5}; }); },
     gb:       function(){ return SIG.fault(); },
     modem:    function(){ return mk(function(f){ return {level:lvl(f,150,9)-cliff(f)-(f>850?7:0), mer:f>790?null:merAt(f)-3-9*gauss(f,760,14)}; }); }
@@ -733,8 +848,8 @@ button.on{background:color-mix(in srgb,var(--acc) 16%,var(--panel2));border-colo
       var floor = d.level<=LMIN+0.6;
       var lvl = floor ? '≤ '+String(LMIN).replace('-','−')+' dBmV <span class="m">'+(LMIN<=-40?'(in the noise floor)':'(below the chart)')+'</span>' : fmt(d.level)+' dBmV';
       var ph='';
-      if(o.limits){ var fail = d.f<639 ? (d.level>=12||d.level<=-12) : d.level<-15;
-        ph='<br>PHT: '+(fail?'<span class="no">FAIL</span> <span class="m">('+(d.f<639?'±12 limit':'below −15')+')</span>':'<span class="ok">pass</span>'); }
+      if(o.limits){ var lf = d.f<639 ? (d.level>=12||d.level<=-12) : d.level<-15, mf = d.f<639 && d.mer!=null && o.dots!==false && d.mer<33, fail=lf||mf;
+        ph='<br>PHT: '+(fail?'<span class="no">FAIL</span> <span class="m">('+(lf?(d.f<639?'±12 limit':'below −15'):'SNR under 33')+')</span>':'<span class="ok">pass</span>'); }
       var mer = o.dots===false ? '' : '<br>MER <b>'+(d.mer!=null?d.mer.toFixed(1)+' dB':'—')+'</b>'+(d.mer==null?' <span class="m">(can\'t qualify)</span>':'');
       tip.innerHTML='<b>~'+Math.round(d.f)+' MHz</b> <span class="m">· '+bandOf(d.f)+'</span><br>Level <b>'+lvl+'</b>'+mer+ph;
       tip.style.display='block';
@@ -964,6 +1079,66 @@ button.on{background:color-mix(in srgb,var(--acc) 16%,var(--panel2));border-colo
     render();
   })();
 
+
+  /* ================= 8. Reading a real PHT ================= */
+  (function(){
+    var CODES=[
+      ["DSRX","Downstream level (RX) out of window.","Look at D3.0 Downstreams (SC-QAM, ±12) and D3.1 Downstreams (OFDM slices, below −15).","Scan at the tap and walk in, like Module 7. A steady slope = loss; a cliff = roll-off."],
+      ["DSSNR","Downstream SNR / MER too low.","SC-QAM channels fail under 33 dB SNR; an OFDM block fails if its mean MER is under 33.","Levels fine but SNR bad on a few channels = ingress. Level and MER both low at the top = high-end loss."],
+      ["USREG","Upstream channels didn't all register (partial upstream).","D3.0 Upstreams — look for “Partial, Reg State <> 4”.","Check the working channel's TX and SNR, re-make fittings, look for low-band ingress; compare with neighbors."],
+      ["RANGING_STATUS","The modem couldn't finish ranging on a channel (e.g. “OFDMA Ranging Status not active”).","D3.0 Upstreams or D3.1 OFDMA Upstreams — T3 counts climbing go with it.","Usually upstream: noise, ingress, or TX too high or low. Check TX in window, fittings and open ports."],
+      ["UNRESPONSIVE","The PHT couldn't reach the modem at all.","The device line shows no stats.","Power and lights, online state, levels at the modem. Reboot and re-run before you chase RF."],
+      ["Flux / ICFR","The upstream equalizer sees a reflection.","Flux Result — “ICFR > 3.0” with a PMT value.","Find the mismatch on that device's leg: fittings, kinks, open ports, a bad splitter."],
+      ["POE_FILTER","Possible missing point-of-entry filter (MoCA).","Analysis — Category MOCA.","Install a PoE filter at the ground block."]
+    ];
+    var wrap=$('ph-codes'), box=$('ph-code'); if(!wrap) return;
+    function pick(i){ var c=CODES[i]; wrap.querySelectorAll('button').forEach(function(b,k){ b.classList.toggle('on',k===i); });
+      box.innerHTML='<p><b class="c">'+c[0]+'</b> — '+c[1]+'</p><p><span class="k">Where:</span> '+c[2]+'</p><p><span class="k">First move:</span> '+c[3]+'</p>'; }
+    CODES.forEach(function(c,i){ var b=document.createElement('button'); b.textContent=c[0]; b.addEventListener('click',function(){ pick(i); }); wrap.appendChild(b); });
+    pick(0);
+
+    function axes(svg,W,H,P,x0,x1,y0,y1,xt,yt,xl,yl){ var X=function(f){ return P.l+(f-x0)/(x1-x0)*(W-P.l-P.r); }, Y=function(v){ return H-P.b-(v-y0)/(y1-y0)*(H-P.t-P.b); };
+      yt.forEach(function(v){ svg.appendChild(el('line',{x1:P.l,y1:Y(v),x2:W-P.r,y2:Y(v),stroke:'var(--line)','stroke-width':0.7,opacity:0.6})); svg.appendChild(txt(P.l-7,Y(v)+4,String(v).replace('-','−'),'end','var(--mut)',11)); });
+      xt.forEach(function(f){ svg.appendChild(txt(X(f),H-P.b+16,f,'middle','var(--mut)',11)); });
+      svg.appendChild(txt(6,P.t-6,yl,'start','var(--mut)',10)); svg.appendChild(txt((W)/2,H-3,xl,'middle','var(--mut)',11)); return {X:X,Y:Y}; }
+
+    // LTE ingress: SNR per SC-QAM channel
+    (function(){ var svg=$('ph-lte'), W=760,H=230,P={l:44,r:20,t:20,b:34}, a=axes(svg,W,H,P,100,640,0,50,[108,200,300,400,500,600],[0,10,20,30,40,50],'Frequency (MHz)','SNR dB');
+      svg.appendChild(el('rect',{x:a.X(617),y:P.t,width:a.X(640)-a.X(617),height:H-P.t-P.b,fill:'var(--warn)',opacity:0.14}));
+      svg.appendChild(txt(a.X(617)-4,P.t+12,'600 MHz cell band →','end','var(--warn)',11));
+      var pts=[]; for(var f=111;f<=633;f+=6){ var v=f===627?27.5:(f===633?0:41+0.8*Math.sin(f/37)); pts.push([f,v]); }
+      svg.appendChild(el('line',{x1:P.l,y1:a.Y(33),x2:W-P.r,y2:a.Y(33),stroke:'#ff5c61','stroke-width':2}));
+      svg.appendChild(txt(P.l+6,a.Y(33)-6,'Fail under 33 dB','start','#ff8a8e',11));
+      svg.appendChild(el('polyline',{points:pts.map(function(q){ return a.X(q[0])+','+a.Y(q[1]); }).join(' '),fill:'none',stroke:'var(--dot)','stroke-width':1.8}));
+      pts.forEach(function(q){ var bad=q[1]<33; svg.appendChild(el('circle',{cx:a.X(q[0]),cy:a.Y(q[1]),r:bad?4.5:2.2,fill:bad?'#ff5c61':'var(--dot)'}));
+        if(bad) svg.appendChild(txt(a.X(q[0])-8,a.Y(q[1])+(q[1]<5?-8:4),q[0]+' MHz: '+q[1].toFixed(1),'end','#ff8a8e',11.5)); });
+    })();
+
+    // OFDM 2 slice levels (real)
+    (function(){ var R=[[813,-15.6],[825,-15.1],[831,-15.3],[837,-15.2],[843,-15.3],[849,-16.2],[861,-16.8],[867,-16.0],[873,-16.3],[879,-16.7],[885,-16.7],[891,-16.8],[897,-16.9],[903,-16.9],[909,-17.4],[915,-17.6],[921,-18.0],[927,-18.2],[933,-18.5],[939,-18.7],[945,-18.8],[951,-19.2],[957,-19.3],[963,-19.5],[969,-19.4],[975,-19.6],[981,-20.3],[987,-20.0],[993,-20.3],[999,-21.2]];
+      var svg=$('ph-ofdm'), W=760,H=250,P={l:44,r:20,t:20,b:34}, a=axes(svg,W,H,P,806,1006,-25,0,[820,860,900,940,980],[0,-5,-10,-15,-20,-25],'Frequency (MHz)','dBmV');
+      var bw=(W-P.l-P.r)/R.length*0.62, tip=document.createElement('div'); tip.className='ctip'; svg.parentNode.appendChild(tip);
+      R.forEach(function(d){ var y=a.Y(d[1]), y0=a.Y(-25); var r=el('rect',{x:a.X(d[0])-bw/2,y:y,width:bw,height:y0-y,fill:'#ff8a8e',opacity:0.85,rx:1,style:'cursor:pointer'});
+        function sh(e){ var b=svg.getBoundingClientRect(); tip.innerHTML='<b>'+d[0]+' MHz</b> <span class="m">· OFDM 2</span><br>Level <b>'+d[1].toFixed(1)+' dBmV</b><br>PHT: <span class="no">FAIL</span> <span class="m">(below −15)</span>'; tip.style.display='block';
+          var px=a.X(d[0])/W*b.width; tip.style.left=Math.max(6,Math.min(b.width-tip.offsetWidth-6,px<b.width/2?px+12:px-tip.offsetWidth-12))+'px'; tip.style.top=Math.max(4,a.Y(d[1])/H*b.height-tip.offsetHeight-10)+'px'; }
+        r.addEventListener('pointerenter',sh); r.addEventListener('pointerdown',sh); r.addEventListener('pointerleave',function(e){ if(e.pointerType==='mouse') tip.style.display='none'; }); svg.appendChild(r); });
+      svg.appendChild(el('line',{x1:P.l,y1:a.Y(-15),x2:W-P.r,y2:a.Y(-15),stroke:'#ff5c61','stroke-width':2}));
+      svg.appendChild(txt(W-P.r-4,P.t+4,'Red line = PHT fail at −15 dBmV','end','#ff8a8e',11.5));
+      document.addEventListener('pointerdown',function(e){ if(!svg.contains(e.target)) tip.style.display='none'; });
+    })();
+
+    // ICFR ripple across one 6.4 MHz channel
+    (function(){ var svg=$('ph-icfr'), W=760,H=210,P={l:44,r:20,t:20,b:34}, a=axes(svg,W,H,P,32.4,38.8,-3,3,[33,34,35,36,37,38],[-3,-2,-1,0,1,2,3],'Frequency (MHz) — one 6.4 MHz upstream channel at 35.6','dB');
+      svg.appendChild(el('rect',{x:P.l,y:a.Y(1.5),width:W-P.l-P.r,height:a.Y(-1.5)-a.Y(1.5),fill:'var(--acc)',opacity:0.08}));
+      var pts=[]; for(var f=32.4;f<=38.8001;f+=0.05){ var t=(f-32.4)/6.4; pts.push([f,1.86*Math.sin(t*Math.PI*2*2.6+0.6)*(0.85+0.15*Math.cos(t*5))]); }
+      var hi=-9,lo=9; pts.forEach(function(q){ hi=Math.max(hi,q[1]); lo=Math.min(lo,q[1]); });
+      svg.appendChild(el('polyline',{points:pts.map(function(q){ return a.X(q[0])+','+a.Y(q[1]); }).join(' '),fill:'none',stroke:'var(--warn)','stroke-width':2.2}));
+      [hi,lo].forEach(function(v){ svg.appendChild(el('line',{x1:P.l,y1:a.Y(v),x2:W-P.r,y2:a.Y(v),stroke:'var(--warn)','stroke-width':1,opacity:0.6,'stroke-dasharray':'3 3'})); });
+      svg.appendChild(txt(W-P.r-4,a.Y(hi)-6,'top-to-bottom ripple ≈ '+(hi-lo).toFixed(1)+' dB (over 3 = fail)','end','var(--warn)',11.5));
+      svg.appendChild(txt(P.l+6,a.Y(-1.5)+15,'flat-enough zone (±1.5)','start','var(--acc)',11));
+    })();
+  })();
+
   /* ================= 2. RX / TX ================= */
   (function(){
     var svg=$('rt-band'), mode='ds', BW=760, BH=150, x0=30, x1=730, FM=1050;
@@ -1120,6 +1295,13 @@ button.on{background:color-mix(in srgb,var(--acc) 16%,var(--panel2));border-colo
       if(v<33){ pill(st,'st-r','Fails PHT — MER too low'); c.textContent='Mean MER under 33 dB fails the whole block. Dead slices at the top of the band drag the mean down, and so does ingress landing in the block.'; }
       else if(v<36){ pill(st,'st-a','Passes — close to the line'); c.textContent='Passes, but within 3 dB of the 33 fail line — not much room for noise.'; }
       else { pill(st,'st-g','In window'); c.textContent='Clean block — plenty of room above 33.'; } }
+    var qm=makeMeter($('w-qm-m'),{min:20,max:50,zones:[[20,33,'zr'],[33,36,'za'],[36,50,'zg']],ticks:[20,33,40,50]});
+    function qmR(){ var v=+$('w-qm').value; $('w-qm-v').textContent=v.toFixed(1)+' dB'; qm.set(v);
+      var st=$('w-qm-st'), c=$('w-qm-c');
+      if(v<33){ pill(st,'st-r','Fails PHT — SNR too low'); c.textContent='Under 33 dB the PHT fails that channel (“Ds Snr < 33.0 dB”). If the level is fine and only a few channels fail, think ingress — 627 and 633 MHz sit in the 600 MHz cell band.'; }
+      else if(v<36){ pill(st,'st-a','Passes — close to the line'); c.textContent='Passes, but within 3 dB of the 33 fail line — a little more noise and it fails.'; }
+      else { pill(st,'st-g','In window'); c.textContent='Clean channel — most healthy SC-QAM channels read about 38–45 dB.'; } }
+    $('w-qm').addEventListener('input',qmR); qmR();
     $('w-rx').addEventListener('input',rxR); $('w-tx').addEventListener('input',txR); $('w-of').addEventListener('input',ofR); $('w-om').addEventListener('input',omR); rxR(); txR(); ofR(); omR();
   })();
 
@@ -1135,7 +1317,7 @@ button.on{background:color-mix(in srgb,var(--acc) 16%,var(--panel2));border-colo
         if(F.ripple){ var w=Math.sin((f-108)/16); lv+=3.2*w; mer-=1.6*(0.5-0.5*w); }
         if(F.suck){ lv-=19*gauss(f,560,24); if(mer!=null) mer-=14*gauss(f,560,26); }
         if(F.roll){ lv-=cliff(f); mer = f>815 ? null : (mer==null?null:mer-9*gauss(f,760,14)); }
-        if(F.ingress && mer!=null) mer-=13*gauss(f,660,48);
+        if(F.ingress && mer!=null) mer-=16*gauss(f,633,16);
         if(lv<LMIN+0.5) lv=LMIN+0.5;
         return {f:f, level:lv, mer:mer}; }); }
     function tilt(){
@@ -1228,9 +1410,9 @@ button.on{background:color-mix(in srgb,var(--acc) 16%,var(--panel2));border-colo
         see:'The bars wave up and down in a regular, repeating pattern across the band.',
         why:'Signal bouncing back off an impedance mismatch — a loose or bad fitting, an unterminated splitter port, a kinked cable or a damaged part.',
         fix:'Tighten or replace fittings, terminate every unused port, replace kinked cable. Tip: tighter ripples mean the reflection is farther away; wide ripples mean it\'s close.'},
-      ingress:{n:'Ingress',t:'Ingress — the levels look fine, the MER doesn\'t',band:[560,760,'var(--warn)'],
-        see:'Bars look normal, but the MER line dips in one region of the band — outside signal is landing on top of yours.',
-        why:'Off-air signal leaking in through a loose fitting, cracked shield, cheap cable or open port. Cell/LTE around 600–800 MHz is a common culprit.',
+      ingress:{n:'Ingress',t:'Ingress — the levels look fine, the MER doesn\'t',band:[617,652,'var(--warn)'],
+        see:'Bars look normal, but the MER line dives on just a few channels — outside signal is landing on top of yours. Here it\'s the 600 MHz cell band (617–652 MHz, shaded).',
+        why:'Off-air signal leaking in through a loose fitting, cracked shield, cheap cable or open port. A real PHT showed exactly this: levels near +2 at 627 and 633 MHz, but SNR 27.5 and 0 — both inside the 600 MHz cell band.',
         fix:'Tighten and replace fittings, terminate open ports, swap cheap or damaged cable, and check connections at the TVs and devices.'}
     };
     var order=['healthy','tilt','fault','suck','ripple','ingress'], svg=$('imp-chart'), cur='healthy', data=SIG.healthy(), wrap=$('imp-btns');
@@ -1276,7 +1458,7 @@ button.on{background:color-mix(in srgb,var(--acc) 16%,var(--panel2));border-colo
       {t:"RX",a:"downstream power, receive level",c:"levels",m:"windows",d:"The power of each downstream channel arriving at the modem. The PHT fails any SC-QAM channel at ±12 dBmV — aim near 0 to keep room on both sides.",tip:"Too hot fails just like too low — both cause errors."},
       {t:"TX",a:"upstream power, transmit level",c:"levels",m:"windows",d:"How loud the modem has to transmit for the headend to hear it. The PHT fails TX under 33 dBmV or at 53 and up.",tip:"High TX means the modem is shouting through loss in the upstream path."},
       {t:"Window",a:"in spec, in range",c:"levels",m:"windows",d:"The passing range for a level or reading. In window means it passes — ideally near the middle, with room on both sides.",tip:""},
-      {t:"PHT",a:"",c:"field",m:"windows",d:"The test run at the end of a job that grades the modem's levels and signal pass/fail. SC-QAM RX fails at ±12 dBmV; OFDM slices fail below −15 dBmV; OFDM mean MER fails under 33 dB; TX fails under 33 or at 53 and up.",tip:"Passing by a hair isn't a fix — aim for the middle so it still passes next week."},
+      {t:"PHT",a:"",c:"field",m:"windows",d:"The test run at the end of a job that grades the modem's levels and signal pass/fail. SC-QAM RX fails at ±12 dBmV and SC-QAM SNR under 33 dB; OFDM slices fail below −15 dBmV; OFDM mean MER fails under 33 dB; TX fails under 33 or at 53 and up.",tip:"Passing by a hair isn't a fix — aim for the middle so it still passes next week."},
       {t:"MER",a:"modulation error ratio, mean MER",c:"quality",m:"quality",d:"How clean the signal is — how close each received symbol lands to where it should. Higher is better. On the PHT, an OFDM block fails if its mean MER is under 33 dB.",tip:"Level is how loud; MER is how clear. A strong signal can still have bad MER."},
       {t:"MER 2nd percentile",a:"MER low 2nd percentile",c:"quality",m:"windows",d:"The MER of the worst 2% of an OFDM block's subcarriers. It catches a narrow bad spot that a healthy-looking mean can hide.",tip:"Good mean, bad 2nd percentile? Look for a narrow notch or ingress inside the block."},
       {t:"SNR",a:"signal-to-noise ratio",c:"quality",m:"quality",d:"How far the signal sits above the noise. A close cousin of MER — many modems and meters label downstream MER as SNR.",tip:""},
@@ -1287,6 +1469,18 @@ button.on{background:color-mix(in srgb,var(--acc) 16%,var(--panel2));border-colo
       {t:"Uncorrectables",a:"uncorrected codewords",c:"modem",m:"quality",d:"Codewords too damaged to repair — that data is lost. Shows up as pixelation, buffering and slow speeds.",tip:"Rising uncorrectables point at noise or a level problem — check MER and the scan."},
       {t:"FEC",a:"forward error correction",c:"modem",m:"quality",d:"The extra bits added to each codeword that let the modem repair small errors on its own.",tip:""},
       {t:"Ranging",a:"",c:"modem",m:"windows",d:"The ongoing back-and-forth where the CMTS tells the modem how loud to transmit and exactly when.",tip:""},
+      {t:"ICFR",a:"in-channel frequency response",c:"modem",m:"pht",d:"How much the level ripples inside one upstream channel, top to bottom. The PHT's Flux section flags it over 3 dB (\u201cICFR > 3.0\u201d).",tip:"Ripple inside a channel = a reflection. Look for a loose fitting, kink or open port on that leg."},
+      {t:"Flux",a:"pre-equalization, pre-EQ",c:"modem",m:"pht",d:"The PHT section that reads the modem's upstream equalizer. The equalizer quietly corrects reflections, and Flux shows how hard it's working.",tip:""},
+      {t:"PMT",a:"main tap",c:"modem",m:"pht",d:"Where the upstream equalizer's main tap sits, shown in the Flux results. Near the middle is normal; the energy around it is what a reflection adds.",tip:""},
+      {t:"Port SNR",a:"upstream port SNR",c:"quality",m:"pht",d:"How clean the whole upstream port at the CMTS is \u2014 every home on that node shares it.",tip:"Bad port SNR = node-wide noise (plant). Good port SNR but one bad modem = that home."},
+      {t:"CM SNR",a:"modem SNR",c:"quality",m:"pht",d:"How clean one modem's upstream signal is when it reaches the CMTS.",tip:""},
+      {t:"Reg State",a:"Reg St",c:"modem",m:"pht",d:"Whether an upstream channel is registered. 4 means fully registered; anything else means that channel isn't carrying data (\u201cPartial, Reg State <> 4\u201d).",tip:""},
+      {t:"USREG",a:"",c:"field",m:"pht",d:"PHT message: some upstream channels didn't register, so the modem is online on fewer upstream channels than it should be.",tip:""},
+      {t:"DSSNR",a:"",c:"field",m:"pht",d:"PHT message: downstream SNR or MER is too low \u2014 an SC-QAM channel under 33 dB, or an OFDM block with mean MER under 33.",tip:""},
+      {t:"DSRX",a:"",c:"field",m:"pht",d:"PHT message: downstream level is out of window \u2014 SC-QAM past \u00b112, or OFDM slices below \u221215.",tip:""},
+      {t:"RANGING_STATUS",a:"ranging",c:"field",m:"pht",d:"PHT message: the modem couldn't finish ranging on an upstream channel, so it can't transmit there.",tip:"Usually upstream noise or ingress, or TX out of window."},
+      {t:"POE filter",a:"point-of-entry filter, MoCA filter",c:"plant",m:"pht",d:"A filter at the ground block that keeps the home's MoCA network inside the house. The PHT flags \u201cPossible missing POE filter\u201d under MoCA.",tip:""},
+      {t:"MoCA",a:"",c:"plant",m:"pht",d:"Networking over the home's coax between the gateway and boxes, on frequencies above our signals.",tip:""},
       {t:"T3 timeout",a:"T3",c:"modem",m:"windows",d:"The modem asked the CMTS for ranging and got no answer. Usually an upstream problem — noise, ingress or TX maxed out.",tip:""},
       {t:"T4 timeout",a:"T4",c:"modem",m:"windows",d:"The modem stopped getting its regular check-ins from the CMTS, so it resets. Often a sign of a severe upstream or level problem.",tip:""},
       {t:"Partial service",a:"",c:"modem",m:"impairments",d:"The modem lost some of its bonded channels and is running on fewer. Usually a level or noise problem on part of the band.",tip:"It still works, just slower — easy to miss if you only check that it's online."},
@@ -1381,7 +1575,8 @@ button.on{background:color-mix(in srgb,var(--acc) 16%,var(--panel2));border-colo
     scan:'Tilt, the normal shape, and spotting a fault.',
     impairments:'The six fingerprints faults leave on a scan.',
     localize:'Test at the tap, work in — fix it or RTM.',
-    glossary:'Plain-English definitions for 50+ terms — search it or quiz yourself.'};
+    pht:'Real PHT results, decoded: message codes, upstream tables, Flux.',
+    glossary:'Plain-English definitions for 60+ terms — search it or quiz yourself.'};
   var ICON={basics:'🧭 ',glossary:'📖 '}, KICK={basics:'BEFORE YOU START',glossary:'REFERENCE'}, cnt=0;
   MODS.forEach(function(m){ m.num = (['start','basics','glossary'].indexOf(m.id)<0) ? ++cnt : 0; });
   function num(m){ return m.num; }
