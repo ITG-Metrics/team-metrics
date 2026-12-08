@@ -1991,8 +1991,8 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
     function sample(){ var s=SC[sc], m=s.base+(Math.random()*2-1)*s.jit, p=0, q=0;
       if(sc==='burst' && (t%28>20)) m-=7+Math.random()*5;
       if(sc==='prestep'){ if(t%9===0) p=20+Math.round(Math.random()*60); }
-      else if(sc==='spike'){ p=Math.random()<0.04?1:0; if(t===spikeAt){ q=30+Math.round(Math.random()*25); p=400+Math.round(Math.random()*300); m-=3.5; } }
-      else { p=m<34?Math.round((34-m)*40*Math.random()+5):(Math.random()<0.05?1:0); q=m<29?Math.round((29-m)*3*Math.random()+1):0; }
+      else if(sc==='spike'){ if(t===spikeAt){ q=30+Math.round(Math.random()*25); m-=3.5; } }
+      else if(sc==='burst'){ if(m<33) q=Math.round((33-m)*1.5*Math.random()+1); }
       pre+=p; post+=q; low=Math.min(low,m); hist.push(m); hp.push(pre); hq.push(post); if(hist.length>120){ hist.shift(); hp.shift(); hq.shift(); } t++; }
     function stepPath(arr,X,Y){ var d=''; arr.forEach(function(v,k){ var x=X(k+120-arr.length), y=Y(v); d+= k?(' H'+x.toFixed(1)+' V'+y.toFixed(1)):('M'+x.toFixed(1)+' '+y.toFixed(1)); }); return d; }
     function drawQ(){ var W=760,H=430,P={l:52,r:34}, X=function(k){ return P.l+k/119*(W-P.l-P.r); };
@@ -2017,11 +2017,11 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
       var m=hist[hist.length-1]||0, climbing=hp.length>12 && hp[hp.length-1]-hp[hp.length-12]>10;
       $('px-live').innerHTML='<div class="stat"><small>MER now</small><b style="color:'+(m<33?'#ff8a8e':'var(--ink)')+'">'+m.toFixed(1)+' dB</b></div><div class="stat"><small>Lowest MER</small><b style="color:'+(low<33?'#ff8a8e':'var(--ink)')+'">'+(low<99?low.toFixed(1):'—')+' dB</b></div><div class="stat"><small>Pre-errors</small><b style="color:'+(climbing?'#7cc8ff':'var(--ink)')+'">'+pre.toLocaleString()+'</b><small>'+(climbing?'climbing':'steady')+'</small></div><div class="stat"><small>Post-errors</small><b style="color:'+(post?'#ff8a8e':'var(--acc)')+'">'+post+'</b><small>'+(post?'customer sees this':'none — good')+'</small></div>';
       var tkx=$('px-take'); tkx.className='take'+(sc==='clean'?'':' bad');
-      tkx.innerHTML={clean:'Steady MER around 40, the pre-error line barely moves, and the <span class="k">post-error line stays flat at zero</span>. This carrier is healthy at the tap — if the TV still pixelates, work your way inside.',
-        burst:'Fine most of the time, then the MER dives under 33 — and every dive puts a jump in both error lines. That’s an <span class="k">intermittent hit</span>, often ingress or a loose fitting. A one-time reading could have missed it.',
-        low:'MER sits around 31, under the line the whole time. Pre-errors pile up nonstop and <span class="k">post-errors keep climbing</span>. That carrier is bad at the tap — check the other ports and RTM.',
+      tkx.innerHTML={clean:'Steady MER around 40, and <span class="k">both error lines stay flat at zero</span>. This carrier is healthy at the tap — if the TV still pixelates, work your way inside.',
+        burst:'Fine most of the time, then the MER dives under 33 — and every dive puts a <span class="k">jump in the post-error line</span>, flat in between. That’s an <span class="k">intermittent hit</span>, often ingress or a loose fitting. A one-time reading could have missed it.',
+        low:'MER sits around 31, <span class="k">under the 33 line the whole time</span>. Even with no errors showing yet, that alone is a fail — this carrier is too dirty at the tap. Check the other ports and RTM.',
         prestep:'MER looks like it passes (about 36) and there are <span class="k">no post-errors yet</span> — but the pre-error line climbs in steps. Error correction is fixing more and more; the signal is degrading. A little worse and post-errors start. Treat it as a fail-in-progress, not a pass.',
-        spike:'Everything looked clean — then out of nowhere, <span class="k">one burst of post-errors</span> with a jump in pre-errors and a blip in MER. Even one burst is what the customer sees as a freeze or pixelation. Think impulse noise, ingress, or a fitting that’s loose when bumped. Keep it running to see if it repeats.'}[sc]; }
+        spike:'Everything looked clean — then out of nowhere, <span class="k">one burst of post-errors</span> with a small blip in MER. Even one burst is what the customer sees as a freeze or pixelation. Think impulse noise, ingress, or a fitting that’s loose when bumped. Keep it running to see if it repeats.'}[sc]; }
     function start(s){ sc=s; t=0; hist=[]; hp=[]; hq=[]; pre=0; post=0; low=99; spikeAt=s==='spike'?150:-1; if(tk) clearInterval(tk);
       for(var n=0;n<120;n++) sample(); if(sc==='burst' && hist.every(function(v){return v>33;})) { for(n=0;n<8;n++) sample(); } drawQ();
       tk=setInterval(function(){ if(!$('m-pixel').classList.contains('on')) return; if(sc==='spike' && t>spikeAt+70) spikeAt=t+60+Math.round(Math.random()*40); sample(); drawQ(); }, reduce?1500:500); }
