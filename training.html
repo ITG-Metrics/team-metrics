@@ -61,7 +61,7 @@ button.on{background:color-mix(in srgb,var(--acc) 16%,var(--panel2));border-colo
 <style id="themes">
 /* per-module hue (decorative only; pass/fail colours unchanged) */
 #m-start{--hue:#37e29a} #m-basics{--hue:#3fb0c0} #m-talk{--hue:#7aa2ff} #m-decibel{--hue:#f0b000} #m-rx-tx{--hue:#ff8a4c}
-#m-quality{--hue:#c58cff} #m-tap{--hue:#e07ad0} #m-quiz{--hue:#37e29a} #m-pixel{--hue:#ff6b8b} #m-windows{--hue:#37e29a} #m-scan{--hue:#3fb0c0} #m-impairments{--hue:#ff6b8b} #m-localize{--hue:#f0b000} #m-pht{--hue:#7aa2ff} #m-glossary{--hue:#9fb0c3}
+#m-quality{--hue:#c58cff} #m-tap{--hue:#e07ad0} #m-quiz{--hue:#37e29a} #m-pixel{--hue:#ff6b8b} #m-windows{--hue:#37e29a} #m-scan{--hue:#3fb0c0} #m-impairments{--hue:#ff6b8b} #m-localize{--hue:#f0b000} #m-pht{--hue:#7aa2ff} #m-glossary{--hue:#9fb0c3} #m-upstream{--hue:#ffa94d} #m-drop{--hue:#4fd1a5} #m-leave{--hue:#37e29a} #m-cheat{--hue:#9fb0c3}
 
 .mprog,.mprog-l{display:none}
 /* ===== A · COLOR-CODED ===== */
@@ -138,7 +138,7 @@ html[data-mode="light"] body{background:var(--bg)}
 html[data-mode="light"] #m-start{--hue:#10a86a} html[data-mode="light"] #m-basics{--hue:#138ea0} html[data-mode="light"] #m-talk{--hue:#3f6be0}
 html[data-mode="light"] #m-decibel{--hue:#d49400} html[data-mode="light"] #m-rx-tx{--hue:#e5672a} html[data-mode="light"] #m-quality{--hue:#9a5ae6} html[data-mode="light"] #m-tap{--hue:#b8449f} html[data-mode="light"] #m-quiz{--hue:#10a86a} html[data-mode="light"] #m-pixel{--hue:#e0446a}
 html[data-mode="light"] #m-windows{--hue:#10a86a} html[data-mode="light"] #m-scan{--hue:#138ea0} html[data-mode="light"] #m-impairments{--hue:#e0446a}
-html[data-mode="light"] #m-localize{--hue:#d49400} html[data-mode="light"] #m-pht{--hue:#3f6be0} html[data-mode="light"] #m-glossary{--hue:#6b7a90}
+html[data-mode="light"] #m-localize{--hue:#d49400} html[data-mode="light"] #m-pht{--hue:#3f6be0} html[data-mode="light"] #m-glossary{--hue:#6b7a90} html[data-mode="light"] #m-upstream{--hue:#d9731f} html[data-mode="light"] #m-drop{--hue:#14946a} html[data-mode="light"] #m-leave{--hue:#10a86a} html[data-mode="light"] #m-cheat{--hue:#6b7a90}
 html[data-mode="light"] .card{box-shadow:0 1px 2px rgba(20,30,50,.06),0 6px 18px rgba(20,30,50,.06)}
 html[data-mode="light"] .mhead{box-shadow:0 8px 24px rgba(20,30,50,.08)}
 html[data-mode="light"] .mhead::after{opacity:.2}
@@ -160,6 +160,15 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
 @media (max-width:560px){.modebtn .lb{display:none}}
 @media (min-width:1100px){body.pcok .brand .modebtn{order:4;flex-basis:100%;justify-content:center;margin:0}}
 .fig{margin:0} .fig img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line);background:#1d2533} .fig figcaption{font-size:13.5px;color:var(--mut);margin-top:6px;line-height:1.45}
+  .nav a.done::after{content:"✓";margin-left:6px;color:var(--acc);font-weight:800}
+  .mcard.done .n::after{content:" · ✓ DONE"}
+  .rf-prog-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap} .rf-prog .rf-go{margin-top:10px;font-weight:700} .rf-prog .rf-reset{margin-top:10px;font-size:13px}
+  .qc .qc-q{margin-top:10px} .qc .qc-t{color:var(--ink);font-weight:600;margin:0 0 8px}
+  .qc .qc-o{display:grid;gap:6px} .qc .qc-o button{text-align:left;font-size:14.5px}
+  .qc .qc-o button.right{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 18%,var(--panel2));color:var(--ink)} .qc .qc-o button.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 15%,var(--panel2));color:var(--ink)}
+  .qc .qc-w{display:none;font-size:14px;margin:8px 0 0}
+  .rf-end{height:1px}
+  .collist.plain b{font-family:inherit}
 </style>
 </head>
 <body>
@@ -231,9 +240,9 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
     .mcard .d{display:block;font-size:13.5px;color:var(--mut);line-height:1.45}
   </style>
   <div class="hero mhead">
-    <span class="tag">Cable &amp; DOCSIS basics · 10 modules</span>
+    <span class="tag">Cable &amp; DOCSIS basics · 12 modules</span>
     <h1>See the problem before you leave the house.</h1>
-    <p style="font-size:clamp(16px,2.4vw,18px);max-width:64ch">Ten short, hands-on modules that take you from “I read RX and TX” to “I can look at a scan and tell you where the problem is.” Everything here moves — drag it, flip it, tap it.</p>
+    <p style="font-size:clamp(16px,2.4vw,18px);max-width:64ch">Twelve short, hands-on modules that take you from “I read RX and TX” to “I can look at a scan and tell you where the problem is.” Everything here moves — drag it, flip it, tap it.</p>
   </div>
   <div class="card">
     <h3>Why this matters</h3>
@@ -539,6 +548,18 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
     </div>
     <div class="info" id="rt-info"></div>
     <p style="font-size:12px;margin:10px 0 0">Downstream block edges are from our PHT results; upstream carriers are from the modem's DOCSIS page. Other plant can differ — older plant splits the upstream at 42 MHz, and newer plant runs the downstream past 1 GHz.</p>
+  </div>
+  <div class="card">
+    <h3>Mid-split vs FDX: two ways to share the cable</h3>
+    <div class="two">
+      <div class="box"><h3 style="color:var(--warn)">Mid-split</h3><p>Upstream lives on <b>5–85 MHz</b>, downstream starts at <b>108 MHz</b>. The two bands never overlap. Filters in the amps (diplexers) keep them apart, so every in-home part has to pass the full band in both directions.</p></div>
+      <div class="box"><h3 style="color:var(--dot)">FDX (Full Duplex)</h3><p>On an FDX node, <b>108–684 MHz carries both directions at the same time</b>. The node uses echo cancellation to tell its own downstream apart from the modems talking back, so a modem's upstream can reach as high as 684 MHz.</p></div>
+    </div>
+    <div class="collist plain">
+      <div><b>What it means for you</b> — on FDX, the upstream isn't just the low band any more. Fittings, splitters and cable that hurt the 100–700 MHz range now hurt the upstream too.</div>
+      <div><b>In the house</b> — old drop amps and filters built for a 42 or 85 MHz split block an upstream that runs higher. Take them out unless your company's FDX guide says otherwise.</div>
+      <div><b>How to tell</b> — the modem's upstream table shows carriers above 85 MHz, or the job notes say the node is FDX. Follow your company's FDX procedures when you see it.</div>
+    </div>
   </div>
   <div class="take">RX tells you <span class="k">what's arriving</span>. TX tells you <span class="k">how hard the modem works to answer</span>. A problem in the line usually shows up in both.</div>
   <button class="scriptbtn" data-script="s-rx-tx" style="margin-top:14px">🎙 Voiceover script</button>
@@ -854,6 +875,17 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
   <div class="mhead"><span class="tag">Module 8 · Field logic</span><h2>Find it &amp; make the call</h2>
   <p>A scan tells you <i>that</i> there's a problem. To find <i>where</i>, <span class="k">test at the tap first, then work toward the house.</span> The spot where it goes bad is the piece you just passed. Tap each test point:</p></div>
   <div class="card">
+    <h3>First: is it even RF?</h3>
+    <p>“Slow internet” isn't always the cable. Before you start chasing signal, <span class="k">run a wired speed test</span> right at the gateway with an Ethernet cable and a known-good laptop or meter.</p>
+    <div class="collist plain">
+      <div><b>Wired is fast, Wi-Fi is slow</b> — the RF is doing its job. It's Wi-Fi: where the gateway sits, walls and distance, interference, an old device, or a home that needs an extender or pods.</div>
+      <div><b>Wired is slow, PHT passes</b> — check the plan speed, the gateway, and the test device before you blame the line. Then look at the WAN Score for on-and-off trouble.</div>
+      <div><b>Wired is slow, PHT fails</b> — now it's RF. Test at the tap and work in, the way this module shows.</div>
+      <div><b>Only one device is slow</b> — it's that device: old Wi-Fi, too far away, or busy with something else.</div>
+    </div>
+    <p style="font-size:12.5px;margin:8px 0 0">Wi-Fi fixes count too: moving a gateway out of a cabinet or off the floor can solve a “slow internet” call that no amount of RF work would.</p>
+  </div>
+  <div class="card">
     <div class="pts">
       <div><button data-pt="tap" class="on">① Tap</button><small>plant side</small></div>
       <div><button data-pt="gb">② Ground block</button><small>drop enters house</small></div>
@@ -1104,6 +1136,191 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
   <div class="script" id="s-pixel"><span class="lbl">Module 10 · ~1:00</span><p>Pixelation on one channel is usually one carrier, not the whole signal. So first, find which carrier that channel rides on. Tune the box to the channel that's pixelating, hold Exit on the remote until the light flashes, press down twice, then press 2. Go to OSD Diagnostics, then Diag Details page 2 of 2. The frequency line shows it in hertz — drop the last six zeros to get megahertz, so 153 million hertz is 153 megahertz. Now go to the tap, open the QAM tool on your meter, enter that frequency, and let it run a few minutes. Watch three things: MER should stay steady in the mid to high thirties — under 33, or dipping, is a fail. Pre-errors that keep climbing mean trouble is building. And any post-errors at all are what the customer sees as pixelation. Bad at the tap? That's the plant — save the readings and R-T-M. Clean at the tap? The problem is inside — test your way in until it goes bad.</p></div>
 </section>
 
+<!-- ===================== UPSTREAM ===================== -->
+<section class="mod" id="m-upstream" data-title="Upstream troubleshooting">
+  <style>
+    .up-ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:8px 0}
+    .up-taps,.up-parts{display:flex;flex-wrap:wrap;gap:6px} .up-taps button.on,.up-parts button.on{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 18%,var(--panel2));color:var(--ink)}
+    .up-meter{position:relative;height:34px;border-radius:8px;overflow:hidden;margin:16px 0 6px;background:linear-gradient(90deg,color-mix(in srgb,var(--bad) 35%,var(--panel2)) 0 15%,color-mix(in srgb,var(--acc) 30%,var(--panel2)) 15% 77%,color-mix(in srgb,var(--warn) 35%,var(--panel2)) 77% 87.5%,color-mix(in srgb,var(--bad) 35%,var(--panel2)) 87.5% 100%)}
+    .up-meter i{position:absolute;top:-4px;bottom:-4px;width:4px;border-radius:2px;background:var(--ink);transition:left .35s}
+    .up-scale{display:flex;justify-content:space-between;font-size:11.5px;color:var(--mut)}
+    .up-grid{display:grid;grid-template-columns:auto 1fr 1fr;gap:6px;font-size:14px;margin-top:8px} .up-grid div{padding:10px 12px;border-radius:9px;background:var(--panel2);border:1px solid var(--line)} .up-grid .h{background:none;border:0;font-weight:700;color:var(--mut);font-size:12.5px;padding:4px 6px;align-self:end}
+    .up-grid .v{writing-mode:horizontal-tb;font-weight:700;color:var(--mut);font-size:12.5px;background:none;border:0;align-self:center}
+  </style>
+  <div class="mhead"><span class="tag">Module 11 · Field logic</span><h2>Upstream troubleshooting</h2>
+  <p>Downstream problems show up on your meter. Upstream problems mostly show up on the <span class="k">PHT and in the customer's complaints</span>: slow uploads, choppy video calls, a modem that keeps resetting. Everything about the upstream, in one place.</p></div>
+
+  <div class="card">
+    <h3>What upstream trouble looks like</h3>
+    <div class="collist plain">
+      <div><b>The customer says</b> — uploads are slow, video calls freeze or cut out, games lag, “the internet drops for a minute and comes back.”</div>
+      <div><b>The PHT says</b> — TX fails (53 and up, or under 33), USREG (partial upstream), RANGING_STATUS, T3 or T4 timeouts, resets climbing.</div>
+      <div><b>Your meter says</b> — often nothing. Downstream can look perfect while the upstream is a mess, because they ride on different frequencies.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>The readings that matter</h3>
+    <div class="collist plain">
+      <div><b>TX</b> — how loud the modem has to talk. Window 33–53. Judge it against the <b>tap value</b>: high 40s is normal on a 23 tap, a warning on an 8.</div>
+      <div><b>T3</b> — the modem called out and the CMTS didn't answer. Usually noise or a TX problem on the way up.</div>
+      <div><b>T4</b> — the modem missed its regular check-ins. Enough of those and it <b>resets</b> and starts over.</div>
+      <div><b>Rx at the CMTS</b> — what the CMTS hears. It steers every modem to land near 0, so it's rarely the clue. TX is.</div>
+      <div><b>CM SNR / Port SNR</b> — how clean this modem is vs. how clean the whole node's upstream is.</div>
+      <div><b>Reg State</b> — 4 means the channel is carrying data. Anything else on some channels = partial upstream (USREG).</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Build the upstream: what TX should this house have?</h3>
+    <p>Every part between the tap and the modem costs the same dB on the way <i>up</i> as on the way down, so the modem talks louder to make up for it. Pick the tap and add what's in the house:</p>
+    <div class="up-ctl">
+      <div><small style="color:var(--mut)">Tap value</small><div class="up-taps" id="up-taps"></div></div>
+      <div><small style="color:var(--mut)">In the house</small><div class="up-parts" id="up-parts"></div></div>
+    </div>
+    <div class="up-meter" aria-hidden="true"><i id="up-needle"></i></div>
+    <div class="up-scale"><span>25</span><span>33</span><span>40</span><span>47</span><span>53</span><span>57</span></div>
+    <div class="tp-read" id="up-read" style="margin-top:12px"></div>
+    <div class="take" id="up-take"></div>
+    <p style="font-size:12px;margin:10px 0 0">Example numbers to show the pattern: the starting TX per tap value and the part losses are typical values, not a spec. Upstream rides on low frequencies (about 5–85 MHz), so cable costs much less going up than coming down; splitters cost about the same both ways.</p>
+  </div>
+
+  <div class="card">
+    <h3>One home or the whole node?</h3>
+    <p>Put the two SNR numbers side by side:</p>
+    <div class="up-grid">
+      <div class="h"></div><div class="h">Port SNR good</div><div class="h">Port SNR low</div>
+      <div class="v">CM SNR good</div><div>Upstream is healthy. Look elsewhere (Wi-Fi, downstream).</div><div>The node is noisy, but this modem is getting through. Note it; neighbors are probably hurting.</div>
+      <div class="v">CM SNR low</div><div><b>This home.</b> Fittings, open ports, damaged cable, too much splitting.</div><div><b>The node.</b> Noise is getting in somewhere on the plant. Check neighbors and RTM.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Find where the noise is getting in: the home-run test</h3>
+    <ol style="margin:0;padding-left:20px;line-height:1.7">
+      <li><b>Write down the PHT numbers:</b> TX, T3/T4, CM SNR, which channels failed.</li>
+      <li><b>Take the house out of it.</b> Connect the modem at the ground block with a known-good jumper, or right at the tap port, and run the PHT again.</li>
+      <li><b>Clean now?</b> TX dropped and the errors stopped, so the problem is in the house. Put the house back one leg at a time; the leg that brings it back is your problem.</li>
+      <li><b>Still bad at the tap?</b> It's the plant. Check Port SNR and the neighbors, save both PHTs, and RTM.</li>
+    </ol>
+    <div class="two" style="margin-top:12px">
+      <div class="box"><p><b>Why upstream is so touchy:</b> it lives on the low frequencies, where everyday household noise lives too. A loose fitting or cracked shield lets that noise in, and every modem on the node hears it.</p></div>
+      <div class="box"><p><b>Usual suspects in the house:</b> loose or corroded fittings, open splitter ports, damaged or old cable, cheap splitters, too many splitters in a row.</p></div>
+    </div>
+  </div>
+  <div class="take">Judge TX by the tap value, read Port SNR against CM SNR, and <span class="k">take the house out of the picture</span> to prove where the problem is.</div>
+  <button class="scriptbtn" data-script="s-upstream" style="margin-top:14px">🎙 Voiceover script</button>
+  <div class="script" id="s-upstream"><span class="lbl">Module 11 · ~1:00</span><p>Upstream problems hide from your meter. The customer tells you: slow uploads, video calls freezing, the internet dropping and coming back. The PHT tells you: TX failing, partial upstream, T3 or T4 timeouts. Start with TX, and judge it by the tap value. Every splitter and fitting costs the same on the way up, so the modem has to talk louder to make up for it. High forties is normal on a 23 tap and a warning on an 8. Next, put Port SNR next to CM SNR. Port SNR low and the neighbors are struggling? That's the node. Port SNR fine but this modem is dirty? That's this home. Then prove it: connect the modem at the ground block and run the PHT again. Clean now? The problem is in the house — put it back one leg at a time. Still bad at the tap? That's the plant. Save both PHTs and R-T-M.</p></div>
+</section>
+
+<!-- ===================== CLEAN DROP ===================== -->
+<section class="mod" id="m-drop" data-title="Building a clean drop">
+  <style>
+    .dr-steps{counter-reset:dr;display:grid;gap:8px;margin:6px 0} .dr-steps div{counter-increment:dr;position:relative;padding:10px 12px 10px 46px;border-radius:10px;background:var(--panel2);border:1px solid var(--line);font-size:14.5px}
+    .dr-steps div::before{content:counter(dr);position:absolute;left:12px;top:10px;width:24px;height:24px;border-radius:7px;display:grid;place-items:center;font-weight:800;font-size:13px;background:color-mix(in srgb,var(--hue,var(--acc)) 22%,transparent);color:var(--ink)}
+    .dr-figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:8px}
+    .dr-fig{border-radius:10px;border:1px solid var(--line);background:var(--panel2);padding:8px;text-align:center;cursor:pointer} .dr-fig svg{width:100%;height:auto;display:block}
+    .dr-fig.on{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)} .dr-fig small{display:block;font-size:12.5px;color:var(--mut);margin-top:4px}
+    .dr-lay{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:8px}
+    .dr-tree{font:13.5px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;padding:12px 14px;border-radius:10px;background:var(--panel2);border:1px solid var(--line);white-space:pre;overflow-x:auto}
+    .dr-tree .m{color:var(--acc);font-weight:700} .dr-tree .b{color:#ff8a8e;font-weight:700}
+  </style>
+  <div class="mhead"><span class="tag">Module 12 · Hands-on</span><h2>Building a clean drop</h2>
+  <p>Almost every fix in this course ends with “re-make the fitting” or “clean up the drop.” This is how. <span class="k">A clean drop is what keeps a job from coming back as a repeat.</span></p></div>
+
+  <div class="card">
+    <h3>Making a good fitting</h3>
+    <div class="dr-steps">
+      <div><b>Cut it square</b> with a cable cutter that doesn't crush the cable. A crushed or angled end won't seat right.</div>
+      <div><b>Strip it</b> with a strip tool set for the fitting you're using. Don't nick the center conductor or cut into the foil.</div>
+      <div><b>Fold the braid back</b> evenly over the jacket. <b>No stray strands</b> anywhere near the center conductor.</div>
+      <div><b>Check the center conductor:</b> clean, straight, no nicks, and sticking out flush to about ⅛ inch past the front of the fitting.</div>
+      <div><b>Compress it</b> with the right tool until the fitting is fully seated.</div>
+      <div><b>Tighten it</b> snug with a wrench, to your company's spec. Finger-tight lets signal leak in and out.</div>
+      <div><b>Outside:</b> use weather-sealed fittings and seal or boot them as your company specifies. Water in a fitting is a roll-off waiting to happen.</div>
+    </div>
+    <h3 style="margin-top:16px">Good or bad? Tap one</h3>
+    <div class="dr-figs" id="dr-figs"></div>
+    <div class="codebox" id="dr-fig-info" style="margin-top:10px"></div>
+  </div>
+
+  <div class="card">
+    <h3>Handling the cable</h3>
+    <div class="collist plain">
+      <div><b>No tight bends.</b> Keep bends gentle, about 3 inches across or more for RG6. A kink changes the cable inside and causes reflections (standing waves).</div>
+      <div><b>Don't crush it.</b> Use the right clips and don't over-drive staples. A flattened spot works like a kink.</div>
+      <div><b>Drip loop</b> where the cable enters the house, so water runs off instead of following the cable in.</div>
+      <div><b>Replace old or damaged cable</b> instead of working around it. Cracked jackets and corroded shields let ingress in.</div>
+      <div><b>Long run from the tap?</b> RG11 loses about a third less than RG6, which can be the difference between passing and failing.</div>
+      <div><b>Terminate every unused port</b> with a 75-ohm terminator. An open port lets noise in and reflects signal back.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Grounding and bonding</h3>
+    <p>The ground block ties the cable's shield to the house's grounding system, so a lightning strike or power fault on the cable goes to ground instead of through the customer's equipment, or through you. It's a <span class="k">safety item</span>, and QC checks it.</p>
+    <div class="collist plain">
+      <div><b>Location</b> — at or close to where the cable enters the house.</div>
+      <div><b>Wire</b> — insulated copper, <b>14 AWG or bigger</b>, run as short and straight as you can.</div>
+      <div><b>Length</b> — on one- and two-family homes, the ground wire can't be <b>longer than 20 feet</b>.</div>
+      <div><b>Where it connects</b> — to the building's grounding system: the bonding terminal at the power service, the grounding electrode or its wire, or metal water pipe within 5 feet of where it enters.</div>
+      <div><b>Over 20 feet?</b> The code allows a separate ground rod, but only if it's bonded back to the power ground. Follow your company's procedure.</div>
+      <div><b>Never</b> leave a ground block unbonded, or bond to a gas line or something that isn't part of the grounding system.</div>
+    </div>
+    <p style="font-size:12px;margin:10px 0 0">These are the National Electrical Code minimums for cable TV (Article 820). If your company's spec is stricter, like a bigger wire, follow the company spec.</p>
+  </div>
+
+  <div class="card">
+    <h3>Laying out the house</h3>
+    <p>Every splitter costs signal both ways. Put the modem where it loses the least, and don't split more than the house needs.</p>
+    <div class="dr-lay">
+      <div><b style="color:#ff8a8e">Daisy-chained</b><div class="dr-tree">Ground block
+ └─ 4-way (−7)
+     ├─ TV
+     ├─ TV
+     ├─ (open port) <span class="b">← ingress</span>
+     └─ 2-way (−3.5)
+         ├─ TV
+         └─ <span class="b">Modem: −10.5 dB</span></div></div>
+      <div><b style="color:var(--acc)">Home run</b><div class="dr-tree">Ground block · POE filter
+ └─ 2-way (−3.5)
+     ├─ <span class="m">Modem: −3.5 dB</span>
+     └─ 4-way (−7)
+         ├─ TV
+         ├─ TV
+         ├─ TV
+         └─ terminator</div></div>
+    </div>
+    <div class="collist plain">
+      <div><b>Modem first.</b> Put it on the first splitter, or the low-loss leg of an unbalanced 3-way, never at the end of a chain.</div>
+      <div><b>Use rated splitters</b> that cover the full band (5 MHz to at least 1 GHz). MoCA homes need splitters rated for MoCA too.</div>
+      <div><b>POE filter</b> at the ground block, before the first splitter, keeps the home's MoCA network inside the house.</div>
+      <div><b>Remove what isn't used.</b> Take out dead legs and extra splitters, and terminate anything left open.</div>
+    </div>
+  </div>
+  <div class="take">Good fittings, gentle bends, every port terminated, a solid ground, and the modem on the best leg. <span class="k">Do it right once and the job doesn't come back.</span></div>
+  <button class="scriptbtn" data-script="s-drop" style="margin-top:14px">🎙 Voiceover script</button>
+  <div class="script" id="s-drop"><span class="lbl">Module 12 · ~1:00</span><p>Almost every fix in this course ends with: re-make the fitting. Here's how to do it right. Cut the cable square, strip it with the right tool, fold the braid back with no stray strands, and check the center conductor: clean, straight, and flush to about an eighth of an inch past the fitting. Compress it fully and tighten it with a wrench, not your fingers. Outside, use weather-sealed fittings. Handle the cable gently: no kinks, no crushed spots, a drip loop at the entry, and terminate every port you're not using. Ground it: the ground block goes near the entry, with copper wire at least 14 gauge, as short and straight as you can, and never more than 20 feet on a house. Then lay out the house: the modem goes on the first splitter, not the end of a chain, and take out anything the customer doesn't use. Do it right once, and the job doesn't come back.</p></div>
+</section>
+
+<!-- ===================== BEFORE YOU LEAVE ===================== -->
+<section class="mod" id="m-leave" data-title="Before you leave">
+  <style>
+    .bl-grp{margin-top:12px} .bl-grp h3{margin:0 0 6px}
+    .bl-item{display:flex;gap:12px;align-items:flex-start;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);margin-top:6px;cursor:pointer;font-size:14.5px}
+    .bl-item input{width:22px;height:22px;margin:0;flex:0 0 auto;accent-color:var(--acc)} .bl-item.on{border-color:color-mix(in srgb,var(--acc) 55%,var(--line));background:color-mix(in srgb,var(--acc) 10%,var(--panel2))}
+    .bl-item small{display:block;color:var(--mut);font-size:12.5px;margin-top:2px}
+    .bl-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  </style>
+  <div class="mhead"><span class="tag">Every job</span><h2>✅ Before you leave</h2>
+  <p>Two minutes here saves a repeat. Tick each one off before you close the job. <span class="k">If you can't tick it, you're not done.</span></p></div>
+  <div class="card">
+    <div class="bl-top"><div class="fq-bar" style="flex:1 1 200px"><i id="bl-prog"></i></div><span class="fq-meta" id="bl-count"></span><button id="bl-reset">↺ New job</button></div>
+    <div id="bl-list"></div>
+    <div class="take" id="bl-done" style="display:none;margin-top:14px">All done. Close it out with confidence. 👍</div>
+  </div>
+</section>
+
 <!-- ===================== FINAL QUIZ ===================== -->
 <section class="mod" id="m-quiz" data-title="Final quiz">
   <style>
@@ -1125,6 +1342,55 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
   <div class="card" id="fq-card">
     <div class="fq-top"><span class="fq-meta" id="fq-pos"></span><div class="fq-bar"><i id="fq-prog"></i></div><span class="fq-meta" id="fq-pts"></span></div>
     <div id="fq-body"></div>
+  </div>
+</section>
+
+<!-- ===================== CHEAT SHEET ===================== -->
+<section class="mod" id="m-cheat" data-title="Cheat sheet">
+  <style>
+    .cs-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+    .cs-box{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--panel)} .cs-box h3{margin:0 0 8px;font-size:15px}
+    .cs-box table{width:100%;border-collapse:collapse;font-size:13.5px} .cs-box td{padding:4px 6px;border-bottom:1px solid var(--line);vertical-align:top} .cs-box td:first-child{font-weight:700;white-space:nowrap;color:var(--ink)} .cs-box tr:last-child td{border-bottom:0}
+    @media print{ #top,#pnav,.pclay,.vo,.rf-end,main > p,section.mod:not(#m-cheat){display:none !important}
+      #m-cheat{display:block !important;animation:none !important;opacity:1 !important} #m-cheat .mhead p,#m-cheat .cs-print,#m-cheat .mhead::before,#m-cheat .mhead::after,#m-cheat .mprog,#m-cheat .mprog-l{display:none !important}
+      body,html{background:#fff !important} #m-cheat .mhead{padding:0 !important;border:0 !important;margin:0 0 8px !important}
+      #m-cheat *{color:#000 !important;background:transparent !important;box-shadow:none !important;opacity:1 !important}
+      #m-cheat .cs-box{break-inside:avoid;border-color:#999 !important;padding:8px 10px} #m-cheat .cs-grid{display:block !important;column-count:2;column-gap:10px} #m-cheat .cs-box{display:block;width:100%;margin:0 0 8px} #m-cheat .cs-box td{font-size:11.5px;padding:3px 5px;border-color:#ccc !important}}
+  </style>
+  <div class="mhead"><span class="tag">Reference</span><h2>📋 Cheat sheet</h2>
+  <p>The numbers you need in the field, on one page. <span class="k">Save it or print it.</span></p>
+  <button class="cs-print" id="cs-print" style="margin-top:10px">🖨 Print / save as PDF</button></div>
+  <div class="cs-grid">
+    <div class="cs-box"><h3>PHT fail lines</h3><table>
+      <tr><td>SC-QAM RX</td><td>past ±12 dBmV (12.0 passes, 12.1 fails)</td></tr>
+      <tr><td>SC-QAM SNR</td><td>under 33 dB</td></tr>
+      <tr><td>OFDM slice</td><td>below −15 dBmV</td></tr>
+      <tr><td>OFDM mean MER</td><td>under 33 dB</td></tr>
+      <tr><td>TX</td><td>under 33 or 53 and up</td></tr></table></div>
+    <div class="cs-box"><h3>Bands (mid-split)</h3><table>
+      <tr><td>Upstream</td><td>SC-QAM 16.4 · 22.8 · 29.2 · 35.6 MHz + OFDMA to ~85 MHz</td></tr>
+      <tr><td>Downstream</td><td>starts at 108 MHz</td></tr>
+      <tr><td>SC-QAM</td><td>108–633 MHz</td></tr>
+      <tr><td>OFDM 1</td><td>639–807 MHz</td></tr>
+      <tr><td>OFDM 2</td><td>813–999 MHz</td></tr>
+      <tr><td>FDX nodes</td><td>108–684 MHz is shared by both directions</td></tr></table></div>
+    <div class="cs-box"><h3>dB in your head</h3><table>
+      <tr><td>+3 dB</td><td>about double the power</td></tr><tr><td>−3 dB</td><td>about half</td></tr><tr><td>+10 dB</td><td>10×</td></tr>
+      <tr><td>Losses</td><td>just add them up</td></tr><tr><td>Hz → MHz</td><td>drop six zeros: 153000000 = 153 MHz</td></tr></table></div>
+    <div class="cs-box"><h3>Typical losses (about)</h3><table>
+      <tr><td>2-way</td><td>−3.5 dB</td></tr><tr><td>3-way</td><td>−3.5 high leg / −7 low legs</td></tr><tr><td>4-way</td><td>−7 dB</td></tr>
+      <tr><td>100 ft RG6</td><td>about −6 dB at 600 MHz, much less upstream</td></tr><tr><td>100 ft RG11</td><td>about −3.8 dB at 600 MHz</td></tr></table></div>
+    <div class="cs-box"><h3>Tap values</h3><table>
+      <tr><td>23 · 20</td><td>near the amp, hot hardline, takes the most off</td></tr><tr><td>17 · 14</td><td>mid-line</td></tr><tr><td>11 · 8</td><td>near the end of the line, least headroom</td></tr>
+      <tr><td>Bigger number</td><td>takes more off, NOT more signal</td></tr><tr><td>High TX</td><td>normal on a 23 tap, a warning on an 8</td></tr></table></div>
+    <div class="cs-box"><h3>PHT message codes</h3><table>
+      <tr><td>DSRX</td><td>downstream level out of window</td></tr><tr><td>DSSNR</td><td>downstream SNR / MER too low</td></tr><tr><td>USREG</td><td>partial upstream (Reg State not 4)</td></tr>
+      <tr><td>RANGING_STATUS</td><td>can't range on a channel</td></tr><tr><td>Flux / ICFR</td><td>reflection on that device's leg</td></tr><tr><td>T3 / T4</td><td>no ranging reply / missed check-ins (resets)</td></tr><tr><td>WAN Score</td><td>week-long health; read it as a trend</td></tr></table></div>
+    <div class="cs-box"><h3>QAM tool at the tap</h3><table>
+      <tr><td>MER</td><td>steady mid-to-high 30s; under 33 or dipping = fail</td></tr><tr><td>Pre-errors</td><td>a few OK; climbing = trouble building</td></tr><tr><td>Post-errors</td><td>any at all = red flag</td></tr>
+      <tr><td>Find the carrier</td><td>Hold Exit → ▼ ▼ → 2 → OSD Diagnostics → Diag Details 2/2</td></tr></table></div>
+    <div class="cs-box"><h3>Fix it or RTM</h3><table>
+      <tr><td>Bad at the tap</td><td>all ports? plant: save scans, RTM</td></tr><tr><td>Clean at the tap</td><td>it's yours: work in to where it goes bad</td></tr><tr><td>Slow internet</td><td>wired test first; fast wired = Wi-Fi, not RF</td></tr><tr><td>Ground</td><td>14 AWG+, ≤ 20 ft on a house</td></tr></table></div>
   </div>
 </section>
 
@@ -2078,6 +2344,12 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
       ['pixel','Pixelation','A customer has pixelation on one channel only. What do you find first?',['The frequency that channel rides on, from the TV box’s diagnostics menu','The overall levels on the PHT','The customer’s Wi-Fi speed'],0,'One channel pixelating is usually one carrier. Find its frequency in OSD Diagnostics → Diag Details Page 2/2, then test that exact frequency at the tap.'],
       ['pixel','Pixelation','The TV box shows Frequency: 657000000 hertz. What do you enter on the meter?',['657 MHz','65.7 MHz','6,570 MHz'],0,'Drop the last six zeros: 657,000,000 hertz is 657 MHz.'],
       ['pixel','Pixelation','At the tap, that carrier’s MER is a steady 36, pre-errors are climbing in steps, and post-errors are zero. What do you make of it?',['It’s degrading: error correction is working harder and post-errors are on the way','It’s clean: zero post-errors means pass it','The meter is broken'],0,'A few pre-errors can be tolerated, but a steady climb means error correction is falling behind. Treat it as a fail in progress.'],
+      ['upstream','Upstream','CM SNR is low on this modem, but Port SNR for the node is fine. Where is the problem?',['In this home: fittings, open ports, damaged cable or too much splitting','On the node: RTM it','In the CMTS'],0,'Port SNR covers the whole node, and it’s clean. Only this modem is struggling, so the noise is getting in on this home’s path.'],
+      ['upstream','Scenario','TX is 55 and the PHT fails. You connect the modem at the ground block with a known-good jumper: TX drops to 44 and the errors stop.',['The problem is inside: add the house back one leg at a time to find it','It’s the plant: RTM it','Replace the modem'],0,'Taking the house out of the picture fixed it, so the house is the problem. The leg that brings the trouble back is your culprit.'],
+      ['drop','Building a clean drop','Which fitting is right?',['Braid folded back clean, center conductor about ⅛ inch past the front','Center conductor recessed inside the fitting','Center conductor an inch past the front'],0,'About ⅛ inch makes solid contact. Too short loses contact; too long can bend or damage the port.'],
+      ['drop','Building a clean drop','On a one-family house, what is the longest the ground wire can be under the NEC?',['20 ft','50 ft','There’s no limit'],0,'The code caps it at 20 ft on one- and two-family homes, with 14 AWG copper or bigger. Follow the company spec if it’s stricter.'],
+      ['drop','Scenario','The modem is at the end of a 4-way feeding a 2-way, and one 4-way port is open. What do you do?',['Move the modem to the first splitter, terminate the open port, remove what isn’t used','Add a drop amp','Leave it, the PHT passed'],0,'The modem pays for every splitter before it, and an open port lets noise in. Put it on the lowest-loss leg and clean up the rest.'],
+      ['localize','It’s not always RF','The customer says the internet is slow. A wired speed test at the gateway is fast, but Wi-Fi in the back bedroom is slow. What is it?',['Wi-Fi: placement, walls, interference or the device','The drop','The plant'],0,'A fast wired test proves the RF is delivering the speed. The problem is getting it through the air.'],
       ['tap','Scenario','You’re on a 14 tap. Your port reads 10 dB below the ports of the taps on both sides of it. The other ports on your tap read the same low level.',['The tap itself: document it and RTM for a tap replacement','Your drop','Your modem'],0,'The taps before and after yours read normal, so the hardline is healthy. But every port on this tap is low, so the problem is the tap itself.']
     ];
     var SCN={tilt:SIG.tilt,fault:SIG.fault,suck:SIG.suck,ingress:SIG.ingress,ripple:SIG.ripple};
@@ -2310,11 +2582,11 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
       {t:"Hardline",a:"trunk, feeder",c:"plant",m:"localize",d:"The thick, rigid coax on the poles or underground that carries signal down the street to the taps.",tip:""},
       {t:"Tap",a:"",c:"plant",m:"localize",d:"The device on the hardline with ports that feed each home's drop. Its value (in dB) sets how much signal comes off.",tip:"Always test at the tap first — it tells you whether it's plant or drop."},
       {t:"Drop",a:"",c:"plant",m:"localize",d:"The coax from the tap to the house — the tech's work and responsibility.",tip:""},
-      {t:"Ground block",a:"",c:"plant",m:"localize",d:"Where the drop enters the house. It bonds the cable shield to the home's electrical ground for safety — and it's another connection that can fail.",tip:"Swapping it is one of the first fixes for a high-end roll-off."},
+      {t:"Ground block",a:"",c:"plant",m:"drop",d:"Where the drop enters the house. It bonds the cable shield to the home's electrical ground for safety — and it's another connection that can fail.",tip:"Swapping it is one of the first fixes for a high-end roll-off."},
       {t:"Splitter",a:"2-way, 3-way, 4-way",c:"plant",m:"decibel",d:"Divides one signal into several outputs, with loss on each leg: about 3.5 dB on a 2-way and 7 dB on a 4-way. A 3-way usually has one 3.5 dB leg and two 7 dB legs.",tip:"Put the modem on the low-loss leg, and only split as much as the house needs."},
       {t:"Attenuator",a:"pad",c:"plant",m:"windows",d:"A fitting that deliberately lowers the level by a set number of dB, to bring a hot signal back into window.",tip:"Some pads only work in one direction — check the label."},
       {t:"Terminator",a:"75-ohm terminator, cap",c:"plant",m:"impairments",d:"A cap for unused ports. Stops signal from bouncing back and outside signal from leaking in.",tip:"Every open port is a door for ingress."},
-      {t:"Fitting",a:"F-connector, compression fitting, connector",c:"plant",m:"localize",d:"The connector on the end of the coax. Bad prep, loose or corroded fittings cause most RF problems.",tip:"Re-make the fittings before you blame anything else."},
+      {t:"Fitting",a:"F-connector, compression fitting, connector",c:"plant",m:"drop",d:"The connector on the end of the coax. Bad prep, loose or corroded fittings cause most RF problems.",tip:"Re-make the fittings before you blame anything else."},
       {t:"RG6",a:"RG59, RG11, coax",c:"plant",m:"scan",d:"The standard drop cable. RG59 is thinner with more loss and doesn't belong on modern service; RG11 is thicker with less loss, for long runs.",tip:""},
       {t:"Jumper",a:"",c:"plant",m:"localize",d:"A short coax cable with fittings on both ends.",tip:"Test off the tap with a known-good jumper so you're not measuring a bad one."},
       {t:"Drop amp",a:"house amp, amplifier",c:"plant",m:"decibel",d:"Rarely used now. When one goes in, it's mostly to steady the level on a long or heavily split run, not to boost a weak signal. It needs power and has to match the plant's split.",tip:"An amp can hide a bad drop. Fix the drop first."},
@@ -2326,11 +2598,18 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
       {t:"Egress",a:"leakage, CLI",c:"faults",m:"impairments",d:"Our signal leaking out of the cable. The same weak spots that let ingress in let egress out — and leakage is regulated by the FCC.",tip:""},
       {t:"FTR",a:"first time right",c:"field",m:"localize",d:"A job that doesn't need a second visit for the same problem within the follow-up window.",tip:"Reading the scan right the first time is how you protect it."},
       {t:"Repeat",a:"callback, repeat visit",c:"field",m:"localize",d:"The customer needed another visit soon after your job.",tip:""},
+      {t:"Home run",a:"home-run wiring",c:"plant",m:"drop",d:"Wiring where each outlet gets its own cable back to one splitter near the ground block, instead of splitters chained one after another.",tip:"Put the modem on the first splitter so it loses the least."},
+      {t:"Daisy chain",a:"cascaded splitters",c:"plant",m:"drop",d:"Splitters fed one after another, so the last outlet pays for every splitter before it.",tip:"Never leave the modem at the end of a chain."},
+      {t:"Ground wire",a:"bonding conductor, grounding conductor",c:"plant",m:"drop",d:"The copper wire from the ground block to the building's grounding system. It carries a lightning or power surge on the cable to ground.",tip:"NEC minimum: 14 AWG copper, as short and straight as practical, 20 ft or less on a one- or two-family home."},
+      {t:"Drip loop",a:"",c:"plant",m:"drop",d:"A dip in the cable just before it enters the house, so rain runs off the bottom instead of following the cable inside.",tip:""},
+      {t:"FDX",a:"Full Duplex DOCSIS",c:"spectrum",m:"rx-tx",d:"A DOCSIS 4.0 setup where 108–684 MHz carries upstream and downstream at the same time, kept apart by echo cancellation at the node.",tip:"On FDX the upstream can run as high as 684 MHz, so damage in that range hurts both directions."},
+      {t:"Mid-split",a:"85 MHz split",c:"spectrum",m:"rx-tx",d:"Plant where the upstream runs 5–85 MHz and the downstream starts at 108 MHz.",tip:""},
+      {t:"Home-run test",a:"test at the ground block",c:"field",m:"upstream",d:"Connecting the modem at the ground block (or the tap) with a known-good jumper to take the house wiring out of the picture.",tip:"Clean there? The problem is inside: add the house back one leg at a time."},
       {t:"RTM",a:"maintenance referral",c:"field",m:"localize",d:"Sends a problem to the maintenance (plant) team instead of fixing it on the drop.",tip:"Open one with proof: the fault shows up right at the tap port, even with new fittings and a known-good jumper."}
     ];
     G.sort(function(x,y){ return x.t.toLowerCase()<y.t.toLowerCase()?-1:1; });
     var secs=[].slice.call(document.querySelectorAll('section.mod')), modName={};
-    var gn=0; secs.forEach(function(s){ var id=s.id.slice(2), num=(['start','basics','talk','quiz','glossary'].indexOf(id)<0)?++gn:0; modName[id]=(num?'Module '+num+': ':'')+s.getAttribute('data-title'); });
+    var gn=0; secs.forEach(function(s){ var id=s.id.slice(2), num=(['start','basics','talk','leave','quiz','cheat','glossary'].indexOf(id)<0)?++gn:0; modName[id]=(num?'Module '+num+': ':'')+s.getAttribute('data-title'); });
     var cat='all', q='', quiz=false, list=$('g-list'), cats=$('g-cats'), order=G.slice();
     function esc(s){ return String(s).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
     function hl(s){ s=esc(s); if(!q) return s; var re=new RegExp('('+esc(q).replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','ig'); return s.replace(re,'<mark>$1</mark>'); }
@@ -2388,10 +2667,14 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
     localize:'Test at the tap, work in — fix it or RTM.',
     pht:'Real PHT results, decoded: message codes, upstream tables, Flux.',
     pixel:'Find the carrier a pixelating channel rides on, then test it at the tap.',
-    quiz:'29 questions and field scenarios from every module, with your score.',
+    upstream:'TX vs the tap value, one home or the whole node, and the home-run test.',
+    drop:'Fittings, cable handling, grounding and in-home layout — so the job doesn\'t come back.',
+    leave:'The two-minute checklist to tick off before you close every job.',
+    cheat:'Every limit and number on one printable page.',
+    quiz:'35 questions and field scenarios from every module, with your score.',
     glossary:'Plain-English definitions for 60+ terms — search it or quiz yourself.'};
-  var ICON={basics:'🧭 ',talk:'🔁 ',quiz:'🏁 ',glossary:'📖 '}, KICK={basics:'BEFORE YOU START',talk:'BEFORE YOU START · PART 2',quiz:'CHECK YOURSELF',glossary:'REFERENCE'}, cnt=0;
-  MODS.forEach(function(m){ m.num = (['start','basics','talk','quiz','glossary'].indexOf(m.id)<0) ? ++cnt : 0; });
+  var ICON={basics:'🧭 ',talk:'🔁 ',leave:'✅ ',quiz:'🏁 ',cheat:'📋 ',glossary:'📖 '}, KICK={basics:'BEFORE YOU START',talk:'BEFORE YOU START · PART 2',leave:'EVERY JOB',quiz:'CHECK YOURSELF',cheat:'REFERENCE',glossary:'REFERENCE'}, cnt=0;
+  MODS.forEach(function(m){ m.num = (['start','basics','talk','leave','quiz','cheat','glossary'].indexOf(m.id)<0) ? ++cnt : 0; });
   function num(m){ return m.num; }
   function label(i){ var m=MODS[i]; return (m.num?m.num+'. ':'')+(ICON[m.id]||'')+m.title; }
   MODS.forEach(function(m,i){
@@ -2448,7 +2731,7 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
     var pref='pc'; try{ pref=localStorage.getItem('rf-layout')||'pc'; }catch(e){}
     if(pref!=='phone') document.body.classList.add('pcok');
     MODS.forEach(function(m){ var kids=[].slice.call(m.el.children).filter(function(c){ return c.tagName!=='STYLE'&&c.tagName!=='SCRIPT'; });
-      function narrow(c){ return c.classList.contains('card') && !c.querySelector('svg,.svgwrap,.glist,.gtools,#lg-grid,.chain,.ptree,.tabwrap,#bp-words,.px-wrap') ; }
+      function narrow(c){ return c.classList.contains('card') && !c.querySelector('svg,.svgwrap,.glist,.gtools,#lg-grid,.chain,.ptree,.tabwrap,#bp-words,.px-wrap,#up-taps,.up-grid,.dr-figs,.dr-lay,.dr-steps,.cs-grid,#bl-list') ; }
       for(var i=0;i<kids.length-1;i++){ if(narrow(kids[i])&&narrow(kids[i+1])){ kids[i].classList.add('half'); kids[i+1].classList.add('half'); i++; } } });
     var b=document.createElement('button'); b.className='pclay';
     function lab(){ b.textContent=document.body.classList.contains('pcok')?'📱 Switch to phone layout':'🖥 Switch to PC layout'; }
@@ -2498,6 +2781,160 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
       if(auto){ var p=audio.play(); if(p&&p.catch) p.catch(function(){ ui[id].hint.style.display='block'; sync(); }); } }
     window.addEventListener('hashchange',onOpen); onOpen();
   })();
+  /* ================= 11. Upstream TX budget ================= */
+  (function(){
+    var tapsEl=$('up-taps'), partsEl=$('up-parts'); if(!tapsEl) return;
+    var TAPS=[23,20,17,14,11,8], tap=17, LO=25, HI=57;
+    var PARTS=[['s2','2-way splitter',3.5],['s3','3-way, low leg',7],['s4','4-way splitter',7],['s8','8-way splitter',11],['c1','+100 ft RG6 inside',1.2],['bf','Bad fitting',3]], on={};
+    TAPS.forEach(function(v){ var b=document.createElement('button'); b.textContent=v; b.setAttribute('data-v',v); b.addEventListener('click',function(){ tap=v; paint(); }); tapsEl.appendChild(b); });
+    PARTS.forEach(function(p){ var b=document.createElement('button'); b.innerHTML=p[1]+' <small style="color:var(--mut)">−'+p[2]+'</small>'; b.setAttribute('data-p',p[0]);
+      b.addEventListener('click',function(){ on[p[0]]=!on[p[0]]; paint(); }); partsEl.appendChild(b); });
+    var sc=document.querySelector('#m-upstream .up-scale'); sc.innerHTML=''; sc.style.position='relative'; sc.style.height='16px';
+    [25,33,40,47,53,57].forEach(function(v){ var s=document.createElement('span'); s.textContent=v; s.style.position='absolute'; s.style.left=((v-LO)/(HI-LO)*100)+'%'; s.style.transform=v===LO?'none':(v===HI?'translateX(-100%)':'translateX(-50%)'); sc.appendChild(s); });
+    var mt=document.querySelector('#m-upstream .up-meter');
+    function pc(v){ return ((v-LO)/(HI-LO)*100).toFixed(2)+'%'; }
+    mt.style.background='linear-gradient(90deg,color-mix(in srgb,var(--bad) 35%,var(--panel2)) 0 '+pc(33)+',color-mix(in srgb,var(--acc) 30%,var(--panel2)) '+pc(33)+' '+pc(47)+',color-mix(in srgb,var(--warn) 35%,var(--panel2)) '+pc(47)+' '+pc(53)+',color-mix(in srgb,var(--bad) 35%,var(--panel2)) '+pc(53)+' 100%)';
+    function paint(){
+      tapsEl.querySelectorAll('button').forEach(function(b){ b.classList.toggle('on',+b.getAttribute('data-v')===tap); });
+      partsEl.querySelectorAll('button').forEach(function(b){ b.classList.toggle('on',!!on[b.getAttribute('data-p')]); });
+      var base=30+0.75*tap, add=0, list=[]; PARTS.forEach(function(p){ if(on[p[0]]){ add+=p[2]; list.push(p[1].toLowerCase()); } });
+      var tx=base+add; $('up-needle').style.left='calc('+pc(Math.max(LO,Math.min(HI,tx)))+' - 2px)';
+      var st= tx>=53?['st-r','TX fail: 53 and up']: tx<33?['st-r','TX fail: under 33']: tx>=47?['st-a','In window, but high']:['st-g','In window'];
+      $('up-read').innerHTML='<div class="stat"><small>Tap '+tap+' with a normal drop</small><b>'+base.toFixed(1)+' dBmV</b></div>'+
+        '<div class="stat"><small>Added in the house</small><b>+'+add.toFixed(1)+' dB</b></div>'+
+        '<div class="stat"><small>Modem TX</small><b>'+tx.toFixed(1)+' dBmV</b> <span class="pill '+st[0]+'">'+st[1]+'</span></div>';
+      var t;
+      if(tx>=53) t='<b>Fails.</b> The modem can’t talk loud enough to make up for '+(add?'the '+add.toFixed(1)+' dB the house adds':'this much loss')+'. '+(add?'Take out the extra splitting and fix the fittings before anything else.':'With nothing added in the house, look at the drop and the tap.');
+      else if(add>=7) t='<b>Passes, but the house is costing '+add.toFixed(1)+' dB.</b> '+(tap<=11?'On an '+tap+' tap there’s not much headroom left: one more bad fitting and it fails.':'It still fits under 53 on a '+tap+' tap, but the same house on an 8 tap would be '+(36+add).toFixed(1)+'.')+' Home-run the modem if you can.';
+      else if(tx>=47) t='<b>High, and that’s normal here.</b> A '+tap+' tap takes a lot off on the way up too. Judge TX by the tap value, not by the number alone.';
+      else t='<b>Healthy.</b> The modem has room to spare. '+(tap<=11?'On a small tap, keep it that way: keep the in-home splitting to a minimum.':'');
+      $('up-take').innerHTML=t;
+    }
+    paint();
+  })();
+
+  /* ================= 12. Fittings: good or bad ================= */
+  (function(){
+    var box=$('dr-figs'); if(!box) return;
+    // [label, center-conductor end x, stray strand?, verdict class, text]
+    var F=[['Good',138,false,'st-g','<b>Good.</b> Braid folded back clean, center conductor straight and sticking out about ⅛ inch past the front. This one seats and seals.'],
+      ['Too long',158,false,'st-r','<b>Center conductor too long.</b> It can bend or push into the port and damage it. Trim it back to about ⅛ inch past the front.'],
+      ['Too short',124,false,'st-r','<b>Center conductor too short.</b> It doesn’t reach far enough into the port to make solid contact: intermittent signal, noise, roll-off. Cut it off and make a new one.'],
+      ['Stray braid',138,true,'st-r','<b>Stray braid strand.</b> One strand reaches toward the center conductor. It can short the signal or let noise in. Cut it off and make a new one.']];
+    function svg(x,stray){
+      return '<svg viewBox="0 0 170 70" aria-hidden="true">'+
+        '<rect x="4" y="24" width="60" height="22" rx="3" fill="#5b6472"/>'+
+        '<rect x="56" y="22" width="12" height="26" rx="2" fill="#b8a27a"/>'+
+        '<rect x="62" y="16" width="68" height="38" rx="4" fill="#c9ced6" stroke="#8a93a0"/>'+
+        '<rect x="100" y="12" width="26" height="46" rx="3" fill="#aeb5c0" stroke="#8a93a0"/>'+
+        '<line x1="20" y1="35" x2="'+x+'" y2="35" stroke="#d98a3a" stroke-width="3" stroke-linecap="round"/>'+
+        (stray?'<path d="M66 24 L110 30 L134 33" stroke="#b8a27a" stroke-width="1.6" fill="none"/>':'')+
+        '<line x1="130" y1="10" x2="130" y2="60" stroke="var(--mut)" stroke-dasharray="3 3" stroke-width="1"/></svg>'; }
+    F.forEach(function(f,k){ var d=document.createElement('button'); d.className='dr-fig'; d.innerHTML=svg(f[1],f[2])+'<small>'+String.fromCharCode(65+k)+'</small>';
+      d.addEventListener('click',function(){ box.querySelectorAll('.dr-fig').forEach(function(x){ x.classList.remove('on'); }); d.classList.add('on');
+        $('dr-fig-info').innerHTML='<p><span class="pill '+f[3]+'">'+f[0]+'</span></p><p>'+f[4]+'</p>'; }); box.appendChild(d); });
+    $('dr-fig-info').innerHTML='<p>Four fittings, side view. The dashed line is the front of the fitting. Tap one to see if it’s good.</p>';
+  })();
+
+  /* ================= Before you leave ================= */
+  (function(){
+    var list=$('bl-list'); if(!list) return;
+    var G=[['📶 Signal',[['PHT passes, and you saved it','On a trouble call, save the before and after.'],['TX makes sense for the tap value','High 40s on a 23 tap is fine; on an 8 tap, find the loss.'],['No warnings you can’t explain','A WAN Score or Flux warning gets looked at, not ignored.']]],
+      ['🔧 Drop',[['Every fitting made right and wrench-tight','Weather-sealed outside.'],['Every unused port terminated','On the tap, the ground block and every splitter.'],['Ground block bonded','Copper, 14 AWG or bigger, short and straight, 20 ft or less on a house.'],['Cable secured, drip loop, no kinks or crushed spots','']]],
+      ['🏠 Inside',[['Modem on the lowest-loss leg','First splitter, or the high leg of a 3-way.'],['Extra splitters and dead legs removed','']]],
+      ['🙋 Customer',[['Wired speed test done','Then check Wi-Fi in the rooms they actually use.'],['Every service tested with the customer','TV, internet and voice, whatever they have.'],['Work area cleaned up','']]]];
+    var KEY='rf-leave', st={}; try{ st=JSON.parse(localStorage.getItem(KEY)||'{}')||{}; }catch(e){ st={}; }
+    var total=0, html='';
+    G.forEach(function(g,gi){ html+='<div class="bl-grp"><h3>'+g[0]+'</h3>'; g[1].forEach(function(it,ii){ var id=gi+'-'+ii; total++;
+      html+='<label class="bl-item" data-id="'+id+'"><input type="checkbox"><span><b>'+it[0]+'</b>'+(it[1]?'<small>'+it[1]+'</small>':'')+'</span></label>'; }); html+='</div>'; });
+    list.innerHTML=html;
+    function paint(){ var n=0; list.querySelectorAll('.bl-item').forEach(function(l){ var on=!!st[l.getAttribute('data-id')]; l.querySelector('input').checked=on; l.classList.toggle('on',on); if(on) n++; });
+      $('bl-count').textContent=n+' of '+total; $('bl-prog').style.width=(n/total*100)+'%'; $('bl-done').style.display=n===total?'block':'none';
+      try{ localStorage.setItem(KEY,JSON.stringify(st)); }catch(e){} }
+    list.addEventListener('change',function(e){ var l=e.target.closest('.bl-item'); if(!l) return; st[l.getAttribute('data-id')]=e.target.checked; paint(); });
+    $('bl-reset').addEventListener('click',function(){ st={}; paint(); });
+    paint();
+  })();
+
+  /* ================= Cheat sheet print ================= */
+  (function(){ var b=$('cs-print'); if(b) b.addEventListener('click',function(){ window.print(); }); })();
+
+  /* ================= Quick checks per module ================= */
+  (function(){
+    // [question, options (first one is right), why]
+    var QC={
+      basics:[['Which way does the signal go from the headend?',['Out through the node, hardline and tap, down the drop to the house','Straight from the headend to each house on its own cable','From the house to the headend only'],'One shared plant fans out: headend → node → hardline → tap → drop → house.'],
+        ['What is the tap?',['The box on the hardline where your drop connects','The modem’s power supply','A splitter inside the house'],'The tap pulls a little signal off the hardline for each house.']],
+      talk:[['Which device does every modem on the node talk back to?',['The CMTS','The tap','The TV box'],'The CMTS runs the node: it hands out channels, times every modem, and listens to all of them.'],
+        ['One house has a bad fitting letting noise in. Who can it hurt?',['Every modem on the node','Only that house','Only the TVs in that house'],'The upstream is shared. Noise that gets in at one house lands on everyone’s upstream.']],
+      decibel:[['Tap port +10 dBmV, then a 4-way splitter (−7). What reaches each leg?',['+3 dBmV','+17 dBmV','+1.4 dBmV'],'In dB you just subtract: 10 − 7 = 3.'],
+        ['What does −10 dB mean in power?',['One tenth','Half','10 less watts'],'Every −10 dB is a tenth of the power. −3 dB is about half.']],
+      'rx-tx':[['Downstream starts at about what frequency on our mid-split plant?',['108 MHz','42 MHz','1 GHz'],'Upstream runs up to about 85 MHz, and downstream starts above it at 108.'],
+        ['On an FDX node, what is different?',['108–684 MHz carries both directions at the same time','There is no upstream','The downstream starts at 1 GHz'],'FDX shares 108–684 MHz in both directions, using echo cancellation at the node.']],
+      quality:[['Level +3 dBmV, MER 39 dB. How is this channel?',['Healthy: good level and clean','Too hot','Dirty'],'In the window and MER in the high 30s: strong and clean.'],
+        ['Turning the signal up with an amp fixes low MER.',['False: the amp turns up the noise too','True','Only on OFDM'],'Noise that’s already mixed in gets amplified along with the signal. Find where it’s getting in.']],
+      windows:[['An SC-QAM channel reads −12.0 dBmV. Pass or fail?',['Pass','Fail'],'The fail line is past ±12. Exactly −12.0 still passes.'],
+        ['TX reads 31 dBmV. What does that say?',['Fails low: the modem is barely talking, often too little loss or a hot plant','Perfect, lower is better','Nothing, TX doesn’t matter'],'TX fails under 33 as well as at 53 and up.']],
+      scan:[['Normal downstream tilt at the modem looks like…',['Lows a little higher than highs, a gentle slope','Perfectly flat','Highs much higher than lows'],'Cable loses more at high frequencies, so a normal scan slopes gently downhill.'],
+        ['A scan slopes uphill (highs hotter than lows) at the modem. What’s a likely cause?',['An equalizer or a short run right off a hot tap','A long run of RG6','A suck-out'],'Equalizers and plant tilt push the highs up. A short drop doesn’t take that tilt back out.']],
+      impairments:[['Levels fine, MER dives on 627 and 633 MHz only. What is it?',['Cell (LTE) ingress','Roll-off','Tilt'],'Those channels sit in the 600 MHz cell band. Something is letting outside signal in.'],
+        ['A regular up-and-down ripple across the band points to…',['A reflection: bad fitting, kink or open port','Normal tilt','A strong channel'],'Signal bouncing off a mismatch mixes with itself and ripples.']],
+      localize:[['Bad at the ground block, clean at the tap. Whose is it?',['Yours: it’s the drop','Plant: RTM it','The modem'],'Where it goes bad is the piece you just passed: the drop between the tap and the ground block.'],
+        ['Wi-Fi speed is slow, wired speed at the gateway is fast. What is it?',['Wi-Fi, not RF','The drop','The plant'],'A fast wired test proves the RF is delivering. Work the Wi-Fi.']],
+      pht:[['PHT says DSSNR. What failed?',['Downstream SNR/MER on one or more channels','Upstream levels','The modem is offline'],'DSSNR = downstream signal-to-noise too low.'],
+        ['Flux shows ICFR > 3.0 on a set-top box, but the gateway passes. Where do you look?',['That device’s leg: its fittings, cable and splitter port','The tap','The node'],'Flux reads each device’s own upstream path, so look at the leg feeding that device.']],
+      pixel:[['Which errors are a red flag at any count?',['Post-errors','Pre-errors'],'Pre-errors were fixed by error correction. Post-errors weren’t: the customer saw them.'],
+        ['153000000 Hz is…',['153 MHz','15.3 MHz','1,530 MHz'],'Drop six zeros to go from hertz to megahertz.']],
+      upstream:[['CM SNR low, Port SNR fine. Where’s the problem?',['This home','The node','The CMTS'],'The node’s upstream is clean overall, so this modem’s own path is the problem.'],
+        ['You connect the modem at the ground block and TX drops and the errors stop. What next?',['Put the house back one leg at a time to find the bad leg','RTM it','Replace the modem'],'Clean at the ground block means the problem is inside. The leg that brings it back is your culprit.']],
+      drop:[['How far past the front of the fitting should the center conductor stick out?',['About ⅛ inch','Flush or recessed','About an inch'],'About ⅛ inch makes solid contact without bending or damaging the port.'],
+        ['On a one-family house, how long can the ground wire be?',['20 ft or less','Any length','50 ft or less'],'The code caps it at 20 ft on one- and two-family homes. Follow your company’s spec if it’s stricter.']]};
+    function esc(s){ return String(s).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+    MODS.forEach(function(m){ var qs=QC[m.id]; if(!qs) return;
+      var card=document.createElement('div'); card.className='card qc'; card.innerHTML='<h3>⚡ Quick check</h3>';
+      qs.forEach(function(q){ var w=document.createElement('div'); w.className='qc-q';
+        var ord=q[1].map(function(_,i){ return i; }); for(var i=ord.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)), t=ord[i]; ord[i]=ord[j]; ord[j]=t; }
+        w.innerHTML='<p class="qc-t">'+esc(q[0])+'</p><div class="qc-o"></div><p class="qc-w"></p>';
+        var o=w.querySelector('.qc-o'), why=w.querySelector('.qc-w');
+        ord.forEach(function(k){ var b=document.createElement('button'); b.textContent=q[1][k];
+          b.addEventListener('click',function(){ if(w.classList.contains('ans')) return; w.classList.add('ans');
+            o.querySelectorAll('button').forEach(function(x,n){ if(ord[n]===0) x.classList.add('right'); }); if(k) b.classList.add('wrong');
+            why.innerHTML=(k?'<b>Not quite.</b> ':'<b>Right.</b> ')+esc(q[2]); why.style.display='block';
+            if(card.querySelectorAll('.qc-q.ans').length===qs.length && window.__rfDone) window.__rfDone(m.id); }); o.appendChild(b); });
+        card.appendChild(w); });
+      var sb=m.el.querySelector(':scope > .scriptbtn'); if(sb) m.el.insertBefore(card,sb); else m.el.appendChild(card); });
+  })();
+
+  /* ================= Progress tracking ================= */
+  (function(){
+    var KEY='rf-progress', P={done:{},last:''}; try{ var s=JSON.parse(localStorage.getItem(KEY)||'null'); if(s&&s.done) P=s; }catch(e){}
+    var nums=MODS.filter(function(m){ return m.num; });
+    function save(){ try{ localStorage.setItem(KEY,JSON.stringify(P)); }catch(e){} }
+    var cards=[].slice.call(mgridEl.children); MODS.forEach(function(m,i){ if(i&&cards[i-1]) cards[i-1].setAttribute('data-id',m.id); });
+    var box=document.createElement('div'); box.className='card rf-prog'; mgridEl.parentNode.insertBefore(box,mgridEl);
+    function paint(){
+      nav.querySelectorAll('a').forEach(function(a){ a.classList.toggle('done',!!P.done[a.getAttribute('data-id')]); });
+      cards.forEach(function(c){ c.classList.toggle('done',!!P.done[c.getAttribute('data-id')]); });
+      var n=nums.filter(function(m){ return P.done[m.id]; }).length, next=nums.filter(function(m){ return !P.done[m.id]; })[0];
+      var resume=P.last && !P.done[P.last] && nums.some(function(m){ return m.id===P.last; }) ? P.last : (next?next.id:'');
+      var rm=MODS.filter(function(m){ return m.id===resume; })[0];
+      box.innerHTML='<div class="rf-prog-top"><div class="fq-bar"><i style="width:'+(n/nums.length*100)+'%"></i></div><span class="fq-meta">'+n+' of '+nums.length+' modules done</span></div>'+
+        (rm&&n<nums.length?'<button class="rf-go">'+(n||P.last?'▶ Continue: ':'▶ Start: ')+(rm.num?'Module '+rm.num+' · ':'')+rm.title+'</button>':(n===nums.length?'<p style="margin:8px 0 0">All modules done. 🎉 <a href="#quiz" style="color:var(--dot)">Take the final quiz →</a></p>':''))+
+        (n?' <button class="rf-reset">↺ Reset progress</button>':'');
+      var g=box.querySelector('.rf-go'); if(g) g.addEventListener('click',function(){ location.hash=resume; });
+      var r=box.querySelector('.rf-reset'); if(r) r.addEventListener('click',function(){ P={done:{},last:''}; save(); paint(); });
+    }
+    window.__rfDone=function(id){ if(P.done[id]) return; P.done[id]=1; save(); paint(); };
+    var openedAt=0, cur='';
+    function onOpen(){ cur=(location.hash||'').replace('#','')||'start'; openedAt=Date.now(); if(nums.some(function(m){ return m.id===cur; })){ P.last=cur; save(); } paint(); }
+    window.addEventListener('hashchange',onOpen); onOpen();
+    if('IntersectionObserver' in window){
+      var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(!e.isIntersecting) return; var id=e.target.getAttribute('data-end');
+        if(id!==cur) return; var wait=Math.max(0,6000-(Date.now()-openedAt)); setTimeout(function(){ if(cur===id) window.__rfDone(id); },wait); }); });
+      nums.forEach(function(m){ var s=document.createElement('div'); s.className='rf-end'; s.setAttribute('data-end',m.id); m.el.appendChild(s); io.observe(s); });
+    }
+  })();
+
 })();
 </script>
 </body>
