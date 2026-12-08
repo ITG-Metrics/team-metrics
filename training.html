@@ -656,9 +656,10 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
     <h3>Two numbers on every tap</h3>
     <div class="two">
       <div class="box"><p><span class="k">Tap value</span> (23, 20, 17, 14, 11, 8) — how many dB the tap drops from the hardline to its house ports. A 23 tap gives the house the hardline level minus 23 dB.</p></div>
-      <div class="box"><p><span class="k">Through loss</span> — what the tap costs everyone <i>farther down</i> the street. High-value taps pass almost everything on; low-value taps take a bigger bite.</p></div>
+      <div class="box"><p><span class="k">Through loss</span> — what the tap costs everyone <i>farther down</i> the street. Taps with bigger numbers (23, 20) pass almost everything on; taps with smaller numbers (11, 8) take a bigger bite.</p></div>
     </div>
-    <p style="margin-top:12px">So why do values change along the street? Right after an amp the hardline is hot, so it takes a big tap value to bring a house down to a good level. Every span of hardline and every tap weakens it, so each tap after that needs a smaller value. On our maps that shows up as a run like <span class="k">23 → 20 → 17 → 14 → 11 → 8</span>, stepping down by 3 until the line ends. The goal: <span class="k">every house gets about the same level</span>, no matter where it sits.</p>
+    <div class="take bad" style="margin-top:12px"><b>Careful: a bigger number does not mean more signal.</b> The tap value is <span class="k">how much it takes away</span>. Hook the same hardline to a 23 tap and an 8 tap, and the 23 gives the house <i>15 dB less</i>. That's why the big numbers go where the hardline is strongest, right after an amp.</div>
+    <p style="margin-top:12px">So why do values change along the street? Right after an amp the hardline is hot, so the tap there needs a big number (more dB taken off) to bring the house down to a good level. Every span of hardline and every tap weakens it, so each tap after that needs a smaller number (less taken off). On our maps that shows up as a run like <span class="k">23 → 20 → 17 → 14 → 11 → 8</span>, stepping down by 3 until the line ends. The goal: <span class="k">every house gets about the same level</span>, no matter where it sits.</p>
   </div>
 
   <div class="card">
@@ -724,7 +725,7 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
   </div>
   <div class="take">Read the value, read the port, compare it with what that spot on the street should give. <span class="k">Normal for its spot = the plant is fine, look at the drop. Wrong for its spot = prove it and RTM.</span></div>
   <button class="scriptbtn" data-script="s-tap" style="margin-top:14px">🎙 Voiceover script</button>
-  <div class="script" id="s-tap"><span class="lbl">Module 5 · ~1:00</span><p>The tap is where the plant hands the signal to your drop. The number on it — 23, 20, 17, 14, 11 or 8 — is how many dB it takes off the hardline for the house. Right after an amp the hardline is hot, so the first tap needs a big value. Every span and every tap weakens the line, so each tap after it needs a smaller one, stepping down by three until the line ends. The goal is for every house to get about the same level. Amps also send the signal out tilted uphill, and the hardline flattens it out down the street — so a tap near the amp reads uphill, and one near the end reads flatter. Upstream works in reverse: a modem on a 23 tap has to transmit louder than one on an 8. Put it together and one tap tells you a lot. If the port reads what that spot on the street should give, the plant is fine — look at your drop. If every port is low or tilted wrong for its spot, the problem is upstream of the tap — prove it and R-T-M.</p></div>
+  <div class="script" id="s-tap"><span class="lbl">Module 5 · ~1:00</span><p>The tap is where the plant hands the signal to your drop. The number on it — 23, 20, 17, 14, 11 or 8 — is how many dB it takes off the hardline for the house. Right after an amp the hardline is hot, so the first tap needs a big number — and remember, a bigger number takes more off, it doesn’t give more signal. Every span and every tap weakens the line, so each tap after it needs a smaller number, so it takes less off, stepping down by three until the line ends. The goal is for every house to get about the same level. Amps also send the signal out tilted uphill, and the hardline flattens it out down the street — so a tap near the amp reads uphill, and one near the end reads flatter. Upstream works in reverse: a modem on a 23 tap has to transmit louder than one on an 8. Put it together and one tap tells you a lot. If the port reads what that spot on the street should give, the plant is fine — look at your drop. If every port is low or tilted wrong for its spot, the problem is upstream of the tap — prove it and R-T-M.</p></div>
 </section>
 
 <!-- ===================== 5. SCAN / TILT ===================== -->
@@ -1736,7 +1737,7 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
         '<div class="stat"><small>Port at ~1 GHz</small><b>'+fmt1(t.pH)+' dBmV</b></div>'+
         '<div class="stat"><small>Port at 108 MHz</small><b>'+fmt1(t.pL)+' dBmV</b></div>'+
         '<div class="stat"><small>Port tilt</small><b>'+fmt1(t.pH-t.pL)+' dB</b><small>'+(t.pH-t.pL>8?'clearly uphill':'flatter')+'</small></div>'+
-        '<div class="stat"><small>Typical modem TX here</small><b>~'+t.tx+' dBmV</b><small>higher tap value = louder</small></div>';
+        '<div class="stat"><small>Typical modem TX here</small><b>~'+t.tx+' dBmV</b><small>bigger tap number = modem talks louder</small></div>';
       var data=FREQS.map(function(f){ var u=(Math.sqrt(f)-Math.sqrt(108))/(Math.sqrt(1002)-Math.sqrt(108)); return {f:f,level:t.pL+(t.pH-t.pL)*u,mer:null}; });
       draw($('tp-scan'),data,{dots:false,range:[-5,30]});
       var tk=$('tp-take'), ok=Math.abs(t.pH-21.5)<2.5;
@@ -1784,7 +1785,7 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
       var ps=add('path',{d:'M430 150 l14 0 l-14 18 l14 0 Z',fill:RED}); hit.push([ps,'Power supply','Feeds AC power down the coax to the node and amps. It has nothing to do with the signal level at your tap.']);
       // amps (triangles) pointing away from node
       function amp(x,y,dir,lab){ var g=add('g',{}); var d=dir==='down'?'M'+(x-14)+' '+(y-14)+' L'+x+' '+(y+16)+' L'+(x+14)+' '+(y-14)+' Z':dir>0?'M'+(x-14)+' '+(y-14)+' L'+(x+16)+' '+y+' L'+(x-14)+' '+(y+14)+' Z':'M'+(x+14)+' '+(y-14)+' L'+(x-16)+' '+y+' L'+(x+14)+' '+(y+14)+' Z';
-        g.appendChild(el('path',{d:d,fill:'rgba(47,111,214,.15)',stroke:B,'stroke-width':2})); hit.push([g,'Amplifier'+(lab?' ('+lab+')':''),'The blue triangle points the way the signal travels. Right after it the line is hot — that’s where the highest tap values (23, 20) go.']); }
+        g.appendChild(el('path',{d:d,fill:'rgba(47,111,214,.15)',stroke:B,'stroke-width':2})); hit.push([g,'Amplifier'+(lab?' ('+lab+')':''),'The blue triangle points the way the signal travels. Right after it the line is hot — that’s where the biggest tap numbers (23, 20) go, because they take the most off.']); }
       amp(470,205,1,'line extender'); amp(300,205,-1,'line extender'); amp(388,300,'down','bridger');
       // taps
       function tap(x,y,v,shape,note){ var g=add('g',{}); var s=13;
@@ -1793,11 +1794,11 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
         else { var pts=[]; for(var k=0;k<6;k++){ var a=Math.PI/3*k; pts.push((x+s*1.1*Math.cos(a))+','+(y+s*1.1*Math.sin(a))); } g.appendChild(el('polygon',{points:pts.join(' '),fill:'#fff',stroke:P,'stroke-width':1.6})); }
         g.appendChild(txt(x,y+4.5,String(v),'middle',P,12.5)); var ports={c:'2-port',s:'4-port',h:'8-port'}[shape];
         hit.push([g,'Tap '+v+' ('+ports+')','Tap value '+v+' — the port gets the hardline level minus '+v+' dB. '+note]); }
-      tap(520,228,23,'s','First tap after the amp, so it has the highest value.'); tap(585,228,20,'s','One step down: the line has lost about 3 dB since the 23.'); tap(645,228,17,'h','8 ports because it feeds more homes here.'); tap(700,228,14,'c','Getting toward the end of the run.');
+      tap(520,228,23,'s','First tap after the amp, where the line is hottest, so it has the biggest number (takes the most off).'); tap(585,228,20,'s','One step down: the line has lost about 3 dB since the 23.'); tap(645,228,17,'h','8 ports because it feeds more homes here.'); tap(700,228,14,'c','Getting toward the end of the run.');
       tap(250,228,23,'s','First tap on the amp going west.'); tap(175,228,20,'c','Values step down by 3 as you move away from the amp.'); tap(110,228,17,'s','');
       tap(420,330,23,'s','First tap after the amp heading south.'); tap(420,380,20,'h','');
       // terminators ~
-      function term(x,y){ var g=add('g',{}); g.appendChild(el('path',{d:'M'+(x-9)+' '+y+' q4.5 -7 9 0 t9 0',fill:'none',stroke:P,'stroke-width':2})); hit.push([g,'Line terminator','The ~ marks the end of a run. The taps just before it are the lowest values (11, 8) and have the least headroom.']); }
+      function term(x,y){ var g=add('g',{}); g.appendChild(el('path',{d:'M'+(x-9)+' '+y+' q4.5 -7 9 0 t9 0',fill:'none',stroke:P,'stroke-width':2})); hit.push([g,'Line terminator','The ~ marks the end of a run. The taps just before it have the smallest numbers (11, 8), because the line is weakest there and they can only take a little off.']); }
       term(735,205); term(52,205);
       // directional coupler
       var dc=add('g',{}); dc.appendChild(el('circle',{cx:388,cy:250,r:10,fill:'#fff',stroke:P,'stroke-width':1.6})); dc.appendChild(el('path',{d:'M388 240 A10 10 0 0 1 388 260 Z',fill:P}));
@@ -1996,8 +1997,8 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
       {t:"POE filter",a:"point-of-entry filter, MoCA filter",c:"plant",m:"pht",d:"A filter at the ground block that keeps the home's MoCA network inside the house. The PHT flags \u201cPossible missing POE filter\u201d under MoCA.",tip:""},
       {t:"MoCA",a:"",c:"plant",m:"pht",d:"Networking over the home's coax between the gateway and boxes, on frequencies above our signals.",tip:""},
       {t:"WAN Score",a:"Wan Score",c:"field",m:"pht",d:"A 0\u2013100 health score for the gateway's connection over the past week, shown with the current score, the 7-day minimum and a color status. Higher and steadier is healthier.",tip:"Even with every RF section passing, a warning here means on-and-off trouble \u2014 check fittings and the drop before you leave."},
-      {t:"Tap value",a:"tap",c:"plant",m:"tap",d:"How many dB a tap drops from the hardline to its house ports \u2014 23, 20, 17, 14, 11 or 8 on our plant. High values sit near an amp; values step down toward the end of the line.",tip:"Know the value before you judge the reading."},
-      {t:"Through loss",a:"insertion loss",c:"plant",m:"tap",d:"What a tap costs the signal passing through it to the rest of the street. Low-value taps take a bigger bite.",tip:""},
+      {t:"Tap value",a:"tap",c:"plant",m:"tap",d:"How many dB a tap drops from the hardline to its house ports \u2014 23, 20, 17, 14, 11 or 8 on our plant. A bigger number means more is taken off, not more signal. Big numbers (23, 20) sit near an amp, where the line is strongest; numbers step down toward the end of the line.",tip:"Know the value before you judge the reading."},
+      {t:"Through loss",a:"insertion loss",c:"plant",m:"tap",d:"What a tap costs the signal passing through it to the rest of the street. Taps with smaller numbers (11, 8) take a bigger bite.",tip:""},
       {t:"Hardline",a:"feeder, trunk",c:"plant",m:"tap",d:"The thick plant cable running down the street that amps drive and taps hang on.",tip:""},
       {t:"End of line",a:"EOL, terminating tap",c:"plant",m:"tap",d:"The last tap on a run, usually an 11 or 8. Lowest hardline level, least headroom.",tip:""},
       {t:"T3 timeout",a:"T3",c:"modem",m:"windows",d:"The modem asked the CMTS for ranging and got no answer. Usually an upstream problem — noise, ingress or TX maxed out.",tip:""},
