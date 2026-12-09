@@ -60,7 +60,7 @@ button.on{background:color-mix(in srgb,var(--acc) 16%,var(--panel2));border-colo
 <style id="themes">
 /* per-module hue (decorative only; pass/fail colours unchanged) */
 #m-start{--hue:#37e29a} #m-basics{--hue:#3fb0c0} #m-talk{--hue:#7aa2ff} #m-decibel{--hue:#f0b000} #m-rx-tx{--hue:#ff8a4c}
-#m-quality{--hue:#c58cff} #m-tap{--hue:#e07ad0} #m-quiz{--hue:#37e29a} #m-pixel{--hue:#ff6b8b} #m-windows{--hue:#37e29a} #m-scan{--hue:#3fb0c0} #m-impairments{--hue:#ff6b8b} #m-localize{--hue:#f0b000} #m-pht{--hue:#7aa2ff} #m-glossary{--hue:#9fb0c3} #m-upstream{--hue:#ffa94d} #m-drop{--hue:#4fd1a5} #m-leave{--hue:#37e29a} #m-cheat{--hue:#9fb0c3}
+#m-quality{--hue:#c58cff} #m-tap{--hue:#e07ad0} #m-quiz{--hue:#37e29a} #m-pixel{--hue:#ff6b8b} #m-windows{--hue:#37e29a} #m-scan{--hue:#3fb0c0} #m-impairments{--hue:#ff6b8b} #m-localize{--hue:#f0b000} #m-pht{--hue:#7aa2ff} #m-glossary{--hue:#9fb0c3} #m-upstream{--hue:#ffa94d} #m-fdx{--hue:#a78bfa} #m-drop{--hue:#4fd1a5} #m-leave{--hue:#37e29a} #m-cheat{--hue:#9fb0c3}
 
 .mprog,.mprog-l{display:none}
 /* ===== A · COLOR-CODED ===== */
@@ -137,7 +137,7 @@ html[data-mode="light"] body{background:var(--bg)}
 html[data-mode="light"] #m-start{--hue:#10a86a} html[data-mode="light"] #m-basics{--hue:#138ea0} html[data-mode="light"] #m-talk{--hue:#3f6be0}
 html[data-mode="light"] #m-decibel{--hue:#d49400} html[data-mode="light"] #m-rx-tx{--hue:#e5672a} html[data-mode="light"] #m-quality{--hue:#9a5ae6} html[data-mode="light"] #m-tap{--hue:#b8449f} html[data-mode="light"] #m-quiz{--hue:#10a86a} html[data-mode="light"] #m-pixel{--hue:#e0446a}
 html[data-mode="light"] #m-windows{--hue:#10a86a} html[data-mode="light"] #m-scan{--hue:#138ea0} html[data-mode="light"] #m-impairments{--hue:#e0446a}
-html[data-mode="light"] #m-localize{--hue:#d49400} html[data-mode="light"] #m-pht{--hue:#3f6be0} html[data-mode="light"] #m-glossary{--hue:#6b7a90} html[data-mode="light"] #m-upstream{--hue:#d9731f} html[data-mode="light"] #m-drop{--hue:#14946a} html[data-mode="light"] #m-leave{--hue:#10a86a} html[data-mode="light"] #m-cheat{--hue:#6b7a90}
+html[data-mode="light"] #m-localize{--hue:#d49400} html[data-mode="light"] #m-pht{--hue:#3f6be0} html[data-mode="light"] #m-glossary{--hue:#6b7a90} html[data-mode="light"] #m-upstream{--hue:#d9731f} html[data-mode="light"] #m-fdx{--hue:#7c3aed} html[data-mode="light"] #m-drop{--hue:#14946a} html[data-mode="light"] #m-leave{--hue:#10a86a} html[data-mode="light"] #m-cheat{--hue:#6b7a90}
 html[data-mode="light"] .card{box-shadow:0 1px 2px rgba(20,30,50,.06),0 6px 18px rgba(20,30,50,.06)}
 html[data-mode="light"] .mhead{box-shadow:0 8px 24px rgba(20,30,50,.08)}
 html[data-mode="light"] .mhead::after{opacity:.2}
@@ -239,9 +239,9 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
     .mcard .d{display:block;font-size:13.5px;color:var(--mut);line-height:1.45}
   </style>
   <div class="hero mhead">
-    <span class="tag">Cable &amp; DOCSIS basics · 12 modules</span>
+    <span class="tag">Cable &amp; DOCSIS basics · 13 modules</span>
     <h1>See the problem before you leave the house.</h1>
-    <p style="font-size:clamp(16px,2.4vw,18px);max-width:64ch">Twelve short, hands-on modules that take you from “I read RX and TX” to “I can look at a scan and tell you where the problem is.” Everything here moves — drag it, flip it, tap it.</p>
+    <p style="font-size:clamp(16px,2.4vw,18px);max-width:64ch">Thirteen short, hands-on modules that take you from “I read RX and TX” to “I can look at a scan and tell you where the problem is.” Everything here moves — drag it, flip it, tap it.</p>
   </div>
   <div class="card">
     <h3>Why this matters</h3>
@@ -1324,6 +1324,115 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
   <div class="take">Good fittings, gentle bends, every port terminated, a solid ground, and the modem on the best leg. <span class="k">Do it right once and the job doesn't come back.</span></div>
   <button class="scriptbtn" data-script="s-drop" style="margin-top:14px">🎙 Voiceover script</button>
   <div class="script" id="s-drop"><span class="lbl">Module 12 · ~1:00</span><p>Almost every fix in this course ends with: re-make the fitting. Here's how to do it right. Cut the cable square, strip it with the right tool, fold the braid back with no stray strands, and check the center conductor: clean, straight, and flush to about an eighth of an inch past the fitting. Compress it fully and tighten it with a wrench, not your fingers. Outside, use weather-sealed fittings. Handle the cable gently: no kinks, no crushed spots, a drip loop at the entry, and terminate every port you're not using. Ground it: the ground block goes near the entry, with copper wire at least 14 gauge, as short and straight as you can, and never more than 20 feet on a house. Then lay out the house: the modem goes on the first splitter, not the end of a chain, and take out anything the customer doesn't use. Do it right once, and the job doesn't come back.</p></div>
+</section>
+
+<!-- ===================== FDX ===================== -->
+<section class="mod" id="m-fdx" data-title="FDX nodes">
+  <style>
+    .fx-pipe{display:block;width:100%;max-width:720px;height:auto}
+    .fx-pipe .ar{animation:fxr 2.4s linear infinite} .fx-pipe .al{animation:fxl 2.4s linear infinite}
+    @keyframes fxr{from{transform:translateX(-90px)}to{transform:translateX(90px)}} @keyframes fxl{from{transform:translateX(90px)}to{transform:translateX(-90px)}}
+    @media (prefers-reduced-motion:reduce){.fx-pipe .ar,.fx-pipe .al{animation:none}}
+    #fx-spec,#fx-scan{display:block;width:100%;max-width:760px;height:auto;border-radius:10px;background:var(--panel2);border:1px solid var(--line);margin-top:8px}
+    #fx-spec text,#fx-scan text,.fx-pipe text{font:12px -apple-system,Segoe UI,Roboto,sans-serif;fill:var(--mut)} #fx-spec .lb,#fx-scan .lb,.fx-pipe .lb{fill:var(--ink);font-weight:700}
+    .fx-tbl{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px} .fx-tbl th,.fx-tbl td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:center;font-variant-numeric:tabular-nums}
+    .fx-tbl th:first-child,.fx-tbl td:first-child{text-align:left;color:var(--ink);font-weight:600} .fx-tbl thead th{color:var(--mut);font-size:12.5px}
+    .fx-tbl td.bad{background:color-mix(in srgb,var(--bad) 18%,transparent);color:var(--ink);font-weight:700;border-radius:4px}
+    .fx-tbl tr.key td:first-child::after{content:" ★";color:var(--warn)}
+    .fx-led{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:14px;align-items:center}
+    .fx-led i{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-2px;margin-right:8px}
+    .fx-led .bl{animation:fxb 1s steps(2) infinite} .fx-led .fast{animation:fxb .35s steps(2) infinite} @keyframes fxb{50%{opacity:.15}}
+    .fx-led .alt{animation:fxalt 1.2s steps(2) infinite} @keyframes fxalt{0%{background:#f0b000}50%{background:#2fbf71}}
+  </style>
+  <div class="mhead"><span class="tag">Module 13 · DOCSIS 4.0</span><h2>FDX nodes</h2>
+  <p>FDX (Full Duplex) is how Comcast runs DOCSIS 4.0. Same coax, same 1 GHz plant, but a big chunk of the band now carries <span class="k">upstream and downstream at the same time</span>. Here's what changes for you.</p></div>
+
+  <div class="card">
+    <h3>Two directions, one set of frequencies</h3>
+    <p>On a normal mid-split node, every frequency has one job: up <i>or</i> down. FDX uses <b>overlapping channels</b>: the same frequencies carry data both ways at once, and the node uses <b>echo cancellation</b> to pull its own downstream back out of what it hears, so it can still make out the modems talking up.</p>
+    <svg class="fx-pipe" viewBox="0 0 640 150" aria-hidden="true">
+      <rect x="40" y="40" width="560" height="70" rx="35" fill="color-mix(in srgb,#a855f7 10%,transparent)" stroke="var(--ink)" stroke-width="1.5"/>
+      <ellipse cx="75" cy="75" rx="14" ry="35" fill="none" stroke="var(--ink)" stroke-width="1.5"/>
+      <clipPath id="fx-clip"><rect x="62" y="42" width="530" height="66"/></clipPath>
+      <g clip-path="url(#fx-clip)">
+        <g class="ar"><path d="M120 62 h60 m-10 -8 l10 8 l-10 8 M300 62 h60 m-10 -8 l10 8 l-10 8 M480 62 h60 m-10 -8 l10 8 l-10 8" stroke="#3b82f6" stroke-width="4" fill="none"/></g>
+        <g class="al"><path d="M200 90 h60 m-50 -8 l-10 8 l10 8 M380 90 h60 m-50 -8 l-10 8 l10 8 M560 90 h60 m-50 -8 l-10 8 l10 8 M20 90 h60 m-50 -8 l-10 8 l10 8" stroke="#ef4444" stroke-width="4" fill="none"/></g>
+      </g>
+      <text x="40" y="24" class="lb">Node</text><text x="600" y="24" text-anchor="end" class="lb">Home</text>
+      <text x="320" y="134" text-anchor="middle"><tspan style="fill:#3b82f6;font-weight:700">→ downstream</tspan>  and  <tspan style="fill:#ef4444;font-weight:700">← upstream</tspan>  on the same frequencies</text>
+    </svg>
+    <div class="collist plain">
+      <div><b>Why it matters</b> — far more upstream speed without giving up downstream, on the coax that's already in the ground.</div>
+      <div><b>What it needs</b> — a node on the digital (DAA) architecture: digital optics and a digital core. Not every node can be FDX.</div>
+      <div><b>Every modem starts on 3.1</b> — even on an FDX node, a modem registers on DOCSIS 3.1 first, then moves onto 4.0 if it can.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>How the band is changing</h3>
+    <p>FDX is rolled out in phases, so the shared band grows over time. Step through it:</p>
+    <div class="seg" id="fx-steps"></div>
+    <svg id="fx-spec" role="img" aria-label="Spectrum plan"></svg>
+    <p id="fx-step-txt" style="margin-top:10px"></p>
+    <p style="font-size:12px;margin:6px 0 0">Simplified from the FDX training: block edges are rounded and the exact plan can differ by market. The PHT's upstream table shows what the node you're on is actually doing.</p>
+  </div>
+
+  <div class="card">
+    <h3>How to tell you're on an FDX node</h3>
+    <div class="collist plain">
+      <div><b>The account</b> — in the account's <b>Plant Information</b>, <b>Node State</b> reads <b>FDX</b> when the node is FDX-enabled.</div>
+      <div><b>The PHT</b> — a <b>D4.0 OFDMA Upstream</b> section shows up, with upstream blocks above 108 MHz (for example 109–204, 204–300 and 301–396 MHz).</div>
+      <div><b>The gateway</b> — the customer needs a DOCSIS 4.0 gateway like the <b>XB10</b> to use it.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>The XB10</h3>
+    <div class="two">
+      <div class="box"><p><b>DOCSIS 4.0 gateway</b>, built for FDX. It can also run mid-split (5–85 MHz), high-split (up to 204 MHz) and ultra-high-split (up to 396 MHz) upstream, and tunes up to 1.8 GHz.</p>
+        <p style="margin-top:8px"><b>Wi-Fi 7</b>, three bands (2.4, 5 and 6 GHz). Two 10 Gbps Ethernet ports and two 1 Gbps ports, plus one phone jack.</p>
+        <p style="margin-top:8px;font-size:13px">On plans over 1 Gbps, run the wired speed test from a <b>10 Gbps</b> port. A 1 Gbps port caps the result.</p></div>
+      <div class="box"><p style="margin-bottom:8px"><b>What the light means</b></p><div class="fx-led" id="fx-led"></div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Reading the D4.0 OFDMA Upstream table</h3>
+    <p>Each column is one upstream block. Pick a sample and see what fails:</p>
+    <div class="seg" id="fx-samp"></div>
+    <div style="overflow-x:auto"><table class="fx-tbl" id="fx-tbl"></table></div>
+    <p id="fx-tbl-read" style="margin-top:10px;color:var(--ink)"></p>
+    <div class="collist plain" style="margin-top:12px">
+      <div><b>Actual Tx Power ★</b> — what the modem is really sending. Must be <b>25–54 dBmV</b>. That's a different window from the SC-QAM upstream carriers.</div>
+      <div><b>Tx Power</b> — what the modem is expected to send. Compare it with Actual: they should match.</div>
+      <div><b>ICFR ★</b> — reflections on the path. Must be <b>under 3 dB</b>. High on one block points to a fitting, splitter or cable problem.</div>
+      <div><b>Ranging Status ★</b> — must be <b>4.0</b>, meaning the modem is ranged and talking on that block.</div>
+      <div><b>Reg State</b> — 4.0 means the block is registered and carrying data.</div>
+      <div><b>T3 / T4</b> — missed replies and missed check-ins. Counts climbing between tests point to upstream trouble.</div>
+    </div>
+    <p style="font-size:12px;margin:8px 0 0">Sample numbers are made up for practice. ★ = rows with a hard limit.</p>
+  </div>
+
+  <div class="card">
+    <h3>Set up the XM2 for FDX</h3>
+    <div class="dr-steps">
+      <div><b>Keep the meter on the latest firmware.</b></div>
+      <div><b>Diplexer → 204 MHz</b> so the ingress scan reaches the first FDX upstream block.</div>
+      <div><b>Max Frequency → 1.2 GHz</b> so the spectrum view shows the full band.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>What an FDX scan looks like</h3>
+    <div class="seg" id="fx-scn"></div>
+    <svg id="fx-scan" role="img" aria-label="Example FDX scan"></svg>
+    <p id="fx-scan-txt" style="margin-top:10px"></p>
+    <p style="font-size:12px;margin:4px 0 0">Drawn to show the pattern, not copied from a real scan. Blue bars = channel levels, purple line = MER, dashed orange = the 33 dB MER limit.</p>
+  </div>
+
+  <div class="take">FDX shares the band both ways. Check that the node is FDX, read the <span class="k">D4.0 OFDMA table (TX 25–54, ICFR under 3, Ranging 4.0)</span>, and keep MER above 33 across the whole scan.</div>
+  <button class="scriptbtn" data-script="s-fdx" style="margin-top:14px">🎙 Voiceover script</button>
+  <div class="script" id="s-fdx"><span class="lbl">Module 13 · ~1:00</span><p>FDX is how Comcast does DOCSIS 4.0. On a normal node, each frequency carries data one way. On FDX, a big part of the band carries upstream and downstream at the same time, and the node uses echo cancellation to tell them apart. That means much faster uploads on the same coax. To know you're on one, check the account's Plant Information: Node State says FDX. The PHT will show a D4.0 OFDMA Upstream table. Read three rows: Actual Tx Power has to be between 25 and 54. I-C-F-R has to be under 3. Ranging Status has to be 4.0. On the meter, set the diplexer to 204 and the max frequency to 1.2 gigahertz. On the scan, the shared band reads lower than the downstream above it, and that's normal. What isn't normal is MER dropping under 33 anywhere across the band.</p></div>
 </section>
 
 <!-- ===================== BEFORE YOU LEAVE ===================== -->
@@ -2445,6 +2554,9 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
       ['drop','Building a clean drop','On a one-family house, what is the longest the ground wire can be under the NEC?',['20 ft','50 ft','There’s no limit'],0,'The code caps it at 20 ft on one- and two-family homes, with 14 AWG copper or bigger. Follow the company spec if it’s stricter.'],
       ['drop','Scenario','The modem is at the end of a 4-way feeding a 2-way, and one 4-way port is open. What do you do?',['Move the modem to the first splitter, terminate the open port, remove what isn’t used','Add a drop amp','Leave it, the PHT passed'],0,'The modem pays for every splitter before it, and an open port lets noise in. Put it on the lowest-loss leg and clean up the rest.'],
       ['localize','It’s not always RF','The customer says the internet is slow. A wired speed test at the gateway is fast, but Wi-Fi in the back bedroom is slow. What is it?',['Wi-Fi: placement, walls, interference or the device','The drop','The plant'],0,'A fast wired test proves the RF is delivering the speed. The problem is getting it through the air.'],
+      ['fdx','FDX nodes','On an FDX node’s PHT, the D4.0 OFDMA Upstream table shows ICFR 4.2 on the 301–396 block. What does it mean?',['Fails: ICFR must be under 3 dB; look for a reflection in the path','Passes: ICFR only matters on SC-QAM','The node is not FDX'],0,'ICFR over 3 dB means something is reflecting: a bad fitting, an open port, a damaged cable or a bad splitter.'],
+      ['fdx','FDX nodes','How can you confirm a customer is on an FDX node?',['Node State reads FDX in the account’s Plant Information','The TX is over 50','The modem has a white light'],0,'Plant Information shows Node State FDX on FDX-enabled nodes. The PHT will also show a D4.0 OFDMA Upstream table.'],
+      ['fdx','FDX nodes','On an FDX spectrum scan, the band from about 111 to 396 MHz reads much lower than the downstream above it. What is it?',['Normal: that’s the shared FDX band','A suck-out','Roll-off'],0,'The shared FDX band looks different on the spectrum view. Judge it by MER and the PHT, not by its level next to the downstream.'],
       ['tap','Scenario','You’re on a 14 tap. Your port reads 10 dB below the ports of the taps on both sides of it. The other ports on your tap read the same low level.',['The tap itself: document it and RTM for a tap replacement','Your drop','Your modem'],0,'The taps before and after yours read normal, so the hardline is healthy. But every port on this tap is low, so the problem is the tap itself.']
     ];
     var SCN={tilt:SIG.tilt,fault:SIG.fault,suck:SIG.suck,ingress:SIG.ingress,ripple:SIG.ripple};
@@ -2697,9 +2809,13 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
       {t:"Daisy chain",a:"cascaded splitters",c:"plant",m:"drop",d:"Splitters fed one after another, so the last outlet pays for every splitter before it.",tip:"Never leave the modem at the end of a chain."},
       {t:"Ground wire",a:"bonding conductor, grounding conductor",c:"plant",m:"drop",d:"The copper wire from the ground block to the building's grounding system. It carries a lightning or power surge on the cable to ground.",tip:"NEC minimum: 14 AWG copper, as short and straight as practical, 20 ft or less on a one- or two-family home."},
       {t:"Drip loop",a:"",c:"plant",m:"drop",d:"A dip in the cable just before it enters the house, so rain runs off the bottom instead of following the cable inside.",tip:""},
-      {t:"FDX",a:"Full Duplex DOCSIS",c:"spectrum",m:"rx-tx",d:"A DOCSIS 4.0 setup where 108–684 MHz carries upstream and downstream at the same time, kept apart by echo cancellation at the node.",tip:"On FDX the upstream can run as high as 684 MHz, so damage in that range hurts both directions."},
+      {t:"FDX",a:"Full Duplex DOCSIS",c:"spectrum",m:"fdx",d:"A DOCSIS 4.0 setup where 108–684 MHz carries upstream and downstream at the same time, kept apart by echo cancellation at the node.",tip:"On FDX the upstream can run as high as 684 MHz, so damage in that range hurts both directions."},
       {t:"Mid-split",a:"85 MHz split",c:"spectrum",m:"rx-tx",d:"Plant where the upstream runs 5–85 MHz and the downstream starts at 108 MHz.",tip:""},
       {t:"Home-run test",a:"test at the ground block",c:"field",m:"upstream",d:"Connecting the modem at the ground block (or the tap) with a known-good jumper to take the house wiring out of the picture.",tip:"Clean there? The problem is inside: add the house back one leg at a time."},
+      {t:"Echo cancellation",a:"",c:"spectrum",m:"fdx",d:"How an FDX node hears the modems talking up on the same frequencies it's sending downstream on: it subtracts its own signal from what comes back.",tip:""},
+      {t:"XB10",a:"DOCSIS 4.0 gateway",c:"modem",m:"fdx",d:"Comcast's DOCSIS 4.0 gateway, built for FDX. Also runs mid-, high- and ultra-high-split upstream, tunes up to 1.8 GHz, Wi-Fi 7, two 10 Gbps ports.",tip:"Solid white light = online and working."},
+      {t:"Actual Tx Power",a:"Act Tx, actual transmit power",c:"modem",m:"fdx",d:"What the modem is really transmitting on an upstream block, next to Tx Power (what it's expected to send). On the D4.0 OFDMA table it must be 25–54 dBmV.",tip:""},
+      {t:"Ranging Status",a:"ranging",c:"modem",m:"fdx",d:"Whether the modem has finished lining up its timing and power with the CMTS on that upstream block. 4.0 means done; anything else, it isn't using that block.",tip:""},
       {t:"RTM",a:"maintenance referral",c:"field",m:"localize",d:"Sends a problem to the maintenance (plant) team instead of fixing it on the drop.",tip:"Open one with proof: the fault shows up right at the tap port, even with new fittings and a known-good jumper."}
     ];
     G.sort(function(x,y){ return x.t.toLowerCase()<y.t.toLowerCase()?-1:1; });
@@ -2765,9 +2881,10 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
     pixel:'Find the carrier a pixelating channel rides on, then test it at the tap.',
     upstream:'TX vs the tap value, one home or the whole node, and the home-run test.',
     drop:'Fittings, cable handling, grounding and in-home layout — so the job doesn\'t come back.',
+    fdx:'DOCSIS 4.0: shared up/down band, the XB10, and the D4.0 OFDMA upstream table.',
     leave:'The two-minute checklist to tick off before you close every job.',
     cheat:'Every limit and number on one printable page.',
-    quiz:'35 questions and field scenarios from every module, with your score.',
+    quiz:'38 questions and field scenarios from every module, with your score.',
     glossary:'Plain-English definitions for 60+ terms — search it or quiz yourself.'};
   var ICON={basics:'🧭 ',talk:'🔁 ',leave:'✅ ',quiz:'🏁 ',cheat:'📋 ',glossary:'📖 '}, KICK={basics:'BEFORE YOU START',talk:'BEFORE YOU START · PART 2',leave:'EVERY JOB',quiz:'CHECK YOURSELF',cheat:'REFERENCE',glossary:'REFERENCE'}, cnt=0;
   MODS.forEach(function(m){ m.num = (['start','basics','talk','leave','quiz','cheat','glossary'].indexOf(m.id)<0) ? ++cnt : 0; });
@@ -2827,7 +2944,7 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
     var pref='pc'; try{ pref=localStorage.getItem('rf-layout')||'pc'; }catch(e){}
     if(pref!=='phone') document.body.classList.add('pcok');
     MODS.forEach(function(m){ var kids=[].slice.call(m.el.children).filter(function(c){ return c.tagName!=='STYLE'&&c.tagName!=='SCRIPT'; });
-      function narrow(c){ return c.classList.contains('card') && !c.querySelector('svg,.svgwrap,.glist,.gtools,#lg-grid,.chain,.ptree,.tabwrap,#bp-words,.px-wrap,#up-taps,.up-grid,.dr-figs,.dr-lay,.dr-steps,.cs-grid,#bl-list') ; }
+      function narrow(c){ return c.classList.contains('card') && !c.querySelector('svg,.svgwrap,.glist,.gtools,#lg-grid,.chain,.ptree,.tabwrap,#bp-words,.px-wrap,#up-taps,.up-grid,.dr-figs,.dr-lay,.dr-steps,.cs-grid,#bl-list,#fx-tbl,#fx-led,.fx-pipe') ; }
       for(var i=0;i<kids.length-1;i++){ if(narrow(kids[i])&&narrow(kids[i+1])){ kids[i].classList.add('half'); kids[i+1].classList.add('half'); i++; } } });
     var b=document.createElement('button'); b.className='pclay';
     function lab(){ b.textContent=document.body.classList.contains('pcok')?'📱 Switch to phone layout':'🖥 Switch to PC layout'; }
@@ -2932,6 +3049,78 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
     $('dr-fig-info').innerHTML='<p>Four fittings, side view. The dashed line is the front of the fitting. Tap one to see if it’s good.</p>';
   })();
 
+
+  /* ================= 13. FDX ================= */
+  (function(){
+    var spec=$('fx-spec'); if(!spec) return;
+    var NS='http://www.w3.org/2000/svg', NAR=innerWidth<600;
+    function mk(svg,n,a,t){ var e=document.createElementNS(NS,n); for(var k in a) e.setAttribute(k,a[k]); if(t!=null) e.textContent=t; svg.appendChild(e); return e; }
+    // --- spectrum stepper
+    var W=NAR?380:700, H=NAR?190:170; spec.setAttribute('viewBox','0 0 '+W+' '+H);
+    function fx(f){ return 14+f/1002*(W-28); }
+    var C={up:'#ef4444',dn:'#3b82f6',fdx:'#a855f7',vid:'#8b5cf6'};
+    var STEPS=[
+      ['Mid-split','Before FDX: upstream on 5–85 MHz, downstream on everything from 108 MHz up. Each frequency has one job.',[[5,85,'up','Up'],[108,1002,'dn','Downstream']]],
+      ['FDX phase 1','The first shared slots go in at about 111–396 MHz, where upstream and downstream overlap. To make room, downstream at the top of the band (about 909–999 MHz) is pulled, and the DOCSIS 3.0 downstream moves up to about 861–999 MHz.',[[5,85,'up','Up'],[111,396,'fdx','FDX shared'],[396,861,'dn','Downstream'],[861,1002,'dn','D3.0']]],
+      ['FDX full','The shared band grows to about 111–684 MHz. The old 5–85 MHz upstream stays, video and voice sit above the FDX band, and the DOCSIS 3.0 and 3.1 downstream live at about 800–999 MHz.',[[5,85,'up','Up'],[111,684,'fdx','FDX shared (up + down)'],[684,800,'vid','Video'],[800,1002,'dn','D3.0 / 3.1']]]];
+    var cur=1;
+    function drawSpec(){ spec.innerHTML=''; var st=STEPS[cur];
+      mk(spec,'line',{x1:14,x2:W-14,y1:H-40,y2:H-40,stroke:'var(--ink)','stroke-width':1.5});
+      st[2].forEach(function(b){ var x0=fx(b[0]),x1=fx(b[1]),c=C[b[2]];
+        if(b[2]==='fdx'){ mk(spec,'rect',{x:x0,y:H-120,width:x1-x0-2,height:36,rx:5,fill:C.dn,opacity:.85}); mk(spec,'rect',{x:x0,y:H-82,width:x1-x0-2,height:36,rx:5,fill:C.up,opacity:.85});
+          mk(spec,'text',{x:(x0+x1)/2,y:H-97,'text-anchor':'middle',style:'fill:#fff;font-weight:700'},'down'); mk(spec,'text',{x:(x0+x1)/2,y:H-59,'text-anchor':'middle',style:'fill:#fff;font-weight:700'},'up');
+          mk(spec,'text',{x:(x0+x1)/2,y:H-128,'text-anchor':'middle','class':'lb'},b[3]); }
+        else { mk(spec,'rect',{x:x0,y:b[2]==='up'?H-82:H-120,width:Math.max(4,x1-x0-2),height:b[2]==='up'?36:74,rx:5,fill:c,opacity:.85});
+          if(x1-x0>40) mk(spec,'text',{x:(x0+x1)/2,y:H-78,'text-anchor':'middle',style:'fill:#fff;font-weight:700'},b[3]);
+          else mk(spec,'text',{x:(x0+x1)/2,y:H-88,'text-anchor':'middle','class':'lb'},b[3]); } });
+      (NAR?[5,108,396,684,1002]:[5,108,396,684,800,1002]).forEach(function(f){ mk(spec,'text',{x:fx(f),y:H-22,'text-anchor':f===1002?'end':'middle'},f===1002?'1 GHz':f); });
+      $('fx-step-txt').textContent=st[1];
+      [].forEach.call($('fx-steps').children,function(b,i){ b.classList.toggle('on',i===cur); }); }
+    STEPS.forEach(function(s,i){ var b=document.createElement('button'); b.textContent=(i+1)+'. '+s[0]; b.addEventListener('click',function(){ cur=i; drawSpec(); }); $('fx-steps').appendChild(b); });
+    drawSpec();
+    // --- LEDs
+    var LED=[['#f0b000','','Solid amber','Powering up and booting'],['#f0b000','bl','Blinking amber','Registering: finding the downstream'],['#2fbf71','bl','Blinking green','Registering: setting up the upstream'],['','alt','Amber / green','Optional firmware download'],['#e8edf3','bl','Blinking white','Online but not activated yet (Wi-Fi names and passwords not set)'],['#e8edf3','','Solid white','Online and working'],['#e5565b','','Solid red','Error: no internet connection'],['#3b82f6','bl','Blinking blue','WPS pairing mode (times out after 2 minutes)'],['#2fbf71','fast','Fast green','Factory reset in progress']];
+    $('fx-led').innerHTML=LED.map(function(l){ return '<span><i class="'+l[1]+'" style="'+(l[0]?'background:'+l[0]+';':'')+'box-shadow:0 0 0 1px var(--line)"></i><b>'+l[2]+'</b></span><span>'+l[3]+'</span>'; }).join('');
+    // --- OFDMA table
+    var COLS=['109–204','204–300','301–396'];
+    var SAMP=[['Healthy',{tx:[38.5,40.0,41.5],ic:[1.2,1.6,1.9],rp:[2.0,1.75,2.0],at:[38.5,40.0,41.5],rs:[4,4,4],rg:[4,4,4],t3:[0,0,1],t4:[0,0,0]},'Everything passes: Actual TX 38–42, ICFR under 3, ranged on all three blocks.'],
+      ['ICFR high',{tx:[36.0,38.5,40.25],ic:[2.1,1.4,4.2],rp:[3.0,2.25,1.75],at:[36.0,38.5,40.25],rs:[4,4,4],rg:[4,4,4],t3:[0,0,0],t4:[0,0,0]},'ICFR is 4.2 on the top block, over the 3 dB limit. Something in the path is reflecting: re-make fittings, check splitters and terminators, look for kinked or damaged cable.'],
+      ['TX too high',{tx:[52.0,54.5,56.0],ic:[1.5,1.8,2.0],rp:[1.5,1.0,0.5],at:[52.0,54.5,56.0],rs:[4,4,4],rg:[4,4,4],t3:[2,4,7],t4:[0,0,1]},'Actual TX is over 54 on the upper blocks, and T3s are piling up. The modem is shouting: too much loss between it and the tap. Hunt the loss: splitters, long runs, bad fittings.'],
+      ['Not ranged',{tx:[40.0,41.5,43.0],ic:[1.6,2.0,null],rp:[2.0,1.75,null],at:[40.0,41.5,null],rs:[4,4,2],rg:[4,4,2],t3:[0,1,12],t4:[0,0,3]},'The top block shows Ranging Status 2, not 4.0. The modem can’t range there, so it’s running on two of three blocks. Check for something in the house blocking the upper frequencies (old amp, filter, under-rated splitter) and for noise in that block.']];
+    var sCur=0;
+    function chk(k,v){ if(v==null) return k==='at'||k==='rs'; if(k==='at') return v<25||v>54; if(k==='ic') return v>=3; if(k==='rs') return v!==4; if(k==='rg') return v!==4; return false; }
+    function f1(v){ return v==null?'—':(Math.round(v*100)/100).toString(); }
+    function drawTbl(){ var s=SAMP[sCur][1], rows=[['Tx Power','tx'],['ICFR','ic'],['Return Power','rp'],['Actual Tx Power','at'],['Ranging Status','rs'],['Reg State','rg'],['T3','t3'],['T4','t4']], bad=0;
+      var h='<thead><tr><th>MHz</th>'+COLS.map(function(c){return '<th>'+c+'</th>';}).join('')+'</tr></thead><tbody>';
+      rows.forEach(function(r){ h+='<tr'+(r[1]==='at'||r[1]==='ic'||r[1]==='rs'?' class="key"':'')+'><td>'+r[0]+'</td>'+s[r[1]].map(function(v){ var b=chk(r[1],v); if(b) bad++; return '<td'+(b?' class="bad"':'')+'>'+(r[1]==='rs'||r[1]==='rg'?(v==null?'—':v.toFixed(1)):f1(v))+'</td>'; }).join('')+'</tr>'; });
+      $('fx-tbl').innerHTML=h+'</tbody>';
+      $('fx-tbl-read').innerHTML='<span class="pill '+(bad?'st-r':'st-g')+'">'+(bad?'Fails':'Passes')+'</span> '+SAMP[sCur][2];
+      [].forEach.call($('fx-samp').children,function(b,i){ b.classList.toggle('on',i===sCur); }); }
+    SAMP.forEach(function(s,i){ var b=document.createElement('button'); b.textContent=s[0]; b.addEventListener('click',function(){ sCur=i; drawTbl(); }); $('fx-samp').appendChild(b); });
+    drawTbl();
+    // --- scan
+    var sc=$('fx-scan'), SW=NAR?380:700, SH=NAR?230:220; sc.setAttribute('viewBox','0 0 '+SW+' '+SH);
+    var L=34,R=34,T=16,B=28; function sx(f){ return L+(f-50)/(1200-50)*(SW-L-R); } function yl(v){ return T+(50-v)/(70)*(SH-T-B); } function ym(v){ return T+(50-v)/(30)*(SH-T-B); }
+    var SCN=[['Normal FDX scan','On a typical FDX scan the shared band reads well below the downstream above it. That’s the FDX band, <b>not a suck-out</b>. MER stays above 33 the whole way.','ok'],
+      ['MER steps down','The levels look fine, but MER steps down and sits under 33 across part of the band. That fails, even though nothing looks wrong on the level bars. Look for noise or ingress getting in.','step'],
+      ['MER dip','A narrow MER dip under 33 in one spot. Levels don’t show it; only the MER line does. Ingress or a reflection is landing right there.','dip']];
+    var scur=0;
+    function lvl(f){ if(f<108) return -20; if(f<396) return -12+((f*7)%5)-2; if(f<1002) return 28+(f-396)/606*14+((f*13)%4)-2; return -14; }
+    function mer(f,k){ var m=40+((f*3)%3)-1; if(k==='step'&&f>420&&f<640) m=31.5+((f*5)%2); if(k==='dip'&&f>520&&f<560) m=40-9*Math.sin((f-520)/40*Math.PI); return m; }
+    function drawScan(){ sc.innerHTML=''; var k=SCN[scur][2];
+      [-20,0,20,40].forEach(function(v){ var y=yl(v); mk(sc,'line',{x1:L,x2:SW-R,y1:y,y2:y,stroke:'var(--line)','stroke-width':.7}); mk(sc,'text',{x:L-4,y:y+4,'text-anchor':'end'},v); });
+      [20,33,44].forEach(function(v){ mk(sc,'text',{x:SW-R+4,y:ym(v)+4,style:'fill:#a855f7'},v); });
+      for(var f=60;f<1190;f+=NAR?8:5){ var v=lvl(f), y=yl(v); mk(sc,'rect',{x:sx(f),y:y,width:NAR?3:2.4,height:yl(-25)-y,fill:'#7cc4ff',opacity:.9}); }
+      var p=''; for(var f=120;f<1000;f+=3){ p+=(p?'L':'M')+sx(f).toFixed(1)+' '+ym(mer(f,k)).toFixed(1); } mk(sc,'path',{d:p,fill:'none',stroke:'#a855f7','stroke-width':2.4});
+      var y33=ym(33); mk(sc,'line',{x1:L,x2:SW-R,y1:y33,y2:y33,stroke:'#ff8c1a','stroke-width':1.6,'stroke-dasharray':'6 4'}); mk(sc,'text',{x:SW-R-4,y:y33+14,'text-anchor':'end',style:'fill:#ff8c1a;font-weight:700'},'33 dB MER limit');
+      mk(sc,'rect',{x:sx(111),y:T,width:sx(396)-sx(111),height:SH-T-B,fill:'#a855f7',opacity:.07}); mk(sc,'text',{x:(sx(111)+sx(396))/2,y:T+14,'text-anchor':'middle','class':'lb'},'FDX band');
+      (NAR?[100,400,800,1200]:[100,200,400,600,800,1000,1200]).forEach(function(f){ mk(sc,'text',{x:sx(f),y:SH-8,'text-anchor':f===1200?'end':'middle'},f===1200?'1200 MHz':f); });
+      $('fx-scan-txt').innerHTML=SCN[scur][1];
+      [].forEach.call($('fx-scn').children,function(b,i){ b.classList.toggle('on',i===scur); }); }
+    SCN.forEach(function(s,i){ var b=document.createElement('button'); b.textContent=s[0]; b.addEventListener('click',function(){ scur=i; drawScan(); }); $('fx-scn').appendChild(b); });
+    drawScan();
+  })();
+
   /* ================= Before you leave ================= */
   (function(){
     var list=$('bl-list'); if(!list) return;
@@ -2983,6 +3172,8 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
         ['153000000 Hz is…',['153 MHz','15.3 MHz','1,530 MHz'],'Drop six zeros to go from hertz to megahertz.']],
       upstream:[['CM SNR low, Port SNR fine. Where’s the problem?',['This home','The node','The CMTS'],'The node’s upstream is clean overall, so this modem’s own path is the problem.'],
         ['You connect the modem at the ground block and TX drops and the errors stop. What next?',['Put the house back one leg at a time to find the bad leg','RTM it','Replace the modem'],'Clean at the ground block means the problem is inside. The leg that brings it back is your culprit.']],
+      fdx:[['On the D4.0 OFDMA Upstream table, what range must Actual Tx Power be in?',['25–54 dBmV','33–53 dBmV','Under 3 dB'],'FDX OFDMA upstream has its own window: 25 to 54 dBmV.'],
+        ['What lets FDX send upstream and downstream on the same frequencies?',['Echo cancellation at the node','A bigger diplexer in the house','Higher TX power'],'The node cancels out its own downstream so it can still hear the modems talking up.']],
       drop:[['How far past the front of the fitting should the center conductor stick out?',['About ⅛ inch','Flush or recessed','About an inch'],'About ⅛ inch makes solid contact without bending or damaging the port.'],
         ['On a one-family house, how long can the ground wire be?',['20 ft or less','Any length','50 ft or less'],'The code caps it at 20 ft on one- and two-family homes. Follow your company’s spec if it’s stricter.']]};
     function esc(s){ return String(s).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
