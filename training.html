@@ -60,7 +60,7 @@ button.on{background:color-mix(in srgb,var(--acc) 16%,var(--panel2));border-colo
 <style id="themes">
 /* per-module hue (decorative only; pass/fail colours unchanged) */
 #m-start{--hue:#37e29a} #m-basics{--hue:#3fb0c0} #m-talk{--hue:#7aa2ff} #m-decibel{--hue:#f0b000} #m-rx-tx{--hue:#ff8a4c}
-#m-quality{--hue:#c58cff} #m-tap{--hue:#e07ad0} #m-quiz{--hue:#37e29a} #m-pixel{--hue:#ff6b8b} #m-windows{--hue:#37e29a} #m-scan{--hue:#3fb0c0} #m-impairments{--hue:#ff6b8b} #m-localize{--hue:#f0b000} #m-pht{--hue:#7aa2ff} #m-glossary{--hue:#9fb0c3} #m-upstream{--hue:#ffa94d} #m-maps{--hue:#38bdf8} #m-fdx{--hue:#a78bfa} #m-drop{--hue:#4fd1a5} #m-leave{--hue:#37e29a} #m-cheat{--hue:#9fb0c3}
+#m-quality{--hue:#c58cff} #m-tap{--hue:#e07ad0} #m-quiz{--hue:#37e29a} #m-pixel{--hue:#ff6b8b} #m-windows{--hue:#37e29a} #m-scan{--hue:#3fb0c0} #m-impairments{--hue:#ff6b8b} #m-localize{--hue:#f0b000} #m-pht{--hue:#7aa2ff} #m-glossary{--hue:#9fb0c3} #m-upstream{--hue:#ffa94d} #m-maps{--hue:#38bdf8} #m-calls{--hue:#f472b6} #m-fdx{--hue:#a78bfa} #m-drop{--hue:#4fd1a5} #m-leave{--hue:#37e29a} #m-cheat{--hue:#9fb0c3}
 
 .mprog,.mprog-l{display:none}
 /* ===== A · COLOR-CODED ===== */
@@ -137,7 +137,7 @@ html[data-mode="light"] body{background:var(--bg)}
 html[data-mode="light"] #m-start{--hue:#10a86a} html[data-mode="light"] #m-basics{--hue:#138ea0} html[data-mode="light"] #m-talk{--hue:#3f6be0}
 html[data-mode="light"] #m-decibel{--hue:#d49400} html[data-mode="light"] #m-rx-tx{--hue:#e5672a} html[data-mode="light"] #m-quality{--hue:#9a5ae6} html[data-mode="light"] #m-tap{--hue:#b8449f} html[data-mode="light"] #m-quiz{--hue:#10a86a} html[data-mode="light"] #m-pixel{--hue:#e0446a}
 html[data-mode="light"] #m-windows{--hue:#10a86a} html[data-mode="light"] #m-scan{--hue:#138ea0} html[data-mode="light"] #m-impairments{--hue:#e0446a}
-html[data-mode="light"] #m-localize{--hue:#d49400} html[data-mode="light"] #m-pht{--hue:#3f6be0} html[data-mode="light"] #m-glossary{--hue:#6b7a90} html[data-mode="light"] #m-upstream{--hue:#d9731f} html[data-mode="light"] #m-maps{--hue:#0284c7} html[data-mode="light"] #m-fdx{--hue:#7c3aed} html[data-mode="light"] #m-drop{--hue:#14946a} html[data-mode="light"] #m-leave{--hue:#10a86a} html[data-mode="light"] #m-cheat{--hue:#6b7a90}
+html[data-mode="light"] #m-localize{--hue:#d49400} html[data-mode="light"] #m-pht{--hue:#3f6be0} html[data-mode="light"] #m-glossary{--hue:#6b7a90} html[data-mode="light"] #m-upstream{--hue:#d9731f} html[data-mode="light"] #m-maps{--hue:#0284c7} html[data-mode="light"] #m-calls{--hue:#db2777} html[data-mode="light"] #m-fdx{--hue:#7c3aed} html[data-mode="light"] #m-drop{--hue:#14946a} html[data-mode="light"] #m-leave{--hue:#10a86a} html[data-mode="light"] #m-cheat{--hue:#6b7a90}
 html[data-mode="light"] .card{box-shadow:0 1px 2px rgba(20,30,50,.06),0 6px 18px rgba(20,30,50,.06)}
 html[data-mode="light"] .mhead{box-shadow:0 8px 24px rgba(20,30,50,.08)}
 html[data-mode="light"] .mhead::after{opacity:.2}
@@ -1434,6 +1434,33 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
   <div class="take">FDX shares the band both ways. Check that the node is FDX, read the <span class="k">D4.0 OFDMA table (TX 25–54, ICFR under 3, Ranging 4.0)</span>, and keep MER above 33 across the whole scan.</div>
   <button class="scriptbtn" data-script="s-fdx" style="margin-top:14px">🎙 Voiceover script</button>
   <div class="script" id="s-fdx"><span class="lbl">Module 13 · ~1:00</span><p>FDX is how Comcast does DOCSIS 4.0. On a normal node, each frequency carries data one way. On FDX, a big part of the band carries upstream and downstream at the same time, and the node uses echo cancellation to tell them apart. That means much faster uploads on the same coax. To know you're on one, check the account's Plant Information: Node State says FDX. The PHT will show a D4.0 OFDMA Upstream table. Read three rows: Actual Tx Power has to be between 25 and 54. I-C-F-R has to be under 3. Ranging Status has to be 4.0. On the meter, set the diplexer to 204 and the max frequency to 1.2 gigahertz. On the scan, the shared band reads lower than the downstream above it, and that's normal. What isn't normal is MER dropping under 33 anywhere across the band.</p></div>
+</section>
+
+<!-- ===================== COMMON CALLS ===================== -->
+<section class="mod" id="m-calls" data-title="Most common calls">
+  <style>
+    .cl-chips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 12px} .cl-chips button.on{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 18%,var(--panel2));color:var(--ink)}
+    .cl-item{border:1px solid var(--line);border-radius:12px;background:var(--panel2);margin-top:8px;overflow:hidden}
+    .cl-item>button{all:unset;box-sizing:border-box;display:flex;gap:12px;align-items:center;width:100%;padding:12px 14px;cursor:pointer;color:var(--ink)}
+    .cl-item>button:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
+    .cl-item .e{font-size:22px;flex:0 0 auto} .cl-item .t{flex:1} .cl-item .t b{display:block;font-size:15.5px} .cl-item .t small{color:var(--mut);font-size:13px}
+    .cl-item .c{flex:0 0 auto;color:var(--mut);transition:transform .2s} .cl-item.open .c{transform:rotate(90deg)}
+    .cl-body{display:none;padding:0 14px 14px} .cl-item.open .cl-body{display:block}
+    .cl-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px}
+    .cl-grid div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:14px}
+    .cl-grid div h4{margin:0 0 4px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+    .cl-grid div.rtm{border-color:color-mix(in srgb,var(--bad) 45%,var(--line))} .cl-grid div.rtm h4{color:var(--bad)}
+    .cl-grid ol,.cl-grid ul{margin:0;padding-left:18px;line-height:1.55}
+    .cl-go{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px} .cl-go a{font-size:13px;color:var(--dot);border:1px solid var(--line);border-radius:999px;padding:3px 10px;text-decoration:none;background:var(--panel)}
+  </style>
+  <div class="mhead"><span class="tag">Putting it together</span><h2>📞 Most common calls</h2>
+  <p>The calls you'll see over and over, with what to check first, what it usually turns out to be, and when it's an RTM. Tap one to open it. <span class="k">Each links back to the module that explains it.</span></p></div>
+  <div class="card">
+    <div class="cl-chips" id="cl-chips"></div>
+    <div id="cl-list"></div>
+    <p style="font-size:12.5px;margin:12px 0 0">First draft built from this course. Your supervisor's notes on what's common in your area win.</p>
+  </div>
+  <div class="take">Same order every time: <span class="k">what does the customer say → test at the house → test at the tap → fix or RTM.</span></div>
 </section>
 
 <!-- ===================== PLANT MAPS ===================== -->
@@ -2905,7 +2932,7 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
     ];
     G.sort(function(x,y){ return x.t.toLowerCase()<y.t.toLowerCase()?-1:1; });
     var secs=[].slice.call(document.querySelectorAll('section.mod')), modName={};
-    var gn=0; secs.forEach(function(s){ var id=s.id.slice(2), num=(['start','basics','talk','maps','leave','quiz','cheat','glossary'].indexOf(id)<0)?++gn:0; modName[id]=(num?'Module '+num+': ':'')+s.getAttribute('data-title'); });
+    var gn=0; secs.forEach(function(s){ var id=s.id.slice(2), num=(['start','basics','talk','calls','maps','leave','quiz','cheat','glossary'].indexOf(id)<0)?++gn:0; modName[id]=(num?'Module '+num+': ':'')+s.getAttribute('data-title'); });
     var cat='all', q='', quiz=false, list=$('g-list'), cats=$('g-cats'), order=G.slice();
     function esc(s){ return String(s).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
     function hl(s){ s=esc(s); if(!q) return s; var re=new RegExp('('+esc(q).replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','ig'); return s.replace(re,'<mark>$1</mark>'); }
@@ -2967,13 +2994,14 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
     upstream:'TX vs the tap value, one home or the whole node, and the home-run test.',
     drop:'Fittings, cable handling, grounding and in-home layout — so the job doesn\'t come back.',
     fdx:'DOCSIS 4.0: shared up/down band, the XB10, and the D4.0 OFDMA upstream table.',
+    calls:'The calls you\'ll see most, with what to check first, the usual cause, the fix, and when to RTM.',
     maps:'Set up the Comcast BP VPN on your phone and open the plant map in XM.',
     leave:'The two-minute checklist to tick off before you close every job.',
     cheat:'Every limit and number on one printable page.',
     quiz:'38 questions and field scenarios from every module, with your score.',
     glossary:'Plain-English definitions for 60+ terms — search it or quiz yourself.'};
-  var ICON={basics:'🧭 ',talk:'🔁 ',maps:'🗺️ ',leave:'✅ ',quiz:'🏁 ',cheat:'📋 ',glossary:'📖 '}, KICK={basics:'BEFORE YOU START',talk:'BEFORE YOU START · PART 2',maps:'FIELD TOOLS',leave:'EVERY JOB',quiz:'CHECK YOURSELF',cheat:'REFERENCE',glossary:'REFERENCE'}, cnt=0;
-  MODS.forEach(function(m){ m.num = (['start','basics','talk','maps','leave','quiz','cheat','glossary'].indexOf(m.id)<0) ? ++cnt : 0; });
+  var ICON={basics:'🧭 ',talk:'🔁 ',calls:'📞 ',maps:'🗺️ ',leave:'✅ ',quiz:'🏁 ',cheat:'📋 ',glossary:'📖 '}, KICK={basics:'BEFORE YOU START',talk:'BEFORE YOU START · PART 2',calls:'PUTTING IT TOGETHER',maps:'FIELD TOOLS',leave:'EVERY JOB',quiz:'CHECK YOURSELF',cheat:'REFERENCE',glossary:'REFERENCE'}, cnt=0;
+  MODS.forEach(function(m){ m.num = (['start','basics','talk','calls','maps','leave','quiz','cheat','glossary'].indexOf(m.id)<0) ? ++cnt : 0; });
   function num(m){ return m.num; }
   function label(i){ var m=MODS[i]; return (m.num?m.num+'. ':'')+(ICON[m.id]||'')+m.title; }
   MODS.forEach(function(m,i){
@@ -3030,7 +3058,7 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
     var pref='pc'; try{ pref=localStorage.getItem('rf-layout')||'pc'; }catch(e){}
     if(pref!=='phone') document.body.classList.add('pcok');
     MODS.forEach(function(m){ var kids=[].slice.call(m.el.children).filter(function(c){ return c.tagName!=='STYLE'&&c.tagName!=='SCRIPT'; });
-      function narrow(c){ return c.classList.contains('card') && !c.querySelector('svg,.svgwrap,.glist,.gtools,#lg-grid,.chain,.ptree,.tabwrap,#bp-words,.px-wrap,#up-taps,.up-grid,.dr-figs,.dr-lay,.dr-steps,.cs-grid,#bl-list,.vp-step,.vp-phone,#fx-tbl,#fx-led,.fx-pipe') ; }
+      function narrow(c){ return c.classList.contains('card') && !c.querySelector('svg,.svgwrap,.glist,.gtools,#lg-grid,.chain,.ptree,.tabwrap,#bp-words,.px-wrap,#up-taps,.up-grid,.dr-figs,.dr-lay,.dr-steps,.cs-grid,#bl-list,#cl-list,.vp-step,.vp-phone,#fx-tbl,#fx-led,.fx-pipe') ; }
       for(var i=0;i<kids.length-1;i++){ if(narrow(kids[i])&&narrow(kids[i+1])){ kids[i].classList.add('half'); kids[i+1].classList.add('half'); i++; } } });
     var b=document.createElement('button'); b.className='pclay';
     function lab(){ b.textContent=document.body.classList.contains('pcok')?'📱 Switch to phone layout':'🖥 Switch to PC layout'; }
@@ -3207,6 +3235,64 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
     drawScan();
   })();
 
+
+
+  /* ================= Most common calls ================= */
+  (function(){
+    var list=$('cl-list'); if(!list) return;
+    // [cat, emoji, title, customer says, check first [], usually [], fix [], rtm, links [[id,label]]]
+    var C=[
+      ['tv','📺','Pixelation on one or a few channels','“Channel 7 keeps freezing and breaking up.”',
+        ['Tune the bad channel on the wired main X1 box (XG1/XG2) and read its frequency from OSD Diagnostics','QAM tool on that frequency at the box, then at the tap'],
+        ['Cell (LTE) ingress on the 600 MHz channels (around 627/633 MHz)','A loose or bad fitting, or an open port, letting it in','A narrow suck-out or reflection on that part of the band'],
+        ['Re-make fittings and terminate open ports between the tap and the box','Replace damaged or old cable','Re-test with the QAM tool: steady MER, no post-errors'],
+        'Same carrier is bad right at the tap (MER low, post-errors) and on neighbors.',[['pixel','Module 10 · Pixelation'],['impairments','Module 7 · Impairments']]],
+      ['tv','🧩','Pixelation or no signal on every channel','“All my channels are breaking up” or “No signal.”',
+        ['Levels and MER on the PHT or meter scan at the box','Same scan at the ground block, then at the tap'],
+        ['Levels too low (too much splitting, long run, bad fitting)','Roll-off: the high end of the band dropping away','Water in a fitting or a damaged drop'],
+        ['Work in from the tap: find where it goes bad and fix that piece','Take out extra splitters, home-run the main box','Replace the drop if it’s damaged or full of water'],
+        'Bad at the tap on every port.',[['localize','Module 8 · Localize'],['windows','Module 4 · Pass/fail windows'],['impairments','Module 7 · Impairments']]],
+      ['net','🐢','Slow internet','“I’m paying for fast internet and it’s slow.”',
+        ['Wired speed test at the gateway with a known-good laptop (10 Gbps port on plans over 1 Gbps)','PHT'],
+        ['Wi-Fi: gateway in a cabinet or on the floor, too far away, an old device','Customer’s plan or the test device, not the line','Less often: RF problems that also fail the PHT'],
+        ['Wired fast, Wi-Fi slow → move the gateway, add an extender or pods, check the device','Wired slow and PHT fails → it’s RF, work it like any other RF problem'],
+        'PHT fails at the tap, or WAN Score keeps showing trouble with a clean drop.',[['localize','Module 8 · Is it even RF?'],['pht','Module 9 · Reading a PHT']]],
+      ['net','🔌','Internet drops / modem keeps rebooting','“It cuts out for a minute and comes back.”',
+        ['PHT: T3/T4 timeouts, TX, resets, partial upstream (USREG)','WAN Score for the last week'],
+        ['TX too high (53+) from too much loss in the house','Noise getting into the upstream through a bad fitting or open port','A failing modem or power supply'],
+        ['Cut the in-home loss: fewer splitters, modem on the first leg','Re-make fittings, terminate open ports','Home-run test: modem at the ground block, re-run the PHT'],
+        'Still timing out with the modem connected at the tap, or Port SNR is low for the whole node.',[['upstream','Module 11 · Upstream'],['pht','Module 9 · Reading a PHT']]],
+      ['net','🎥','Slow uploads / choppy video calls','“My Zoom calls freeze” or “Uploads take forever.”',
+        ['TX vs the tap value','CM SNR vs Port SNR','Partial upstream (USREG) or ranging problems'],
+        ['Too much loss in the house pushing TX up','Upstream noise from a fitting, open port or damaged cable','On an FDX node: high ICFR or a block that won’t range'],
+        ['Fix the loss and the fittings, then re-run the PHT','Home-run test to prove house vs plant'],
+        'CM SNR and Port SNR both low, or still bad at the tap.',[['upstream','Module 11 · Upstream'],['fdx','Module 13 · FDX']]],
+      ['tv','📦','One TV box acting up, the rest are fine','“Only the bedroom TV pixelates.”',
+        ['Flux / ICFR for that box on the PHT','Its leg: splitter port, jumper, wall plate, fittings'],
+        ['A bad fitting or jumper on that leg','A bad or under-rated splitter port','Too many splits before that box'],
+        ['Re-make that leg’s fittings, swap the jumper','Move it to a better splitter port or replace the splitter'],
+        'Rarely an RTM: one box bad with the others clean is almost always inside.',[['pht','Module 9 · Flux / ICFR'],['drop','Module 12 · Clean drop']]],
+      ['inst','📋','PHT fails at the end of an install','The job won’t close: TX or RX out of window.',
+        ['Which line failed: TX, RX, SNR/MER, or a single OFDM slice','Tap value vs the TX you’re seeing'],
+        ['Too much splitting for the tap (TX high, RX low)','A fitting not fully seated','A roll-off or tilt problem on a long run'],
+        ['Home-run the modem, remove unused splitters, terminate ports','Re-make every fitting you touched','RG11 on a long run from the tap'],
+        'Out of window right at the tap port.',[['windows','Module 4 · Pass/fail windows'],['tap','Module 5 · The tap'],['drop','Module 12 · Clean drop']]],
+      ['inst','🔁','Repeat visit','Same customer, same problem, a few days later.',
+        ['What the last tech changed and what the PHT said then','Every fitting, the ground block, open ports'],
+        ['A fitting that wasn’t made right or tightened','Water getting in outside','A problem that was only intermittent, so it passed when the last tech was there'],
+        ['Rebuild the drop properly: fittings, sealing, drip loop, ground','Run the QAM tool for a few minutes to catch the on-and-off trouble','Go through the Before you leave checklist'],
+        'Intermittent trouble that shows up at the tap too.',[['drop','Module 12 · Clean drop'],['leave','✅ Before you leave']]]];
+    var CAT=[['all','All'],['tv','📺 TV'],['net','🌐 Internet'],['inst','📋 Install / repeat']], cur='all';
+    function ul(a){ return '<ul>'+a.map(function(x){ return '<li>'+x+'</li>'; }).join('')+'</ul>'; }
+    list.innerHTML=C.map(function(c,i){ return '<div class="cl-item" data-cat="'+c[0]+'"><button aria-expanded="false"><span class="e">'+c[1]+'</span><span class="t"><b>'+c[2]+'</b><small>'+c[3]+'</small></span><span class="c">›</span></button>'+
+      '<div class="cl-body"><div class="cl-grid"><div><h4>Check first</h4><ol>'+c[4].map(function(x){return '<li>'+x+'</li>';}).join('')+'</ol></div><div><h4>Usually it’s…</h4>'+ul(c[5])+'</div><div><h4>Fix</h4>'+ul(c[6])+'</div><div class="rtm"><h4>RTM when</h4><p style="margin:0">'+c[7]+'</p></div></div>'+
+      '<div class="cl-go">'+c[8].map(function(l){ return '<a href="#'+l[0]+'">'+l[1]+' →</a>'; }).join('')+'</div></div></div>'; }).join('');
+    list.querySelectorAll('.cl-item>button').forEach(function(b){ b.addEventListener('click',function(){ var it=b.parentNode, o=!it.classList.contains('open'); it.classList.toggle('open',o); b.setAttribute('aria-expanded',o); }); });
+    CAT.forEach(function(c){ var b=document.createElement('button'); b.textContent=c[1]; b.addEventListener('click',function(){ cur=c[0];
+      $('cl-chips').querySelectorAll('button').forEach(function(x){ x.classList.toggle('on',x===b); });
+      list.querySelectorAll('.cl-item').forEach(function(it){ it.style.display=(cur==='all'||it.getAttribute('data-cat')===cur)?'':'none'; }); }); $('cl-chips').appendChild(b); });
+    $('cl-chips').firstChild.classList.add('on');
+  })();
 
   /* ================= VPN & plant maps ================= */
   (function(){
