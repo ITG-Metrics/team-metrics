@@ -148,7 +148,7 @@ html[data-mode="light"] .st-r{color:#b42630} html[data-mode="light"] .st-g{color
 html[data-mode="light"] .ptab tr.bad td,html[data-mode="light"] .ptree .f,html[data-mode="light"] .fail b{color:#c8303a !important}
 html[data-mode="light"] .top{background:color-mix(in srgb,var(--bg) 92%,transparent)}
 html[data-mode="light"] .svgwrap{--ink:#e6edf3;--mut:#9fb0c3;--line:#33405a;--bar:#cdd8e6;--dot:#3fb0c0;--acc:#37e29a;--warn:#f0b000;--bad:#e5565b;--panel2:#1f2838;background:#1d2533;border-color:#2c3850}
-html[data-mode="light"] #lg-card .lgc{background:#dde3ec} html[data-mode="light"] #lg-card .lgc.on{background:var(--acc)}
+
 html[data-mode="light"] button.on,html[data-mode="light"] .seg button.on,html[data-mode="light"] .nav a.on{color:#0b3d27 !important;font-weight:600}
 html[data-mode="light"] .brand .modebtn{background:var(--panel);color:var(--ink);border-color:var(--line)}
 .thsel{font:inherit;font-size:12.5px;color:var(--ink);background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:5px 8px;margin-left:6px;max-width:150px}
@@ -449,51 +449,59 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
   </div>
   <div class="card" id="lg-card">
     <style>
-      #lg-card .lgc{width:7px;height:7px;border-radius:1px;background:color-mix(in srgb,var(--ink) 10%,transparent)}
-      #lg-card .lgc.on{background:var(--acc)} #lg-card .lgc.ref{outline:1.5px solid var(--warn)}
-      #lg-grid{display:grid;grid-template-columns:repeat(50,7px);gap:2px;padding:4px;border-radius:4px}
       #lg-card .lgstats{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
       #lg-card .lgstat{flex:1 1 160px;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
       #lg-card .lgstat small{display:block;color:var(--mut);font-size:12.5px} #lg-card .lgstat b{font-size:22px;font-variant-numeric:tabular-nums}
-      #lg-card .lgkey{display:flex;flex-wrap:wrap;gap:16px;font-size:12.5px;color:var(--mut);margin-top:8px}
-      #lg-card .lgkey i{display:inline-block;width:9px;height:9px;margin-right:6px;vertical-align:-1px}
-      @media (max-width:560px){#lg-card svg text{font-size:26px} #lg-card svg .mn{display:none}} @media (max-width:480px){#lg-grid{grid-template-columns:repeat(40,5px);gap:2px} #lg-card .lgc{width:5px;height:5px}}
+      #lg-card .lgstat.mtr{border-color:color-mix(in srgb,var(--dot) 50%,var(--line));background:color-mix(in srgb,var(--dot) 9%,var(--panel2))}
+      #lg-tog{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:2px 0 8px} #lg-tog button{border:0;border-radius:0;padding:8px 14px;font-size:14px}
+      #lg-tog button.on{background:var(--acc);color:#fff}
+      #lg-svg{display:block;width:100%;max-width:760px;height:auto;border-radius:10px;background:var(--panel2);border:1px solid var(--line)}
+      #lg-svg text{font:12px -apple-system,Segoe UI,Roboto,sans-serif;fill:var(--mut)} #lg-svg .lb{fill:var(--ink);font-weight:700}
+      #lg-card{--pur:#a78bfa} html[data-mode="light"] #lg-card,html[data-theme="manual"] #lg-card{--pur:#7c3aed}
     </style>
     <h3>Why “logarithmic” matters: see it</h3>
-    <p>Drag the slider. The dB number moves in small, even steps, but the power under it multiplies. Every <span class="k">+10 dB is another ×10</span> and every <span class="k">+3 dB is another ×2</span>, so +30 dB is three steps up the ruler but 1,000 times the power.</p>
+    <p>Drag the slider. The dB number moves in small, even steps, but the power under it multiplies. Every <span class="k">+10 dB is another ×10</span> and every <span class="k">+3 dB is another ×2</span>, so +30 dB is three steps up but 1,000 times the power.</p>
     <div class="ctl"><label for="lg-db">Change</label><input type="range" id="lg-db" min="-30" max="30" step="1" value="10"><output id="lg-dbv">+10 dB</output></div>
-    <div class="lgstats"><div class="lgstat"><small>Power becomes</small><b id="lg-mult">10×</b></div><div class="lgstat"><small>How you'd say it</small><b id="lg-say" style="font-size:16px">About 10 times stronger</b></div></div>
-    <p id="lg-cap" style="font-size:13.5px;color:var(--mut);margin:0 0 8px"></p>
-    <div id="lg-grid"></div>
-    <div class="lgkey"><span><i style="outline:1.5px solid var(--warn)"></i>Where you started</span><span><i style="background:var(--acc)"></i>Power you have now</span></div>
-    <p style="font-size:13.5px;color:var(--mut);margin:18px 0 4px">The dB ruler is evenly spaced, but the power under it isn't</p>
-    <div class="svgwrap"><svg viewBox="0 0 680 96" role="img" aria-label="dB ruler from −30 to +30 with power multipliers"><line x1="40" y1="40" x2="640" y2="40" style="stroke:var(--line)" stroke-width="1.5"/><g id="lg-ticks"></g><circle id="lg-dot" cx="447" cy="40" r="7" style="fill:var(--acc)"/></svg></div>
+    <div class="lgstats"><div class="lgstat"><small>Power becomes</small><b id="lg-mult">10×</b></div><div class="lgstat"><small>How you'd say it</small><b id="lg-say" style="font-size:16px">About 10 times stronger</b></div><div class="lgstat mtr"><small>On your meter (started at 0 dBmV)</small><b id="lg-dbmv">0 → +10 dBmV</b></div></div>
+    <div id="lg-tog" role="group" aria-label="Chart scale"><button data-m="lin" class="on">Power view</button><button data-m="log">dB view</button></div>
+    <svg id="lg-svg" role="img" aria-label="Power versus dB change"></svg>
+    <p id="lg-cap" style="font-size:13.5px;color:var(--mut);margin:8px 0 0"></p>
     <div class="take">Same idea on a drop: you can't add losses in milliwatts, but in dB you just subtract. That's what the path builder below does.</div>
   </div>
   <script>
   (function(){
-    var $=function(i){return document.getElementById(i)}, g=$('lg-grid'); if(!g) return;
-    var N=1000; for(var i=0;i<N;i++){var c=document.createElement('div');c.className='lgc';g.appendChild(c)}
-    var cells=[].slice.call(g.children);
+    var $=function(i){return document.getElementById(i)}, S=$('lg-svg'); if(!S) return;
+    var mode='lin', NS='http://www.w3.org/2000/svg', NAR=innerWidth<600, W=NAR?380:640, H=NAR?260:300, L=NAR?50:56, R=NAR?24:30, T=30, B=34;
+    S.setAttribute('viewBox','0 0 '+W+' '+H);
+    function el(n,a,t){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]); if(t!=null)e.textContent=t; S.appendChild(e); return e;}
     function fmt(x){return x>=1?(x>=100?Math.round(x).toLocaleString():String(+x.toFixed(1))):'1/'+Math.round(1/x).toLocaleString()}
+    function sg(d){return (d>0?'+':d<0?'\u2212':'')+Math.abs(d)}
+    function X(d){return L+(d+30)/60*(W-L-R);}
+    function Y(d){ return mode==='lin' ? H-B-(Math.pow(10,d/10)/1000)*(H-T-B) : H-B-(d+30)/60*(H-T-B); }
     function upd(){
-      var d=+$('lg-db').value, m=Math.pow(10,d/10), s, on;
-      $('lg-dbv').textContent=(d>0?'+':'')+d+' dB';
+      var d=+$('lg-db').value, m=Math.pow(10,d/10), s;
+      $('lg-dbv').textContent=sg(d)+' dB';
       $('lg-mult').textContent=d===0?'Same':(m>=1?fmt(m)+'×':fmt(m));
       if(d===0)s='No change';else if(Math.abs(d)===3)s=d>0?'About double':'About half';else if(d>0)s='About '+fmt(m)+' times stronger';else s='Only '+fmt(m)+' of what you had';
-      $('lg-say').textContent=s;
-      if(d>=0){on=Math.round(m);$('lg-cap').textContent='Each square = the power you started with. You now have '+fmt(m)+' of them.';
-        cells.forEach(function(c,i){c.className='lgc'+(i<on?' on':'')+(i===0?' ref':'')});g.style.outline='none'}
-      else{var k=m*N;on=Math.max(1,Math.round(k));$('lg-cap').textContent='All 1,000 squares = the power you started with. You keep '+(k<1?'less than 1':Math.round(k))+' of them.';
-        cells.forEach(function(c,i){c.className='lgc'+(i<on?' on':'')});g.style.outline='1.5px solid var(--warn)'}
-      $('lg-dot').setAttribute('cx',40+(d+30)/60*600);
+      $('lg-say').textContent=s; $('lg-dbmv').textContent='0 → '+sg(d)+' dBmV';
+      S.innerHTML='';
+      var yt=mode==='lin'?[[0,'0'],[250,'250×'],[500,'500×'],[750,'750×'],[1000,'1000×']]:[[-30,'1/1000'],[-20,'1/100'],[-10,'1/10'],[0,'1×'],[10,'10×'],[20,'100×'],[30,'1000×']];
+      yt.forEach(function(t){ var y=mode==='lin'?H-B-t[0]/1000*(H-T-B):Y(t[0]); el('line',{x1:L,x2:W-R,y1:y,y2:y,stroke:'var(--line)'}); el('text',{x:L-6,y:y+4,'text-anchor':'end'},t[1]); });
+      (NAR?[-30,-10,10,30]:[-30,-20,-10,0,10,20,30]).forEach(function(t){ el('text',{x:X(t),y:H-12,'text-anchor':'middle'},sg(t)+' dB'); });
+      var p=''; for(var k=-30;k<=30;k+=0.5) p+=(k===-30?'M':'L')+X(k).toFixed(1)+' '+Y(k).toFixed(1);
+      el('path',{d:p,fill:'none',stroke:'var(--pur)','stroke-width':3});
+      for(var k=-30;k<=30;k+=10) el('line',{x1:X(k),x2:X(k),y1:H-B,y2:Y(k),stroke:'var(--pur)','stroke-width':1,'stroke-dasharray':'3 4',opacity:.5});
+      el('line',{x1:X(d),x2:X(d),y1:H-B,y2:Y(d),stroke:'var(--acc)','stroke-width':2});
+      el('circle',{cx:X(d),cy:Y(d),r:8,fill:'var(--acc)',stroke:'var(--panel)','stroke-width':2});
+      var right=X(d)>W*0.62;
+      el('text',{x:right?X(d)-12:X(d)+12,y:Math.max(T+14,Y(d)-10),'text-anchor':right?'end':'start','class':'lb'},d===0?'1×':(m>=1?fmt(m)+'×':fmt(m)));
+      el('text',{x:L+2,y:18,'class':'lb'},mode==='lin'?'Power on its real scale':'Same power on the dB scale');
+      $('lg-cap').textContent = mode==='lin'
+        ? (d<10 ? 'Looks flat down here? It\u2019s still changing, just too small to see next to 1,000×. That\u2019s why we switch to dB.' : 'Each 10 dB step across is the same size, but the curve jumps ×10 every time.')
+        : 'In dB the curve becomes a straight line: every 10 dB is the same step, whether it\u2019s 1/1000 → 1/100 or 100× → 1000×. That\u2019s why meters read in dB.';
     }
-    var lab={'-30':'1/1000','-20':'1/100','-10':'1/10','-3':'½','0':'1×','3':'2×','10':'10×','20':'100×','30':'1000×'}, T=$('lg-ticks'), h='';
-    for(var d=-30;d<=30;d++){var x=40+(d+30)/60*600,big=d%10===0,l=lab[d];
-      h+='<line x1="'+x+'" y1="'+(big?30:35)+'" x2="'+x+'" y2="'+(big?50:45)+'" style="stroke:var(--line)"/>';
-      if(big||l)h+='<text x="'+x+'" y="20" text-anchor="middle"'+(big?'':' class="mn"')+' font-size="'+(big?13:11)+'" style="fill:var(--mut)">'+(d>0?'+':'')+d+'</text>';
-      if(l)h+='<text x="'+x+'" y="78" text-anchor="middle"'+(big||d===0?'':' class="mn"')+' font-size="13" font-weight="700" style="fill:'+(d<0?'var(--warn)':d>0?'var(--acc)':'var(--ink)')+'">'+l+'</text>'}
-    T.innerHTML=h; $('lg-db').addEventListener('input',upd); upd();
+    [].forEach.call($('lg-tog').children,function(b){ b.addEventListener('click',function(){ mode=b.getAttribute('data-m'); [].forEach.call($('lg-tog').children,function(x){x.classList.toggle('on',x===b);}); upd(); }); });
+    $('lg-db').addEventListener('input',upd); upd();
   })();
   </script>
   <div class="card">
