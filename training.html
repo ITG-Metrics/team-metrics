@@ -60,7 +60,7 @@ button.on{background:color-mix(in srgb,var(--acc) 16%,var(--panel2));border-colo
 <style id="themes">
 /* per-module hue (decorative only; pass/fail colours unchanged) */
 #m-start{--hue:#37e29a} #m-basics{--hue:#3fb0c0} #m-talk{--hue:#7aa2ff} #m-decibel{--hue:#f0b000} #m-rx-tx{--hue:#ff8a4c}
-#m-quality{--hue:#c58cff} #m-tap{--hue:#e07ad0} #m-quiz{--hue:#37e29a} #m-pixel{--hue:#ff6b8b} #m-windows{--hue:#37e29a} #m-scan{--hue:#3fb0c0} #m-impairments{--hue:#ff6b8b} #m-localize{--hue:#f0b000} #m-pht{--hue:#7aa2ff} #m-glossary{--hue:#9fb0c3} #m-upstream{--hue:#ffa94d} #m-fdx{--hue:#a78bfa} #m-drop{--hue:#4fd1a5} #m-leave{--hue:#37e29a} #m-cheat{--hue:#9fb0c3}
+#m-quality{--hue:#c58cff} #m-tap{--hue:#e07ad0} #m-quiz{--hue:#37e29a} #m-pixel{--hue:#ff6b8b} #m-windows{--hue:#37e29a} #m-scan{--hue:#3fb0c0} #m-impairments{--hue:#ff6b8b} #m-localize{--hue:#f0b000} #m-pht{--hue:#7aa2ff} #m-glossary{--hue:#9fb0c3} #m-upstream{--hue:#ffa94d} #m-maps{--hue:#38bdf8} #m-fdx{--hue:#a78bfa} #m-drop{--hue:#4fd1a5} #m-leave{--hue:#37e29a} #m-cheat{--hue:#9fb0c3}
 
 .mprog,.mprog-l{display:none}
 /* ===== A · COLOR-CODED ===== */
@@ -137,7 +137,7 @@ html[data-mode="light"] body{background:var(--bg)}
 html[data-mode="light"] #m-start{--hue:#10a86a} html[data-mode="light"] #m-basics{--hue:#138ea0} html[data-mode="light"] #m-talk{--hue:#3f6be0}
 html[data-mode="light"] #m-decibel{--hue:#d49400} html[data-mode="light"] #m-rx-tx{--hue:#e5672a} html[data-mode="light"] #m-quality{--hue:#9a5ae6} html[data-mode="light"] #m-tap{--hue:#b8449f} html[data-mode="light"] #m-quiz{--hue:#10a86a} html[data-mode="light"] #m-pixel{--hue:#e0446a}
 html[data-mode="light"] #m-windows{--hue:#10a86a} html[data-mode="light"] #m-scan{--hue:#138ea0} html[data-mode="light"] #m-impairments{--hue:#e0446a}
-html[data-mode="light"] #m-localize{--hue:#d49400} html[data-mode="light"] #m-pht{--hue:#3f6be0} html[data-mode="light"] #m-glossary{--hue:#6b7a90} html[data-mode="light"] #m-upstream{--hue:#d9731f} html[data-mode="light"] #m-fdx{--hue:#7c3aed} html[data-mode="light"] #m-drop{--hue:#14946a} html[data-mode="light"] #m-leave{--hue:#10a86a} html[data-mode="light"] #m-cheat{--hue:#6b7a90}
+html[data-mode="light"] #m-localize{--hue:#d49400} html[data-mode="light"] #m-pht{--hue:#3f6be0} html[data-mode="light"] #m-glossary{--hue:#6b7a90} html[data-mode="light"] #m-upstream{--hue:#d9731f} html[data-mode="light"] #m-maps{--hue:#0284c7} html[data-mode="light"] #m-fdx{--hue:#7c3aed} html[data-mode="light"] #m-drop{--hue:#14946a} html[data-mode="light"] #m-leave{--hue:#10a86a} html[data-mode="light"] #m-cheat{--hue:#6b7a90}
 html[data-mode="light"] .card{box-shadow:0 1px 2px rgba(20,30,50,.06),0 6px 18px rgba(20,30,50,.06)}
 html[data-mode="light"] .mhead{box-shadow:0 8px 24px rgba(20,30,50,.08)}
 html[data-mode="light"] .mhead::after{opacity:.2}
@@ -1433,6 +1433,88 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
   <div class="take">FDX shares the band both ways. Check that the node is FDX, read the <span class="k">D4.0 OFDMA table (TX 25–54, ICFR under 3, Ranging 4.0)</span>, and keep MER above 33 across the whole scan.</div>
   <button class="scriptbtn" data-script="s-fdx" style="margin-top:14px">🎙 Voiceover script</button>
   <div class="script" id="s-fdx"><span class="lbl">Module 13 · ~1:00</span><p>FDX is how Comcast does DOCSIS 4.0. On a normal node, each frequency carries data one way. On FDX, a big part of the band carries upstream and downstream at the same time, and the node uses echo cancellation to tell them apart. That means much faster uploads on the same coax. To know you're on one, check the account's Plant Information: Node State says FDX. The PHT will show a D4.0 OFDMA Upstream table. Read three rows: Actual Tx Power has to be between 25 and 54. I-C-F-R has to be under 3. Ranging Status has to be 4.0. On the meter, set the diplexer to 204 and the max frequency to 1.2 gigahertz. On the scan, the shared band reads lower than the downstream above it, and that's normal. What isn't normal is MER dropping under 33 anywhere across the band.</p></div>
+</section>
+
+<!-- ===================== PLANT MAPS ===================== -->
+<section class="mod" id="m-maps" data-title="VPN &amp; plant maps">
+  <style>
+    .vp-step{display:grid;grid-template-columns:200px 1fr;gap:16px;align-items:start;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--panel2);margin-top:12px}
+    .vp-step img{width:100%;border-radius:14px;border:1px solid var(--line);display:block;cursor:zoom-in}
+    .vp-step h3{margin:0 0 6px;display:flex;gap:10px;align-items:center} .vp-step h3 .n{flex:0 0 auto;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;font-size:14px;font-weight:800;background:color-mix(in srgb,var(--hue,var(--acc)) 25%,transparent);color:var(--ink)}
+    .vp-step p{margin:6px 0 0} .vp-step ul{margin:6px 0 0;padding-left:20px;line-height:1.6}
+    .vp-field{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin-top:8px;font-size:14.5px} .vp-field b{color:var(--mut);font-weight:600} .vp-field code{font:14px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:1px 6px;word-break:break-all}
+    .vp-copy{margin-left:6px;font-size:12px;padding:2px 8px}
+    .vp-part{margin:0 0 4px;font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--hue,var(--acc))}
+    .vp-phone{max-width:340px;border-radius:26px;border:6px solid #111;overflow:hidden;background:#111;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+    .vp-phone svg{display:block;width:100%;height:auto}
+    .vp-zoom{position:fixed;inset:0;background:rgba(0,0,0,.82);display:none;place-items:center;z-index:99;cursor:zoom-out;padding:20px} .vp-zoom.on{display:grid} .vp-zoom img{max-height:92vh;max-width:92vw;border-radius:16px}
+    @media (max-width:600px){.vp-step{grid-template-columns:1fr} .vp-step img{max-width:240px;margin:0 auto}}
+  </style>
+  <div class="mhead"><span class="tag">Field tools</span><h2>🗺️ VPN &amp; plant maps</h2>
+  <p>The plant map shows you the taps, amps and lines feeding your customer, right on your phone. It only loads when you're on the <span class="k">Comcast BP VPN</span>. Set it up once, then it's two taps every time.</p></div>
+
+  <div class="card"><div class="vp-part">PART 1 · SET UP THE VPN (ONE TIME)</div>
+  <div class="vp-step"><img src="training-img/vpn-1-home.jpg" alt="F5 Access main screen with Settings in the bottom right" loading="lazy">
+    <div><h3><span class="n">1</span>Install F5 Access</h3>
+      <p>Get <b>F5 Access</b> from the App Store: <a href="https://apps.apple.com/us/app/f5-access/id1354638393" target="_blank" rel="noopener" style="color:var(--dot)">F5 Access on the App Store ↗</a></p>
+      <h3 style="margin-top:14px"><span class="n">2</span>Open Settings</h3>
+      <p>Open the app and tap <b>Settings</b> in the <b>bottom-right corner</b>.</p></div></div>
+  <div class="vp-step"><img src="training-img/vpn-2-settings.jpg" alt="F5 Settings screen with Add Configuration circled" loading="lazy">
+    <div><h3><span class="n">3</span>Add a configuration</h3><p>Under <b>Enterprise VPN</b>, tap <b>Add Configuration…</b></p></div></div>
+  <div class="vp-step"><img src="training-img/vpn-3-configure.jpg" alt="Configure screen with description, server and Web Logon on" loading="lazy">
+    <div><h3><span class="n">4</span>Fill it in and save</h3>
+      <div class="vp-field">
+        <b>Description</b><span><code>Comcast BP VPN</code></span>
+        <b>Server</b><span><code id="vp-srv">https://vendor.vpn.comcast.net</code><button class="vp-copy" data-copy="vp-srv">Copy</button></span>
+        <b>Web Logon</b><span>Turn it <b>ON</b></span></div>
+      <p>Leave everything else alone: Use Certificate off, Username blank, Connect On Demand off. Tap <b>Save</b> in the top right.</p></div></div>
+  <div class="vp-step"><img src="training-img/vpn-4-saved.jpg" alt="Settings showing Comcast BP VPN selected with a check mark" loading="lazy">
+    <div><h3><span class="n">5</span>Make sure it's selected</h3><p><b>Comcast BP VPN</b> now shows under Enterprise VPN. Tap it if it isn't already picked: you want the <b>blue ✓</b> next to it.</p></div></div>
+
+  </div>
+  <div class="card"><div class="vp-part">PART 2 · CONNECT (EVERY TIME)</div>
+  <div class="vp-step"><img src="training-img/vpn-5-connected.jpg" alt="F5 Connection screen with the Connection toggle on and status Connected" loading="lazy">
+    <div><h3><span class="n">6</span>Turn on the connection</h3>
+      <p>Tap <b>Connection</b> in the bottom left to get back to the main screen. Turn the <b>Connection</b> switch on and <b>sign in with your work BP login</b> when it asks.</p>
+      <p>You're in when <b>Status</b> says <b>Connected</b> with a timer counting up.</p></div></div>
+
+  </div>
+  <div class="card"><div class="vp-part">PART 3 · OPEN THE PLANT MAP</div>
+  <div class="vp-step"><img src="training-img/vpn-6-xm-home.jpg" alt="XM app home screen with the Design Map tile highlighted" loading="lazy">
+    <div><h3><span class="n">7</span>Open Design Map in XM</h3>
+      <p>With the VPN still connected, open the <b>XM app</b>. On the main screen, scroll down and tap <b>Design Map</b>.</p>
+      <h3 style="margin-top:14px"><span class="n">8</span>Sign in if it asks</h3>
+      <p>You may get one more quick sign-in. Then the plant map loads.</p></div></div>
+
+  </div>
+  <div class="card">
+    <h3>What you'll see</h3>
+    <p>Example below on made-up streets. Your real map looks like this, with your actual plant.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:18px;align-items:flex-start;margin-top:10px">
+      <div class="vp-phone"><svg id="vp-map" viewBox="0 0 360 600" role="img" aria-label="Example Design Maps screen on made-up streets"></svg></div>
+      <div style="flex:1 1 260px">
+        <div class="collist plain">
+          <div><b>Street · Sat · Topo · Night</b> — switch the background map. Pick whichever is easiest for you to read.</div>
+          <div><b>Boxed numbers</b> — tap values (23, 20, 17, 14, 11, 8). Bigger number = takes more off, closer to the amp.</div>
+          <div><b>Triangles</b> — amplifiers. The point shows which way the signal goes.</div>
+          <div><b>Lines and other symbols</b> — use the map key in Module 5; ask your supervisor about anything you don't recognize.</div>
+          <div><b>Arrow (bottom right)</b> — jump to where you're standing.</div>
+        </div>
+        <p style="margin-top:10px">For the full symbol key and what each part does, see <a href="#tap" style="color:var(--dot)">Module 5 · The tap →</a></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Map won't load?</h3>
+    <div class="collist plain">
+      <div><b>Check F5</b> — Status has to say <b>Connected</b>. If it doesn't, turn the switch off and on and sign in again.</div>
+      <div><b>Wrong configuration</b> — in F5 Settings, make sure <b>Comcast BP VPN</b> has the ✓ and Web Logon is on.</div>
+      <div><b>Still blank</b> — close XM completely, reopen it, and go back into Design Map.</div>
+    </div>
+  </div>
+  <div class="take">Connect F5 first, then open <span class="k">XM → Design Map</span>. No VPN, no map.</div>
+  <div class="vp-zoom" id="vp-zoom"><img alt=""></div>
 </section>
 
 <!-- ===================== BEFORE YOU LEAVE ===================== -->
@@ -2816,11 +2898,13 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
       {t:"XB10",a:"DOCSIS 4.0 gateway",c:"modem",m:"fdx",d:"Comcast's DOCSIS 4.0 gateway, built for FDX. Also runs mid-, high- and ultra-high-split upstream, tunes up to 1.8 GHz, Wi-Fi 7, two 10 Gbps ports.",tip:"Solid white light = online and working."},
       {t:"Actual Tx Power",a:"Act Tx, actual transmit power",c:"modem",m:"fdx",d:"What the modem is really transmitting on an upstream block, next to Tx Power (what it's expected to send). On the D4.0 OFDMA table it must be 25–54 dBmV.",tip:""},
       {t:"Ranging Status",a:"ranging",c:"modem",m:"fdx",d:"Whether the modem has finished lining up its timing and power with the CMTS on that upstream block. 4.0 means done; anything else, it isn't using that block.",tip:""},
+      {t:"F5 Access",a:"VPN app, Comcast BP VPN",c:"field",m:"maps",d:"The VPN app you use to connect your phone to the Comcast BP VPN. The plant map in XM only loads while it says Connected.",tip:"Server: https://vendor.vpn.comcast.net, with Web Logon on."},
+      {t:"Design Map",a:"plant map, design maps",c:"field",m:"maps",d:"The plant map in the XM app: hardline, amps, taps and tap values on top of the street map.",tip:"Connect F5 first, then XM → Design Map."},
       {t:"RTM",a:"maintenance referral",c:"field",m:"localize",d:"Sends a problem to the maintenance (plant) team instead of fixing it on the drop.",tip:"Open one with proof: the fault shows up right at the tap port, even with new fittings and a known-good jumper."}
     ];
     G.sort(function(x,y){ return x.t.toLowerCase()<y.t.toLowerCase()?-1:1; });
     var secs=[].slice.call(document.querySelectorAll('section.mod')), modName={};
-    var gn=0; secs.forEach(function(s){ var id=s.id.slice(2), num=(['start','basics','talk','leave','quiz','cheat','glossary'].indexOf(id)<0)?++gn:0; modName[id]=(num?'Module '+num+': ':'')+s.getAttribute('data-title'); });
+    var gn=0; secs.forEach(function(s){ var id=s.id.slice(2), num=(['start','basics','talk','maps','leave','quiz','cheat','glossary'].indexOf(id)<0)?++gn:0; modName[id]=(num?'Module '+num+': ':'')+s.getAttribute('data-title'); });
     var cat='all', q='', quiz=false, list=$('g-list'), cats=$('g-cats'), order=G.slice();
     function esc(s){ return String(s).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
     function hl(s){ s=esc(s); if(!q) return s; var re=new RegExp('('+esc(q).replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','ig'); return s.replace(re,'<mark>$1</mark>'); }
@@ -2882,12 +2966,13 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
     upstream:'TX vs the tap value, one home or the whole node, and the home-run test.',
     drop:'Fittings, cable handling, grounding and in-home layout — so the job doesn\'t come back.',
     fdx:'DOCSIS 4.0: shared up/down band, the XB10, and the D4.0 OFDMA upstream table.',
+    maps:'Set up the Comcast BP VPN on your phone and open the plant map in XM.',
     leave:'The two-minute checklist to tick off before you close every job.',
     cheat:'Every limit and number on one printable page.',
     quiz:'38 questions and field scenarios from every module, with your score.',
     glossary:'Plain-English definitions for 60+ terms — search it or quiz yourself.'};
-  var ICON={basics:'🧭 ',talk:'🔁 ',leave:'✅ ',quiz:'🏁 ',cheat:'📋 ',glossary:'📖 '}, KICK={basics:'BEFORE YOU START',talk:'BEFORE YOU START · PART 2',leave:'EVERY JOB',quiz:'CHECK YOURSELF',cheat:'REFERENCE',glossary:'REFERENCE'}, cnt=0;
-  MODS.forEach(function(m){ m.num = (['start','basics','talk','leave','quiz','cheat','glossary'].indexOf(m.id)<0) ? ++cnt : 0; });
+  var ICON={basics:'🧭 ',talk:'🔁 ',maps:'🗺️ ',leave:'✅ ',quiz:'🏁 ',cheat:'📋 ',glossary:'📖 '}, KICK={basics:'BEFORE YOU START',talk:'BEFORE YOU START · PART 2',maps:'FIELD TOOLS',leave:'EVERY JOB',quiz:'CHECK YOURSELF',cheat:'REFERENCE',glossary:'REFERENCE'}, cnt=0;
+  MODS.forEach(function(m){ m.num = (['start','basics','talk','maps','leave','quiz','cheat','glossary'].indexOf(m.id)<0) ? ++cnt : 0; });
   function num(m){ return m.num; }
   function label(i){ var m=MODS[i]; return (m.num?m.num+'. ':'')+(ICON[m.id]||'')+m.title; }
   MODS.forEach(function(m,i){
@@ -2944,7 +3029,7 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
     var pref='pc'; try{ pref=localStorage.getItem('rf-layout')||'pc'; }catch(e){}
     if(pref!=='phone') document.body.classList.add('pcok');
     MODS.forEach(function(m){ var kids=[].slice.call(m.el.children).filter(function(c){ return c.tagName!=='STYLE'&&c.tagName!=='SCRIPT'; });
-      function narrow(c){ return c.classList.contains('card') && !c.querySelector('svg,.svgwrap,.glist,.gtools,#lg-grid,.chain,.ptree,.tabwrap,#bp-words,.px-wrap,#up-taps,.up-grid,.dr-figs,.dr-lay,.dr-steps,.cs-grid,#bl-list,#fx-tbl,#fx-led,.fx-pipe') ; }
+      function narrow(c){ return c.classList.contains('card') && !c.querySelector('svg,.svgwrap,.glist,.gtools,#lg-grid,.chain,.ptree,.tabwrap,#bp-words,.px-wrap,#up-taps,.up-grid,.dr-figs,.dr-lay,.dr-steps,.cs-grid,#bl-list,.vp-step,.vp-phone,#fx-tbl,#fx-led,.fx-pipe') ; }
       for(var i=0;i<kids.length-1;i++){ if(narrow(kids[i])&&narrow(kids[i+1])){ kids[i].classList.add('half'); kids[i+1].classList.add('half'); i++; } } });
     var b=document.createElement('button'); b.className='pclay';
     function lab(){ b.textContent=document.body.classList.contains('pcok')?'📱 Switch to phone layout':'🖥 Switch to PC layout'; }
@@ -3121,6 +3206,45 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
     drawScan();
   })();
 
+
+  /* ================= VPN & plant maps ================= */
+  (function(){
+    var svg=$('vp-map'); if(!svg) return; var NS='http://www.w3.org/2000/svg';
+    function mk(n,a,t){ var e=document.createElementNS(NS,n); for(var k in a) e.setAttribute(k,a[k]); if(t!=null) e.textContent=t; svg.appendChild(e); return e; }
+    var F='-apple-system,Segoe UI,Roboto,sans-serif';
+    mk('rect',{x:0,y:0,width:360,height:600,fill:'#f2f1ec'});
+    mk('rect',{x:0,y:0,width:360,height:96,fill:'#3a3a3c'});
+    mk('text',{x:14,y:44,fill:'#0a84ff','font-size':20,'font-family':F},'‹ XM');
+    mk('text',{x:180,y:44,fill:'#fff','font-size':19,'font-weight':700,'text-anchor':'middle','font-family':F},'Design Maps');
+    mk('rect',{x:8,y:60,width:200,height:28,rx:8,fill:'#2c2c2e'}); mk('rect',{x:104,y:62,width:46,height:24,rx:6,fill:'#636366'});
+    [['Street',30],['Sat',80],['Topo',127],['Night',178]].forEach(function(t){ mk('text',{x:t[1],y:79,fill:'#fff','font-size':12,'text-anchor':'middle','font-family':F},t[0]); });
+    [218,253,288,323].forEach(function(x,i){ mk('rect',{x:x,y:60,width:30,height:28,rx:7,fill:i?'#2c2c2e':'#fff'}); });
+    // streets
+    function street(y,name){ mk('rect',{x:0,y:y-9,width:360,height:18,fill:'#fff'}); mk('text',{x:70,y:y+4,fill:'#555','font-size':11,'font-family':F,'letter-spacing':1},name); }
+    street(186,'MAPLE ST'); street(330,'OAK ST'); street(474,'BIRCH ST');
+    mk('rect',{x:20,y:96,width:16,height:504,fill:'#fff'}); mk('text',{x:31,y:240,fill:'#555','font-size':11,'font-family':F,transform:'rotate(90 31 240)'},'ELM AVE');
+    // houses
+    [[110,150],[200,260],[260,290],[350,400],[410,440],[500,540]].forEach(function(r){ for(var x=46;x<330;x+=48){ mk('rect',{x:x,y:r[0],width:36,height:r[1]-r[0]-6,rx:3,fill:'#e3e1da',stroke:'#d2d0c8'}); } });
+    // trunk
+    mk('path',{d:'M340 96 V600',stroke:'#22d3ee','stroke-width':3,fill:'none'});
+    function line(y,taps,ampX,houses,hy){
+      mk('line',{x1:40,x2:340,y1:y-14,y2:y-14,stroke:'#e11d48','stroke-width':2});
+      mk('line',{x1:40,x2:330,y1:y,y2:y,stroke:'#d946ef','stroke-width':2,'stroke-dasharray':'2 3'});
+      mk('path',{d:'M'+ampX+' '+(y-12)+' l22 12 l-22 12 z',fill:'#fff',stroke:'#1d4ed8','stroke-width':1.6});
+      taps.forEach(function(t,i){ var x=ampX+38+i*52; mk('rect',{x:x-11,y:y-9,width:22,height:18,fill:'#fff',stroke:'#a855f7'}); mk('text',{x:x,y:y+4,fill:'#7c3aed','font-size':11,'text-anchor':'middle','font-family':F},t); });
+    }
+    line(230,[23,20,17,14,11],46,[101,103,105,107,109,111],212);
+    line(372,[23,20,17,14,8],46,[201,203,205,207,209,211],356);
+    line(516,[20,17,14,11,8],46,[301,303,305,307,309,311],500);
+    mk('circle',{cx:322,cy:568,r:20,fill:'rgba(0,0,0,.08)'}); mk('path',{d:'M314 576 l18 -16 l-6 22 l-3 -8 z',fill:'#fff',stroke:'#999'});
+    mk('rect',{x:0,y:584,width:360,height:16,fill:'#6b6b6b'}); mk('text',{x:180,y:596,fill:'#fff','font-size':9,'text-anchor':'middle','font-family':F},'EXAMPLE · made-up streets, not real plant');
+    // copy button + zoom
+    document.querySelectorAll('#m-maps .vp-copy').forEach(function(b){ b.addEventListener('click',function(){ var t=$(b.getAttribute('data-copy')).textContent;
+      (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){ b.textContent='Copied ✓'; setTimeout(function(){ b.textContent='Copy'; },1500); },function(){ b.textContent='Select it'; }); }); });
+    var z=$('vp-zoom'); document.querySelectorAll('#m-maps .vp-step img').forEach(function(im){ im.addEventListener('click',function(){ z.querySelector('img').src=im.src; z.querySelector('img').alt=im.alt; z.classList.add('on'); }); });
+    z.addEventListener('click',function(){ z.classList.remove('on'); });
+  })();
+
   /* ================= Before you leave ================= */
   (function(){
     var list=$('bl-list'); if(!list) return;
@@ -3172,6 +3296,8 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
         ['153000000 Hz is…',['153 MHz','15.3 MHz','1,530 MHz'],'Drop six zeros to go from hertz to megahertz.']],
       upstream:[['CM SNR low, Port SNR fine. Where’s the problem?',['This home','The node','The CMTS'],'The node’s upstream is clean overall, so this modem’s own path is the problem.'],
         ['You connect the modem at the ground block and TX drops and the errors stop. What next?',['Put the house back one leg at a time to find the bad leg','RTM it','Replace the modem'],'Clean at the ground block means the problem is inside. The leg that brings it back is your culprit.']],
+      maps:[['The Design Map won\u2019t load. What do you check first?',['That F5 Access says Connected','That the XM app is updated','That location is on'],'The plant map only loads over the Comcast BP VPN, so F5 has to be connected first.'],
+        ['When you add the configuration in F5, which switch has to be on?',['Web Logon','Use Certificate','Connect On Demand'],'Turn on Web Logon so you sign in with your work BP login. Leave the others off.']],
       fdx:[['On the D4.0 OFDMA Upstream table, what range must Actual Tx Power be in?',['25–54 dBmV','33–53 dBmV','Under 3 dB'],'FDX OFDMA upstream has its own window: 25 to 54 dBmV.'],
         ['What lets FDX send upstream and downstream on the same frequencies?',['Echo cancellation at the node','A bigger diplexer in the house','Higher TX power'],'The node cancels out its own downstream so it can still hear the modems talking up.']],
       drop:[['How far past the front of the fitting should the center conductor stick out?',['About ⅛ inch','Flush or recessed','About an inch'],'About ⅛ inch makes solid contact without bending or damaging the port.'],
