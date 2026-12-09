@@ -53,7 +53,6 @@ button.on{background:color-mix(in srgb,var(--acc) 16%,var(--panel2));border-colo
   body.pcok .vo{position:sticky;top:12px;z-index:15;box-shadow:0 8px 20px rgb(0 0 0/.25)}
   body.pcok .card > .svgwrap,body.pcok .card .svgwrap{max-width:980px;margin-left:auto;margin-right:auto}
   body.pcok .pclay{display:inline-flex}
-  body.pcok .wgrid{grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}
 }
 .pclay{display:none;font-size:12px;padding:5px 10px;margin-top:14px;color:var(--mut)}
 @media (min-width:1100px){ body:not(.pcok) .pclay{display:inline-flex;position:fixed;right:14px;bottom:14px;z-index:40} }
@@ -304,16 +303,20 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
     <style>
       .wgrp{font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--acc);font-weight:700;margin:14px 0 8px}
       .wgrp:first-of-type{margin-top:4px}
-      .wgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px} @media (max-width:700px){.wgrid{grid-template-columns:repeat(2,minmax(0,1fr))}} @media (max-width:360px){.wgrid{grid-template-columns:1fr}}
+      .wgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px} @media (max-width:700px){.wgrid{grid-template-columns:repeat(2,minmax(0,1fr))}} @media (max-width:360px){.wgrid{grid-template-columns:1fr}} #bp-words{container-type:inline-size} @container (min-width:900px){.wgrid{grid-template-columns:repeat(6,minmax(0,1fr))}}
       .wcard{text-align:left;padding:10px 12px;border-radius:10px;display:flex;flex-direction:column;gap:3px;width:100%}
       .wcard b{font-size:15px;color:var(--ink)}
       .wcard span{font-size:13px;color:var(--mut);line-height:1.4}
-      .wcard i{font-style:normal;font-size:11.5px;color:var(--acc);opacity:0;transition:opacity .15s;margin-top:2px}
-      .wcard:hover i,.wcard:focus-visible i{opacity:1}
-      @media (hover:none){.wcard i{opacity:.8}}
+      .wcard{transition:transform .16s ease-in;transform-style:preserve-3d;align-self:start;min-height:112px}
+      .wcard.turn{transform:rotateY(90deg)}
+      .wcard i{font-style:normal;font-size:11.5px;color:var(--acc);margin-top:auto;padding-top:4px}
+      .wcard.back{background:color-mix(in srgb,var(--acc) 10%,var(--panel2));border-color:color-mix(in srgb,var(--acc) 45%,var(--line))}
+      .wcard.back span{color:var(--ink);font-size:13px}
+      .wcard .wtip{font-size:12.5px;color:var(--mut);border-left:3px solid var(--acc);padding-left:8px;margin-top:4px}
+      .wcard .wmore{font-size:12px;color:var(--dot);text-decoration:underline;margin-top:6px;cursor:pointer;align-self:flex-start}
     </style>
     <h3>Words you'll hear in this course</h3>
-    <p>Don't memorize these — just get familiar. Every one comes back later. Tap a card for the full definition in the glossary.</p>
+    <p>Don't memorize these — just get familiar. Every one comes back later. Tap a card to flip it for the full definition. Tap it again to flip back.</p>
     <div id="bp-words"></div>
   </div>
 
@@ -1608,8 +1611,15 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
     WORDS.forEach(function(g){ var h=document.createElement('div'); h.className='wgrp'; h.textContent=g[0]; wh.appendChild(h);
       var gr=document.createElement('div'); gr.className='wgrid';
       g[1].forEach(function(w){ var b=document.createElement('button'); b.className='wcard';
-        b.innerHTML='<b>'+w[0]+(w[0]==='Attenuation'?' <span style="font-size:13px;color:var(--mut);font-weight:400">(loss)</span>':'')+'</b><span>'+w[1]+'</span><i>Full definition →</i>';
-        b.addEventListener('click',function(){ location.hash='glossary'; setTimeout(function(){ if(window.__glossOpen) window.__glossOpen(w[0]); },0); });
+        var title='<b>'+w[0]+(w[0]==='Attenuation'?' <span style="font-size:13px;color:var(--mut);font-weight:400">(loss)</span>':'')+'</b>';
+        function front(){ b.classList.remove('back'); b.setAttribute('aria-pressed','false'); b.innerHTML=title+'<span>'+w[1]+'</span><i>↻ Tap to flip</i>'; }
+        function back(){ var e=(window.__GL||[]).filter(function(x){ return x.t.toLowerCase()===w[0].toLowerCase(); })[0];
+          b.classList.add('back'); b.setAttribute('aria-pressed','true');
+          b.innerHTML=title+'<span>'+(e?e.d:w[1])+'</span>'+(e&&e.tip?'<span class="wtip">'+e.tip+'</span>':'')+'<span class="wmore" role="link" tabindex="0">More in the glossary →</span>';
+          var m=b.querySelector('.wmore'); m.addEventListener('click',function(ev){ ev.stopPropagation(); location.hash='glossary'; setTimeout(function(){ if(window.__glossOpen) window.__glossOpen(w[0]); },0); }); }
+        front();
+        b.addEventListener('click',function(){ if(b.classList.contains('turn')) return; var toBack=!b.classList.contains('back'); b.classList.add('turn');
+          setTimeout(function(){ if(toBack) back(); else front(); b.classList.remove('turn'); },160); });
         gr.appendChild(b); });
       wh.appendChild(gr); });
   })();
@@ -2697,6 +2707,7 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
         var n=p[0]==='all'?G.length:G.filter(function(g){ return g.c===p[0]; }).length;
         var b=document.createElement('button'); b.innerHTML=esc(p[1])+'<b>'+n+'</b>'; if(p[0]===cat) b.className='on';
         b.addEventListener('click',function(){ cat=p[0]; chips(); render(); }); cats.appendChild(b); }); }
+    window.__GL=G;
     window.__glossOpen=function(term){ cat='all'; q=term; $('g-q').value=term; chips(); render(); };
     function render(){
       var rows=order.filter(match);
