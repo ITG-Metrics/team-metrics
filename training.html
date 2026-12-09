@@ -740,7 +740,7 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
 
   <div class="card">
     <h3>Upstream works in reverse</h3>
-    <p>The tap value costs the same on the way back up. A modem on a <span class="k">23 tap has to shout louder</span> to reach the amp than one on an 8 tap. So a TX in the high 40s on a 23 tap can be perfectly normal — while that same TX on an 8 tap points to extra loss in the house.</p>
+    <p>The tap value costs the same on the way back up. A modem on a <span class="k">23 tap has to shout louder</span> to reach the amp than one on an 8 tap. So a TX in the low-to-mid 40s on a 23 tap can be perfectly normal — while that same TX on an 8 tap points to extra loss in the house.</p>
   </div>
 
   <div class="card">
@@ -1174,7 +1174,7 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
   <div class="card">
     <h3>The readings that matter</h3>
     <div class="collist plain">
-      <div><b>TX</b> — how loud the modem has to talk. Window 33–53. Judge it against the <b>tap value</b>: high 40s is normal on a 23 tap, a warning on an 8.</div>
+      <div><b>TX</b> — how loud the modem has to talk. Window 33–53. Judge it against the <b>tap value</b>: low-to-mid 40s is normal on a 23 tap, a warning sign on an 8.</div>
       <div><b>T3</b> — the modem called out and the CMTS didn't answer. Usually noise or a TX problem on the way up.</div>
       <div><b>T4</b> — the modem missed its regular check-ins. Enough of those and it <b>resets</b> and starts over.</div>
       <div><b>Rx at the CMTS</b> — what the CMTS hears. It steers every modem to land near 0, so it's rarely the clue. TX is.</div>
@@ -1194,7 +1194,7 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
     <div class="up-scale"><span>25</span><span>33</span><span>40</span><span>47</span><span>53</span><span>57</span></div>
     <div class="tp-read" id="up-read" style="margin-top:12px"></div>
     <div class="take" id="up-take"></div>
-    <p style="font-size:12px;margin:10px 0 0">Example numbers to show the pattern: the starting TX per tap value and the part losses are typical values, not a spec. Upstream rides on low frequencies (about 5–85 MHz), so cable costs much less going up than coming down; splitters cost about the same both ways.</p>
+    <p style="font-size:12px;margin:10px 0 0">Approximate numbers to show the pattern: the starting TX per tap value (about 43 on a 23 tap, about 36 on an 8) and the part losses are estimates, not a spec. Your plant's real numbers can run a few dB either way. Upstream rides on low frequencies (about 5–85 MHz), so cable costs much less going up than coming down; splitters cost about the same both ways.</p>
   </div>
 
   <div class="card">
@@ -1222,7 +1222,7 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
   </div>
   <div class="take">Judge TX by the tap value, read Port SNR against CM SNR, and <span class="k">take the house out of the picture</span> to prove where the problem is.</div>
   <button class="scriptbtn" data-script="s-upstream" style="margin-top:14px">🎙 Voiceover script</button>
-  <div class="script" id="s-upstream"><span class="lbl">Module 11 · ~1:00</span><p>Upstream problems hide from your meter. The customer tells you: slow uploads, video calls freezing, the internet dropping and coming back. The PHT tells you: TX failing, partial upstream, T3 or T4 timeouts. Start with TX, and judge it by the tap value. Every splitter and fitting costs the same on the way up, so the modem has to talk louder to make up for it. High forties is normal on a 23 tap and a warning on an 8. Next, put Port SNR next to CM SNR. Port SNR low and the neighbors are struggling? That's the node. Port SNR fine but this modem is dirty? That's this home. Then prove it: connect the modem at the ground block and run the PHT again. Clean now? The problem is in the house — put it back one leg at a time. Still bad at the tap? That's the plant. Save both PHTs and R-T-M.</p></div>
+  <div class="script" id="s-upstream"><span class="lbl">Module 11 · ~1:00</span><p>Upstream problems hide from your meter. The customer tells you: slow uploads, video calls freezing, the internet dropping and coming back. The PHT tells you: TX failing, partial upstream, T3 or T4 timeouts. Start with TX, and judge it by the tap value. Every splitter and fitting costs the same on the way up, so the modem has to talk louder to make up for it. Mid forties is normal on a 23 tap and a warning sign on an 8. Next, put Port SNR next to CM SNR. Port SNR low and the neighbors are struggling? That's the node. Port SNR fine but this modem is dirty? That's this home. Then prove it: connect the modem at the ground block and run the PHT again. Clean now? The problem is in the house — put it back one leg at a time. Still bad at the tap? That's the plant. Save both PHTs and R-T-M.</p></div>
 </section>
 
 <!-- ===================== CLEAN DROP ===================== -->
@@ -2189,7 +2189,7 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
       VALS.forEach(function(v,i){ hi-=cab(1002)*SPAN/100; lo-=cab(108)*SPAN/100;
         if(fault==='plant' && i===2){ hi-=9; lo-=2.5; }
         var ph=hi-v, pl=lo-v; if(fault==='port' && i===3){ ph-=10; pl-=10; }
-        out.push({v:v,inH:hi,inL:lo,pH:ph,pL:pl,tx:Math.round(30+v*0.75)});
+        out.push({v:v,inH:hi,inL:lo,pH:ph,pL:pl,tx:Math.round(36+(v-8)*0.47)});
         hi-=THRU[v]; lo-=THRU[v]; });
       return out; }
     function fmt1(x){ return (x>0?'+':'')+x.toFixed(1); }
@@ -2291,7 +2291,7 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
     var Q=[
       ['You’re on a 23 tap, two spans from the amp. The port reads clearly uphill, about +11 dB of tilt. What does that tell you?',['Normal for a tap near the amp','The amp is bad','The drop is bad'],0,'Near the amp the hardline still carries the amp’s uphill tilt. That’s expected there.'],
       ['Every port on an 8 tap reads about 8 dB lower than the 11 tap before it. Where’s the problem?',['In the house','On the hardline between the two taps','In the modem'],1,'All ports low means the signal arriving at the tap is low — the hardline before it. Prove it with both readings and RTM.'],
-      ['Same house drop, same TX: 47 dBmV. On which tap is that more worrying?',['A 23 tap','An 8 tap'],1,'A 23 tap adds a lot of upstream loss, so high TX is normal there. On an 8 tap that TX means extra loss somewhere else — usually in the house.']];
+      ['Same house drop, same TX: 45 dBmV. On which tap is that more worrying?',['A 23 tap','An 8 tap'],1,'A 23 tap adds a lot of upstream loss, so high TX is normal there. On an 8 tap that TX means extra loss somewhere else — usually in the house.']];
     var qw=$('tp-quiz');
     Q.forEach(function(q){ var d=document.createElement('div'); d.className='tp-q'; d.innerHTML='<div>'+q[0]+'</div><div class="opts"></div><div class="ans"></div>';
       q[1].forEach(function(o,i){ var b=document.createElement('button'); b.textContent=o; b.addEventListener('click',function(){ d.querySelectorAll('.opts button').forEach(function(x,k){ x.classList.remove('right','wrong'); if(k===q[2]) x.classList.add('right'); });
@@ -2402,7 +2402,7 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
       ['windows','Levels in spec','The modem’s TX is 54 dBmV. What does that tell you?',['It fails: the modem is shouting, there’s too much upstream loss','It’s healthy, higher TX is better','It fails because TX is too low'],0,'TX fails at 53 and above, and below 33. A high TX means the modem has to work hard to be heard: too much loss on the way back.'],
       ['windows','Levels in spec','Which of these fails the PHT on the downstream?',['An SC-QAM channel with SNR of 31 dB','An OFDM slice at −14 dBmV','An SC-QAM channel at −11.5 dBmV'],0,'SC-QAM SNR fails under 33 dB. OFDM slices fail below −15, and SC-QAM levels fail past ±12, so the other two pass.'],
       ['tap','The tap','What does a bigger tap number (23 vs 8) mean?',['The tap takes more off the hardline, so the house gets less','The tap gives the house more signal','The tap has more ports'],0,'The tap value is how much it takes away. Big numbers go where the hardline is strongest, right after an amp.'],
-      ['tap','The tap','Two houses, both with TX at 47 dBmV. One is on a 23 tap, one on an 8 tap. Which one is a concern?',['The house on the 8 tap','The house on the 23 tap','Neither'],0,'The tap value costs the same on the way back up. TX in the high 40s is normal on a 23 tap; on an 8 tap it means extra loss in the house.'],
+      ['tap','The tap','Two houses, both with TX at 45 dBmV. One is on a 23 tap, one on an 8 tap. Which one is a concern?',['The house on the 8 tap','The house on the 23 tap','Neither'],0,'The tap value costs the same on the way back up. TX in the mid 40s is normal on a 23 tap; on an 8 tap it means extra loss in the house.'],
       ['scan','Loss, tilt & the scan','You hook up after a long run of RG6. What does the scan usually look like?',['A smooth downhill slope: highs lower than lows','A flat line','A sharp drop at one channel'],0,'Coax loses more at high frequencies, so a long run tilts the scan downhill in a smooth ramp.','tilt'],
       ['impairments','Impairment catalog','What is this scan showing?',['Roll-off: the top of the band falls away','Suck-out','Standing waves'],0,'Levels are normal, then fall off a cliff near the top, and the MER drops with them. Classic roll-off: a bad fitting, water, or a part not rated for the full band.','fault'],
       ['impairments','Impairment catalog','What is this scan showing?',['A suck-out: a chunk of channels dips, then recovers','Roll-off','Normal tilt'],0,'A notch in the middle that comes back on the other side is a suck-out, usually from a damaged cable or bad fitting.','suck'],
@@ -2874,7 +2874,7 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
     function paint(){
       tapsEl.querySelectorAll('button').forEach(function(b){ b.classList.toggle('on',+b.getAttribute('data-v')===tap); });
       partsEl.querySelectorAll('button').forEach(function(b){ b.classList.toggle('on',!!on[b.getAttribute('data-p')]); });
-      var base=30+0.75*tap, add=0, list=[]; PARTS.forEach(function(p){ if(on[p[0]]){ add+=p[2]; list.push(p[1].toLowerCase()); } });
+      var base=36+(tap-8)*0.47, add=0, list=[]; PARTS.forEach(function(p){ if(on[p[0]]){ add+=p[2]; list.push(p[1].toLowerCase()); } });
       var tx=base+add; $('up-needle').style.left='calc('+pc(Math.max(LO,Math.min(HI,tx)))+' - 2px)';
       var st= tx>=53?['st-r','TX fail: 53 and up']: tx<33?['st-r','TX fail: under 33']: tx>=47?['st-a','In window, but high']:['st-g','In window'];
       $('up-read').innerHTML='<div class="stat"><small>Tap '+tap+' with a normal drop</small><b>'+base.toFixed(1)+' dBmV</b></div>'+
@@ -2882,8 +2882,8 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
         '<div class="stat"><small>Modem TX</small><b>'+tx.toFixed(1)+' dBmV</b> <span class="pill '+st[0]+'">'+st[1]+'</span></div>';
       var t;
       if(tx>=53) t='<b>Fails.</b> The modem can’t talk loud enough to make up for '+(add?'the '+add.toFixed(1)+' dB the house adds':'this much loss')+'. '+(add?'Take out the extra splitting and fix the fittings before anything else.':'With nothing added in the house, look at the drop and the tap.');
-      else if(add>=7) t='<b>Passes, but the house is costing '+add.toFixed(1)+' dB.</b> '+(tap<=11?'On an '+tap+' tap there’s not much headroom left: one more bad fitting and it fails.':'It still fits under 53 on a '+tap+' tap, but the same house on an 8 tap would be '+(36+add).toFixed(1)+'.')+' Home-run the modem if you can.';
-      else if(tx>=47) t='<b>High, and that’s normal here.</b> A '+tap+' tap takes a lot off on the way up too. Judge TX by the tap value, not by the number alone.';
+      else if(add>=7) t='<b>Passes, but the house is costing '+add.toFixed(1)+' dB.</b> '+(53-tx<4?'Only '+(53-tx).toFixed(1)+' dB left before 53: one more bad fitting and it fails.':(tap>=17?'The same house on an 8 tap would read about '+(36+add).toFixed(1)+'.':'There\u2019s still room before 53, but that much loss is worth cleaning up.'))+' Home-run the modem if you can.';
+      else if(tx>=47) t='<b>Getting high.</b> The '+tap+' tap accounts for about '+base.toFixed(0)+' of it and the house adds '+add.toFixed(1)+' dB. Trim the house losses so there’s room before 53.';
       else t='<b>Healthy.</b> The modem has room to spare. '+(tap<=11?'On a small tap, keep it that way: keep the in-home splitting to a minimum.':'');
       $('up-take').innerHTML=t;
     }
@@ -2916,7 +2916,7 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
   /* ================= Before you leave ================= */
   (function(){
     var list=$('bl-list'); if(!list) return;
-    var G=[['📶 Signal',[['PHT passes, and you saved it','On a trouble call, save the before and after.'],['TX makes sense for the tap value','High 40s on a 23 tap is fine; on an 8 tap, find the loss.'],['No warnings you can’t explain','A WAN Score or Flux warning gets looked at, not ignored.']]],
+    var G=[['📶 Signal',[['PHT passes, and you saved it','On a trouble call, save the before and after.'],['TX makes sense for the tap value','Mid 40s on a 23 tap is fine; on an 8 tap, find the loss.'],['No warnings you can’t explain','A WAN Score or Flux warning gets looked at, not ignored.']]],
       ['🔧 Drop',[['Every fitting made right and wrench-tight','Weather-sealed outside.'],['Every unused port terminated','On the tap, the ground block and every splitter.'],['Ground block bonded','Copper, 14 AWG or bigger, short and straight, 20 ft or less on a house.'],['Cable secured, drip loop, no kinks or crushed spots','']]],
       ['🏠 Inside',[['Modem on the lowest-loss leg','First splitter, or the high leg of a 3-way.'],['Extra splitters and dead legs removed','']]],
       ['🙋 Customer',[['Wired speed test done','Then check Wi-Fi in the rooms they actually use.'],['Every service tested with the customer','TV, internet and voice, whatever they have.'],['Work area cleaned up','']]]];
