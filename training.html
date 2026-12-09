@@ -1093,7 +1093,7 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
   <div class="card">
     <h3>The plan</h3>
     <div class="two">
-      <div class="box"><p><b>1 · Find the carrier.</b> On the customer's TV box, tune the channel that's pixelating and open the hidden diagnostics menu. It shows the exact frequency that channel is coming in on.</p></div>
+      <div class="box"><p><b>1 · Find the carrier.</b> On the customer's <b>wired main X1 box</b> (XG1 or XG2), tune the channel that's pixelating and open the hidden diagnostics menu. It shows the exact frequency that channel is coming in on.</p></div>
       <div class="box"><p><b>2 · Test it at the tap.</b> On the XM2-M, run the QAM analysis / quality-over-time tool on that frequency and watch it for a few minutes.</p></div>
       <div class="box"><p><b>3 · Read it.</b> Rising pre-errors, <i>any</i> post-errors, or MER that's low or dips under 33 dB = trouble on that carrier.</p></div>
       <div class="box"><p><b>4 · Make the call.</b> Bad at the tap = plant, so RTM with the readings. Clean at the tap = the problem is inside: work in toward the box.</p></div>
@@ -1102,6 +1102,7 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
 
   <div class="card">
     <h3>Step 1 · Find the channel's frequency on the TV box</h3>
+    <div class="whatis" style="margin:0 0 12px;border-color:color-mix(in srgb,var(--warn) 50%,var(--line));background:color-mix(in srgb,var(--warn) 10%,var(--panel2))"><p style="margin:0"><b>⚠ Only works on wired main X1 boxes</b> — the <b>XG1</b> and <b>XG2</b>. It does <b>not</b> work on <b>Xi</b> boxes (Xi5, Xi6 and the like) or on wireless / <b>Xumo</b> boxes. If the pixelation is on one of those and there's an XG in the home, tune the same channel on the XG to read the frequency.</p></div>
     <p>Practice on this box. <span class="k">Tune the pixelating channel first</span> — the menu shows the frequency of whatever is on screen.</p>
     <div class="px-wrap">
       <div><div class="px-tv"><div class="px-scr" id="px-scr"><div class="px-pix" id="px-pix"></div><div class="px-menu" id="px-menu"><h5 id="px-mt">Press OK button to display</h5><div class="px-cols"><div class="px-list" id="px-list"></div><div class="px-det" id="px-det"></div></div></div></div></div>
@@ -1156,7 +1157,7 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
   </div>
   <div class="take">Find the channel's carrier on the box, test that exact frequency at the tap, and watch it over time. <span class="k">Post-errors at the tap = plant. Clean at the tap = work your way in.</span></div>
   <button class="scriptbtn" data-script="s-pixel" style="margin-top:14px">🎙 Voiceover script</button>
-  <div class="script" id="s-pixel"><span class="lbl">Module 10 · ~1:00</span><p>Pixelation on one channel is usually one carrier, not the whole signal. So first, find which carrier that channel rides on. Tune the box to the channel that's pixelating, hold Exit on the remote until the light flashes, press down twice, then press 2. Go to OSD Diagnostics, then Diag Details page 2 of 2. The frequency line shows it in hertz — drop the last six zeros to get megahertz, so 153 million hertz is 153 megahertz. Now go to the tap, open the QAM tool on your meter, enter that frequency, and let it run a few minutes. Watch three things: MER should stay steady in the mid to high thirties — under 33, or dipping, is a fail. Pre-errors that keep climbing mean trouble is building. And any post-errors at all are what the customer sees as pixelation. Bad at the tap? That's the plant — save the readings and R-T-M. Clean at the tap? The problem is inside — test your way in until it goes bad.</p></div>
+  <div class="script" id="s-pixel"><span class="lbl">Module 10 · ~1:00</span><p>Pixelation on one channel is usually one carrier, not the whole signal. So first, find which carrier that channel rides on. This only works on a wired main X1 box, an XG1 or XG2, not on Xi boxes or wireless Xumo boxes. Tune the box to the channel that's pixelating, hold Exit on the remote until the light flashes, press down twice, then press 2. Go to OSD Diagnostics, then Diag Details page 2 of 2. The frequency line shows it in hertz — drop the last six zeros to get megahertz, so 153 million hertz is 153 megahertz. Now go to the tap, open the QAM tool on your meter, enter that frequency, and let it run a few minutes. Watch three things: MER should stay steady in the mid to high thirties — under 33, or dipping, is a fail. Pre-errors that keep climbing mean trouble is building. And any post-errors at all are what the customer sees as pixelation. Bad at the tap? That's the plant — save the readings and R-T-M. Clean at the tap? The problem is inside — test your way in until it goes bad.</p></div>
 </section>
 
 <!-- ===================== UPSTREAM ===================== -->
@@ -1602,7 +1603,7 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
       <tr><td>RANGING_STATUS</td><td>can't range on a channel</td></tr><tr><td>Flux / ICFR</td><td>reflection on that device's leg</td></tr><tr><td>T3 / T4</td><td>no ranging reply / missed check-ins (resets)</td></tr><tr><td>WAN Score</td><td>week-long health; read it as a trend</td></tr></table></div>
     <div class="cs-box"><h3>QAM tool at the tap</h3><table>
       <tr><td>MER</td><td>steady mid-to-high 30s; under 33 or dipping = fail</td></tr><tr><td>Pre-errors</td><td>a few OK; climbing = trouble building</td></tr><tr><td>Post-errors</td><td>any at all = red flag</td></tr>
-      <tr><td>Find the carrier</td><td>Hold Exit → ▼ ▼ → 2 → OSD Diagnostics → Diag Details 2/2</td></tr></table></div>
+      <tr><td>Find the carrier</td><td>Wired main X1 only (XG1/XG2): hold Exit → ▼ ▼ → 2 → OSD Diagnostics → Diag Details 2/2</td></tr></table></div>
     <div class="cs-box"><h3>Fix it or RTM</h3><table>
       <tr><td>Bad at the tap</td><td>all ports? plant: save scans, RTM</td></tr><tr><td>Clean at the tap</td><td>it's yours: work in to where it goes bad</td></tr><tr><td>Slow internet</td><td>wired test first; fast wired = Wi-Fi, not RF</td></tr><tr><td>Ground</td><td>14 AWG+, ≤ 20 ft on a house</td></tr></table></div>
   </div>
