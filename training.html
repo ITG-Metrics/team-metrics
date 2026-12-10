@@ -2,6 +2,8 @@
 <html lang="en" data-theme="color" data-mode="light">
 <head>
 <meta charset="utf-8">
+<script>try{if(localStorage.getItem("rf-page-lang")==="es"&&!/[?&]lang=en/.test(location.search)){try{sessionStorage.setItem("rf-ref",document.referrer)}catch(e){}location.replace("training-es.html"+location.hash)}}catch(e){}</script>
+
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RF Field Training — Cable &amp; DOCSIS Basics</title>
 <meta name="robots" content="noindex">
@@ -218,7 +220,7 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
     .nav a span{opacity:.7;margin-right:4px}
   </style>
   <div class="in">
-    <div class="brand" style="justify-content:space-between">📡 <span style="flex:1">RF Field <b>Training</b></span><style>#langsw .lsw-c{display:none} @media(max-width:700px){#langsw .lsw-t{display:none} #langsw .lsw-c{display:inline}}</style><a id="langsw" title="Español / English" href="training-es.html" onclick="this.href=this.getAttribute('href').split('#')[0]+location.hash" style="white-space:nowrap;font-size:13px;font-weight:600;color:var(--mut);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:5px 11px;background:var(--panel2);margin-right:6px;gap:6px;display:inline-flex;align-items:center"><span class="lsw-f">🇪🇸</span><span class="lsw-c">ES</span><span class="lsw-t">Español</span></a><a id="backsc" href="./" style="white-space:nowrap;font-size:13px;font-weight:600;color:var(--mut);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:5px 11px;background:var(--panel2)">← Scorecard</a></div>
+    <div class="brand" style="justify-content:space-between">📡 <span style="flex:1">RF Field <b>Training</b></span><style>#langsw .lsw-c{display:none} @media(max-width:700px){#langsw .lsw-t{display:none} #langsw .lsw-c{display:inline}}</style><a id="langsw" title="Español / English" href="training-es.html" onclick="try{localStorage.setItem('rf-page-lang','es')}catch(e){} this.href=this.getAttribute('href').split('#')[0]+location.hash" style="white-space:nowrap;font-size:13px;font-weight:600;color:var(--mut);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:5px 11px;background:var(--panel2);margin-right:6px;gap:6px;display:inline-flex;align-items:center"><span class="lsw-f">🇪🇸</span><span class="lsw-c">ES</span><span class="lsw-t">Español</span></a><a id="backsc" href="./" style="white-space:nowrap;font-size:13px;font-weight:600;color:var(--mut);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:5px 11px;background:var(--panel2)">← Scorecard</a></div>
     <nav class="nav" id="nav" aria-label="Modules"></nav>
   </div>
 </header>
@@ -3383,7 +3385,7 @@ function grpLabel(g){ return (g.n>=1&&g.n<=5?g.n+' · ':'')+g.name; }
     window.scrollTo(0,0);
   }
   window.addEventListener('hashchange',show); show();
-  try { if (/jim\.html/.test(document.referrer)) $('backsc').href='jim.html'; } catch(e){}
+  try { var rr=document.referrer; try{ rr+=' '+(sessionStorage.getItem('rf-ref')||''); }catch(e){} if (/jim\.html/.test(rr)) $('backsc').href='jim.html'; } catch(e){}
   /* ---- phone / tablet: bottom bar + collapsible module list ---- */
   (function(){
     function prog(){ try{ var p=JSON.parse(localStorage.getItem('rf-progress')||'null'); return (p&&p.done)||{}; }catch(e){ return {}; } }
