@@ -1,7 +1,6 @@
-# Last inbox run: Dec 10, 2026 11:40 AM (Eastern)
+# Last inbox run: Dec 10, 2026 11:42 AM (Eastern)
 
-## ✅ medallia_surveys_2026-12-10.csv
-- Dillon: surveys through Dec 10, 2026 — 13 new, 79 this fiscal month.
-- Jim: surveys through Dec 10, 2026 — 22 new, 165 this fiscal month.
+## ❌ repeats_locked_2026-12-10.json
+- Not used: jim: the repeats include a tech who isn't on that team (7026, 7044, 7189).
 
-Changed: data/dillon.js, data/jim.js
+Changed: nothing
