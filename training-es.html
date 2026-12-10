@@ -1280,6 +1280,7 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
       <div><b>Ubicación</b>: en el lugar donde el cable entra a la casa, o cerca.</div>
       <div><b>Cable</b>: cobre aislado, <b>calibre 14 AWG o más grueso</b>, lo más corto y derecho que puedas.</div>
       <div><b>Largo</b>: en casas de una y dos familias, el cable de tierra no puede ser <b>de más de 20 pies</b>.</div>
+      <div><b>Etiquétalo</b>: una <b>etiqueta verde en las dos puntas</b> del cable: en el ground block y en el punto de bonding.</div>
       <div><b>Dónde se conecta</b>: al sistema de tierra del edificio: la terminal de bonding en el servicio eléctrico, el electrodo de tierra o su cable, o una tubería de agua de metal dentro de 5 pies de donde entra.</div>
       <div><b>¿Más de 20 pies?</b> El código permite una varilla de tierra aparte, pero solo si está unida (bonding) a la tierra eléctrica. Sigue el procedimiento de tu compañía.</div>
       <div><b>Nunca</b> dejes un ground block sin aterrizar, ni lo unas a una línea de gas o a algo que no sea parte del sistema de tierra.</div>
@@ -1626,7 +1627,7 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
     <h3>Puesta a tierra vs. bonding</h3>
     <div class="two">
       <div class="box"><p><b style="color:var(--dot)">La puesta a tierra</b> (grounding) conecta el sistema eléctrico de la casa a la tierra, normalmente con una varilla de tierra en el medidor de luz. <span class="k">Eso lo hace FPL o el electricista, no nosotros.</span></p></div>
-      <div class="box"><p><b style="color:var(--acc)">El bonding</b> conecta nuestro cable a esa misma tierra, desde el ground block con un cable de cobre. <span class="k">Ese es nuestro trabajo.</span> Todo queda al mismo voltaje, así que una descarga no tiene por qué brincar entre el cable y la luz.</p></div>
+      <div class="box"><p><b style="color:var(--acc)">El bonding</b> conecta nuestro cable a esa misma tierra, desde el ground block con un cable de cobre, con una <b>etiqueta verde en las dos puntas</b>. <span class="k">Ese es nuestro trabajo.</span> Todo queda al mismo voltaje, así que una descarga no tiene por qué brincar entre el cable y la luz.</p></div>
     </div>
     <p style="margin-top:10px">Nosotros no hacemos nuestra propia tierra. Nos conectamos a la que ya tiene la casa.</p>
   </div>
@@ -1655,14 +1656,16 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
       <rect x="230" y="200" width="46" height="26" rx="4" fill="#e9eef2" stroke="#6b7480" stroke-width="2"/>
       <circle cx="243" cy="213" r="3.5" fill="#6b7480"/><circle cx="253" cy="213" r="3.5" fill="#6b7480"/><circle cx="263" cy="213" r="3.5" fill="#6b7480"/>
       <path d="M276 213 L300 213" stroke="#c98a3a" stroke-width="2.5"/>
-      <text x="253" y="246" text-anchor="middle">Bond block</text>
+      <text x="234" y="200" text-anchor="end">Bond block</text>
       <!-- our ground block + drop -->
       <path d="M40 30 C70 60 90 150 100 205" fill="none" stroke="#1d1d1d" stroke-width="4"/>
       <rect x="88" y="200" width="30" height="22" rx="4" fill="#9aa4ae" stroke="#6b7480" stroke-width="2"/>
       <path d="M118 211 L160 211 L160 120" fill="none" stroke="#1d1d1d" stroke-width="4"/>
       <text x="14" y="292" text-anchor="start" class="lb">Ground block</text>
       <path d="M103 222 C110 262 200 262 243 216" fill="none" stroke="#2fae5a" stroke-width="3" stroke-dasharray="7 4"/>
-      <text class="bdx" x="170" y="275" text-anchor="middle" style="fill:#2fae5a;font-weight:700">cable de bonding</text>
+      <g transform="translate(110 238) rotate(-15)"><rect x="-7" y="-11" width="14" height="20" rx="3" fill="#2fae5a" stroke="#1d7a3d"/><circle cx="0" cy="-6" r="2" fill="var(--panel2)"/></g><g transform="translate(236 236) rotate(30)"><rect x="-7" y="-11" width="14" height="20" rx="3" fill="#2fae5a" stroke="#1d7a3d"/><circle cx="0" cy="-6" r="2" fill="var(--panel2)"/></g>
+                  <text class="bdx" x="704" y="334" text-anchor="end" style="fill:#2fae5a;font-weight:700">🏷 Etiqueta verde en las dos puntas del cable</text>
+      <text class="bdx" x="171" y="278" text-anchor="middle" style="fill:#2fae5a;font-weight:700">cable de bonding</text>
       <!-- water pipe -->
       <rect x="560" y="130" width="14" height="170" fill="#c8823a" stroke="#8a5a2a"/>
       <rect x="574" y="186" width="40" height="12" fill="#c8823a" stroke="#8a5a2a"/>
@@ -1689,9 +1692,10 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
   <div class="card">
     <h3>El cable</h3>
     <p>Cobre, <b>calibre 14 AWG o más grueso</b>. Mantenlo <b>corto y derecho</b>, <b>20 pies o menos</b> en una casa de una o dos familias. Bien apretado en las dos puntas: el ground block y el punto de bonding.</p>
+    <p><b style="color:#2fae5a">🏷 Etiqueta verde en las dos puntas.</b> Pon una etiqueta verde de “No quitar” en el cable en el ground block <span class="k">y</span> en el punto de bonding, para que nadie lo corte ni lo desconecte. Es obligatorio en cada trabajo.</p>
     <div class="bd-no"><b class="h">Nunca hagas bonding a</b><p>Un tubo de gas, PVC u otro tubo de plástico, una línea de riego, o una cerca. Y nunca dejes el ground block sin bonding.</p></div>
   </div>
-  <div class="take">Haz el bonding a la <span class="k">tierra que ya tiene la casa</span>, la opción más alta a la que llegues: el bond block primero, el clip de la caja del medidor al último.</div>
+  <div class="take">Haz el bonding a la <span class="k">tierra que ya tiene la casa</span>, la opción más alta a la que llegues: el bond block primero, el clip de la caja del medidor al último. <span class="k">Etiqueta verde en las dos puntas.</span></div>
   <div class="bd-zoom" id="bd-zoom"><figure><img alt=""><figcaption></figcaption></figure></div>
   <script>
   (function(){
@@ -1730,7 +1734,7 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
     <h3>En qué fijarte</h3>
     <div class="qx-look">
       <div><b>Ground block en la caja</b>Montado dentro de la caja, no colgando suelto en la pared.</div>
-      <div><b>Con bonding y etiqueta</b>Cable verde de bonding, corto y derecho, a la tierra de la casa (mira ⚡ Bonding).</div>
+      <div><b>Con bonding y etiqueta</b>Cable verde de bonding, corto y derecho, a la tierra de la casa, con una etiqueta verde en las dos puntas (mira ⚡ Bonding).</div>
       <div><b>Lazo de servicio ordenado</b>El coax acomodado en un lazo limpio dentro de la caja, sin dobleces ni curvas cerradas.</div>
       <div><b>Cable asegurado</b>El drop y las líneas de adentro con grapas en la pared, derechas y a nivel.</div>
       <div><b>Protegido hasta el piso</b>El cable baja por conduit o un riser, no suelto por la pared.</div>
@@ -3151,7 +3155,7 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
       {t:"Repeat",a:"callback, repeat visit",c:"field",m:"localize",d:"El cliente necesitó otra visita poco después de tu trabajo.",tip:""},
       {t:"Home run",a:"home-run wiring",c:"plant",m:"drop",d:"Cableado donde cada salida tiene su propio cable de regreso a un solo splitter cerca del ground block, en vez de splitters encadenados uno tras otro.",tip:"Pon el módem en el primer splitter para que pierda lo menos posible."},
       {t:"Daisy chain",a:"cascaded splitters",c:"plant",m:"drop",d:"Splitters alimentados uno tras otro, así que la última salida paga por cada splitter antes de ella.",tip:"Nunca dejes el módem al final de una cadena."},
-      {t:"Ground wire",a:"bonding conductor, grounding conductor",c:"plant",m:"drop",d:"El cable de cobre del ground block al sistema de tierra del edificio. Lleva a tierra una descarga de rayo o de corriente que venga por el cable.",tip:"Mínimo del NEC: cobre calibre 14 AWG, lo más corto y derecho posible, 20 pies o menos en una casa de una o dos familias."},
+      {t:"Ground wire",a:"bonding conductor, grounding conductor",c:"plant",m:"drop",d:"El cable de cobre del ground block al sistema de tierra del edificio. Lleva a tierra una descarga de rayo o de corriente que venga por el cable.",tip:"Mínimo del NEC: cobre calibre 14 AWG, lo más corto y derecho posible, 20 pies o menos en una casa de una o dos familias. Etiqueta verde en las dos puntas."},
       {t:"Drip loop",a:"",c:"plant",m:"drop",d:"Una curva hacia abajo en el cable justo antes de entrar a la casa, para que la lluvia escurra por abajo en vez de seguir el cable hacia adentro.",tip:""},
       {t:"FDX",a:"Full Duplex DOCSIS",c:"spectrum",m:"fdx",d:"Un sistema DOCSIS 4.0 donde 108–684 MHz lleva subida y bajada al mismo tiempo, separadas por cancelación de eco en el nodo.",tip:"En FDX la subida puede llegar hasta 684 MHz, así que el daño en ese rango afecta las dos direcciones."},
       {t:"Mid-split",a:"85 MHz split",c:"spectrum",m:"rx-tx",d:"Planta donde la subida va de 5–85 MHz y la bajada empieza en 108 MHz.",tip:""},
@@ -3631,7 +3635,7 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
   (function(){
     var list=$('bl-list'); if(!list) return;
     var G=[['📶 Signal',[['El PHT pasa, y lo guardaste','En una llamada de servicio, guarda el antes y el después.'],['El TX tiene sentido para el valor del tap','Mediados de 40 en un tap de 23 está bien; en un tap de 8, busca la pérdida.'],['Ninguna advertencia que no puedas explicar','Una advertencia de WAN Score o de Flux se revisa, no se ignora.'],['Escaneo de ingress corrido en el drop','Puerto 1 del medidor en el drop, no en el tap. Plana cerca de −50; nada en −30 o más.']]],
-      ['🔧 Drop',[['Cada conector bien hecho y apretado con llave','Sellado contra el clima afuera.'],['Cada puerto sin usar terminado','En el tap, el ground block y cada splitter.'],['Ground block aterrizado','Cobre, calibre 14 AWG o más grueso, corto y derecho, 20 pies o menos en una casa.'],['Cable asegurado, drip loop, sin dobleces ni partes aplastadas','']]],
+      ['🔧 Drop',[['Cada conector bien hecho y apretado con llave','Sellado contra el clima afuera.'],['Cada puerto sin usar terminado','En el tap, el ground block y cada splitter.'],['Ground block aterrizado','Cobre, calibre 14 AWG o más grueso, corto y derecho, 20 pies o menos en una casa. Etiqueta verde en las dos puntas.'],['Cable asegurado, drip loop, sin dobleces ni partes aplastadas','']]],
       ['🏠 Inside',[['Módem en la pata con menos pérdida','Primer splitter, o la pata alta de uno de 3 salidas.'],['Splitters de más y patas muertas quitados','']]],
       ['🙋 Customer',[['Prueba de velocidad por cable hecha','Luego revisa el Wi-Fi en los cuartos que de verdad usan.'],['Cada servicio probado con el cliente','TV, internet y voz, lo que tengan.'],['Área de trabajo limpia','']]]];
     var KEY='rf-leave', st={}; try{ st=JSON.parse(localStorage.getItem(KEY)||'{}')||{}; }catch(e){ st={}; }
@@ -3679,7 +3683,8 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
       upstream:[['CM SNR bajo, Port SNR bien. ¿Dónde está el problema?',['En esta casa','El nodo','El CMTS'],'La subida del nodo está limpia en general, así que el problema es el camino propio de este módem.'],
         ['Conectas el módem en el ground block y el TX baja y los errores paran. ¿Qué sigue?',['Vuelve a conectar la casa una pata a la vez para encontrar la pata mala','Hazle RTM','Cambias el módem'],'Limpio en el ground block quiere decir que el problema es adentro. La pata que lo hace volver es la culpable.']],
       bond:[['El bond block en el medidor está ahí mismo. ¿Dónde haces el bonding?',['El bond block','El tubo de agua','El clip de la caja del medidor'],'Siempre la opción más alta a la que llegues. El bond block es el número 1.'],
-        ['¿A cuál de estos le puedes hacer bonding?',['Un tubo de agua de metal cerca de donde entra','Un tubo de gas','Una línea de agua de PVC'],'El tubo de agua de metal es la opción 5. Nunca gas, nunca tubo de plástico.']],
+        ['¿A cuál de estos le puedes hacer bonding?',['Un tubo de agua de metal cerca de donde entra','Un tubo de gas','Una línea de agua de PVC'],'El tubo de agua de metal es la opción 5. Nunca gas, nunca tubo de plástico.'],
+        ['¿Dónde van las etiquetas verdes en el cable de bonding?',['En las dos puntas: en el ground block y en el punto de bonding','Solo en el ground block','Solo en el punto de bonding'],'Va una etiqueta verde en cada punta, para que nadie corte ni desconecte el cable de ningún lado.']],
       iscan:[['¿Dónde conectas el medidor para el escaneo de ingress?',['En el tap, en el drop que va a la casa','En el puerto del tap','En el módem'],'En el drop, para que el escaneo pruebe el drop y todo el cableado de la casa. En el puerto del tap estás probando la planta.'],
         ['La gráfica de ingress muestra Max −27. ¿Y ahora qué?',['Falla: encuéntralo y cambia el cable o conector malo','Pasa, está por debajo de 0','Mira más de cerca, pero pasa'],'−30 o más falla el estándar del PHT de Comcast. Aísla en el ground block y luego cambia lo que esté malo.']],
       maps:[['El Design Map no carga. ¿Qué revisas primero?',['Que F5 Access diga Connected','Que la app XM esté actualizada','Que la ubicación esté prendida'],'El mapa de planta solo carga por el Comcast BP VPN, así que F5 tiene que estar conectado primero.'],
