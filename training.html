@@ -256,7 +256,7 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
     <h3>How to use it</h3>
     <p style="margin:0">First time through, start with <a href="#basics">🧭 The big picture</a>, then go in order — each module builds on the last. Every module has a <span class="k">🎙 voiceover</span> that plays when you open it (turn Auto-play off if you'd rather read). Hit a term you don't know? The <a href="#glossary">📖 Glossary</a> has it.</p>
     <button class="scriptbtn" data-script="s-start">🎙 Voiceover script</button>
-    <div class="script" id="s-start"><span class="lbl">Start here · ~0:20</span><p>This is your RF library. Start with the big picture — how the signal gets from the headend to the house — then ten short modules. Everything on these pages moves, so play with it. Go in order the first time. The goal is simple: see the problem on the meter before you leave, and stop coming back to the same house.</p></div>
+    <div class="script" id="s-start"><span class="lbl">Start here · ~0:20</span><p>This is your RF library. Start with the big picture — how the signal gets from the headend to the house — then work through the groups in order, from how cable works up to troubleshooting. Everything on these pages moves, so play with it. Go in order the first time. The goal is simple: see the problem on the meter before you leave, and stop coming back to the same house.</p></div>
   </div>
 </section>
 
@@ -340,6 +340,8 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
   </div>
   <div class="take">Connect F5 first, then open <span class="k">XM → Design Map</span>. No VPN, no map.</div>
   <div class="vp-zoom" id="vp-zoom"><img alt=""></div>
+  <button class="scriptbtn" data-script="s-maps" style="margin-top:14px">🎙 Voiceover script</button>
+  <div class="script" id="s-maps"><span class="lbl">Module 0.2 · ~0:50</span><p>Before your first job, set up your phone so you can see the plant. Download F5 Access from the App Store. Open it, tap Settings in the bottom right, then Add Configuration. Name it Comcast BP VPN, set the server to vendor dot VPN dot Comcast dot net, turn on Web Logon, and save. Make sure that configuration has the check mark. Back on the main screen, flip the connection on and sign in with your work BP login. Once F5 says Connected, open the XM app, scroll down and tap Design Map. Sign in again if it asks, and the plant map loads: hardline, amps, taps and tap values on top of the street map. If the map won't load, check F5 first.</p></div>
 </section>
 
 <!-- ===================== THE BIG PICTURE ===================== -->
@@ -817,7 +819,7 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
   </div>
   <div class="take">Good fittings, gentle bends, every port terminated, a solid ground, and the modem on the best leg. <span class="k">Do it right once and the job doesn't come back.</span></div>
   <button class="scriptbtn" data-script="s-drop" style="margin-top:14px">🎙 Voiceover script</button>
-  <div class="script" id="s-drop"><span class="lbl">Module 12 · ~1:00</span><p>Almost every fix in this course ends with: re-make the fitting. Here's how to do it right. Cut the cable square, strip it with the right tool, fold the braid back with no stray strands, and check the center conductor: clean, straight, and flush to about an eighth of an inch past the fitting. Compress it fully and tighten it with a wrench, not your fingers. Outside, use weather-sealed fittings. Handle the cable gently: no kinks, no crushed spots, a drip loop at the entry, and terminate every port you're not using. Ground it: the ground block goes near the entry, with copper wire at least 14 gauge, as short and straight as you can, and never more than 20 feet on a house. Then lay out the house: the modem goes on the first splitter, not the end of a chain, and take out anything the customer doesn't use. Do it right once, and the job doesn't come back.</p></div>
+  <div class="script" id="s-drop"><span class="lbl">Module 12 · ~1:00</span><p>Almost every fix in this course ends with: re-make the fitting. Here's how to do it right. Cut the cable square, strip it with the right tool, fold the braid back with no stray strands, and check the center conductor: clean, straight, and flush to about an eighth of an inch past the fitting. Compress it fully and tighten it with a wrench, not your fingers. Outside, use weather-sealed fittings. Handle the cable gently: no kinks, no crushed spots, a drip loop at the entry, and terminate every port you're not using. Bond it: the ground block goes near the entry, with copper wire at least 14 gauge, as short and straight as you can, never more than 20 feet on a house, and a green tag on both ends. Then lay out the house: the modem goes on the first splitter, not the end of a chain, and take out anything the customer doesn't use. Do it right once, and the job doesn't come back.</p></div>
 </section>
 
 <!-- ===================== BONDING ===================== -->
@@ -932,6 +934,8 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
     pick('1');
   })();
   </script>
+  <button class="scriptbtn" data-script="s-bond" style="margin-top:14px">🎙 Voiceover script</button>
+  <div class="script" id="s-bond"><span class="lbl">Module 2.2 · ~1:05</span><p>Every drop gets bonded to the home's existing ground. Grounding is the power company's job: it ties the home's electrical system to the earth. Bonding is ours: a copper wire from the ground block to that same ground, so a surge from lightning or a power fault goes to ground instead of through the TV, the modem, or a person. Use the first spot on the list you can reach. One, the bond block at the meter. Two, the FPL ground rod. Three, the FPL ground wire. Four, the metal conduit on top of the meter. Five, a metal water pipe near where it enters the house, never PVC. Six, the clip with the green screw on the meter box. The wire is copper, 14 gauge or bigger, short and straight, 20 feet or less. Put a green tag on both ends, at the ground block and at the bond point. And never bond to a gas pipe or plastic pipe.</p></div>
 </section>
 
 <!-- ===================== GOOD QC EXAMPLES ===================== -->
@@ -1000,6 +1004,8 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
     z.addEventListener('touchend',function(e){ if(x0===null) return; var dx=e.changedTouches[0].clientX-x0; if(Math.abs(dx)>40) show(dx<0?k+1:k-1); x0=null; });
   })();
   </script>
+  <button class="scriptbtn" data-script="s-qcx" style="margin-top:14px">🎙 Voiceover script</button>
+  <div class="script" id="s-qcx"><span class="lbl">Module 2.3 · ~0:40</span><p>These are real jobs from our techs that passed QC. Look at what they have in common. The ground block is mounted inside the box. The bonding wire is short, straight, and tagged on both ends. The coax sits in a clean service loop with no kinks. Cables are clipped to the wall, straight and level, and run down in conduit instead of hanging loose. Every fitting is tight and sealed, and every open port is terminated. Before you close the box, take the photo a QC would take. If it doesn't look like these, fix it first.</p></div>
 </section>
 
 <!-- ===================== 4. WINDOWS ===================== -->
@@ -1058,7 +1064,7 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
   <p style="font-size:12px">Fail lines match the PHT. SC-QAM RX fails past ±12 dBmV (12.0 passes, 12.1 fails), and an SC-QAM channel fails if its SNR is under 33 dB. OFDM slices fail below −15 dBmV, and an OFDM block fails if its mean MER is under 33 dB. TX fails under 33 or at 53 and up. The upper OFDM level limit isn't shown.</p>
   <div class="take">In window isn't “as high as possible.” It's <span class="k">in the middle, with room either way.</span></div>
   <button class="scriptbtn" data-script="s-windows" style="margin-top:14px">🎙 Voiceover script</button>
-  <div class="script" id="s-windows"><span class="lbl">Module 4 · ~0:55</span><p>Levels have a window, and the PHT grades you on it. For RX, every SC-QAM channel fails at plus or minus twelve — so aim near zero and give yourself room. For the OFDM blocks it's different: each slice fails below minus fifteen, and the whole block fails if its mean MER drops under thirty-three. For TX, the PHT fails under thirty-three, or at fifty-three and up. Up near fifty-three, the modem's shouting through loss in the upstream path. Passing by a hair isn't the goal — the middle of the window is, so it still passes next week.</p></div>
+  <div class="script" id="s-windows"><span class="lbl">Module 4 · ~0:55</span><p>Levels have a window, and the PHT grades you on it. For RX, every SC-QAM channel, the whole block from 108 to 633 megahertz, fails at plus or minus twelve — so aim near zero and give yourself room. For the OFDM blocks it's different: each slice fails below minus fifteen, and the whole block fails if its mean MER drops under thirty-three. For TX, the PHT fails under thirty-three, or at fifty-three and up. Up near fifty-three, the modem's shouting through loss in the upstream path. Passing by a hair isn't the goal — the middle of the window is, so it still passes next week.</p></div>
 </section>
 
 <!-- ===================== TAP ===================== -->
@@ -1804,6 +1810,8 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
     <p style="font-size:12.5px;margin:12px 0 0">First draft built from this course. Your supervisor's notes on what's common in your area win.</p>
   </div>
   <div class="take">Same order every time: <span class="k">what does the customer say → test at the house → test at the tap → fix or RTM.</span></div>
+  <button class="scriptbtn" data-script="s-calls" style="margin-top:14px">🎙 Voiceover script</button>
+  <div class="script" id="s-calls"><span class="lbl">Module 4.6 · ~0:45</span><p>These are the calls you'll see over and over. Pixelation on one channel, pixelation on everything, slow internet, internet that keeps dropping, slow uploads, one TV acting up, a PHT that won't pass at the end of an install, and the repeat visit. Each card tells you what to check first, what it usually turns out to be, how to fix it, and when it's really an RTM. The rule doesn't change: test at the tap. Bad at the tap on every port is plant. Clean at the tap means it's yours, so work in until you find it. Each card links back to the module that explains it.</p></div>
 </section>
 
 <!-- ===================== BEFORE YOU LEAVE ===================== -->
@@ -1822,6 +1830,8 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
     <div id="bl-list"></div>
     <div class="take" id="bl-done" style="display:none;margin-top:14px">All done. Close it out with confidence. 👍</div>
   </div>
+  <button class="scriptbtn" data-script="s-leave" style="margin-top:14px">🎙 Voiceover script</button>
+  <div class="script" id="s-leave"><span class="lbl">Module 5.1 · ~0:40</span><p>Two minutes before you close the job. The PHT passes, and you saved it. TX makes sense for the tap value. No warnings you can't explain. You ran the ingress scan on the drop. Every fitting is right and wrench-tight, every unused port is terminated, and the ground block is bonded with a green tag on both ends. The cable is secured with a drip loop. The modem is on the lowest-loss leg, and extra splitters are gone. You ran a wired speed test, tested every service with the customer, and cleaned up. Tick them off, every job.</p></div>
 </section>
 
 <!-- ===================== FINAL QUIZ ===================== -->
@@ -1846,6 +1856,8 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
     <div class="fq-top"><span class="fq-meta" id="fq-pos"></span><div class="fq-bar"><i id="fq-prog"></i></div><span class="fq-meta" id="fq-pts"></span></div>
     <div id="fq-body"></div>
   </div>
+  <button class="scriptbtn" data-script="s-quiz" style="margin-top:14px">🎙 Voiceover script</button>
+  <div class="script" id="s-quiz"><span class="lbl">Module 5.2 · ~0:15</span><p>Time to check yourself. Forty questions and field scenarios from every module. Pick an answer to see why it's right or wrong. At the end you'll get your score, and a list of the modules worth going back to.</p></div>
 </section>
 
 <!-- ===================== CHEAT SHEET ===================== -->

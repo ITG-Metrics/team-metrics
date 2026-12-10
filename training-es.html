@@ -256,7 +256,7 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
     <h3>Cómo usarlo</h3>
     <p style="margin:0">La primera vez, empieza con <a href="#basics">🧭 El panorama general</a> y sigue en orden: cada módulo se apoya en el anterior. Cada módulo tiene una <span class="k">🎙 narración</span> que suena cuando lo abres (apaga la reproducción automática si prefieres leer). ¿Una palabra que no conoces? Está en el <a href="#glossary">📖 Glosario</a>.</p>
     <button class="scriptbtn" data-script="s-start">🎙 Guion de la narración</button>
-    <div class="script" id="s-start"><span class="lbl">Empieza aquí · ~0:20</span><p>Esta es tu biblioteca de RF. Empieza con el panorama general, cómo llega la señal del headend a la casa, y luego los módulos cortos. Todo en estas páginas se mueve, así que juega con ello. La primera vez, ve en orden. La meta es sencilla: ver el problema en el medidor antes de irte y dejar de volver a la misma casa.</p></div>
+    <div class="script" id="s-start"><span class="lbl">Empieza aquí · ~0:20</span><p>Esta es tu biblioteca de RF. Empieza con el panorama general, cómo llega la señal del headend a la casa, y luego sigue los grupos en orden, desde cómo funciona el cable hasta resolver problemas. Todo en estas páginas se mueve, así que juega con ello. La primera vez, ve en orden. La meta es sencilla: ver el problema en el medidor antes de irte y dejar de volver a la misma casa.</p></div>
   </div>
 </section>
 
@@ -340,6 +340,8 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
   </div>
   <div class="take">Conecta F5 primero, y luego abre <span class="k">XM → Design Map</span>. Sin VPN, no hay mapa.</div>
   <div class="vp-zoom" id="vp-zoom"><img alt=""></div>
+  <button class="scriptbtn" data-script="s-maps" style="margin-top:14px">🎙 Guion de la narración</button>
+  <div class="script" id="s-maps"><span class="lbl">Módulo 0.2 · ~0:50</span><p>Antes de tu primer trabajo, prepara tu teléfono para poder ver la planta. Descarga F5 Access de la App Store. Ábrela, toca Settings abajo a la derecha, y luego Add Configuration. Ponle de nombre Comcast BP VPN, pon el servidor vendor punto VPN punto Comcast punto net, prende Web Logon, y guarda. Asegúrate de que esa configuración tenga la palomita. De vuelta en la pantalla principal, prende la conexión y entra con tu usuario de trabajo de BP. Cuando F5 diga Connected, abre la app XM, baja y toca Design Map. Si te pide entrar otra vez, hazlo, y el mapa de planta carga: hardline, amplificadores, taps y sus valores encima del mapa de calles. Si el mapa no carga, revisa F5 primero.</p></div>
 </section>
 
 <!-- ===================== THE BIG PICTURE ===================== -->
@@ -817,7 +819,7 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
   </div>
   <div class="take">Buenos conectores, curvas suaves, cada puerto terminado, una tierra sólida, y el módem en la mejor pierna. <span class="k">Hazlo bien una vez y el trabajo no regresa.</span></div>
   <button class="scriptbtn" data-script="s-drop" style="margin-top:14px">🎙 Guion de la narración</button>
-  <div class="script" id="s-drop"><span class="lbl">Módulo 12 · ~1:00</span><p>Casi todos los arreglos de este curso terminan igual: rehaz el conector. Así se hace bien. Corta el cable derecho, pélalo con la herramienta correcta, dobla la malla hacia atrás sin hilos sueltos, y revisa el conductor central: limpio, derecho, y como un octavo de pulgada fuera del conector. Comprímelo completo y apriétalo con llave, no con los dedos. Afuera, usa conectores sellados contra el agua. Trata el cable con cuidado: sin dobleces, sin partes aplastadas, un drip loop en la entrada, y termina cada puerto que no uses. Aterrízalo: el ground block va cerca de la entrada, con cable de cobre de calibre 14 o más grueso, lo más corto y derecho posible, y nunca más de 20 pies en una casa. Después organiza la casa: el módem va en el primer splitter, no al final de una cadena, y quita todo lo que el cliente no use. Hazlo bien una vez, y el trabajo no regresa.</p></div>
+  <div class="script" id="s-drop"><span class="lbl">Módulo 12 · ~1:00</span><p>Casi todos los arreglos de este curso terminan igual: rehaz el conector. Así se hace bien. Corta el cable derecho, pélalo con la herramienta correcta, dobla la malla hacia atrás sin hilos sueltos, y revisa el conductor central: limpio, derecho, y como un octavo de pulgada fuera del conector. Comprímelo completo y apriétalo con llave, no con los dedos. Afuera, usa conectores sellados contra el agua. Trata el cable con cuidado: sin dobleces, sin partes aplastadas, un drip loop en la entrada, y termina cada puerto que no uses. Haz el bonding: el ground block va cerca de la entrada, con cable de cobre de calibre 14 o más grueso, lo más corto y derecho posible, nunca más de 20 pies en una casa, y con una etiqueta verde en las dos puntas. Después organiza la casa: el módem va en el primer splitter, no al final de una cadena, y quita todo lo que el cliente no use. Hazlo bien una vez, y el trabajo no regresa.</p></div>
 </section>
 
 <!-- ===================== BONDING ===================== -->
@@ -932,6 +934,8 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
     pick('1');
   })();
   </script>
+  <button class="scriptbtn" data-script="s-bond" style="margin-top:14px">🎙 Guion de la narración</button>
+  <div class="script" id="s-bond"><span class="lbl">Módulo 2.2 · ~1:05</span><p>Cada drop se une a la tierra que ya tiene la casa. La puesta a tierra es trabajo de la compañía de luz: conecta el sistema eléctrico de la casa a la tierra. El bonding es el nuestro: un cable de cobre del ground block a esa misma tierra, para que una descarga de un rayo o de una falla eléctrica se vaya a tierra en vez de pasar por la TV, el módem, o una persona. Usa el primer lugar de la lista al que puedas llegar. Uno, el bond block en el medidor. Dos, la varilla de tierra de FPL. Tres, el cable de tierra de FPL. Cuatro, el conduit de metal encima del medidor. Cinco, un tubo de agua de metal cerca de donde entra a la casa, nunca PVC. Seis, el clip con el tornillo verde en la caja del medidor. El cable es de cobre, calibre 14 o más grueso, corto y derecho, de 20 pies o menos. Ponle una etiqueta verde en las dos puntas, en el ground block y en el punto de bonding. Y nunca hagas bonding a un tubo de gas o de plástico.</p></div>
 </section>
 
 <!-- ===================== GOOD QC EXAMPLES ===================== -->
@@ -1000,6 +1004,8 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
     z.addEventListener('touchend',function(e){ if(x0===null) return; var dx=e.changedTouches[0].clientX-x0; if(Math.abs(dx)>40) show(dx<0?k+1:k-1); x0=null; });
   })();
   </script>
+  <button class="scriptbtn" data-script="s-qcx" style="margin-top:14px">🎙 Guion de la narración</button>
+  <div class="script" id="s-qcx"><span class="lbl">Módulo 2.3 · ~0:40</span><p>Estos son trabajos reales de nuestros técnicos que pasaron el QC. Fíjate en lo que tienen en común. El ground block está montado dentro de la caja. El cable de bonding es corto, derecho, y tiene etiqueta en las dos puntas. El coax está en un lazo de servicio limpio, sin dobleces. Los cables están con grapas en la pared, derechos y a nivel, y bajan por conduit en vez de colgar sueltos. Cada conector está apretado y sellado, y cada puerto abierto está terminado. Antes de cerrar la caja, toma la foto que tomaría un QC. Si no se ve como estas, arréglalo primero.</p></div>
 </section>
 
 <!-- ===================== 4. WINDOWS ===================== -->
@@ -1058,7 +1064,7 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
   <p style="font-size:12px">Las líneas de falla son iguales a las del PHT. El RX de SC-QAM falla pasando de ±12 dBmV (12.0 pasa, 12.1 falla), y un canal SC-QAM falla si su SNR está por debajo de 33 dB. Las rebanadas OFDM fallan por debajo de −15 dBmV, y un bloque OFDM falla si su MER promedio está por debajo de 33 dB. El TX falla por debajo de 33 o de 53 para arriba. No se muestra el límite superior de nivel de OFDM.</p>
   <div class="take">Dentro de la ventana no es “lo más alto posible”. Es <span class="k">en el centro, con espacio para los dos lados.</span></div>
   <button class="scriptbtn" data-script="s-windows" style="margin-top:14px">🎙 Guion de la narración</button>
-  <div class="script" id="s-windows"><span class="lbl">Módulo 4 · ~0:55</span><p>Los niveles tienen una ventana, y el PHT te califica con ella. Para el RX, cada canal SC-QAM falla en más o menos doce, así que apunta cerca de cero y déjate espacio. Para los bloques OFDM es distinto: cada rebanada falla por debajo de menos quince, y todo el bloque falla si su MER promedio baja de treinta y tres. Para el TX, el PHT falla por debajo de treinta y tres, o de cincuenta y tres para arriba. Cerca de cincuenta y tres, el módem está gritando a través de pérdida en el camino de subida. Pasar por un pelito no es la meta: el centro de la ventana sí, para que siga pasando la semana que viene.</p></div>
+  <div class="script" id="s-windows"><span class="lbl">Módulo 4 · ~0:55</span><p>Los niveles tienen una ventana, y el PHT te califica con ella. Para el RX, cada canal SC-QAM, todo el bloque de 108 a 633 megahertz, falla en más o menos doce, así que apunta cerca de cero y déjate espacio. Para los bloques OFDM es distinto: cada rebanada falla por debajo de menos quince, y todo el bloque falla si su MER promedio baja de treinta y tres. Para el TX, el PHT falla por debajo de treinta y tres, o de cincuenta y tres para arriba. Cerca de cincuenta y tres, el módem está gritando a través de pérdida en el camino de subida. Pasar por un pelito no es la meta: el centro de la ventana sí, para que siga pasando la semana que viene.</p></div>
 </section>
 
 <!-- ===================== TAP ===================== -->
@@ -1804,6 +1810,8 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
     <p style="font-size:12.5px;margin:12px 0 0">Primer borrador hecho con este curso. Las notas de tu supervisor sobre lo que es común en tu zona mandan.</p>
   </div>
   <div class="take">El mismo orden siempre: <span class="k">¿qué dice el cliente? → prueba en la casa → prueba en el tap → arréglalo o haz el RTM.</span></div>
+  <button class="scriptbtn" data-script="s-calls" style="margin-top:14px">🎙 Guion de la narración</button>
+  <div class="script" id="s-calls"><span class="lbl">Módulo 4.6 · ~0:45</span><p>Estas son las llamadas que vas a ver una y otra vez. Pixelación en un canal, pixelación en todo, internet lento, internet que se cae, subidas lentas, una sola TV fallando, un PHT que no pasa al final de una instalación, y la visita repetida. Cada tarjeta te dice qué revisar primero, qué suele ser, cómo arreglarlo, y cuándo de verdad es un RTM. La regla no cambia: prueba en el tap. Mal en el tap en todos los puertos es planta. Limpio en el tap quiere decir que es tuyo, así que avanza hacia adentro hasta encontrarlo. Cada tarjeta te lleva al módulo que lo explica.</p></div>
 </section>
 
 <!-- ===================== BEFORE YOU LEAVE ===================== -->
@@ -1822,6 +1830,8 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
     <div id="bl-list"></div>
     <div class="take" id="bl-done" style="display:none;margin-top:14px">Todo listo. Ciérralo con confianza. 👍</div>
   </div>
+  <button class="scriptbtn" data-script="s-leave" style="margin-top:14px">🎙 Guion de la narración</button>
+  <div class="script" id="s-leave"><span class="lbl">Módulo 5.1 · ~0:40</span><p>Dos minutos antes de cerrar el trabajo. El PHT pasa, y lo guardaste. El TX tiene sentido para el valor del tap. Ninguna advertencia que no puedas explicar. Corriste el escaneo de ingress en el drop. Cada conector está bien hecho y apretado con llave, cada puerto sin usar está terminado, y el ground block tiene bonding con una etiqueta verde en las dos puntas. El cable está asegurado y tiene drip loop. El módem está en la pata con menos pérdida, y ya no hay splitters de más. Hiciste una prueba de velocidad por cable, probaste cada servicio con el cliente, y dejaste todo limpio. Márcalos todos, en cada trabajo.</p></div>
 </section>
 
 <!-- ===================== FINAL QUIZ ===================== -->
@@ -1846,6 +1856,8 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
     <div class="fq-top"><span class="fq-meta" id="fq-pos"></span><div class="fq-bar"><i id="fq-prog"></i></div><span class="fq-meta" id="fq-pts"></span></div>
     <div id="fq-body"></div>
   </div>
+  <button class="scriptbtn" data-script="s-quiz" style="margin-top:14px">🎙 Guion de la narración</button>
+  <div class="script" id="s-quiz"><span class="lbl">Módulo 5.2 · ~0:15</span><p>Hora de ponerte a prueba. Cuarenta preguntas y escenarios de campo de todos los módulos. Escoge una respuesta para ver por qué está bien o mal. Al final vas a ver tu puntuación, y una lista de los módulos a los que vale la pena regresar.</p></div>
 </section>
 
 <!-- ===================== CHEAT SHEET ===================== -->
