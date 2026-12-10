@@ -377,29 +377,29 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
 <!-- ===================== TOOLS ===================== -->
 <section class="mod" id="m-tools" data-title="Your tool kit">
   <style>
-    .tl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin-top:6px}body.pcok .tl-grid{grid-template-columns:repeat(6,minmax(0,1fr))}body.pcok .tl-buy a{font-size:12px;padding:6px 10px}
-    .tl-card{border:1px solid var(--line);border-radius:14px;background:var(--panel2);overflow:hidden;display:flex;flex-direction:column}
-    .tl-ph{background:#fff;aspect-ratio:4/3;display:grid;place-items:center;overflow:hidden} .tl-ph img{width:100%;height:100%;object-fit:contain;padding:8px;box-sizing:border-box}
+    .tl-grid{display:flex;flex-direction:column;gap:10px;margin-top:6px}
+    .tl-card{border:1px solid var(--line);border-radius:14px;background:var(--panel2);overflow:hidden;display:flex;flex-direction:row;align-items:stretch}
+    .tl-ph{background:#fff;flex:0 0 170px;min-height:150px;display:grid;place-items:center;overflow:hidden} .tl-ph img{width:100%;height:100%;object-fit:contain;padding:8px;box-sizing:border-box}
     .tl-ph.noimg::after{content:'🧰';font-size:46px;opacity:.5}
     .tl-tx{padding:10px 12px 12px;display:flex;flex-direction:column;flex:1} .tl-n{font-size:16px} .tl-sub{font-size:12.5px;color:var(--mut);margin-top:2px}
     .tl-tx p{margin:6px 0 0;font-size:14px;flex:1}
     .tl-buy{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px;flex-wrap:wrap} .tl-pr{font-weight:800;white-space:nowrap}
     .tl-buy a{font-size:13px;font-weight:700;text-decoration:none;color:#fff;background:var(--hue);border-radius:999px;padding:6px 12px;white-space:nowrap}
-    .tl-sum{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px} .tl-sum div{border:1px solid var(--line);border-radius:12px;padding:8px 12px;background:var(--panel2);font-size:14px} .tl-sum b{display:block;font-size:20px}
-    @media(max-width:600px){.tl-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px} .tl-tx{padding:8px 9px 10px} .tl-tx p{font-size:13px} .tl-buy{flex-direction:column;align-items:stretch} .tl-buy a{text-align:center}}
+    .tl-card .tl-buy{justify-content:flex-start;gap:14px} .tl-sum{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px} .tl-sum div{border:1px solid var(--line);border-radius:12px;padding:8px 12px;background:var(--panel2);font-size:14px} .tl-sum b{display:block;font-size:20px}
+    @media(max-width:600px){.tl-ph{flex-basis:128px;min-height:128px} .tl-tx{padding:9px 10px 10px} .tl-n{font-size:15px} .tl-tx p{font-size:13px} .tl-buy a{font-size:12.5px;padding:6px 10px}}
   </style>
   <div class="mhead"><span class="tag">Get started</span><h2>🧰 Your tool kit</h2>
   <p>Everything you need on the truck before your first job, with a photo and a link to buy each one. <span class="k">Show up with the full kit</span>: most bad fittings and unsafe shortcuts start with a missing tool.</p></div>
 
   <div class="card" style="grid-column:1/-1">
     <h3>The kit at a glance</h3>
-    <div class="tl-sum"><div><b>17</b>tools</div><div><b>about $641</b>for the whole kit</div><div><b>5</b>groups: safety, coax, plant access, install, testing</div></div>
+    <div class="tl-sum"><div><b>17</b>tools</div><div><b>about $641</b>for the whole kit</div><div><b>1</b>wish list to order it all</div></div>
     <div class="tl-buy" style="justify-content:flex-start;margin-top:12px"><a href="https://a.co/0anXZ7Bl" target="_blank" rel="noopener">🛒 Get the whole kit: Amazon wish list ↗</a></div>
     <p style="font-size:12.5px;margin-top:10px">Prices are what Amazon showed in December 2026 and change often. Links open Amazon in a new tab.</p>
   </div>
 
   <div class="card" style="grid-column:1/-1">
-    <h3>🦺 Safety</h3>
+    <h3>🧰 All 17 tools</h3>
     <div class="tl-grid">
       <div class="tl-card"><div class="tl-ph"><img src="training-img/tool-safety-glasses.jpg?v=675befc1" alt="Safety glasses" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('noimg');this.remove()"></div><div class="tl-tx"><b class="tl-n">Safety glasses</b><span class="tl-sub">Ergodyne Skullerz, ANSI Z87.1</span><p>Drilling, cutting and attic work. Anti-fog.</p><div class="tl-buy"><span class="tl-pr">about $10.19</span><a href="https://www.amazon.com/dp/B0F9Z3MRQQ" target="_blank" rel="noopener">Buy on Amazon ↗</a></div></div></div>
       <div class="tl-card"><div class="tl-ph"><img src="training-img/tool-vest.jpg?v=c140137e" alt="Hi-vis safety vest" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('noimg');this.remove()"></div><div class="tl-tx"><b class="tl-n">Hi-vis safety vest</b><span class="tl-sub">AYKRM</span><p>Working near the street or on a pole line.</p><div class="tl-buy"><span class="tl-pr">about $6.63</span><a href="https://www.amazon.com/dp/B0927S1CMM" target="_blank" rel="noopener">Buy on Amazon ↗</a></div></div></div>
@@ -407,40 +407,16 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
       <div class="tl-card"><div class="tl-ph"><img src="training-img/tool-voltage-tester.jpg?v=ab36799d" alt="Non-contact voltage tester" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('noimg');this.remove()"></div><div class="tl-tx"><b class="tl-n">Non-contact voltage tester</b><span class="tl-sub">Klein NCVT1P</span><p>Check for live AC voltage before you touch anything near power, the meter or a ground.</p><div class="tl-buy"><span class="tl-pr">about $15.97</span><a href="https://www.amazon.com/dp/B099SJ6469" target="_blank" rel="noopener">Buy on Amazon ↗</a></div></div></div>
       <div class="tl-card"><div class="tl-ph"><img src="training-img/tool-harness-belt.jpg?v=e7e0bfb8" alt="Safety harness belt" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('noimg');this.remove()"></div><div class="tl-tx"><b class="tl-n">Safety harness belt</b><span class="tl-sub">TRSMIMA</span><p>Fall protection for ladder and roof work.</p><div class="tl-buy"><span class="tl-pr">about $34.89</span><a href="https://www.amazon.com/dp/B0CD74QY36" target="_blank" rel="noopener">Buy on Amazon ↗</a></div></div></div>
       <div class="tl-card"><div class="tl-ph"><img src="training-img/tool-lanyard.jpg?v=96d9b322" alt="Shock-absorbing lanyard, 6 ft" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('noimg');this.remove()"></div><div class="tl-tx"><b class="tl-n">Shock-absorbing lanyard, 6 ft</b><span class="tl-sub">WELKFORDER, ANSI Z359.13</span><p>Connects to the harness for fall protection.</p><div class="tl-buy"><span class="tl-pr">about $26.99</span><a href="https://www.amazon.com/dp/B0CKL63LB6" target="_blank" rel="noopener">Buy on Amazon ↗</a></div></div></div>
-    </div>
-  </div>
-
-  <div class="card" style="grid-column:1/-1">
-    <h3>🔧 Coax and fittings</h3>
-    <div class="tl-grid">
       <div class="tl-card"><div class="tl-ph"><img src="training-img/tool-coax-kit.jpg?v=ad1bb78a" alt="Coax tool kit" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('noimg');this.remove()"></div><div class="tl-tx"><b class="tl-n">Coax tool kit</b><span class="tl-sub">Jonard TK-82</span><p>Strippers for RG59, RG6, RG7 and RG11 plus a compression tool. Every fitting starts here.</p><div class="tl-buy"><span class="tl-pr">about $189.99</span><a href="https://www.amazon.com/dp/B00JHKK2G6" target="_blank" rel="noopener">Buy on Amazon ↗</a></div></div></div>
       <div class="tl-card"><div class="tl-ph"><img src="training-img/tool-wrench.jpg?v=d42138b1" alt="7/16&quot; wrench" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('noimg');this.remove()"></div><div class="tl-tx"><b class="tl-n">7/16&quot; wrench</b><span class="tl-sub">HHIP combination wrench</span><p>Fittings get wrench-tight, not finger-tight. 7/16&quot; fits F-connectors.</p><div class="tl-buy"><span class="tl-pr">about $3.55</span><a href="https://www.amazon.com/dp/B01LTHJ2EW" target="_blank" rel="noopener">Buy on Amazon ↗</a></div></div></div>
       <div class="tl-card"><div class="tl-ph"><img src="training-img/tool-terminator.jpg?v=d0388f4f" alt="Terminator tool" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('noimg');this.remove()"></div><div class="tl-tx"><b class="tl-n">Terminator tool</b><span class="tl-sub">Jonard TT-7V</span><p>Puts on and takes off terminators on tap ports, including in tight spots.</p><div class="tl-buy"><span class="tl-pr">about $32.15</span><a href="https://www.amazon.com/dp/B006C4C74K" target="_blank" rel="noopener">Buy on Amazon ↗</a></div></div></div>
-    </div>
-  </div>
-
-  <div class="card" style="grid-column:1/-1">
-    <h3>🔑 Plant access</h3>
-    <div class="tl-grid">
       <div class="tl-card"><div class="tl-ph"><img src="training-img/tool-star-key.jpg?v=31314b0a" alt="Can wrench (star key) kit" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('noimg');this.remove()"></div><div class="tl-tx"><b class="tl-n">Can wrench (star key) kit</b><span class="tl-sub">Jonard SSK-876</span><p>Opens pedestal and can locks: LC, LG, LB and LS patterns.</p><div class="tl-buy"><span class="tl-pr">about $54.95</span><a href="https://www.amazon.com/dp/B00UFIH956" target="_blank" rel="noopener">Buy on Amazon ↗</a></div></div></div>
       <div class="tl-card"><div class="tl-ph"><img src="training-img/tool-pedestal-key.jpg?v=0f1755e1" alt="Pedestal key" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('noimg');this.remove()"></div><div class="tl-tx"><b class="tl-n">Pedestal key</b><span class="tl-sub">Jonard TTK-225</span><p>Opens pedestals and cabinets with Channell-style locks.</p><div class="tl-buy"><span class="tl-pr">about $9.49</span><a href="https://www.amazon.com/dp/B00IKDI7Y0" target="_blank" rel="noopener">Buy on Amazon ↗</a></div></div></div>
-    </div>
-  </div>
-
-  <div class="card" style="grid-column:1/-1">
-    <h3>🪛 Install</h3>
-    <div class="tl-grid">
       <div class="tl-card"><div class="tl-ph"><img src="training-img/tool-drill.jpg?v=095ba12e" alt="Cordless hammer drill kit" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('noimg');this.remove()"></div><div class="tl-tx"><b class="tl-n">Cordless hammer drill kit</b><span class="tl-sub">Craftsman V20, 1/2&quot;, 2 batteries</span><p>Drilling entry holes and mounting hardware.</p><div class="tl-buy"><span class="tl-pr">about $99.00</span><a href="https://www.amazon.com/dp/B07KK7RBBZ" target="_blank" rel="noopener">Buy on Amazon ↗</a></div></div></div>
             <div class="tl-card"><div class="tl-ph"><img src="training-img/tool-masonry-bit.jpg?v=68e43dd0" alt="Masonry bit, 3/8&quot; × 18&quot;" loading="lazy"></div><div class="tl-tx"><b class="tl-n">Masonry bit, 3/8&quot; × 18&quot;</b><span class="tl-sub">HLOFIZI, carbide tip, 3-flat shank</span><p>Drilling through brick, block and stucco to bring the drop inside. The 3-flat shank locks into a regular drill chuck without slipping.</p><div class="tl-buy"><span class="tl-pr">about $21.99</span><a href="https://www.amazon.com/dp/B0CTMNMBMZ" target="_blank" rel="noopener">Buy on Amazon ↗</a></div></div></div>
       <div class="tl-card"><div class="tl-ph"><img src="training-img/tool-fish-tape.jpg?v=7869338c" alt="Fiberglass fish tape, 196 ft" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('noimg');this.remove()"></div><div class="tl-tx"><b class="tl-n">Fiberglass fish tape, 196 ft</b><span class="tl-sub">Teodute 4.5 mm</span><p>Pulls cable through walls, attics and conduit. Non-conductive, so it&#x27;s safer near wiring.</p><div class="tl-buy"><span class="tl-pr">about $54.99</span><a href="https://www.amazon.com/dp/B0FVXXBQ2L" target="_blank" rel="noopener">Buy on Amazon ↗</a></div></div></div>
       <div class="tl-card"><div class="tl-ph"><img src="training-img/tool-hammer.jpg?v=c924d8b9" alt="Claw hammer, 16 oz" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('noimg');this.remove()"></div><div class="tl-tx"><b class="tl-n">Claw hammer, 16 oz</b><span class="tl-sub">Fiberglass handle</span><p>Cable clips, staples and general install work.</p><div class="tl-buy"><span class="tl-pr">about $10.96</span><a href="https://www.amazon.com/dp/B08GGMRPTK" target="_blank" rel="noopener">Buy on Amazon ↗</a></div></div></div>
       <div class="tl-card"><div class="tl-ph"><img src="training-img/tool-cable-caddy.jpg?v=75f618f5" alt="Cable caddy (reel holder)" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('noimg');this.remove()"></div><div class="tl-tx"><b class="tl-n">Cable caddy (reel holder)</b><span class="tl-sub">Stanz, holds reels up to 20&quot;</span><p>Lets the reel spin free so the cable pays out without kinks.</p><div class="tl-buy"><span class="tl-pr">about $46.99</span><a href="https://www.amazon.com/dp/B00HAKEKEA" target="_blank" rel="noopener">Buy on Amazon ↗</a></div></div></div>
-    </div>
-  </div>
-
-  <div class="card" style="grid-column:1/-1">
-    <h3>📞 Testing</h3>
-    <div class="tl-grid">
       <div class="tl-card"><div class="tl-ph"><img src="training-img/tool-butt-set.jpg?v=e674ad5e" alt="Butt set (line tester)" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('noimg');this.remove()"></div><div class="tl-tx"><b class="tl-n">Butt set (line tester)</b><span class="tl-sub">C019 test set</span><p>Tests phone lines for voice service.</p><div class="tl-buy"><span class="tl-pr">about $11.98</span><a href="https://www.amazon.com/dp/B01DIPY1T4" target="_blank" rel="noopener">Buy on Amazon ↗</a></div></div></div>
     </div>
   </div>
