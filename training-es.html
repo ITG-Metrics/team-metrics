@@ -770,23 +770,44 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
     <h3>Cómo organizar la casa</h3>
     <p>Cada splitter cuesta señal en las dos direcciones. Pon el módem donde pierda lo menos posible, y no dividas más de lo que la casa necesita.</p>
     <div class="dr-lay">
-      <div><b style="color:#ff8a8e">En cadena (daisy chain)</b><div class="dr-tree">Ground block
- └─ 4 vías (−7)
-     ├─ TV
-     ├─ TV
-     ├─ (puerto abierto) <span class="b">← ingress</span>
-     └─ 2 vías (−3.5)
-         ├─ TV
-         └─ <span class="b">Módem: −10.5 dB</span></div></div>
-      <div><b style="color:var(--acc)">Home run</b><div class="dr-tree">Ground block · filtro POE
- └─ 2 vías (−3.5)
-     ├─ <span class="m">Módem: −3.5 dB</span>
-     └─ 4 vías (−7)
-         ├─ TV
-         ├─ TV
-         ├─ TV
-         └─ terminador</div></div>
+      <div><b style="color:#ff8a8e">En cadena (daisy chain)</b><div class="dr-dg" id="dr-dg-d"></div><span class="dr-swipe">Desliza el diagrama para verlo completo →</span></div>
+      <div><b style="color:var(--acc)">Home run</b><div class="dr-dg" id="dr-dg-h"></div><span class="dr-swipe">Desliza el diagrama para verlo completo →</span></div>
     </div>
+    <style>
+      .dr-lay{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+      .dr-dg{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px;margin-top:6px;overflow-x:auto}
+      .dr-dg svg{display:block;width:100%;height:auto} .dr-dg text{font:12.5px -apple-system,Segoe UI,Roboto,sans-serif}
+      .dr-flow,.dr-in{stroke-dasharray:0 9;stroke-linecap:round;animation:drflow .9s linear infinite} .dr-in{animation-direction:reverse}
+      @keyframes drflow{to{stroke-dashoffset:-18}} .dr-risk{animation:drpulse 1.6s ease-in-out infinite} @keyframes drpulse{50%{opacity:.45}}
+      @media (prefers-reduced-motion:reduce){.dr-flow,.dr-in,.dr-risk{animation:none}}
+      .dr-swipe{display:none;font-size:12px;color:var(--mut);margin-top:4px}
+      @media(max-width:760px){.dr-lay{grid-template-columns:minmax(0,1fr)} .dr-dg svg{min-width:500px} .dr-swipe{display:block}}
+    </style>
+    <script>
+    (function(){
+      var NS='http://www.w3.org/2000/svg';
+      function el(t,a,txt){ var e=document.createElementNS(NS,t); for(var k in a) e.setAttribute(k,a[k]); if(txt!=null) e.textContent=txt; return e; }
+      var T={gb:'Ground block',gbp:'Ground block · POE',tv:'TV',open:'Puerto abierto',modem:'Módem',term:'Terminador',risk:'← riesgo de ingress'};
+      var DAISY={label:T.gb,kids:[{label:'4 vías',loss:7,kind:'split',kids:[{label:T.tv},{label:T.tv},{label:T.open,kind:'open'},{label:'2 vías',loss:3.5,kind:'split',kids:[{label:T.tv},{label:T.modem,kind:'modem'}]}]}]};
+      var HOME={label:T.gbp,kids:[{label:'2 vías',loss:3.5,kind:'split',kids:[{label:T.modem,kind:'modem'},{label:'4 vías',loss:7,kind:'split',kids:[{label:T.tv},{label:T.tv},{label:T.tv},{label:T.term,kind:'term'}]}]}]};
+      function acc(n,l){ n.at=l; var o=l+(n.kind==='split'?n.loss:0); (n.kids||[]).forEach(function(k){ acc(k,o); }); }
+      function layout(root){ var depth=0,row=0; (function walk(n,d){ n.d=d; depth=Math.max(depth,d); if(!n.kids||!n.kids.length) n.r=row++; else { n.kids.forEach(function(k){ walk(k,d+1); }); n.r=(n.kids[0].r+n.kids[n.kids.length-1].r)/2; } })(root,0); return {depth:depth,rows:row}; }
+      function col(n){ if(n.kind==='modem') return n.at>7?'var(--bad)':'var(--acc)'; if(n.kind==='open') return 'var(--bad)'; if(n.kind==='split') return 'var(--dot)'; return 'var(--mut)'; }
+      function draw(id,root){ acc(root,0); var BW=128,L=layout(root),CW=150,RH=40,W=30+L.depth*CW+BW,H=20+L.rows*RH, s=el('svg',{viewBox:'0 0 '+W+' '+H,role:'img'});
+        function X(n){ return 14+n.d*CW; } function Y(n){ return 28+n.r*RH; }
+        (function lines(n){ (n.kids||[]).forEach(function(k){ var x1=X(n)+BW,y1=Y(n),x2=X(k),y2=Y(k),mx=x1+12,d='M'+x1+' '+y1+' H'+mx+' V'+y2+' H'+x2, op=k.kind==='open';
+          s.appendChild(el('path',{d:d,fill:'none',stroke:op?'var(--bad)':'var(--mut)','stroke-width':2,'stroke-dasharray':op?'4 3':'',opacity:op?.6:1}));
+          if(k.kind!=='term') s.appendChild(el('path',{d:d,fill:'none',stroke:op?'var(--bad)':'var(--dot)','stroke-width':4.5,'class':op?'dr-in':'dr-flow'}));
+          lines(k); }); })(root);
+        (function boxes(n){ var c=col(n), m=n.kind==='modem';
+          s.appendChild(el('rect',{x:X(n),y:Y(n)-13,width:BW,height:26,rx:7,fill:m?c:'var(--panel)',stroke:c,'stroke-width':m?0:1.6}));
+          s.appendChild(el('text',{x:X(n)+BW/2,y:Y(n)+4,'text-anchor':'middle',style:'font-weight:'+(n.kind?700:500)+';fill:'+(m?'#fff':(c==='var(--mut)'?'var(--ink)':c))},(n.kind==='open'?'⚠ ':'')+n.label+(n.kind==='split'?' −'+n.loss:'')+(m?' −'+n.at+' dB':'')));
+          if(n.kind==='open') s.appendChild(el('text',{x:X(n)+BW+6,y:Y(n)+4,'class':'dr-risk',style:'font-weight:800;font-size:12.5px;fill:var(--bad)'},T.risk));
+          (n.kids||[]).forEach(boxes); })(root);
+        document.getElementById(id).appendChild(s); }
+      draw('dr-dg-d',DAISY); draw('dr-dg-h',HOME);
+    })();
+    </script>
     <div class="collist plain">
       <div><b>El módem primero.</b> Ponlo en el primer splitter, o en la pierna de menos pérdida de un splitter de 3 vías desbalanceado, nunca al final de una cadena.</div>
       <div><b>Usa splitters con la clasificación correcta</b> que cubran toda la banda (de 5 MHz hasta por lo menos 1 GHz). Las casas con MoCA necesitan splitters clasificados también para MoCA.</div>
@@ -2113,7 +2134,7 @@ function grpLabel(g){ return (g.n>=1&&g.n<=5?g.n+' · ':'')+g.name; }
       {ic:'〰️',t:'Drop',o:'you',d:'El RG6 del tap a la casa. Pierde más señal mientras más largo es, y más en las frecuencias altas que en las bajas.'},
       {ic:'⏚',t:'Ground block',o:'you',d:'Donde el drop entra a la casa. Une el cable a la tierra de la casa por seguridad, y es una conexión más que puede fallar.'},
       {ic:'🔀',t:'Splitter y cableado interior',o:'you',d:'Divide la señal a los cuartos que la necesitan. Cada división cuesta señal, así que solo divide lo que la casa de verdad usa.'},
-      {ic:'🏠',t:'Modem',o:'you',d:'Sintoniza docenas de canales a la vez para armar la velocidad del cliente, y le contesta al CMTS de subida en las frecuencias bajas.'}
+      {ic:'🏠',t:'Módem',o:'you',d:'Sintoniza docenas de canales a la vez para armar la velocidad del cliente, y le contesta al CMTS de subida en las frecuencias bajas.'}
     ];
     // level trace: [x-position, dBmV, stop index] (x in "stations"; null = optical, no RF)
     var TR=[[2,46,2],[3,30,3],[3,46,3],[4,36,3],[4,13,4],[5,7,5],[6,6.5,6],[7,3,7],[8,3,8]];
