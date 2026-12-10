@@ -1562,7 +1562,31 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
 
   <div class="card">
     <h3>Step 2 · Run the QAM tool on that frequency at the tap</h3>
-    <p>On the XM2-M, open the <b>QAM analysis / quality-over-time</b> tool, enter the frequency in MHz, and let it run for a few minutes. Three things to watch:</p>
+    <div class="px-how">
+      <button class="px-shot" type="button" aria-label="See the XM screen full size"><img src="training-img/qam-wheel-qot.jpg?v=576a17a0" alt="XM Channel Detail screen: the channel wheel and the Quality Over Time button" loading="lazy"></button>
+      <ol class="px-ol">
+        <li>At the tap, open the <b>QAM analysis</b> tool in XM.</li>
+        <li>Tap <b>Quality Over Time</b>.</li>
+        <li>Spin the <b>wheel</b> to your frequency. Each line shows a channel number on the left and the frequency in MHz on the right, like <b>Channel 95 (93.00 MHz)</b>. <span class="k">Go by the MHz, not the channel number:</span> match the number you got from the box.</li>
+        <li>Make sure <b>Quality Over Time</b> is still selected, then let it run for a few minutes. It draws the same picture as the chart below.</li>
+      </ol>
+    </div>
+    <div class="px-zoom" id="px-zoom"><img alt=""></div>
+    <style>
+      .px-how{display:grid;grid-template-columns:200px 1fr;gap:16px;align-items:start;margin:6px 0 12px}
+      .px-shot{padding:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;cursor:zoom-in;background:#000}
+      .px-shot img{display:block;width:100%;height:auto}
+      .px-ol{margin:0;padding-left:20px} .px-ol li{margin:0 0 8px}
+      .px-zoom{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;place-items:center;z-index:10000;cursor:zoom-out;padding:20px} .px-zoom.on{display:grid}
+      .px-zoom img{max-width:92vw;max-height:88vh;border-radius:14px}
+      @media(max-width:600px){.px-how{grid-template-columns:1fr} .px-shot{max-width:240px;margin:0 auto}}
+    </style>
+    <script>
+    (function(){ var b=document.querySelector('#m-pixel .px-shot'), z=document.getElementById('px-zoom'); if(!b||!z) return;
+      b.addEventListener('click',function(){ var i=b.querySelector('img'); z.querySelector('img').src=i.src; z.querySelector('img').alt=i.alt; z.classList.add('on'); });
+      z.addEventListener('click',function(){ z.classList.remove('on'); }); })();
+    </script>
+    <p>Three things to watch:</p>
     <div class="collist">
       <div><b>MER</b> — how clean the carrier is. It should sit steady in the mid-to-high 30s or better. Low, or dipping under 33 dB, is a fail.</div>
       <div><b>Pre-errors</b> (pre-FEC) — bits the signal got wrong but error correction fixed. A few can happen; a count that keeps climbing means trouble is building.</div>
@@ -1583,7 +1607,7 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
     <div class="px-live" id="px-live"></div>
     <div class="svgwrap"><svg id="px-qot" viewBox="0 0 760 430" role="img" aria-label="MER over time on one carrier with the 33 dB line, and pre- and post-error counts over time"></svg></div>
     <div class="take" id="px-take"></div>
-    <p style="font-size:12px;margin:10px 0 0">The menu names and button presses on the XM2-M can differ by software version. Follow the meter's own screens to open its QAM analysis or quality-over-time view.</p>
+    <p style="font-size:12px;margin:10px 0 0">Screens can look a little different depending on the XM software version. If yours does, look for the same wheel and the Quality Over Time button.</p>
   </div>
 
   <div class="card">
@@ -1596,7 +1620,7 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
   </div>
   <div class="take">Find the channel's carrier on the box, test that exact frequency at the tap, and watch it over time. <span class="k">Post-errors at the tap = plant. Clean at the tap = work your way in.</span></div>
   <button class="scriptbtn" data-script="s-pixel" style="margin-top:14px">🎙 Voiceover script</button>
-  <div class="script" id="s-pixel"><span class="lbl">Module 10 · ~1:00</span><p>Pixelation on one channel is usually one carrier, not the whole signal. So first, find which carrier that channel rides on. This only works on a wired main X1 box, an XG1 or XG2, not on Xi boxes or wireless Xumo boxes. Tune the box to the channel that's pixelating, hold Exit on the remote until the light flashes, press down twice, then press 2. Go to OSD Diagnostics, then Diag Details page 2 of 2. The frequency line shows it in hertz — drop the last six zeros to get megahertz, so 153 million hertz is 153 megahertz. Now go to the tap, open the QAM tool on your meter, enter that frequency, and let it run a few minutes. Watch three things: MER should stay steady in the mid to high thirties — under 33, or dipping, is a fail. Pre-errors that keep climbing mean trouble is building. And any post-errors at all are what the customer sees as pixelation. Bad at the tap? That's the plant — save the readings and R-T-M. Clean at the tap? The problem is inside — test your way in until it goes bad.</p></div>
+  <div class="script" id="s-pixel"><span class="lbl">Module 10 · ~1:00</span><p>Pixelation on one channel is usually one carrier, not the whole signal. So first, find which carrier that channel rides on. This only works on a wired main X1 box, an XG1 or XG2, not on Xi boxes or wireless Xumo boxes. Tune the box to the channel that's pixelating, hold Exit on the remote until the light flashes, press down twice, then press 2. Go to OSD Diagnostics, then Diag Details page 2 of 2. The frequency line shows it in hertz — drop the last six zeros to get megahertz, so 153 million hertz is 153 megahertz. Now go to the tap and open the QAM analysis tool in XM. Tap Quality Over Time. Then spin the wheel to your frequency. Each line shows a channel number on the left and the megahertz on the right. Ignore the channel number and match the megahertz you got from the box. Keep Quality Over Time selected and let it run a few minutes. Watch three things: MER should stay steady in the mid to high thirties — under 33, or dipping, is a fail. Pre-errors that keep climbing mean trouble is building. And any post-errors at all are what the customer sees as pixelation. Bad at the tap? That's the plant — save the readings and R-T-M. Clean at the tap? The problem is inside — test your way in until it goes bad.</p></div>
 </section>
 
 <!-- ===================== UPSTREAM ===================== -->

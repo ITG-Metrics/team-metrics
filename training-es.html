@@ -1562,7 +1562,31 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
 
   <div class="card">
     <h3>Paso 2 · Corre la herramienta QAM en esa frecuencia en el tap</h3>
-    <p>En el XM2-M, abre la herramienta de <b>análisis QAM / calidad en el tiempo</b>, pon la frecuencia en MHz y déjala correr unos minutos. Tres cosas que vigilar:</p>
+    <div class="px-how">
+      <button class="px-shot" type="button" aria-label="Ver la pantalla de XM en grande"><img src="training-img/qam-wheel-qot.jpg?v=576a17a0" alt="Pantalla Channel Detail de XM: la rueda de canales y el botón Quality Over Time" loading="lazy"></button>
+      <ol class="px-ol">
+        <li>En el tap, abre la herramienta de <b>análisis QAM</b> en XM.</li>
+        <li>Toca <b>Quality Over Time</b>.</li>
+        <li>Gira la <b>rueda</b> hasta tu frecuencia. Cada línea muestra un número de canal a la izquierda y la frecuencia en MHz a la derecha, como <b>Channel 95 (93.00 MHz)</b>. <span class="k">Guíate por los MHz, no por el número de canal:</span> busca el número que sacaste de la caja.</li>
+        <li>Asegúrate de que <b>Quality Over Time</b> siga seleccionado, y déjalo correr unos minutos. Dibuja lo mismo que la gráfica de abajo.</li>
+      </ol>
+    </div>
+    <div class="px-zoom" id="px-zoom"><img alt=""></div>
+    <style>
+      .px-how{display:grid;grid-template-columns:200px 1fr;gap:16px;align-items:start;margin:6px 0 12px}
+      .px-shot{padding:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;cursor:zoom-in;background:#000}
+      .px-shot img{display:block;width:100%;height:auto}
+      .px-ol{margin:0;padding-left:20px} .px-ol li{margin:0 0 8px}
+      .px-zoom{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;place-items:center;z-index:10000;cursor:zoom-out;padding:20px} .px-zoom.on{display:grid}
+      .px-zoom img{max-width:92vw;max-height:88vh;border-radius:14px}
+      @media(max-width:600px){.px-how{grid-template-columns:1fr} .px-shot{max-width:240px;margin:0 auto}}
+    </style>
+    <script>
+    (function(){ var b=document.querySelector('#m-pixel .px-shot'), z=document.getElementById('px-zoom'); if(!b||!z) return;
+      b.addEventListener('click',function(){ var i=b.querySelector('img'); z.querySelector('img').src=i.src; z.querySelector('img').alt=i.alt; z.classList.add('on'); });
+      z.addEventListener('click',function(){ z.classList.remove('on'); }); })();
+    </script>
+    <p>Tres cosas que vigilar:</p>
     <div class="collist">
       <div><b>MER</b>: qué tan limpio está el carrier. Debe estar estable en los treinta y medio a altos o mejor. Bajo, o hundiéndose por debajo de 33 dB, es falla.</div>
       <div><b>Pre-errores</b> (pre-FEC): bits que la señal recibió mal pero que la corrección de errores arregló. Unos cuantos pueden pasar; una cuenta que sigue subiendo significa que se está formando un problema.</div>
@@ -1583,7 +1607,7 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
     <div class="px-live" id="px-live"></div>
     <div class="svgwrap"><svg id="px-qot" viewBox="0 0 760 430" role="img" aria-label="MER en el tiempo en un carrier con la línea de 33 dB, y las cuentas de pre-errores y post-errores en el tiempo"></svg></div>
     <div class="take" id="px-take"></div>
-    <p style="font-size:12px;margin:10px 0 0">Los nombres de los menús y los botones del XM2-M pueden variar según la versión del software. Sigue las pantallas del medidor para abrir su vista de análisis QAM o de calidad en el tiempo.</p>
+    <p style="font-size:12px;margin:10px 0 0">Las pantallas pueden verse un poco distintas según la versión del software de XM. Si la tuya se ve diferente, busca la misma rueda y el botón Quality Over Time.</p>
   </div>
 
   <div class="card">
@@ -1596,7 +1620,7 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
   </div>
   <div class="take">Encuentra el carrier del canal en la caja, prueba esa misma frecuencia en el tap y obsérvala en el tiempo. <span class="k">Post-errores en el tap = planta. Limpio en el tap = avanza hacia adentro.</span></div>
   <button class="scriptbtn" data-script="s-pixel" style="margin-top:14px">🎙 Guion de la narración</button>
-  <div class="script" id="s-pixel"><span class="lbl">Módulo 10 · ~1:00</span><p>La pixelación en un solo canal normalmente es un solo carrier, no toda la señal. Así que primero, busca en qué carrier viaja ese canal. Esto solo funciona en una caja X1 principal con cable, una XG1 o XG2, no en cajas Xi ni en cajas inalámbricas Xumo. Pon la caja en el canal que se está pixelando, mantén Exit en el control hasta que parpadee la luz, presiona abajo dos veces y luego el 2. Entra a OSD Diagnostics, y después a Diag Details página 2 de 2. La línea de frecuencia la muestra en hertz: quita los últimos seis ceros para tener megahertz, así que 153 millones de hertz son 153 megahertz. Ahora ve al tap, abre la herramienta QAM de tu medidor, pon esa frecuencia y déjala correr unos minutos. Vigila tres cosas: el MER debe quedarse estable en los treinta y medio a altos; por debajo de 33, o hundiéndose, es falla. Pre-errores que siguen subiendo significan que se está formando un problema. Y cualquier post-error es lo que el cliente ve como pixelación. ¿Mal en el tap? Es la planta: guarda las lecturas y haz el R-T-M. ¿Limpio en el tap? El problema está adentro: sigue probando hacia adentro hasta que se ponga mal.</p></div>
+  <div class="script" id="s-pixel"><span class="lbl">Módulo 10 · ~1:00</span><p>La pixelación en un solo canal normalmente es un solo carrier, no toda la señal. Así que primero, busca en qué carrier viaja ese canal. Esto solo funciona en una caja X1 principal con cable, una XG1 o XG2, no en cajas Xi ni en cajas inalámbricas Xumo. Pon la caja en el canal que se está pixelando, mantén Exit en el control hasta que parpadee la luz, presiona abajo dos veces y luego el 2. Entra a OSD Diagnostics, y después a Diag Details página 2 de 2. La línea de frecuencia la muestra en hertz: quita los últimos seis ceros para tener megahertz, así que 153 millones de hertz son 153 megahertz. Ahora ve al tap y abre la herramienta de análisis QAM en XM. Toca Quality Over Time. Luego gira la rueda hasta tu frecuencia. Cada línea muestra un número de canal a la izquierda y los megahertz a la derecha. No te fijes en el número de canal: busca los megahertz que sacaste de la caja. Deja Quality Over Time seleccionado y déjalo correr unos minutos. Vigila tres cosas: el MER debe quedarse estable en los treinta y medio a altos; por debajo de 33, o hundiéndose, es falla. Pre-errores que siguen subiendo significan que se está formando un problema. Y cualquier post-error es lo que el cliente ve como pixelación. ¿Mal en el tap? Es la planta: guarda las lecturas y haz el R-T-M. ¿Limpio en el tap? El problema está adentro: sigue probando hacia adentro hasta que se ponga mal.</p></div>
 </section>
 
 <!-- ===================== UPSTREAM ===================== -->
