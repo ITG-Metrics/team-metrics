@@ -3369,7 +3369,10 @@ function grpLabel(g){ return (g.n>=1&&g.n<=5?g.n+' · ':'')+g.name; }
 
   /* ---- voiceovers: play when a module opens ---- */
   (function(){
-    var VO={start:1,basics:1,talk:1,decibel:1,'rx-tx':1,quality:1,windows:1,scan:1,impairments:1,localize:1,pht:1};
+    /* which modules have a recording, per language (files: voice/<id>.mp4 and voice/es/<id>.mp4) */
+    var VOA={en:{'basics':1,'decibel':1,'impairments':1,'localize':1,'pht':1,'quality':1,'rx-tx':1,'scan':1,'start':1,'talk':1,'windows':1},
+      es:{'basics':1,'bond':1,'calls':1,'decibel':1,'drop':1,'fdx':1,'impairments':1,'iscan':1,'leave':1,'localize':1,'maps':1,'pht':1,'pixel':1,'qcx':1,'quality':1,'quiz':1,'rx-tx':1,'scan':1,'start':1,'talk':1,'tap':1,'upstream':1,'windows':1}};
+    var VO={}; Object.keys(VOA).forEach(function(l){ Object.keys(VOA[l]).forEach(function(id){ VO[id]=1; }); });
     var audio=new Audio(); audio.preload='none'; var curId=null, ui={};
     var auto=true; try{ auto=localStorage.getItem('rf-vo-auto')!=='0'; }catch(e){}
     var LANGS={en:'EN',es:'ES'}, lang='es', want=false;
@@ -3390,7 +3393,10 @@ function grpLabel(g){ return (g.n>=1&&g.n<=5?g.n+' · ':'')+g.name; }
         if(audio.readyState>=1) go(); else audio.addEventListener('loadedmetadata',go,{once:true}); });
       o.chk.addEventListener('change',function(){ auto=this.checked; try{ localStorage.setItem('rf-vo-auto',auto?'1':'0'); }catch(e){} Object.keys(ui).forEach(function(k){ ui[k].chk.checked=auto; }); });
       ui[m.id]=o; });
-    function load(id){ audio.pause(); curId=id; audio._fb=false; audio.src=lang==='en'?'voice/'+id+'.mp4':'voice/'+lang+'/'+id+'.mp4'; audio.load(); sync(); }
+    var FBMSG={es:'Todavía no hay narración en español para este módulo: se reproduce en inglés.',en:'Todavía no hay narración en inglés para este módulo: se reproduce en español.'};
+    function srcFor(id,l){ return l==='en'?'voice/'+id+'.mp4':'voice/'+l+'/'+id+'.mp4'; }
+    function showFb(){ var u=ui[curId]; if(u&&audio._fb){ u.hint.textContent=FBMSG[lang]||FBMSG.es; u.hint.style.display='block'; } }
+    function load(id){ audio.pause(); curId=id; var l=(VOA[lang]&&VOA[lang][id])?lang:(VOA.en[id]?'en':'es'); audio._fb=(l!==lang); audio.src=srcFor(id,l); audio.load(); showFb(); sync(); }
     audio.addEventListener('error',function(){ if(audio._fb||!curId||lang==='en') return; audio._fb=true;
       var u=ui[curId]; if(u){ u.hint.textContent='Todavía no hay narración en '+({es:'español'}[lang]||lang)+' para este módulo: se reproduce en inglés.'; u.hint.style.display='block'; }
       audio.src='voice/'+curId+'.mp4'; audio.load(); if(want) audio.play().catch(function(){}); });
@@ -3404,9 +3410,9 @@ function grpLabel(g){ return (g.n>=1&&g.n<=5?g.n+' · ':'')+g.name; }
     function onOpen(){ var id=(location.hash||'').replace('#','')||'start'; if(!MODS.some(function(m){return m.id===id;})) id='start';
       audio.pause(); curId=null; sync();
       if(!ui[id]) return; load(id);
-      ui[id].hint.textContent='Toca ▶ para oír este módulo: tu navegador necesita un toque antes de reproducir sonido.'; ui[id].hint.style.display='none';
-      want=auto;
-      if(auto){ var p=audio.play(); if(p&&p.catch) p.catch(function(){ ui[id].hint.style.display='block'; sync(); }); } }
+      ui[id].hint.textContent='Toca ▶ para oír este módulo: tu navegador necesita un toque antes de reproducir sonido.'; ui[id].hint.style.display='none'; showFb();
+      want=auto&&!audio._fb;
+      if(want){ var p=audio.play(); if(p&&p.catch) p.catch(function(){ ui[id].hint.style.display='block'; sync(); }); } }
     window.addEventListener('hashchange',onOpen); onOpen();
   })();
   /* ================= 11. Upstream TX budget ================= */
