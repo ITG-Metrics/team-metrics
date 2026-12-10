@@ -438,7 +438,9 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
   </div>
 
   <div class="take">Check your kit before every shift. <span class="k">The right tool is the difference between a fitting that holds and a repeat.</span></div>
-</section>
+  <button class="scriptbtn" data-script="s-tools" style="margin-top:14px">🎙 Voiceover script</button>
+  <div class="script" id="s-tools"><span class="lbl">Module 0.3 · ~1:05</span><p>Show up with the full kit. Most bad fittings and unsafe shortcuts start with a missing tool. Safety comes first: safety glasses, a hi-vis vest, a hard hat, a non-contact voltage tester, and a harness belt with a shock-absorbing lanyard. For coax, the coax tool kit strips and compresses every fitting, a seven-sixteenths wrench gets them wrench-tight, and the terminator tool handles tap ports. For plant access, carry the can wrench kit and the pedestal key. To install, you need the cordless hammer drill, the long three-eighths masonry bit to bring the drop through the wall, the small three-sixteenths bit for mounting screws, the nut driver set, the fish tape, a claw hammer and the cable caddy. For phone lines, a butt set. Each card has a photo, a price and a link to buy it, and the wish list button orders the whole kit at once. Optional upgrades, like the RG6 stapler, aren't in the kit total. Check your kit before every shift.</p></div>
+  </section>
 
 <section class="mod" id="m-stock" data-title="Truck stock">
   <style>
@@ -496,6 +498,8 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
   </div>
 
   <div class="take">Check your stock before you leave, not at the first job. <span class="k">Running out mid-route is how drops end up spliced, unsealed or unsecured.</span></div>
+    <button class="scriptbtn" data-script="s-stock" style="margin-top:14px">🎙 Voiceover script</button>
+  <div class="script" id="s-stock"><span class="lbl">Module 0.4 · ~1:10</span><p>Before you run your route, stop at the warehouse and load your truck. Carry at least some of everything on this list, every day. A missing part means a return trip, a shortcut or a repeat. Start with cable: black aerial cable, orange underground cable, white RG6 for runs inside and along the outside wall, and an RG6 reel bag. For aerial drops, bring drop hangers, P-hooks, span clamps and drop tags. Then fittings: RG6 indoor and outdoor, RG11 outdoor, and barrels. Splitters: the two-way, the unbalanced three-way, with the gateway on the minus three and a half port, and the four-way. For grounding, the MoCA ground block, a MoCA filter, the meter box bonding clip, ground straps and green ground tags. The non-MoCA ground block is for FDX installs only. To finish the job: a house box, white and clear silicone, wall bushings, hammer clips, screw clips, and zip ties in black and white. Tap Loaded on each item as it goes on the truck. Your checks reset every morning.</p></div>
   <script>
   (function(){
     var sec=document.getElementById('m-stock'); if(!sec) return;
@@ -946,6 +950,8 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
   <div class="take">Spot the gateway and the TV boxes as soon as you walk in. <span class="k">It tells you what to test and which tools will work.</span></div>
   <p style="font-size:12px;margin:10px 0 0">Plans and speeds as of December 2026. Xfinity changes them often and they vary by address.</p>
   <div class="eq-zoom" id="eq-zoom"><figure><img alt=""><figcaption></figcaption></figure></div>
+    <button class="scriptbtn" data-script="s-equip" style="margin-top:14px">🎙 Voiceover script</button>
+  <div class="script" id="s-equip"><span class="lbl">Module 1.6 · ~1:25</span><p>Know what's in the house before you test it. Start with the speed plan. Each plan has its own color: 300, 500, 1 Gig, 1.2 Gig and 2 Gig. Upload depends on the node, not just the plan. If 2 Gig is offered at the address, the node has been upgraded and gets the higher uploads. X-Class plans are the same speed up and down, and they only run on FDX nodes. Next, the gateway: one box that's both the modem and the Wi-Fi. The XB3 is DOCSIS 3.0 only, so it can't use the OFDM blocks. The XB6, XB7 and XB8 are DOCSIS 3.1, and the XB7 and XB8 handle every plan up to 2 Gig. The XB10 is DOCSIS 4.0, built for FDX nodes and X-Class plans. The color tags on each gateway show which plans it can handle. Then the TV boxes. The XG1, the XG1 4K and the XG2 are main boxes on the coax, and OSD diagnostics only work on these. The Xid is a small add-on box on the coax, and the Xi6 has no coax at all: it runs over the home network. Spot the gateway and the TV boxes as soon as you walk in. It tells you what to test and which tools will work.</p></div>
   <script>
   (function(){ var z=document.getElementById('eq-zoom'); if(!z) return;
     document.querySelectorAll('#m-equip .eq-ph').forEach(function(b){ b.addEventListener('click',function(){ var i=b.querySelector('img'); z.querySelector('img').src=i.src; z.querySelector('img').alt=i.alt; z.querySelector('figcaption').textContent=b.parentNode.querySelector('.eq-n').textContent; z.classList.add('on'); }); });
