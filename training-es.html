@@ -3418,7 +3418,7 @@ function grpLabel(g){ return (g.n>=1&&g.n<=5?g.n+' · ':'')+g.name; }
       o.chk.addEventListener('change',function(){ auto=this.checked; try{ localStorage.setItem('rf-vo-auto',auto?'1':'0'); }catch(e){} Object.keys(ui).forEach(function(k){ ui[k].chk.checked=auto; }); });
       ui[m.id]=o; });
     var FBMSG={es:'Todavía no hay narración en español para este módulo: se reproduce en inglés.',en:'Todavía no hay narración en inglés para este módulo: se reproduce en español.'};
-    var VOV='20261210d'; /* bump when recordings are replaced */
+    var VOV='20261210e'; /* bump when recordings are replaced */
     function srcFor(id,l){ return (l==='en'?'voice/'+id+'.mp4':'voice/'+l+'/'+id+'.mp4')+'?v='+VOV; }
     function showFb(){ var u=ui[curId]; if(u&&audio._fb){ u.hint.textContent=FBMSG[lang]||FBMSG.es; u.hint.style.display='block'; } }
     function load(id){ audio.pause(); curId=id; var l=(VOA[lang]&&VOA[lang][id])?lang:(VOA.en[id]?'en':'es'); audio._fb=(l!==lang); audio.src=srcFor(id,l); audio.load(); showFb(); sync(); }
