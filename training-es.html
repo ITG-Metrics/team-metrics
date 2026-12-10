@@ -436,7 +436,9 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
   </div>
 
   <div class="take">Revisa tu kit antes de cada turno. <span class="k">La herramienta correcta es la diferencia entre un conector que aguanta y una visita repetida.</span></div>
-</section>
+  <button class="scriptbtn" data-script="s-tools" style="margin-top:14px">🎙 Guion de la narración</button>
+  <div class="script" id="s-tools"><span class="lbl">Módulo 0.3 · ~1:05</span><p>Llega con el kit completo. La mayoría de los conectores mal puestos y los atajos peligrosos empiezan con una herramienta que falta. Primero la seguridad: lentes de seguridad, chaleco reflectivo, casco, un probador de voltaje sin contacto, y un cinturón de arnés con una eslinga con amortiguador. Para el coaxial, el kit de herramientas pela y comprime cada conector, una llave de siete dieciseisavos los deja apretados con llave, y la herramienta de terminadores se encarga de los puertos del tap. Para entrar a la planta, lleva el kit de llaves estrella y la llave del pedestal. Para instalar, necesitas el taladro percutor inalámbrico, la broca larga de tres octavos para meter el drop por la pared, la broca chica de tres dieciseisavos para los tornillos de montaje, el juego de dados para taladro, la guía pasacables, un martillo y el porta carretes. Para líneas de teléfono, un butt set. Cada tarjeta tiene foto, precio y un enlace para comprarla, y el botón de la lista de deseos pide todo el kit de una vez. Las mejoras opcionales, como la engrapadora RG6, no están en el total. Revisa tu kit antes de cada turno.</p></div>
+  </section>
 
 <section class="mod" id="m-stock" data-title="Material del camión">
   <style>
@@ -494,6 +496,8 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
   </div>
 
   <div class="take">Revisa tu material antes de salir, no en el primer trabajo. <span class="k">Quedarse sin material a mitad de ruta es como los drops terminan empalmados, sin sellar o sin fijar.</span></div>
+    <button class="scriptbtn" data-script="s-stock" style="margin-top:14px">🎙 Guion de la narración</button>
+  <div class="script" id="s-stock"><span class="lbl">Módulo 0.4 · ~1:10</span><p>Antes de salir a tu ruta, pasa por el almacén y carga el camión. Lleva al menos un poco de todo lo de esta lista, todos los días. Una pieza que falta significa un viaje de vuelta, un atajo o un repeat. Empieza con el cable: cable aéreo negro, cable subterráneo naranja, RG6 blanco para tendidos adentro y por la pared exterior, y una bolsa de cable RG6. Para drops aéreos, lleva colgadores de drop, ganchos P, abrazaderas de strand y etiquetas de drop. Luego los conectores: RG6 para interior y exterior, RG11 para exterior, y barriles. Splitters: el de dos vías, el de tres vías desbalanceado, con el gateway en el puerto de menos tres y medio, y el de cuatro vías. Para la tierra, el ground block MoCA, un filtro MoCA, el clip de bonding para la caja del medidor, abrazaderas de tierra y etiquetas verdes de tierra. El ground block sin MoCA es solo para instalaciones FDX. Para terminar el trabajo: una caja de la casa, silicona blanca y transparente, bujes para pared, grapas de clavo, grapas de tornillo, y amarres plásticos negros y blancos. Toca Cargado en cada artículo cuando lo subas al camión. Las marcas se borran cada mañana.</p></div>
   <script>
   (function(){
     var sec=document.getElementById('m-stock'); if(!sec) return;
@@ -944,6 +948,8 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
   <div class="take">Identifica el gateway y las cajas de TV en cuanto entres. <span class="k">Eso te dice qué probar y qué herramientas van a funcionar.</span></div>
   <p style="font-size:12px;margin:10px 0 0">Planes y velocidades a diciembre de 2026. Xfinity los cambia seguido y varían según la dirección.</p>
   <div class="eq-zoom" id="eq-zoom"><figure><img alt=""><figcaption></figcaption></figure></div>
+    <button class="scriptbtn" data-script="s-equip" style="margin-top:14px">🎙 Guion de la narración</button>
+  <div class="script" id="s-equip"><span class="lbl">Módulo 1.6 · ~1:25</span><p>Conoce lo que hay en la casa antes de hacer pruebas. Empieza con el plan de velocidad. Cada plan tiene su color: 300, 500, 1 Gig, 1.2 Gig y 2 Gig. La subida depende del nodo, no solo del plan. Si en la dirección se ofrece el plan de 2 Gig, el nodo ya fue actualizado y tiene las subidas más altas. Los planes X-Class tienen la misma velocidad de bajada y de subida, y solo funcionan en nodos FDX. Luego, el gateway: una sola caja que es el módem y el Wi-Fi. El XB3 es solo DOCSIS 3.0, así que no puede usar los bloques OFDM. El XB6, el XB7 y el XB8 son DOCSIS 3.1, y el XB7 y el XB8 aguantan todos los planes hasta 2 Gig. El XB10 es DOCSIS 4.0, hecho para nodos FDX y planes X-Class. Las etiquetas de color en cada gateway muestran qué planes aguanta. Después, las cajas de TV. El XG1, el XG1 4K y el XG2 son cajas principales conectadas al coaxial, y los diagnósticos OSD solo funcionan en estas. El Xid es una caja adicional chica en el coaxial, y el Xi6 no tiene coaxial: funciona por la red de la casa. Identifica el gateway y las cajas de TV en cuanto entres. Te dice qué probar y qué herramientas van a funcionar.</p></div>
   <script>
   (function(){ var z=document.getElementById('eq-zoom'); if(!z) return;
     document.querySelectorAll('#m-equip .eq-ph').forEach(function(b){ b.addEventListener('click',function(){ var i=b.querySelector('img'); z.querySelector('img').src=i.src; z.querySelector('img').alt=i.alt; z.querySelector('figcaption').textContent=b.parentNode.querySelector('.eq-n').textContent; z.classList.add('on'); }); });
