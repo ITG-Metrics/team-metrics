@@ -1607,10 +1607,15 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
     #bd-scene .pin.on circle{fill:var(--hue)} #bd-scene .pin.on text{fill:#fff}
     @media(max-width:700px){#bd-scene text{font-size:19px} #bd-scene .pin circle{r:21px} #bd-scene .pin text{font-size:22px;transform:translateY(3px);transform-box:fill-box} #bd-scene .bdx{display:none}}
     .bd-list{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:8px}
-    .bd-list li{display:grid;grid-template-columns:38px 1fr;gap:10px;align-items:start;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--panel2);cursor:pointer;transition:border-color .15s,background .15s}
+    .bd-list li{display:grid;grid-template-columns:38px 1fr 120px;gap:10px;align-items:start;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--panel2);cursor:pointer;transition:border-color .15s,background .15s}
     .bd-list li .n{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:800;border:2px solid var(--hue);color:var(--ink)}
     .bd-list li.on{border-color:var(--hue);background:color-mix(in srgb,var(--hue) 12%,var(--panel2))} .bd-list li.on .n{background:var(--hue);color:#fff}
     .bd-list li b.h{display:block;font-size:16px} .bd-list li p{margin:2px 0 0}
+    .bd-ph{padding:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;cursor:zoom-in;background:none;width:120px;height:86px;align-self:center}
+    .bd-ph img{width:100%;height:100%;object-fit:cover;display:block}
+    @media(max-width:600px){.bd-list li{grid-template-columns:32px 1fr 92px} .bd-ph{width:92px;height:68px}}
+    .bd-zoom{position:fixed;inset:0;background:rgba(0,0,0,.82);display:none;place-items:center;z-index:99;cursor:zoom-out;padding:20px;z-index:10000} .bd-zoom.on{display:grid}
+    .bd-zoom figure{margin:0;text-align:center} .bd-zoom img{width:min(92vw,720px);max-height:80vh;object-fit:contain;border-radius:14px;background:#111} .bd-zoom figcaption{color:#fff;font-weight:700;margin-top:10px;font-size:16px}
     .bd-no{border:2px solid var(--bad);border-radius:12px;padding:12px 14px;background:color-mix(in srgb,var(--bad) 9%,var(--panel2));margin-top:12px}
     .bd-no b.h{display:block;font-size:16px;color:var(--bad);margin-bottom:4px}
   </style>
@@ -1628,7 +1633,7 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
 
   <div class="card">
     <h3>Dónde hacer el bonding, del mejor al último</h3>
-    <p>Usa la <span class="k">primera opción de la lista a la que puedas llegar</span>. Solo baja en la lista cuando la de arriba no está o no puedes llegar a ella. Toca un número.</p>
+    <p>Usa la <span class="k">primera opción de la lista a la que puedas llegar</span>. Solo baja en la lista cuando la de arriba no está o no puedes llegar a ella. Toca un número, o una foto para ver una real.</p>
     <svg id="bd-scene" viewBox="0 0 720 360" role="img" aria-label="Pared de la casa con el medidor de luz y los seis lugares donde puedes hacer el bonding, numerados del mejor al último">
       <rect x="0" y="0" width="720" height="300" fill="var(--panel2)"/>
       <rect x="0" y="300" width="720" height="60" fill="color-mix(in srgb,#6b8f3a 30%,var(--panel))"/>
@@ -1672,12 +1677,12 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
       <g class="pin" data-i="6"><circle cx="404" cy="96" r="14"/><text x="404" y="101" text-anchor="middle">6</text></g>
     </svg>
     <ol class="bd-list" id="bd-list">
-      <li data-i="1"><span class="n">1</span><div><b class="h">Bond block</b><p>El bloque de terminales de bonding en el medidor de luz, hecho para esto. Pon el cable en una terminal y apriétala.</p></div></li>
-      <li data-i="2"><span class="n">2</span><div><b class="h">Varilla de tierra de FPL</b><p>La varilla que FPL clavó en la tierra junto al medidor. Agárrate a la varilla con una abrazadera de tierra aprobada, por encima de la tierra donde se pueda ver.</p></div></li>
-      <li data-i="3"><span class="n">3</span><div><b class="h">Cable de tierra de FPL</b><p>El cable de cobre que baja del medidor a esa varilla. Ponle la abrazadera sin cortarlo ni aflojarlo.</p></div></li>
-      <li data-i="4"><span class="n">4</span><div><b class="h">Conduit de metal</b><p>El tubo de metal grande encima del medidor por donde bajan los cables de la luz. Ponle la abrazadera alrededor.</p></div></li>
-      <li data-i="5"><span class="n">5</span><div><b class="h">Tubo de agua de metal</b><p>La línea de agua de la casa, cerca de donde entra a la casa. <span class="k">Solo tubo de metal, nunca PVC.</span></p></div></li>
-      <li data-i="6"><span class="n">6</span><div><b class="h">Clip de la caja del medidor</b><p>El clip chiquito con el tornillo verde arriba de la caja del medidor. La última opción, cuando no hay nada de lo de arriba.</p></div></li>
+      <li data-i="1"><span class="n">1</span><div><b class="h">Bond block</b><p>El bloque de terminales de bonding en el medidor de luz, hecho para esto. Pon el cable en una terminal y apriétala.</p></div><button class="bd-ph" aria-label="Ver una foto real"><img src="training-img/bond-1.jpg" alt="Ejemplo real: Bond block" loading="lazy"></button></li>
+      <li data-i="2"><span class="n">2</span><div><b class="h">Varilla de tierra de FPL</b><p>La varilla que FPL clavó en la tierra junto al medidor. Agárrate a la varilla con una abrazadera de tierra aprobada, por encima de la tierra donde se pueda ver.</p></div><button class="bd-ph" aria-label="Ver una foto real"><img src="training-img/bond-2.jpg" alt="Ejemplo real: varilla de tierra de FPL" loading="lazy"></button></li>
+      <li data-i="3"><span class="n">3</span><div><b class="h">Cable de tierra de FPL</b><p>El cable de cobre que baja del medidor a esa varilla. Ponle la abrazadera sin cortarlo ni aflojarlo.</p></div><button class="bd-ph" aria-label="Ver una foto real"><img src="training-img/bond-3.jpg" alt="Ejemplo real: cable de tierra de FPL" loading="lazy"></button></li>
+      <li data-i="4"><span class="n">4</span><div><b class="h">Conduit de metal</b><p>El tubo de metal grande encima del medidor por donde bajan los cables de la luz. Ponle la abrazadera alrededor.</p></div><button class="bd-ph" aria-label="Ver una foto real"><img src="training-img/bond-4.jpg" alt="Ejemplo real: conduit de metal" loading="lazy"></button></li>
+      <li data-i="5"><span class="n">5</span><div><b class="h">Tubo de agua de metal</b><p>La línea de agua de la casa, cerca de donde entra a la casa. <span class="k">Solo tubo de metal, nunca PVC.</span></p></div><button class="bd-ph" aria-label="Ver una foto real"><img src="training-img/bond-5.jpg" alt="Ejemplo real: tubo de agua de metal" loading="lazy"></button></li>
+      <li data-i="6"><span class="n">6</span><div><b class="h">Clip de la caja del medidor</b><p>El clip chiquito con el tornillo verde arriba de la caja del medidor. La última opción, cuando no hay nada de lo de arriba.</p></div><button class="bd-ph" aria-label="Ver una foto real"><img src="training-img/bond-6.jpg" alt="Ejemplo real: clip de la caja del medidor" loading="lazy"></button></li>
     </ol>
   </div>
 
@@ -1687,12 +1692,18 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
     <div class="bd-no"><b class="h">Nunca hagas bonding a</b><p>Un tubo de gas, PVC u otro tubo de plástico, una línea de riego, o una cerca. Y nunca dejes el ground block sin bonding.</p></div>
   </div>
   <div class="take">Haz el bonding a la <span class="k">tierra que ya tiene la casa</span>, la opción más alta a la que llegues: el bond block primero, el clip de la caja del medidor al último.</div>
+  <div class="bd-zoom" id="bd-zoom"><figure><img alt=""><figcaption></figcaption></figure></div>
   <script>
   (function(){
     var sc=document.getElementById('bd-scene'), li=[].slice.call(document.querySelectorAll('#bd-list li')), pins=[].slice.call(sc.querySelectorAll('.pin'));
     function pick(i){ pins.forEach(function(p){ p.classList.toggle('on',p.getAttribute('data-i')===i); }); li.forEach(function(l){ l.classList.toggle('on',l.getAttribute('data-i')===i); }); }
     pins.forEach(function(p){ p.addEventListener('click',function(){ var i=p.getAttribute('data-i'); pick(i); var l=li[+i-1]; if(l&&l.scrollIntoView) l.scrollIntoView({block:'nearest',behavior:'smooth'}); }); });
     li.forEach(function(l){ l.addEventListener('click',function(){ pick(l.getAttribute('data-i')); }); });
+    var z=document.getElementById('bd-zoom');
+    li.forEach(function(l){ var b=l.querySelector('.bd-ph'); if(!b) return; b.addEventListener('click',function(e){ e.stopPropagation(); var im=b.querySelector('img'); pick(l.getAttribute('data-i'));
+      z.querySelector('img').src=im.src; z.querySelector('img').alt=im.alt; z.querySelector('figcaption').textContent=l.querySelector('.n').textContent+' · '+l.querySelector('b.h').textContent; z.classList.add('on'); }); });
+    z.addEventListener('click',function(){ z.classList.remove('on'); });
+    document.addEventListener('keydown',function(e){ if(e.key==='Escape') z.classList.remove('on'); });
     pick('1');
   })();
   </script>

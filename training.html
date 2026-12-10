@@ -1607,10 +1607,15 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
     #bd-scene .pin.on circle{fill:var(--hue)} #bd-scene .pin.on text{fill:#fff}
     @media(max-width:700px){#bd-scene text{font-size:19px} #bd-scene .pin circle{r:21px} #bd-scene .pin text{font-size:22px;transform:translateY(3px);transform-box:fill-box} #bd-scene .bdx{display:none}}
     .bd-list{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:8px}
-    .bd-list li{display:grid;grid-template-columns:38px 1fr;gap:10px;align-items:start;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--panel2);cursor:pointer;transition:border-color .15s,background .15s}
+    .bd-list li{display:grid;grid-template-columns:38px 1fr 120px;gap:10px;align-items:start;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--panel2);cursor:pointer;transition:border-color .15s,background .15s}
     .bd-list li .n{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:800;border:2px solid var(--hue);color:var(--ink)}
     .bd-list li.on{border-color:var(--hue);background:color-mix(in srgb,var(--hue) 12%,var(--panel2))} .bd-list li.on .n{background:var(--hue);color:#fff}
     .bd-list li b.h{display:block;font-size:16px} .bd-list li p{margin:2px 0 0}
+    .bd-ph{padding:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;cursor:zoom-in;background:none;width:120px;height:86px;align-self:center}
+    .bd-ph img{width:100%;height:100%;object-fit:cover;display:block}
+    @media(max-width:600px){.bd-list li{grid-template-columns:32px 1fr 92px} .bd-ph{width:92px;height:68px}}
+    .bd-zoom{position:fixed;inset:0;background:rgba(0,0,0,.82);display:none;place-items:center;z-index:99;cursor:zoom-out;padding:20px;z-index:10000} .bd-zoom.on{display:grid}
+    .bd-zoom figure{margin:0;text-align:center} .bd-zoom img{width:min(92vw,720px);max-height:80vh;object-fit:contain;border-radius:14px;background:#111} .bd-zoom figcaption{color:#fff;font-weight:700;margin-top:10px;font-size:16px}
     .bd-no{border:2px solid var(--bad);border-radius:12px;padding:12px 14px;background:color-mix(in srgb,var(--bad) 9%,var(--panel2));margin-top:12px}
     .bd-no b.h{display:block;font-size:16px;color:var(--bad);margin-bottom:4px}
   </style>
@@ -1628,7 +1633,7 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
 
   <div class="card">
     <h3>Where to bond, best to last</h3>
-    <p>Use the <span class="k">first option on the list you can reach</span>. Only move down the list when the one above isn't there or you can't get to it. Tap a number.</p>
+    <p>Use the <span class="k">first option on the list you can reach</span>. Only move down the list when the one above isn't there or you can't get to it. Tap a number, or a photo to see a real one.</p>
     <svg id="bd-scene" viewBox="0 0 720 360" role="img" aria-label="House wall with the power meter and the six places you can bond, numbered from best to last">
       <rect x="0" y="0" width="720" height="300" fill="var(--panel2)"/>
       <rect x="0" y="300" width="720" height="60" fill="color-mix(in srgb,#6b8f3a 30%,var(--panel))"/>
@@ -1672,12 +1677,12 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
       <g class="pin" data-i="6"><circle cx="404" cy="96" r="14"/><text x="404" y="101" text-anchor="middle">6</text></g>
     </svg>
     <ol class="bd-list" id="bd-list">
-      <li data-i="1"><span class="n">1</span><div><b class="h">Bond block</b><p>The bonding terminal block at the power meter, made for this. Land the wire on a terminal and tighten it.</p></div></li>
-      <li data-i="2"><span class="n">2</span><div><b class="h">FPL ground rod</b><p>The rod FPL drove into the ground at the meter. Clamp to the rod with an approved ground clamp, above the dirt where you can see it.</p></div></li>
-      <li data-i="3"><span class="n">3</span><div><b class="h">FPL ground wire</b><p>The copper wire running from the meter down to that rod. Clamp onto it without cutting or loosening it.</p></div></li>
-      <li data-i="4"><span class="n">4</span><div><b class="h">Metal conduit</b><p>The large metal pipe on top of the meter that the power lines come down. Clamp around it.</p></div></li>
-      <li data-i="5"><span class="n">5</span><div><b class="h">Metal water pipe</b><p>The home's water line, close to where it comes into the house. <span class="k">Metal pipe only, never PVC.</span></p></div></li>
-      <li data-i="6"><span class="n">6</span><div><b class="h">Meter box clip</b><p>The small clip with the green screw on the top of the meter box. Last choice, when nothing above is there.</p></div></li>
+      <li data-i="1"><span class="n">1</span><div><b class="h">Bond block</b><p>The bonding terminal block at the power meter, made for this. Land the wire on a terminal and tighten it.</p></div><button class="bd-ph" aria-label="See a real photo"><img src="training-img/bond-1.jpg" alt="Real example: Bond block" loading="lazy"></button></li>
+      <li data-i="2"><span class="n">2</span><div><b class="h">FPL ground rod</b><p>The rod FPL drove into the ground at the meter. Clamp to the rod with an approved ground clamp, above the dirt where you can see it.</p></div><button class="bd-ph" aria-label="See a real photo"><img src="training-img/bond-2.jpg" alt="Real example: FPL ground rod" loading="lazy"></button></li>
+      <li data-i="3"><span class="n">3</span><div><b class="h">FPL ground wire</b><p>The copper wire running from the meter down to that rod. Clamp onto it without cutting or loosening it.</p></div><button class="bd-ph" aria-label="See a real photo"><img src="training-img/bond-3.jpg" alt="Real example: FPL ground wire" loading="lazy"></button></li>
+      <li data-i="4"><span class="n">4</span><div><b class="h">Metal conduit</b><p>The large metal pipe on top of the meter that the power lines come down. Clamp around it.</p></div><button class="bd-ph" aria-label="See a real photo"><img src="training-img/bond-4.jpg" alt="Real example: Metal conduit" loading="lazy"></button></li>
+      <li data-i="5"><span class="n">5</span><div><b class="h">Metal water pipe</b><p>The home's water line, close to where it comes into the house. <span class="k">Metal pipe only, never PVC.</span></p></div><button class="bd-ph" aria-label="See a real photo"><img src="training-img/bond-5.jpg" alt="Real example: Metal water pipe" loading="lazy"></button></li>
+      <li data-i="6"><span class="n">6</span><div><b class="h">Meter box clip</b><p>The small clip with the green screw on the top of the meter box. Last choice, when nothing above is there.</p></div><button class="bd-ph" aria-label="See a real photo"><img src="training-img/bond-6.jpg" alt="Real example: Meter box clip" loading="lazy"></button></li>
     </ol>
   </div>
 
@@ -1687,12 +1692,18 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
     <div class="bd-no"><b class="h">Never bond to</b><p>A gas pipe, PVC or other plastic pipe, a sprinkler line, or a fence. And never just leave the ground block unbonded.</p></div>
   </div>
   <div class="take">Bond to the <span class="k">home's existing ground</span>, highest option you can reach: bond block first, meter box clip last.</div>
+  <div class="bd-zoom" id="bd-zoom"><figure><img alt=""><figcaption></figcaption></figure></div>
   <script>
   (function(){
     var sc=document.getElementById('bd-scene'), li=[].slice.call(document.querySelectorAll('#bd-list li')), pins=[].slice.call(sc.querySelectorAll('.pin'));
     function pick(i){ pins.forEach(function(p){ p.classList.toggle('on',p.getAttribute('data-i')===i); }); li.forEach(function(l){ l.classList.toggle('on',l.getAttribute('data-i')===i); }); }
     pins.forEach(function(p){ p.addEventListener('click',function(){ var i=p.getAttribute('data-i'); pick(i); var l=li[+i-1]; if(l&&l.scrollIntoView) l.scrollIntoView({block:'nearest',behavior:'smooth'}); }); });
     li.forEach(function(l){ l.addEventListener('click',function(){ pick(l.getAttribute('data-i')); }); });
+    var z=document.getElementById('bd-zoom');
+    li.forEach(function(l){ var b=l.querySelector('.bd-ph'); if(!b) return; b.addEventListener('click',function(e){ e.stopPropagation(); var im=b.querySelector('img'); pick(l.getAttribute('data-i'));
+      z.querySelector('img').src=im.src; z.querySelector('img').alt=im.alt; z.querySelector('figcaption').textContent=l.querySelector('.n').textContent+' · '+l.querySelector('b.h').textContent; z.classList.add('on'); }); });
+    z.addEventListener('click',function(){ z.classList.remove('on'); });
+    document.addEventListener('keydown',function(e){ if(e.key==='Escape') z.classList.remove('on'); });
     pick('1');
   })();
   </script>
