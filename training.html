@@ -2420,7 +2420,7 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
   /* ================= The tap ================= */
   (function(){
     var svg=$('tp-street'); if(!svg) return;
-    var VALS=[23,20,17,14,11,8], THRU={23:0.6,20:0.8,17:1.0,14:1.4,11:2.0,8:0}, SPAN=150, CAB=1.3, AMPH=46, AMPL=34, sel=0, fault='none';
+    var VALS=[23,20,17,14,11,8], THRU={23:0.6,20:0.8,17:1.0,14:1.4,11:2.0,8:0}, SPAN=150, CAB=1.3, AMPH=42, AMPL=32, sel=0, fault='none';
     function cab(f){ return CAB*Math.sqrt(f/1002); }
     function line(){ var hi=AMPH, lo=AMPL, out=[];
       VALS.forEach(function(v,i){ hi-=cab(1002)*SPAN/100; lo-=cab(108)*SPAN/100;
@@ -2436,7 +2436,7 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
       svg.appendChild(el('path',{d:'M34 48 L84 70 L34 92 Z',fill:'color-mix(in srgb,var(--dot) 22%,var(--panel2))',stroke:'var(--dot)','stroke-width':2}));
       svg.appendChild(txt(52,112,'AMP','middle','var(--dot)',12));
       L.forEach(function(t,i){ var cx=x0+dx*i+dx/2, g=el('g',{style:'cursor:pointer'}), on=i===sel;
-        var expected=Math.abs(t.pH-21.5)<2.5, bad=!expected;
+        var expected=Math.abs(t.pH-17.2)<2.5, bad=!expected;
         g.appendChild(el('rect',{x:cx-24,y:52,width:48,height:36,rx:7,fill:on?'color-mix(in srgb,var(--acc) 22%,var(--panel2))':'var(--panel2)',stroke:on?'var(--acc)':'var(--line)','stroke-width':on?2.5:1.5}));
         g.appendChild(txt(cx,76,String(t.v),'middle','var(--ink)',16));
         g.appendChild(el('line',{x1:cx,y1:88,x2:cx,y2:142,stroke:bad?'#ff5c61':'var(--warn)','stroke-width':2,'stroke-dasharray':'4 3'}));
@@ -2452,13 +2452,13 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
         '<div class="stat"><small>Tap value</small><b>'+t.v+'</b><small>'+(sel<2?'near the amp':sel>3?'near the end of the line':'mid-line')+'</small></div>'+
         '<div class="stat"><small>Port at ~1 GHz</small><b>'+fmt1(t.pH)+' dBmV</b></div>'+
         '<div class="stat"><small>Port at 108 MHz</small><b>'+fmt1(t.pL)+' dBmV</b></div>'+
-        '<div class="stat"><small>Port tilt</small><b>'+fmt1(t.pH-t.pL)+' dB</b><small>'+(t.pH-t.pL>8?'clearly uphill':'flatter')+'</small></div>'+
+        '<div class="stat"><small>Port tilt</small><b>'+fmt1(t.pH-t.pL)+' dB</b><small>'+(t.pH-t.pL>6?'clearly uphill':'flatter')+'</small></div>'+
         '<div class="stat"><small>Typical modem TX here</small><b>~'+t.tx+' dBmV</b><small>bigger tap number = modem talks louder</small></div>';
       var data=FREQS.map(function(f){ var u=(Math.sqrt(f)-Math.sqrt(108))/(Math.sqrt(1002)-Math.sqrt(108)); return {f:f,level:t.pL+(t.pH-t.pL)*u,mer:null}; });
       draw($('tp-scan'),data,{dots:false,range:[-5,30]});
-      var tk=$('tp-take'), ok=Math.abs(t.pH-21.5)<2.5;
+      var tk=$('tp-take'), ok=Math.abs(t.pH-17.2)<2.5;
       tk.className='take'+(ok?'':' bad');
-      if(fault==='none') tk.innerHTML='Every port lands around <span class="k">+21 at the high end</span> even though the hardline drops from about +44 to +28. That’s the tap values doing their job. Notice the tilt: uphill near the amp, flatter near the end.';
+      if(fault==='none') tk.innerHTML='Every port lands around <span class="k">+17 at the high end</span> even though the hardline drops from about +40 to +24. That’s the tap values doing their job. Notice the tilt: uphill near the amp, flatter near the end.';
       else if(fault==='plant') tk.innerHTML= sel<2 ? 'Taps 1 and 2 still read normal — they’re before the problem. Now tap 3, 4, 5 or 6.' : 'Every tap from 3 on reads low at the high end and flatter than its spot should be. <span class="k">The problem is on the hardline between tap 2 and tap 3</span> — not in any house. Note the readings and RTM.';
       else tk.innerHTML= sel===3 ? 'Tap 4’s port reads 10 dB under where a 14 tap on this line should be — but the taps on both sides are fine, so the hardline is healthy. <span class="k">It’s this tap or its port.</span> Try another port; if they all read low, the tap gets replaced.' : 'This tap reads normal. Tap 4 to compare.';
     }
