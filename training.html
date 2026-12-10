@@ -2609,6 +2609,21 @@ function grpLabel(g){ return (g.n>=1&&g.n<=5?g.n+' · ':'')+g.name; }
       tub.appendChild(el('circle',{cx:X(lv),cy:Y(e),r:6,fill:col,stroke:'#fff','stroke-width':1.5}));
     }
 
+    /* live constellation: each point keeps its last N hits, new hits arrive every frame like a real QAM tool */
+    var Q={N:22,buf:[],sigma:0.3,k:0,pool:[],dots:null,run:false,last:0};
+    function addSamples(){ var row=[]; LV.forEach(function(ix){ LV.forEach(function(iy){ var c=comp(ix,iy,Q.k), x=c[0]+rn()*Q.sigma, y=c[1]+rn()*Q.sigma; row.push([x,y,dec(x)===ix&&dec(y)===iy]); }); });
+      Q.buf.push(row); if(Q.buf.length>Q.N) Q.buf.shift(); }
+    function paintDots(){ var n=0,bad=0,pi=0;
+      for(var t=0;t<Q.buf.length;t++){ var age=(Q.buf.length-1-t)/Q.N, row=Q.buf[t];
+        for(var j=0;j<row.length;j++){ var d=row[j], c=Q.pool[pi++]; if(!c) continue; n++; if(!d[2]) bad++;
+          if(Math.abs(d[0])<4&&Math.abs(d[1])<4){ c.setAttribute('cx',cx(d[0])); c.setAttribute('cy',cy(d[1])); c.setAttribute('fill',d[2]?'var(--dot)':'var(--bad)'); c.setAttribute('opacity',(d[2]?0.85:1)*(1-age*0.8)); c.setAttribute('r',t===Q.buf.length-1?2.6:2); }
+          else c.setAttribute('cx',-10); } }
+      for(;pi<Q.pool.length;pi++) Q.pool[pi].setAttribute('cx',-10);
+      var errPct=n?bad/n*100:0; $('q-err').textContent=errPct.toFixed(errPct<1?1:0)+'%'; }
+    function loop(ts){ var sec=$('m-quality'); if(!sec||!sec.classList.contains('on')||document.hidden){ Q.run=false; return; }
+      if(ts-Q.last>90){ Q.last=ts; addSamples(); addSamples(); paintDots(); } requestAnimationFrame(loop); }
+    function startLive(){ if(Q.run||reduce) return; Q.run=true; requestAnimationFrame(loop); }
+    window.addEventListener('hashchange',function(){ setTimeout(startLive,50); }); document.addEventListener('visibilitychange',function(){ if(!document.hidden) startLive(); });
     function render(){
       var lv=+$('q-level').value, m=+$('q-mer').value, e=eff(lv,m), drop=m-e, k=squash(lv);
       $('q-levelv').textContent=fmt(lv)+' dBmV'; $('q-merv').textContent=m.toFixed(1)+' dB';
@@ -2623,15 +2638,11 @@ function grpLabel(g){ return (g.n>=1&&g.n<=5?g.n+' · ':'')+g.name; }
         svg.appendChild(el('line',{x1:pad,y1:cy(bb),x2:S-pad,y2:cy(bb),stroke:'var(--line)','stroke-width':bb===0?1.2:0.8,'stroke-dasharray':bb===0?'':'3 4'})); });
       // 16 points drawn, scaled (−12.3 dB) to behave like a 256-point channel; compression handled geometrically, not as noise
       var mNoise = e;
-      var sigma=Math.sqrt(10/(2*Math.pow(10,(mNoise-12.3)/10)));
-      var n=0, bad=0;
-      LV.forEach(function(ix){ LV.forEach(function(iy){
-        var c=comp(ix,iy,k);
-        for(var j=0;j<22;j++){ var x=c[0]+rn()*sigma, y=c[1]+rn()*sigma, ok=(dec(x)===ix && dec(y)===iy); n++; if(!ok) bad++;
-          if(Math.abs(x)<4 && Math.abs(y)<4) svg.appendChild(el('circle',{cx:cx(x),cy:cy(y),r:2,fill:ok?'var(--dot)':'var(--bad)',opacity:ok?0.75:0.95})); }
-        svg.appendChild(el('circle',{cx:cx(ix),cy:cy(iy),r:4.5,fill:'none',stroke:'#fff','stroke-width':1.2,opacity:0.55}));
-      }); });
-      var errPct=bad/n*100; $('q-err').textContent=errPct.toFixed(errPct<1?1:0)+'%';
+      Q.sigma=Math.sqrt(10/(2*Math.pow(10,(mNoise-12.3)/10))); Q.k=k;
+      Q.dots=el('g',{}); svg.appendChild(Q.dots); Q.pool=[];
+      for(var i=0;i<16*Q.N;i++){ var c=el('circle',{r:2,cx:-10,cy:-10}); Q.dots.appendChild(c); Q.pool.push(c); }
+      LV.forEach(function(ix){ LV.forEach(function(iy){ svg.appendChild(el('circle',{cx:cx(ix),cy:cy(iy),r:4.5,fill:'none',stroke:'#fff','stroke-width':1.2,opacity:0.55})); }); });
+      if(!Q.buf.length){ for(var t=0;t<Q.N;t++) addSamples(); } paintDots();
       bathtub(lv,m);
 
       var st=$('q-status'), why=$('q-why'), dTxt = drop>=0.8 ? ' The modem is reading '+drop.toFixed(1)+' dB worse than the line because of it.' : '';
@@ -2647,7 +2658,7 @@ function grpLabel(g){ return (g.n>=1&&g.n<=5?g.n+' · ':'')+g.name; }
     $('q-level').addEventListener('input',function(){ clearP(); render(); }); $('q-mer').addEventListener('input',function(){ clearP(); render(); });
     presets.forEach(function(bt){ bt.addEventListener('click',function(){
       var v=this.getAttribute('data-qp').split(','); $('q-level').value=v[0]; $('q-mer').value=v[1]; clearP(); this.classList.add('on'); render(); }); });
-    render();
+    render(); startLive();
   })();
 
   /* ================= 4. Windows ================= */
