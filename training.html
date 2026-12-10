@@ -186,7 +186,7 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
     .nav a span{opacity:.7;margin-right:4px}
   </style>
   <div class="in">
-    <div class="brand" style="justify-content:space-between">📡 <span style="flex:1">RF Field <b>Training</b></span><a id="backsc" href="./" style="font-size:13px;font-weight:600;color:var(--mut);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:5px 11px;background:var(--panel2)">← Scorecard</a></div>
+    <div class="brand" style="justify-content:space-between">📡 <span style="flex:1">RF Field <b>Training</b></span><style>@media(max-width:700px){#langsw .lsw-t{display:none}}</style><a id="langsw" title="Español / English" href="training-es.html" onclick="this.href=this.getAttribute('href').split('#')[0]+location.hash" style="white-space:nowrap;font-size:13px;font-weight:600;color:var(--mut);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:5px 11px;background:var(--panel2);margin-right:6px"><span class="lsw-f">🇪🇸</span><span class="lsw-t"> Español</span></a><a id="backsc" href="./" style="white-space:nowrap;font-size:13px;font-weight:600;color:var(--mut);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:5px 11px;background:var(--panel2)">← Scorecard</a></div>
     <nav class="nav" id="nav" aria-label="Modules"></nav>
   </div>
 </header>
@@ -1986,7 +1986,7 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
     function pc(f){ return f/FMAX*100; } function pz(f){ return f/ZMAX*100; }
     function fill(host,pfn,max,labels){ BANDS.forEach(function(bd){ if(bd[0]>=max) return; var hi=Math.min(bd[1],max);
       var d=document.createElement('div'); d.className='bd'+(bd[3]==='var(--warn)'?' q':''); d.style.left=pfn(bd[0])+'%'; d.style.width=(pfn(hi)-pfn(bd[0]))+'%'; d.style.background=bd[3];
-      d.textContent = labels ? (bd[3]==='var(--warn)' ? bd[4].match(/— ([\d.]+) MHz/)[1] : (bd[3]==='#e8844a' ? 'OFDMA' : (bd[0]>=84.3?'gap → DS':''))) : bd[2];
+      d.textContent = labels ? (bd[3]==='var(--warn)' ? bd[4].match(/([\d.]+) MHz/)[1] : (bd[3]==='#e8844a' ? 'OFDMA' : (bd[0]>=84.3?'gap → DS':''))) : bd[2];
       host.appendChild(d); }); }
     fill(strip,pc,FMAX,false); fill(zs,pz,ZMAX,true);
     var nd=document.createElement('i'); nd.className='nd'; strip.appendChild(nd);
