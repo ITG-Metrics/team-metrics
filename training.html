@@ -180,7 +180,16 @@ html[data-mode="light"] .brand .modebtn{background:var(--panel);color:var(--ink)
 html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;border-radius:4px;color:#1c1f26}
 .modebtn{display:inline-flex;align-items:center;gap:4px;font-size:12.5px;padding:5px 11px;border-radius:999px;margin-left:8px}
 @media (max-width:560px){.modebtn .lb{display:none}}
+@media (max-width:1099px){
+  .top .brand{flex-wrap:wrap;row-gap:8px}
+  .top .brand > span{flex:1 1 calc(100% - 44px) !important;white-space:nowrap}
+  .top .brand #langsw,.top .brand #backsc,.top .brand .modebtn{flex:1 1 0}
+  .top .brand #langsw,.top .brand #backsc,.top .brand .modebtn{height:40px;min-width:44px;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 13px !important;font-size:15px !important;font-weight:700;border-radius:999px;margin:0 !important}
+  .top .brand .modebtn{font-size:18px !important;background:var(--panel2) !important}
+  .top .brand #langsw .lsw-f{font-size:19px;line-height:1}
+}
 @media (min-width:1100px){body.pcok .brand .modebtn{order:4;flex-basis:100%;justify-content:center;margin:0}}
+@media (min-width:1100px){body.pcok .brand #langsw{order:2;flex-basis:100%;justify-content:center;margin:0 !important}}
 .fig{margin:0} .fig img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line);background:#1d2533} .fig figcaption{font-size:13.5px;color:var(--mut);margin-top:6px;line-height:1.45}
   .nav a.done::after{content:"✓";margin-left:6px;color:var(--acc);font-weight:800}
   .mcard.done .n::after{content:" · ✓ DONE"}
@@ -209,7 +218,7 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
     .nav a span{opacity:.7;margin-right:4px}
   </style>
   <div class="in">
-    <div class="brand" style="justify-content:space-between">📡 <span style="flex:1">RF Field <b>Training</b></span><style>@media(max-width:700px){#langsw .lsw-t{display:none}}</style><a id="langsw" title="Español / English" href="training-es.html" onclick="this.href=this.getAttribute('href').split('#')[0]+location.hash" style="white-space:nowrap;font-size:13px;font-weight:600;color:var(--mut);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:5px 11px;background:var(--panel2);margin-right:6px"><span class="lsw-f">🇪🇸</span><span class="lsw-t"> Español</span></a><a id="backsc" href="./" style="white-space:nowrap;font-size:13px;font-weight:600;color:var(--mut);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:5px 11px;background:var(--panel2)">← Scorecard</a></div>
+    <div class="brand" style="justify-content:space-between">📡 <span style="flex:1">RF Field <b>Training</b></span><style>#langsw .lsw-c{display:none} @media(max-width:700px){#langsw .lsw-t{display:none} #langsw .lsw-c{display:inline}}</style><a id="langsw" title="Español / English" href="training-es.html" onclick="this.href=this.getAttribute('href').split('#')[0]+location.hash" style="white-space:nowrap;font-size:13px;font-weight:600;color:var(--mut);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:5px 11px;background:var(--panel2);margin-right:6px;gap:6px;display:inline-flex;align-items:center"><span class="lsw-f">🇪🇸</span><span class="lsw-c">ES</span><span class="lsw-t">Español</span></a><a id="backsc" href="./" style="white-space:nowrap;font-size:13px;font-weight:600;color:var(--mut);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:5px 11px;background:var(--panel2)">← Scorecard</a></div>
     <nav class="nav" id="nav" aria-label="Modules"></nav>
   </div>
 </header>
@@ -3434,7 +3443,8 @@ function grpLabel(g){ return (g.n>=1&&g.n<=5?g.n+' · ':'')+g.name; }
       var mb=document.querySelector('.modebtn'); if(mb) mb.style.display=(t==='color')?'':'none';
       document.querySelectorAll('.nav a').forEach(function(a){ var sec=document.getElementById('m-'+a.getAttribute('data-id')); if(sec) a.style.setProperty('--nh',getComputedStyle(sec).getPropertyValue('--hue')); }); }
     sel.addEventListener('change',function(){ setTh(sel.value); });
-    var br=document.querySelector('.top .brand'); if(br) br.appendChild(sel); setTh(TH.some(function(t){return t[0]===th;})?th:'color');
+    /* one style now: color-coded, with light/dark. The style picker is no longer shown. */
+    setTh('color');
 
   })();
 
