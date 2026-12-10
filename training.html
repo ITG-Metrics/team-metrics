@@ -81,7 +81,7 @@ button.on{background:color-mix(in srgb,var(--acc) 16%,var(--panel2));border-colo
 <style id="themes">
 /* per-module hue (decorative only; pass/fail colours unchanged) */
 #m-start{--hue:#37e29a} #m-basics{--hue:#3fb0c0} #m-talk{--hue:#7aa2ff} #m-decibel{--hue:#f0b000} #m-rx-tx{--hue:#ff8a4c}
-#m-quality{--hue:#c58cff} #m-bond{--hue:#e8a33d} #m-qcx{--hue:#2fa8d8} #m-tap{--hue:#e07ad0} #m-quiz{--hue:#37e29a} #m-pixel{--hue:#ff6b8b} #m-windows{--hue:#37e29a} #m-scan{--hue:#3fb0c0} #m-impairments{--hue:#ff6b8b} #m-localize{--hue:#f0b000} #m-pht{--hue:#7aa2ff} #m-glossary{--hue:#9fb0c3} #m-upstream{--hue:#ffa94d} #m-maps{--hue:#38bdf8} #m-iscan{--hue:#f87171} #m-calls{--hue:#f472b6} #m-fdx{--hue:#a78bfa} #m-drop{--hue:#4fd1a5} #m-leave{--hue:#37e29a} #m-cheat{--hue:#9fb0c3}
+#m-quality{--hue:#c58cff} #m-bond{--hue:#e8a33d} #m-equip{--hue:#0ea5a4} #m-qcx{--hue:#2fa8d8} #m-tap{--hue:#e07ad0} #m-quiz{--hue:#37e29a} #m-pixel{--hue:#ff6b8b} #m-windows{--hue:#37e29a} #m-scan{--hue:#3fb0c0} #m-impairments{--hue:#ff6b8b} #m-localize{--hue:#f0b000} #m-pht{--hue:#7aa2ff} #m-glossary{--hue:#9fb0c3} #m-upstream{--hue:#ffa94d} #m-maps{--hue:#38bdf8} #m-iscan{--hue:#f87171} #m-calls{--hue:#f472b6} #m-fdx{--hue:#a78bfa} #m-drop{--hue:#4fd1a5} #m-leave{--hue:#37e29a} #m-cheat{--hue:#9fb0c3}
 
 .mprog,.mprog-l{display:none}
 /* ===== A · COLOR-CODED ===== */
@@ -162,7 +162,7 @@ html[data-mode="light"] body{background:var(--bg)}
 html[data-mode="light"] #m-start{--hue:#10a86a} html[data-mode="light"] #m-basics{--hue:#138ea0} html[data-mode="light"] #m-talk{--hue:#3f6be0}
 html[data-mode="light"] #m-decibel{--hue:#d49400} html[data-mode="light"] #m-rx-tx{--hue:#e5672a} html[data-mode="light"] #m-quality{--hue:#9a5ae6} html[data-mode="light"] #m-tap{--hue:#b8449f} html[data-mode="light"] #m-quiz{--hue:#10a86a} html[data-mode="light"] #m-pixel{--hue:#e0446a}
 html[data-mode="light"] #m-windows{--hue:#10a86a} html[data-mode="light"] #m-scan{--hue:#138ea0} html[data-mode="light"] #m-impairments{--hue:#e0446a}
-html[data-mode="light"] #m-localize{--hue:#d49400} html[data-mode="light"] #m-bond{--hue:#c27a10} html[data-mode="light"] #m-qcx{--hue:#1b7fae} html[data-mode="light"] #m-pht{--hue:#3f6be0} html[data-mode="light"] #m-glossary{--hue:#6b7a90} html[data-mode="light"] #m-upstream{--hue:#d9731f} html[data-mode="light"] #m-maps{--hue:#0284c7} html[data-mode="light"] #m-iscan{--hue:#dc2626} html[data-mode="light"] #m-calls{--hue:#db2777} html[data-mode="light"] #m-fdx{--hue:#7c3aed} html[data-mode="light"] #m-drop{--hue:#14946a} html[data-mode="light"] #m-leave{--hue:#10a86a} html[data-mode="light"] #m-cheat{--hue:#6b7a90}
+html[data-mode="light"] #m-localize{--hue:#d49400} html[data-mode="light"] #m-bond{--hue:#c27a10} html[data-mode="light"] #m-equip{--hue:#0b7f7e} html[data-mode="light"] #m-qcx{--hue:#1b7fae} html[data-mode="light"] #m-pht{--hue:#3f6be0} html[data-mode="light"] #m-glossary{--hue:#6b7a90} html[data-mode="light"] #m-upstream{--hue:#d9731f} html[data-mode="light"] #m-maps{--hue:#0284c7} html[data-mode="light"] #m-iscan{--hue:#dc2626} html[data-mode="light"] #m-calls{--hue:#db2777} html[data-mode="light"] #m-fdx{--hue:#7c3aed} html[data-mode="light"] #m-drop{--hue:#14946a} html[data-mode="light"] #m-leave{--hue:#10a86a} html[data-mode="light"] #m-cheat{--hue:#6b7a90}
 html[data-mode="light"] .card{box-shadow:0 1px 2px rgba(20,30,50,.06),0 6px 18px rgba(20,30,50,.06)}
 html[data-mode="light"] .mhead{box-shadow:0 8px 24px rgba(20,30,50,.08)}
 html[data-mode="light"] .mhead::after{opacity:.2}
@@ -738,6 +738,59 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
   <div class="take bad">Turning the level up <span class="k">doesn't fix a noisy signal</span> — “Strong but dirty” stays broken. And pushing it too far the other way <span class="k">creates</span> a quality problem: too hot and distortion drags the MER down; too weak and the noise floor does. <span class="k">Aim for the middle of the bathtub.</span></div>
   <button class="scriptbtn" data-script="s-quality" style="margin-top:14px">🎙 Voiceover script</button>
   <div class="script" id="s-quality"><span class="lbl">Module 3 · ~1:00</span><p>Level is how loud. MER is how clear. Each of these dot clouds is a symbol the modem has to recognize. Clean signal, tight dots. Drop the line MER and they smear together — that's uncorrectables and pixelation. Now crank the level up with bad MER: still bad. Turning it up doesn't fix noise. But watch the bathtub. Push the level too hot and distortion drags the MER down, and the corners of the grid squash in. Drop it too low and the noise floor drags it down. Strength and quality are different things — but get the level wrong and it turns into a quality problem. Aim for the middle.</p></div>
+</section>
+
+<!-- ===================== EQUIPMENT ===================== -->
+<section class="mod" id="m-equip" data-title="Know the equipment">
+  <style>
+    .eq-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-top:10px}
+    .eq-card{border:1px solid var(--line);border-radius:14px;background:var(--panel2);overflow:hidden;display:flex;flex-direction:column}
+    .eq-ph{padding:0;border:0;background:#fff;cursor:zoom-in;aspect-ratio:4/3;overflow:hidden;display:block;width:100%}
+    .eq-ph img{width:100%;height:100%;object-fit:contain;display:block}
+    .eq-tx{padding:10px 12px 12px} .eq-n{display:block;font-size:18px}
+    .eq-tag{display:inline-block;font-size:12px;font-weight:700;color:var(--hue);background:color-mix(in srgb,var(--hue) 14%,transparent);border-radius:999px;padding:2px 9px;margin:4px 6px 0 0}
+    .eq-osd{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:2px 9px;margin-top:4px} .eq-osd.ok{color:var(--acc);background:color-mix(in srgb,var(--acc) 14%,transparent)} .eq-osd.no{color:var(--mut);background:color-mix(in srgb,var(--mut) 14%,transparent)}
+    .eq-tx p{margin:6px 0 0;font-size:14px}
+    @media(max-width:600px){.eq-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px} .eq-n{font-size:16px} .eq-tx{padding:8px 9px 10px} .eq-tx p{font-size:13px}}
+    .eq-zoom{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;place-items:center;z-index:10000;cursor:zoom-out;padding:20px} .eq-zoom.on{display:grid}
+    .eq-zoom figure{margin:0;text-align:center} .eq-zoom img{max-width:92vw;max-height:80vh;border-radius:14px;background:#fff} .eq-zoom figcaption{color:#fff;font-weight:700;margin-top:10px;font-size:17px}
+  </style>
+  <div class="mhead"><span class="tag">Know the equipment</span><h2>📦 Know the equipment</h2>
+  <p>Know what's in the house before you test it. The <span class="k">gateway</span> decides which DOCSIS signals the home can use, and the <span class="k">TV box</span> decides how it connects and whether its OSD diagnostics work.</p></div>
+
+  <div class="card" style="grid-column:1/-1">
+    <h3>Gateways (modem + Wi-Fi)</h3>
+    <p>One box that's both the cable modem and the Wi-Fi router. Tap a photo to see it bigger.</p>
+    <div class="eq-grid">
+      <div class="eq-card"><button class="eq-ph" type="button" aria-label="See the XB3 full size"><img src="training-img/eq-xb3.jpg?v=542ce8ff" alt="XB3" loading="lazy"></button><div class="eq-tx"><b class="eq-n">XB3</b><span class="eq-tag">DOCSIS 3.0</span><p>The oldest gateway you'll still run into. DOCSIS 3.0 only, so it can't use the OFDM blocks.</p></div></div>
+      <div class="eq-card"><button class="eq-ph" type="button" aria-label="See the XB6 full size"><img src="training-img/eq-xb6.jpg?v=e65e60a7" alt="XB6" loading="lazy"></button><div class="eq-tx"><b class="eq-n">XB6</b><span class="eq-tag">DOCSIS 3.1</span><p>First DOCSIS 3.1 gateway, so it can use the OFDM blocks. Dark gray, square tower.</p></div></div>
+      <div class="eq-card"><button class="eq-ph" type="button" aria-label="See the XB7 full size"><img src="training-img/eq-xb7.jpg?v=d3884c8f" alt="XB7" loading="lazy"></button><div class="eq-tx"><b class="eq-n">XB7</b><span class="eq-tag">DOCSIS 3.1 · Wi-Fi 6</span><p>White tower with the ports on the back.</p></div></div>
+      <div class="eq-card"><button class="eq-ph" type="button" aria-label="See the XB8 full size"><img src="training-img/eq-xb8.jpg?v=1d1beef8" alt="XB8" loading="lazy"></button><div class="eq-tx"><b class="eq-n">XB8</b><span class="eq-tag">DOCSIS 3.1 · Wi-Fi 6E</span><p>Rounded white tower with a speaker-style top.</p></div></div>
+      <div class="eq-card"><button class="eq-ph" type="button" aria-label="See the XB9 full size"><img src="training-img/eq-xb9.jpg?v=1661853a" alt="XB9" loading="lazy"></button><div class="eq-tx"><b class="eq-n">XB9</b><span class="eq-tag">Gateway</span><p>Tall white box. Details to come.</p></div></div>
+      <div class="eq-card"><button class="eq-ph" type="button" aria-label="See the XB10 full size"><img src="training-img/eq-xb10.jpg?v=fcb9e6fd" alt="XB10" loading="lazy"></button><div class="eq-tx"><b class="eq-n">XB10</b><span class="eq-tag">DOCSIS 4.0 · FDX · Wi-Fi 7</span><p>Built for FDX nodes, with two 10 Gbps ports. See 4.5 FDX nodes.</p></div></div>
+    </div>
+  </div>
+
+  <div class="card" style="grid-column:1/-1">
+    <h3>TV boxes</h3>
+    <p>Main boxes connect to the coax. Add-on boxes serve the other TVs. <span class="k">OSD diagnostics only work on the wired main X1 boxes</span> (see 4.3 Pixelation).</p>
+    <div class="eq-grid">
+      <div class="eq-card"><button class="eq-ph" type="button" aria-label="See the XG1 full size"><img src="training-img/eq-xg1.jpg?v=c00a083b" alt="XG1" loading="lazy"></button><div class="eq-tx"><b class="eq-n">XG1</b><span class="eq-tag">Main X1 box · coax</span><span class="eq-osd ok">OSD ✓</span><p>The main X1 box with DVR. Wired to coax. OSD diagnostics work here.</p></div></div>
+      <div class="eq-card"><button class="eq-ph" type="button" aria-label="See the XG1 V4 4K full size"><img src="training-img/eq-xg1v4.jpg?v=9b79cdf8" alt="XG1 V4 4K" loading="lazy"></button><div class="eq-tx"><b class="eq-n">XG1 V4 4K</b><span class="eq-tag">Main X1 box · coax · 4K</span><span class="eq-osd ok">OSD ✓</span><p>The 4K version of the XG1. Wired to coax. OSD diagnostics work here.</p></div></div>
+      <div class="eq-card"><button class="eq-ph" type="button" aria-label="See the XG2 full size"><img src="training-img/eq-xg2.jpg?v=09528764" alt="XG2" loading="lazy"></button><div class="eq-tx"><b class="eq-n">XG2</b><span class="eq-tag">Main X1 box · coax</span><span class="eq-osd ok">OSD ✓</span><p>Main X1 box wired to coax. OSD diagnostics work here.</p></div></div>
+      <div class="eq-card"><button class="eq-ph" type="button" aria-label="See the Xid full size"><img src="training-img/eq-xid.jpg?v=3f2d2c85" alt="Xid" loading="lazy"></button><div class="eq-tx"><b class="eq-n">Xid</b><span class="eq-tag">X1 add-on box · coax</span><span class="eq-osd no">OSD ✗</span><p>Small add-on box for other TVs, with cable in and cable out. No OSD diagnostics.</p></div></div>
+      <div class="eq-card"><button class="eq-ph" type="button" aria-label="See the Xi6 full size"><img src="training-img/eq-xi6.jpg?v=1dc6c733" alt="Xi6" loading="lazy"></button><div class="eq-tx"><b class="eq-n">Xi6</b><span class="eq-tag">X1 add-on box · no coax</span><span class="eq-osd no">OSD ✗</span><p>No coax port: it runs over the home network (Wi-Fi or Ethernet). No OSD diagnostics.</p></div></div>
+      <div class="eq-card"><button class="eq-ph" type="button" aria-label="See the DTA full size"><img src="training-img/eq-dta.jpg?v=039c1485" alt="DTA" loading="lazy"></button><div class="eq-tx"><b class="eq-n">DTA</b><span class="eq-tag">Basic box</span><span class="eq-osd no">OSD ✗</span><p>Digital transport adapter: a small box for basic channels on an extra TV.</p></div></div>
+      <div class="eq-card"><button class="eq-ph" type="button" aria-label="See the Legacy box full size"><img src="training-img/eq-legacy.jpg?v=8428e85f" alt="Legacy box" loading="lazy"></button><div class="eq-tx"><b class="eq-n">Legacy box</b><span class="eq-tag">Older cable box</span><span class="eq-osd no">OSD ✗</span><p>An older, pre-X1 cable box you may still find in some homes.</p></div></div>
+    </div>
+  </div>
+  <div class="take">Spot the gateway and the TV boxes as soon as you walk in. <span class="k">It tells you what to test and which tools will work.</span></div>
+  <div class="eq-zoom" id="eq-zoom"><figure><img alt=""><figcaption></figcaption></figure></div>
+  <script>
+  (function(){ var z=document.getElementById('eq-zoom'); if(!z) return;
+    document.querySelectorAll('#m-equip .eq-ph').forEach(function(b){ b.addEventListener('click',function(){ var i=b.querySelector('img'); z.querySelector('img').src=i.src; z.querySelector('img').alt=i.alt; z.querySelector('figcaption').textContent=b.parentNode.querySelector('.eq-n').textContent; z.classList.add('on'); }); });
+    z.addEventListener('click',function(){ z.classList.remove('on'); }); document.addEventListener('keydown',function(e){ if(e.key==='Escape') z.classList.remove('on'); }); })();
+  </script>
 </section>
 
 <!-- ===================== CLEAN DROP ===================== -->
@@ -2013,7 +2066,7 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
 <script>
 /* Training groups: order and numbering. Module code = group.position (e.g. 2.1). Voiceover files are keyed by id, not code. */
 var GROUPS=[{n:0,name:'Get started',ids:['start','maps']},
-  {n:1,name:'How cable works',ids:['basics','decibel','rx-tx','talk','quality']},
+  {n:1,name:'How cable works',ids:['basics','decibel','rx-tx','talk','quality','equip']},
   {n:2,name:'Build it right',ids:['drop','bond','qcx']},
   {n:3,name:'Read the meter',ids:['windows','tap','scan','iscan','pht']},
   {n:4,name:'Troubleshoot',ids:['impairments','localize','pixel','upstream','fdx','calls']},
@@ -3363,11 +3416,12 @@ function grpLabel(g){ return (g.n>=1&&g.n<=5?g.n+' · ':'')+g.name; }
     iscan:'Run it on every job: meter on the drop (port 1), not the tap. Flat at −50 is good, −30 fails.',
     bond:'Bond the drop to the home\'s existing ground: six spots, best to last.',
     qcx:'Real jobs from our techs that pass QC. Match these on every job.',
+    equip:'Every gateway and TV box you\'ll find in a home, with photos: what each one is and what it means for testing.',
     leave:'The two-minute checklist to tick off before you close every job.',
     cheat:'Every limit and number on one printable page.',
     quiz:'40 questions and field scenarios from every module, with your score.',
     glossary:'Plain-English definitions for 60+ terms — search it or quiz yourself.'};
-  var ICON={basics:'🧭 ',talk:'🔁 ',calls:'📞 ',maps:'🗺️ ',iscan:'📡 ',bond:'⚡ ',qcx:'📸 ',leave:'✅ ',quiz:'🏁 ',cheat:'📋 ',glossary:'📖 '}, KICK={basics:'BEFORE YOU START',talk:'BEFORE YOU START · PART 2',calls:'PUTTING IT TOGETHER',maps:'FIELD TOOLS',iscan:'EVERY JOB',bond:'EVERY JOB',qcx:'WHAT GOOD LOOKS LIKE',leave:'EVERY JOB',quiz:'CHECK YOURSELF',cheat:'REFERENCE',glossary:'REFERENCE'}, cnt=0;
+  var ICON={basics:'🧭 ',talk:'🔁 ',calls:'📞 ',maps:'🗺️ ',iscan:'📡 ',bond:'⚡ ',equip:'📦 ',qcx:'📸 ',leave:'✅ ',quiz:'🏁 ',cheat:'📋 ',glossary:'📖 '}, KICK={basics:'BEFORE YOU START',talk:'BEFORE YOU START · PART 2',calls:'PUTTING IT TOGETHER',maps:'FIELD TOOLS',iscan:'EVERY JOB',bond:'EVERY JOB',qcx:'WHAT GOOD LOOKS LIKE',leave:'EVERY JOB',quiz:'CHECK YOURSELF',cheat:'REFERENCE',glossary:'REFERENCE'}, cnt=0;
   MODS.forEach(function(m){ m.code=MODCODE[m.id]||''; m.grp=MODGRP[m.id]; m.num=NOPROG[m.id]?0:++cnt; });
   function num(m){ return m.num; }
   function label(i){ var m=MODS[i]; return (m.code?m.code+' ':'')+(ICON[m.id]||'')+m.title; }
