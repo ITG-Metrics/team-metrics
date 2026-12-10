@@ -1280,6 +1280,7 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
       <div><b>Location</b> — at or close to where the cable enters the house.</div>
       <div><b>Wire</b> — insulated copper, <b>14 AWG or bigger</b>, run as short and straight as you can.</div>
       <div><b>Length</b> — on one- and two-family homes, the ground wire can't be <b>longer than 20 feet</b>.</div>
+      <div><b>Tag it</b> — a <b>green tag on both ends</b> of the wire: at the ground block and at the bond point.</div>
       <div><b>Where it connects</b> — to the building's grounding system: the bonding terminal at the power service, the grounding electrode or its wire, or metal water pipe within 5 feet of where it enters.</div>
       <div><b>Over 20 feet?</b> The code allows a separate ground rod, but only if it's bonded back to the power ground. Follow your company's procedure.</div>
       <div><b>Never</b> leave a ground block unbonded, or bond to a gas line or something that isn't part of the grounding system.</div>
@@ -1626,7 +1627,7 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
     <h3>Grounding vs. bonding</h3>
     <div class="two">
       <div class="box"><p><b style="color:var(--dot)">Grounding</b> connects the home's electrical system to the earth, usually with a ground rod at the power meter. <span class="k">FPL or the electrician does this, not us.</span></p></div>
-      <div class="box"><p><b style="color:var(--acc)">Bonding</b> connects our cable to that same ground, from the ground block with a copper wire. <span class="k">That's our job.</span> Everything ends up at the same voltage, so a surge has no reason to jump between the cable and the power.</p></div>
+      <div class="box"><p><b style="color:var(--acc)">Bonding</b> connects our cable to that same ground, from the ground block with a copper wire, with a <b>green tag on both ends</b>. <span class="k">That's our job.</span> Everything ends up at the same voltage, so a surge has no reason to jump between the cable and the power.</p></div>
     </div>
     <p style="margin-top:10px">We don't make our own ground. We tie into the one the house already has.</p>
   </div>
@@ -1655,14 +1656,16 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
       <rect x="230" y="200" width="46" height="26" rx="4" fill="#e9eef2" stroke="#6b7480" stroke-width="2"/>
       <circle cx="243" cy="213" r="3.5" fill="#6b7480"/><circle cx="253" cy="213" r="3.5" fill="#6b7480"/><circle cx="263" cy="213" r="3.5" fill="#6b7480"/>
       <path d="M276 213 L300 213" stroke="#c98a3a" stroke-width="2.5"/>
-      <text x="253" y="246" text-anchor="middle">Bond block</text>
+      <text x="234" y="200" text-anchor="end">Bond block</text>
       <!-- our ground block + drop -->
       <path d="M40 30 C70 60 90 150 100 205" fill="none" stroke="#1d1d1d" stroke-width="4"/>
       <rect x="88" y="200" width="30" height="22" rx="4" fill="#9aa4ae" stroke="#6b7480" stroke-width="2"/>
       <path d="M118 211 L160 211 L160 120" fill="none" stroke="#1d1d1d" stroke-width="4"/>
       <text x="14" y="292" text-anchor="start" class="lb">Ground block</text>
       <path d="M103 222 C110 262 200 262 243 216" fill="none" stroke="#2fae5a" stroke-width="3" stroke-dasharray="7 4"/>
-      <text class="bdx" x="170" y="275" text-anchor="middle" style="fill:#2fae5a;font-weight:700">bonding wire</text>
+      <g transform="translate(110 238) rotate(-15)"><rect x="-7" y="-11" width="14" height="20" rx="3" fill="#2fae5a" stroke="#1d7a3d"/><circle cx="0" cy="-6" r="2" fill="var(--panel2)"/></g><g transform="translate(236 236) rotate(30)"><rect x="-7" y="-11" width="14" height="20" rx="3" fill="#2fae5a" stroke="#1d7a3d"/><circle cx="0" cy="-6" r="2" fill="var(--panel2)"/></g>
+                  <text class="bdx" x="704" y="334" text-anchor="end" style="fill:#2fae5a;font-weight:700">🏷 Green tag on both ends of the wire</text>
+      <text class="bdx" x="171" y="278" text-anchor="middle" style="fill:#2fae5a;font-weight:700">bonding wire</text>
       <!-- water pipe -->
       <rect x="560" y="130" width="14" height="170" fill="#c8823a" stroke="#8a5a2a"/>
       <rect x="574" y="186" width="40" height="12" fill="#c8823a" stroke="#8a5a2a"/>
@@ -1689,9 +1692,10 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
   <div class="card">
     <h3>The wire</h3>
     <p>Copper, <b>14 AWG or bigger</b>. Keep it <b>short and straight</b>, <b>20 ft or less</b> on a one- or two-family home. Tight at both ends: the ground block and the bond point.</p>
+    <p><b style="color:#2fae5a">🏷 Green tag on both ends.</b> Put a green "Do not remove" tag on the wire at the ground block <span class="k">and</span> at the bond point, so nobody cuts or unhooks it. It's required on every job.</p>
     <div class="bd-no"><b class="h">Never bond to</b><p>A gas pipe, PVC or other plastic pipe, a sprinkler line, or a fence. And never just leave the ground block unbonded.</p></div>
   </div>
-  <div class="take">Bond to the <span class="k">home's existing ground</span>, highest option you can reach: bond block first, meter box clip last.</div>
+  <div class="take">Bond to the <span class="k">home's existing ground</span>, highest option you can reach: bond block first, meter box clip last. <span class="k">Green tag on both ends.</span></div>
   <div class="bd-zoom" id="bd-zoom"><figure><img alt=""><figcaption></figcaption></figure></div>
   <script>
   (function(){
@@ -1730,7 +1734,7 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
     <h3>What to notice</h3>
     <div class="qx-look">
       <div><b>Ground block in the box</b>Mounted inside the enclosure, not hanging loose on the wall.</div>
-      <div><b>Bonded and tagged</b>Green bonding wire, short and straight, to the home's ground (see ⚡ Bonding).</div>
+      <div><b>Bonded and tagged</b>Green bonding wire, short and straight, to the home's ground, with a green tag on both ends (see ⚡ Bonding).</div>
       <div><b>Neat service loop</b>Coax dressed in a clean loop inside the box, no kinks or tight bends.</div>
       <div><b>Cable secured</b>Drop and inside lines clipped to the wall, run straight and level.</div>
       <div><b>Covered to the ground</b>Cable runs down in conduit or a riser, not loose along the wall.</div>
@@ -3150,7 +3154,7 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
       {t:"Repeat",a:"callback, repeat visit",c:"field",m:"localize",d:"The customer needed another visit soon after your job.",tip:""},
       {t:"Home run",a:"home-run wiring",c:"plant",m:"drop",d:"Wiring where each outlet gets its own cable back to one splitter near the ground block, instead of splitters chained one after another.",tip:"Put the modem on the first splitter so it loses the least."},
       {t:"Daisy chain",a:"cascaded splitters",c:"plant",m:"drop",d:"Splitters fed one after another, so the last outlet pays for every splitter before it.",tip:"Never leave the modem at the end of a chain."},
-      {t:"Ground wire",a:"bonding conductor, grounding conductor",c:"plant",m:"drop",d:"The copper wire from the ground block to the building's grounding system. It carries a lightning or power surge on the cable to ground.",tip:"NEC minimum: 14 AWG copper, as short and straight as practical, 20 ft or less on a one- or two-family home."},
+      {t:"Ground wire",a:"bonding conductor, grounding conductor",c:"plant",m:"drop",d:"The copper wire from the ground block to the building's grounding system. It carries a lightning or power surge on the cable to ground.",tip:"NEC minimum: 14 AWG copper, as short and straight as practical, 20 ft or less on a one- or two-family home. Green tag on both ends."},
       {t:"Drip loop",a:"",c:"plant",m:"drop",d:"A dip in the cable just before it enters the house, so rain runs off the bottom instead of following the cable inside.",tip:""},
       {t:"FDX",a:"Full Duplex DOCSIS",c:"spectrum",m:"fdx",d:"A DOCSIS 4.0 setup where 108–684 MHz carries upstream and downstream at the same time, kept apart by echo cancellation at the node.",tip:"On FDX the upstream can run as high as 684 MHz, so damage in that range hurts both directions."},
       {t:"Mid-split",a:"85 MHz split",c:"spectrum",m:"rx-tx",d:"Plant where the upstream runs 5–85 MHz and the downstream starts at 108 MHz.",tip:""},
@@ -3630,7 +3634,7 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
   (function(){
     var list=$('bl-list'); if(!list) return;
     var G=[['📶 Signal',[['PHT passes, and you saved it','On a trouble call, save the before and after.'],['TX makes sense for the tap value','Mid 40s on a 23 tap is fine; on an 8 tap, find the loss.'],['No warnings you can’t explain','A WAN Score or Flux warning gets looked at, not ignored.'],['Ingress scan run on the drop','Meter port 1 on the drop, not the tap. Flat near −50; nothing at −30 or higher.']]],
-      ['🔧 Drop',[['Every fitting made right and wrench-tight','Weather-sealed outside.'],['Every unused port terminated','On the tap, the ground block and every splitter.'],['Ground block bonded','Copper, 14 AWG or bigger, short and straight, 20 ft or less on a house.'],['Cable secured, drip loop, no kinks or crushed spots','']]],
+      ['🔧 Drop',[['Every fitting made right and wrench-tight','Weather-sealed outside.'],['Every unused port terminated','On the tap, the ground block and every splitter.'],['Ground block bonded','Copper, 14 AWG or bigger, short and straight, 20 ft or less on a house. Green tag on both ends.'],['Cable secured, drip loop, no kinks or crushed spots','']]],
       ['🏠 Inside',[['Modem on the lowest-loss leg','First splitter, or the high leg of a 3-way.'],['Extra splitters and dead legs removed','']]],
       ['🙋 Customer',[['Wired speed test done','Then check Wi-Fi in the rooms they actually use.'],['Every service tested with the customer','TV, internet and voice, whatever they have.'],['Work area cleaned up','']]]];
     var KEY='rf-leave', st={}; try{ st=JSON.parse(localStorage.getItem(KEY)||'{}')||{}; }catch(e){ st={}; }
@@ -3678,7 +3682,8 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
       upstream:[['CM SNR low, Port SNR fine. Where’s the problem?',['This home','The node','The CMTS'],'The node’s upstream is clean overall, so this modem’s own path is the problem.'],
         ['You connect the modem at the ground block and TX drops and the errors stop. What next?',['Put the house back one leg at a time to find the bad leg','RTM it','Replace the modem'],'Clean at the ground block means the problem is inside. The leg that brings it back is your culprit.']],
       bond:[['The bond block at the meter is right there. Where do you bond?',['The bond block','The water pipe','The meter box clip'],'Always the highest option you can reach. The bond block is number 1.'],
-        ['Which of these can you bond to?',['A metal water pipe near where it enters','A gas pipe','A PVC water line'],'Metal water pipe is option 5. Never gas, never plastic pipe.']],
+        ['Which of these can you bond to?',['A metal water pipe near where it enters','A gas pipe','A PVC water line'],'Metal water pipe is option 5. Never gas, never plastic pipe.'],
+        ['Where do the green tags go on the bonding wire?',['Both ends: at the ground block and at the bond point','Only at the ground block','Only at the bond point'],'A green tag goes on both ends, so nobody cuts or unhooks the wire from either side.']],
       iscan:[['Where do you connect the meter for the ingress scan?',['At the tap, on the drop going to the house','On the tap port','At the modem'],'On the drop, so the scan tests the drop and all the house wiring. On the tap port you\u2019re testing the plant.'],
         ['The ingress graph shows Max −27. What now?',['Fails: find it and replace the bad cable or fitting','Pass, it\u2019s under 0','Look closer, but it passes'],'−30 or higher fails the Comcast PHT standard. Isolate at the ground block, then replace what\u2019s bad.']],
       maps:[['The Design Map won\u2019t load. What do you check first?',['That F5 Access says Connected','That the XM app is updated','That location is on'],'The plant map only loads over the Comcast BP VPN, so F5 has to be connected first.'],
