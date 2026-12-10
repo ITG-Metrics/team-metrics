@@ -797,13 +797,10 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
       .tiltstat{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px}
       @media (max-width:560px){.crow .clab{min-width:0;width:100%}}
     </style>
-    <h3>Build a drop: length, tilt &amp; compensators</h3>
-    <p>Coax eats more signal as frequency goes up, so a long run tilts <span class="k">downhill</span>. The tap itself can also arrive tilted. Build a drop, then flatten it with the same parts you carry on the truck.</p>
+    <h3>Build a drop: length &amp; tilt</h3>
+    <p>Coax eats more signal as frequency goes up, so a long run tilts <span class="k">downhill</span>. The tap itself can also arrive tilted. Build a drop and see what the run length and the tap's tilt do to it.</p>
     <div class="ctl"><label for="sc-len">RG6 run length</label><input type="range" id="sc-len" min="20" max="200" step="5" value="100"><output id="sc-lenv"></output></div>
     <div class="ctl"><label for="sc-tt">Tilt at the tap</label><input type="range" id="sc-tt" min="-10" max="10" step="1" value="0"><output id="sc-ttv"></output></div>
-    <div class="crow"><span class="clab">Compensator</span><div class="seg" id="sc-comp">
-      <button data-c="-6">Cable sim −6</button><button data-c="0" class="on">None</button><button data-c="3">EQ +3</button><button data-c="6">EQ +6</button><button data-c="9">EQ +9</button>
-    </div></div>
     <div class="crow"><span class="clab">Add a fault</span><div class="flts" id="sc-flt">
       <button data-f="roll">📉 Roll-off</button><button data-f="suck">🕳 Suck-out</button><button data-f="ripple">〰 Standing waves</button><button data-f="ingress">📡 Ingress</button>
     </div></div>
@@ -811,11 +808,7 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
     <div class="stats"><div class="stat"><b id="sc-lo">–</b><span>low end (108 MHz)</span></div><div class="stat"><b id="sc-hi">–</b><span>high end (~1 GHz)</span></div><div class="stat"><b id="sc-tl">–</b><span>tilt at the modem (high − low)</span></div></div>
     <div class="tiltstat"><span class="pill" id="sc-st"></span><span style="font-size:12px;color:var(--mut)">Solid red = PHT fail lines (past ±12 below 639 MHz, −15 on OFDM)</span></div>
     <div class="take" id="sc-take"></div>
-    <div class="two" style="margin-top:14px">
-      <div class="box"><h3 style="color:var(--acc);font-size:15px">Equalizer (EQ)</h3><p>Knocks down the <span class="k">low end</span> to match a sagging high end — flattens a <span class="k">downhill</span> signal from a long drop. It can't add signal, so it costs you level at the bottom: only use it when there's room.</p></div>
-      <div class="box"><h3 style="color:var(--warn);font-size:15px">Cable simulator</h3><p>Knocks down the <span class="k">high end</span> — acts like extra cable. Flattens an <span class="k">uphill</span> signal, like a short drop off a tap right after an amp.</p></div>
-    </div>
-    <p style="font-size:12px;margin:10px 0 0">Either part has to pass the upstream for your plant's split. Values are illustrative; real parts are labeled by how many dB of tilt they correct.</p>
+    <div class="box" style="margin-top:14px"><p><b>Tilt you can't explain with the drop length?</b> Check the tap port. If the tap itself is tilted wrong for its spot on the street (see Module 5), that's plant: <span class="k">note the readings and RTM</span>. Don't try to correct it at the house.</p></div>
   </div>
   <div class="card">
     <h3>Normal tilt vs a fault</h3>
@@ -838,7 +831,7 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
     <div class="take bad">Same shape as the faulted run above. The levels slide from <span class="k">+4</span> down to <span class="k">−11</span> and still pass, then crash to <span class="k">−36</span> above 951 MHz. One roll-off, <span class="k">two PHT fails</span>: the dead slices fail on level, and they drag the block's mean MER under 33.</div>
   </div>
   <button class="scriptbtn" data-script="s-scan">🎙 Voiceover script</button>
-  <div class="script" id="s-scan"><span class="lbl">Module 6 · ~1:15</span><p>Two things on every scan: the bars are your levels, the line of dots is MER. Coax loss goes up with frequency, so a long run tilts downhill — a smooth ramp. The tap can arrive tilted too: uphill near an amp, flatter at the end of the line. Downhill? An equalizer knocks the low end down to match. Uphill? A cable simulator knocks the top down. But no part fixes a fault — add water or a bad fitting and the EQ can't save it. Now flip to the fault: the top of the band falls away — that's a roll-off. Channels drop toward the noise floor, and the MER drops right along with them. That's not cable loss. Loss tilts. Faults cliff.</p></div>
+  <div class="script" id="s-scan"><span class="lbl">Module 6 · ~1:15</span><p>Two things on every scan: the bars are your levels, the line of dots is MER. Coax loss goes up with frequency, so a long run tilts downhill — a smooth ramp. The tap can arrive tilted too: uphill near an amp, flatter at the end of the line. A little downhill from a long run is normal. If the tap itself is tilted wrong for its spot, that's plant: R-T-M it. And no part fixes a fault — add water or a bad fitting and you have to find it and fix it. Now flip to the fault: the top of the band falls away — that's a roll-off. Channels drop toward the noise floor, and the MER drops right along with them. That's not cable loss. Loss tilts. Faults cliff.</p></div>
 </section>
 
 <!-- ===================== 6. IMPAIRMENTS ===================== -->
@@ -2730,32 +2723,30 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
       else pill(st,'st-a', shape==='down' ? 'Downhill '+Math.abs(tl).toFixed(1)+' dB' : 'Uphill '+tl.toFixed(1)+' dB');
       var msg;
       if(flts.length){
-        msg='<span class="k">A compensator can\'t fix a fault.</span> '+
-          (F.roll?'The top falling away is a <span class="k">roll-off</span> — water, a bad fitting or an under-rated part. No EQ brings that back. ':'')+
-          (F.suck?'The notch is a <span class="k">suck-out</span> — a bad splitter, fitting or crushed cable swallowing those channels. An EQ can\'t fill a notch. ':'')+
+        msg='<span class="k">No part fixes a fault.</span> '+
+          (F.roll?'The top falling away is a <span class="k">roll-off</span> — water, a bad fitting or an under-rated part. ':'')+
+          (F.suck?'The notch is a <span class="k">suck-out</span> — a bad splitter, fitting or crushed cable swallowing those channels. ':'')+
           (F.ripple?'The ripple is a reflection — tighten or replace fittings and terminate open ports. ':'')+
           (F.ingress?'The MER dip is outside signal leaking in — find the weak spot. ':'')+
           'Fix the fault first, then judge the tilt.';
         tk.className='take bad';
       } else if(shape==='flat'){
-        msg = comp ? 'The '+(comp>0?'equalizer':'cable simulator')+' flattened it to <span class="k">'+fmt(tl)+' dB</span> — note it cost about <span class="k">'+(Math.abs(comp)+0.8).toFixed(1)+' dB</span> at the '+(comp>0?'low':'high')+' end.' : 'Nice and flat: the top and bottom are within <span class="k">'+Math.abs(tl).toFixed(1)+' dB</span> of each other. That\'s what you want at the modem.';
+        msg = 'Nice and flat: the top and bottom are within <span class="k">'+Math.abs(tl).toFixed(1)+' dB</span> of each other. That\'s what you want at the modem.';
         tk.className='take';
       } else if(shape==='normal'){
-        msg='A little downhill is normal: the top sits <span class="k">'+Math.abs(tl).toFixed(1)+' dB</span> under the bottom'+(ft>=60?' — about what '+ft+' ft of RG6 does':'')+'. No EQ needed unless the high end is getting close to a fail line.'+(comp<0?' The cable simulator is only adding more tilt — take it out.':'');
+        msg='A little downhill is normal: the top sits <span class="k">'+Math.abs(tl).toFixed(1)+' dB</span> under the bottom'+(ft>=60?' — about what '+ft+' ft of RG6 does':'')+'. Fine, as long as the high end stays clear of the fail lines.';
         tk.className='take';
       } else if(shape==='down'){
         var need=Math.min(9,Math.max(3,Math.round(-tl/3)*3));
-        msg='The high end sits <span class="k">'+Math.abs(tl).toFixed(1)+' dB</span> under the low end — a downhill signal'+(ft>=150?', mostly from the long run':'')+'. '+(comp<0?'The cable simulator is making it worse — take it out. ':'Try an <span class="k">EQ +'+need+'</span>, as long as the low end has room to give.');
+        msg='The high end sits <span class="k">'+Math.abs(tl).toFixed(1)+' dB</span> under the low end — a downhill signal'+(ft>=150?', mostly from the long run':'')+'. '+(ft>=150?'If the high end is getting close to a fail line, <span class="k">shorten the run or use RG11</span>, and check every fitting.':'More than the run explains? Check the fittings, then the tap port: a tap tilted wrong for its spot is plant.');
         tk.className='take';
       } else {
-        msg='The high end sits <span class="k">'+tl.toFixed(1)+' dB</span> above the low end — uphill. Common on a short drop off a tap right after an amp. '+(comp>0?'The equalizer is making it worse — take it out. ':'Try the <span class="k">cable simulator</span>.');
+        msg='The high end sits <span class="k">'+tl.toFixed(1)+' dB</span> above the low end — uphill. Common on a short drop off a tap right after an amp, and normal there. <span class="k">Steeper than the tap\'s spot explains? That\'s plant: RTM.</span>';
         tk.className='take';
       }
       tk.innerHTML=msg;
     }
     $('sc-len').addEventListener('input',tilt); $('sc-tt').addEventListener('input',tilt);
-    document.querySelectorAll('#sc-comp button').forEach(function(bt){ bt.addEventListener('click',function(){ comp=+this.getAttribute('data-c');
-      document.querySelectorAll('#sc-comp button').forEach(function(x){ x.classList.toggle('on',x===bt); }); tilt(); }); });
     document.querySelectorAll('#sc-flt button').forEach(function(bt){ bt.addEventListener('click',function(){ var k=this.getAttribute('data-f'); F[k]=!F[k]; this.classList.toggle('on',F[k]); tilt(); }); });
     tilt();
     (function(){ var R=[[813,3.4],[819,4.1],[825,4.4],[831,4.2],[837,3.5],[843,3.7],[849,3.6],[855,3.2],[861,2.9],[867,2.9],[873,2.6],[879,1.9],[885,1.8],[891,1.4],[897,0.7],[903,0],[909,-1],[915,-1.9],[921,-3.2],[927,-4.8],[933,-6.7],[939,-8.5],[945,-11.2],[951,-14.7],[957,-20.9],[963,-23.5],[969,-30.2],[975,-34.4],[981,-36.5],[987,-36.7],[993,-36.6],[999,-36.4]];
@@ -2846,8 +2837,8 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
       {t:"Attenuation",a:"loss",c:"levels",m:"decibel",d:"Signal lost along the way — through cable, splitters, fittings and ground blocks. Coax loses more at high frequencies than low.",tip:"Every part between the tap and the modem has a loss. Add them up."},
       {t:"Gain",a:"",c:"levels",m:"decibel",d:"Signal added by an amplifier. The opposite of loss.",tip:"An amp can hide a bad drop instead of fixing it — find the loss first."},
       {t:"Tilt",a:"slope, uphill, downhill, positive tilt, negative tilt",c:"levels",m:"scan",d:"The slope across the band. Downhill (negative) means the high channels sit lower — what a long cable run does. Uphill (positive) means the high channels sit higher — common right after an amplifier. Flat at the modem is the goal.",tip:"Loss tilts; faults cliff. A smooth ramp can be corrected — a sudden drop can't."},
-      {t:"Equalizer",a:"EQ, tilt compensator",c:"plant",m:"scan",d:"An inline part that knocks down the low end of the band to match a sagging high end — it flattens a downhill signal. It can't add signal, so it costs level at the bottom.",tip:"Only use one when the low end has room to give, and make sure it passes your plant's upstream."},
-      {t:"Cable simulator",a:"cable sim",c:"plant",m:"scan",d:"An inline part that knocks down the high end — it acts like extra cable. Flattens an uphill signal, like a short drop off a tap near an amp.",tip:""},
+      {t:"Equalizer",a:"EQ, tilt compensator",c:"plant",m:"scan",d:"A part that knocks down the low end of the band to flatten a downhill signal. Used in the plant; not something you add on a residential drop.",tip:"Tilt at the house that the drop length doesn't explain? Check the tap port, and RTM if the tap is tilted wrong."},
+      {t:"Cable simulator",a:"cable sim",c:"plant",m:"scan",d:"A part that knocks down the high end, acting like extra cable, to flatten an uphill signal. Used in the plant; not something you add on a residential drop.",tip:""},
       {t:"RX",a:"downstream power, receive level",c:"levels",m:"windows",d:"The power of each downstream channel arriving at the modem. The PHT fails any SC-QAM channel past ±12 dBmV (12.0 passes, 12.1 fails) — aim near 0 to keep room on both sides.",tip:"Too hot fails just like too low — both cause errors."},
       {t:"TX",a:"upstream power, transmit level",c:"levels",m:"windows",d:"How loud the modem has to transmit for the headend to hear it. The PHT fails TX under 33 dBmV or at 53 and up.",tip:"High TX means the modem is shouting through loss in the upstream path."},
       {t:"Window",a:"in spec, in range",c:"levels",m:"windows",d:"The passing range for a level or reading. In window means it passes — ideally near the middle, with room on both sides.",tip:""},
@@ -3372,7 +3363,7 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
       windows:[['An SC-QAM channel reads −12.0 dBmV. Pass or fail?',['Pass','Fail'],'The fail line is past ±12. Exactly −12.0 still passes.'],
         ['TX reads 31 dBmV. What does that say?',['Fails low: the modem is barely talking, often too little loss or a hot plant','Perfect, lower is better','Nothing, TX doesn’t matter'],'TX fails under 33 as well as at 53 and up.']],
       scan:[['Normal downstream tilt at the modem looks like…',['Lows a little higher than highs, a gentle slope','Perfectly flat','Highs much higher than lows'],'Cable loses more at high frequencies, so a normal scan slopes gently downhill.'],
-        ['A scan slopes uphill (highs hotter than lows) at the modem. What’s a likely cause?',['An equalizer or a short run right off a hot tap','A long run of RG6','A suck-out'],'Equalizers and plant tilt push the highs up. A short drop doesn’t take that tilt back out.']],
+        ['A scan slopes uphill (highs hotter than lows) at the modem. What’s a likely cause?',['A short run right off a hot tap near the amp','A long run of RG6','A suck-out'],'Equalizers and plant tilt push the highs up. A short drop doesn’t take that tilt back out.']],
       impairments:[['Levels fine, MER dives on 627 and 633 MHz only. What is it?',['Cell (LTE) ingress','Roll-off','Tilt'],'Those channels sit in the 600 MHz cell band. Something is letting outside signal in.'],
         ['A regular up-and-down ripple across the band points to…',['A reflection: bad fitting, kink or open port','Normal tilt','A strong channel'],'Signal bouncing off a mismatch mixes with itself and ripples.']],
       localize:[['Bad at the ground block, clean at the tap. Whose is it?',['Yours: it’s the drop','Plant: RTM it','The modem'],'Where it goes bad is the piece you just passed: the drop between the tap and the ground block.'],
