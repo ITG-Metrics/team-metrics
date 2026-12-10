@@ -81,7 +81,7 @@ button.on{background:color-mix(in srgb,var(--acc) 16%,var(--panel2));border-colo
 <style id="themes">
 /* per-module hue (decorative only; pass/fail colours unchanged) */
 #m-start{--hue:#37e29a} #m-basics{--hue:#3fb0c0} #m-talk{--hue:#7aa2ff} #m-decibel{--hue:#f0b000} #m-rx-tx{--hue:#ff8a4c}
-#m-quality{--hue:#c58cff} #m-bond{--hue:#e8a33d} #m-tools{--hue:#ea580c} #m-equip{--hue:#0ea5a4} #m-qcx{--hue:#2fa8d8} #m-tap{--hue:#e07ad0} #m-quiz{--hue:#37e29a} #m-pixel{--hue:#ff6b8b} #m-windows{--hue:#37e29a} #m-scan{--hue:#3fb0c0} #m-impairments{--hue:#ff6b8b} #m-localize{--hue:#f0b000} #m-pht{--hue:#7aa2ff} #m-glossary{--hue:#9fb0c3} #m-upstream{--hue:#ffa94d} #m-maps{--hue:#38bdf8} #m-iscan{--hue:#f87171} #m-calls{--hue:#f472b6} #m-fdx{--hue:#a78bfa} #m-drop{--hue:#4fd1a5} #m-leave{--hue:#37e29a} #m-cheat{--hue:#9fb0c3}
+#m-quality{--hue:#c58cff} #m-bond{--hue:#e8a33d} #m-tools{--hue:#ea580c} #m-stock{--hue:#65a30d} #m-equip{--hue:#0ea5a4} #m-qcx{--hue:#2fa8d8} #m-tap{--hue:#e07ad0} #m-quiz{--hue:#37e29a} #m-pixel{--hue:#ff6b8b} #m-windows{--hue:#37e29a} #m-scan{--hue:#3fb0c0} #m-impairments{--hue:#ff6b8b} #m-localize{--hue:#f0b000} #m-pht{--hue:#7aa2ff} #m-glossary{--hue:#9fb0c3} #m-upstream{--hue:#ffa94d} #m-maps{--hue:#38bdf8} #m-iscan{--hue:#f87171} #m-calls{--hue:#f472b6} #m-fdx{--hue:#a78bfa} #m-drop{--hue:#4fd1a5} #m-leave{--hue:#37e29a} #m-cheat{--hue:#9fb0c3}
 
 .mprog,.mprog-l{display:none}
 /* ===== A · COLOR-CODED ===== */
@@ -162,7 +162,7 @@ html[data-mode="light"] body{background:var(--bg)}
 html[data-mode="light"] #m-start{--hue:#10a86a} html[data-mode="light"] #m-basics{--hue:#138ea0} html[data-mode="light"] #m-talk{--hue:#3f6be0}
 html[data-mode="light"] #m-decibel{--hue:#d49400} html[data-mode="light"] #m-rx-tx{--hue:#e5672a} html[data-mode="light"] #m-quality{--hue:#9a5ae6} html[data-mode="light"] #m-tap{--hue:#b8449f} html[data-mode="light"] #m-quiz{--hue:#10a86a} html[data-mode="light"] #m-pixel{--hue:#e0446a}
 html[data-mode="light"] #m-windows{--hue:#10a86a} html[data-mode="light"] #m-scan{--hue:#138ea0} html[data-mode="light"] #m-impairments{--hue:#e0446a}
-html[data-mode="light"] #m-localize{--hue:#d49400} html[data-mode="light"] #m-bond{--hue:#c27a10} html[data-mode="light"] #m-tools{--hue:#c2410c} html[data-mode="light"] #m-equip{--hue:#0b7f7e} html[data-mode="light"] #m-qcx{--hue:#1b7fae} html[data-mode="light"] #m-pht{--hue:#3f6be0} html[data-mode="light"] #m-glossary{--hue:#6b7a90} html[data-mode="light"] #m-upstream{--hue:#d9731f} html[data-mode="light"] #m-maps{--hue:#0284c7} html[data-mode="light"] #m-iscan{--hue:#dc2626} html[data-mode="light"] #m-calls{--hue:#db2777} html[data-mode="light"] #m-fdx{--hue:#7c3aed} html[data-mode="light"] #m-drop{--hue:#14946a} html[data-mode="light"] #m-leave{--hue:#10a86a} html[data-mode="light"] #m-cheat{--hue:#6b7a90}
+html[data-mode="light"] #m-localize{--hue:#d49400} html[data-mode="light"] #m-bond{--hue:#c27a10} html[data-mode="light"] #m-tools{--hue:#c2410c} html[data-mode="light"] #m-stock{--hue:#4d7c0f} html[data-mode="light"] #m-equip{--hue:#0b7f7e} html[data-mode="light"] #m-qcx{--hue:#1b7fae} html[data-mode="light"] #m-pht{--hue:#3f6be0} html[data-mode="light"] #m-glossary{--hue:#6b7a90} html[data-mode="light"] #m-upstream{--hue:#d9731f} html[data-mode="light"] #m-maps{--hue:#0284c7} html[data-mode="light"] #m-iscan{--hue:#dc2626} html[data-mode="light"] #m-calls{--hue:#db2777} html[data-mode="light"] #m-fdx{--hue:#7c3aed} html[data-mode="light"] #m-drop{--hue:#14946a} html[data-mode="light"] #m-leave{--hue:#10a86a} html[data-mode="light"] #m-cheat{--hue:#6b7a90}
 html[data-mode="light"] .card{box-shadow:0 1px 2px rgba(20,30,50,.06),0 6px 18px rgba(20,30,50,.06)}
 html[data-mode="light"] .mhead{box-shadow:0 8px 24px rgba(20,30,50,.08)}
 html[data-mode="light"] .mhead::after{opacity:.2}
@@ -430,6 +430,69 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
   </div>
 
   <div class="take">Check your kit before every shift. <span class="k">The right tool is the difference between a fitting that holds and a repeat.</span></div>
+</section>
+
+<section class="mod" id="m-stock" data-title="Truck stock">
+  <style>
+    .st-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:8px} .st-meter{flex:1;min-width:160px;height:10px;border-radius:99px;background:var(--line);overflow:hidden} .st-meter i{display:block;height:100%;width:0;background:var(--hue);transition:width .25s}
+    .st-count{font-weight:800;white-space:nowrap} .st-reset{font:inherit;font-size:13px;font-weight:700;border:1px solid var(--line);background:var(--panel2);color:var(--txt);border-radius:999px;padding:6px 12px;cursor:pointer}
+    .st-chk{align-self:flex-start;margin-top:10px;display:inline-flex;align-items:center;gap:8px;font:inherit;font-size:13.5px;font-weight:700;border:1.5px solid var(--hue);background:transparent;color:var(--hue);border-radius:999px;padding:6px 14px 6px 8px;cursor:pointer}
+    .st-box{width:18px;height:18px;border-radius:6px;border:2px solid var(--hue);display:grid;place-items:center;font-size:12px;line-height:1}
+    .st-row.on .st-chk{background:var(--hue);color:#fff} .st-row.on .st-box{border-color:#fff} .st-row.on .st-box::after{content:'✓';color:#fff} .st-row.on{border-color:var(--hue)}
+    .st-done{display:none;margin-top:10px;font-weight:700;color:var(--hue)} .st-all .st-done{display:block}
+  </style>
+  <div class="mhead"><span class="tag">Get started</span><h2>🚚 Truck stock</h2>
+  <p>The materials to pick up at the warehouse before you run your route. <span class="k">Carry at least some of everything on this list, every day</span>: a missing part means a return trip, a shortcut or a repeat.</p></div>
+
+  <div class="card st-head" style="grid-column:1/-1">
+    <h3>Before you leave the warehouse</h3>
+    <p style="font-size:13.5px">Tap <b>Loaded</b> on each item as it goes on the truck. Your checks reset each morning.</p>
+    <div class="st-bar"><div class="st-meter"><i></i></div><span class="st-count">0 of 17 loaded</span><button type="button" class="st-reset">Clear checks</button></div>
+    <div class="st-done">✅ Everything's on the truck. Have a good route.</div>
+  </div>
+
+  <div class="card" style="grid-column:1/-1">
+    <h3>🚚 Every item, every day</h3>
+    <div class="tl-grid">
+      <div class="tl-card st-row" data-st="rg6-indoor-fitting"><div class="tl-ph"><img src="training-img/stock-rg6-indoor-fitting.jpg?v=1cd584bb" alt="RG6 indoor fittings" loading="lazy"></div><div class="tl-tx"><b class="tl-n">RG6 indoor fittings</b><span class="tl-sub">Compression F-connectors</span><p>Every inside connection: wall plates, splitters, the gateway and TV boxes. Use a fresh fitting every time you cut the cable.</p><button type="button" class="st-chk" aria-pressed="false"><span class="st-box"></span><span class="st-lb">Loaded</span></button></div></div>
+      <div class="tl-card st-row" data-st="rg6-outdoor-fitting"><div class="tl-ph"><img src="training-img/stock-rg6-outdoor-fitting.jpg?v=57a8a7d5" alt="RG6 outdoor fittings" loading="lazy"></div><div class="tl-tx"><b class="tl-n">RG6 outdoor fittings</b><span class="tl-sub">Weather-sealed compression F-connectors</span><p>Any connection outside the house. The seal keeps water out of the fitting.</p><button type="button" class="st-chk" aria-pressed="false"><span class="st-box"></span><span class="st-lb">Loaded</span></button></div></div>
+      <div class="tl-card st-row" data-st="rg11-outdoor-fitting"><div class="tl-ph"><img src="training-img/stock-rg11-outdoor-fitting.jpg?v=52550544" alt="RG11 outdoor fittings" loading="lazy"></div><div class="tl-tx"><b class="tl-n">RG11 outdoor fittings</b><span class="tl-sub">Compression connectors for RG11</span><p>Long drops run on RG11 cable. Bring them so a long drop never ends up spliced with RG6.</p><button type="button" class="st-chk" aria-pressed="false"><span class="st-box"></span><span class="st-lb">Loaded</span></button></div></div>
+      <div class="tl-card st-row" data-st="barrel"><div class="tl-ph"><img src="training-img/stock-barrel.jpg?v=31d400fc" alt="F-81 barrels" loading="lazy"></div><div class="tl-tx"><b class="tl-n">F-81 barrels</b><span class="tl-sub">Female-to-female connectors</span><p>Joins two cables. Use one only where a splice can't be avoided, and keep it sealed and tight.</p><button type="button" class="st-chk" aria-pressed="false"><span class="st-box"></span><span class="st-lb">Loaded</span></button></div></div>
+      <div class="tl-card st-row" data-st="splitter-2"><div class="tl-ph"><img src="training-img/stock-splitter-2.jpg?v=7d6f870e" alt="2-way splitter" loading="lazy"></div><div class="tl-tx"><b class="tl-n">2-way splitter</b><span class="tl-sub">CommScope SV2G, −3.5 dB per port</span><p>Feeds two outlets. Each output port loses about 3.5 dB.</p><button type="button" class="st-chk" aria-pressed="false"><span class="st-box"></span><span class="st-lb">Loaded</span></button></div></div>
+      <div class="tl-card st-row" data-st="splitter-3"><div class="tl-ph"><img src="training-img/stock-splitter-3.jpg?v=e57e544e" alt="3-way splitter" loading="lazy"></div><div class="tl-tx"><b class="tl-n">3-way splitter</b><span class="tl-sub">CommScope SV-3BG, −5.5 dB per port</span><p>Feeds three outlets with the same loss on every port.</p><button type="button" class="st-chk" aria-pressed="false"><span class="st-box"></span><span class="st-lb">Loaded</span></button></div></div>
+      <div class="tl-card st-row" data-st="splitter-4"><div class="tl-ph"><img src="training-img/stock-splitter-4.jpg?v=55e1685b" alt="4-way splitter" loading="lazy"></div><div class="tl-tx"><b class="tl-n">4-way splitter</b><span class="tl-sub">CommScope SV4G, −7 dB per port</span><p>Feeds four outlets. Each port loses about 7 dB, so use it only when the outlets need it.</p><button type="button" class="st-chk" aria-pressed="false"><span class="st-box"></span><span class="st-lb">Loaded</span></button></div></div>
+      <div class="tl-card st-row" data-st="ground-block"><div class="tl-ph"><img src="training-img/stock-ground-block.jpg?v=de3b90bd" alt="RG6 ground block" loading="lazy"></div><div class="tl-tx"><b class="tl-n">RG6 ground block</b><span class="tl-sub">Single-port, with ground screw</span><p>Where the drop enters the house. The bonding wire runs from here to the home's ground.</p><button type="button" class="st-chk" aria-pressed="false"><span class="st-box"></span><span class="st-lb">Loaded</span></button></div></div>
+      <div class="tl-card st-row" data-st="moca-ground-block"><div class="tl-ph"><img src="training-img/stock-moca-ground-block.jpg?v=a4826431" alt="MoCA ground block" loading="lazy"></div><div class="tl-tx"><b class="tl-n">MoCA ground block</b><span class="tl-sub">Ground block with a built-in MoCA filter</span><p>Grounds the drop and keeps the home's MoCA signal from leaking out to the neighbors, in one part.</p><button type="button" class="st-chk" aria-pressed="false"><span class="st-box"></span><span class="st-lb">Loaded</span></button></div></div>
+      <div class="tl-card st-row" data-st="moca-filter"><div class="tl-ph"><img src="training-img/stock-moca-filter.jpg?v=f6d6113a" alt="MoCA filter" loading="lazy"></div><div class="tl-tx"><b class="tl-n">MoCA filter</b><span class="tl-sub">Point-of-entry filter</span><p>Goes at the point of entry on homes using MoCA (TV boxes or extenders over coax). It keeps that signal inside the house.</p><button type="button" class="st-chk" aria-pressed="false"><span class="st-box"></span><span class="st-lb">Loaded</span></button></div></div>
+      <div class="tl-card st-row" data-st="house-box"><div class="tl-ph"><img src="training-img/stock-house-box.jpg?v=5680a8e7" alt="House box" loading="lazy"></div><div class="tl-tx"><b class="tl-n">House box</b><span class="tl-sub">Outdoor enclosure for the ground block</span><p>Protects the ground block and splitter on the outside wall from weather. Every connection outside belongs in a box.</p><button type="button" class="st-chk" aria-pressed="false"><span class="st-box"></span><span class="st-lb">Loaded</span></button></div></div>
+      <div class="tl-card st-row" data-st="bushing"><div class="tl-ph"><img src="training-img/stock-bushing.jpg?v=76b00f64" alt="Clear wall bushings" loading="lazy"></div><div class="tl-tx"><b class="tl-n">Clear wall bushings</b><span class="tl-sub">Grommets for wall holes</span><p>Fit into the hole where the cable comes through the wall, so the hole looks finished and the cable isn't cut by the edge.</p><button type="button" class="st-chk" aria-pressed="false"><span class="st-box"></span><span class="st-lb">Loaded</span></button></div></div>
+      <div class="tl-card st-row" data-st="hammer-clip"><div class="tl-ph"><img src="training-img/stock-hammer-clip.jpg?v=8ae0ae4a" alt="RG6 hammer clips" loading="lazy"></div><div class="tl-tx"><b class="tl-n">RG6 hammer clips</b><span class="tl-sub">Black and white, nail-in</span><p>Securing cable to wood trim and baseboards inside. Match the color to the wall.</p><button type="button" class="st-chk" aria-pressed="false"><span class="st-box"></span><span class="st-lb">Loaded</span></button></div></div>
+      <div class="tl-card st-row" data-st="screw-clip-black"><div class="tl-ph"><img src="training-img/stock-screw-clip-black.jpg?v=ea37b077" alt="RG6 screw clips, black" loading="lazy"></div><div class="tl-tx"><b class="tl-n">RG6 screw clips, black</b><span class="tl-sub">Screw-in cable clips</span><p>Securing cable on the outside wall, siding and fascia. Screws hold on stucco and block where nails pull out.</p><button type="button" class="st-chk" aria-pressed="false"><span class="st-box"></span><span class="st-lb">Loaded</span></button></div></div>
+      <div class="tl-card st-row" data-st="screw-clip-white"><div class="tl-ph"><img src="training-img/stock-screw-clip-white.jpg?v=8d76f6f0" alt="RG6 screw clips, white" loading="lazy"></div><div class="tl-tx"><b class="tl-n">RG6 screw clips, white</b><span class="tl-sub">Screw-in cable clips</span><p>The same clip in white, for light-colored walls and trim.</p><button type="button" class="st-chk" aria-pressed="false"><span class="st-box"></span><span class="st-lb">Loaded</span></button></div></div>
+      <div class="tl-card st-row" data-st="zip-tie-black"><div class="tl-ph"><img src="training-img/stock-zip-tie-black.jpg?v=d14e6ce8" alt="Zip ties, black" loading="lazy"></div><div class="tl-tx"><b class="tl-n">Zip ties, black</b><span class="tl-sub">UV-resistant</span><p>Outside work: dressing the drop at the house box and strand. Black holds up in the sun.</p><button type="button" class="st-chk" aria-pressed="false"><span class="st-box"></span><span class="st-lb">Loaded</span></button></div></div>
+      <div class="tl-card st-row" data-st="zip-tie-white"><div class="tl-ph"><img src="training-img/stock-zip-tie-white.jpg?v=8cd039a8" alt="Zip ties, white" loading="lazy"></div><div class="tl-tx"><b class="tl-n">Zip ties, white</b><span class="tl-sub">Clear or white</span><p>Inside work: neat cable runs behind the TV and at the gateway.</p><button type="button" class="st-chk" aria-pressed="false"><span class="st-box"></span><span class="st-lb">Loaded</span></button></div></div>
+    </div>
+  </div>
+
+  <div class="take">Check your stock before you leave, not at the first job. <span class="k">Running out mid-route is how drops end up spliced, unsealed or unsecured.</span></div>
+  <script>
+  (function(){
+    var sec=document.getElementById('m-stock'); if(!sec) return;
+    var rows=[].slice.call(sec.querySelectorAll('.st-row')), head=sec.querySelector('.st-head'), K='rf-stock';
+    function today(){ var d=new Date(); return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(); }
+    var st={}; try{ var s=JSON.parse(localStorage.getItem(K)||'null'); if(s&&s.d===today()) st=s.on||{}; }catch(e){}
+    function save(){ try{ localStorage.setItem(K,JSON.stringify({d:today(),on:st})); }catch(e){} }
+    function paint(){
+      var n=0; rows.forEach(function(r){ var on=!!st[r.getAttribute('data-st')]; if(on) n++; r.classList.toggle('on',on); r.querySelector('.st-chk').setAttribute('aria-pressed',on?'true':'false'); });
+      head.querySelector('.st-meter i').style.width=(100*n/rows.length)+'%';
+      head.querySelector('.st-count').textContent=n+' of '+rows.length+' loaded';
+      head.classList.toggle('st-all',n===rows.length);
+    }
+    rows.forEach(function(r){ r.querySelector('.st-chk').addEventListener('click',function(){ var k=r.getAttribute('data-st'); if(st[k]) delete st[k]; else st[k]=1; save(); paint(); }); });
+    head.querySelector('.st-reset').addEventListener('click',function(){ st={}; save(); paint(); });
+    paint();
+  })();
+  </script>
 </section>
 
 <!-- ===================== THE BIG PICTURE ===================== -->
@@ -2141,7 +2204,7 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
 
 <script>
 /* Training groups: order and numbering. Module code = group.position (e.g. 2.1). Voiceover files are keyed by id, not code. */
-var GROUPS=[{n:0,name:'Get started',ids:['start','maps','tools']},
+var GROUPS=[{n:0,name:'Get started',ids:['start','maps','tools','stock']},
   {n:1,name:'How cable works',ids:['basics','decibel','rx-tx','talk','quality','equip']},
   {n:2,name:'Build it right',ids:['drop','bond','qcx']},
   {n:3,name:'Read the meter',ids:['windows','tap','scan','iscan','pht']},
@@ -3493,12 +3556,13 @@ function grpLabel(g){ return (g.n>=1&&g.n<=5?g.n+' · ':'')+g.name; }
     bond:'Bond the drop to the home\'s existing ground: six spots, best to last.',
     qcx:'Real jobs from our techs that pass QC. Match these on every job.',
     tools:'Every tool you need on the truck, with photos, prices and links to buy them.',
+    stock:'The materials to grab at the warehouse before every route, with a checklist to tick off.',
     equip:'Speed plans, every gateway and TV box you\'ll find in a home, with photos: what each one is and what it means for testing.',
     leave:'The two-minute checklist to tick off before you close every job.',
     cheat:'Every limit and number on one printable page.',
     quiz:'40 questions and field scenarios from every module, with your score.',
     glossary:'Plain-English definitions for 60+ terms — search it or quiz yourself.'};
-  var ICON={basics:'🧭 ',talk:'🔁 ',calls:'📞 ',maps:'🗺️ ',iscan:'📡 ',bond:'⚡ ',equip:'📦 ',tools:'🧰 ',qcx:'📸 ',leave:'✅ ',quiz:'🏁 ',cheat:'📋 ',glossary:'📖 '}, KICK={basics:'BEFORE YOU START',talk:'BEFORE YOU START · PART 2',calls:'PUTTING IT TOGETHER',maps:'FIELD TOOLS',iscan:'EVERY JOB',bond:'EVERY JOB',qcx:'WHAT GOOD LOOKS LIKE',leave:'EVERY JOB',quiz:'CHECK YOURSELF',cheat:'REFERENCE',glossary:'REFERENCE'}, cnt=0;
+  var ICON={basics:'🧭 ',talk:'🔁 ',calls:'📞 ',maps:'🗺️ ',iscan:'📡 ',bond:'⚡ ',equip:'📦 ',tools:'🧰 ',stock:'🚚 ',qcx:'📸 ',leave:'✅ ',quiz:'🏁 ',cheat:'📋 ',glossary:'📖 '}, KICK={basics:'BEFORE YOU START',talk:'BEFORE YOU START · PART 2',calls:'PUTTING IT TOGETHER',maps:'FIELD TOOLS',iscan:'EVERY JOB',bond:'EVERY JOB',qcx:'WHAT GOOD LOOKS LIKE',leave:'EVERY JOB',quiz:'CHECK YOURSELF',cheat:'REFERENCE',glossary:'REFERENCE'}, cnt=0;
   MODS.forEach(function(m){ m.code=MODCODE[m.id]||''; m.grp=MODGRP[m.id]; m.num=NOPROG[m.id]?0:++cnt; });
   function num(m){ return m.num; }
   function label(i){ var m=MODS[i]; return (m.code?m.code+' ':'')+(ICON[m.id]||'')+m.title; }
