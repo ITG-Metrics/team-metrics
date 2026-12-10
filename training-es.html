@@ -3471,7 +3471,7 @@ function grpLabel(g){ return (g.n>=1&&g.n<=5?g.n+' · ':'')+g.name; }
     var audio=new Audio(); audio.preload='none'; var curId=null, ui={};
     var auto=true; try{ auto=localStorage.getItem('rf-vo-auto')!=='0'; }catch(e){}
     var LANGS={en:'EN',es:'ES'}, lang='es', want=false;
-    try{ var sl=localStorage.getItem('sc-lang'); if(sl) lang=sl; else if(/^es/i.test(navigator.language||'')) lang='es'; }catch(e){ if(/^es/i.test(navigator.language||'')) lang='es'; } lang='es';
+    /* narration language follows the page: English page = English, Spanish page = Spanish. The EN/ES buttons switch it for the visit. */
     if(!LANGS[lang]) lang='en';
     function mm(t){ t=Math.max(0,Math.floor(t||0)); return Math.floor(t/60)+':'+String(t%60).padStart(2,'0'); }
     MODS.forEach(function(m){ if(!VO[m.id]) return;
