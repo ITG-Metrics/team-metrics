@@ -861,10 +861,10 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
     <h3>Del campo: ingress de radio FM en la parte baja de la banda</h3>
     <p>Una de las formas de ingress más comunes que vemos, de escaneos reales del medidor. Aparece <span class="k">justo debajo de donde empieza la bajada (108 MHz)</span>, en plena banda de radio FM (88–108 MHz).</p>
     <div class="two" style="margin-top:10px">
-      <figure class="fig"><img src="training-img/fm-clean.png" alt="Escaneo de un tap limpio: piso plano, un pico angosto cerca de 104 MHz, y luego una subida limpia hacia la bajada" loading="lazy"><figcaption><b style="color:var(--acc)">Tap limpio.</b> Piso plano, y luego una subida limpia hacia la bajada. El pico angosto solito cerca de 104 MHz también aparece en taps limpios, así que no lo confundas con ingress.</figcaption></figure>
-      <figure class="fig"><img src="training-img/fm-ingress.png" alt="Escaneo donde la subida hacia la bajada, cerca de 95 a 110 MHz, es dentada y llena de picos" loading="lazy"><figcaption><b style="color:#ff8a8e">Ingress.</b> La subida hacia la bajada, cerca de 95–110 MHz, se ve dentada y llena de picos en vez de limpia.</figcaption></figure>
+      <figure class="fig"><img src="training-img/fm-clean.png?v=0407aaaf" alt="Escaneo de un tap limpio: piso plano, un pico angosto cerca de 104 MHz, y luego una subida limpia hacia la bajada" loading="lazy"><figcaption><b style="color:var(--acc)">Tap limpio.</b> Piso plano, y luego una subida limpia hacia la bajada. El pico angosto solito cerca de 104 MHz también aparece en taps limpios, así que no lo confundas con ingress.</figcaption></figure>
+      <figure class="fig"><img src="training-img/fm-ingress.png?v=10776fbe" alt="Escaneo donde la subida hacia la bajada, cerca de 95 a 110 MHz, es dentada y llena de picos" loading="lazy"><figcaption><b style="color:#ff8a8e">Ingress.</b> La subida hacia la bajada, cerca de 95–110 MHz, se ve dentada y llena de picos en vez de limpia.</figcaption></figure>
     </div>
-    <figure class="fig" style="margin:12px auto 0;max-width:560px"><img src="training-img/fm-ingress-zoom.png" alt="Vista de cerca del mismo escaneo: picos dentados entre unos 93 y 105 MHz" loading="lazy"><figcaption><b>Acercamiento al escaneo de ingress:</b> en vez de una subida limpia, la subida es dentada, con picos entre unos 93 y 105 MHz. Es radio del aire metiéndose en el cable.</figcaption></figure>
+    <figure class="fig" style="margin:12px auto 0;max-width:560px"><img src="training-img/fm-ingress-zoom.png?v=b7852a4c" alt="Vista de cerca del mismo escaneo: picos dentados entre unos 93 y 105 MHz" loading="lazy"><figcaption><b>Acercamiento al escaneo de ingress:</b> en vez de una subida limpia, la subida es dentada, con picos entre unos 93 y 105 MHz. Es radio del aire metiéndose en el cable.</figcaption></figure>
     <div class="collist">
       <div><b>Por qué importa</b>: está justo al lado de los primeros canales de bajada y se les puede meter. Y prueba que hay un hueco en el blindaje: ese mismo hueco deja <i>salir</i> ruido hacia la subida compartida.</div>
       <div><b>Causas comunes</b>: un conector flojo o corroído, un blindaje de cable roto o dañado, un puerto de splitter abierto, un splitter barato.</div>
@@ -1475,33 +1475,33 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
   <p>El mapa de planta te muestra los taps, amplificadores y líneas que alimentan a tu cliente, directo en tu teléfono. Solo carga cuando estás en el <span class="k">Comcast BP VPN</span>. Configúralo una vez, y después son dos toques cada vez.</p></div>
 
   <div class="card"><div class="vp-part">PARTE 1 · CONFIGURA EL VPN (UNA SOLA VEZ)</div>
-  <div class="vp-step"><img src="training-img/vpn-1-home.jpg" alt="Pantalla principal de F5 Access con Settings abajo a la derecha" loading="lazy">
+  <div class="vp-step"><img src="training-img/vpn-1-home.jpg?v=2bf7e1c0" alt="Pantalla principal de F5 Access con Settings abajo a la derecha" loading="lazy">
     <div><h3><span class="n">1</span>Instala F5 Access</h3>
       <p>Descarga <b>F5 Access</b> del App Store: <a href="https://apps.apple.com/us/app/f5-access/id1354638393" target="_blank" rel="noopener" style="color:var(--dot)">F5 Access en el App Store ↗</a></p>
       <h3 style="margin-top:14px"><span class="n">2</span>Abre Settings</h3>
       <p>Abre la aplicación y toca <b>Settings</b> en la <b>esquina de abajo a la derecha</b>.</p></div></div>
-  <div class="vp-step"><img src="training-img/vpn-2-settings.jpg" alt="Pantalla de Settings de F5 con Add Configuration marcado" loading="lazy">
+  <div class="vp-step"><img src="training-img/vpn-2-settings.jpg?v=36e50551" alt="Pantalla de Settings de F5 con Add Configuration marcado" loading="lazy">
     <div><h3><span class="n">3</span>Agrega una configuración</h3><p>En <b>Enterprise VPN</b>, toca <b>Add Configuration…</b></p></div></div>
-  <div class="vp-step"><img src="training-img/vpn-3-configure.jpg" alt="Pantalla Configure con la descripción, el servidor y Web Logon prendido" loading="lazy">
+  <div class="vp-step"><img src="training-img/vpn-3-configure.jpg?v=d0da943c" alt="Pantalla Configure con la descripción, el servidor y Web Logon prendido" loading="lazy">
     <div><h3><span class="n">4</span>Llénala y guárdala</h3>
       <div class="vp-field">
         <b>Description</b><span><code>Comcast BP VPN</code></span>
         <b>Server</b><span><code id="vp-srv">https://vendor.vpn.comcast.net</code><button class="vp-copy" data-copy="vp-srv">Copiar</button></span>
         <b>Web Logon</b><span>Ponlo en <b>ON</b></span></div>
       <p>Deja todo lo demás como está: Use Certificate apagado, Username en blanco, Connect On Demand apagado. Toca <b>Save</b> arriba a la derecha.</p></div></div>
-  <div class="vp-step"><img src="training-img/vpn-4-saved.jpg" alt="Settings mostrando Comcast BP VPN seleccionado con una marca" loading="lazy">
+  <div class="vp-step"><img src="training-img/vpn-4-saved.jpg?v=812bc121" alt="Settings mostrando Comcast BP VPN seleccionado con una marca" loading="lazy">
     <div><h3><span class="n">5</span>Asegúrate de que esté seleccionado</h3><p><b>Comcast BP VPN</b> ahora aparece en Enterprise VPN. Tócalo si no está escogido: tiene que tener la <b>✓ azul</b> al lado.</p></div></div>
 
   </div>
   <div class="card"><div class="vp-part">PARTE 2 · CONÉCTATE (CADA VEZ)</div>
-  <div class="vp-step"><img src="training-img/vpn-5-connected.jpg" alt="Pantalla Connection de F5 con el interruptor prendido y el estado Connected" loading="lazy">
+  <div class="vp-step"><img src="training-img/vpn-5-connected.jpg?v=d528cc46" alt="Pantalla Connection de F5 con el interruptor prendido y el estado Connected" loading="lazy">
     <div><h3><span class="n">6</span>Activa la conexión</h3>
       <p>Toca <b>Connection</b> abajo a la izquierda para volver a la pantalla principal. Activa el interruptor de <b>Connection</b> y <b>entra con tu usuario de trabajo de BP</b> cuando te lo pida.</p>
       <p>Ya estás conectado cuando <b>Status</b> dice <b>Connected</b> con un contador corriendo.</p></div></div>
 
   </div>
   <div class="card"><div class="vp-part">PARTE 3 · ABRE EL MAPA DE PLANTA</div>
-  <div class="vp-step"><img src="training-img/vpn-6-xm-home.jpg" alt="Pantalla principal de la aplicación XM con el cuadro de Design Map marcado" loading="lazy">
+  <div class="vp-step"><img src="training-img/vpn-6-xm-home.jpg?v=dbe22fbe" alt="Pantalla principal de la aplicación XM con el cuadro de Design Map marcado" loading="lazy">
     <div><h3><span class="n">7</span>Abre Design Map en XM</h3>
       <p>Con el VPN todavía conectado, abre la <b>aplicación XM</b>. En la pantalla principal, baja y toca <b>Design Map</b>.</p>
       <h3 style="margin-top:14px"><span class="n">8</span>Entra si te lo pide</h3>
@@ -1557,7 +1557,7 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
 
   <div class="card">
     <h3>Cómo hacerlo</h3>
-    <div class="vp-step"><img src="training-img/ingress-1-xm-tile.jpg" alt="Pantalla principal de la aplicación XM con el cuadro de Ingress marcado" loading="lazy">
+    <div class="vp-step"><img src="training-img/ingress-1-xm-tile.jpg?v=2ef4e657" alt="Pantalla principal de la aplicación XM con el cuadro de Ingress marcado" loading="lazy">
       <div><h3><span class="n">1</span>Abre Ingress</h3><p>En la aplicación XM, toca el cuadro de <b>Ingress</b> (el ícono de antena debajo de DOCSIS).</p>
         <h3 style="margin-top:14px"><span class="n">2</span>Usa el puerto 1</h3><p>Hazlo desde el <b>puerto 1</b> del XM2, el mismo puerto con el que revisaste la señal del tap.</p>
         <h3 style="margin-top:14px"><span class="n">3</span>En el tap, conéctalo al <u>drop</u></h3><p>Conecta el medidor al <b>drop que va a la casa</b>, no al puerto del tap. Así el escaneo está probando el drop y <b>cada cable y conector dentro de la casa</b>.</p></div></div>
@@ -1677,12 +1677,12 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
       <g class="pin" data-i="6"><circle cx="404" cy="96" r="14"/><text x="404" y="101" text-anchor="middle">6</text></g>
     </svg>
     <ol class="bd-list" id="bd-list">
-      <li data-i="1"><span class="n">1</span><div><b class="h">Bond block</b><p>El bloque de terminales de bonding en el medidor de luz, hecho para esto. Pon el cable en una terminal y apriétala.</p></div><button class="bd-ph" aria-label="Ver una foto real"><img src="training-img/bond-1.jpg" alt="Ejemplo real: Bond block" loading="lazy"></button></li>
-      <li data-i="2"><span class="n">2</span><div><b class="h">Varilla de tierra de FPL</b><p>La varilla que FPL clavó en la tierra junto al medidor. Agárrate a la varilla con una abrazadera de tierra aprobada, por encima de la tierra donde se pueda ver.</p></div><button class="bd-ph" aria-label="Ver una foto real"><img src="training-img/bond-2.jpg" alt="Ejemplo real: varilla de tierra de FPL" loading="lazy"></button></li>
-      <li data-i="3"><span class="n">3</span><div><b class="h">Cable de tierra de FPL</b><p>El cable de cobre que baja del medidor a esa varilla. Ponle la abrazadera sin cortarlo ni aflojarlo.</p></div><button class="bd-ph" aria-label="Ver una foto real"><img src="training-img/bond-3.jpg" alt="Ejemplo real: cable de tierra de FPL" loading="lazy"></button></li>
-      <li data-i="4"><span class="n">4</span><div><b class="h">Conduit de metal</b><p>El tubo de metal grande encima del medidor por donde bajan los cables de la luz. Ponle la abrazadera alrededor.</p></div><button class="bd-ph" aria-label="Ver una foto real"><img src="training-img/bond-4.jpg" alt="Ejemplo real: conduit de metal" loading="lazy"></button></li>
-      <li data-i="5"><span class="n">5</span><div><b class="h">Tubo de agua de metal</b><p>La línea de agua de la casa, cerca de donde entra a la casa. <span class="k">Solo tubo de metal, nunca PVC.</span></p></div><button class="bd-ph" aria-label="Ver una foto real"><img src="training-img/bond-5.jpg" alt="Ejemplo real: tubo de agua de metal" loading="lazy"></button></li>
-      <li data-i="6"><span class="n">6</span><div><b class="h">Clip de la caja del medidor</b><p>El clip chiquito con el tornillo verde arriba de la caja del medidor. La última opción, cuando no hay nada de lo de arriba.</p></div><button class="bd-ph" aria-label="Ver una foto real"><img src="training-img/bond-6.jpg" alt="Ejemplo real: clip de la caja del medidor" loading="lazy"></button></li>
+      <li data-i="1"><span class="n">1</span><div><b class="h">Bond block</b><p>El bloque de terminales de bonding en el medidor de luz, hecho para esto. Pon el cable en una terminal y apriétala.</p></div><button class="bd-ph" aria-label="Ver una foto real"><img src="training-img/bond-1.jpg?v=d13b8832" alt="Ejemplo real: Bond block" loading="lazy"></button></li>
+      <li data-i="2"><span class="n">2</span><div><b class="h">Varilla de tierra de FPL</b><p>La varilla que FPL clavó en la tierra junto al medidor. Agárrate a la varilla con una abrazadera de tierra aprobada, por encima de la tierra donde se pueda ver.</p></div><button class="bd-ph" aria-label="Ver una foto real"><img src="training-img/bond-2.jpg?v=4007b9df" alt="Ejemplo real: varilla de tierra de FPL" loading="lazy"></button></li>
+      <li data-i="3"><span class="n">3</span><div><b class="h">Cable de tierra de FPL</b><p>El cable de cobre que baja del medidor a esa varilla. Ponle la abrazadera sin cortarlo ni aflojarlo.</p></div><button class="bd-ph" aria-label="Ver una foto real"><img src="training-img/bond-3.jpg?v=6abdcff8" alt="Ejemplo real: cable de tierra de FPL" loading="lazy"></button></li>
+      <li data-i="4"><span class="n">4</span><div><b class="h">Conduit de metal</b><p>El tubo de metal grande encima del medidor por donde bajan los cables de la luz. Ponle la abrazadera alrededor.</p></div><button class="bd-ph" aria-label="Ver una foto real"><img src="training-img/bond-4.jpg?v=b0d82244" alt="Ejemplo real: conduit de metal" loading="lazy"></button></li>
+      <li data-i="5"><span class="n">5</span><div><b class="h">Tubo de agua de metal</b><p>La línea de agua de la casa, cerca de donde entra a la casa. <span class="k">Solo tubo de metal, nunca PVC.</span></p></div><button class="bd-ph" aria-label="Ver una foto real"><img src="training-img/bond-5.jpg?v=82ffc7e8" alt="Ejemplo real: tubo de agua de metal" loading="lazy"></button></li>
+      <li data-i="6"><span class="n">6</span><div><b class="h">Clip de la caja del medidor</b><p>El clip chiquito con el tornillo verde arriba de la caja del medidor. La última opción, cuando no hay nada de lo de arriba.</p></div><button class="bd-ph" aria-label="Ver una foto real"><img src="training-img/bond-6.jpg?v=ff31ef6f" alt="Ejemplo real: clip de la caja del medidor" loading="lazy"></button></li>
     </ol>
   </div>
 
@@ -1742,22 +1742,22 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
     <h3>Las fotos</h3>
     <p>Toca una foto para verla en grande. Usa las flechas (o desliza) para pasar de una a otra.</p>
     <div class="qx-grid" id="qx-grid">
-      <button class="qx-ph" data-k="0" aria-label="Abrir foto 1"><img src="showcase/6e412ff36d690b5465f4aa0475748d4c.jpg" alt="Ejemplo de buen QC 1" loading="lazy"></button>
-      <button class="qx-ph" data-k="1" aria-label="Abrir foto 2"><img src="showcase/695c5ebf8377fe59e8abeaa857b0d87e.jpg" alt="Ejemplo de buen QC 2" loading="lazy"></button>
-      <button class="qx-ph" data-k="2" aria-label="Abrir foto 3"><img src="showcase/96766458208fd21718a5417f93161025.jpg" alt="Ejemplo de buen QC 3" loading="lazy"></button>
-      <button class="qx-ph" data-k="3" aria-label="Abrir foto 4"><img src="showcase/35ddfeb78284541346a2bfb487ec8d6b.jpg" alt="Ejemplo de buen QC 4" loading="lazy"></button>
-      <button class="qx-ph" data-k="4" aria-label="Abrir foto 5"><img src="showcase/3e22aadd09d83fe62595a07bf1a27edf.jpg" alt="Ejemplo de buen QC 5" loading="lazy"></button>
-      <button class="qx-ph" data-k="5" aria-label="Abrir foto 6"><img src="showcase/23929741a878bb2f55f416c6e010368d.jpg" alt="Ejemplo de buen QC 6" loading="lazy"></button>
-      <button class="qx-ph" data-k="6" aria-label="Abrir foto 7"><img src="showcase/bf1b69a0b08bc2e51bf9c8031d96dbed.jpg" alt="Ejemplo de buen QC 7" loading="lazy"></button>
-      <button class="qx-ph" data-k="7" aria-label="Abrir foto 8"><img src="showcase/fed239cd6e71044252a7126bb3f3e3e1.jpg" alt="Ejemplo de buen QC 8" loading="lazy"></button>
-      <button class="qx-ph" data-k="8" aria-label="Abrir foto 9"><img src="showcase/7c28a7c4742dde053f70d81213cbfbf7.jpg" alt="Ejemplo de buen QC 9" loading="lazy"></button>
-      <button class="qx-ph" data-k="9" aria-label="Abrir foto 10"><img src="showcase/c2a5be4c65a3ca9da6568ff16bd9b5cf.jpg" alt="Ejemplo de buen QC 10" loading="lazy"></button>
-      <button class="qx-ph" data-k="10" aria-label="Abrir foto 11"><img src="showcase/1a0ba6df8772457c2235dbb6f08fe3e8.jpg" alt="Ejemplo de buen QC 11" loading="lazy"></button>
-      <button class="qx-ph" data-k="11" aria-label="Abrir foto 12"><img src="showcase/c1cb3d0d5d339addf145d3ffa6d318fe.jpg" alt="Ejemplo de buen QC 12" loading="lazy"></button>
-      <button class="qx-ph" data-k="12" aria-label="Abrir foto 13"><img src="showcase/2489f5b45597dfef9ba9f28d865be252.jpg" alt="Ejemplo de buen QC 13" loading="lazy"></button>
-      <button class="qx-ph" data-k="13" aria-label="Abrir foto 14"><img src="showcase/3b0a48d17aaa627c0b6fdbba797a7e13.jpg" alt="Ejemplo de buen QC 14" loading="lazy"></button>
-      <button class="qx-ph" data-k="14" aria-label="Abrir foto 15"><img src="showcase/6b298af5d4c02dee752fea412b29a35a.jpg" alt="Ejemplo de buen QC 15" loading="lazy"></button>
-      <button class="qx-ph" data-k="15" aria-label="Abrir foto 16"><img src="showcase/bef525c1ad6104643fc89e995e7ea42f.jpg" alt="Ejemplo de buen QC 16" loading="lazy"></button>
+      <button class="qx-ph" data-k="0" aria-label="Abrir foto 1"><img src="showcase/6e412ff36d690b5465f4aa0475748d4c.jpg?v=d56f2a6e" alt="Ejemplo de buen QC 1" loading="lazy"></button>
+      <button class="qx-ph" data-k="1" aria-label="Abrir foto 2"><img src="showcase/695c5ebf8377fe59e8abeaa857b0d87e.jpg?v=7f750515" alt="Ejemplo de buen QC 2" loading="lazy"></button>
+      <button class="qx-ph" data-k="2" aria-label="Abrir foto 3"><img src="showcase/96766458208fd21718a5417f93161025.jpg?v=ad3ae32b" alt="Ejemplo de buen QC 3" loading="lazy"></button>
+      <button class="qx-ph" data-k="3" aria-label="Abrir foto 4"><img src="showcase/35ddfeb78284541346a2bfb487ec8d6b.jpg?v=88f7b3d6" alt="Ejemplo de buen QC 4" loading="lazy"></button>
+      <button class="qx-ph" data-k="4" aria-label="Abrir foto 5"><img src="showcase/3e22aadd09d83fe62595a07bf1a27edf.jpg?v=b097a0bc" alt="Ejemplo de buen QC 5" loading="lazy"></button>
+      <button class="qx-ph" data-k="5" aria-label="Abrir foto 6"><img src="showcase/23929741a878bb2f55f416c6e010368d.jpg?v=60414b6a" alt="Ejemplo de buen QC 6" loading="lazy"></button>
+      <button class="qx-ph" data-k="6" aria-label="Abrir foto 7"><img src="showcase/bf1b69a0b08bc2e51bf9c8031d96dbed.jpg?v=ec0c43ce" alt="Ejemplo de buen QC 7" loading="lazy"></button>
+      <button class="qx-ph" data-k="7" aria-label="Abrir foto 8"><img src="showcase/fed239cd6e71044252a7126bb3f3e3e1.jpg?v=0c3433d6" alt="Ejemplo de buen QC 8" loading="lazy"></button>
+      <button class="qx-ph" data-k="8" aria-label="Abrir foto 9"><img src="showcase/7c28a7c4742dde053f70d81213cbfbf7.jpg?v=89c1cf2e" alt="Ejemplo de buen QC 9" loading="lazy"></button>
+      <button class="qx-ph" data-k="9" aria-label="Abrir foto 10"><img src="showcase/c2a5be4c65a3ca9da6568ff16bd9b5cf.jpg?v=68862dce" alt="Ejemplo de buen QC 10" loading="lazy"></button>
+      <button class="qx-ph" data-k="10" aria-label="Abrir foto 11"><img src="showcase/1a0ba6df8772457c2235dbb6f08fe3e8.jpg?v=ce85af4a" alt="Ejemplo de buen QC 11" loading="lazy"></button>
+      <button class="qx-ph" data-k="11" aria-label="Abrir foto 12"><img src="showcase/c1cb3d0d5d339addf145d3ffa6d318fe.jpg?v=c98dc281" alt="Ejemplo de buen QC 12" loading="lazy"></button>
+      <button class="qx-ph" data-k="12" aria-label="Abrir foto 13"><img src="showcase/2489f5b45597dfef9ba9f28d865be252.jpg?v=a15d91d6" alt="Ejemplo de buen QC 13" loading="lazy"></button>
+      <button class="qx-ph" data-k="13" aria-label="Abrir foto 14"><img src="showcase/3b0a48d17aaa627c0b6fdbba797a7e13.jpg?v=92aa3563" alt="Ejemplo de buen QC 14" loading="lazy"></button>
+      <button class="qx-ph" data-k="14" aria-label="Abrir foto 15"><img src="showcase/6b298af5d4c02dee752fea412b29a35a.jpg?v=2925d164" alt="Ejemplo de buen QC 15" loading="lazy"></button>
+      <button class="qx-ph" data-k="15" aria-label="Abrir foto 16"><img src="showcase/bef525c1ad6104643fc89e995e7ea42f.jpg?v=1a01e358" alt="Ejemplo de buen QC 16" loading="lazy"></button>
     </div>
   </div>
   <div class="take">Antes de cerrar la caja, <span class="k">toma la foto que tomaría un QC</span>. Si no se ve como estas, arréglalo primero.</div>

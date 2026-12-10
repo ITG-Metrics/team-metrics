@@ -861,10 +861,10 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
     <h3>From the field: FM radio ingress at the bottom of the band</h3>
     <p>One of the most common ingress shapes we see, from real meter scans. It shows up <span class="k">just below where the downstream starts (108 MHz)</span>, right in the FM radio band (88–108 MHz).</p>
     <div class="two" style="margin-top:10px">
-      <figure class="fig"><img src="training-img/fm-clean.png" alt="Clean tap scan: flat floor, one narrow peak near 104 MHz, then a clean rise into the downstream" loading="lazy"><figcaption><b style="color:var(--acc)">Clean tap.</b> Flat floor, then one clean rise into the downstream. The single narrow peak around 104 MHz shows up on clean taps too, so don't mistake it for ingress.</figcaption></figure>
-      <figure class="fig"><img src="training-img/fm-ingress.png" alt="Scan where the rise into the downstream around 95 to 110 MHz is ragged and spiky" loading="lazy"><figcaption><b style="color:#ff8a8e">Ingress.</b> The rise into the downstream, around 95–110 MHz, is ragged and spiky instead of clean.</figcaption></figure>
+      <figure class="fig"><img src="training-img/fm-clean.png?v=0407aaaf" alt="Clean tap scan: flat floor, one narrow peak near 104 MHz, then a clean rise into the downstream" loading="lazy"><figcaption><b style="color:var(--acc)">Clean tap.</b> Flat floor, then one clean rise into the downstream. The single narrow peak around 104 MHz shows up on clean taps too, so don't mistake it for ingress.</figcaption></figure>
+      <figure class="fig"><img src="training-img/fm-ingress.png?v=10776fbe" alt="Scan where the rise into the downstream around 95 to 110 MHz is ragged and spiky" loading="lazy"><figcaption><b style="color:#ff8a8e">Ingress.</b> The rise into the downstream, around 95–110 MHz, is ragged and spiky instead of clean.</figcaption></figure>
     </div>
-    <figure class="fig" style="margin:12px auto 0;max-width:560px"><img src="training-img/fm-ingress-zoom.png" alt="Zoomed view of the same scan: ragged spikes between about 93 and 105 MHz" loading="lazy"><figcaption><b>Zoomed in on the ingress scan:</b> instead of one clean rise, the rise is ragged, with spikes between about 93 and 105 MHz. That's off-air radio getting into the cable.</figcaption></figure>
+    <figure class="fig" style="margin:12px auto 0;max-width:560px"><img src="training-img/fm-ingress-zoom.png?v=b7852a4c" alt="Zoomed view of the same scan: ragged spikes between about 93 and 105 MHz" loading="lazy"><figcaption><b>Zoomed in on the ingress scan:</b> instead of one clean rise, the rise is ragged, with spikes between about 93 and 105 MHz. That's off-air radio getting into the cable.</figcaption></figure>
     <div class="collist">
       <div><b>Why it matters</b> — it sits right next to the first downstream channels and can spill into them. And it proves there's a hole in the shielding: the same hole lets noise <i>out</i> into the shared upstream.</div>
       <div><b>Usual causes</b> — a loose or corroded fitting, a cracked or damaged cable shield, an open splitter port, a cheap splitter.</div>
@@ -1475,33 +1475,33 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
   <p>The plant map shows you the taps, amps and lines feeding your customer, right on your phone. It only loads when you're on the <span class="k">Comcast BP VPN</span>. Set it up once, then it's two taps every time.</p></div>
 
   <div class="card"><div class="vp-part">PART 1 · SET UP THE VPN (ONE TIME)</div>
-  <div class="vp-step"><img src="training-img/vpn-1-home.jpg" alt="F5 Access main screen with Settings in the bottom right" loading="lazy">
+  <div class="vp-step"><img src="training-img/vpn-1-home.jpg?v=2bf7e1c0" alt="F5 Access main screen with Settings in the bottom right" loading="lazy">
     <div><h3><span class="n">1</span>Install F5 Access</h3>
       <p>Get <b>F5 Access</b> from the App Store: <a href="https://apps.apple.com/us/app/f5-access/id1354638393" target="_blank" rel="noopener" style="color:var(--dot)">F5 Access on the App Store ↗</a></p>
       <h3 style="margin-top:14px"><span class="n">2</span>Open Settings</h3>
       <p>Open the app and tap <b>Settings</b> in the <b>bottom-right corner</b>.</p></div></div>
-  <div class="vp-step"><img src="training-img/vpn-2-settings.jpg" alt="F5 Settings screen with Add Configuration circled" loading="lazy">
+  <div class="vp-step"><img src="training-img/vpn-2-settings.jpg?v=36e50551" alt="F5 Settings screen with Add Configuration circled" loading="lazy">
     <div><h3><span class="n">3</span>Add a configuration</h3><p>Under <b>Enterprise VPN</b>, tap <b>Add Configuration…</b></p></div></div>
-  <div class="vp-step"><img src="training-img/vpn-3-configure.jpg" alt="Configure screen with description, server and Web Logon on" loading="lazy">
+  <div class="vp-step"><img src="training-img/vpn-3-configure.jpg?v=d0da943c" alt="Configure screen with description, server and Web Logon on" loading="lazy">
     <div><h3><span class="n">4</span>Fill it in and save</h3>
       <div class="vp-field">
         <b>Description</b><span><code>Comcast BP VPN</code></span>
         <b>Server</b><span><code id="vp-srv">https://vendor.vpn.comcast.net</code><button class="vp-copy" data-copy="vp-srv">Copy</button></span>
         <b>Web Logon</b><span>Turn it <b>ON</b></span></div>
       <p>Leave everything else alone: Use Certificate off, Username blank, Connect On Demand off. Tap <b>Save</b> in the top right.</p></div></div>
-  <div class="vp-step"><img src="training-img/vpn-4-saved.jpg" alt="Settings showing Comcast BP VPN selected with a check mark" loading="lazy">
+  <div class="vp-step"><img src="training-img/vpn-4-saved.jpg?v=812bc121" alt="Settings showing Comcast BP VPN selected with a check mark" loading="lazy">
     <div><h3><span class="n">5</span>Make sure it's selected</h3><p><b>Comcast BP VPN</b> now shows under Enterprise VPN. Tap it if it isn't already picked: you want the <b>blue ✓</b> next to it.</p></div></div>
 
   </div>
   <div class="card"><div class="vp-part">PART 2 · CONNECT (EVERY TIME)</div>
-  <div class="vp-step"><img src="training-img/vpn-5-connected.jpg" alt="F5 Connection screen with the Connection toggle on and status Connected" loading="lazy">
+  <div class="vp-step"><img src="training-img/vpn-5-connected.jpg?v=d528cc46" alt="F5 Connection screen with the Connection toggle on and status Connected" loading="lazy">
     <div><h3><span class="n">6</span>Turn on the connection</h3>
       <p>Tap <b>Connection</b> in the bottom left to get back to the main screen. Turn the <b>Connection</b> switch on and <b>sign in with your work BP login</b> when it asks.</p>
       <p>You're in when <b>Status</b> says <b>Connected</b> with a timer counting up.</p></div></div>
 
   </div>
   <div class="card"><div class="vp-part">PART 3 · OPEN THE PLANT MAP</div>
-  <div class="vp-step"><img src="training-img/vpn-6-xm-home.jpg" alt="XM app home screen with the Design Map tile highlighted" loading="lazy">
+  <div class="vp-step"><img src="training-img/vpn-6-xm-home.jpg?v=dbe22fbe" alt="XM app home screen with the Design Map tile highlighted" loading="lazy">
     <div><h3><span class="n">7</span>Open Design Map in XM</h3>
       <p>With the VPN still connected, open the <b>XM app</b>. On the main screen, scroll down and tap <b>Design Map</b>.</p>
       <h3 style="margin-top:14px"><span class="n">8</span>Sign in if it asks</h3>
@@ -1557,7 +1557,7 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
 
   <div class="card">
     <h3>How to run it</h3>
-    <div class="vp-step"><img src="training-img/ingress-1-xm-tile.jpg" alt="XM app main screen with the Ingress tile highlighted" loading="lazy">
+    <div class="vp-step"><img src="training-img/ingress-1-xm-tile.jpg?v=2ef4e657" alt="XM app main screen with the Ingress tile highlighted" loading="lazy">
       <div><h3><span class="n">1</span>Open Ingress</h3><p>In the XM app, tap the <b>Ingress</b> tile (the antenna icon under DOCSIS).</p>
         <h3 style="margin-top:14px"><span class="n">2</span>Use port 1</h3><p>Run it from <b>port 1</b> on the XM2, the same port you checked the tap signal on.</p>
         <h3 style="margin-top:14px"><span class="n">3</span>At the tap, connect to the <u>drop</u></h3><p>Connect the meter to the <b>drop going to the house</b>, not to the tap port. Now the scan is testing the drop and <b>every cable and fitting inside the house</b>.</p></div></div>
@@ -1677,12 +1677,12 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
       <g class="pin" data-i="6"><circle cx="404" cy="96" r="14"/><text x="404" y="101" text-anchor="middle">6</text></g>
     </svg>
     <ol class="bd-list" id="bd-list">
-      <li data-i="1"><span class="n">1</span><div><b class="h">Bond block</b><p>The bonding terminal block at the power meter, made for this. Land the wire on a terminal and tighten it.</p></div><button class="bd-ph" aria-label="See a real photo"><img src="training-img/bond-1.jpg" alt="Real example: Bond block" loading="lazy"></button></li>
-      <li data-i="2"><span class="n">2</span><div><b class="h">FPL ground rod</b><p>The rod FPL drove into the ground at the meter. Clamp to the rod with an approved ground clamp, above the dirt where you can see it.</p></div><button class="bd-ph" aria-label="See a real photo"><img src="training-img/bond-2.jpg" alt="Real example: FPL ground rod" loading="lazy"></button></li>
-      <li data-i="3"><span class="n">3</span><div><b class="h">FPL ground wire</b><p>The copper wire running from the meter down to that rod. Clamp onto it without cutting or loosening it.</p></div><button class="bd-ph" aria-label="See a real photo"><img src="training-img/bond-3.jpg" alt="Real example: FPL ground wire" loading="lazy"></button></li>
-      <li data-i="4"><span class="n">4</span><div><b class="h">Metal conduit</b><p>The large metal pipe on top of the meter that the power lines come down. Clamp around it.</p></div><button class="bd-ph" aria-label="See a real photo"><img src="training-img/bond-4.jpg" alt="Real example: Metal conduit" loading="lazy"></button></li>
-      <li data-i="5"><span class="n">5</span><div><b class="h">Metal water pipe</b><p>The home's water line, close to where it comes into the house. <span class="k">Metal pipe only, never PVC.</span></p></div><button class="bd-ph" aria-label="See a real photo"><img src="training-img/bond-5.jpg" alt="Real example: Metal water pipe" loading="lazy"></button></li>
-      <li data-i="6"><span class="n">6</span><div><b class="h">Meter box clip</b><p>The small clip with the green screw on the top of the meter box. Last choice, when nothing above is there.</p></div><button class="bd-ph" aria-label="See a real photo"><img src="training-img/bond-6.jpg" alt="Real example: Meter box clip" loading="lazy"></button></li>
+      <li data-i="1"><span class="n">1</span><div><b class="h">Bond block</b><p>The bonding terminal block at the power meter, made for this. Land the wire on a terminal and tighten it.</p></div><button class="bd-ph" aria-label="See a real photo"><img src="training-img/bond-1.jpg?v=d13b8832" alt="Real example: Bond block" loading="lazy"></button></li>
+      <li data-i="2"><span class="n">2</span><div><b class="h">FPL ground rod</b><p>The rod FPL drove into the ground at the meter. Clamp to the rod with an approved ground clamp, above the dirt where you can see it.</p></div><button class="bd-ph" aria-label="See a real photo"><img src="training-img/bond-2.jpg?v=4007b9df" alt="Real example: FPL ground rod" loading="lazy"></button></li>
+      <li data-i="3"><span class="n">3</span><div><b class="h">FPL ground wire</b><p>The copper wire running from the meter down to that rod. Clamp onto it without cutting or loosening it.</p></div><button class="bd-ph" aria-label="See a real photo"><img src="training-img/bond-3.jpg?v=6abdcff8" alt="Real example: FPL ground wire" loading="lazy"></button></li>
+      <li data-i="4"><span class="n">4</span><div><b class="h">Metal conduit</b><p>The large metal pipe on top of the meter that the power lines come down. Clamp around it.</p></div><button class="bd-ph" aria-label="See a real photo"><img src="training-img/bond-4.jpg?v=b0d82244" alt="Real example: Metal conduit" loading="lazy"></button></li>
+      <li data-i="5"><span class="n">5</span><div><b class="h">Metal water pipe</b><p>The home's water line, close to where it comes into the house. <span class="k">Metal pipe only, never PVC.</span></p></div><button class="bd-ph" aria-label="See a real photo"><img src="training-img/bond-5.jpg?v=82ffc7e8" alt="Real example: Metal water pipe" loading="lazy"></button></li>
+      <li data-i="6"><span class="n">6</span><div><b class="h">Meter box clip</b><p>The small clip with the green screw on the top of the meter box. Last choice, when nothing above is there.</p></div><button class="bd-ph" aria-label="See a real photo"><img src="training-img/bond-6.jpg?v=ff31ef6f" alt="Real example: Meter box clip" loading="lazy"></button></li>
     </ol>
   </div>
 
@@ -1742,22 +1742,22 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
     <h3>The photos</h3>
     <p>Tap a photo to see it full size. Use the arrows (or swipe) to go through them.</p>
     <div class="qx-grid" id="qx-grid">
-      <button class="qx-ph" data-k="0" aria-label="Open photo 1"><img src="showcase/6e412ff36d690b5465f4aa0475748d4c.jpg" alt="Good QC example 1" loading="lazy"></button>
-      <button class="qx-ph" data-k="1" aria-label="Open photo 2"><img src="showcase/695c5ebf8377fe59e8abeaa857b0d87e.jpg" alt="Good QC example 2" loading="lazy"></button>
-      <button class="qx-ph" data-k="2" aria-label="Open photo 3"><img src="showcase/96766458208fd21718a5417f93161025.jpg" alt="Good QC example 3" loading="lazy"></button>
-      <button class="qx-ph" data-k="3" aria-label="Open photo 4"><img src="showcase/35ddfeb78284541346a2bfb487ec8d6b.jpg" alt="Good QC example 4" loading="lazy"></button>
-      <button class="qx-ph" data-k="4" aria-label="Open photo 5"><img src="showcase/3e22aadd09d83fe62595a07bf1a27edf.jpg" alt="Good QC example 5" loading="lazy"></button>
-      <button class="qx-ph" data-k="5" aria-label="Open photo 6"><img src="showcase/23929741a878bb2f55f416c6e010368d.jpg" alt="Good QC example 6" loading="lazy"></button>
-      <button class="qx-ph" data-k="6" aria-label="Open photo 7"><img src="showcase/bf1b69a0b08bc2e51bf9c8031d96dbed.jpg" alt="Good QC example 7" loading="lazy"></button>
-      <button class="qx-ph" data-k="7" aria-label="Open photo 8"><img src="showcase/fed239cd6e71044252a7126bb3f3e3e1.jpg" alt="Good QC example 8" loading="lazy"></button>
-      <button class="qx-ph" data-k="8" aria-label="Open photo 9"><img src="showcase/7c28a7c4742dde053f70d81213cbfbf7.jpg" alt="Good QC example 9" loading="lazy"></button>
-      <button class="qx-ph" data-k="9" aria-label="Open photo 10"><img src="showcase/c2a5be4c65a3ca9da6568ff16bd9b5cf.jpg" alt="Good QC example 10" loading="lazy"></button>
-      <button class="qx-ph" data-k="10" aria-label="Open photo 11"><img src="showcase/1a0ba6df8772457c2235dbb6f08fe3e8.jpg" alt="Good QC example 11" loading="lazy"></button>
-      <button class="qx-ph" data-k="11" aria-label="Open photo 12"><img src="showcase/c1cb3d0d5d339addf145d3ffa6d318fe.jpg" alt="Good QC example 12" loading="lazy"></button>
-      <button class="qx-ph" data-k="12" aria-label="Open photo 13"><img src="showcase/2489f5b45597dfef9ba9f28d865be252.jpg" alt="Good QC example 13" loading="lazy"></button>
-      <button class="qx-ph" data-k="13" aria-label="Open photo 14"><img src="showcase/3b0a48d17aaa627c0b6fdbba797a7e13.jpg" alt="Good QC example 14" loading="lazy"></button>
-      <button class="qx-ph" data-k="14" aria-label="Open photo 15"><img src="showcase/6b298af5d4c02dee752fea412b29a35a.jpg" alt="Good QC example 15" loading="lazy"></button>
-      <button class="qx-ph" data-k="15" aria-label="Open photo 16"><img src="showcase/bef525c1ad6104643fc89e995e7ea42f.jpg" alt="Good QC example 16" loading="lazy"></button>
+      <button class="qx-ph" data-k="0" aria-label="Open photo 1"><img src="showcase/6e412ff36d690b5465f4aa0475748d4c.jpg?v=d56f2a6e" alt="Good QC example 1" loading="lazy"></button>
+      <button class="qx-ph" data-k="1" aria-label="Open photo 2"><img src="showcase/695c5ebf8377fe59e8abeaa857b0d87e.jpg?v=7f750515" alt="Good QC example 2" loading="lazy"></button>
+      <button class="qx-ph" data-k="2" aria-label="Open photo 3"><img src="showcase/96766458208fd21718a5417f93161025.jpg?v=ad3ae32b" alt="Good QC example 3" loading="lazy"></button>
+      <button class="qx-ph" data-k="3" aria-label="Open photo 4"><img src="showcase/35ddfeb78284541346a2bfb487ec8d6b.jpg?v=88f7b3d6" alt="Good QC example 4" loading="lazy"></button>
+      <button class="qx-ph" data-k="4" aria-label="Open photo 5"><img src="showcase/3e22aadd09d83fe62595a07bf1a27edf.jpg?v=b097a0bc" alt="Good QC example 5" loading="lazy"></button>
+      <button class="qx-ph" data-k="5" aria-label="Open photo 6"><img src="showcase/23929741a878bb2f55f416c6e010368d.jpg?v=60414b6a" alt="Good QC example 6" loading="lazy"></button>
+      <button class="qx-ph" data-k="6" aria-label="Open photo 7"><img src="showcase/bf1b69a0b08bc2e51bf9c8031d96dbed.jpg?v=ec0c43ce" alt="Good QC example 7" loading="lazy"></button>
+      <button class="qx-ph" data-k="7" aria-label="Open photo 8"><img src="showcase/fed239cd6e71044252a7126bb3f3e3e1.jpg?v=0c3433d6" alt="Good QC example 8" loading="lazy"></button>
+      <button class="qx-ph" data-k="8" aria-label="Open photo 9"><img src="showcase/7c28a7c4742dde053f70d81213cbfbf7.jpg?v=89c1cf2e" alt="Good QC example 9" loading="lazy"></button>
+      <button class="qx-ph" data-k="9" aria-label="Open photo 10"><img src="showcase/c2a5be4c65a3ca9da6568ff16bd9b5cf.jpg?v=68862dce" alt="Good QC example 10" loading="lazy"></button>
+      <button class="qx-ph" data-k="10" aria-label="Open photo 11"><img src="showcase/1a0ba6df8772457c2235dbb6f08fe3e8.jpg?v=ce85af4a" alt="Good QC example 11" loading="lazy"></button>
+      <button class="qx-ph" data-k="11" aria-label="Open photo 12"><img src="showcase/c1cb3d0d5d339addf145d3ffa6d318fe.jpg?v=c98dc281" alt="Good QC example 12" loading="lazy"></button>
+      <button class="qx-ph" data-k="12" aria-label="Open photo 13"><img src="showcase/2489f5b45597dfef9ba9f28d865be252.jpg?v=a15d91d6" alt="Good QC example 13" loading="lazy"></button>
+      <button class="qx-ph" data-k="13" aria-label="Open photo 14"><img src="showcase/3b0a48d17aaa627c0b6fdbba797a7e13.jpg?v=92aa3563" alt="Good QC example 14" loading="lazy"></button>
+      <button class="qx-ph" data-k="14" aria-label="Open photo 15"><img src="showcase/6b298af5d4c02dee752fea412b29a35a.jpg?v=2925d164" alt="Good QC example 15" loading="lazy"></button>
+      <button class="qx-ph" data-k="15" aria-label="Open photo 16"><img src="showcase/bef525c1ad6104643fc89e995e7ea42f.jpg?v=1a01e358" alt="Good QC example 16" loading="lazy"></button>
     </div>
   </div>
   <div class="take">Before you close the box, <span class="k">take the photo a QC would take</span>. If it doesn't look like these, fix it first.</div>
