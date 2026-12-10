@@ -60,7 +60,7 @@ button.on{background:color-mix(in srgb,var(--acc) 16%,var(--panel2));border-colo
 <style id="themes">
 /* per-module hue (decorative only; pass/fail colours unchanged) */
 #m-start{--hue:#37e29a} #m-basics{--hue:#3fb0c0} #m-talk{--hue:#7aa2ff} #m-decibel{--hue:#f0b000} #m-rx-tx{--hue:#ff8a4c}
-#m-quality{--hue:#c58cff} #m-bond{--hue:#e8a33d} #m-tap{--hue:#e07ad0} #m-quiz{--hue:#37e29a} #m-pixel{--hue:#ff6b8b} #m-windows{--hue:#37e29a} #m-scan{--hue:#3fb0c0} #m-impairments{--hue:#ff6b8b} #m-localize{--hue:#f0b000} #m-pht{--hue:#7aa2ff} #m-glossary{--hue:#9fb0c3} #m-upstream{--hue:#ffa94d} #m-maps{--hue:#38bdf8} #m-iscan{--hue:#f87171} #m-calls{--hue:#f472b6} #m-fdx{--hue:#a78bfa} #m-drop{--hue:#4fd1a5} #m-leave{--hue:#37e29a} #m-cheat{--hue:#9fb0c3}
+#m-quality{--hue:#c58cff} #m-bond{--hue:#e8a33d} #m-qcx{--hue:#2fa8d8} #m-tap{--hue:#e07ad0} #m-quiz{--hue:#37e29a} #m-pixel{--hue:#ff6b8b} #m-windows{--hue:#37e29a} #m-scan{--hue:#3fb0c0} #m-impairments{--hue:#ff6b8b} #m-localize{--hue:#f0b000} #m-pht{--hue:#7aa2ff} #m-glossary{--hue:#9fb0c3} #m-upstream{--hue:#ffa94d} #m-maps{--hue:#38bdf8} #m-iscan{--hue:#f87171} #m-calls{--hue:#f472b6} #m-fdx{--hue:#a78bfa} #m-drop{--hue:#4fd1a5} #m-leave{--hue:#37e29a} #m-cheat{--hue:#9fb0c3}
 
 .mprog,.mprog-l{display:none}
 /* ===== A · COLOR-CODED ===== */
@@ -137,7 +137,7 @@ html[data-mode="light"] body{background:var(--bg)}
 html[data-mode="light"] #m-start{--hue:#10a86a} html[data-mode="light"] #m-basics{--hue:#138ea0} html[data-mode="light"] #m-talk{--hue:#3f6be0}
 html[data-mode="light"] #m-decibel{--hue:#d49400} html[data-mode="light"] #m-rx-tx{--hue:#e5672a} html[data-mode="light"] #m-quality{--hue:#9a5ae6} html[data-mode="light"] #m-tap{--hue:#b8449f} html[data-mode="light"] #m-quiz{--hue:#10a86a} html[data-mode="light"] #m-pixel{--hue:#e0446a}
 html[data-mode="light"] #m-windows{--hue:#10a86a} html[data-mode="light"] #m-scan{--hue:#138ea0} html[data-mode="light"] #m-impairments{--hue:#e0446a}
-html[data-mode="light"] #m-localize{--hue:#d49400} html[data-mode="light"] #m-bond{--hue:#c27a10} html[data-mode="light"] #m-pht{--hue:#3f6be0} html[data-mode="light"] #m-glossary{--hue:#6b7a90} html[data-mode="light"] #m-upstream{--hue:#d9731f} html[data-mode="light"] #m-maps{--hue:#0284c7} html[data-mode="light"] #m-iscan{--hue:#dc2626} html[data-mode="light"] #m-calls{--hue:#db2777} html[data-mode="light"] #m-fdx{--hue:#7c3aed} html[data-mode="light"] #m-drop{--hue:#14946a} html[data-mode="light"] #m-leave{--hue:#10a86a} html[data-mode="light"] #m-cheat{--hue:#6b7a90}
+html[data-mode="light"] #m-localize{--hue:#d49400} html[data-mode="light"] #m-bond{--hue:#c27a10} html[data-mode="light"] #m-qcx{--hue:#1b7fae} html[data-mode="light"] #m-pht{--hue:#3f6be0} html[data-mode="light"] #m-glossary{--hue:#6b7a90} html[data-mode="light"] #m-upstream{--hue:#d9731f} html[data-mode="light"] #m-maps{--hue:#0284c7} html[data-mode="light"] #m-iscan{--hue:#dc2626} html[data-mode="light"] #m-calls{--hue:#db2777} html[data-mode="light"] #m-fdx{--hue:#7c3aed} html[data-mode="light"] #m-drop{--hue:#14946a} html[data-mode="light"] #m-leave{--hue:#10a86a} html[data-mode="light"] #m-cheat{--hue:#6b7a90}
 html[data-mode="light"] .card{box-shadow:0 1px 2px rgba(20,30,50,.06),0 6px 18px rgba(20,30,50,.06)}
 html[data-mode="light"] .mhead{box-shadow:0 8px 24px rgba(20,30,50,.08)}
 html[data-mode="light"] .mhead::after{opacity:.2}
@@ -1709,6 +1709,74 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
   </script>
 </section>
 
+<!-- ===================== GOOD QC EXAMPLES ===================== -->
+<section class="mod" id="m-qcx" data-title="Ejemplos de buenos QC">
+  <style>
+    .qx-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
+    .qx-ph{padding:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;cursor:zoom-in;background:var(--panel2);aspect-ratio:3/4}
+    .qx-ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .2s} .qx-ph:hover img{transform:scale(1.04)}
+    @media(max-width:800px){.qx-grid{grid-template-columns:repeat(3,1fr)}} @media(max-width:600px){.qx-grid{grid-template-columns:repeat(2,1fr)}}
+    .qx-look{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;margin-top:10px}
+    .qx-look div{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--panel2);font-size:14px} .qx-look b{display:block;font-size:15px;margin-bottom:2px}
+    .qx-zoom{position:fixed;inset:0;background:rgba(0,0,0,.88);display:none;place-items:center;z-index:10000;padding:16px} .qx-zoom.on{display:grid}
+    .qx-zoom img{max-width:94vw;max-height:84vh;border-radius:14px;cursor:zoom-out}
+    .qx-zoom .bar{display:flex;gap:14px;align-items:center;justify-content:center;margin-top:10px;color:#fff;font-weight:700}
+    .qx-zoom button{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:999px;font-size:20px;width:46px;height:46px;cursor:pointer}
+  </style>
+  <div class="mhead"><span class="tag">Así se ve bien</span><h2>📸 Ejemplos de buenos QC</h2>
+  <p>Trabajos reales de nuestros técnicos que <span class="k">pasan el QC y muestran el estándar</span>. Haz esto en cada trabajo y el QC se cuida solo.</p></div>
+
+  <div class="card" style="grid-column:1/-1">
+    <h3>En qué fijarte</h3>
+    <div class="qx-look">
+      <div><b>Ground block en la caja</b>Montado dentro de la caja, no colgando suelto en la pared.</div>
+      <div><b>Con bonding y etiqueta</b>Cable verde de bonding, corto y derecho, a la tierra de la casa (mira ⚡ Bonding).</div>
+      <div><b>Lazo de servicio ordenado</b>El coax acomodado en un lazo limpio dentro de la caja, sin dobleces ni curvas cerradas.</div>
+      <div><b>Cable asegurado</b>El drop y las líneas de adentro con grapas en la pared, derechas y a nivel.</div>
+      <div><b>Protegido hasta el piso</b>El cable baja por conduit o un riser, no suelto por la pared.</div>
+      <div><b>Conectores y puertos</b>Cada conector apretado y sellado, cada puerto sin usar terminado.</div>
+    </div>
+  </div>
+
+  <div class="card" style="grid-column:1/-1">
+    <h3>Las fotos</h3>
+    <p>Toca una foto para verla en grande. Usa las flechas (o desliza) para pasar de una a otra.</p>
+    <div class="qx-grid" id="qx-grid">
+      <button class="qx-ph" data-k="0" aria-label="Abrir foto 1"><img src="showcase/6e412ff36d690b5465f4aa0475748d4c.jpg" alt="Ejemplo de buen QC 1" loading="lazy"></button>
+      <button class="qx-ph" data-k="1" aria-label="Abrir foto 2"><img src="showcase/695c5ebf8377fe59e8abeaa857b0d87e.jpg" alt="Ejemplo de buen QC 2" loading="lazy"></button>
+      <button class="qx-ph" data-k="2" aria-label="Abrir foto 3"><img src="showcase/96766458208fd21718a5417f93161025.jpg" alt="Ejemplo de buen QC 3" loading="lazy"></button>
+      <button class="qx-ph" data-k="3" aria-label="Abrir foto 4"><img src="showcase/35ddfeb78284541346a2bfb487ec8d6b.jpg" alt="Ejemplo de buen QC 4" loading="lazy"></button>
+      <button class="qx-ph" data-k="4" aria-label="Abrir foto 5"><img src="showcase/3e22aadd09d83fe62595a07bf1a27edf.jpg" alt="Ejemplo de buen QC 5" loading="lazy"></button>
+      <button class="qx-ph" data-k="5" aria-label="Abrir foto 6"><img src="showcase/23929741a878bb2f55f416c6e010368d.jpg" alt="Ejemplo de buen QC 6" loading="lazy"></button>
+      <button class="qx-ph" data-k="6" aria-label="Abrir foto 7"><img src="showcase/bf1b69a0b08bc2e51bf9c8031d96dbed.jpg" alt="Ejemplo de buen QC 7" loading="lazy"></button>
+      <button class="qx-ph" data-k="7" aria-label="Abrir foto 8"><img src="showcase/fed239cd6e71044252a7126bb3f3e3e1.jpg" alt="Ejemplo de buen QC 8" loading="lazy"></button>
+      <button class="qx-ph" data-k="8" aria-label="Abrir foto 9"><img src="showcase/7c28a7c4742dde053f70d81213cbfbf7.jpg" alt="Ejemplo de buen QC 9" loading="lazy"></button>
+      <button class="qx-ph" data-k="9" aria-label="Abrir foto 10"><img src="showcase/c2a5be4c65a3ca9da6568ff16bd9b5cf.jpg" alt="Ejemplo de buen QC 10" loading="lazy"></button>
+      <button class="qx-ph" data-k="10" aria-label="Abrir foto 11"><img src="showcase/1a0ba6df8772457c2235dbb6f08fe3e8.jpg" alt="Ejemplo de buen QC 11" loading="lazy"></button>
+      <button class="qx-ph" data-k="11" aria-label="Abrir foto 12"><img src="showcase/c1cb3d0d5d339addf145d3ffa6d318fe.jpg" alt="Ejemplo de buen QC 12" loading="lazy"></button>
+      <button class="qx-ph" data-k="12" aria-label="Abrir foto 13"><img src="showcase/2489f5b45597dfef9ba9f28d865be252.jpg" alt="Ejemplo de buen QC 13" loading="lazy"></button>
+      <button class="qx-ph" data-k="13" aria-label="Abrir foto 14"><img src="showcase/3b0a48d17aaa627c0b6fdbba797a7e13.jpg" alt="Ejemplo de buen QC 14" loading="lazy"></button>
+      <button class="qx-ph" data-k="14" aria-label="Abrir foto 15"><img src="showcase/6b298af5d4c02dee752fea412b29a35a.jpg" alt="Ejemplo de buen QC 15" loading="lazy"></button>
+      <button class="qx-ph" data-k="15" aria-label="Abrir foto 16"><img src="showcase/bef525c1ad6104643fc89e995e7ea42f.jpg" alt="Ejemplo de buen QC 16" loading="lazy"></button>
+    </div>
+  </div>
+  <div class="take">Antes de cerrar la caja, <span class="k">toma la foto que tomaría un QC</span>. Si no se ve como estas, arréglalo primero.</div>
+  <div class="qx-zoom" id="qx-zoom"><div><img alt=""><div class="bar"><button class="pv" aria-label="Foto anterior">‹</button><span class="ct"></span><button class="nx" aria-label="Foto siguiente">›</button></div></div></div>
+  <script>
+  (function(){
+    var bs=[].slice.call(document.querySelectorAll('#qx-grid .qx-ph')), z=document.getElementById('qx-zoom'), im=z.querySelector('img'), ct=z.querySelector('.ct'), k=0;
+    function show(i){ k=(i+bs.length)%bs.length; var src=bs[k].querySelector('img'); im.src=src.src; im.alt=src.alt; ct.textContent=(k+1)+' / '+bs.length; z.classList.add('on'); }
+    bs.forEach(function(b,i){ b.addEventListener('click',function(){ show(i); }); });
+    z.querySelector('.pv').addEventListener('click',function(e){ e.stopPropagation(); show(k-1); });
+    z.querySelector('.nx').addEventListener('click',function(e){ e.stopPropagation(); show(k+1); });
+    z.addEventListener('click',function(e){ if(e.target===z||e.target===im) z.classList.remove('on'); });
+    document.addEventListener('keydown',function(e){ if(!z.classList.contains('on')) return; if(e.key==='Escape') z.classList.remove('on'); else if(e.key==='ArrowLeft') show(k-1); else if(e.key==='ArrowRight') show(k+1); });
+    var x0=null; z.addEventListener('touchstart',function(e){ x0=e.touches[0].clientX; },{passive:true});
+    z.addEventListener('touchend',function(e){ if(x0===null) return; var dx=e.changedTouches[0].clientX-x0; if(Math.abs(dx)>40) show(dx<0?k+1:k-1); x0=null; });
+  })();
+  </script>
+</section>
+
 <!-- ===================== BEFORE YOU LEAVE ===================== -->
 <section class="mod" id="m-leave" data-title="Antes de irte">
   <style>
@@ -3100,7 +3168,7 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
     ];
     G.sort(function(x,y){ return x.t.toLowerCase()<y.t.toLowerCase()?-1:1; });
     var secs=[].slice.call(document.querySelectorAll('section.mod')), modName={};
-    var gn=0; secs.forEach(function(s){ var id=s.id.slice(2), num=(['start','basics','talk','calls','maps','iscan','bond','leave','quiz','cheat','glossary'].indexOf(id)<0)?++gn:0; modName[id]=(num?'Módulo '+num+': ':'')+s.getAttribute('data-title'); });
+    var gn=0; secs.forEach(function(s){ var id=s.id.slice(2), num=(['start','basics','talk','calls','maps','iscan','bond','qcx','leave','quiz','cheat','glossary'].indexOf(id)<0)?++gn:0; modName[id]=(num?'Módulo '+num+': ':'')+s.getAttribute('data-title'); });
     var cat='all', q='', quiz=false, list=$('g-list'), cats=$('g-cats'), order=G.slice();
     function esc(s){ return String(s).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
     function hl(s){ s=esc(s); if(!q) return s; var re=new RegExp('('+esc(q).replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','ig'); return s.replace(re,'<mark>$1</mark>'); }
@@ -3166,12 +3234,13 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
     maps:'Configura el Comcast BP VPN en tu teléfono y abre el mapa de planta en XM.',
     iscan:'Hazlo en cada trabajo: el medidor en el drop (puerto 1), no en el tap. Plana en −50 está bien, −30 falla.',
     bond:'Une el drop a la tierra que ya tiene la casa: seis lugares, del mejor al último.',
+    qcx:'Trabajos reales de nuestros técnicos que pasan el QC. Hazlo igual en cada trabajo.',
     leave:'La lista de dos minutos para marcar antes de cerrar cada trabajo.',
     cheat:'Cada límite y número en una sola página para imprimir.',
     quiz:'40 preguntas y escenarios de campo de todos los módulos, con tu puntuación.',
     glossary:'Definiciones sencillas de más de 60 palabras: búscalas o ponte a prueba.'};
-  var ICON={basics:'🧭 ',talk:'🔁 ',calls:'📞 ',maps:'🗺️ ',iscan:'📡 ',bond:'⚡ ',leave:'✅ ',quiz:'🏁 ',cheat:'📋 ',glossary:'📖 '}, KICK={basics:'ANTES DE EMPEZAR',talk:'ANTES DE EMPEZAR · PARTE 2',calls:'JUNTÁNDOLO TODO',maps:'HERRAMIENTAS DE CAMPO',iscan:'CADA TRABAJO',bond:'CADA TRABAJO',leave:'CADA TRABAJO',quiz:'PONTE A PRUEBA',cheat:'REFERENCE',glossary:'REFERENCE'}, cnt=0;
-  MODS.forEach(function(m){ m.num = (['start','basics','talk','calls','maps','iscan','bond','leave','quiz','cheat','glossary'].indexOf(m.id)<0) ? ++cnt : 0; });
+  var ICON={basics:'🧭 ',talk:'🔁 ',calls:'📞 ',maps:'🗺️ ',iscan:'📡 ',bond:'⚡ ',qcx:'📸 ',leave:'✅ ',quiz:'🏁 ',cheat:'📋 ',glossary:'📖 '}, KICK={basics:'ANTES DE EMPEZAR',talk:'ANTES DE EMPEZAR · PARTE 2',calls:'JUNTÁNDOLO TODO',maps:'HERRAMIENTAS DE CAMPO',iscan:'CADA TRABAJO',bond:'CADA TRABAJO',qcx:'ASÍ SE VE BIEN',leave:'CADA TRABAJO',quiz:'PONTE A PRUEBA',cheat:'REFERENCE',glossary:'REFERENCE'}, cnt=0;
+  MODS.forEach(function(m){ m.num = (['start','basics','talk','calls','maps','iscan','bond','qcx','leave','quiz','cheat','glossary'].indexOf(m.id)<0) ? ++cnt : 0; });
   function num(m){ return m.num; }
   function label(i){ var m=MODS[i]; return (m.num?m.num+'. ':'')+(ICON[m.id]||'')+m.title; }
   MODS.forEach(function(m,i){
