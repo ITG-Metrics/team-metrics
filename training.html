@@ -1012,7 +1012,7 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
     <div class="gval" id="w-rx-v"></div>
     <div id="w-rx-m"></div>
     <div class="ctl" style="margin-top:12px"><input type="range" id="w-rx" min="-16" max="16" step="0.1" value="0" aria-label="RX level"></div>
-    <svg class="wviz" id="w-rx-g" viewBox="0 0 600 170" role="img" aria-label="Every SC-QAM channel is checked on its own. The green band is the pass window."></svg><p class="wcap">Every SC-QAM channel is checked on its own. The green band is the pass window.</p>
+    <svg class="wviz" id="w-rx-g" viewBox="0 0 600 170" role="img" aria-label="The whole SC-QAM block, 108 to 633 MHz. Every channel is checked on its own; the green band is the pass window."></svg><p class="wcap">That's the whole SC-QAM block, 108–633 MHz. Every one of those channels is checked on its own, and one channel outside the green band fails the PHT.</p>
     <div class="cons" id="w-rx-c"></div>
   </div>
   <div class="card">
@@ -2642,9 +2642,12 @@ function grpLabel(g){ return (g.n>=1&&g.n<=5?g.n+' · ':'')+g.name; }
     function chan(g,f0,f1,lv,floor,xa,xb,ya,yb,col){ var a=sx(f0,xa,xb),b=sx(f1,xa,xb),w=b-a,yt=sy(Math.min(lv,yb),ya,yb),yf=sy(Math.max(floor,ya),ya,yb);
       g.appendChild(el('path',{d:'M'+a+' '+yf+' L'+(a+w*.12)+' '+yt+' L'+(b-w*.12)+' '+yt+' L'+b+' '+yf+' Z',fill:col,opacity:.85})); }
     var JIT=[0.4,-0.6,0.2,-0.3,0.7,-0.2,0.1,-0.5,0.3,-0.1,0.5,-0.4];
-    function rxV(v){ var g=vz('w-rx-g'),ya=-20,yb=20,xa=400,xb=448;
-      band(g,-12,12,ya,yb,'var(--acc)',.13); axes(g,ya,yb,[-20,-12,0,12,20],xa,xb,NARROW?[405,423,441]:[405,417,429,441],'dBmV');
-      for(var i=0;i<7;i++){ var lv=v+JIT[i]; chan(g,402+i*6+.3,408+i*6-.3,lv,ya,xa,xb,ya,yb,stc(Math.round(lv*10)/10,function(x){return Math.abs(x)<=9;},function(x){return Math.abs(x)<=12;})); }
+    function rxV(v){ var g=vz('w-rx-g'),ya=-20,yb=20,xa=100,xb=645;
+      band(g,-12,12,ya,yb,'var(--acc)',.13); axes(g,ya,yb,[-20,-12,0,12,20],xa,xb,NARROW?[108,300,633]:[108,200,300,400,500,633],'dBmV');
+      for(var i=0;i<88;i++){ var f=108+i*6, lv=v+JIT[i%12]*0.8+Math.sin(i*0.37)*0.6; chan(g,f+.4,f+5.6,lv,ya,xa,xb,ya,yb,stc(Math.round(lv*10)/10,function(x){return Math.abs(x)<=9;},function(x){return Math.abs(x)<=12;})); }
+      var x1=sx(108,xa,xb), x2=sx(636,xa,xb), yb2=T-6;
+      g.appendChild(el('path',{d:'M'+x1+' '+(yb2+5)+' V'+yb2+' H'+x2+' V'+(yb2+5),fill:'none',stroke:'var(--dot)','stroke-width':1.4}));
+      tag(g,(x1+x2)/2,yb2-3,(NARROW?'SC-QAM block · 108–633 MHz':'SC-QAM block · 108–633 MHz · ~88 channels, 6 MHz each'),'middle','var(--dot)');
       hline(g,12,ya,yb,'var(--bad)','5 4','+12 fail'); hline(g,-12,ya,yb,'var(--bad)','5 4','−12 fail'); }
     function txV(v){ var g=vz('w-tx-g'),ya=20,yb=60,xa=10,xb=42;
       band(g,33,53,ya,yb,'var(--acc)',.13); axes(g,ya,yb,[20,33,43,53,60],xa,xb,[16.4,22.8,29.2,35.6],'dBmV');
