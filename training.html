@@ -60,7 +60,7 @@ button.on{background:color-mix(in srgb,var(--acc) 16%,var(--panel2));border-colo
 <style id="themes">
 /* per-module hue (decorative only; pass/fail colours unchanged) */
 #m-start{--hue:#37e29a} #m-basics{--hue:#3fb0c0} #m-talk{--hue:#7aa2ff} #m-decibel{--hue:#f0b000} #m-rx-tx{--hue:#ff8a4c}
-#m-quality{--hue:#c58cff} #m-tap{--hue:#e07ad0} #m-quiz{--hue:#37e29a} #m-pixel{--hue:#ff6b8b} #m-windows{--hue:#37e29a} #m-scan{--hue:#3fb0c0} #m-impairments{--hue:#ff6b8b} #m-localize{--hue:#f0b000} #m-pht{--hue:#7aa2ff} #m-glossary{--hue:#9fb0c3} #m-upstream{--hue:#ffa94d} #m-maps{--hue:#38bdf8} #m-calls{--hue:#f472b6} #m-fdx{--hue:#a78bfa} #m-drop{--hue:#4fd1a5} #m-leave{--hue:#37e29a} #m-cheat{--hue:#9fb0c3}
+#m-quality{--hue:#c58cff} #m-tap{--hue:#e07ad0} #m-quiz{--hue:#37e29a} #m-pixel{--hue:#ff6b8b} #m-windows{--hue:#37e29a} #m-scan{--hue:#3fb0c0} #m-impairments{--hue:#ff6b8b} #m-localize{--hue:#f0b000} #m-pht{--hue:#7aa2ff} #m-glossary{--hue:#9fb0c3} #m-upstream{--hue:#ffa94d} #m-maps{--hue:#38bdf8} #m-iscan{--hue:#f87171} #m-calls{--hue:#f472b6} #m-fdx{--hue:#a78bfa} #m-drop{--hue:#4fd1a5} #m-leave{--hue:#37e29a} #m-cheat{--hue:#9fb0c3}
 
 .mprog,.mprog-l{display:none}
 /* ===== A · COLOR-CODED ===== */
@@ -137,7 +137,7 @@ html[data-mode="light"] body{background:var(--bg)}
 html[data-mode="light"] #m-start{--hue:#10a86a} html[data-mode="light"] #m-basics{--hue:#138ea0} html[data-mode="light"] #m-talk{--hue:#3f6be0}
 html[data-mode="light"] #m-decibel{--hue:#d49400} html[data-mode="light"] #m-rx-tx{--hue:#e5672a} html[data-mode="light"] #m-quality{--hue:#9a5ae6} html[data-mode="light"] #m-tap{--hue:#b8449f} html[data-mode="light"] #m-quiz{--hue:#10a86a} html[data-mode="light"] #m-pixel{--hue:#e0446a}
 html[data-mode="light"] #m-windows{--hue:#10a86a} html[data-mode="light"] #m-scan{--hue:#138ea0} html[data-mode="light"] #m-impairments{--hue:#e0446a}
-html[data-mode="light"] #m-localize{--hue:#d49400} html[data-mode="light"] #m-pht{--hue:#3f6be0} html[data-mode="light"] #m-glossary{--hue:#6b7a90} html[data-mode="light"] #m-upstream{--hue:#d9731f} html[data-mode="light"] #m-maps{--hue:#0284c7} html[data-mode="light"] #m-calls{--hue:#db2777} html[data-mode="light"] #m-fdx{--hue:#7c3aed} html[data-mode="light"] #m-drop{--hue:#14946a} html[data-mode="light"] #m-leave{--hue:#10a86a} html[data-mode="light"] #m-cheat{--hue:#6b7a90}
+html[data-mode="light"] #m-localize{--hue:#d49400} html[data-mode="light"] #m-pht{--hue:#3f6be0} html[data-mode="light"] #m-glossary{--hue:#6b7a90} html[data-mode="light"] #m-upstream{--hue:#d9731f} html[data-mode="light"] #m-maps{--hue:#0284c7} html[data-mode="light"] #m-iscan{--hue:#dc2626} html[data-mode="light"] #m-calls{--hue:#db2777} html[data-mode="light"] #m-fdx{--hue:#7c3aed} html[data-mode="light"] #m-drop{--hue:#14946a} html[data-mode="light"] #m-leave{--hue:#10a86a} html[data-mode="light"] #m-cheat{--hue:#6b7a90}
 html[data-mode="light"] .card{box-shadow:0 1px 2px rgba(20,30,50,.06),0 6px 18px rgba(20,30,50,.06)}
 html[data-mode="light"] .mhead{box-shadow:0 8px 24px rgba(20,30,50,.08)}
 html[data-mode="light"] .mhead::after{opacity:.2}
@@ -1538,6 +1538,66 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
   <div class="vp-zoom" id="vp-zoom"><img alt=""></div>
 </section>
 
+<!-- ===================== INGRESS SCAN ===================== -->
+<section class="mod" id="m-iscan" data-title="Ingress scan (every job)">
+  <style>
+    .is-warn{border:2px solid var(--bad);border-radius:12px;padding:12px 14px;background:color-mix(in srgb,var(--bad) 9%,var(--panel2));margin-top:12px}
+    .is-warn b.h{display:block;font-size:16px;color:var(--bad);margin-bottom:4px}
+    #is-hook,#is-graph{display:block;width:100%;height:auto}
+    #is-hook{max-width:720px;margin-top:10px} #is-hook text{font:12px -apple-system,Segoe UI,Roboto,sans-serif;fill:var(--mut)} #is-hook .lb{fill:var(--ink);font-weight:700}
+    .is-meter{max-width:420px;background:#22262d;border-radius:12px;border:1px solid #3a3f48;overflow:hidden}
+    .is-meter .hd{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;color:#e8ebf0;font-weight:700;font-size:14px;border-bottom:1px solid #3a3f48}
+    #is-graph text{font:11px -apple-system,Segoe UI,Roboto,sans-serif;fill:#c9ced6}
+    .is-rd{display:flex;justify-content:flex-end;gap:0;padding:6px 10px 10px} .is-rd span{background:#111;color:#fff;font-size:12.5px;font-weight:700;padding:3px 8px;border:1px solid #555}
+    .is-rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin-top:10px}
+    .is-rules div{border-radius:10px;padding:10px 12px;border:1px solid var(--line);background:var(--panel2);font-size:14px} .is-rules div b{display:block;font-size:16px}
+  </style>
+  <div class="mhead"><span class="tag">Every job</span><h2>📡 Ingress scan</h2>
+  <p>Run it on <span class="k">every job</span>. It's the step techs skip most, because nothing looks wrong yet. That's the point: it's an <span class="k">early warning</span> for damaged cable or a bad fitting you missed, before it turns into pixelation, dropped internet and a repeat.</p></div>
+
+  <div class="card">
+    <h3>How to run it</h3>
+    <div class="vp-step"><img src="training-img/ingress-1-xm-tile.jpg" alt="XM app main screen with the Ingress tile highlighted" loading="lazy">
+      <div><h3><span class="n">1</span>Open Ingress</h3><p>In the XM app, tap the <b>Ingress</b> tile (the antenna icon under DOCSIS).</p>
+        <h3 style="margin-top:14px"><span class="n">2</span>Use port 1</h3><p>Run it from <b>port 1</b> on the XM2, the same port you checked the tap signal on.</p>
+        <h3 style="margin-top:14px"><span class="n">3</span>At the tap, connect to the <u>drop</u></h3><p>Connect the meter to the <b>drop going to the house</b>, not to the tap port. Now the scan is testing the drop and <b>every cable and fitting inside the house</b>.</p></div></div>
+    <div class="is-warn"><b class="h">⚠ Most common mistake</b>Connecting the meter to the tap port and running the ingress scan there. That tests the plant, not the drop and house wiring you're responsible for. <b>Meter on the drop, not the tap.</b></div>
+    <svg id="is-hook" viewBox="0 0 700 170" role="img" aria-label="Meter connected to the drop at the tap, not to the tap port"></svg>
+  </div>
+
+  <div class="card">
+    <h3>Reading the graph</h3>
+    <p>The meter shows an <b>Ingress Graph</b>: noise level (dBmV) across the upstream band, with an <b>AVG</b> and a <b>MAX</b> trace, and a <b>Max</b> reading in the bottom-right corner. Pick a scenario:</p>
+    <div class="seg" id="is-sc"></div>
+    <div style="display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start;margin-top:10px">
+      <div class="is-meter"><div class="hd"><span>Ingress Graph</span><span style="color:#9aa3af">⌄</span></div><svg id="is-graph" viewBox="0 0 380 470" role="img" aria-label="Example ingress graph"></svg><div class="is-rd"><span id="is-samp">Samples: 0</span><span id="is-max">Max: –</span></div></div>
+      <div style="flex:1 1 260px"><p id="is-verdict" style="margin:0"></p><div id="is-txt" style="margin-top:8px"></div></div>
+    </div>
+    <div class="is-rules">
+      <div style="border-color:color-mix(in srgb,var(--acc) 50%,var(--line))"><b style="color:var(--acc)">Flat at the floor</b>Around −50, no spikes. Good.</div>
+      <div style="border-color:color-mix(in srgb,var(--warn) 55%,var(--line))"><b style="color:var(--warn)">Spikes past −40</b>Something's going on in that cable. Find it.</div>
+      <div style="border-color:color-mix(in srgb,var(--bad) 55%,var(--line))"><b style="color:var(--bad)">−30 or higher</b>Fails Comcast PHT standard. Must replace.</div>
+    </div>
+    <p style="font-size:12px;margin:8px 0 0">Graphs are redrawn examples in the style of the meter screen, not real scans.</p>
+  </div>
+
+  <div class="card">
+    <h3>Found something? Inside or the drop?</h3>
+    <div class="dr-steps">
+      <div>Go to the <b>ground block</b> and disconnect the house side.</div>
+      <div><b>Terminate</b> the ground block port.</div>
+      <div>Back at the tap, <b>run the ingress scan again</b> on the drop.</div>
+    </div>
+    <div class="two" style="margin-top:10px">
+      <div class="box"><p><b style="color:var(--acc)">Clean now?</b> The noise was coming from <b>inside the house</b>. Work through the in-home fittings, splitters, open ports and cable.</p></div>
+      <div class="box"><p><b style="color:var(--bad)">Still dirty?</b> It's <b>the drop itself</b>: fittings at either end, damaged or old cable. Replace what's bad.</p></div>
+    </div>
+  </div>
+  <div class="take">Port 1, <span class="k">meter on the drop, not the tap</span>. Flat at the floor is good, past −40 means look closer, −30 or higher fails.</div>
+  <button class="scriptbtn" data-script="s-iscan" style="margin-top:14px">🎙 Voiceover script</button>
+  <div class="script" id="s-iscan"><span class="lbl">Ingress scan · ~1:00</span><p>Run an ingress scan on every job. It's the step techs skip the most, because nothing looks wrong yet — and that's exactly why it matters. It catches damaged cable or a bad fitting before it turns into a repeat. Open the XM app and tap Ingress. Use port 1, the same port you checked the tap on. Now the big one: at the tap, connect the meter to the drop going to the house — not to the tap port. That way you're testing the drop and every cable inside the house. On the graph, you want it flat, down at the floor around minus 50. Spikes past minus 40 mean something's going on in that cable. Minus 30 or higher fails, and it has to be replaced. Found something? Disconnect the house side at the ground block, terminate it, and scan again. Clean now? It's inside the house. Still dirty? It's the drop.</p></div>
+</section>
+
 <!-- ===================== BEFORE YOU LEAVE ===================== -->
 <section class="mod" id="m-leave" data-title="Before you leave">
   <style>
@@ -1601,7 +1661,8 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
       <tr><td>SC-QAM SNR</td><td>under 33 dB</td></tr>
       <tr><td>OFDM slice</td><td>below −15 dBmV</td></tr>
       <tr><td>OFDM mean MER</td><td>under 33 dB</td></tr>
-      <tr><td>TX</td><td>under 33 or 53 and up</td></tr></table></div>
+      <tr><td>TX</td><td>under 33 or 53 and up</td></tr>
+      <tr><td>Ingress scan</td><td>−30 or higher fails; past −40 look closer (meter on the drop, port 1)</td></tr></table></div>
     <div class="cs-box"><h3>Bands (mid-split)</h3><table>
       <tr><td>Upstream</td><td>SC-QAM 16.4 · 22.8 · 29.2 · 35.6 MHz + OFDMA to ~85 MHz</td></tr>
       <tr><td>Downstream</td><td>starts at 108 MHz</td></tr>
@@ -2660,6 +2721,8 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
       ['fdx','FDX nodes','On an FDX node’s PHT, the D4.0 OFDMA Upstream table shows ICFR 4.2 on the 301–396 block. What does it mean?',['Fails: ICFR must be under 3 dB; look for a reflection in the path','Passes: ICFR only matters on SC-QAM','The node is not FDX'],0,'ICFR over 3 dB means something is reflecting: a bad fitting, an open port, a damaged cable or a bad splitter.'],
       ['fdx','FDX nodes','How can you confirm a customer is on an FDX node?',['Node State reads FDX in the account’s Plant Information','The TX is over 50','The modem has a white light'],0,'Plant Information shows Node State FDX on FDX-enabled nodes. The PHT will also show a D4.0 OFDMA Upstream table.'],
       ['fdx','FDX nodes','On an FDX spectrum scan, the band from about 111 to 396 MHz reads much lower than the downstream above it. What is it?',['Normal: that’s the shared FDX band','A suck-out','Roll-off'],0,'The shared FDX band looks different on the spectrum view. Judge it by MER and the PHT, not by its level next to the downstream.'],
+      ['iscan','Ingress scan','A tech connects the meter to the tap port and runs the ingress scan. What’s wrong?',['It should be on the drop going to the house, so it tests the drop and house wiring','Nothing, that’s the right way','It should be run at the modem'],0,'On the tap port you’re testing the plant. On the drop, you test everything you’re responsible for.'],
+      ['iscan','Ingress scan','The ingress scan fails. You disconnect the house side at the ground block, terminate it, and scan again from the tap: now it’s clean. Where’s the problem?',['Inside the house','The drop','The plant'],0,'Taking the house off cleaned it up, so the noise was coming from inside.'],
       ['tap','Scenario','You’re on a 14 tap. Your port reads 10 dB below the ports of the taps on both sides of it. The other ports on your tap read the same low level.',['The tap itself: document it and RTM for a tap replacement','Your drop','Your modem'],0,'The taps before and after yours read normal, so the hardline is healthy. But every port on this tap is low, so the problem is the tap itself.']
     ];
     var SCN={tilt:SIG.tilt,fault:SIG.fault,suck:SIG.suck,ingress:SIG.ingress,ripple:SIG.ripple};
@@ -2919,11 +2982,12 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
       {t:"Ranging Status",a:"ranging",c:"modem",m:"fdx",d:"Whether the modem has finished lining up its timing and power with the CMTS on that upstream block. 4.0 means done; anything else, it isn't using that block.",tip:""},
       {t:"F5 Access",a:"VPN app, Comcast BP VPN",c:"field",m:"maps",d:"The VPN app you use to connect your phone to the Comcast BP VPN. The plant map in XM only loads while it says Connected.",tip:"Server: https://vendor.vpn.comcast.net, with Web Logon on."},
       {t:"Design Map",a:"plant map, design maps",c:"field",m:"maps",d:"The plant map in the XM app: hardline, amps, taps and tap values on top of the street map.",tip:"Connect F5 first, then XM → Design Map."},
+      {t:"Ingress scan",a:"ingress graph",c:"field",m:"iscan",d:"The XM2 test that looks for outside noise getting into the drop and house wiring across the upstream band. Run on every job from port 1, connected to the drop.",tip:"Flat near −50 = good. Past −40 = look closer. −30 or higher = fails, must replace."},
       {t:"RTM",a:"maintenance referral",c:"field",m:"localize",d:"Sends a problem to the maintenance (plant) team instead of fixing it on the drop.",tip:"Open one with proof: the fault shows up right at the tap port, even with new fittings and a known-good jumper."}
     ];
     G.sort(function(x,y){ return x.t.toLowerCase()<y.t.toLowerCase()?-1:1; });
     var secs=[].slice.call(document.querySelectorAll('section.mod')), modName={};
-    var gn=0; secs.forEach(function(s){ var id=s.id.slice(2), num=(['start','basics','talk','calls','maps','leave','quiz','cheat','glossary'].indexOf(id)<0)?++gn:0; modName[id]=(num?'Module '+num+': ':'')+s.getAttribute('data-title'); });
+    var gn=0; secs.forEach(function(s){ var id=s.id.slice(2), num=(['start','basics','talk','calls','maps','iscan','leave','quiz','cheat','glossary'].indexOf(id)<0)?++gn:0; modName[id]=(num?'Module '+num+': ':'')+s.getAttribute('data-title'); });
     var cat='all', q='', quiz=false, list=$('g-list'), cats=$('g-cats'), order=G.slice();
     function esc(s){ return String(s).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
     function hl(s){ s=esc(s); if(!q) return s; var re=new RegExp('('+esc(q).replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','ig'); return s.replace(re,'<mark>$1</mark>'); }
@@ -2987,12 +3051,13 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
     fdx:'DOCSIS 4.0: shared up/down band, the XB10, and the D4.0 OFDMA upstream table.',
     calls:'The calls you\'ll see most, with what to check first, the usual cause, the fix, and when to RTM.',
     maps:'Set up the Comcast BP VPN on your phone and open the plant map in XM.',
+    iscan:'Run it on every job: meter on the drop (port 1), not the tap. Flat at −50 is good, −30 fails.',
     leave:'The two-minute checklist to tick off before you close every job.',
     cheat:'Every limit and number on one printable page.',
-    quiz:'38 questions and field scenarios from every module, with your score.',
+    quiz:'40 questions and field scenarios from every module, with your score.',
     glossary:'Plain-English definitions for 60+ terms — search it or quiz yourself.'};
-  var ICON={basics:'🧭 ',talk:'🔁 ',calls:'📞 ',maps:'🗺️ ',leave:'✅ ',quiz:'🏁 ',cheat:'📋 ',glossary:'📖 '}, KICK={basics:'BEFORE YOU START',talk:'BEFORE YOU START · PART 2',calls:'PUTTING IT TOGETHER',maps:'FIELD TOOLS',leave:'EVERY JOB',quiz:'CHECK YOURSELF',cheat:'REFERENCE',glossary:'REFERENCE'}, cnt=0;
-  MODS.forEach(function(m){ m.num = (['start','basics','talk','calls','maps','leave','quiz','cheat','glossary'].indexOf(m.id)<0) ? ++cnt : 0; });
+  var ICON={basics:'🧭 ',talk:'🔁 ',calls:'📞 ',maps:'🗺️ ',iscan:'📡 ',leave:'✅ ',quiz:'🏁 ',cheat:'📋 ',glossary:'📖 '}, KICK={basics:'BEFORE YOU START',talk:'BEFORE YOU START · PART 2',calls:'PUTTING IT TOGETHER',maps:'FIELD TOOLS',iscan:'EVERY JOB',leave:'EVERY JOB',quiz:'CHECK YOURSELF',cheat:'REFERENCE',glossary:'REFERENCE'}, cnt=0;
+  MODS.forEach(function(m){ m.num = (['start','basics','talk','calls','maps','iscan','leave','quiz','cheat','glossary'].indexOf(m.id)<0) ? ++cnt : 0; });
   function num(m){ return m.num; }
   function label(i){ var m=MODS[i]; return (m.num?m.num+'. ':'')+(ICON[m.id]||'')+m.title; }
   MODS.forEach(function(m,i){
@@ -3049,7 +3114,7 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
     var pref='pc'; try{ pref=localStorage.getItem('rf-layout')||'pc'; }catch(e){}
     if(pref!=='phone') document.body.classList.add('pcok');
     MODS.forEach(function(m){ var kids=[].slice.call(m.el.children).filter(function(c){ return c.tagName!=='STYLE'&&c.tagName!=='SCRIPT'; });
-      function narrow(c){ return c.classList.contains('card') && !c.querySelector('svg,.svgwrap,.glist,.gtools,#lg-grid,.chain,.ptree,.tabwrap,#bp-words,.px-wrap,#up-taps,.up-grid,.dr-figs,.dr-lay,.dr-steps,.cs-grid,#bl-list,#cl-list,.vp-step,.vp-phone,#fx-tbl,#fx-led,.fx-pipe') ; }
+      function narrow(c){ return c.classList.contains('card') && !c.querySelector('svg,.svgwrap,.glist,.gtools,#lg-grid,.chain,.ptree,.tabwrap,#bp-words,.px-wrap,#up-taps,.up-grid,.dr-figs,.dr-lay,.dr-steps,.cs-grid,#bl-list,#cl-list,.is-meter,#is-hook,.is-rules,.vp-step,.vp-phone,#fx-tbl,#fx-led,.fx-pipe') ; }
       for(var i=0;i<kids.length-1;i++){ if(narrow(kids[i])&&narrow(kids[i+1])){ kids[i].classList.add('half'); kids[i+1].classList.add('half'); i++; } } });
     var b=document.createElement('button'); b.className='pclay';
     function lab(){ b.textContent=document.body.classList.contains('pcok')?'📱 Switch to phone layout':'🖥 Switch to PC layout'; }
@@ -3323,10 +3388,66 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
     z.addEventListener('click',function(){ z.classList.remove('on'); });
   })();
 
+
+  /* ================= Ingress scan ================= */
+  (function(){
+    var g=$('is-graph'); if(!g) return; var NS='http://www.w3.org/2000/svg';
+    function mk(svg,n,a,t){ var e=document.createElementNS(NS,n); for(var k in a) e.setAttribute(k,a[k]); if(t!=null) e.textContent=t; svg.appendChild(e); return e; }
+    // hookup diagram
+    var h=$('is-hook'); var NAR=innerWidth<600;
+    mk(h,'rect',{x:20,y:40,width:660,height:10,rx:5,fill:'var(--mut)',opacity:.5}); mk(h,'text',{x:30,y:30,'class':'lb'},'Hardline');
+    mk(h,'rect',{x:120,y:30,width:70,height:34,rx:6,fill:'var(--panel2)',stroke:'var(--ink)','stroke-width':1.5}); mk(h,'text',{x:155,y:52,'text-anchor':'middle','class':'lb'},'TAP');
+    mk(h,'path',{d:'M180 64 C 230 120, 300 120, 360 120 L 600 120',stroke:'var(--dot)','stroke-width':4,fill:'none'});
+    mk(h,'text',{x:470,y:110,'text-anchor':'middle','class':'lb'},'drop → house');
+    mk(h,'rect',{x:600,y:100,width:70,height:40,rx:6,fill:'var(--panel2)',stroke:'var(--ink)'}); mk(h,'text',{x:635,y:124,'text-anchor':'middle'},'🏠 GB');
+    // good: meter on drop end
+    mk(h,'rect',{x:210,y:128,width:70,height:30,rx:6,fill:'color-mix(in srgb,var(--acc) 25%,var(--panel2))',stroke:'var(--acc)','stroke-width':2}); mk(h,'text',{x:245,y:148,'text-anchor':'middle','class':'lb'},'XM2 · P1');
+    mk(h,'line',{x1:245,y1:128,x2:232,y2:110,stroke:'var(--acc)','stroke-width':3}); mk(h,'text',{x:290,y:150,style:'fill:var(--acc);font-weight:800'},'✓ on the drop');
+    // bad: meter on tap port
+    mk(h,'rect',{x:40,y:96,width:70,height:30,rx:6,fill:'color-mix(in srgb,var(--bad) 18%,var(--panel2))',stroke:'var(--bad)','stroke-width':2,'stroke-dasharray':'4 3'}); mk(h,'text',{x:75,y:116,'text-anchor':'middle'},'XM2');
+    mk(h,'line',{x1:100,y1:96,x2:130,y2:64,stroke:'var(--bad)','stroke-width':2.5,'stroke-dasharray':'4 3'}); mk(h,'text',{x:40,y:146,style:'fill:var(--bad);font-weight:800'},'✗ not on the tap port');
+    // graph
+    var W=380,H=470,L=42,R=14,T=14,B=56; function X(f){ return L+(f-5)/(125-5)*(W-L-R); } function Y(v){ return T+(10-v)/70*(H-T-B); }
+    var SC=[['Clean','pass',[],'<b>Flat at the floor.</b> Both traces sit around −50 all the way across. This drop and house wiring are sealed up. Pass.'],
+      ['Spikes past −40','warn',[[94,108,-38,7]],'<b>Spikes up to −38.</b> Under the −30 fail line, but well past −40: <span class="k">something’s going on in that cable</span>. Check every fitting and look for damage before you leave, then re-scan. (Spikes up around 88–108 MHz like this often line up with FM radio getting in.)'],
+      ['Low-band noise','fail',[[5,22,-24,2]],'<b>Noise climbing to about −25 at the low end.</b> That’s over −30: <span class="k">fails</span>. The low end picks up electrical noise from the house through any weak spot. Find it: isolate at the ground block, then replace the bad fitting or cable.'],
+      ['Damaged cable','fail',[[18,26,-29,3],[40,48,-27,3],[63,70,-26,3],[95,104,-28,3]],'<b>Spikes across the band, several over −30.</b> <span class="k">Fails, must replace.</span> Noise getting in at many frequencies points to damaged cable or a cracked shield. Isolate at the ground block to see if it’s the drop or inside.']];
+    var cur=0, timer=null, samples=0;
+    function noise(f,k){ return Math.sin(f*1.9+k)*0.6+Math.sin(f*7.3+k*2)*0.4; }
+    function prof(sp,k,peak){ var avg=[],mx=[]; for(var f=5;f<=125;f+=0.5){ var a=-51+noise(f,k)*0.3, m=-50+Math.abs(noise(f,k))*0.6;
+        if(f<7) { m=Math.max(m,-46+(7-f)*-1.5); }
+        sp.forEach(function(s){ if(f>=s[0]&&f<=s[1]){ var c=(Math.sin(f*s[3]+k)*0.5+0.5), env=Math.sin((f-s[0])/(s[1]-s[0])*Math.PI); var v=-50+(s[2]+50)*env*(0.45+0.55*c)*peak; m=Math.max(m,v); a=Math.max(a,-51+(v+50)*0.25); } });
+        avg.push([f,a]); mx.push([f,m]); } return [avg,mx]; }
+    function draw(peak){ g.innerHTML=''; var s=SC[cur];
+      mk(g,'rect',{x:0,y:0,width:W,height:H,fill:'#22262d'});
+      [10,0,-10,-20,-30,-40,-50,-60].forEach(function(v){ mk(g,'line',{x1:L,x2:W-R,y1:Y(v),y2:Y(v),stroke:'#3a3f48'}); mk(g,'text',{x:L-6,y:Y(v)+4,'text-anchor':'end'},v); });
+      [50,100].forEach(function(f){ mk(g,'line',{x1:X(f),x2:X(f),y1:T,y2:H-B,stroke:'#3a3f48'}); mk(g,'text',{x:X(f),y:H-B+16,'text-anchor':'middle'},f); });
+      mk(g,'text',{x:(L+W-R)/2,y:H-B+32,'text-anchor':'middle'},'Frequency (MHz)');
+      mk(g,'line',{x1:L,x2:W-R,y1:Y(-30),y2:Y(-30),stroke:'#ff8c1a','stroke-width':3.5});
+      mk(g,'text',{x:W-R-4,y:Y(-30)-6,'text-anchor':'end',style:'fill:#ff8c1a;font-weight:700'},'−30 fail');
+      mk(g,'line',{x1:L,x2:W-R,y1:Y(-40),y2:Y(-40),stroke:'#f5c542','stroke-width':1.3,'stroke-dasharray':'5 4'});
+      mk(g,'text',{x:L+4,y:Y(-40)-5,style:'fill:#f5c542'},'−40 look closer');
+      var pr=prof(s[2],cur,peak), pa='',pm='', mxv=-99;
+      pr[0].forEach(function(p,i){ pa+=(i?'L':'M')+X(p[0]).toFixed(1)+' '+Y(p[1]).toFixed(1); });
+      pr[1].forEach(function(p,i){ pm+=(i?'L':'M')+X(p[0]).toFixed(1)+' '+Y(p[1]).toFixed(1); if(p[1]>mxv) mxv=p[1]; });
+      mk(g,'path',{d:pa,fill:'none',stroke:'#8b5cf6','stroke-width':1.3}); mk(g,'path',{d:pm,fill:'none',stroke:'#d8b4fe','stroke-width':1.3});
+      mk(g,'line',{x1:L+10,x2:L+30,y1:H-12,y2:H-12,stroke:'#8b5cf6','stroke-width':2}); mk(g,'text',{x:L+34,y:H-8},'Ingress AVG');
+      mk(g,'line',{x1:L+130,x2:L+150,y1:H-12,y2:H-12,stroke:'#d8b4fe','stroke-width':2}); mk(g,'text',{x:L+154,y:H-8},'Ingress MAX');
+      $('is-max').textContent='Max: '+Math.round(mxv); return mxv; }
+    function run(){ if(timer) clearInterval(timer); samples=0; var step=0;
+      timer=setInterval(function(){ step++; samples+=Math.round(40+Math.random()*20); $('is-samp').textContent='Samples: '+samples; var mv=draw(Math.min(1,step/12));
+        if(step>=12){ clearInterval(timer); timer=null; var c=SC[cur][1];
+          $('is-verdict').innerHTML='<span class="pill '+(mv>=-30?'st-r':mv>-40?'st-a':'st-g')+'">'+(mv>=-30?'Fail':mv>-40?'Look closer':'Pass')+' · Max '+Math.round(mv)+'</span>'; } },120);
+      $('is-txt').innerHTML='<p style="margin:0">'+SC[cur][3]+'</p>'; $('is-verdict').innerHTML='<span class="pill">Scanning…</span>';
+      [].forEach.call($('is-sc').children,function(b,i){ b.classList.toggle('on',i===cur); }); }
+    SC.forEach(function(s,i){ var b=document.createElement('button'); b.textContent=s[0]; b.addEventListener('click',function(){ cur=i; run(); }); $('is-sc').appendChild(b); });
+    draw(1); run();
+  })();
+
   /* ================= Before you leave ================= */
   (function(){
     var list=$('bl-list'); if(!list) return;
-    var G=[['📶 Signal',[['PHT passes, and you saved it','On a trouble call, save the before and after.'],['TX makes sense for the tap value','Mid 40s on a 23 tap is fine; on an 8 tap, find the loss.'],['No warnings you can’t explain','A WAN Score or Flux warning gets looked at, not ignored.']]],
+    var G=[['📶 Signal',[['PHT passes, and you saved it','On a trouble call, save the before and after.'],['TX makes sense for the tap value','Mid 40s on a 23 tap is fine; on an 8 tap, find the loss.'],['No warnings you can’t explain','A WAN Score or Flux warning gets looked at, not ignored.'],['Ingress scan run on the drop','Meter port 1 on the drop, not the tap. Flat near −50; nothing at −30 or higher.']]],
       ['🔧 Drop',[['Every fitting made right and wrench-tight','Weather-sealed outside.'],['Every unused port terminated','On the tap, the ground block and every splitter.'],['Ground block bonded','Copper, 14 AWG or bigger, short and straight, 20 ft or less on a house.'],['Cable secured, drip loop, no kinks or crushed spots','']]],
       ['🏠 Inside',[['Modem on the lowest-loss leg','First splitter, or the high leg of a 3-way.'],['Extra splitters and dead legs removed','']]],
       ['🙋 Customer',[['Wired speed test done','Then check Wi-Fi in the rooms they actually use.'],['Every service tested with the customer','TV, internet and voice, whatever they have.'],['Work area cleaned up','']]]];
@@ -3374,6 +3495,8 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
         ['153000000 Hz is…',['153 MHz','15.3 MHz','1,530 MHz'],'Drop six zeros to go from hertz to megahertz.']],
       upstream:[['CM SNR low, Port SNR fine. Where’s the problem?',['This home','The node','The CMTS'],'The node’s upstream is clean overall, so this modem’s own path is the problem.'],
         ['You connect the modem at the ground block and TX drops and the errors stop. What next?',['Put the house back one leg at a time to find the bad leg','RTM it','Replace the modem'],'Clean at the ground block means the problem is inside. The leg that brings it back is your culprit.']],
+      iscan:[['Where do you connect the meter for the ingress scan?',['At the tap, on the drop going to the house','On the tap port','At the modem'],'On the drop, so the scan tests the drop and all the house wiring. On the tap port you\u2019re testing the plant.'],
+        ['The ingress graph shows Max −27. What now?',['Fails: find it and replace the bad cable or fitting','Pass, it\u2019s under 0','Look closer, but it passes'],'−30 or higher fails the Comcast PHT standard. Isolate at the ground block, then replace what\u2019s bad.']],
       maps:[['The Design Map won\u2019t load. What do you check first?',['That F5 Access says Connected','That the XM app is updated','That location is on'],'The plant map only loads over the Comcast BP VPN, so F5 has to be connected first.'],
         ['When you add the configuration in F5, which switch has to be on?',['Web Logon','Use Certificate','Connect On Demand'],'Turn on Web Logon so you sign in with your work BP login. Leave the others off.']],
       fdx:[['On the D4.0 OFDMA Upstream table, what range must Actual Tx Power be in?',['25–54 dBmV','33–53 dBmV','Under 3 dB'],'FDX OFDMA upstream has its own window: 25 to 54 dBmV.'],
