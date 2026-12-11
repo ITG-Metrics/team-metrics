@@ -710,6 +710,9 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
     .pal{display:flex;flex-wrap:wrap;gap:7px;margin:6px 0 12px}
     .pal button{font-size:13px;padding:7px 11px}
     .pal button .db{font-variant-numeric:tabular-nums;color:var(--mut);margin-left:6px}
+    @media (max-width:640px){ #db-pal{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:4px;margin-bottom:8px;scrollbar-width:thin} #db-pal button{flex:0 0 auto;white-space:nowrap}
+      #db-chain{flex-wrap:nowrap !important;overflow-x:auto;-webkit-overflow-scrolling:touch} #db-chain>*{flex:0 0 auto;white-space:nowrap}
+      #m-decibel .big#db-final{font-size:28px} }
     .pal button.gain .db{color:var(--acc)}
     .chain{display:flex;flex-wrap:wrap;align-items:center;gap:6px;min-height:42px;padding:8px;border-radius:10px;background:var(--panel2);border:1px solid var(--line)}
     .chip{font-size:12.5px;padding:5px 10px;border-radius:8px;border:1px solid var(--line);background:var(--panel);white-space:nowrap}
@@ -792,18 +795,18 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
     <div class="pal" id="db-pal"></div>
     <div class="chain" id="db-chain"></div>
     <div style="display:flex;gap:8px;margin-top:8px"><button id="db-undo">↶ Undo</button><button id="db-clear">Clear</button></div>
-    <div class="eq" id="db-eq"></div>
-    <div style="display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-top:12px">
+    <div style="display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-top:10px">
       <div><div style="font-size:12px;color:var(--mut)">What the modem sees (mid-band, ~600 MHz)</div><div class="big" id="db-final">–</div></div>
       <span class="pill" id="db-status"></span>
     </div>
-    <div id="db-meter"></div>
-    <div class="eq" id="db-power"></div>
-    <h3 style="margin:20px 0 4px">The whole spectrum at the modem</h3>
-    <p style="margin:0 0 10px">Cable doesn't lose the same amount everywhere: <span class="k">the higher the frequency, the more it loses</span>. Splitters and the ground block cost about the same across the band. Add a run of cable and the orange shows what it took off each channel: a little at the bottom, a lot at the top. Add a splitter and the orange is nearly even. Hover or tap a channel for its level and PHT result.</p>
-    <div class="svgwrap"><svg id="db-spec" viewBox="0 0 760 300" role="img" aria-label="Downstream spectrum at the modem for the path you built"></svg></div>
+    <div class="svgwrap" style="margin-top:8px"><svg id="db-spec" viewBox="0 0 760 300" role="img" aria-label="Downstream spectrum at the modem for the path you built"></svg></div>
     <div class="legend"><div><span class="sw" style="background:var(--bar)"></span>Level at the modem</div><div><span class="sw" style="background:none;border-top:2px dashed var(--warn);height:0;border-radius:0"></span>Level that left the tap</div><div><span class="sw" style="background:#ff5c61;height:2px;border-radius:0"></span>PHT fail lines</div><div><span class="sw" style="background:var(--warn);opacity:.55"></span>What the last part took off</div></div>
     <div class="eq" id="db-band"></div>
+    <div class="eq" id="db-eq"></div>
+    <div id="db-meter"></div>
+    <div class="eq" id="db-power"></div>
+    <h3 style="margin:14px 0 4px">The whole spectrum at the modem</h3>
+    <p style="margin:0 0 10px">Cable doesn't lose the same amount everywhere: <span class="k">the higher the frequency, the more it loses</span>. Splitters and the ground block cost about the same across the band. Add a run of cable and the orange shows what it took off each channel: a little at the bottom, a lot at the top. Add a splitter and the orange is nearly even. Hover or tap a channel for its level and PHT result.</p>
     <p style="font-size:12px;margin:10px 0 0">Part losses are typical values at about 600 MHz. Cable loss is scaled by frequency; the tap is shown flat so you only see what the path does. Real parts vary a little by brand.</p>
   </div>
   <div class="take">In dB you never multiply. <span class="k">Tap level − every loss = what the modem sees.</span></div>
@@ -4409,5 +4412,6 @@ document.addEventListener('play',function(e){ var v=e.target; if(!v||v.tagName!=
     v.addEventListener('ended',function(){ v.muted=true; v.loop=true; lbl(); v.play(); });
     v.addEventListener('volumechange',lbl); }); })();
 </script>
+<script>(function(){ var c=document.getElementById('db-chain'); if(!c||!window.MutationObserver) return; new MutationObserver(function(){ c.scrollLeft=c.scrollWidth; }).observe(c,{childList:true}); })();</script>
 </body>
 </html>
