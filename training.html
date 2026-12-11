@@ -3899,7 +3899,7 @@ function grpLabel(g){ return (g.n>=1&&g.n<=5?g.n+' · ':'')+g.name; }
           mk(spec,'text',{x:(x0+x1)/2,y:H-97,'text-anchor':'middle',style:'fill:#fff;font-weight:700'},'down'); mk(spec,'text',{x:(x0+x1)/2,y:H-59,'text-anchor':'middle',style:'fill:#fff;font-weight:700'},'up');
           mk(spec,'text',{x:(x0+x1)/2,y:H-128,'text-anchor':'middle','class':'lb'},b[3]); }
         else { mk(spec,'rect',{x:x0,y:b[2]==='up'?H-82:H-120,width:Math.max(4,x1-x0-2),height:b[2]==='up'?36:74,rx:5,fill:c,opacity:.85});
-          if(x1-x0>40) mk(spec,'text',{x:(x0+x1)/2,y:H-78,'text-anchor':'middle',style:'fill:#fff;font-weight:700'},b[3]);
+          if(x1-x0>40) mk(spec,'text',{x:(x0+x1)/2,y:b[2]==='up'?H-59:H-78,'text-anchor':'middle',style:'fill:#fff;font-weight:700'},b[3]);
           else mk(spec,'text',{x:(x0+x1)/2,y:H-88,'text-anchor':'middle','class':'lb'},b[3]); } });
       (NAR?[5,108,396,684,1002]:[5,108,396,684,800,1002]).forEach(function(f){ mk(spec,'text',{x:fx(f),y:H-22,'text-anchor':f===1002?'end':'middle'},f===1002?'1 GHz':f); });
       $('fx-step-txt').textContent=st[1];
