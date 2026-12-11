@@ -1061,6 +1061,7 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
       <div><b>Cambia el cable viejo o dañado</b> en vez de trabajar alrededor de él. Forros rotos y blindajes corroídos dejan entrar ingress.</div>
       <div><b>¿Un tramo largo desde el tap?</b> El RG11 pierde como un tercio menos que el RG6, y eso puede ser la diferencia entre pasar y fallar.</div>
       <div><b>Termina cada puerto que no se use</b> con un terminador de 75 ohmios. Un puerto abierto deja entrar ruido y refleja señal de regreso.</div>
+      <div><b>Etiqueta cada drop</b> en el tap o el pedestal con el número de la casa. Un drop sin etiqueta obliga al próximo técnico a adivinar o buscarlo con el tonificador, y puede terminar desconectando la casa equivocada.</div>
     </div>
   </div>
 
@@ -4114,7 +4115,7 @@ function grpLabel(g){ return (g.n>=1&&g.n<=5?g.n+' · ':'')+g.name; }
   (function(){
     var list=$('bl-list'); if(!list) return;
     var G=[['📶 Signal',[['El PHT pasa, y lo guardaste','En una llamada de servicio, guarda el antes y el después.'],['El TX tiene sentido para el valor del tap','Mediados de 40 en un tap de 23 está bien; en un tap de 8, busca la pérdida.'],['Ninguna advertencia que no puedas explicar','Una advertencia de WAN Score o de Flux se revisa, no se ignora.'],['Escaneo de ingress corrido en el drop','Puerto 1 del medidor en el drop, no en el tap. Plana cerca de −50; nada en −30 o más.']]],
-      ['🔧 Drop',[['Cada conector bien hecho y apretado con llave','Sellado contra el clima afuera.'],['Cada puerto sin usar terminado','En el tap, el ground block y cada splitter.'],['Ground block aterrizado','Cobre, calibre 14 AWG o más grueso, corto y derecho, 20 pies o menos en una casa. Etiqueta verde en las dos puntas.'],['Cable asegurado, drip loop, sin dobleces ni partes aplastadas','']]],
+      ['🔧 Drop',[['Cada conector bien hecho y apretado con llave','Sellado contra el clima afuera.'],['Cada puerto sin usar terminado','En el tap, el ground block y cada splitter.'],['Ground block aterrizado','Cobre, calibre 14 AWG o más grueso, corto y derecho, 20 pies o menos en una casa. Etiqueta verde en las dos puntas.'],['Cable asegurado, drip loop, sin dobleces ni partes aplastadas',''],['Drop etiquetado con el número de la casa','En el tap o el pedestal, para que el próximo técnico sepa cuál drop es de esta casa.']]],
       ['🏠 Inside',[['Módem en la pata con menos pérdida','Primer splitter, o la pata alta de uno de 3 salidas.'],['Splitters de más y patas muertas quitados','']]],
       ['🙋 Customer',[['Prueba de velocidad por cable hecha','Luego revisa el Wi-Fi en los cuartos que de verdad usan.'],['Cada servicio probado con el cliente','TV, internet y voz, lo que tengan.'],['Área de trabajo limpia','']]]];
     var KEY='rf-leave', st={}; try{ st=JSON.parse(localStorage.getItem(KEY)||'{}')||{}; }catch(e){ st={}; }
