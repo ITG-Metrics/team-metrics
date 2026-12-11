@@ -1830,13 +1830,14 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
   <div class="card">
     <h3>5 · Caso: conectado, pero en 1 de 4 canales de subida</h3>
     <p>Una tabla real de subida D3.0. El módem está conectado, pero solo se registró 35.6 MHz: los otros tres dicen <span class="k">Partial, Reg State &lt;&gt; 4</span>. El PHT le llama a esto <b>USREG</b>.</p>
-    <div class="tabwrap"><table class="ptab"><tr><th>Frec.</th><th>Tx Pwr</th><th>Rx Pwr</th><th>Cm SNR</th><th>Port SNR</th><th>T3</th><th>T4</th><th>Icfr</th><th>Reg St</th><th>Mensaje</th></tr>
-      <tr class="bad"><td>16.4</td><td>0.0</td><td>—</td><td>—</td><td>40.4</td><td></td><td></td><td></td><td>2</td><td>Partial, Reg State &lt;&gt; 4</td></tr>
+    <div class="tabwrap"><table class="ptab"><tr><th>Frec.</th><th>Tx Pwr</th><th class="actx">Act TX</th><th>Rx Pwr</th><th>Cm SNR</th><th>Port SNR</th><th>T3</th><th>T4</th><th>Icfr</th><th>Reg St</th><th>Mensaje</th></tr>
+      <tr class="bad"><td>16.4</td><td>0.0</td><td class="actx" rowspan="4">46.8</td><td>—</td><td>—</td><td>40.4</td><td></td><td></td><td></td><td>2</td><td>Partial, Reg State &lt;&gt; 4</td></tr>
       <tr class="bad"><td>22.8</td><td>0.0</td><td>—</td><td>—</td><td>40.2</td><td></td><td></td><td></td><td>2</td><td>Partial, Reg State &lt;&gt; 4</td></tr>
       <tr class="bad"><td>29.2</td><td>0.0</td><td>—</td><td>—</td><td>40.4</td><td></td><td></td><td></td><td>2</td><td>Partial, Reg State &lt;&gt; 4</td></tr>
       <tr><td>35.6</td><td>46.8</td><td>−0.3</td><td>40.0</td><td>40.3</td><td>0</td><td>0</td><td>0.869</td><td>4</td><td>Pass</td></tr></table></div>
     <div class="collist">
-      <div><b>Tx Pwr</b>: qué tan fuerte transmite el módem (ventana 33–53).</div>
+      <div><b>Tx Pwr</b> — qué tan fuerte transmite el módem en ese canal (ventana 33–53).</div>
+      <div><b>Act TX</b> — la salida <i>total</i> del módem, todos los canales sumados. Aquí solo un canal está transmitiendo, así que es igual a ese canal: 46.8. Mira la siguiente tarjeta.</div>
       <div><b>Rx Pwr</b>: lo que oye el CMTS. Está ajustado para caer cerca de <b>0</b>.</div>
       <div><b>Cm SNR</b>: qué tan limpia llega la señal de este módem al CMTS.</div>
       <div><b>Port SNR</b>: qué tan limpio está todo el puerto de subida (todas las casas del nodo).</div>
@@ -1845,6 +1846,40 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
       <div><b>Reg St 4</b>: registrado por completo. Cualquier otra cosa = ese canal no está llevando datos.</div>
     </div>
     <div class="take">El único canal que funciona se ve sano (TX 46.8, Rx −0.3, SNR 40, sin T3/T4), y el Port SNR está bien en los cuatro, así que el nodo no tiene ruido: <span class="k">el problema es la conexión de este módem</span>. Rehaz los conectores del tap hacia adentro, busca ingress en la banda baja (conectores flojos, puertos abiertos), y compara el TX en el tap con un medidor. Si los vecinos del mismo tap tienen la misma subida parcial, es la planta.</div>
+  </div>
+
+  <div class="card" style="grid-column:1/-1">
+    <h3>Tx Pwr vs Act TX: un canal vs todo el módem</h3>
+    <p><b>Tx Pwr</b> es por canal. <b>Act TX</b> es lo que el módem realmente transmite: <span class="k">todos los canales de subida sumados</span>. El módem tiene un solo transmisor y todos sus canales lo comparten. Dos canales iguales juntos son <span class="k">3 dB más</span> que uno; cuatro son 6 dB más; seis son unos 7.8 dB más.</p>
+    <div class="ctl"><label for="ax-tx">Tx Pwr por canal</label><input type="range" id="ax-tx" min="33" max="53" step="0.5" value="46"><output id="ax-txv">46.0 dBmV</output></div>
+    <div class="seg" id="ax-n"><button type="button" data-n="1">1 canal</button><button type="button" data-n="4" class="on">4 canales</button><button type="button" data-n="6">6 canales</button></div>
+    <div class="ax-bars" id="ax-bars"></div>
+    <div class="ax-out"><div><small>Cada canal</small><b id="ax-each">46.0</b></div><div class="ax-plus">+</div><div><small>Por la cantidad de canales</small><b id="ax-add">+6.0</b></div><div class="ax-plus">=</div><div class="ax-tot"><small>Act TX</small><b id="ax-tot">52.0</b></div></div>
+    <div class="collist plain" style="margin-top:12px">
+      <div><b>No compares Act TX con la ventana 33–53.</b> Esa ventana es para Tx Pwr, un canal a la vez. Act TX siempre es más alto cuando transmite más de un canal.</div>
+      <div><b>Más canales, menos espacio por canal.</b> El módem solo puede transmitir cierta cantidad en total. En un nodo con 6 canales de subida, cada uno se queda sin espacio antes que en un nodo con 4.</div>
+      <div><b>¿Act TX igual a Tx Pwr?</b> Solo un canal está transmitiendo. Revisa Reg St en los demás: es una subida parcial, como el caso 5.</div>
+    </div>
+    <p style="font-size:12px;margin:8px 0 0">Ejemplo de la página de un módem real: 6 canales a 45–46.5 dBmV cada uno suman unos 53.7 dBmV de Act TX.</p>
+    <style>
+      .ax-bars{display:flex;gap:6px;align-items:flex-end;height:110px;margin:12px 0 4px;padding:8px;border-radius:10px;background:var(--panel2);border:1px solid var(--line)}
+      .ax-bars i{flex:1;background:var(--hue,var(--acc));border-radius:5px 5px 0 0;position:relative;transition:height .25s}
+      .ax-bars i span{position:absolute;top:-17px;left:0;right:0;text-align:center;font-size:11px;font-style:normal;color:var(--mut)}
+      .ax-bars i.tot{background:linear-gradient(#d49400,#b37a00);flex:1.4}
+      .ax-bars i.tot span{color:#b37a00;font-weight:700}
+      .ax-out{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+      .ax-out>div{padding:8px 12px;border-radius:10px;background:var(--panel2);border:1px solid var(--line)} .ax-out small{display:block;font-size:11.5px;color:var(--mut)} .ax-out b{font-size:22px;font-variant-numeric:tabular-nums}
+      .ax-out .ax-plus{background:none;border:0;padding:0;font-size:20px;color:var(--mut)}
+      .ax-out .ax-tot{border:2px solid #d49400;background:color-mix(in srgb,#d49400 10%,var(--panel2))} .ax-out .ax-tot b{color:#b37a00}
+      .ptab .actx,.ptab tr.bad td.actx{color:#b37a00 !important;font-weight:700;background:color-mix(in srgb,#d49400 9%,transparent);vertical-align:middle;text-align:center}
+    </style>
+    <script>(function(){var tx=document.getElementById('ax-tx'),n=4,seg=document.getElementById('ax-n');if(!tx)return;
+      var ES=document.documentElement.lang==='es', ch=ES?'Act TX':'Act TX';
+      function f(v){return v.toFixed(1);}
+      function draw(){var p=+tx.value,add=10*Math.log10(n),tot=p+add;
+        document.getElementById('ax-txv').textContent=f(p)+' dBmV';document.getElementById('ax-each').textContent=f(p);document.getElementById('ax-add').textContent='+'+f(add);document.getElementById('ax-tot').textContent=f(tot);
+        var h='';for(var k=0;k<n;k++)h+='<i style="height:'+(p-30)/26*100+'%"><span>'+f(p)+'</span></i>';h+='<i class="tot" style="height:'+Math.min(100,(tot-30)/26*100)+'%"><span>'+f(tot)+'</span></i>';document.getElementById('ax-bars').innerHTML=h;}
+      tx.addEventListener('input',draw);seg.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;n=+b.dataset.n;seg.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b);});draw();});draw();})();</script>
   </div>
 
   <div class="card">
