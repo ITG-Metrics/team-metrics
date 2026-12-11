@@ -591,6 +591,7 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
     .tu-line>div:last-child::after{display:none}
     .tu-line>div.k::before{border-color:#10a86a;background:color-mix(in srgb,#10a86a 18%,var(--panel2))}
     .tu-line>div.k b{color:var(--ink)}
+    .tu-sc{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px} .tu-sc button{font-size:13.5px;padding:9px 12px;border-radius:999px;text-align:left} .tu-sc button.on{border-color:#7c3aed;box-shadow:inset 0 0 0 1px #7c3aed;background:color-mix(in srgb,#7c3aed 14%,var(--panel2));font-weight:600}
     .tu-chk{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin-top:8px}
     .tu-chk label{display:flex;gap:9px;align-items:flex-start;padding:10px 12px;border-radius:10px;background:var(--panel2);border:1px solid var(--line);font-size:13.5px;cursor:pointer}
     .tu-chk input{margin-top:2px;width:18px;height:18px;accent-color:#10a86a;flex:0 0 auto}
@@ -645,16 +646,17 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
       <div data-i="🧪" class="k"><b>PHT passes</b></div>
       <div data-i="✅">Close the job</div>
     </div>
-    <h3 style="margin:16px 0 4px">Pass or fail? Try a job</h3>
-    <div class="tu-chk" id="tu-chk">
-      <label><input type="checkbox" id="tu-scan" checked><span>Ingress scan run and uploaded</span></label>
-      <label><input type="checkbox" id="tu-after" checked><span>Scan was <b>after</b> going on the job</span></label>
-      <label><input type="checkbox" id="tu-pht" checked><span>PHT passing at close</span></label>
-      <label><input type="checkbox" id="tu-u31"><span>Closed with a U31 service-affecting RTM</span></label>
+    <h3 style="margin:16px 0 4px">Pass or fail? Pick a job</h3>
+    <div class="tu-sc" id="tu-sc">
+      <button type="button" data-r="pass" class="on">✅ Scanned after going on the job, PHT passed</button>
+      <button type="button" data-r="noscan">📵 Forgot the ingress scan</button>
+      <button type="button" data-r="before">🚚 Scanned in the driveway, then went on the job</button>
+      <button type="button" data-r="pht">🧪 Good scan, closed on a failing PHT</button>
+      <button type="button" data-r="ex">🚧 Plant problem proven at the tap: U31 RTM</button>
     </div>
     <div class="tu-res pass" id="tu-res">
       <div data-r="pass"><b>✅ Passes tool usage</b>Scan after on-job, uploaded, and the PHT passed.</div>
-      <div data-r="ex"><b>➖ Not counted</b>A U31 service-affecting RTM takes the job out of tool usage. It doesn't count for or against you. See below for when it applies.</div>
+      <div data-r="ex"><b>➖ Not counted</b>The problem was in the plant, it's hurting the customer's service, and you proved it at the tap. The U31 service-affecting RTM takes the job out of tool usage: it doesn't count for or against you. More on U31 below.</div>
       <div data-r="noscan"><b>❌ Fails: no ingress scan</b>The PHT passed, but without an uploaded scan the job fails.</div>
       <div data-r="before"><b>❌ Fails: scan before on-job</b>The scan's timestamp is before you went on the job, so it doesn't count. Go on the job first, then scan.</div>
       <div data-r="pht"><b>❌ Fails: PHT failing at close</b>The scan was good, but the job closed on a failing PHT.</div>
@@ -712,12 +714,9 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
   <button class="scriptbtn" data-script="s-score" style="margin-top:14px">🎙 Voiceover script</button>
   <div class="script" id="s-score"><span class="lbl">Module 0.5 · ~1:30</span><p>Three numbers decide how you're doing: tool usage, tNPS and FTR. Tool usage has a target of ninety-nine and a half percent, and a job only passes when two things happen. First, you run and upload the ingress scan after you put yourself on the job. A scan from before your on-job time doesn't count, even if it was clean. Second, the PHT has to pass when you close. Miss either one and the job fails. The one exception is a U31 service-affecting RTM: when a plant problem upstream of the tap is hurting the customer's service and you've proven it at the tap port, the job drops out of tool usage completely. It doesn't count for you or against you. One miss in a hundred jobs drops you to ninety-nine, and it takes about a hundred clean jobs to climb back. tNPS is the customer's survey, zero to ten. Nines and tens help you, zero to six hurt you, and sevens and eights still pull your score down. So call ahead, explain what you did, tell them what happens next, and leave everything clean and working. FTR means first time right: if a trouble call gets completed at that customer within thirty days of your job, it counts against you. The target is ninety-three percent. Most repeats are something that was already there when you left. Scan after you go on the job, close on a passing PHT, and leave nothing behind that brings you back.</p></div>
   <script>(function(){
-    var ids=['tu-scan','tu-after','tu-pht','tu-u31'],el={};ids.forEach(function(i){el[i]=document.getElementById(i);});if(!el['tu-scan'])return;
-    var res=document.getElementById('tu-res');
-    function tu(){var r;if(el['tu-u31'].checked)r='ex';else if(!el['tu-scan'].checked)r='noscan';else if(!el['tu-after'].checked)r='before';else if(!el['tu-pht'].checked)r='pht';else r='pass';
-      el['tu-after'].disabled=!el['tu-scan'].checked;
-      res.className='tu-res '+(r==='pass'?'pass':r==='ex'?'ex':'fail');res.querySelectorAll('[data-r]').forEach(function(d){d.classList.toggle('on',d.dataset.r===r);});}
-    ids.forEach(function(i){el[i].addEventListener('change',tu);});tu();
+    var sc=document.getElementById('tu-sc'),res=document.getElementById('tu-res');if(!sc)return;
+    function tu(r){res.className='tu-res '+(r==='pass'?'pass':r==='ex'?'ex':'fail');res.querySelectorAll('[data-r]').forEach(function(d){d.classList.toggle('on',d.dataset.r===r);});sc.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x.dataset.r===r);});}
+    sc.addEventListener('click',function(e){var b=e.target.closest('button');if(b)tu(b.dataset.r);});tu('pass');
     var n={p:19,s:1,d:0};
     function np(){['p','s','d'].forEach(function(k){document.getElementById('np-'+k).textContent=n[k];});var t=n.p+n.s+n.d;document.getElementById('np-v').textContent=t?Math.round((n.p-n.d)/t*1000)/10:'–';}
     document.getElementById('np-calc').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;n[b.dataset.k]=Math.max(0,Math.min(99,n[b.dataset.k]+(+b.dataset.d)));np();});np();
