@@ -1063,6 +1063,7 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
       <div><b>Replace old or damaged cable</b> instead of working around it. Cracked jackets and corroded shields let ingress in.</div>
       <div><b>Long run from the tap?</b> RG11 loses about a third less than RG6, which can be the difference between passing and failing.</div>
       <div><b>Terminate every unused port</b> with a 75-ohm terminator. An open port lets noise in and reflects signal back.</div>
+      <div><b>Tag every drop</b> at the tap or pedestal with the house number. An untagged drop means the next tech has to guess or tone it out, and can end up disconnecting the wrong house.</div>
     </div>
   </div>
 
@@ -4115,7 +4116,7 @@ function grpLabel(g){ return (g.n>=1&&g.n<=5?g.n+' · ':'')+g.name; }
   (function(){
     var list=$('bl-list'); if(!list) return;
     var G=[['📶 Signal',[['PHT passes, and you saved it','On a trouble call, save the before and after.'],['TX makes sense for the tap value','Mid 40s on a 23 tap is fine; on an 8 tap, find the loss.'],['No warnings you can’t explain','A WAN Score or Flux warning gets looked at, not ignored.'],['Ingress scan run on the drop','Meter port 1 on the drop, not the tap. Flat near −50; nothing at −30 or higher.']]],
-      ['🔧 Drop',[['Every fitting made right and wrench-tight','Weather-sealed outside.'],['Every unused port terminated','On the tap, the ground block and every splitter.'],['Ground block bonded','Copper, 14 AWG or bigger, short and straight, 20 ft or less on a house. Green tag on both ends.'],['Cable secured, drip loop, no kinks or crushed spots','']]],
+      ['🔧 Drop',[['Every fitting made right and wrench-tight','Weather-sealed outside.'],['Every unused port terminated','On the tap, the ground block and every splitter.'],['Ground block bonded','Copper, 14 AWG or bigger, short and straight, 20 ft or less on a house. Green tag on both ends.'],['Cable secured, drip loop, no kinks or crushed spots',''],['Drop tagged with the house number','At the tap or pedestal, so the next tech knows which drop is this house.']]],
       ['🏠 Inside',[['Modem on the lowest-loss leg','First splitter, or the high leg of a 3-way.'],['Extra splitters and dead legs removed','']]],
       ['🙋 Customer',[['Wired speed test done','Then check Wi-Fi in the rooms they actually use.'],['Every service tested with the customer','TV, internet and voice, whatever they have.'],['Work area cleaned up','']]]];
     var KEY='rf-leave', st={}; try{ st=JSON.parse(localStorage.getItem(KEY)||'{}')||{}; }catch(e){ st={}; }
