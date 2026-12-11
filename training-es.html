@@ -1066,6 +1066,29 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
     <figure style="margin:14px 0 0;max-width:460px"><img src="training-img/drop-tags-tap.jpg?v=e71f99db" alt="Tagged drops at a tap" loading="lazy" style="width:100%;border-radius:12px;border:1px solid var(--line);display:block"><figcaption style="font-size:12.5px;color:var(--mut);margin-top:6px">Bien hecho: cada drop en el tap tiene su propia etiqueta con el número de la casa escrito.</figcaption></figure>
   </div>
 
+  <div class="card" style="grid-column:1/-1">
+    <style>
+      .dr-air{display:grid;gap:12px;margin-top:8px}
+      .dr-air>div{display:grid;grid-template-columns:200px 1fr;gap:16px;align-items:start;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--panel2)}
+      .dr-air img{width:100%;border-radius:12px;border:1px solid var(--line);display:block;background:#fff}
+      .dr-air h4{margin:0 0 6px;display:flex;gap:10px;align-items:center;font-size:16px} .dr-air h4 i{font-style:normal;flex:0 0 auto;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-size:13px;font-weight:800;background:color-mix(in srgb,var(--hue,var(--acc)) 22%,transparent)}
+      .dr-air p{margin:0;font-size:14.5px}
+      .dr-vid{position:relative;display:block;border-radius:12px;overflow:hidden;margin-top:10px;max-width:360px}
+      .dr-vid img{border:0;border-radius:0} .dr-vid::after{content:'▶';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:58px;height:40px;border-radius:12px;background:#e00;color:#fff;display:grid;place-items:center;font-size:18px;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+      .dr-vid span{position:absolute;left:0;right:0;bottom:0;padding:6px 10px;font-size:12.5px;font-weight:700;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.7))}
+      @media(max-width:600px){.dr-air>div{grid-template-columns:1fr}}
+    </style>
+    <h3>Cómo colgar un drop aéreo</h3>
+    <p>Un drop aéreo cuelga del strand de Xfinity en el poste hasta un gancho en la casa. Bien colgado aguanta las tormentas; mal colgado, el coaxial carga el peso y se separa.</p>
+    <div class="dr-air">
+      <div><img src="training-img/air-span-clamp.jpg?v=1136d7ef" alt="Span clamp on the strand" loading="lazy"><div><h4><i>1</i>Abrazadera de strand en el poste</h4><p>Si todavía no hay una, aprieta una <b>abrazadera de strand</b> en el strand aéreo de metal de Xfinity cerca del poste. En su gancho cuelga el lado del poste del drop. Nunca cuelgues un drop de equipo de la compañía de luz o de teléfono.</p></div></div>
+      <div><img src="training-img/air-drop-hanger.jpg?v=b61bc264" alt="Drop hanger" loading="lazy"><div><h4><i>2</i>Colgador de drop en cada extremo</h4><p>Pon un <b>colgador de drop</b> en los dos extremos del cable. Agarra el mensajero del drop, así el mensajero de acero carga el peso y no el coaxial. Engancha un extremo en la abrazadera de strand y el otro en el gancho P de la casa.</p>
+        <a class="dr-vid" href="https://www.youtube.com/watch?v=zXIuTMEj3yw" target="_blank" rel="noopener"><img src="training-img/air-video.jpg?v=9f9491fb" alt="Video: installing a drop hanger" loading="lazy"><span>Mira: cómo poner un colgador de drop (YouTube, en inglés)</span></a></div></div>
+      <div><img src="training-img/air-fascia.jpg?v=d993ec5d" alt="Drop at the house fascia" loading="lazy"><div><h4><i>3</i>Gancho P en la casa</h4><p>Si no hay un gancho P, o el viejo está flojo u oxidado, atornilla un <b>gancho P</b> nuevo bien firme en la fascia o en una parte sólida de la pared, no en una moldura delgada ni en la canaleta. Cuelga ahí el lado de la casa del drop.</p></div></div>
+      <div><img src="training-img/stock-p-hook.jpg?v=54e50b70" alt="Gancho P" loading="lazy"><div><h4><i>4</i>Drip loop debajo del gancho</h4><p>Deja un <b>drip loop</b> en el cable justo después del colgador, para que la lluvia baje hasta el fondo del loop y gotee ahí. Sin él, el agua corre directo por el cable hasta el gancho y los conectores de abajo.</p></div></div>
+    </div>
+  </div>
+
   <div class="card">
     <h3>Aterrizaje y bonding</h3>
     <p>El ground block une el blindaje del cable al sistema de tierra de la casa, para que un rayo o una falla eléctrica en el cable se vaya a tierra en vez de pasar por los equipos del cliente, o por ti. Es un <span class="k">asunto de seguridad</span>, y QC lo revisa.</p>
