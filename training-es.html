@@ -504,6 +504,11 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
   </style>
   <div class="mhead"><span class="tag">Para empezar</span><h2>🚚 Material del camión</h2>
   <p>Los materiales que debes recoger en el almacén antes de salir a tu ruta. <span class="k">Lleva al menos un poco de todo lo de esta lista, todos los días</span>: una pieza que falta significa un viaje de vuelta, un atajo o un repeat.</p></div>
+  <div class="card vid-card" style="grid-column:1/-1">
+    <div class="vh"><h3 style="margin:0">🎬 Carga el camión</h3><small>Cada grupo de materiales, a los estantes, marcado en la lista. (Texto del video en inglés.)</small></div>
+    <video controls preload="none" playsinline poster="training-vid/truck-stock.jpg?v=50875de2"><source src="training-vid/truck-stock.mp4?v=ee72799a" type="video/mp4"></video>
+  </div>
+
 
   <div class="card st-head" style="grid-column:1/-1">
     <h3>Antes de salir del almacén</h3>
@@ -609,6 +614,15 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
   </style>
   <div class="mhead"><span class="tag">Antes de empezar · ~7 minutos</span><h2>🧭 El panorama general: cómo funciona el cable</h2>
   <p>Todo en este curso tiene más sentido cuando puedes imaginar el viaje completo de la señal. Aquí va la versión corta, las palabras que vas a oír, y luego lo recorremos.</p></div>
+  <style>
+.vid-card video{width:100%;display:block;border-radius:12px;background:#000;aspect-ratio:16/9}
+.vid-card .vh{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:8px} .vid-card .vh small{color:var(--mut);font-size:13px}
+</style>
+<div class="card vid-card" style="grid-column:1/-1">
+    <div class="vh"><h3 style="margin:0">🎬 El panorama general en 36 segundos</h3><small>Un pueblo en miniatura muestra todo el recorrido: headend, fibra, nodo, amplificador, tap y el drop a cada casa. (Texto del video en inglés.)</small></div>
+    <video controls preload="none" playsinline poster="training-vid/big-picture.jpg?v=8cd15bf6"><source src="training-vid/big-picture.mp4?v=6e842b8f" type="video/mp4"></video>
+  </div>
+
   <div class="card">
     <h3>La versión en un párrafo</h3>
     <p style="margin:0;color:var(--ink)">Un sistema de cable es <span class="k">un solo cable compartido que lleva cientos de señales a la vez</span>, cada una en su propia frecuencia, como todas las estaciones de radio compartiendo el mismo aire. El <span class="k">headend</span> lo envía todo por fibra a un <span class="k">nodo</span> en cada vecindario, que lo convierte en RF sobre coaxial. Los amplificadores lo mantienen fuerte a lo largo de la calle, un <span class="k">tap</span> saca un pedazo para cada casa, y el <span class="k">módem</span> escoge los canales que necesita. Al mismo tiempo, el módem <span class="k">contesta</span> en un grupo de frecuencias más bajas, aparte, en el mismo cable.</p>
@@ -911,6 +925,11 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
   </style>
   <div class="mhead"><span class="tag">Módulo 3 · Fundamentos</span><h2>Fuerza vs. calidad</h2>
   <p><span class="k">El nivel es qué tan fuerte. El MER es qué tan claro.</span> Son dos cosas distintas, pero se conectan en los extremos. Cada nube de puntos es un símbolo que el módem tiene que reconocer; los <span class="k">puntos rojos</span> son símbolos que leyó mal. Sube o baja el nivel hasta el tope y mira qué le pasa al MER.</p></div>
+  <div class="card vid-card" style="grid-column:1/-1">
+    <div class="vh"><h3 style="margin:0">🎬 Fuerte no es limpio</h3><small>Mira cómo una constelación se llena de ruido, y luego compara una señal fuerte pero sucia con una débil pero limpia. (Texto del video en inglés.)</small></div>
+    <video controls preload="none" playsinline poster="training-vid/loud-clean.jpg?v=ca060a95"><source src="training-vid/loud-clean.mp4?v=0cda298a" type="video/mp4"></video>
+  </div>
+
   <div class="card">
     <div class="qgrid">
       <div>
@@ -1035,6 +1054,11 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
   </style>
   <div class="mhead"><span class="tag">Módulo 12 · Práctico</span><h2>Cómo hacer un drop limpio</h2>
   <p>Casi todos los arreglos de este curso terminan en “rehaz el conector” o “limpia el drop”. Así se hace. <span class="k">Un drop limpio es lo que evita que un trabajo regrese como repetido.</span></p></div>
+  <div class="card vid-card" style="grid-column:1/-1">
+    <div class="vh"><h3 style="margin:0">🎬 Cómo hacer un buen conector</h3><small>Los seis pasos, dibujados: cortar, pelar, doblar la malla, meter el conector, comprimir y apretar. (Texto del video en inglés.)</small></div>
+    <video controls preload="none" playsinline poster="training-vid/fitting.jpg?v=c9d3c5f0"><source src="training-vid/fitting.mp4?v=45346538" type="video/mp4"></video>
+  </div>
+
 
   <div class="card">
     <h3>Cómo hacer un buen conector</h3>
@@ -1181,6 +1205,11 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
   </style>
   <div class="mhead"><span class="tag">Cada trabajo</span><h2>⚡ Bonding (unir a tierra)</h2>
   <p>Cada drop se <span class="k">une a la tierra que ya tiene la casa</span> (bonding). Primero que nada es seguridad: si un rayo o una falla eléctrica le pega a la línea, la descarga necesita un camino a tierra que no pase por la TV, el módem o una persona.</p></div>
+  <div class="card vid-card" style="grid-column:1/-1">
+    <div class="vh"><h3 style="margin:0">🎬 Los seis puntos de bonding, del mejor al último</h3><small>Un libro desplegable con cada punto de bonding, y la etiqueta verde en las dos puntas. (Texto del video en inglés.)</small></div>
+    <video controls preload="none" playsinline poster="training-vid/bonding.jpg?v=da3e12a2"><source src="training-vid/bonding.mp4?v=97a03b00" type="video/mp4"></video>
+  </div>
+
 
   <div class="card">
     <h3>Puesta a tierra vs. bonding</h3>
@@ -3871,7 +3900,7 @@ function grpLabel(g){ return (g.n>=1&&g.n<=5?g.n+' · ':'')+g.name; }
     var VOA={en:{'basics':1,'bond':1,'calls':1,'decibel':1,'drop':1,'equip':1,'fdx':1,'impairments':1,'iscan':1,'leave':1,'localize':1,'maps':1,'pht':1,'pixel':1,'qcx':1,'quality':1,'quiz':1,'rx-tx':1,'scan':1,'start':1,'stock':1,'talk':1,'tap':1,'tools':1,'upstream':1,'windows':1},
     es:{'basics':1,'bond':1,'calls':1,'decibel':1,'drop':1,'equip':1,'fdx':1,'impairments':1,'iscan':1,'leave':1,'localize':1,'maps':1,'pht':1,'pixel':1,'qcx':1,'quality':1,'quiz':1,'rx-tx':1,'scan':1,'start':1,'stock':1,'talk':1,'tap':1,'tools':1,'upstream':1,'windows':1}};
     var VO={}; Object.keys(VOA).forEach(function(l){ Object.keys(VOA[l]).forEach(function(id){ VO[id]=1; }); });
-    var audio=new Audio(); audio.preload='none'; var curId=null, ui={};
+    var audio=new Audio(); audio.preload='none'; var curId=null, ui={}; window.__voAudio=audio;
     var auto=true; try{ auto=localStorage.getItem('rf-vo-auto')!=='0'; }catch(e){}
     var LANGS={en:'EN',es:'ES'}, lang='es', want=false;
     /* narration language follows the page: English page = English, Spanish page = Spanish. The EN/ES buttons switch it for the visit. */
@@ -4357,6 +4386,9 @@ function grpLabel(g){ return (g.n>=1&&g.n<=5?g.n+' · ':'')+g.name; }
     cx.font='800 11px Inter,system-ui,sans-serif'; cx.fillStyle=rgba(k.ink,.7); cx.fillText('SC-QAM',X(330)-22,top-6); cx.fillText('OFDM',X(786)-16,top-6);
     cx.strokeStyle=rgba(k.ink,.55); cx.lineWidth=1.5; if(sw>l&&sw<r) ln(cx,sw,top-12,sw,b); }
 })();
+</script>
+<script>
+document.addEventListener('play',function(e){ var v=e.target; if(!v||v.tagName!=='VIDEO') return; try{ if(window.__voAudio && !window.__voAudio.paused) window.__voAudio.pause(); }catch(err){} document.querySelectorAll('.vid-card video').forEach(function(o){ if(o!==v && !o.paused) o.pause(); }); },true);
 </script>
 </body>
 </html>
