@@ -1388,33 +1388,49 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
 <section class="mod" id="m-ug" data-title="Drops subterráneos y temporales">
   <style>
     .od-draft{margin:12px 0 0;font-size:13px;padding:8px 11px;border-radius:10px;border:1px dashed color-mix(in srgb,var(--hue,var(--acc)) 55%,var(--line));background:color-mix(in srgb,var(--hue,var(--acc)) 7%,transparent)}
+    .od-flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 4px}
+    .od-flow span{padding:7px 12px;border-radius:999px;font-size:13.5px;font-weight:600;background:color-mix(in srgb,var(--hue,var(--acc)) 14%,var(--panel2));border:1px solid color-mix(in srgb,var(--hue,var(--acc)) 40%,var(--line))}
+    .od-flow i{font-style:normal;color:var(--mut)}
+    .od-steps{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 12px;-webkit-overflow-scrolling:touch}
+    .od-step{flex:0 0 210px;scroll-snap-align:start;margin:0;position:relative;background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:8px;display:flex;flex-direction:column;gap:8px}
+    .od-step img{width:100%;height:auto;border-radius:9px;border:1px solid var(--line);display:block}
+    .od-step figcaption{display:flex;flex-direction:column;gap:3px;font-size:13px;color:var(--mut);line-height:1.4}
+    .od-step figcaption b{color:var(--ink);font-size:14px}
+    .od-n{position:absolute;top:2px;left:2px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:14px;color:#fff;background:var(--hue,var(--acc));box-shadow:0 2px 6px rgba(0,0,0,.25)}
+    .od-hint{font-size:12.5px;color:var(--mut);margin:0 0 6px}
+    .od-no{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin-top:8px}
+    .od-no div{padding:10px 12px;border-radius:10px;font-size:13.5px;background:color-mix(in srgb,#e0383e 9%,var(--panel2));border:1px solid color-mix(in srgb,#e0383e 35%,var(--line));border-left:4px solid #e0383e}
+    .od-no b{display:block;color:var(--ink)}
   </style>
   <div class="mhead"><span class="tag">Práctica</span><h2>⛏️ Drops subterráneos y temporales</h2>
-  <p>Un drop subterráneo va enterrado del pedestal a la casa. Cuando no se puede enterrar el día de la instalación, un drop temporal deja al cliente funcionando hasta que se entierre. <span class="k">Las reglas de conectores y de tierra del 2.1 siguen aplicando.</span></p></div>
+  <p>Ya no entierras drops. Dejas un temporal seguro para que el cliente funcione hoy y envías una solicitud de <span class="k">OneDrop</span> desde Tech 360. El equipo de OneDrop entierra el drop en conduit en <span class="k">1 a 5 días</span>.</p></div>
   <div class="card" style="grid-column:1/-1">
-      <h3>Drops subterráneos</h3>
-    <p>Un drop subterráneo va enterrado del pedestal a la casa.</p>
+    <h3>Cuándo dejar un drop temporal</h3>
+    <p>Deja un temporal solo cuando, sin él, el cliente quedaría <span class="k">sin servicio o con servicio degradado</span>. Si el drop actual funciona bien, no hay temporal: solo envía el OneDrop si hay que reemplazar el drop.</p>
     <div class="collist plain">
-    <div><b>Ubica antes de excavar.</b> Nunca metas una pala en la tierra sin un ticket de ubicación (llama al 811). Las líneas de luz, gas y agua pueden estar a pocas pulgadas.</div>
-    <div><b>Usa cable subterráneo.</b> El drop subterráneo naranja está hecho para quedarse bajo tierra. El cable de interior o aéreo se daña rápido cuando se entierra.</div>
-    <div><b>En el pedestal,</b> asegura el drop, haz bien el conector y termina los puertos abiertos. Cierra y asegura la tapa al irte: un pedestal abierto deja entrar agua y animales.</div>
-    <div><b>Protege el cable donde sale</b> de la tierra y sube por la pared, para que una podadora o una orilladora no lo corte.</div>
-    <div><b>Entiérralo según la norma.</b> Sigue las reglas de profundidad y ruta de tu compañía, y mantén la ruta lejos de donde alguien probablemente va a excavar.</div>
+    <div><b>Déjalo conectado</b> en ambos extremos y colócalo en el suelo en un lugar seguro: junto a cercas, paredes y el borde de la propiedad, fuera de donde se corta el césped o se camina.</div>
+    <div><b>No hace falta cubierta plástica.</b> Ahora el equipo entierra cada drop en conduit, así que no necesitas la cubierta plástica de antes donde sale del suelo.</div>
+    <div><b>Déjalo bien en el pedestal:</b> buenos conectores, puertos abiertos terminados, y la tapa cerrada y asegurada al irte.</div>
+    <div><b>Dile al cliente</b> que es temporal, que un equipo vendrá a enterrarlo en 1 a 5 días, y que no lo mueva ni lo corte.</div>
+    </div>
+    <h3 style="margin:16px 0 4px">Nunca dejes un temporal…</h3>
+    <div class="od-no">
+      <div><b>🚗 Cruzando la entrada de un vecino</b>No es su propiedad, y lo pisan los carros.</div>
+      <div><b>🚶 Cruzando una acera pública</b>Alguien que pase puede tropezar.</div>
+      <div><b>⚠️ En cualquier lugar inseguro</b>Donde alguien pueda tropezar, cortarlo o lastimarse.</div>
+      <div><b>⛔ Donde no se pueda enterrar</b>Si el equipo no puede enterrar por ese camino, busca otra ruta.</div>
     </div>
   </div>
   <div class="card" style="grid-column:1/-1">
-      <h3>Drops temporales</h3>
-    <p>A veces el drop no se puede enterrar el día de la instalación. Un drop temporal deja al cliente funcionando ya.</p>
-    <div class="collist plain">
-    <div><b>Qué es:</b> un drop tendido sobre la tierra para que el cliente funcione ya, hasta que una cuadrilla lo entierre.</div>
-    <div><b>Llévalo por las orillas:</b> cercas, paredes y linderos, fuera del paso de la podadora. Nunca lo dejes cruzando una entrada de carros o una acera sin protección.</div>
-    <div><b>Usa cable subterráneo</b> para que la cuadrilla pueda enterrar el mismo drop sin cambiarlo.</div>
-    <div><b>Dile al cliente</b> que es temporal, que una cuadrilla va a volver a enterrarlo, y que no lo mueva ni lo corte.</div>
-    <div><b>Pon la solicitud de enterrado</b> y anótala en el trabajo, para que el drop temporal no se olvide.</div>
-    </div>
+    <h3>Envía el OneDrop en Tech 360</h3>
+    <p>Hazlo antes de irte del trabajo. Sin solicitud no viene el equipo, y el temporal se queda en el suelo.</p>
+    <div class="od-flow"><span>📋 Página del trabajo</span><i>→</i><span>menú ⋮, arriba a la derecha</span><i>→</i><span>Forms and documents</span><i>→</i><span>Submit OneDrop</span></div>
+    <p class="od-hint">Luego llena cada pantalla y toca Next. Desliza para ver los pasos →</p>
+    <div class="od-steps"><figure class="od-step"><div class="od-n">1</div><img src="training-img/od-1.jpg?v=0f4ccd20" alt="OneDrop paso 1: Información del trabajo" loading="lazy" width="414" height="796"><figcaption><b>Información del trabajo</b><span>Elige el tipo de edificio (residencial o comercial) y el tipo de drop: RG-6 en la mayoría de las casas.</span></figcaption></figure><figure class="od-step"><div class="od-n">2</div><img src="training-img/od-2.jpg?v=ec493fd2" alt="OneDrop paso 2: Tipo de conexión" loading="lazy" width="414" height="796"><figcaption><b>Tipo de conexión</b><span>Underground para un drop enterrado desde el pedestal.</span></figcaption></figure><figure class="od-step"><div class="od-n">3</div><img src="training-img/od-3.jpg?v=0a8e5466" alt="OneDrop paso 3: Tierra y bonding" loading="lazy" width="414" height="796"><figcaption><b>Tierra y bonding</b><span>Dónde está el ground block (adentro o afuera) y a qué está unido: agua, estructura o electricidad.</span></figcaption></figure><figure class="od-step"><div class="od-n">4</div><img src="training-img/od-4.jpg?v=db6ae6f2" alt="OneDrop paso 4: Ruta del drop" loading="lazy" width="414" height="796"><figcaption><b>Ruta del drop</b><span>Toca Pin Drop Path, escribe la dirección del pedestal y agrega las fotos: ground block, ruta del drop y pedestal.</span></figcaption></figure><figure class="od-step"><div class="od-n">5</div><img src="training-img/od-4b.jpg?v=2e532e8f" alt="OneDrop paso 5: Marca la ruta" loading="lazy" width="414" height="796"><figcaption><b>Marca la ruta</b><span>Pon un pin en el pedestal y otro en la casa. La app mide los pies. Toca Save.</span></figcaption></figure><figure class="od-step"><div class="od-n">6</div><img src="training-img/od-5.jpg?v=5b4df142" alt="OneDrop paso 6: Fotos con etiqueta" loading="lazy" width="414" height="796"><figcaption><b>Fotos con etiqueta</b><span>Cada foto lleva su etiqueta. Revísalas antes de tocar Next.</span></figcaption></figure><figure class="od-step"><div class="od-n">7</div><img src="training-img/od-6.jpg?v=703d16a0" alt="OneDrop paso 7: Conduit" loading="lazy" width="414" height="796"><figcaption><b>Conduit</b><span>¿Ya hay conduit? Present (sí), Not usable (no sirve) o Not present (no hay).</span></figcaption></figure><figure class="od-step"><div class="od-n">8</div><img src="training-img/od-7.jpg?v=d69255b8" alt="OneDrop paso 8: Limitaciones de acceso" loading="lazy" width="414" height="796"><figcaption><b>Limitaciones de acceso</b><span>Portón con llave, perro en el patio, llamar antes... o None. Next queda gris hasta que elijas una.</span></figcaption></figure><figure class="od-step"><div class="od-n">9</div><img src="training-img/od-8.jpg?v=82a1e43b" alt="OneDrop paso 9: Obstáculos en la ruta" loading="lazy" width="414" height="796"><figcaption><b>Obstáculos en la ruta</b><span>Riego, cerca eléctrica para perros, luces privadas, gas o electricidad, jardinería... o None.</span></figcaption></figure><figure class="od-step"><div class="od-n">10</div><img src="training-img/od-9.jpg?v=4b7ec72c" alt="OneDrop paso 10: Propiedad del vecino" loading="lazy" width="414" height="796"><figcaption><b>Propiedad del vecino</b><span>¿La ruta cruza la propiedad de un vecino? Sí o no.</span></figcaption></figure><figure class="od-step"><div class="od-n">11</div><img src="training-img/od-10.jpg?v=0662eed5" alt="OneDrop paso 11: Perforaciones (opcional)" loading="lazy" width="414" height="796"><figcaption><b>Perforaciones (opcional)</b><span>Cuántas perforaciones bajo la calle, la acera o la entrada necesitará el equipo, si hay.</span></figcaption></figure><figure class="od-step"><div class="od-n">12</div><img src="training-img/od-11.jpg?v=0de02dc9" alt="OneDrop paso 12: Línea temporal" loading="lazy" width="414" height="796"><figcaption><b>Línea temporal</b><span>Yes, agrega una foto del temporal y elige el estado del cliente. Con un temporal funcionando es Has Full Service.</span></figcaption></figure><figure class="od-step"><div class="od-n">13</div><img src="training-img/od-12.jpg?v=499749af" alt="OneDrop paso 13: Comentarios (opcional)" loading="lazy" width="414" height="796"><figcaption><b>Comentarios (opcional)</b><span>Cualquier otra cosa que el equipo deba saber, hasta 250 caracteres. Luego Next para enviar.</span></figcaption></figure></div>
+    <p style="font-size:12px;margin:4px 0 0">El mapa y la dirección están borrosos a propósito.</p>
   </div>
-  <div class="card" style="grid-column:1/-1"><p class="od-draft">📝 Borrador: los procedimientos exactos de ITG y las fotos vienen pronto.</p></div>
-  <div class="take">Ubica primero, usa cable subterráneo, cierra el pedestal, y nunca dejes que se olvide un drop temporal. <span class="k">Pon la solicitud de enterrado antes de irte.</span></div>
+  <div class="card" style="grid-column:1/-1"><p class="od-draft">📝 Borrador: puede que se agreguen más fotos y pasos de ITG.</p></div>
+  <div class="take">Temporal solo para que el cliente funcione, solo en un lugar seguro, y luego <span class="k">envía el OneDrop antes de irte</span>. El equipo lo entierra en 1 a 5 días.</div>
 </section>
 
 <!-- ===================== MDU ===================== -->
@@ -3789,7 +3805,7 @@ function grpLabel(g){ return (g.n>=1&&g.n<=5?g.n+' · ':'')+g.name; }
     iscan:'Hazlo en cada trabajo: el medidor en el drop (puerto 1), no en el tap. Plana en −50 está bien, −30 falla.',
     bond:'Une el drop a la tierra que ya tiene la casa: seis lugares, del mejor al último.',
     qcx:'Trabajos reales de nuestros técnicos que pasan el QC. Hazlo igual en cada trabajo.',
-    ug:'Drops subterráneos desde el pedestal, más los drops temporales: cómo ubicarlos, enterrarlos y marcarlos bien.',
+    ug:'Drops temporales bien hechos, y cómo enviar el OneDrop en Tech 360 para que el equipo lo entierre.',
     mdu:'Apartamentos y condominios: el acceso, cómo encontrar la línea correcta, y trabajar limpio en un cuarto compartido.',
     tools:'Todas las herramientas que necesitas en el camión, con fotos, precios y enlaces para comprarlas.',
     stock:'Los materiales que debes recoger en el almacén antes de cada ruta, con una lista para ir marcando.',

@@ -1390,33 +1390,49 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
 <section class="mod" id="m-ug" data-title="Underground &amp; temp drops">
   <style>
     .od-draft{margin:12px 0 0;font-size:13px;padding:8px 11px;border-radius:10px;border:1px dashed color-mix(in srgb,var(--hue,var(--acc)) 55%,var(--line));background:color-mix(in srgb,var(--hue,var(--acc)) 7%,transparent)}
+    .od-flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 4px}
+    .od-flow span{padding:7px 12px;border-radius:999px;font-size:13.5px;font-weight:600;background:color-mix(in srgb,var(--hue,var(--acc)) 14%,var(--panel2));border:1px solid color-mix(in srgb,var(--hue,var(--acc)) 40%,var(--line))}
+    .od-flow i{font-style:normal;color:var(--mut)}
+    .od-steps{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 12px;-webkit-overflow-scrolling:touch}
+    .od-step{flex:0 0 210px;scroll-snap-align:start;margin:0;position:relative;background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:8px;display:flex;flex-direction:column;gap:8px}
+    .od-step img{width:100%;height:auto;border-radius:9px;border:1px solid var(--line);display:block}
+    .od-step figcaption{display:flex;flex-direction:column;gap:3px;font-size:13px;color:var(--mut);line-height:1.4}
+    .od-step figcaption b{color:var(--ink);font-size:14px}
+    .od-n{position:absolute;top:2px;left:2px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:14px;color:#fff;background:var(--hue,var(--acc));box-shadow:0 2px 6px rgba(0,0,0,.25)}
+    .od-hint{font-size:12.5px;color:var(--mut);margin:0 0 6px}
+    .od-no{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin-top:8px}
+    .od-no div{padding:10px 12px;border-radius:10px;font-size:13.5px;background:color-mix(in srgb,#e0383e 9%,var(--panel2));border:1px solid color-mix(in srgb,#e0383e 35%,var(--line));border-left:4px solid #e0383e}
+    .od-no b{display:block;color:var(--ink)}
   </style>
   <div class="mhead"><span class="tag">Hands-on</span><h2>⛏️ Underground &amp; temp drops</h2>
-  <p>An underground drop runs buried from the pedestal to the house. When it can't be buried on the day of the install, a temp drop gets the customer working until it is. <span class="k">The fittings and grounding rules from 2.1 still apply.</span></p></div>
+  <p>You don't bury drops anymore. You leave a safe temp so the customer works today, then send a <span class="k">OneDrop</span> request from Tech 360. The OneDrop team buries the drop in conduit within <span class="k">1 to 5 days</span>.</p></div>
   <div class="card" style="grid-column:1/-1">
-      <h3>Underground drops</h3>
-    <p>An underground drop runs from the pedestal to the house, buried.</p>
+    <h3>When to leave a temp drop</h3>
+    <p>Leave a temp only when, without it, the customer would have <span class="k">no service or degraded service</span>. If the existing drop is working fine, there is no temp: just submit the OneDrop if the drop needs replacing.</p>
     <div class="collist plain">
-    <div><b>Locate before you dig.</b> Never put a shovel in the ground without a locate ticket (call 811). Power, gas and water lines can be inches down.</div>
-    <div><b>Use underground cable.</b> The orange underground drop is built to stay in the ground. Indoor or aerial cable breaks down fast once it's buried.</div>
-    <div><b>At the pedestal,</b> secure the drop, make the fitting right and terminate any open ports. Close and latch the lid when you leave: an open pedestal lets water and critters in.</div>
-    <div><b>Protect the cable where it comes up</b> out of the ground and up the wall, so a mower or string trimmer can't cut it.</div>
-    <div><b>Bury it to spec.</b> Follow your company's depth and route rules, and keep the route away from where someone is likely to dig.</div>
+    <div><b>Leave it connected</b> at both ends, and lay it on the ground in a safe spot: along fences, walls and the edge of the property, out of mowing and walking paths.</div>
+    <div><b>No plastic cover needed.</b> The crew buries every drop in conduit now, so you don't need the old plastic covering where it comes out of the ground.</div>
+    <div><b>Make it right at the pedestal:</b> good fittings, open ports terminated, lid closed and latched when you leave.</div>
+    <div><b>Tell the customer</b> it's temporary, a crew will come bury it in 1 to 5 days, and not to move or cut it.</div>
+    </div>
+    <h3 style="margin:16px 0 4px">Never leave a temp…</h3>
+    <div class="od-no">
+      <div><b>🚗 Across a neighbor's driveway</b>Not their property, and it gets run over.</div>
+      <div><b>🚶 Across a public sidewalk</b>It's a trip hazard for anyone walking by.</div>
+      <div><b>⚠️ Anywhere unsafe</b>Any spot where someone could trip on it, cut it or get hurt.</div>
+      <div><b>⛔ Where it can't be buried</b>If the crew can't bury along that path, find another route.</div>
     </div>
   </div>
   <div class="card" style="grid-column:1/-1">
-      <h3>Temporary drops</h3>
-    <p>Sometimes the drop can't be buried on the day of the install. A temp drop gets the customer working now.</p>
-    <div class="collist plain">
-    <div><b>What it is:</b> a drop laid on top of the ground to get the customer working now, until a crew buries it.</div>
-    <div><b>Run it along the edges:</b> fences, walls and property lines, out of mowing paths. Never leave it across a driveway or sidewalk unprotected.</div>
-    <div><b>Use underground cable</b> so the crew can bury the same drop without replacing it.</div>
-    <div><b>Tell the customer</b> it's temporary, a crew will come back to bury it, and not to move or cut it.</div>
-    <div><b>Put in the bury request</b> and note it on the job, so the temp drop doesn't get forgotten.</div>
-    </div>
+    <h3>Submit the OneDrop in Tech 360</h3>
+    <p>Do this before you leave the job. No request means no crew, and the temp stays on the ground.</p>
+    <div class="od-flow"><span>📋 Job page</span><i>→</i><span>⋮ menu, top right</span><i>→</i><span>Forms and documents</span><i>→</i><span>Submit OneDrop</span></div>
+    <p class="od-hint">Then fill in each screen and tap Next. Swipe through the steps →</p>
+    <div class="od-steps"><figure class="od-step"><div class="od-n">1</div><img src="training-img/od-1.jpg?v=0f4ccd20" alt="OneDrop step 1: Job information" loading="lazy" width="414" height="796"><figcaption><b>Job information</b><span>Pick the building type (residential or commercial) and the drop type: RG-6 for most homes.</span></figcaption></figure><figure class="od-step"><div class="od-n">2</div><img src="training-img/od-2.jpg?v=ec493fd2" alt="OneDrop step 2: Hook up type" loading="lazy" width="414" height="796"><figcaption><b>Hook up type</b><span>Underground for a buried drop from the pedestal.</span></figcaption></figure><figure class="od-step"><div class="od-n">3</div><img src="training-img/od-3.jpg?v=0a8e5466" alt="OneDrop step 3: Grounding and bonding" loading="lazy" width="414" height="796"><figcaption><b>Grounding and bonding</b><span>Where the ground block is (inside or outside) and what it is bonded to: water, structure or power.</span></figcaption></figure><figure class="od-step"><div class="od-n">4</div><img src="training-img/od-4.jpg?v=db6ae6f2" alt="OneDrop step 4: Drop path" loading="lazy" width="414" height="796"><figcaption><b>Drop path</b><span>Tap Pin Drop Path, type the pedestal address, and add the photos: ground block, drop path and pedestal.</span></figcaption></figure><figure class="od-step"><div class="od-n">5</div><img src="training-img/od-4b.jpg?v=2e532e8f" alt="OneDrop step 5: Pin the path" loading="lazy" width="414" height="796"><figcaption><b>Pin the path</b><span>Drop a pin at the pedestal and one at the house. The app measures the footage. Tap Save.</span></figcaption></figure><figure class="od-step"><div class="od-n">6</div><img src="training-img/od-5.jpg?v=5b4df142" alt="OneDrop step 6: Photos labeled" loading="lazy" width="414" height="796"><figcaption><b>Photos labeled</b><span>Every photo has its label. Check them before you tap Next.</span></figcaption></figure><figure class="od-step"><div class="od-n">7</div><img src="training-img/od-6.jpg?v=703d16a0" alt="OneDrop step 7: Conduit" loading="lazy" width="414" height="796"><figcaption><b>Conduit</b><span>Is there conduit already? Present, not usable or not present.</span></figcaption></figure><figure class="od-step"><div class="od-n">8</div><img src="training-img/od-7.jpg?v=d69255b8" alt="OneDrop step 8: Access limitations" loading="lazy" width="414" height="796"><figcaption><b>Access limitations</b><span>Locked gate, dog in the yard, call first... or None. Next stays gray until you pick one.</span></figcaption></figure><figure class="od-step"><div class="od-n">9</div><img src="training-img/od-8.jpg?v=82a1e43b" alt="OneDrop step 9: Drop path obstacles" loading="lazy" width="414" height="796"><figcaption><b>Drop path obstacles</b><span>Sprinklers, dog fence, private lighting, gas or electric, landscaping... or None.</span></figcaption></figure><figure class="od-step"><div class="od-n">10</div><img src="training-img/od-9.jpg?v=4b7ec72c" alt="OneDrop step 10: Neighbor property" loading="lazy" width="414" height="796"><figcaption><b>Neighbor property</b><span>Does the path cross a neighbor's property? Yes or no.</span></figcaption></figure><figure class="od-step"><div class="od-n">11</div><img src="training-img/od-10.jpg?v=0662eed5" alt="OneDrop step 11: Bores (optional)" loading="lazy" width="414" height="796"><figcaption><b>Bores (optional)</b><span>How many road, sidewalk or driveway bores the crew will need, if any.</span></figcaption></figure><figure class="od-step"><div class="od-n">12</div><img src="training-img/od-11.jpg?v=0de02dc9" alt="OneDrop step 12: Temp line" loading="lazy" width="414" height="796"><figcaption><b>Temp line</b><span>Yes, add a photo of the temp, and pick the customer's status. With a working temp that is Has Full Service.</span></figcaption></figure><figure class="od-step"><div class="od-n">13</div><img src="training-img/od-12.jpg?v=499749af" alt="OneDrop step 13: Comments (optional)" loading="lazy" width="414" height="796"><figcaption><b>Comments (optional)</b><span>Anything else the crew should know, up to 250 characters. Then Next to submit.</span></figcaption></figure></div>
+    <p style="font-size:12px;margin:4px 0 0">Map and address blurred on purpose.</p>
   </div>
-  <div class="card" style="grid-column:1/-1"><p class="od-draft">📝 Draft: ITG's exact procedures and photos are coming.</p></div>
-  <div class="take">Locate first, use underground cable, close the pedestal, and never let a temp drop get forgotten. <span class="k">Put in the bury request before you leave.</span></div>
+  <div class="card" style="grid-column:1/-1"><p class="od-draft">📝 Draft: more ITG photos and steps may be added.</p></div>
+  <div class="take">Temp only to keep the customer working, safe spot only, then <span class="k">submit the OneDrop before you leave</span>. The crew buries it in 1 to 5 days.</div>
 </section>
 
 <!-- ===================== MDU ===================== -->
@@ -3790,7 +3806,7 @@ function grpLabel(g){ return (g.n>=1&&g.n<=5?g.n+' · ':'')+g.name; }
     iscan:'Run it on every job: meter on the drop (port 1), not the tap. Flat at −50 is good, −30 fails.',
     bond:'Bond the drop to the home\'s existing ground: six spots, best to last.',
     qcx:'Real jobs from our techs that pass QC. Match these on every job.',
-    ug:'Underground drops from the pedestal, plus temp drops: locating, burying and marking them right.',
+    ug:'Temp drops done safely, and how to submit the OneDrop in Tech 360 so the crew buries it.',
     mdu:'Apartments and condos: access, finding the right line, and working clean in a shared closet.',
     tools:'Every tool you need on the truck, with photos, prices and links to buy them.',
     stock:'The materials to grab at the warehouse before every route, with a checklist to tick off.',
