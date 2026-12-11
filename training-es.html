@@ -986,6 +986,12 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
   </div>
 
   <div class="card" style="grid-column:1/-1">
+    <h3>Qué significa la luz del gateway</h3>
+    <p style="font-size:13.5px">El XB6, el XB7, el XB8 y el XB10 usan la misma luz de estado. La luz del XB3 funciona diferente.</p>
+    <div class="fx-led" id="eq-led" style="margin-top:10px"></div>
+  </div>
+
+  <div class="card" style="grid-column:1/-1">
     <h3>Cajas de TV</h3>
     <p>Las cajas principales se conectan al coax. Las cajas adicionales sirven a las otras TVs. <span class="k">Los diagnósticos OSD solo funcionan en las cajas X1 principales con cable</span> (mira 4.3 Pixelación).</p>
     <div class="eq-grid">
@@ -3907,7 +3913,7 @@ function grpLabel(g){ return (g.n>=1&&g.n<=5?g.n+' · ':'')+g.name; }
     drawSpec();
     // --- LEDs
     var LED=[['#f0b000','','Ámbar fija','Encendiendo y arrancando'],['#f0b000','bl','Ámbar parpadeando','Registrándose: buscando la bajada'],['#2fbf71','bl','Verde parpadeando','Registrándose: preparando la subida'],['','alt','Ámbar / verde','Descarga opcional de firmware'],['#e8edf3','bl','Blanca parpadeando','Conectado pero todavía sin activar (sin nombres ni contraseñas de Wi-Fi)'],['#e8edf3','','Blanca fija','Conectado y funcionando'],['#e5565b','','Roja fija','Error: sin conexión a internet'],['#3b82f6','bl','Azul parpadeando','Modo de emparejamiento WPS (se apaga después de 2 minutos)'],['#2fbf71','fast','Verde rápido','Restablecimiento de fábrica en proceso']];
-    $('fx-led').innerHTML=LED.map(function(l){ return '<span><i class="'+l[1]+'" style="'+(l[0]?'background:'+l[0]+';':'')+'box-shadow:0 0 0 1px var(--line)"></i><b>'+l[2]+'</b></span><span>'+l[3]+'</span>'; }).join('');
+    $('fx-led').innerHTML=LED.map(function(l){ return '<span><i class="'+l[1]+'" style="'+(l[0]?'background:'+l[0]+';':'')+'box-shadow:0 0 0 1px var(--line)"></i><b>'+l[2]+'</b></span><span>'+l[3]+'</span>'; }).join(''); var eqL=$('eq-led'); if(eqL) eqL.innerHTML=$('fx-led').innerHTML;
     // --- OFDMA table
     var COLS=['109–204','204–300','301–396'];
     var SAMP=[['Sano',{tx:[38.5,40.0,41.5],ic:[1.2,1.6,1.9],rp:[2.0,1.75,2.0],at:[38.5,40.0,41.5],rs:[4,4,4],rg:[4,4,4],t3:[0,0,1],t4:[0,0,0]},'Todo pasa: Actual TX 38–42, ICFR por debajo de 3, ranging hecho en los tres bloques.'],
