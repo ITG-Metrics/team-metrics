@@ -988,6 +988,12 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
   </div>
 
   <div class="card" style="grid-column:1/-1">
+    <h3>What the gateway light means</h3>
+    <p style="font-size:13.5px">The XB6, XB7, XB8 and XB10 all use the same status light. The XB3's light works differently.</p>
+    <div class="fx-led" id="eq-led" style="margin-top:10px"></div>
+  </div>
+
+  <div class="card" style="grid-column:1/-1">
     <h3>TV boxes</h3>
     <p>Main boxes connect to the coax. Add-on boxes serve the other TVs. <span class="k">OSD diagnostics only work on the wired main X1 boxes</span> (see 4.3 Pixelation).</p>
     <div class="eq-grid">
@@ -3908,7 +3914,7 @@ function grpLabel(g){ return (g.n>=1&&g.n<=5?g.n+' · ':'')+g.name; }
     drawSpec();
     // --- LEDs
     var LED=[['#f0b000','','Solid amber','Powering up and booting'],['#f0b000','bl','Blinking amber','Registering: finding the downstream'],['#2fbf71','bl','Blinking green','Registering: setting up the upstream'],['','alt','Amber / green','Optional firmware download'],['#e8edf3','bl','Blinking white','Online but not activated yet (Wi-Fi names and passwords not set)'],['#e8edf3','','Solid white','Online and working'],['#e5565b','','Solid red','Error: no internet connection'],['#3b82f6','bl','Blinking blue','WPS pairing mode (times out after 2 minutes)'],['#2fbf71','fast','Fast green','Factory reset in progress']];
-    $('fx-led').innerHTML=LED.map(function(l){ return '<span><i class="'+l[1]+'" style="'+(l[0]?'background:'+l[0]+';':'')+'box-shadow:0 0 0 1px var(--line)"></i><b>'+l[2]+'</b></span><span>'+l[3]+'</span>'; }).join('');
+    $('fx-led').innerHTML=LED.map(function(l){ return '<span><i class="'+l[1]+'" style="'+(l[0]?'background:'+l[0]+';':'')+'box-shadow:0 0 0 1px var(--line)"></i><b>'+l[2]+'</b></span><span>'+l[3]+'</span>'; }).join(''); var eqL=$('eq-led'); if(eqL) eqL.innerHTML=$('fx-led').innerHTML;
     // --- OFDMA table
     var COLS=['109–204','204–300','301–396'];
     var SAMP=[['Healthy',{tx:[38.5,40.0,41.5],ic:[1.2,1.6,1.9],rp:[2.0,1.75,2.0],at:[38.5,40.0,41.5],rs:[4,4,4],rg:[4,4,4],t3:[0,0,1],t4:[0,0,0]},'Everything passes: Actual TX 38–42, ICFR under 3, ranged on all three blocks.'],
