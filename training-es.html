@@ -589,7 +589,7 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
     .tu-line>div:last-child::after{display:none}
     .tu-line>div.k::before{border-color:#10a86a;background:color-mix(in srgb,#10a86a 18%,var(--panel2))}
     .tu-line>div.k b{color:var(--ink)}
-    .tu-sc{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px} .tu-sc button{font-size:13.5px;padding:9px 12px;border-radius:999px;text-align:left} .tu-sc button.on{border-color:#7c3aed;box-shadow:inset 0 0 0 1px #7c3aed;background:color-mix(in srgb,#7c3aed 14%,var(--panel2));font-weight:600}
+    .tu-sc{display:grid;grid-template-columns:1fr;gap:8px;margin-top:8px} .tu-sc button{font-size:13.5px;padding:9px 12px;border-radius:12px;text-align:left;line-height:1.35} @media (min-width:1000px){.tu-sc{grid-template-columns:repeat(5,minmax(0,1fr))} .tu-sc button{font-size:13px;padding:10px;text-align:center}} .tu-sc button.on{border-color:#7c3aed;box-shadow:inset 0 0 0 1px #7c3aed;background:color-mix(in srgb,#7c3aed 14%,var(--panel2));font-weight:600}
     .tu-chk{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin-top:8px}
     .tu-chk label{display:flex;gap:9px;align-items:flex-start;padding:10px 12px;border-radius:10px;background:var(--panel2);border:1px solid var(--line);font-size:13.5px;cursor:pointer}
     .tu-chk input{margin-top:2px;width:18px;height:18px;accent-color:#10a86a;flex:0 0 auto}
