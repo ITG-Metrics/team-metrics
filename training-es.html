@@ -987,8 +987,12 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
 
   <div class="card" style="grid-column:1/-1">
     <h3>Qué significa la luz del gateway</h3>
-    <p style="font-size:13.5px">El XB6, el XB7, el XB8 y el XB10 usan la misma luz de estado. La luz del XB3 funciona diferente.</p>
+    <p style="font-size:13.5px">El XB6, el XB7, el XB8 y el XB10 usan la misma luz de estado. El XB3 es diferente: mira abajo.</p>
     <div class="fx-led" id="eq-led" style="margin-top:10px"></div>
+    <h4 style="margin:18px 0 4px">XB3: una luz para cada función</h4>
+    <p style="font-size:13.5px;margin:0">En vez de una sola luz de estado, el XB3 tiene una fila de luces al frente. Cada una indica una sola cosa.</p>
+    <div class="fx-led" style="margin-top:10px"><span><i style="background:#e8edf3;box-shadow:0 0 0 1px var(--line)"></i><b>Power</b></span><span>Prendida: el gateway tiene corriente. Apagada: no tiene corriente.</span><span><i style="background:#e8edf3;box-shadow:0 0 0 1px var(--line)"></i><b>US / DS</b></span><span>Prendida: enganchado a la señal del cable en las dos direcciones. Parpadeando: todavía buscando, así que revisa el coaxial, los splitters y si hay un apagón.</span><span><i style="background:#e8edf3;box-shadow:0 0 0 1px var(--line)"></i><b>Online</b></span><span>Prendida: registrado y funcionando. Parpadeando: todavía conectándose y cargando su configuración. Apagada: no está en línea.</span><span><i style="background:#e8edf3;box-shadow:0 0 0 1px var(--line)"></i><b>2.4 GHz / 5 GHz</b></span><span>Prendida: esa banda de Wi-Fi está activada. Parpadeando: hay tráfico de Wi-Fi. Apagada: esa banda está desactivada.</span><span><i style="background:#e8edf3;box-shadow:0 0 0 1px var(--line)"></i><b>Tel 1 / Tel 2</b></span><span>Prendida: esa línea de teléfono está activa. Parpadeando: la línea está en uso. Apagada: no hay servicio de teléfono en esa línea.</span></div>
+    <p style="font-size:13px;margin:10px 0 0">Si US / DS sigue parpadeando, primero revisa todas las conexiones de coaxial, luego desconecta el gateway por 30 segundos y deja que vuelva a arrancar.</p>
   </div>
 
   <div class="card" style="grid-column:1/-1">

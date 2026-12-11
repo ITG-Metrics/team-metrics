@@ -989,8 +989,12 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
 
   <div class="card" style="grid-column:1/-1">
     <h3>What the gateway light means</h3>
-    <p style="font-size:13.5px">The XB6, XB7, XB8 and XB10 all use the same status light. The XB3's light works differently.</p>
+    <p style="font-size:13.5px">The XB6, XB7, XB8 and XB10 all use the same status light. The XB3 is different: see below.</p>
     <div class="fx-led" id="eq-led" style="margin-top:10px"></div>
+    <h4 style="margin:18px 0 4px">XB3: one light for each job</h4>
+    <p style="font-size:13.5px;margin:0">Instead of one status light, the XB3 has a row of lights across the front. Each one reports on one thing.</p>
+    <div class="fx-led" style="margin-top:10px"><span><i style="background:#e8edf3;box-shadow:0 0 0 1px var(--line)"></i><b>Power</b></span><span>On: the gateway has power. Off: no power.</span><span><i style="background:#e8edf3;box-shadow:0 0 0 1px var(--line)"></i><b>US / DS</b></span><span>On: locked onto the cable signal both ways. Blinking: still searching, so check the coax, the splits and for an outage.</span><span><i style="background:#e8edf3;box-shadow:0 0 0 1px var(--line)"></i><b>Online</b></span><span>On: registered and working. Blinking: still connecting and loading its settings. Off: not online.</span><span><i style="background:#e8edf3;box-shadow:0 0 0 1px var(--line)"></i><b>2.4 GHz / 5 GHz</b></span><span>On: that Wi-Fi band is turned on. Blinking: Wi-Fi traffic. Off: that band is turned off.</span><span><i style="background:#e8edf3;box-shadow:0 0 0 1px var(--line)"></i><b>Tel 1 / Tel 2</b></span><span>On: that phone line is set up. Blinking: the line is in use. Off: no phone service on that line.</span></div>
+    <p style="font-size:13px;margin:10px 0 0">If US / DS keeps blinking, check every coax connection first, then unplug the gateway for 30 seconds and let it come back up.</p>
   </div>
 
   <div class="card" style="grid-column:1/-1">
