@@ -2188,48 +2188,64 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
 <section class="mod" id="m-cheat" data-title="Hoja de referencia">
   <style>
     .cs-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
-    .cs-box{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--panel)} .cs-box h3{margin:0 0 8px;font-size:15px}
+    .cs-box{border:1px solid color-mix(in srgb,var(--cc,#13955f) 30%,var(--line));border-radius:16px;padding:0 0 6px;background:var(--panel);overflow:hidden;box-shadow:0 4px 14px color-mix(in srgb,var(--cc,#13955f) 10%,transparent)}
+    .cs-box h3{margin:0 0 4px;font-size:15px;padding:11px 14px;color:#fff;background:linear-gradient(120deg,var(--cc,#13955f),color-mix(in srgb,var(--cc,#13955f) 72%,#000));display:flex;align-items:center;gap:8px}
+    .cs-box h3::before{content:var(--ic,'');font-size:18px;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:rgba(255,255,255,.2)}
+    .cs-box table{margin:0 4px;width:calc(100% - 8px)!important} .cs-box tr:nth-child(even) td{background:color-mix(in srgb,var(--cc,#13955f) 6%,transparent)}
+    .cs-box td:first-child{color:var(--cc,#13955f)!important}
+    .cs-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+    .cs-stat{border-radius:16px;padding:14px 14px 12px;color:#fff;background:linear-gradient(140deg,var(--cc),color-mix(in srgb,var(--cc) 70%,#000));position:relative;overflow:hidden;box-shadow:0 6px 16px color-mix(in srgb,var(--cc) 25%,transparent)}
+    .cs-stat::after{content:'';position:absolute;right:-26px;top:-26px;width:80px;height:80px;border-radius:50%;background:rgba(255,255,255,.14)}
+    .cs-stat b{display:block;font-size:26px;line-height:1.1;font-weight:900;letter-spacing:-.01em} .cs-stat span{display:block;font-size:12.5px;opacity:.92;margin-top:4px;font-weight:600}
+    @media(max-width:700px){.cs-stat:last-child:nth-child(odd){grid-column:1/-1}}
     .cs-box table{width:100%;border-collapse:collapse;font-size:13.5px} .cs-box td{padding:4px 6px;border-bottom:1px solid var(--line);vertical-align:top} .cs-box td:first-child{font-weight:700;white-space:nowrap;color:var(--ink)} .cs-box tr:last-child td{border-bottom:0}
     @media print{ #top,#pnav,.pclay,.vo,.rf-end,main > p,section.mod:not(#m-cheat){display:none !important}
       #m-cheat{display:block !important;animation:none !important;opacity:1 !important} #m-cheat .mhead p,#m-cheat .cs-print,#m-cheat .mhead::before,#m-cheat .mhead::after,#m-cheat .mprog,#m-cheat .mprog-l{display:none !important}
       body,html{background:#fff !important} #m-cheat .mhead{padding:0 !important;border:0 !important;margin:0 0 8px !important}
       #m-cheat *{color:#000 !important;background:transparent !important;box-shadow:none !important;opacity:1 !important}
-      #m-cheat .cs-box{break-inside:avoid;border-color:#999 !important;padding:8px 10px} #m-cheat .cs-grid{display:block !important;column-count:2;column-gap:10px} #m-cheat .cs-box{display:block;width:100%;margin:0 0 8px} #m-cheat .cs-box td{font-size:11.5px;padding:3px 5px;border-color:#ccc !important}}
+      #m-cheat .cs-box{break-inside:avoid;border-color:#999 !important;padding:8px 10px} #m-cheat .cs-grid{display:block !important;column-count:2;column-gap:10px} #m-cheat .cs-box{display:block;width:100%;margin:0 0 8px} #m-cheat .cs-box td{font-size:11.5px;padding:3px 5px;border-color:#ccc !important} #m-cheat .cs-stats{display:flex !important;gap:6px;margin-bottom:8px} #m-cheat .cs-stat{border:1px solid #999 !important;padding:6px 8px} #m-cheat .cs-stat b{font-size:16px} #m-cheat .cs-box h3::before{display:none}}
   </style>
   <div class="mhead"><span class="tag">Referencia</span><h2>📋 Hoja de referencia</h2>
   <p>Los números que necesitas en el campo, en una sola página. <span class="k">Guárdala o imprímela.</span></p>
   <button class="cs-print" id="cs-print" style="margin-top:10px">🖨 Imprimir / guardar como PDF</button></div>
+  <div class="cs-stats">
+    <div class="cs-stat" style="--cc:#e0446a"><b>±12 dBmV</b><span>Línea de falla RX SC-QAM</span></div>
+    <div class="cs-stat" style="--cc:#9a5ae6"><b>33 dB</b><span>Mínimo de SNR y MER</span></div>
+    <div class="cs-stat" style="--cc:#d9731f"><b>53 dBmV</b><span>TX demasiado alto</span></div>
+    <div class="cs-stat" style="--cc:#138ea0"><b>−15 dBmV</b><span>Mínimo del slice OFDM</span></div>
+    <div class="cs-stat" style="--cc:#dc2626"><b>−30</b><span>Falla el ingress scan</span></div>
+  </div>
   <div class="cs-grid">
-    <div class="cs-box"><h3>Líneas de falla del PHT</h3><table>
+    <div class="cs-box" style="--cc:#e0446a;--ic:'🚨'"><h3>Líneas de falla del PHT</h3><table>
       <tr><td>SC-QAM RX</td><td>pasando de ±12 dBmV (12.0 pasa, 12.1 falla)</td></tr>
       <tr><td>SC-QAM SNR</td><td>por debajo de 33 dB</td></tr>
       <tr><td>Rebanada OFDM</td><td>por debajo de −15 dBmV</td></tr>
       <tr><td>MER promedio OFDM</td><td>por debajo de 33 dB</td></tr>
       <tr><td>TX</td><td>por debajo de 33, o de 53 para arriba</td></tr>
       <tr><td>Escaneo de ingress</td><td>−30 o más alto falla; pasando de −40 hay que revisar (medidor en el drop, puerto 1)</td></tr></table></div>
-    <div class="cs-box"><h3>Bandas (mid-split)</h3><table>
+    <div class="cs-box" style="--cc:#138ea0;--ic:'📊'"><h3>Bandas (mid-split)</h3><table>
       <tr><td>Subida</td><td>SC-QAM 16.4 · 22.8 · 29.2 · 35.6 MHz + OFDMA hasta ~85 MHz</td></tr>
       <tr><td>Bajada</td><td>empieza en 108 MHz</td></tr>
       <tr><td>SC-QAM</td><td>108–633 MHz</td></tr>
       <tr><td>OFDM 1</td><td>639–807 MHz</td></tr>
       <tr><td>OFDM 2</td><td>813–999 MHz</td></tr>
       <tr><td>Nodos FDX</td><td>108–684 MHz se comparten en las dos direcciones</td></tr></table></div>
-    <div class="cs-box"><h3>dB de cabeza</h3><table>
+    <div class="cs-box" style="--cc:#d49400;--ic:'🧮'"><h3>dB de cabeza</h3><table>
       <tr><td>+3 dB</td><td>más o menos el doble de potencia</td></tr><tr><td>−3 dB</td><td>más o menos la mitad</td></tr><tr><td>+10 dB</td><td>10×</td></tr>
       <tr><td>Pérdidas</td><td>solo súmalas</td></tr><tr><td>Hz → MHz</td><td>quita seis ceros: 153000000 = 153 MHz</td></tr></table></div>
-    <div class="cs-box"><h3>Pérdidas típicas (aprox.)</h3><table>
+    <div class="cs-box" style="--cc:#d9731f;--ic:'📉'"><h3>Pérdidas típicas (aprox.)</h3><table>
       <tr><td>2 vías</td><td>−3.5 dB</td></tr><tr><td>3 vías</td><td>−3.5 pierna alta / −7 piernas bajas</td></tr><tr><td>4 vías</td><td>−7 dB</td></tr>
       <tr><td>100 pies de RG6</td><td>unos −6 dB a 600 MHz, mucho menos de subida</td></tr><tr><td>100 pies de RG11</td><td>unos −3.8 dB a 600 MHz</td></tr></table></div>
-    <div class="cs-box"><h3>Valores de tap</h3><table>
+    <div class="cs-box" style="--cc:#b8449f;--ic:'🔩'"><h3>Valores de tap</h3><table>
       <tr><td>23 · 20</td><td>cerca del amplificador, hardline caliente, quita más</td></tr><tr><td>17 · 14</td><td>a mitad de la línea</td></tr><tr><td>11 · 8</td><td>cerca del final de la línea, menos margen</td></tr>
       <tr><td>Número más grande</td><td>quita más, NO da más señal</td></tr><tr><td>TX alto</td><td>normal en un tap de 23, una alerta en uno de 8</td></tr></table></div>
-    <div class="cs-box"><h3>Códigos de mensaje del PHT</h3><table>
+    <div class="cs-box" style="--cc:#3f6be0;--ic:'💬'"><h3>Códigos de mensaje del PHT</h3><table>
       <tr><td>DSRX</td><td>nivel de bajada fuera de la ventana</td></tr><tr><td>DSSNR</td><td>SNR / MER de bajada demasiado bajo</td></tr><tr><td>USREG</td><td>subida parcial (Reg State no es 4)</td></tr>
       <tr><td>RANGING_STATUS</td><td>no puede hacer ranging en un canal</td></tr><tr><td>Flux / ICFR</td><td>reflejo en la pierna de ese equipo</td></tr><tr><td>T3 / T4</td><td>sin respuesta de ranging / chequeos perdidos (reinicios)</td></tr><tr><td>WAN Score</td><td>salud de una semana; léelo como tendencia</td></tr></table></div>
-    <div class="cs-box"><h3>Herramienta QAM en el tap</h3><table>
+    <div class="cs-box" style="--cc:#9a5ae6;--ic:'🎯'"><h3>Herramienta QAM en el tap</h3><table>
       <tr><td>MER</td><td>estable en los treinta y medio a altos; por debajo de 33 o hundiéndose = falla</td></tr><tr><td>Pre-errores</td><td>unos cuantos está bien; subiendo = se está formando un problema</td></tr><tr><td>Post-errores</td><td>cualquiera = alerta roja</td></tr>
       <tr><td>Encontrar el carrier</td><td>Solo X1 principal con cable (XG1/XG2): mantén Exit → ▼ ▼ → 2 → OSD Diagnostics → Diag Details 2/2</td></tr></table></div>
-    <div class="cs-box"><h3>Arreglarlo o RTM</h3><table>
+    <div class="cs-box" style="--cc:#10a86a;--ic:'🛠️'"><h3>Arreglarlo o RTM</h3><table>
       <tr><td>Mal en el tap</td><td>¿todos los puertos? planta: guarda los escaneos, RTM</td></tr><tr><td>Limpio en el tap</td><td>es tuyo: avanza hacia adentro hasta donde se pone mal</td></tr><tr><td>Internet lento</td><td>primero la prueba por cable; rápido por cable = Wi-Fi, no RF</td></tr><tr><td>Tierra</td><td>14 AWG o más, ≤ 20 pies en una casa</td></tr></table></div>
   </div>
 </section>
@@ -2245,14 +2261,21 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
     .gcats button{font-size:13px;padding:6px 11px;border-radius:999px}
     .gcats button b{font-weight:600;color:var(--mut);margin-left:5px;font-size:12px}
     .glist{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:10px}
-    .gi{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:13px 14px;display:flex;flex-direction:column;gap:7px}
+    .gi,.gcats button{--cc:#0f8f63} .gi[data-c="levels"],.gcats button[data-c="levels"]{--cc:#d49400;--ic:'🔊'} .gi[data-c="quality"],.gcats button[data-c="quality"]{--cc:#9a5ae6;--ic:'🎯'} .gi[data-c="spectrum"],.gcats button[data-c="spectrum"]{--cc:#138ea0;--ic:'📈'} .gi[data-c="plant"],.gcats button[data-c="plant"]{--cc:#c27a10;--ic:'🔩'} .gi[data-c="faults"],.gcats button[data-c="faults"]{--cc:#e0446a;--ic:'⚠️'} .gi[data-c="modem"],.gcats button[data-c="modem"]{--cc:#3f6be0;--ic:'📶'} .gi[data-c="field"],.gcats button[data-c="field"]{--cc:#10a86a;--ic:'🧰'}
+    .gi{background:linear-gradient(180deg,color-mix(in srgb,var(--cc) 10%,var(--panel)) 0,var(--panel) 90px);border:1px solid color-mix(in srgb,var(--cc) 28%,var(--line));border-top:4px solid var(--cc);border-radius:14px;padding:13px 14px;display:flex;flex-direction:column;gap:7px;transition:transform .15s,box-shadow .15s}
+    .gi:hover{transform:translateY(-2px);box-shadow:0 8px 20px color-mix(in srgb,var(--cc) 16%,transparent)}
+    .gi .hd{display:grid!important;grid-template-columns:40px 1fr;column-gap:11px;row-gap:3px;align-items:start} .gi .hd::before{content:var(--ic,'📖');grid-column:1;grid-row:1/3;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:19px;background:color-mix(in srgb,var(--cc) 16%,transparent)}
+    .gi .hd .ct{grid-column:2;grid-row:1;justify-self:start} .gi .hd>div{grid-column:2;grid-row:2;min-width:0}
+    .gcats button[data-c]::before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--cc);margin-right:6px;vertical-align:1px}
+    html .gcats button.on,html[data-mode="light"] .gcats button.on{background:var(--cc)!important;border-color:var(--cc)!important;color:#fff!important} .gcats button.on b{color:#fff;opacity:.85} .gcats button.on::before{background:#fff}
     .gi .hd{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
     .gi h3{margin:0;font-size:17px}
     .gi .al{font-size:12px;color:var(--mut);margin-top:2px}
-    .gi .ct{flex:0 0 auto;font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--dot);border:1px solid color-mix(in srgb,var(--dot) 45%,var(--line));border-radius:999px;padding:2px 8px;white-space:nowrap}
+    .gi .ct{flex:0 0 auto;font-size:10.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--cc);background:color-mix(in srgb,var(--cc) 14%,transparent);border-radius:999px;padding:3px 9px;white-space:nowrap}
     .gi .gd{color:var(--ink);font-size:14.5px;margin:0;transition:filter .2s}
-    .gi .tip{font-size:13px;color:var(--mut);margin:0;transition:filter .2s}
-    .gi .tip b{color:var(--acc)}
+    .gi .tip{font-size:13px;color:var(--ink);opacity:.85;margin:0;transition:filter .2s;background:color-mix(in srgb,var(--cc) 8%,transparent);border-left:3px solid var(--cc);border-radius:0 8px 8px 0;padding:6px 9px}
+    .gi .tip b{color:var(--cc)}
+    .gi .go{color:var(--cc)!important;border-color:color-mix(in srgb,var(--cc) 40%,var(--line))!important}
     .gi .go{align-self:flex-start;font-size:12.5px;padding:5px 10px;margin-top:auto}
     .glist.quiz .gi{cursor:pointer}
     .glist.quiz .gi:not(.rev) .gd,.glist.quiz .gi:not(.rev) .tip{filter:blur(7px);user-select:none}
@@ -3576,7 +3599,7 @@ function grpLabel(g){ return (g.n>=1&&g.n<=5?g.n+' · ':'')+g.name; }
     function chips(){ cats.innerHTML='';
       [['all','Todos']].concat(Object.keys(CAT).map(function(k){ return [k,CAT[k]]; })).forEach(function(p){
         var n=p[0]==='all'?G.length:G.filter(function(g){ return g.c===p[0]; }).length;
-        var b=document.createElement('button'); b.innerHTML=esc(p[1])+'<b>'+n+'</b>'; if(p[0]===cat) b.className='on';
+        var b=document.createElement('button'); b.innerHTML=esc(p[1])+'<b>'+n+'</b>'; if(p[0]===cat) b.className='on'; if(p[0]!=='all') b.setAttribute('data-c',p[0]);
         b.addEventListener('click',function(){ cat=p[0]; chips(); render(); }); cats.appendChild(b); }); }
     window.__GL=G;
     window.__glossOpen=function(term){ cat='all'; q=term; $('g-q').value=term; chips(); render(); };
@@ -3584,7 +3607,7 @@ function grpLabel(g){ return (g.n>=1&&g.n<=5?g.n+' · ':'')+g.name; }
       var rows=order.filter(match);
       if(q){ var ql=q.toLowerCase(); rows.sort(function(x,y){ return (y.t.toLowerCase()===ql)-(x.t.toLowerCase()===ql); }); }
       list.innerHTML=rows.map(function(g){
-        return '<div class="gi"><div class="hd"><div><h3>'+hl(g.t)+'</h3>'+(g.a?'<div class="al">también: '+hl(g.a)+'</div>':'')+'</div><span class="ct">'+esc(CAT[g.c])+'</span></div>'+
+        return '<div class="gi" data-c="'+g.c+'"><div class="hd"><div><h3>'+hl(g.t)+'</h3>'+(g.a?'<div class="al">también: '+hl(g.a)+'</div>':'')+'</div><span class="ct">'+esc(CAT[g.c])+'</span></div>'+
           '<p class="gd">'+hl(g.d)+'</p>'+(g.tip?'<p class="tip"><b>En el campo:</b> '+hl(g.tip)+'</p>':'')+
           '<span class="hint">Toca para ver</span>'+
           (g.m&&modName[g.m]?'<button class="go" data-go="'+g.m+'">→ '+esc(modName[g.m])+'</button>':'')+'</div>';
