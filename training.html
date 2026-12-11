@@ -618,6 +618,7 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
   <p>Everything in this course makes more sense once you can picture the whole trip the signal takes. Here's the short version, the words you'll hear, and then we'll walk it.</p></div>
   <style>
 .vid-card video{width:100%;display:block;border-radius:12px;background:#000;aspect-ratio:16/9}
+.vid-ap{position:relative} .vid-ap button{position:absolute;bottom:12px;font:inherit;font-weight:700;border:0;border-radius:999px;cursor:pointer} .vid-ap .vid-snd{right:12px;padding:8px 14px;background:rgba(15,26,43,.82);color:#fff} .vid-ap .vid-rep{left:12px;padding:6px 12px;font-size:13px;background:rgba(255,255,255,.88);color:#0f1a2b}
 .vid-card .vh{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:8px} .vid-card .vh small{color:var(--mut);font-size:13px}
 </style>
 <div class="card vid-card" style="grid-column:1/-1">
@@ -929,7 +930,7 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
   <p><span class="k">Level is how loud. MER is how clear.</span> Two different things — but they're connected at the edges. Each dot cloud is one symbol the modem has to recognize; <span class="k">red dots</span> are symbols it read wrong. Slide the level all the way up or down and watch what happens to the MER.</p></div>
   <div class="card vid-card" style="grid-column:1/-1">
     <div class="vh"><h3 style="margin:0">🎬 Loud isn't clean</h3><small>Watch a constellation get noisy, then compare a strong but dirty signal to a weak but clean one.</small></div>
-    <video controls preload="none" playsinline poster="training-vid/loud-clean.jpg?v=ca060a95"><source src="training-vid/loud-clean.mp4?v=0cda298a" type="video/mp4"></video>
+    <div class="vid-ap"><video class="vid-auto" muted loop playsinline preload="none" poster="training-vid/loud-clean.jpg?v=ca060a95"><source src="training-vid/loud-clean.mp4?v=0cda298a" type="video/mp4"></video><button type="button" class="vid-rep">↺ From the start</button><button type="button" class="vid-snd">🔇 Tap for sound</button></div>
   </div>
 
   <div class="card">
@@ -1058,7 +1059,7 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
   <p>Almost every fix in this course ends with “re-make the fitting” or “clean up the drop.” This is how. <span class="k">A clean drop is what keeps a job from coming back as a repeat.</span></p></div>
   <div class="card vid-card" style="grid-column:1/-1">
     <div class="vh"><h3 style="margin:0">🎬 How to make a good fitting</h3><small>The six steps, drawn out: cut, strip, fold the braid, push on, compress, tighten.</small></div>
-    <video controls preload="none" playsinline poster="training-vid/fitting.jpg?v=c9d3c5f0"><source src="training-vid/fitting.mp4?v=45346538" type="video/mp4"></video>
+    <div class="vid-ap"><video class="vid-auto" muted loop playsinline preload="none" poster="training-vid/fitting.jpg?v=c9d3c5f0"><source src="training-vid/fitting.mp4?v=45346538" type="video/mp4"></video><button type="button" class="vid-rep">↺ From the start</button><button type="button" class="vid-snd">🔇 Tap for sound</button></div>
   </div>
 
 
@@ -4389,7 +4390,16 @@ function grpLabel(g){ return (g.n>=1&&g.n<=5?g.n+' · ':'')+g.name; }
 })();
 </script>
 <script>
-document.addEventListener('play',function(e){ var v=e.target; if(!v||v.tagName!=='VIDEO') return; try{ if(window.__voAudio && !window.__voAudio.paused) window.__voAudio.pause(); }catch(err){} document.querySelectorAll('.vid-card video').forEach(function(o){ if(o!==v && !o.paused) o.pause(); }); },true);
+function vidSoundOn(v){ try{ if(window.__voAudio && !window.__voAudio.paused) window.__voAudio.pause(); }catch(err){} document.querySelectorAll('.vid-card video').forEach(function(o){ if(o!==v && !o.paused && !o.muted) o.pause(); }); }
+document.addEventListener('play',function(e){ var v=e.target; if(!v||v.tagName!=='VIDEO'||v.muted) return; vidSoundOn(v); },true);
+(function(){ var vids=[].slice.call(document.querySelectorAll('video.vid-auto')); if(!vids.length) return;
+  var io='IntersectionObserver' in window ? new IntersectionObserver(function(es){ es.forEach(function(e){ var v=e.target; if(e.isIntersecting){ if(v.preload==='none') v.preload='auto'; var p=v.play(); if(p&&p.catch) p.catch(function(){}); } else if(!v.paused) v.pause(); }); },{threshold:.5}) : null;
+  vids.forEach(function(v){ if(io) io.observe(v); var w=v.parentNode, b=w.querySelector('.vid-snd'), r=w.querySelector('.vid-rep');
+    function lbl(){ b.textContent=v.muted?'\ud83d\udd07 Tap for sound':'\ud83d\udd0a Sound on'; }
+    b.addEventListener('click',function(){ v.muted=!v.muted; if(!v.muted){ v.currentTime=0; v.loop=false; vidSoundOn(v); } else v.loop=true; lbl(); v.play(); });
+    r.addEventListener('click',function(){ v.currentTime=0; v.play(); });
+    v.addEventListener('ended',function(){ v.muted=true; v.loop=true; lbl(); v.play(); });
+    v.addEventListener('volumechange',lbl); }); })();
 </script>
 </body>
 </html>
