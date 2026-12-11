@@ -589,6 +589,7 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
     .tu-line>div:last-child::after{display:none}
     .tu-line>div.k::before{border-color:#10a86a;background:color-mix(in srgb,#10a86a 18%,var(--panel2))}
     .tu-line>div.k b{color:var(--ink)}
+    .tu-sc{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px} .tu-sc button{font-size:13.5px;padding:9px 12px;border-radius:999px;text-align:left} .tu-sc button.on{border-color:#7c3aed;box-shadow:inset 0 0 0 1px #7c3aed;background:color-mix(in srgb,#7c3aed 14%,var(--panel2));font-weight:600}
     .tu-chk{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin-top:8px}
     .tu-chk label{display:flex;gap:9px;align-items:flex-start;padding:10px 12px;border-radius:10px;background:var(--panel2);border:1px solid var(--line);font-size:13.5px;cursor:pointer}
     .tu-chk input{margin-top:2px;width:18px;height:18px;accent-color:#10a86a;flex:0 0 auto}
@@ -643,16 +644,17 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
       <div data-i="🧪" class="k"><b>El PHT pasa</b></div>
       <div data-i="✅">Cierra el trabajo</div>
     </div>
-    <h3 style="margin:16px 0 4px">¿Pasa o falla? Prueba un trabajo</h3>
-    <div class="tu-chk" id="tu-chk">
-      <label><input type="checkbox" id="tu-scan" checked><span>Ingress scan hecho y subido</span></label>
-      <label><input type="checkbox" id="tu-after" checked><span>El scan fue <b>después</b> de ponerte en el trabajo</span></label>
-      <label><input type="checkbox" id="tu-pht" checked><span>PHT pasando al cerrar</span></label>
-      <label><input type="checkbox" id="tu-u31"><span>Cerrado con un RTM U31 que afecta el servicio</span></label>
+    <h3 style="margin:16px 0 4px">¿Pasa o falla? Elige un trabajo</h3>
+    <div class="tu-sc" id="tu-sc">
+      <button type="button" data-r="pass" class="on">✅ Scan después de iniciar, el PHT pasó</button>
+      <button type="button" data-r="noscan">📵 Se olvidó el ingress scan</button>
+      <button type="button" data-r="before">🚚 Scan en la entrada, y luego se puso en el trabajo</button>
+      <button type="button" data-r="pht">🧪 Buen scan, cerrado con un PHT fallando</button>
+      <button type="button" data-r="ex">🚧 Problema de planta comprobado en el tap: RTM U31</button>
     </div>
     <div class="tu-res pass" id="tu-res">
       <div data-r="pass"><b>✅ Pasa tool usage</b>Scan después de ponerte en el trabajo, subido, y el PHT pasó.</div>
-      <div data-r="ex"><b>➖ No cuenta</b>Un RTM U31 que afecta el servicio saca el trabajo de tool usage. No cuenta ni a favor ni en contra. Mira abajo cuándo aplica.</div>
+      <div data-r="ex"><b>➖ No cuenta</b>El problema estaba en la planta, afecta el servicio del cliente y lo comprobaste en el tap. El RTM U31 que afecta el servicio saca el trabajo de tool usage: no cuenta ni a favor ni en contra. Más sobre U31 abajo.</div>
       <div data-r="noscan"><b>❌ Falla: sin ingress scan</b>El PHT pasó, pero sin un scan subido el trabajo falla.</div>
       <div data-r="before"><b>❌ Falla: scan antes de iniciar</b>La hora del scan es antes de que te pusieras en el trabajo, así que no cuenta. Primero ponte en el trabajo, luego haz el scan.</div>
       <div data-r="pht"><b>❌ Falla: PHT fallando al cerrar</b>El scan estaba bien, pero el trabajo se cerró con un PHT fallando.</div>
@@ -710,12 +712,9 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
   <button class="scriptbtn" data-script="s-score" style="margin-top:14px">🎙 Guion de la narración</button>
   <div class="script" id="s-score"><span class="lbl">Módulo 0.5 · ~1:30</span><p>Tres números deciden cómo te va: tool usage, tNPS y FTR. Tool usage tiene una meta de noventa y nueve y medio por ciento, y un trabajo solo pasa cuando se cumplen dos cosas. Primero, haces y subes el ingress scan después de ponerte en el trabajo. Un scan de antes de tu hora de inicio no cuenta, aunque haya salido limpio. Segundo, el PHT tiene que pasar cuando cierras. Si falla cualquiera de las dos, el trabajo falla. La única excepción es un RTM U31 que afecta el servicio: cuando un problema de planta antes del tap está afectando el servicio del cliente y lo comprobaste en el puerto del tap, el trabajo sale por completo de tool usage. No cuenta ni a favor ni en contra. Un fallo en cien trabajos te baja a noventa y nueve, y hacen falta unos cien trabajos limpios para recuperarte. El tNPS es la encuesta del cliente, del cero al diez. Los nueve y diez te ayudan, del cero al seis te perjudican, y los siete y ocho igual te bajan la puntuación. Así que llama antes, explica lo que hiciste, diles qué pasa después y deja todo limpio y funcionando. FTR significa bien a la primera: si se completa una llamada de problema en ese cliente dentro de treinta días de tu trabajo, cuenta en tu contra. La meta es noventa y tres por ciento. La mayoría de las repeticiones son algo que ya estaba ahí cuando te fuiste. Haz el scan después de ponerte en el trabajo, cierra con un PHT que pase y no dejes nada que te haga volver.</p></div>
   <script>(function(){
-    var ids=['tu-scan','tu-after','tu-pht','tu-u31'],el={};ids.forEach(function(i){el[i]=document.getElementById(i);});if(!el['tu-scan'])return;
-    var res=document.getElementById('tu-res');
-    function tu(){var r;if(el['tu-u31'].checked)r='ex';else if(!el['tu-scan'].checked)r='noscan';else if(!el['tu-after'].checked)r='before';else if(!el['tu-pht'].checked)r='pht';else r='pass';
-      el['tu-after'].disabled=!el['tu-scan'].checked;
-      res.className='tu-res '+(r==='pass'?'pass':r==='ex'?'ex':'fail');res.querySelectorAll('[data-r]').forEach(function(d){d.classList.toggle('on',d.dataset.r===r);});}
-    ids.forEach(function(i){el[i].addEventListener('change',tu);});tu();
+    var sc=document.getElementById('tu-sc'),res=document.getElementById('tu-res');if(!sc)return;
+    function tu(r){res.className='tu-res '+(r==='pass'?'pass':r==='ex'?'ex':'fail');res.querySelectorAll('[data-r]').forEach(function(d){d.classList.toggle('on',d.dataset.r===r);});sc.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x.dataset.r===r);});}
+    sc.addEventListener('click',function(e){var b=e.target.closest('button');if(b)tu(b.dataset.r);});tu('pass');
     var n={p:19,s:1,d:0};
     function np(){['p','s','d'].forEach(function(k){document.getElementById('np-'+k).textContent=n[k];});var t=n.p+n.s+n.d;document.getElementById('np-v').textContent=t?Math.round((n.p-n.d)/t*1000)/10:'–';}
     document.getElementById('np-calc').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;n[b.dataset.k]=Math.max(0,Math.min(99,n[b.dataset.k]+(+b.dataset.d)));np();});np();
