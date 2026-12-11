@@ -81,7 +81,7 @@ button.on{background:color-mix(in srgb,var(--acc) 16%,var(--panel2));border-colo
 <style id="themes">
 /* per-module hue (decorative only; pass/fail colours unchanged) */
 #m-start{--hue:#37e29a} #m-basics{--hue:#3fb0c0} #m-talk{--hue:#7aa2ff} #m-decibel{--hue:#f0b000} #m-rx-tx{--hue:#ff8a4c}
-#m-quality{--hue:#c58cff} #m-bond{--hue:#e8a33d} #m-tools{--hue:#ea580c} #m-stock{--hue:#65a30d} #m-equip{--hue:#0ea5a4} #m-qcx{--hue:#2fa8d8} #m-tap{--hue:#e07ad0} #m-quiz{--hue:#37e29a} #m-pixel{--hue:#ff6b8b} #m-windows{--hue:#37e29a} #m-scan{--hue:#3fb0c0} #m-impairments{--hue:#ff6b8b} #m-localize{--hue:#f0b000} #m-pht{--hue:#7aa2ff} #m-glossary{--hue:#9fb0c3} #m-upstream{--hue:#ffa94d} #m-maps{--hue:#38bdf8} #m-iscan{--hue:#f87171} #m-calls{--hue:#f472b6} #m-fdx{--hue:#a78bfa} #m-drop{--hue:#4fd1a5} #m-leave{--hue:#37e29a} #m-cheat{--hue:#9fb0c3}
+#m-quality,.mcard[data-id="quality"]{--hue:#c58cff} #m-bond,.mcard[data-id="bond"]{--hue:#e8a33d} #m-tools,.mcard[data-id="tools"]{--hue:#ea580c} #m-stock,.mcard[data-id="stock"]{--hue:#65a30d} #m-equip,.mcard[data-id="equip"]{--hue:#0ea5a4} #m-qcx,.mcard[data-id="qcx"]{--hue:#2fa8d8} #m-tap,.mcard[data-id="tap"]{--hue:#e07ad0} #m-quiz,.mcard[data-id="quiz"]{--hue:#37e29a} #m-pixel,.mcard[data-id="pixel"]{--hue:#ff6b8b} #m-windows,.mcard[data-id="windows"]{--hue:#37e29a} #m-scan,.mcard[data-id="scan"]{--hue:#3fb0c0} #m-impairments,.mcard[data-id="impairments"]{--hue:#ff6b8b} #m-localize,.mcard[data-id="localize"]{--hue:#f0b000} #m-pht,.mcard[data-id="pht"]{--hue:#7aa2ff} #m-glossary,.mcard[data-id="glossary"]{--hue:#9fb0c3} #m-upstream,.mcard[data-id="upstream"]{--hue:#ffa94d} #m-maps,.mcard[data-id="maps"]{--hue:#38bdf8} #m-iscan,.mcard[data-id="iscan"]{--hue:#f87171} #m-calls,.mcard[data-id="calls"]{--hue:#f472b6} #m-fdx,.mcard[data-id="fdx"]{--hue:#a78bfa} #m-drop,.mcard[data-id="drop"]{--hue:#4fd1a5} #m-leave,.mcard[data-id="leave"]{--hue:#37e29a} #m-cheat,.mcard[data-id="cheat"]{--hue:#9fb0c3}
 
 .mprog,.mprog-l{display:none}
 /* ===== A · COLOR-CODED ===== */
@@ -160,9 +160,9 @@ html[data-theme="meter"] .gval{color:#38f28f;text-shadow:0 0 10px rgba(56,242,14
 html[data-theme="color"][data-mode="light"]{--bg:#eef2f7;--panel:#ffffff;--panel2:#f4f7fb;--ink:#172033;--mut:#56637a;--line:#d3dae6;--acc:#0f9d63;--warn:#b77900;--bad:#d1343d}
 html[data-mode="light"] body{background:var(--bg)}
 html[data-mode="light"] #m-start{--hue:#10a86a} html[data-mode="light"] #m-basics{--hue:#138ea0} html[data-mode="light"] #m-talk{--hue:#3f6be0}
-html[data-mode="light"] #m-decibel{--hue:#d49400} html[data-mode="light"] #m-rx-tx{--hue:#e5672a} html[data-mode="light"] #m-quality{--hue:#9a5ae6} html[data-mode="light"] #m-tap{--hue:#b8449f} html[data-mode="light"] #m-quiz{--hue:#10a86a} html[data-mode="light"] #m-pixel{--hue:#e0446a}
+html[data-mode="light"] #m-decibel,html[data-mode="light"] .mcard[data-id="decibel"]{--hue:#d49400} html[data-mode="light"] #m-rx-tx,html[data-mode="light"] .mcard[data-id="rx-tx"]{--hue:#e5672a} html[data-mode="light"] #m-quality,html[data-mode="light"] .mcard[data-id="quality"]{--hue:#9a5ae6} html[data-mode="light"] #m-tap,html[data-mode="light"] .mcard[data-id="tap"]{--hue:#b8449f} html[data-mode="light"] #m-quiz,html[data-mode="light"] .mcard[data-id="quiz"]{--hue:#10a86a} html[data-mode="light"] #m-pixel,html[data-mode="light"] .mcard[data-id="pixel"]{--hue:#e0446a}
 html[data-mode="light"] #m-windows{--hue:#10a86a} html[data-mode="light"] #m-scan{--hue:#138ea0} html[data-mode="light"] #m-impairments{--hue:#e0446a}
-html[data-mode="light"] #m-localize{--hue:#d49400} html[data-mode="light"] #m-bond{--hue:#c27a10} html[data-mode="light"] #m-tools{--hue:#c2410c} html[data-mode="light"] #m-stock{--hue:#4d7c0f} html[data-mode="light"] #m-equip{--hue:#0b7f7e} html[data-mode="light"] #m-qcx{--hue:#1b7fae} html[data-mode="light"] #m-pht{--hue:#3f6be0} html[data-mode="light"] #m-glossary{--hue:#6b7a90} html[data-mode="light"] #m-upstream{--hue:#d9731f} html[data-mode="light"] #m-maps{--hue:#0284c7} html[data-mode="light"] #m-iscan{--hue:#dc2626} html[data-mode="light"] #m-calls{--hue:#db2777} html[data-mode="light"] #m-fdx{--hue:#7c3aed} html[data-mode="light"] #m-drop{--hue:#14946a} html[data-mode="light"] #m-leave{--hue:#10a86a} html[data-mode="light"] #m-cheat{--hue:#6b7a90}
+html[data-mode="light"] #m-localize,html[data-mode="light"] .mcard[data-id="localize"]{--hue:#d49400} html[data-mode="light"] #m-bond,html[data-mode="light"] .mcard[data-id="bond"]{--hue:#c27a10} html[data-mode="light"] #m-tools,html[data-mode="light"] .mcard[data-id="tools"]{--hue:#c2410c} html[data-mode="light"] #m-stock,html[data-mode="light"] .mcard[data-id="stock"]{--hue:#4d7c0f} html[data-mode="light"] #m-equip,html[data-mode="light"] .mcard[data-id="equip"]{--hue:#0b7f7e} html[data-mode="light"] #m-qcx,html[data-mode="light"] .mcard[data-id="qcx"]{--hue:#1b7fae} html[data-mode="light"] #m-pht,html[data-mode="light"] .mcard[data-id="pht"]{--hue:#3f6be0} html[data-mode="light"] #m-glossary,html[data-mode="light"] .mcard[data-id="glossary"]{--hue:#6b7a90} html[data-mode="light"] #m-upstream,html[data-mode="light"] .mcard[data-id="upstream"]{--hue:#d9731f} html[data-mode="light"] #m-maps,html[data-mode="light"] .mcard[data-id="maps"]{--hue:#0284c7} html[data-mode="light"] #m-iscan,html[data-mode="light"] .mcard[data-id="iscan"]{--hue:#dc2626} html[data-mode="light"] #m-calls,html[data-mode="light"] .mcard[data-id="calls"]{--hue:#db2777} html[data-mode="light"] #m-fdx,html[data-mode="light"] .mcard[data-id="fdx"]{--hue:#7c3aed} html[data-mode="light"] #m-drop,html[data-mode="light"] .mcard[data-id="drop"]{--hue:#14946a} html[data-mode="light"] #m-leave,html[data-mode="light"] .mcard[data-id="leave"]{--hue:#10a86a} html[data-mode="light"] #m-cheat,html[data-mode="light"] .mcard[data-id="cheat"]{--hue:#6b7a90}
 html[data-mode="light"] .card{box-shadow:0 1px 2px rgba(20,30,50,.06),0 6px 18px rgba(20,30,50,.06)}
 html[data-mode="light"] .mhead{box-shadow:0 8px 24px rgba(20,30,50,.08)}
 html[data-mode="light"] .mhead::after{opacity:.2}
@@ -267,21 +267,42 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
   <style>
     .hero h1{font-size:clamp(28px,5.4vw,42px);margin-top:10px}
     .mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin-top:6px}
-    .mcard{text-align:left;padding:14px 15px;border-radius:12px;display:block;width:100%}
-    .mcard .n{font-size:12px;color:var(--acc);font-weight:700;letter-spacing:.05em}
-    .mcard .t{display:block;font-weight:700;font-size:16px;margin:2px 0 4px;color:var(--ink)}
-    .mcard .d{display:block;font-size:13.5px;color:var(--mut);line-height:1.45}
+    #m-start .hero.mhead{border:0;color:#fff;padding:30px 28px 24px;background:radial-gradient(120% 140% at 0% 0%,#18c27e 0%,#0f8f63 45%,#0b5d55 100%);box-shadow:0 10px 30px rgba(11,93,85,.25)}
+    #m-start .hero.mhead::after{display:none} #m-start .hero h1{color:#fff;max-width:18ch;letter-spacing:-.02em;line-height:1.1} #m-start .hero p{color:#fff;opacity:.92}
+    #m-start .hero .tag{background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.3)}
+    #m-start .hero .st-wave{position:absolute;right:-20px;bottom:-14px;width:60%;max-width:520px;opacity:.32;pointer-events:none}
+    #m-start .hero .st-wave path{animation:stw 6s linear infinite} #m-start .hero .st-wave path:nth-child(2){animation-duration:9s} #m-start .hero .st-wave path:nth-child(3){animation-duration:13s}
+    @keyframes stw{from{transform:translateX(0)}to{transform:translateX(-130px)}}
+    @media (prefers-reduced-motion:reduce){#m-start .hero .st-wave path{animation:none}}
+    #m-start .hero .rf-prog{position:relative;background:transparent;border:0;box-shadow:none;padding:0;margin:18px 0 0;color:#fff}
+    #m-start .hero .rf-prog::before{display:none} #m-start .hero .fq-bar{background:rgba(255,255,255,.3);max-width:220px} #m-start .hero .fq-bar i{background:#fff} #m-start .hero .fq-meta{color:#fff;opacity:.95}
+    #m-start .hero .rf-go{background:#fff;color:#0b5d55;border:0;border-radius:999px;padding:11px 18px;font-weight:800;box-shadow:0 6px 18px rgba(0,0,0,.18)} #m-start .hero .rf-reset{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.45);border-radius:999px}
+    #m-start .hero .rf-prog a{color:#fff!important}
+    .mgrid{display:block;margin-top:6px}
+    .mlane{margin-top:18px} .mlane .mgrp{margin-top:0;border-bottom:0;padding-bottom:8px;align-items:center}
+    .mlane .mgrp b::before{content:'';display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--gcol);margin-right:8px;vertical-align:1px}
+    .mnav{display:none;gap:6px;margin-left:8px} body.pcok .mnav{display:inline-flex} .mnav button{width:30px;height:30px;border-radius:50%;padding:0;font-size:15px;line-height:1}
+    .mtrack{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 12px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+    #mgrid .mcard{flex:0 0 210px;width:auto;min-height:232px;border:0;border-radius:18px;padding:16px;text-align:left;color:#fff;background:linear-gradient(160deg,var(--hue,#13955f),color-mix(in srgb,var(--hue,#13955f) 68%,#000));display:flex;flex-direction:column;justify-content:flex-end;gap:2px;position:relative;overflow:hidden;scroll-snap-align:start;cursor:pointer;box-shadow:0 6px 16px color-mix(in srgb,var(--hue,#13955f) 25%,transparent);transition:transform .15s}
+    #mgrid .mcard:hover{transform:translateY(-3px)} #mgrid .mcard::after{content:'';position:absolute;right:-34px;top:-34px;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.14);pointer-events:none}
+    #mgrid .mcard .e{position:absolute;left:16px;top:14px;font-size:40px;line-height:1}
+    #mgrid .mcard .n{font-size:11.5px;color:#fff;opacity:.85;font-weight:800;letter-spacing:.08em} #mgrid .mcard .t{display:block;font-weight:800;font-size:17px;line-height:1.2;margin:2px 0 4px;color:#fff}
+    #mgrid .mcard .d{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-size:12.5px;color:#fff;opacity:.9;line-height:1.4}
+    #mgrid .mcard.done .n::after{content:""} #mgrid .mcard.done::before{content:'✓';position:absolute;right:12px;top:12px;z-index:1;width:28px;height:28px;border-radius:50%;background:#fff;color:#0b5d55;display:grid;place-items:center;font-weight:900;font-size:15px}
+    @media(max-width:600px){#mgrid .mcard{flex-basis:72%;min-height:220px}}
   </style>
   <div class="hero mhead">
+    <svg class="st-wave" viewBox="0 0 520 220" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="3"><path d="M0 120 Q 32.5 40 65 120 T 130 120 T 195 120 T 260 120 T 325 120 T 390 120 T 455 120 T 520 120 T 585 120 T 650 120"/><path d="M0 150 Q 32.5 110 65 150 T 130 150 T 195 150 T 260 150 T 325 150 T 390 150 T 455 150 T 520 150 T 585 150 T 650 150" opacity=".6"/><path d="M0 180 Q 32.5 160 65 180 T 130 180 T 195 180 T 260 180 T 325 180 T 390 180 T 455 180 T 520 180 T 585 180 T 650 180" opacity=".35"/></g></svg>
     <span class="tag">Cable &amp; DOCSIS basics · basics to troubleshooting</span>
     <h1>See the problem before you leave the house.</h1>
     <p style="font-size:clamp(16px,2.4vw,18px);max-width:64ch">Short, hands-on modules, grouped from the basics up, that take you from “I read RX and TX” to “I can look at a scan and tell you where the problem is.” Everything here moves — drag it, flip it, tap it.</p>
+    <div id="rf-prog-slot"></div>
   </div>
+  <div class="mgrid" id="mgrid"></div>
   <div class="card">
     <h3>Why this matters</h3>
     <p style="margin:0">Most repeats and FTR fails trace back to RF problems that were <span class="k">already visible on the meter</span> before the tech left. Learn to read what the meter is telling you and you stop coming back to the same house.</p>
   </div>
-  <div class="mgrid" id="mgrid"></div>
   <div class="card">
     <h3>How to use it</h3>
     <p style="margin:0">First time through, start with <a href="#basics">🧭 The big picture</a>, then go in order — each module builds on the last. Every module has a <span class="k">🎙 voiceover</span> that plays when you open it (turn Auto-play off if you'd rather read). Hit a term you don't know? The <a href="#glossary">📖 Glossary</a> has it.</p>
@@ -3593,15 +3614,16 @@ function grpLabel(g){ return (g.n>=1&&g.n<=5?g.n+' · ':'')+g.name; }
   MODS.forEach(function(m){ m.code=MODCODE[m.id]||''; m.grp=MODGRP[m.id]; m.num=NOPROG[m.id]?0:++cnt; });
   function num(m){ return m.num; }
   function label(i){ var m=MODS[i]; return (m.code?m.code+' ':'')+(ICON[m.id]||'')+m.title; }
-  var lastG=null, lastCG=null;
+  var lastG=null, lastCG=null, curTrack=null, GCOL=['#10a86a','#138ea0','#c27a10','#3f6be0','#e0446a','#7c3aed','#6b7a90'], CICON={decibel:'🔊','rx-tx':'↕️',quality:'🎯',drop:'🔌',windows:'📏',tap:'🔩',scan:'📈',pht:'🧪',impairments:'⚠️',localize:'🔍',pixel:'📺',upstream:'⬆️',fdx:'🚀'};
   MODS.forEach(function(m,i){
     if(m.grp && m.grp!==lastG){ lastG=m.grp; var h=document.createElement('div'); h.className='ngrp'; h.textContent=grpLabel(m.grp); nav.appendChild(h); }
     var a=document.createElement('a'); a.href='#'+m.id; a.innerHTML=(m.code?'<span>'+m.code+'</span>':'')+(ICON[m.id]||'')+m.title; a.setAttribute('data-id',m.id); nav.appendChild(a);
     if(i){
-      if(m.grp && m.grp!==lastCG){ lastCG=m.grp; var gh=document.createElement('div'); gh.className='mgrp'; gh.setAttribute('data-g',m.grp.n); gh.innerHTML='<b>'+grpLabel(m.grp)+'</b><span class="gc"></span>'; mgridEl.appendChild(gh); }
+      if(m.grp && m.grp!==lastCG){ lastCG=m.grp; var ln=document.createElement('div'); ln.className='mlane'; ln.style.setProperty('--gcol',GCOL[m.grp.n]||'#13955f'); var gh=document.createElement('div'); gh.className='mgrp'; gh.setAttribute('data-g',m.grp.n); gh.innerHTML='<b>'+grpLabel(m.grp)+'</b><span><span class="gc"></span><span class="mnav"><button type="button" aria-label="‹">‹</button><button type="button" aria-label="›">›</button></span></span>'; ln.appendChild(gh); curTrack=document.createElement('div'); curTrack.className='mtrack'; ln.appendChild(curTrack); mgridEl.appendChild(ln);
+        (function(t,bs){ bs[0].addEventListener('click',function(){ t.scrollBy({left:-t.clientWidth*0.8,behavior:'smooth'}); }); bs[1].addEventListener('click',function(){ t.scrollBy({left:t.clientWidth*0.8,behavior:'smooth'}); }); })(curTrack,gh.querySelectorAll('.mnav button')); }
       var b=document.createElement('button'); b.className='mcard'; b.setAttribute('data-id',m.id);
-      b.innerHTML='<span class="n">'+(m.code?'MODULE '+m.code:'')+'</span><span class="t">'+(ICON[m.id]||'')+m.title+'</span><span class="d">'+(blurbs[m.id]||'')+'</span>';
-      b.addEventListener('click',function(){ location.hash=m.id; }); mgridEl.appendChild(b); }
+      b.innerHTML='<span class="e">'+((ICON[m.id]||CICON[m.id]||'').trim())+'</span><span class="n">'+(m.code?'MODULE '+m.code:'')+'</span><span class="t">'+m.title+'</span><span class="d">'+(blurbs[m.id]||'')+'</span>';
+      b.addEventListener('click',function(){ location.hash=m.id; }); (curTrack||mgridEl).appendChild(b); }
     // header tag and voiceover label carry the module code
     var tg=m.el.querySelector('.mhead .tag'); if(tg && m.id!=='start' && m.grp) tg.textContent=(m.code?'Module '+m.code+' · ':'')+m.grp.name;
     var vl=m.el.querySelector('.script .lbl'); if(vl && m.code){ var w=vl.firstChild; if(w&&w.nodeType===3) w.nodeValue=w.nodeValue.replace(/^(\S+)\s+\d+(\s*·)/,'$1 '+m.code+'$2'); }
@@ -4109,7 +4131,7 @@ function grpLabel(g){ return (g.n>=1&&g.n<=5?g.n+' · ':'')+g.name; }
     var nums=MODS.filter(function(m){ return m.num; });
     function save(){ try{ localStorage.setItem(KEY,JSON.stringify(P)); }catch(e){} }
     var cards=[].slice.call(mgridEl.querySelectorAll('.mcard'));
-    var box=document.createElement('div'); box.className='card rf-prog'; mgridEl.parentNode.insertBefore(box,mgridEl);
+    var box=document.createElement('div'); box.className='card rf-prog'; var slot=document.getElementById('rf-prog-slot'); if(slot) slot.appendChild(box); else mgridEl.parentNode.insertBefore(box,mgridEl);
     function paint(){
       nav.querySelectorAll('a').forEach(function(a){ a.classList.toggle('done',!!P.done[a.getAttribute('data-id')]); });
       cards.forEach(function(c){ c.classList.toggle('done',!!P.done[c.getAttribute('data-id')]); });
