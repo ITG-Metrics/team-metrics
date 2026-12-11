@@ -708,6 +708,9 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
     .pal{display:flex;flex-wrap:wrap;gap:7px;margin:6px 0 12px}
     .pal button{font-size:13px;padding:7px 11px}
     .pal button .db{font-variant-numeric:tabular-nums;color:var(--mut);margin-left:6px}
+    @media (max-width:640px){ #db-pal{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:4px;margin-bottom:8px;scrollbar-width:thin} #db-pal button{flex:0 0 auto;white-space:nowrap}
+      #db-chain{flex-wrap:nowrap !important;overflow-x:auto;-webkit-overflow-scrolling:touch} #db-chain>*{flex:0 0 auto;white-space:nowrap}
+      #m-decibel .big#db-final{font-size:28px} }
     .pal button.gain .db{color:var(--acc)}
     .chain{display:flex;flex-wrap:wrap;align-items:center;gap:6px;min-height:42px;padding:8px;border-radius:10px;background:var(--panel2);border:1px solid var(--line)}
     .chip{font-size:12.5px;padding:5px 10px;border-radius:8px;border:1px solid var(--line);background:var(--panel);white-space:nowrap}
@@ -790,18 +793,18 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
     <div class="pal" id="db-pal"></div>
     <div class="chain" id="db-chain"></div>
     <div style="display:flex;gap:8px;margin-top:8px"><button id="db-undo">↶ Deshacer</button><button id="db-clear">Borrar</button></div>
-    <div class="eq" id="db-eq"></div>
-    <div style="display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-top:12px">
+    <div style="display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-top:10px">
       <div><div style="font-size:12px;color:var(--mut)">Lo que ve el módem (a mitad de banda, ~600 MHz)</div><div class="big" id="db-final">–</div></div>
       <span class="pill" id="db-status"></span>
     </div>
-    <div id="db-meter"></div>
-    <div class="eq" id="db-power"></div>
-    <h3 style="margin:20px 0 4px">Todo el espectro en el módem</h3>
-    <p style="margin:0 0 10px">El cable no pierde lo mismo en todas partes: <span class="k">mientras más alta la frecuencia, más pierde</span>. Los splitters y el ground block cuestan más o menos lo mismo en toda la banda. Agrega un tramo de cable y lo anaranjado muestra lo que le quitó a cada canal: un poco abajo, mucho arriba. Agrega un splitter y lo anaranjado es casi parejo. Pasa el cursor o toca un canal para ver su nivel y el resultado del PHT.</p>
-    <div class="svgwrap"><svg id="db-spec" viewBox="0 0 760 300" role="img" aria-label="Espectro de bajada en el módem para el camino que armaste"></svg></div>
+    <div class="svgwrap" style="margin-top:8px"><svg id="db-spec" viewBox="0 0 760 300" role="img" aria-label="Espectro de bajada en el módem para el camino que armaste"></svg></div>
     <div class="legend"><div><span class="sw" style="background:var(--bar)"></span>Nivel en el módem</div><div><span class="sw" style="background:none;border-top:2px dashed var(--warn);height:0;border-radius:0"></span>Nivel que salió del tap</div><div><span class="sw" style="background:#ff5c61;height:2px;border-radius:0"></span>Líneas de falla del PHT</div><div><span class="sw" style="background:var(--warn);opacity:.55"></span>Lo que quitó la última pieza</div></div>
     <div class="eq" id="db-band"></div>
+    <div class="eq" id="db-eq"></div>
+    <div id="db-meter"></div>
+    <div class="eq" id="db-power"></div>
+    <h3 style="margin:14px 0 4px">Todo el espectro en el módem</h3>
+    <p style="margin:0 0 10px">El cable no pierde lo mismo en todas partes: <span class="k">mientras más alta la frecuencia, más pierde</span>. Los splitters y el ground block cuestan más o menos lo mismo en toda la banda. Agrega un tramo de cable y lo anaranjado muestra lo que le quitó a cada canal: un poco abajo, mucho arriba. Agrega un splitter y lo anaranjado es casi parejo. Pasa el cursor o toca un canal para ver su nivel y el resultado del PHT.</p>
     <p style="font-size:12px;margin:10px 0 0">Las pérdidas de las piezas son valores típicos a unos 600 MHz. La pérdida del cable se ajusta según la frecuencia; el tap se muestra plano para que solo veas lo que hace el camino. Las piezas reales varían un poco según la marca.</p>
   </div>
   <div class="take">En dB nunca multiplicas. <span class="k">Nivel del tap − cada pérdida = lo que ve el módem.</span></div>
@@ -4408,5 +4411,6 @@ document.addEventListener('play',function(e){ var v=e.target; if(!v||v.tagName!=
     v.addEventListener('ended',function(){ v.muted=true; v.loop=true; lbl(); v.play(); });
     v.addEventListener('volumechange',lbl); }); })();
 </script>
+<script>(function(){ var c=document.getElementById('db-chain'); if(!c||!window.MutationObserver) return; new MutationObserver(function(){ c.scrollLeft=c.scrollWidth; }).observe(c,{childList:true}); })();</script>
 </body>
 </html>
