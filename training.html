@@ -512,7 +512,7 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
   <div class="card st-head" style="grid-column:1/-1">
     <h3>Before you leave the warehouse</h3>
     <p style="font-size:13.5px">Tap <b>Loaded</b> on each item as it goes on the truck. Your checks reset each morning.</p>
-    <div class="st-bar"><div class="st-meter"><i></i></div><span class="st-count">0 of 30 loaded</span><button type="button" class="st-reset">Clear checks</button></div>
+    <div class="st-bar"><div class="st-meter"><i></i></div><span class="st-count">0 of 31 loaded</span><button type="button" class="st-reset">Clear checks</button></div>
     <div class="st-done">✅ Everything's on the truck. Have a good route.</div>
   </div>
 
@@ -526,6 +526,7 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
       <div class="tl-card st-row" data-st="drop-hanger"><div class="tl-ph"><img src="training-img/stock-drop-hanger.jpg?v=afeba8b9" alt="RG6 drop hanger" loading="lazy"></div><div class="tl-tx"><b class="tl-n">RG6 drop hanger</b><span class="tl-sub">Drop wire clamp</span><p>Grips the aerial drop's messenger so it hangs from a hook without the coax taking the weight. One at each end of the span.</p><button type="button" class="st-chk" aria-pressed="false"><span class="st-box"></span><span class="st-lb">Loaded</span></button></div></div>
       <div class="tl-card st-row" data-st="p-hook"><div class="tl-ph"><img src="training-img/stock-p-hook.jpg?v=54e50b70" alt="P-hook" loading="lazy"></div><div class="tl-tx"><b class="tl-n">P-hook</b><span class="tl-sub">Screw-in hook for the house</span><p>Screws into the fascia or wall where the aerial drop reaches the house. The drop hanger hooks onto it.</p><button type="button" class="st-chk" aria-pressed="false"><span class="st-box"></span><span class="st-lb">Loaded</span></button></div></div>
       <div class="tl-card st-row" data-st="span-clamp"><div class="tl-ph"><img src="training-img/stock-span-clamp.jpg?v=59ecdc07" alt="Span clamp" loading="lazy"></div><div class="tl-tx"><b class="tl-n">Span clamp</b><span class="tl-sub">Strand clamp with hook</span><p>Bolts onto the pole strand to give the drop hanger a hook at the pole end.</p><button type="button" class="st-chk" aria-pressed="false"><span class="st-box"></span><span class="st-lb">Loaded</span></button></div></div>
+      <div class="tl-card st-row" data-st="drop-cover"><div class="tl-ph"><img src="training-img/stock-drop-cover.jpg?v=a138fc85" alt="Drop cover over a temp drop on a sidewalk" loading="lazy"></div><div class="tl-tx"><b class="tl-n">Drop cover</b><span class="tl-sub">Free at the warehouse</span><p>Lies over a temp drop where it crosses the customer's own driveway or sidewalk, so nobody trips on it and cars don't crush it. Keep a couple on the truck.</p><button type="button" class="st-chk" aria-pressed="false"><span class="st-box"></span><span class="st-lb">Loaded</span></button></div></div>
       <div class="tl-card st-row" data-st="drop-tag"><div class="tl-ph"><img src="training-img/stock-drop-tag.jpg?v=ebfdb4bb" alt="Drop tags" loading="lazy"></div><div class="tl-tx"><b class="tl-n">Drop tags</b><span class="tl-sub">House-number tag for the tap end</span><p>Goes on the drop at the tap or pedestal with the house number written on it, so the next tech knows which drop feeds which home.</p><button type="button" class="st-chk" aria-pressed="false"><span class="st-box"></span><span class="st-lb">Loaded</span></button></div></div>
       <div class="tl-card st-row" data-st="rg6-indoor-fitting"><div class="tl-ph"><img src="training-img/stock-rg6-indoor-fitting.jpg?v=1cd584bb" alt="RG6 indoor fittings" loading="lazy"></div><div class="tl-tx"><b class="tl-n">RG6 indoor fittings</b><span class="tl-sub">Compression F-connectors</span><p>Every inside connection: wall plates, splitters, the gateway and TV boxes. Use a fresh fitting every time you cut the cable.</p><button type="button" class="st-chk" aria-pressed="false"><span class="st-box"></span><span class="st-lb">Loaded</span></button></div></div>
       <div class="tl-card st-row" data-st="rg6-outdoor-fitting"><div class="tl-ph"><img src="training-img/stock-rg6-outdoor-fitting.jpg?v=57a8a7d5" alt="RG6 outdoor fittings" loading="lazy"></div><div class="tl-tx"><b class="tl-n">RG6 outdoor fittings</b><span class="tl-sub">Weather-sealed compression F-connectors</span><p>Any connection outside the house. The seal keeps water out of the fitting.</p><button type="button" class="st-chk" aria-pressed="false"><span class="st-box"></span><span class="st-lb">Loaded</span></button></div></div>
@@ -1402,6 +1403,9 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
     .od-hint{font-size:12.5px;color:var(--mut);margin:0 0 6px}
     .od-no{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin-top:8px}
     .od-no div{padding:10px 12px;border-radius:10px;font-size:13.5px;background:color-mix(in srgb,#e0383e 9%,var(--panel2));border:1px solid color-mix(in srgb,#e0383e 35%,var(--line));border-left:4px solid #e0383e}
+    .od-cover{display:grid;grid-template-columns:200px 1fr;gap:16px;align-items:start;margin-top:14px;padding:12px;border-radius:12px;background:color-mix(in srgb,#d49400 9%,var(--panel2));border:1px solid color-mix(in srgb,#d49400 40%,var(--line));border-left:4px solid #d49400}
+    .od-cover img{width:100%;height:auto;border-radius:9px;display:block}
+    @media (max-width:640px){.od-cover{grid-template-columns:1fr}}
     .od-no b{display:block;color:var(--ink)}
   </style>
   <div class="mhead"><span class="tag">Hands-on</span><h2>⛏️ Underground &amp; temp drops</h2>
@@ -1418,9 +1422,19 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
     <h3 style="margin:16px 0 4px">Never leave a temp…</h3>
     <div class="od-no">
       <div><b>🚗 Across a neighbor's driveway</b>Not their property, and it gets run over.</div>
-      <div><b>🚶 Across a public sidewalk</b>It's a trip hazard for anyone walking by.</div>
+      <div><b>🚶 Across a public sidewalk</b>It's a trip hazard for anyone walking by, even with a cover.</div>
       <div><b>⚠️ Anywhere unsafe</b>Any spot where someone could trip on it, cut it or get hurt.</div>
       <div><b>⛔ Where it can't be buried</b>If the crew can't bury along that path, find another route.</div>
+    </div>
+    <div class="od-cover">
+      <img src="training-img/stock-drop-cover.jpg?v=a138fc85" alt="Drop cover over a temp drop crossing a sidewalk" loading="lazy" width="330" height="330">
+      <div><h3 style="margin:0 0 4px">Crossing the customer's own driveway or sidewalk?</h3>
+      <p style="margin:0 0 8px">Sometimes the only path crosses <span class="k">the customer's own</span> driveway or sidewalk. Then the part of the temp that crosses it <span class="k">must be under a drop cover</span>.</p>
+      <div class="collist plain">
+      <div><b>Cover the whole crossing,</b> edge to edge, with the cable inside the cover's channel and nothing showing.</div>
+      <div><b>Get them at the warehouse,</b> free. Keep a couple on the truck (it's on the 0.4 Truck stock list).</div>
+      <div><b>Only the customer's own property.</b> Never cross a neighbor's driveway or a public sidewalk, even with a cover.</div>
+      </div></div>
     </div>
   </div>
   <div class="card" style="grid-column:1/-1">
