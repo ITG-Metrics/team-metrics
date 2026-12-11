@@ -631,6 +631,11 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
     <style>
       .wgrp{font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--acc);font-weight:700;margin:14px 0 8px}
       .wgrp:first-of-type{margin-top:4px}
+      .wgrp{display:flex;align-items:center;gap:9px;color:var(--wc,var(--acc));margin:18px 0 9px}
+      .wgrp em{font-style:normal;font-size:15px;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:color-mix(in srgb,var(--wc) 18%,transparent);border:1px solid color-mix(in srgb,var(--wc) 40%,transparent)}
+      .wgrp small{margin-left:auto;font-size:11px;letter-spacing:0;padding:2px 9px;border-radius:999px;background:color-mix(in srgb,var(--wc) 14%,transparent);color:var(--wc)}
+      .wgrp::after{content:'';flex:1;height:2px;border-radius:2px;background:linear-gradient(90deg,color-mix(in srgb,var(--wc) 50%,transparent),transparent);order:2}
+      .wgrp small{order:3}
       .wgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px} @media (max-width:700px){.wgrid{grid-template-columns:repeat(2,minmax(0,1fr))}} @media (max-width:360px){.wgrid{grid-template-columns:1fr}} #bp-words{container-type:inline-size} @container (min-width:900px){.wgrid{grid-template-columns:repeat(6,minmax(0,1fr))}}
       .wcard{text-align:left;padding:10px 12px;border-radius:10px;display:flex;flex-direction:column;gap:3px;width:100%}
       .wcard b{font-size:15px;color:var(--ink)}
@@ -638,7 +643,11 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
       .wcard{transition:transform .16s ease-in;transform-style:preserve-3d;align-self:start;min-height:112px}
       .wcard.turn{transform:rotateY(90deg)}
       .wcard i{font-style:normal;font-size:11.5px;color:var(--acc);margin-top:auto;padding-top:4px}
-      .wcard.back{background:color-mix(in srgb,var(--acc) 10%,var(--panel2));border-color:color-mix(in srgb,var(--acc) 45%,var(--line))}
+      .wcard.back{background:color-mix(in srgb,var(--wc,var(--acc)) 14%,var(--panel2));border-color:color-mix(in srgb,var(--wc,var(--acc)) 55%,var(--line))}
+      .wgrid .wcard{position:relative;overflow:hidden;background:linear-gradient(160deg,color-mix(in srgb,var(--wc) 11%,var(--panel2)),var(--panel2) 70%);border:1px solid color-mix(in srgb,var(--wc) 28%,var(--line));border-left:4px solid var(--wc)}
+      .wgrid .wcard:hover{border-color:color-mix(in srgb,var(--wc) 60%,var(--line));box-shadow:0 4px 14px color-mix(in srgb,var(--wc) 22%,transparent)}
+      .wgrid .wcard b{color:color-mix(in srgb,var(--wc) 55%,var(--ink))}
+      .wgrid .wcard i{color:var(--wc)} .wgrid .wcard .wtip{border-left-color:var(--wc)} .wgrid .wcard .wmore{color:var(--wc)}
       .wcard.back span{color:var(--ink);font-size:13px}
       .wcard .wtip{font-size:12.5px;color:var(--mut);border-left:3px solid var(--acc);padding-left:8px;margin-top:4px}
       .wcard .wmore{font-size:12px;color:var(--dot);text-decoration:underline;margin-top:6px;cursor:pointer;align-self:flex-start}
@@ -2589,8 +2598,9 @@ function grpLabel(g){ return (g.n>=1&&g.n<=5?g.n+' · ':'')+g.name; }
       ['Problemas y pruebas',[['Attenuation','Pérdida: señal que se comen el cable, los splitters y los conectores.'],['Noise floor','Ruido de fondo. La señal aquí abajo no se puede leer.'],['Ingress','Señal de afuera metiéndose por un punto débil.'],['Roll-off','La parte alta de la banda se cae.'],['Suck-out','Una muesca: un grupo de canales se hunde y luego se recupera.'],['PHT','La prueba de fin de trabajo que califica niveles y MER: pasa o falla.']]]
     ];
     var wh=$('bp-words');
-    WORDS.forEach(function(g){ var h=document.createElement('div'); h.className='wgrp'; h.textContent=g[0]; wh.appendChild(h);
-      var gr=document.createElement('div'); gr.className='wgrid';
+    var WC=[['#2f8fd6','📡'],['#d49400','📏'],['#0f8f63','🛣️'],['#e0583e','⚠️']];
+    WORDS.forEach(function(g,gi){ var h=document.createElement('div'); h.className='wgrp'; h.style.setProperty('--wc',WC[gi][0]); h.innerHTML='<em>'+WC[gi][1]+'</em><span></span><small>'+g[1].length+'</small>'; h.querySelector('span').textContent=g[0]; wh.appendChild(h);
+      var gr=document.createElement('div'); gr.className='wgrid'; gr.style.setProperty('--wc',WC[gi][0]);
       g[1].forEach(function(w){ var b=document.createElement('button'); b.className='wcard';
         var title='<b>'+(WES[w[0]]||w[0])+(w[0]==='Attenuation'?' <span style="font-size:13px;color:var(--mut);font-weight:400">(pérdida)</span>':'')+'</b>';
         function front(){ b.classList.remove('back'); b.setAttribute('aria-pressed','false'); b.innerHTML=title+'<span>'+w[1]+'</span><i>↻ Toca para voltear</i>'; }
