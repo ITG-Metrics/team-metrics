@@ -597,6 +597,7 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
     .tu-res.pass{border-color:#10a86a;background:color-mix(in srgb,#10a86a 11%,var(--panel2))} .tu-res.pass b{color:#0f8f5a}
     .tu-res.fail{border-color:#e0383e;background:color-mix(in srgb,#e0383e 10%,var(--panel2))} .tu-res.fail b{color:#c62a30}
     .tu-res.ex{border-color:#6b7a90;background:var(--panel2)}
+    .sc-u31{display:flex;gap:14px;align-items:flex-start;margin-top:12px;padding:12px 14px;border-radius:12px;background:color-mix(in srgb,#6b7a90 10%,var(--panel2));border:2px solid #6b7a90} .sc-u31 .collist{grid-template-columns:repeat(2,minmax(0,1fr))} @media (max-width:640px){.sc-u31 .collist{grid-template-columns:1fr}}
     .tu-res>div{display:none} .tu-res>div.on{display:block}
     .np-scale{display:grid;grid-template-columns:repeat(11,1fr);gap:3px;margin:10px 0 4px}
     .np-scale span{text-align:center;padding:8px 0;border-radius:6px;font-weight:700;font-size:14px;color:#fff}
@@ -651,10 +652,21 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
     </div>
     <div class="tu-res pass" id="tu-res">
       <div data-r="pass"><b>✅ Pasa tool usage</b>Scan después de ponerte en el trabajo, subido, y el PHT pasó.</div>
-      <div data-r="ex"><b>➖ No cuenta</b>Un RTM U31 que afecta el servicio saca el trabajo de tool usage. No cuenta ni a favor ni en contra.</div>
+      <div data-r="ex"><b>➖ No cuenta</b>Un RTM U31 que afecta el servicio saca el trabajo de tool usage. No cuenta ni a favor ni en contra. Mira abajo cuándo aplica.</div>
       <div data-r="noscan"><b>❌ Falla: sin ingress scan</b>El PHT pasó, pero sin un scan subido el trabajo falla.</div>
       <div data-r="before"><b>❌ Falla: scan antes de iniciar</b>La hora del scan es antes de que te pusieras en el trabajo, así que no cuenta. Primero ponte en el trabajo, luego haz el scan.</div>
       <div data-r="pht"><b>❌ Falla: PHT fallando al cerrar</b>El scan estaba bien, pero el trabajo se cerró con un PHT fallando.</div>
+    </div>
+    <div class="sc-u31">
+      <div class="od-appr-ic">🚧</div>
+      <div><h3 style="margin:0 0 4px">U31: cuando el problema está en la planta</h3>
+      <p style="margin:0 0 8px">A veces el PHT no puede pasar hagas lo que hagas en la casa, porque el problema está <span class="k">antes del tap</span>: niveles malos o ruido que viene de la planta. Cuando ese problema <span class="k">afecta el servicio del cliente</span>, cierras el trabajo con un <b>RTM U31 que afecta el servicio</b>, y mandan a mantenimiento a arreglar la planta.</p>
+      <div class="collist plain">
+      <div><b>El trabajo sale de tool usage.</b> No cuenta ni como pase ni como fallo. Simplemente sale del cálculo, así que un problema de planta que no podías arreglar no te baja el número.</div>
+      <div><b>Tiene que ser real.</b> Primero demuestra que es la planta: rehaz tus conectores y mide directamente en el puerto del tap, como muestra <a href="#localize">4.2 Encuéntralo y decide</a>. Si está limpio en el tap, te toca arreglarlo a ti, no es un RTM.</div>
+      <div><b>Tiene que afectar el servicio.</b> El problema de planta realmente afecta el servicio del cliente. Un problema de planta que no afecta su servicio no es un U31.</div>
+      <div><b>Igual haz tu scan y tu PHT.</b> Son tu prueba de que el problema estaba fuera de la casa cuando mantenimiento o tu sup revisen el trabajo.</div>
+      </div></div>
     </div>
     <div class="take">99.5% casi no deja margen. Con 100 trabajos elegibles al mes, <span class="k">un fallo te deja en 99.0%</span>, y hacen falta unos 100 trabajos perfectos seguidos para volver a 99.5%.</div>
     <div class="sc-links"><a href="#iscan">📡 Ingress scan</a><a href="#windows">📏 Niveles dentro de spec</a><a href="#pht">🧪 Leer un PHT real</a></div>

@@ -599,6 +599,7 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
     .tu-res.pass{border-color:#10a86a;background:color-mix(in srgb,#10a86a 11%,var(--panel2))} .tu-res.pass b{color:#0f8f5a}
     .tu-res.fail{border-color:#e0383e;background:color-mix(in srgb,#e0383e 10%,var(--panel2))} .tu-res.fail b{color:#c62a30}
     .tu-res.ex{border-color:#6b7a90;background:var(--panel2)}
+    .sc-u31{display:flex;gap:14px;align-items:flex-start;margin-top:12px;padding:12px 14px;border-radius:12px;background:color-mix(in srgb,#6b7a90 10%,var(--panel2));border:2px solid #6b7a90} .sc-u31 .collist{grid-template-columns:repeat(2,minmax(0,1fr))} @media (max-width:640px){.sc-u31 .collist{grid-template-columns:1fr}}
     .tu-res>div{display:none} .tu-res>div.on{display:block}
     .np-scale{display:grid;grid-template-columns:repeat(11,1fr);gap:3px;margin:10px 0 4px}
     .np-scale span{text-align:center;padding:8px 0;border-radius:6px;font-weight:700;font-size:14px;color:#fff}
@@ -653,10 +654,21 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
     </div>
     <div class="tu-res pass" id="tu-res">
       <div data-r="pass"><b>✅ Passes tool usage</b>Scan after on-job, uploaded, and the PHT passed.</div>
-      <div data-r="ex"><b>➖ Not counted</b>A U31 service-affecting RTM takes the job out of tool usage. It doesn't count for or against you.</div>
+      <div data-r="ex"><b>➖ Not counted</b>A U31 service-affecting RTM takes the job out of tool usage. It doesn't count for or against you. See below for when it applies.</div>
       <div data-r="noscan"><b>❌ Fails: no ingress scan</b>The PHT passed, but without an uploaded scan the job fails.</div>
       <div data-r="before"><b>❌ Fails: scan before on-job</b>The scan's timestamp is before you went on the job, so it doesn't count. Go on the job first, then scan.</div>
       <div data-r="pht"><b>❌ Fails: PHT failing at close</b>The scan was good, but the job closed on a failing PHT.</div>
+    </div>
+    <div class="sc-u31">
+      <div class="od-appr-ic">🚧</div>
+      <div><h3 style="margin:0 0 4px">U31: when the problem is in the plant</h3>
+      <p style="margin:0 0 8px">Sometimes the PHT can't pass no matter what you do in the house, because the problem is <span class="k">upstream of the tap</span>: bad levels or noise coming from the plant. When that problem is <span class="k">affecting the customer's service</span>, you close the job with a <b>U31 service-affecting RTM</b>, and maintenance gets sent out to fix the plant.</p>
+      <div class="collist plain">
+      <div><b>The job leaves tool usage.</b> It isn't counted as a pass or a fail. It just drops out of the math, so a plant problem you couldn't fix doesn't hurt your number.</div>
+      <div><b>It has to be real.</b> Prove it's the plant first: re-make your fittings and test right at the tap port, the way <a href="#localize">4.2 Find it &amp; make the call</a> shows. If it's clean at the tap, it's yours to fix, not an RTM.</div>
+      <div><b>It has to be service affecting.</b> The customer's service is actually impacted by the plant problem. A plant issue that isn't affecting their service isn't a U31.</div>
+      <div><b>Still run your scan and PHT.</b> They're your proof that the problem was outside the home when maintenance or your sup looks at the job.</div>
+      </div></div>
     </div>
     <div class="take">99.5% leaves almost no room. With 100 eligible jobs a month, <span class="k">one miss puts you at 99.0%</span>, and it takes about 100 perfect jobs in a row to get back to 99.5%.</div>
     <div class="sc-links"><a href="#iscan">📡 Ingress scan</a><a href="#windows">📏 Levels in spec</a><a href="#pht">🧪 Reading a real PHT</a></div>
