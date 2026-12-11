@@ -4145,8 +4145,8 @@ function grpLabel(g){ return (g.n>=1&&g.n<=5?g.n+' · ':'')+g.name; }
   /* ---- voiceovers: play when a module opens ---- */
   (function(){
     /* which modules have a recording, per language (files: voice/<id>.mp4 and voice/es/<id>.mp4) */
-    var VOA={en:{'basics':1,'bond':1,'calls':1,'decibel':1,'drop':1,'equip':1,'fdx':1,'impairments':1,'iscan':1,'leave':1,'localize':1,'maps':1,'pht':1,'pixel':1,'qcx':1,'quality':1,'quiz':1,'rx-tx':1,'scan':1,'start':1,'stock':1,'talk':1,'tap':1,'tools':1,'upstream':1,'windows':1},
-    es:{'basics':1,'bond':1,'calls':1,'decibel':1,'drop':1,'equip':1,'fdx':1,'impairments':1,'iscan':1,'leave':1,'localize':1,'maps':1,'pht':1,'pixel':1,'qcx':1,'quality':1,'quiz':1,'rx-tx':1,'scan':1,'start':1,'stock':1,'talk':1,'tap':1,'tools':1,'upstream':1,'windows':1}};
+    var VOA={en:{'basics':1,'bond':1,'calls':1,'decibel':1,'drop':1,'equip':1,'fdx':1,'impairments':1,'iscan':1,'leave':1,'localize':1,'maps':1,'pht':1,'pixel':1,'qcx':1,'quality':1,'quiz':1,'rx-tx':1,'scan':1,'start':1,'score':1,'stock':1,'talk':1,'tap':1,'tools':1,'upstream':1,'windows':1},
+    es:{'basics':1,'bond':1,'calls':1,'decibel':1,'drop':1,'equip':1,'fdx':1,'impairments':1,'iscan':1,'leave':1,'localize':1,'maps':1,'pht':1,'pixel':1,'qcx':1,'quality':1,'quiz':1,'rx-tx':1,'scan':1,'start':1,'score':1,'stock':1,'talk':1,'tap':1,'tools':1,'upstream':1,'windows':1}};
     var VO={}; Object.keys(VOA).forEach(function(l){ Object.keys(VOA[l]).forEach(function(id){ VO[id]=1; }); });
     var audio=new Audio(); audio.preload='none'; var curId=null, ui={}; window.__voAudio=audio;
     var auto=true; try{ auto=localStorage.getItem('rf-vo-auto')!=='0'; }catch(e){}
@@ -4169,7 +4169,7 @@ function grpLabel(g){ return (g.n>=1&&g.n<=5?g.n+' · ':'')+g.name; }
       o.chk.addEventListener('change',function(){ auto=this.checked; try{ localStorage.setItem('rf-vo-auto',auto?'1':'0'); }catch(e){} Object.keys(ui).forEach(function(k){ ui[k].chk.checked=auto; }); });
       ui[m.id]=o; });
     var FBMSG={es:'Todavía no hay narración en español para este módulo: se reproduce en inglés.',en:'Todavía no hay narración en inglés para este módulo: se reproduce en español.'};
-    var VOV='20261210f'; /* bump when recordings are replaced */
+    var VOV='20261211a'; /* bump when recordings are replaced */
     function srcFor(id,l){ return (l==='en'?'voice/'+id+'.mp4':'voice/'+l+'/'+id+'.mp4')+'?v='+VOV; }
     function showFb(){ var u=ui[curId]; if(u&&audio._fb){ u.hint.textContent=FBMSG[lang]||FBMSG.es; u.hint.style.display='block'; } }
     function load(id){ audio.pause(); curId=id; var l=(VOA[lang]&&VOA[lang][id])?lang:(VOA.en[id]?'en':'es'); audio._fb=(l!==lang); audio.src=srcFor(id,l); audio.load(); showFb(); sync(); }
