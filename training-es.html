@@ -1650,26 +1650,98 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
 
 <!-- ===================== MDU ===================== -->
 <section class="mod" id="m-mdu" data-title="Instalaciones en MDU">
+  <style>
+    .md-2{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px;align-items:start} @media (max-width:820px){.md-2{grid-template-columns:1fr}}
+    .md-fig{margin:0} .md-fig img{width:100%;height:auto;border-radius:12px;border:1px solid var(--line);display:block;background:#fff} .md-fig figcaption{font-size:12.5px;color:var(--mut);margin-top:6px}
+    .md-loc{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin-top:10px}
+    .md-loc>div{padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--hue,var(--acc)) 9%,var(--panel2));border:1px solid color-mix(in srgb,var(--hue,var(--acc)) 30%,var(--line));font-size:13.5px;line-height:1.45}
+    .md-loc b{display:block;font-size:14.5px;margin-bottom:2px}
+    .md-loc span{font-size:20px;display:block;margin-bottom:4px}
+    .md-steps{counter-reset:md;display:grid;gap:8px;margin-top:8px}
+    .md-steps>div{counter-increment:md;display:grid;grid-template-columns:32px 1fr;gap:10px;align-items:start;padding:10px 12px;border-radius:12px;background:var(--panel2);border:1px solid var(--line);font-size:14px;line-height:1.45}
+    .md-steps>div::before{content:counter(md);width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;background:var(--hue,var(--acc))}
+    .md-path{width:100%;height:auto;display:block;margin-top:10px}
+    .md-path text{font:600 13px system-ui,sans-serif;fill:var(--ink)} .md-path .s{font-size:11.5px;fill:var(--mut);font-weight:500}
+  </style>
   <div class="mhead"><span class="tag">Práctica</span><h2>🏢 Instalaciones en MDU</h2>
-  <p>Los apartamentos, condominios y otros edificios de varias unidades comparten el cableado entre muchos clientes. <span class="k">Un error en el cuarto de cableado puede dejar sin servicio a un vecino.</span></p></div>
+  <p>Los apartamentos, condominios y otros edificios de varias unidades comparten cableado entre muchos clientes. <span class="k">Un error en la caja puede dejar sin servicio a un vecino.</span> Hazlo en orden: entra, encuentra la caja, encuentra tu línea y luego resuelve la unidad.</p></div>
+
   <div class="card" style="grid-column:1/-1">
-    <h3>Acceso y permiso</h3>
-    <p><b>Entra de la forma correcta.</b> Pasa por la oficina de la propiedad o usa el acceso que da la orden de trabajo. Nunca fuerces una cerradura, un cuarto o un panel, y deja cada puerta y caja de llaves cerrada como la encontraste.</p>
+    <h3>Entra de la forma correcta</h3>
+    <div class="md-2">
+      <div>
+        <div class="collist plain">
+          <div><b>Empieza en la oficina.</b> La oficina de alquiler o de la propiedad normalmente tiene la llave o el código del cuarto de medidores o del lockbox.</div>
+          <div><b>¿No hay oficina, o está cerrada?</b> Busca un número de administración o de mantenimiento, muchas veces puesto en la entrada, en los buzones o en la puerta del cuarto de medidores, y llama para que alguien te abra.</div>
+          <div><b>Nunca fuerces una cerradura, una puerta o un panel.</b> Si no puedes entrar, no improvises. Llama a tu sup.</div>
+          <div><b>Déjalo como lo encontraste:</b> puertas cerradas, lockbox con llave, llaves devueltas.</div>
+        </div>
+      </div>
+      <figure class="md-fig"><img src="training-img/mdu-lockbox.jpg?v=0d8132cf" alt="Lockbox de MDU abierto, con taps y drops etiquetados adentro" loading="lazy" width="900" height="742"><figcaption>Un lockbox de MDU: los taps adentro, cada drop con la etiqueta de su número de unidad.</figcaption></figure>
+    </div>
   </div>
+
   <div class="card" style="grid-column:1/-1">
-    <h3>Encuentra la línea correcta</h3>
-    <p><b>Verifica antes de desconectar.</b> Confirma qué línea alimenta la unidad, por su etiqueta o con el tonificador, antes de tocar nada. Quitar la línea equivocada deja sin servicio a un vecino.</p>
+    <h3>Dónde suele estar la caja (sur de Florida)</h3>
+    <p style="margin:0">Cada propiedad es distinta, pero estos son los lugares para revisar primero:</p>
+    <div class="md-loc">
+      <div><span>⚡</span><b>Cuarto de medidores, planta baja</b>Un cuarto central en el primer piso, muchas veces al lado de los medidores eléctricos. Busca un letrero como el de abajo.</div>
+      <div><span>🚪</span><b>Al final de cada pasillo</b>En condominios y edificios medianos, un clóset de servicios o de teléfono en cada piso, normalmente al final del pasillo o junto a las escaleras.</div>
+      <div><span>🏠</span><b>Clóset al lado de la puerta de la unidad</b>Algunos condominios la ponen en un clóset de servicios pequeño justo al lado de la puerta principal del apartamento.</div>
+      <div><span>🧱</span><b>Pared exterior, junto a los medidores</b>Los apartamentos tipo jardín muchas veces tienen el lockbox en una pared exterior cerca del grupo de medidores eléctricos, o debajo de una escalera.</div>
+    </div>
+    <figure class="md-fig" style="max-width:360px;margin-top:12px"><img src="training-img/mdu-meter-room-sign.jpg?v=b5b0af1c" alt="Letrero rojo que dice METER ROOM (cuarto de medidores)" loading="lazy" width="600" height="210"><figcaption>Sigue los letreros: cuarto de medidores, cuarto eléctrico o cuarto de teléfono.</figcaption></figure>
   </div>
+
   <div class="card" style="grid-column:1/-1">
-    <h3>Trabaja limpio en el cuarto</h3>
-    <p><b>Toca solo la línea de tu unidad.</b> No muevas ni cambies de ruta los cables de otras unidades, termina cualquier puerto que abras, y etiqueta tu línea con el número de la unidad.</p>
+    <h3>Encuentra la línea de la unidad en la caja</h3>
+    <p style="margin:0 0 6px"><b>¿Tiene la etiqueta con el número de unidad?</b> Confírmalo y listo. <b>¿No tiene etiqueta?</b> Búscala con el toner. Nunca adivines, y nunca desconectes una línea para "ver qué se cae".</p>
+    <div class="md-steps">
+      <div><span><b>En la unidad,</b> desconecta el equipo del cliente y conecta el <b>generador de tono</b> al coaxial en la placa de pared donde entra la línea.</span></div>
+      <div><span><b>En la caja,</b> pasa la <b>sonda</b> por los drops. La línea de la unidad es la que tiene el tono más fuerte y claro.</span></div>
+      <div><span><b>Confírmalo.</b> Toca el conector directamente con la sonda y compáralo con las líneas de al lado, para no seguir el tono que se pasa al cable de un vecino.</span></div>
+      <div><span><b>Ponle la etiqueta</b> con el número de unidad antes de hacer cualquier otra cosa, para que el próximo técnico no tenga que buscarla otra vez.</span></div>
+    </div>
   </div>
+
   <div class="card" style="grid-column:1/-1">
-    <h3>Dentro de la unidad</h3>
-    <p><b>Las mismas reglas que en una casa.</b> Buenos conectores, el módem en la salida de menor pérdida, y todo lo del 2.1.</p>
+    <h3>Trabaja limpio en la caja</h3>
+    <p><b>Toca solo la línea de tu unidad.</b> No muevas ni cambies los cables de otras unidades, termina cualquier puerto que abras y deja todos los drops etiquetados.</p>
   </div>
-  <div class="card" style="grid-column:1/-1"><p class="od-draft" style="margin:0">📝 Borrador: los procedimientos de ITG para MDU, los detalles de cajas de llaves y cuartos, las reglas de etiquetado y las fotos vienen pronto.</p></div>
-  <div class="take">En un MDU, el cuarto es compartido. <span class="k">Verifica, toca solo tu línea, y déjalo mejor de lo que lo encontraste.</span></div>
+
+  <div class="card" style="grid-column:1/-1">
+    <h3>Dentro de la unidad: ¿cuál cable es el drop?</h3>
+    <div class="md-2">
+      <div>
+        <div class="collist plain">
+          <div><b>Busca la placa de pared que tiene más de un coaxial detrás.</b> Casi siempre es donde entra la línea de la caja: un cable es el <b>drop</b> y los demás son <b>jumps</b> a los otros cuartos (a veces en cadena de un cuarto a otro).</div>
+          <div><b>Las unidades pequeñas pueden ser más sencillas.</b> Un apartamento de una habitación puede tener una sola línea, o la sala y la habitación comparten una pared y la línea solo pasa a la placa del otro lado.</div>
+          <div><b>¿No sabes cuál es cuál?</b> Usa el toner. Con el tono en la línea de la caja, el cable de la placa que suena es el drop.</div>
+        </div>
+      </div>
+      <figure class="md-fig" style="max-width:300px;justify-self:center"><img src="training-img/mdu-wall-plate.jpg?v=1c63f85a" alt="Caja de pared abierta con dos coaxiales unidos por un barrel detrás de la placa" loading="lazy" width="600" height="800"><figcaption>Dos coaxiales detrás de una placa, unidos con un barrel: el drop de la caja y el jump a otro cuarto.</figcaption></figure>
+    </div>
+  </div>
+
+  <div class="card" style="grid-column:1/-1">
+    <h3>¿El módem va en otro cuarto? Prueba toda la cadena</h3>
+    <p style="margin:0">Si el módem va en un cuarto distinto al que entra el drop, <b>busca con el toner el jump</b> a ese cuarto para saber que estás en el cable correcto, revisa los conectores en los dos extremos y cambia lo que esté dañado. Luego haz el <span class="k">ingress scan en cada tramo</span> de la ruta, no solo en la caja:</p>
+    <svg class="md-path" viewBox="0 0 760 150" role="img" aria-label="Ruta del tap del lockbox por el drop hasta la placa central, y luego el jump hasta la salida que alimenta el módem, con tres puntos de escaneo">
+      <rect x="10" y="40" width="120" height="60" rx="10" fill="color-mix(in srgb,#f59e0b 18%,transparent)" stroke="#d48806"/><text x="70" y="68" text-anchor="middle">Tap del lockbox</text><text x="70" y="86" text-anchor="middle" class="s">en el cuarto de medidores</text>
+      <line x1="130" y1="70" x2="290" y2="70" stroke="#2b2b2b" stroke-width="5"/><text x="215" y="58" text-anchor="middle" class="s">drop</text>
+      <rect x="290" y="40" width="160" height="60" rx="10" fill="color-mix(in srgb,#2f8fd6 16%,transparent)" stroke="#2f6fd6"/><text x="370" y="68" text-anchor="middle">Placa central</text><text x="370" y="86" text-anchor="middle" class="s">donde entra el drop</text>
+      <line x1="450" y1="70" x2="600" y2="70" stroke="#2b2b2b" stroke-width="5" stroke-dasharray="14 6"/><text x="520" y="58" text-anchor="middle" class="s">jump al otro cuarto</text>
+      <rect x="600" y="40" width="150" height="60" rx="10" fill="color-mix(in srgb,#10a86a 16%,transparent)" stroke="#0f8f5a"/><text x="675" y="68" text-anchor="middle">Salida + módem</text><text x="675" y="86" text-anchor="middle" class="s">habitación u oficina</text>
+      <g font-weight="800"><circle cx="70" cy="125" r="13" fill="#7c3aed"/><text x="70" y="130" text-anchor="middle" style="fill:#fff">1</text><circle cx="370" cy="125" r="13" fill="#7c3aed"/><text x="370" y="130" text-anchor="middle" style="fill:#fff">2</text><circle cx="675" cy="125" r="13" fill="#7c3aed"/><text x="675" y="130" text-anchor="middle" style="fill:#fff">3</text></g>
+    </svg>
+    <div class="collist plain" style="margin-top:8px">
+      <div><b>1 · En el tap:</b> el punto de partida, para saber lo que te da la planta.</div>
+      <div><b>2 · Al final del drop,</b> en la placa central: demuestra que el drop de la caja a la unidad está limpio.</div>
+      <div><b>3 · En la salida que alimenta el módem:</b> demuestra que el jump también está limpio. El ingress en el jump cuenta igual que el ingress en el drop.</div>
+    </div>
+  </div>
+
+  <div class="take">En un MDU la caja se comparte. <span class="k">Entra de la forma correcta, busca y etiqueta tu línea, toca solo la tuya y escanea toda la ruta hasta el módem.</span></div>
 </section>
 
 <!-- ===================== 4. WINDOWS ===================== -->
@@ -4056,7 +4128,7 @@ function grpLabel(g){ return (g.n>=1&&g.n<=5?g.n+' · ':'')+g.name; }
     bond:'Une el drop a la tierra que ya tiene la casa: seis lugares, del mejor al último.',
     qcx:'Trabajos reales de nuestros técnicos que pasan el QC. Hazlo igual en cada trabajo.',
     ug:'Drops temporales bien hechos, y cómo enviar el OneDrop en Tech 360 para que el equipo lo entierre.',
-    mdu:'Apartamentos y condominios: el acceso, cómo encontrar la línea correcta, y trabajar limpio en un cuarto compartido.',
+    mdu:'Apartamentos y condominios: cómo entrar, encontrar la caja y tu línea, y probar toda la ruta hasta el módem.',
     tools:'Todas las herramientas que necesitas en el camión, con fotos, precios y enlaces para comprarlas.',
     stock:'Los materiales que debes recoger en el almacén antes de cada ruta, con una lista para ir marcando.',
     sim:'A real job as a game: test, fix, close, and see if it comes back in 30 days.',
