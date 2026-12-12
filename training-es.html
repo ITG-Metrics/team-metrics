@@ -1653,6 +1653,33 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
   <style>
     .md-2{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px;align-items:start} @media (max-width:820px){.md-2{grid-template-columns:1fr}}
     .md-2 .collist{grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-auto-rows:1fr} .md-2.md-stack .collist{grid-template-columns:1fr!important;grid-auto-rows:auto} @media (max-width:560px){.md-2 .collist{grid-template-columns:1fr!important;grid-auto-rows:auto}}
+    .md-say{margin-top:12px;display:flex;gap:12px;align-items:flex-start}
+    .md-say .who{font-size:26px;line-height:1}
+    .md-say .bub{position:relative;padding:10px 14px;border-radius:14px;background:color-mix(in srgb,var(--hue,var(--acc)) 12%,var(--panel2));border:1px solid color-mix(in srgb,var(--hue,var(--acc)) 35%,var(--line));font-size:14px;line-height:1.5}
+    .md-say .bub small{display:block;color:var(--mut);font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;margin-bottom:2px}
+    .md-svg{width:100%;height:auto;display:block}
+    .md-svg text{font:600 12.5px system-ui,sans-serif;fill:var(--ink)} .md-svg .s{font-size:11px;font-weight:500;fill:var(--mut)}
+    .tn-wrap{margin-top:12px;border-radius:14px;background:var(--panel2);border:1px solid var(--line);padding:10px}
+    .tn-bars{display:flex;gap:3px;align-items:flex-end;height:34px}
+    .tn-bars i{width:9px;border-radius:2px;background:var(--line);transition:background .2s}
+    .tn-bars i.on{background:#10a86a} .tn-bars i.on.hi{background:#f59e0b}
+    .tn-row{display:flex;align-items:center;gap:12px;margin-top:6px;flex-wrap:wrap}
+    .tn-msg>span{display:none;font-size:13.5px;font-weight:600} .tn-msg>span.on{display:inline}
+    .tn-row button{font-size:12.5px;padding:6px 10px;border-radius:8px}
+    .df{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;margin-top:12px;padding:12px;border-radius:14px;background:var(--panel2);border:1px solid var(--line)}
+    @media (max-width:640px){.df{grid-template-columns:1fr}}
+    .df-btns{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}
+    .df-btns button{font-size:13.5px;padding:8px 12px;border-radius:10px;font-weight:700}
+    .df-btns button.ok{border-color:#10a86a;background:color-mix(in srgb,#10a86a 14%,var(--panel2))} .df-btns button.no{opacity:.6}
+    .df-out>div{display:none;font-size:14px;padding:8px 10px;border-radius:10px;margin-top:4px} .df-out>div.on{display:block}
+    .df-out .g{background:color-mix(in srgb,#10a86a 12%,transparent);border:1px solid #10a86a} .df-out .q{background:color-mix(in srgb,#6b7a90 10%,transparent);border:1px solid var(--line)}
+    .md-chk{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px;margin-top:8px}
+    .md-chk label{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:12px;background:var(--panel2);border:1px solid var(--line);font-size:14px;cursor:pointer;line-height:1.4}
+    .md-chk input{width:20px;height:20px;accent-color:#10a86a;flex:0 0 auto;margin-top:1px}
+    .md-chk label:has(input:checked){border-color:#10a86a;background:color-mix(in srgb,#10a86a 9%,var(--panel2))}
+    .md-prob{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px;margin-top:8px}
+    .md-prob>div{padding:10px 12px;border-radius:12px;background:var(--panel2);border:1px solid var(--line);border-left:4px solid #e0583e;font-size:13.5px;line-height:1.45}
+    .md-prob b{display:block;font-size:14.5px;margin-bottom:3px} .md-prob em{font-style:normal;color:#0f8f5a;font-weight:700}
     .md-fig{margin:0} .md-fig img{width:100%;height:auto;border-radius:12px;border:1px solid var(--line);display:block;background:#fff} .md-fig figcaption{font-size:12.5px;color:var(--mut);margin-top:6px}
     .md-loc{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin-top:10px}
     .md-loc>div{padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--hue,var(--acc)) 9%,var(--panel2));border:1px solid color-mix(in srgb,var(--hue,var(--acc)) 30%,var(--line));font-size:13.5px;line-height:1.45}
@@ -1677,6 +1704,7 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
           <div><b>Nunca fuerces una cerradura, una puerta o un panel.</b> Si no puedes entrar, no improvises. Llama a tu sup.</div>
           <div><b>Déjalo como lo encontraste:</b> puertas cerradas, lockbox con llave, llaves devueltas.</div>
         </div>
+        <div class="md-say"><div class="who">🧑‍🔧</div><div class="bub"><small>En la oficina, di algo como</small>"Hola, soy de ITG, vengo por Xfinity. Tengo una orden de servicio para la unidad ___. ¿Alguien me puede abrir el cuarto de medidores?"</div></div>
       </div>
       <figure class="md-fig"><img src="training-img/mdu-lockbox.jpg?v=0d8132cf" alt="Lockbox de MDU abierto, con taps y drops etiquetados adentro" loading="lazy" width="900" height="742"><figcaption>Un lockbox de MDU: los taps adentro, cada drop con la etiqueta de su número de unidad.</figcaption></figure>
     </div>
@@ -1695,6 +1723,32 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
   </div>
 
   <div class="card" style="grid-column:1/-1">
+    <h3>Qué hay dentro del lockbox</h3>
+    <p style="margin:0">La mayoría de los lockbox están organizados igual. Entiende lo que estás viendo antes de tocar nada.</p>
+    <svg class="md-svg" viewBox="0 0 860 330" role="img" aria-label="Esquema del lockbox: entra la línea de alimentación, dos taps, salen los drops etiquetados, puertos sin usar terminados y la tierra">
+      <rect x="150" y="20" width="460" height="290" rx="14" fill="color-mix(in srgb,#e9e3d3 55%,transparent)" stroke="#b9ae93" stroke-width="2"/>
+      <path d="M380 0 V70" stroke="#2b2b2b" stroke-width="7"/>
+      <rect x="250" y="70" width="110" height="60" rx="8" fill="#c9ced3" stroke="#6b737b"/><rect x="400" y="70" width="110" height="60" rx="8" fill="#c9ced3" stroke="#6b737b"/>
+      <path d="M380 70 V60 H305 V70 M380 60 H455 V70" fill="none" stroke="#2b2b2b" stroke-width="4"/>
+      <text x="305" y="97" text-anchor="middle">Tap 17</text><text x="305" y="114" text-anchor="middle" class="s">8 puertos</text>
+      <text x="455" y="97" text-anchor="middle">Tap 14</text><text x="455" y="114" text-anchor="middle" class="s">8 puertos</text>
+      <g stroke="#2b2b2b" stroke-width="3" fill="none"><path d="M262 130 V250"/><path d="M280 130 V250"/><path d="M298 130 V250"/><path d="M412 130 V250"/><path d="M430 130 V250"/><path d="M448 130 V250"/></g>
+      <g fill="#7c3aed"><rect x="252" y="170" width="20" height="13" rx="3"/><rect x="270" y="186" width="20" height="13" rx="3"/><rect x="288" y="170" width="20" height="13" rx="3"/><rect x="402" y="186" width="20" height="13" rx="3"/><rect x="420" y="170" width="20" height="13" rx="3"/><rect x="438" y="186" width="20" height="13" rx="3"/></g>
+      <g fill="#f5b301" stroke="#9a6f00"><circle cx="322" cy="140" r="7"/><circle cx="340" cy="140" r="7"/><circle cx="472" cy="140" r="7"/><circle cx="490" cy="140" r="7"/></g>
+      <path d="M560 250 V290 H640" stroke="#2f8a3a" stroke-width="4" fill="none"/><rect x="545" y="238" width="30" height="14" rx="3" fill="#9aa4ad" stroke="#59626b"/>
+      <path d="M262 250 V320 M280 250 V320 M298 250 V320 M412 250 V320 M430 250 V320 M448 250 V320" stroke="#2b2b2b" stroke-width="3"/>
+      <g class="lbl">
+        <path d="M388 30 H640" stroke="var(--mut)" stroke-dasharray="3 3"/><text x="646" y="34">Alimentación de la planta</text>
+        <path d="M512 100 H640" stroke="var(--mut)" stroke-dasharray="3 3"/><text x="646" y="104">Taps: el valor está en la tapa</text>
+        <path d="M498 140 H640" stroke="var(--mut)" stroke-dasharray="3 3"/><text x="646" y="144">Puertos sin usar: terminados</text>
+        <path d="M460 192 H640" stroke="var(--mut)" stroke-dasharray="3 3"/><text x="646" y="196">Etiqueta: número de unidad</text>
+        <path d="M120 300 H262" stroke="var(--mut)" stroke-dasharray="3 3"/><text x="10" y="304">Drops a cada unidad</text>
+        <text x="646" y="294">Tierra / bonding</text>
+      </g>
+    </svg>
+  </div>
+
+  <div class="card" style="grid-column:1/-1">
     <h3>Encuentra la línea de la unidad en la caja</h3>
     <p style="margin:0 0 6px"><b>¿Tiene la etiqueta con el número de unidad?</b> Confírmalo y listo. <b>¿No tiene etiqueta?</b> Búscala con el toner. Nunca adivines, y nunca desconectes una línea para "ver qué se cae".</p>
     <div class="md-steps">
@@ -1703,11 +1757,36 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
       <div><span><b>Confírmalo.</b> Toca el conector directamente con la sonda y compáralo con las líneas de al lado, para no seguir el tono que se pasa al cable de un vecino.</span></div>
       <div><span><b>Ponle la etiqueta</b> con el número de unidad antes de hacer cualquier otra cosa, para que el próximo técnico no tenga que buscarla otra vez.</span></div>
     </div>
+    <div class="tn-wrap" id="tn">
+      <svg class="md-svg" viewBox="0 0 760 210" role="img" aria-label="Animación: una sonda pasa por seis drops en el lockbox; el drop de la unidad tiene el tono más fuerte">
+        <rect x="10" y="40" width="150" height="120" rx="12" fill="color-mix(in srgb,#2f8fd6 12%,transparent)" stroke="#2f6fd6"/>
+        <rect x="55" y="70" width="60" height="60" rx="6" fill="#fff" stroke="#9aa4ad"/><circle cx="85" cy="100" r="7" fill="#b9c0c7"/>
+        <rect x="70" y="140" width="34" height="18" rx="4" fill="#f5b301" stroke="#9a6f00"/>
+        <text x="85" y="30" text-anchor="middle">Placa de la unidad 204</text><text x="85" y="182" text-anchor="middle" class="s">generador de tono encendido</text>
+        <path id="tn-wire" d="M160 100 C 240 100 250 60 330 60 L 520 60" fill="none" stroke="#f5b301" stroke-width="2" stroke-dasharray="5 7"/>
+        <rect x="320" y="20" width="430" height="180" rx="14" fill="color-mix(in srgb,#e9e3d3 45%,transparent)" stroke="#b9ae93"/>
+        <text x="535" y="14" text-anchor="middle">Lockbox</text>
+        <g id="tn-drops" stroke="#2b2b2b" stroke-width="5"><path d="M370 60 V190"/><path d="M430 60 V190"/><path d="M490 60 V190"/><path d="M550 60 V190"/><path d="M610 60 V190"/><path d="M670 60 V190"/></g>
+        <path d="M520 60 L550 60" stroke="#f5b301" stroke-width="2" stroke-dasharray="5 7"/>
+        <g id="tn-probe"><path d="M0 0 L-6 -40 L6 -40 Z" fill="#e0583e"/><rect x="-7" y="-80" width="14" height="42" rx="5" fill="#333"/></g>
+      </svg>
+      <div class="tn-row"><div class="tn-bars" id="tn-bars"><i style="height:20%"></i><i style="height:35%"></i><i style="height:50%"></i><i style="height:65%"></i><i style="height:80%"></i><i style="height:100%"></i></div>
+        <div class="tn-msg" id="tn-msg"><span data-m="0">Tono débil. No es este.</span><span data-m="1">Tono débil. Sigue buscando.</span><span data-m="2">Un poco de tono: es el que se pasa del cable de al lado.</span><span data-m="3">✅ El tono más fuerte: este es el drop de la unidad 204. Ponle la etiqueta.</span><span data-m="4">Algo de tono: se pasa del drop de al lado. No es este.</span><span data-m="5">Tono débil. No es este.</span></div>
+        <button type="button" id="tn-btn">⏸ Pausa</button></div>
+    </div>
   </div>
 
   <div class="card" style="grid-column:1/-1">
-    <h3>Trabaja limpio en la caja</h3>
-    <p><b>Toca solo la línea de tu unidad.</b> No muevas ni cambies los cables de otras unidades, termina cualquier puerto que abras y deja todos los drops etiquetados.</p>
+    <h3>Antes de cerrar el lockbox</h3>
+    <p style="margin:0">La caja se comparte, así que <b>toca solo la línea de tu unidad</b>. Revisa esta lista antes de cerrarla con llave:</p>
+    <div class="md-chk">
+      <label><input type="checkbox"><span><b>Tu drop tiene etiqueta</b> con el número de unidad.</span></label>
+      <label><input type="checkbox"><span><b>Todos los puertos abiertos están terminados,</b> incluidos los que abriste.</span></label>
+      <label><input type="checkbox"><span><b>Cables de otras unidades sin tocar:</b> nada movido, nada flojo.</span></label>
+      <label><input type="checkbox"><span><b>Conectores apretados</b> en tu drop en el tap.</span></label>
+      <label><input type="checkbox"><span><b>Lockbox cerrado con llave,</b> puerta cerrada como la encontraste.</span></label>
+      <label><input type="checkbox"><span><b>Llaves o códigos devueltos</b> a la oficina o a la administración.</span></label>
+    </div>
   </div>
 
   <div class="card" style="grid-column:1/-1">
@@ -1721,6 +1800,23 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
         </div>
       </div>
       <figure class="md-fig" style="max-width:300px;justify-self:center"><img src="training-img/mdu-wall-plate.jpg?v=1c63f85a" alt="Caja de pared abierta con dos coaxiales unidos por un barrel detrás de la placa" loading="lazy" width="600" height="800"><figcaption>Dos coaxiales detrás de una placa, unidos con un barrel: el drop de la caja y el jump a otro cuarto.</figcaption></figure>
+    </div>
+    <div class="df" id="df">
+      <svg class="md-svg" viewBox="0 0 230 190" style="width:230px" role="img" aria-label="Caja de pared abierta con tres coaxiales marcados A, B y C">
+        <rect x="40" y="20" width="150" height="150" rx="10" fill="#f3efe6" stroke="#b9ae93"/><rect x="70" y="45" width="90" height="100" rx="6" fill="#5b5f63"/>
+        <g stroke="#1e1e1e" stroke-width="7" fill="none" stroke-linecap="round"><path d="M85 145 C85 110 95 95 95 80"/><path d="M115 145 C115 110 115 95 115 80"/><path d="M145 145 C145 110 135 95 135 80"/></g>
+        <g fill="#c7ccd1" stroke="#6b737b"><rect x="88" y="66" width="14" height="16" rx="3"/><rect x="108" y="66" width="14" height="16" rx="3"/><rect x="128" y="66" width="14" height="16" rx="3"/></g>
+        <g font-weight="800"><text x="95" y="60" text-anchor="middle">A</text><text x="115" y="60" text-anchor="middle">B</text><text x="135" y="60" text-anchor="middle">C</text></g>
+      </svg>
+      <div>
+        <b>Pruébalo: tres cables detrás de la placa.</b> El generador de tono está en la línea de esta unidad, abajo en el lockbox. Toca cada cable con la sonda. ¿Cuál es el drop?
+        <div class="df-btns" id="df-btns"><button type="button" data-c="A">Sonda A</button><button type="button" data-c="B">Sonda B</button><button type="button" data-c="C">Sonda C</button></div>
+        <div class="df-out" id="df-out">
+          <div class="q" data-c="A">🔈 Silencio. A va a la habitación: es un jump.</div>
+          <div class="g" data-c="B">🔊 ¡Tono fuerte! B es el drop que viene del lockbox. Todo lo demás en esta placa son jumps.</div>
+          <div class="q" data-c="C">🔈 Silencio. C va a la segunda habitación: otro jump.</div>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -1742,7 +1838,30 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
     </div>
   </div>
 
+  <div class="card" style="grid-column:1/-1">
+    <h3>Problemas comunes en MDU</h3>
+    <div class="md-prob">
+      <div><b>Drop sin etiqueta, o con la etiqueta equivocada</b>Las etiquetas viejas se borran y las unidades cambian de número. <em>Solución:</em> búscalo con el toner siempre que tengas duda, y ponle etiqueta nueva.</div>
+      <div><b>Se aflojó la línea de un vecino</b>Es fácil que pase en una caja apretada. <em>Solución:</em> toca solo tu línea, y revisa que todos los drops de alrededor sigan bien conectados antes de cerrar.</div>
+      <div><b>Pata de splitter abierta dentro de la unidad</b>Un puerto abierto detrás de una placa deja entrar ingress. <em>Solución:</em> termínalo, o quita el splitter si ese cuarto no necesita servicio.</div>
+      <div><b>Jumps viejos de RG59 entre cuartos</b>El cable más delgado y viejo pierde más y deja entrar ruido. <em>Solución:</em> escanéalo, y cámbialo por RG6 si el módem va en ese tramo.</div>
+      <div><b>No hay puerto libre en el tap</b>Todos los puertos están en uso. <em>Solución:</em> no desconectes a otro para hacer espacio. Llama a tu sup.</div>
+      <div><b>No puedes entrar al cuarto de medidores</b>La oficina está cerrada y nadie contesta. <em>Solución:</em> llama a la administración, luego a tu sup, y anótalo en el trabajo. Nunca lo fuerces.</div>
+    </div>
+  </div>
   <div class="take">En un MDU la caja se comparte. <span class="k">Entra de la forma correcta, busca y etiqueta tu línea, toca solo la tuya y escanea toda la ruta hasta el módem.</span></div>
+  <script>(function(){
+    var root=document.getElementById('tn'); if(root){
+      var X=[370,430,490,550,610,670],LV=[1,1,2,6,3,1],i=0,run=!matchMedia('(prefers-reduced-motion: reduce)').matches,t;
+      var pr=document.getElementById('tn-probe'),bars=document.querySelectorAll('#tn-bars i'),msg=document.querySelectorAll('#tn-msg span'),btn=document.getElementById('tn-btn');
+      function show(){pr.setAttribute('transform','translate('+X[i]+',118)');bars.forEach(function(b,k){b.className=k<LV[i]?('on'+(LV[i]>=6?' hi':'')):'';});msg.forEach(function(m){m.classList.toggle('on',+m.dataset.m===i);});}
+      function step(){i=(i+1)%X.length;show();}
+      function go(){clearInterval(t);if(run)t=setInterval(step,1500);var es=document.documentElement.lang==='es';btn.textContent=run?(es?'⏸ Pausa':'⏸ Pausa'):(es?'▶ Ver':'▶ Play');}
+      btn.addEventListener('click',function(){run=!run;go();});show();go();
+    }
+    var df=document.getElementById('df-btns'); if(df){df.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var c=b.dataset.c;
+      b.classList.add(c==='B'?'ok':'no');document.querySelectorAll('#df-out>div').forEach(function(d){d.classList.toggle('on',d.dataset.c===c);});});}
+  })();</script>
 </section>
 
 <!-- ===================== 4. WINDOWS ===================== -->
