@@ -1086,9 +1086,30 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
       <div class="box"><p><span class="k">Port SNR</span>: qué tan limpio está todo el puerto de subida. Lo comparten todos los módems del nodo.</p></div>
       <div class="box"><p><span class="k">CM SNR</span>: qué tan limpia llega la señal de <i>este</i> módem.</p></div>
     </div>
-    <div class="two" style="margin-top:10px">
-      <div class="box"><p><b>Port SNR bajo, y los vecinos también con problemas</b> → es el nodo. El ruido está entrando en algún lugar de la planta. Anótalo y escálalo.</p></div>
-      <div class="box"><p><b>Port SNR bien, solo este módem mal</b> → es esta casa. Rehaz los conectores, termina los puertos abiertos, revisa el drop.</p></div>
+    <p style="margin-top:12px">Después contesta dos preguntas con el PHT, de arriba hacia abajo:</p>
+    <div class="sf-flow">
+      <div class="sf-q"><span class="sf-n">1</span>¿El <b>CM SNR</b> de este módem está bien?</div>
+      <div class="sf-ln"></div>
+      <div class="sf-br">
+        <div class="sf-side">
+          <span class="sf-lab y">SÍ</span>
+          <div class="sf-q"><span class="sf-n">2</span>¿El <b>Port SNR</b> del nodo está bien?</div>
+          <div class="sf-ln"></div>
+          <div class="sf-res2">
+            <div class="sf-res ok"><span class="sf-lab y">SÍ</span><i>✅</i><b>Todo bien</b><span>El upstream está sano. Busca en otro lado (Wi-Fi, downstream).</span></div>
+            <div class="sf-res wa"><span class="sf-lab n">NO</span><i>⚠️</i><b>El nodo tiene ruido</b><span>Este módem todavía logra pasar. Anótalo; lo más probable es que los vecinos estén sufriendo.</span></div>
+          </div>
+        </div>
+        <div class="sf-side">
+          <span class="sf-lab n">NO</span>
+          <div class="sf-q"><span class="sf-n">2</span>¿El <b>Port SNR</b> del nodo está bien?</div>
+          <div class="sf-ln"></div>
+          <div class="sf-res2">
+            <div class="sf-res ho"><span class="sf-lab y">SÍ</span><i>🏠</i><b>Esta casa</b><span>Conectores, puertos abiertos, cable dañado, demasiados splitters. Arréglalo aquí.</span></div>
+            <div class="sf-res no"><span class="sf-lab n">NO</span><i>📡</i><b>El nodo</b><span>Está entrando ruido en algún punto de la planta. Revisa a los vecinos y haz RTM.</span></div>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
   <div class="take">El CMTS manda: <span class="k">les habla a todos a la vez de bajada</span>, y <span class="k">los pone a tomar turnos de subida</span>. Un módem que no lo oye bien, o al que no se le oye, nunca se conecta, o se sigue cayendo.</div>
@@ -2605,7 +2626,6 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
         </div>
       </div>
     </div>
-  </div>
   </div>
 
   <div class="card">
