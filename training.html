@@ -439,6 +439,10 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
     .tl-buy{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px;flex-wrap:wrap} .tl-pr{font-weight:800;white-space:nowrap}
     .tl-buy a{font-size:13px;font-weight:700;text-decoration:none;color:#fff;background:var(--hue);border-radius:999px;padding:6px 12px;white-space:nowrap}
     .tl-card .tl-buy{justify-content:flex-start;gap:14px} .tl-sum{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px} .tl-sum div{border:1px solid var(--line);border-radius:12px;padding:8px 12px;background:var(--panel2);font-size:14px} .tl-sum b{display:block;font-size:20px}
+    .tl-rec{border:2px solid #d99a00;box-shadow:0 0 0 3px color-mix(in srgb,#d99a00 18%,transparent)} .tl-badge{align-self:flex-start;font-size:12px;font-weight:800;color:#8a5a00;background:#ffe7a8;border-radius:999px;padding:3px 10px;margin-bottom:6px}
+    .tl-alt{margin-top:12px;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--hue) 8%,var(--panel));border:1px dashed var(--line);font-size:13.5px}
+    .tl-rec .tl-tx{min-width:0} .tl-alt-ph{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:8px} .tl-alt-ph figure{margin:0;background:#fff;border-radius:10px;padding:6px;text-align:center} .tl-alt-ph img{width:100%;height:84px;object-fit:contain} .tl-alt-ph figcaption{font-size:12px;font-weight:700;color:#333;margin-top:2px}
+    @media(max-width:600px){.tl-rec{flex-wrap:wrap} .tl-rec .tl-tx{flex-basis:100%} .tl-rec .tl-ph{flex:1 1 100%;min-height:150px;max-height:190px} .tl-alt-ph{grid-template-columns:repeat(2,minmax(0,1fr))}}
     @media(max-width:600px){.tl-ph{flex-basis:128px;min-height:128px} .tl-tx{padding:9px 10px 10px} .tl-n{font-size:15px} .tl-tx p{font-size:13px} .tl-buy a{font-size:12.5px;padding:6px 10px}}
   </style>
   <div class="mhead"><span class="tag">Get started</span><h2>🧰 Your tool kit</h2>
@@ -446,13 +450,13 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
 
   <div class="card" style="grid-column:1/-1">
     <h3>The kit at a glance</h3>
-    <div class="tl-sum"><div><b>20</b>tools</div><div><b>about $674</b>for the whole kit</div><div><b>1</b>wish list to order it all</div></div>
+    <div class="tl-sum"><div><b>21</b>tools</div><div><b>about $698</b>for the whole kit</div><div><b>1</b>wish list to order it all</div></div>
     <div class="tl-buy" style="justify-content:flex-start;margin-top:12px"><a href="https://a.co/0anXZ7Bl" target="_blank" rel="noopener">🛒 Get the whole kit: Amazon wish list ↗</a></div>
     <p style="font-size:12.5px;margin-top:10px">Prices are what Amazon showed in December 2026 and change often. Links open Amazon in a new tab.</p>
   </div>
 
   <div class="card" style="grid-column:1/-1">
-    <h3>🧰 All 20 tools</h3>
+    <h3>🧰 All 21 tools</h3>
     <div class="tl-grid">
       <div class="tl-card"><div class="tl-ph"><img src="training-img/tool-safety-glasses.jpg?v=675befc1" alt="Safety glasses" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('noimg');this.remove()"></div><div class="tl-tx"><b class="tl-n">Safety glasses</b><span class="tl-sub">Ergodyne Skullerz, ANSI Z87.1</span><p>Drilling, cutting and attic work. Anti-fog.</p><div class="tl-buy"><span class="tl-pr">about $10.19</span><a href="https://www.amazon.com/dp/B0F9Z3MRQQ" target="_blank" rel="noopener">Buy on Amazon ↗</a></div></div></div>
       <div class="tl-card"><div class="tl-ph"><img src="training-img/tool-vest.jpg?v=c140137e" alt="Hi-vis safety vest" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('noimg');this.remove()"></div><div class="tl-tx"><b class="tl-n">Hi-vis safety vest</b><span class="tl-sub">AYKRM</span><p>Working near the street or on a pole line.</p><div class="tl-buy"><span class="tl-pr">about $6.63</span><a href="https://www.amazon.com/dp/B0927S1CMM" target="_blank" rel="noopener">Buy on Amazon ↗</a></div></div></div>
@@ -474,13 +478,18 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
       <div class="tl-card"><div class="tl-ph"><img src="training-img/tool-hammer.jpg?v=c924d8b9" alt="Claw hammer, 16 oz" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('noimg');this.remove()"></div><div class="tl-tx"><b class="tl-n">Claw hammer, 16 oz</b><span class="tl-sub">Fiberglass handle</span><p>Cable clips, staples and general install work.</p><div class="tl-buy"><span class="tl-pr">about $10.96</span><a href="https://www.amazon.com/dp/B08GGMRPTK" target="_blank" rel="noopener">Buy on Amazon ↗</a></div></div></div>
       <div class="tl-card"><div class="tl-ph"><img src="training-img/tool-cable-caddy.jpg?v=75f618f5" alt="Cable caddy (reel holder)" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('noimg');this.remove()"></div><div class="tl-tx"><b class="tl-n">Cable caddy (reel holder)</b><span class="tl-sub">Stanz, holds reels up to 20&quot;</span><p>Lets the reel spin free so the cable pays out without kinks.</p><div class="tl-buy"><span class="tl-pr">about $46.99</span><a href="https://www.amazon.com/dp/B00HAKEKEA" target="_blank" rel="noopener">Buy on Amazon ↗</a></div></div></div>
       <div class="tl-card"><div class="tl-ph"><img src="training-img/tool-butt-set.jpg?v=e674ad5e" alt="Butt set (line tester)" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('noimg');this.remove()"></div><div class="tl-tx"><b class="tl-n">Butt set (line tester)</b><span class="tl-sub">C019 test set</span><p>Tests phone lines for voice service.</p><div class="tl-buy"><span class="tl-pr">about $11.98</span><a href="https://www.amazon.com/dp/B01DIPY1T4" target="_blank" rel="noopener">Buy on Amazon ↗</a></div></div></div>
+      <div class="tl-card"><div class="tl-ph"><img src="training-img/tool-car-inverter.jpg?v=00a7c4ff" alt="Car power inverter with a 3-prong outlet and two USB ports" loading="lazy"></div><div class="tl-tx"><b class="tl-n">Car power inverter, 12V to 120V</b><span class="tl-sub">Plugs into the truck's 12V socket · 3-prong outlet + USB</span><p>Turns the truck's 12V socket into a 120V outlet. Power a modem at the tap or ground block for the home-run test, or charge your drill batteries and phone between jobs.</p><div class="tl-buy"><span class="tl-pr">about $23.98</span><a href="https://www.amazon.com/dp/B0D8YFR7LB" target="_blank" rel="noopener">Buy on Amazon ↗</a></div></div></div>
     </div>
   </div>
 
   <div class="card" style="grid-column:1/-1">
-    <h3>⭐ Optional upgrades</h3>
-    <p style="font-size:13.5px">Not needed on day one and not in the kit total, but they make the job faster and cleaner.</p>
+    <h3>⭐ Recommended and optional upgrades</h3>
+    <p style="font-size:13.5px">Not in the kit total. The first one is <span class="k">strongly recommended</span>; the rest make the job faster and cleaner.</p>
     <div class="tl-grid">
+      <div class="tl-card tl-rec"><div class="tl-ph"><img src="training-img/tool-power-station.jpg?v=f5919264" alt="Portable power station with a 120V 3-prong outlet" loading="lazy"></div><div class="tl-tx"><span class="tl-badge">⭐ Strongly recommended</span><b class="tl-n">Portable 120V battery</b><span class="tl-sub">Any brand · 120V AC · 3-prong (grounded) outlet</span><p>Powers a modem right at the tap or pedestal, away from the truck and the house, so you can run the home-run test anywhere. <b>It doesn't have to be this one:</b> anything that puts out 120V AC on a 3-prong outlet works.</p><div class="tl-buy"><a href="https://www.amazon.com/dp/B0CQ1TJ52V" target="_blank" rel="noopener">See an example on Amazon ↗</a></div>
+        <div class="tl-alt"><b>Or use your drill batteries.</b> If you bought a Milwaukee, DeWalt, Makita or Ryobi drill instead of the Craftsman from the kit, a battery-to-120V adapter for that brand does the same job. Get one with a 3-prong outlet.
+          <div class="tl-alt-ph"><figure><img src="training-img/tool-adapter-milwaukee.jpg?v=9e41ef9f" alt="Battery adapter for Milwaukee batteries" loading="lazy"><figcaption>Milwaukee</figcaption></figure><figure><img src="training-img/tool-adapter-dewalt.jpg?v=9e124f13" alt="Battery adapter for DeWalt batteries" loading="lazy"><figcaption>DeWalt</figcaption></figure><figure><img src="training-img/tool-adapter-makita.jpg?v=be6e0940" alt="Battery adapter for Makita batteries" loading="lazy"><figcaption>Makita</figcaption></figure><figure><img src="training-img/tool-adapter-ryobi.jpg?v=b199f198" alt="Battery adapter for Ryobi batteries" loading="lazy"><figcaption>Ryobi</figcaption></figure></div></div>
+      </div></div>
       <div class="tl-card"><div class="tl-ph"><img src="training-img/tool-rg6-stapler.jpg?v=49561586" alt="RG6 cable stapler" loading="lazy"></div><div class="tl-tx"><b class="tl-n">RG6 cable stapler</b><span class="tl-sub">Telecrafter RB-2 cable clip gun, single RG6</span><p>Clips coax to walls and trim without crushing it. A neatly secured drop looks better and passes QC.</p><div class="tl-buy"><span class="tl-pr">from $39.37</span><a href="https://www.gmesupply.com/cable-clip-gun-rb-2" target="_blank" rel="noopener">Buy at GME Supply ↗</a></div></div></div>
     </div>
   </div>
