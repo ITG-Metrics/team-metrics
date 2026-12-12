@@ -1088,9 +1088,30 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
       <div class="box"><p><span class="k">Port SNR</span> — how clean the whole upstream port is. Every modem on the node shares it.</p></div>
       <div class="box"><p><span class="k">CM SNR</span> — how clean <i>this</i> modem's signal is when it arrives.</p></div>
     </div>
-    <div class="two" style="margin-top:10px">
-      <div class="box"><p><b>Port SNR low, neighbors struggling too</b> → it's the node. Noise is coming in somewhere on the plant. Note it and escalate.</p></div>
-      <div class="box"><p><b>Port SNR fine, only this modem bad</b> → it's this home. Re-make fittings, terminate open ports, check the drop.</p></div>
+    <p style="margin-top:12px">Then answer two questions from the PHT, top to bottom:</p>
+    <div class="sf-flow">
+      <div class="sf-q"><span class="sf-n">1</span>Is this modem's <b>CM SNR</b> good?</div>
+      <div class="sf-ln"></div>
+      <div class="sf-br">
+        <div class="sf-side">
+          <span class="sf-lab y">YES</span>
+          <div class="sf-q"><span class="sf-n">2</span>Is the node's <b>Port SNR</b> good?</div>
+          <div class="sf-ln"></div>
+          <div class="sf-res2">
+            <div class="sf-res ok"><span class="sf-lab y">YES</span><i>✅</i><b>All good</b><span>Upstream is healthy. Look elsewhere (Wi-Fi, downstream).</span></div>
+            <div class="sf-res wa"><span class="sf-lab n">NO</span><i>⚠️</i><b>Node is noisy</b><span>This modem is still getting through. Note it; neighbors are probably hurting.</span></div>
+          </div>
+        </div>
+        <div class="sf-side">
+          <span class="sf-lab n">NO</span>
+          <div class="sf-q"><span class="sf-n">2</span>Is the node's <b>Port SNR</b> good?</div>
+          <div class="sf-ln"></div>
+          <div class="sf-res2">
+            <div class="sf-res ho"><span class="sf-lab y">YES</span><i>🏠</i><b>This home</b><span>Fittings, open ports, damaged cable, too much splitting. Fix it here.</span></div>
+            <div class="sf-res no"><span class="sf-lab n">NO</span><i>📡</i><b>The node</b><span>Noise is getting in somewhere on the plant. Check neighbors and RTM.</span></div>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
   <div class="take">The CMTS runs the show: it <span class="k">talks to everyone at once going down</span>, and <span class="k">makes everyone take turns going up</span>. A modem that can't hear it clearly, or can't be heard, never gets online — or keeps falling off.</div>
@@ -2607,7 +2628,6 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
         </div>
       </div>
     </div>
-  </div>
   </div>
 
   <div class="card">
