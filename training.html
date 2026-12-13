@@ -1093,7 +1093,6 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
   <div class="card">
     <h3>What the CMTS does</h3>
     <p>Think of it as the <span class="k">traffic cop</span> for every modem on the node. It talks to all of them at once on the way down, and makes them take turns on the way up.</p>
-    <div class="tk-seg" id="tk-mode"><button data-m="ds" class="on">⬇ Downstream: one to all</button><button data-m="us">⬆ Upstream: taking turns</button></div>
     <div class="svgwrap"><svg id="tk-net" viewBox="0 0 760 270" role="img" aria-label="The CMTS talking to four homes on a node"></svg></div>
     <div class="tk-cap" id="tk-net-cap"></div>
   </div>
@@ -3429,7 +3428,7 @@ function grpLabel(g){ return (g.n>=1&&g.n<=5?g.n+' · ':'')+g.name; }
     var mode='ds', COL=['#37e29a','#3fb0c0','#f0b000','#c58cff'], HN=['A','B','C','D'], tok=0;
     var HX=[640,640,640,640], HY=[40,100,160,220], CX=90, CY=130, NX=360;
     function base(){ svg.innerHTML='';
-      svg.appendChild(el('rect',{x:CX-62,y:CY-36,width:124,height:72,rx:10,fill:'var(--panel)',stroke:'var(--acc)','stroke-width':1.5}));
+      svg.appendChild(el('rect',{x:CX-62,y:CY-36,width:124,height:72,rx:10,fill:'var(--panel2)',stroke:'var(--acc)','stroke-width':1.5}));
       svg.appendChild(txt(CX,CY-4,'CMTS','middle','var(--ink)',16)); svg.appendChild(txt(CX,CY+16,'headend','middle','var(--mut)',11));
       svg.appendChild(el('line',{x1:CX+62,y1:CY,x2:NX,y2:CY,stroke:'var(--line)','stroke-width':4}));
       svg.appendChild(el('circle',{cx:NX,cy:CY,r:16,fill:'var(--panel2)',stroke:'var(--mut)'})); svg.appendChild(txt(NX,CY+34,'node','middle','var(--mut)',11));
@@ -3461,9 +3460,14 @@ function grpLabel(g){ return (g.n>=1&&g.n<=5?g.n+' · ':'')+g.name; }
           if(t<1) requestAnimationFrame(step); else c.remove(); }
         requestAnimationFrame(step); setTimeout(send, reduce?1800:1450); }
       send(); }
-    function setMode(m){ mode=m; $('tk-mode').querySelectorAll('button').forEach(function(b){ b.classList.toggle('on',b.getAttribute('data-m')===m); }); (m==='ds'?runDS:runUS)(); }
-    $('tk-mode').querySelectorAll('button').forEach(function(b){ b.addEventListener('click',function(){ setMode(b.getAttribute('data-m')); }); });
-    function vis(){ if($('m-talk').classList.contains('on')) setMode(mode); else tok++; }
+    function banner(m){ var t=m==='ds'?'⬇ Downstream: the CMTS talks to every home at once':'⬆ Upstream: the homes take turns talking back';
+      var g=el('g',{}), tx=txt(400,26,t,'middle','#ffffff',13.5); tx.setAttribute('font-weight','700');
+      var bg=el('rect',{y:8,height:26,rx:13,fill:m==='ds'?'#1f8f6a':'#8a5cc7'}); g.appendChild(bg); g.appendChild(tx); svg.appendChild(g);
+      try{ var bb=tx.getBBox(); bg.setAttribute('x',bb.x-14); bg.setAttribute('width',bb.width+28); }catch(e){ bg.setAttribute('x',220); bg.setAttribute('width',360); } }
+    var cyc=null;
+    function setMode(m){ mode=m; (m==='ds'?runDS:runUS)(); banner(m); clearTimeout(cyc);
+      var my=tok; cyc=setTimeout(function(){ if(my===tok && $('m-talk').classList.contains('on')) setMode(m==='ds'?'us':'ds'); }, reduce?9000:7200); }
+    function vis(){ if($('m-talk').classList.contains('on')) setMode(mode); else { tok++; clearTimeout(cyc); } }
     window.addEventListener('hashchange',function(){ setTimeout(vis,30); }); setTimeout(vis,30);
 
     // boot-up steps
