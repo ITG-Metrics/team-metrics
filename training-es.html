@@ -1963,7 +1963,7 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
     <div class="gtitle" style="margin-top:14px"><span class="k">Nivel de rebanada (RX)</span><span class="pill" id="w-of-st"></span></div>
     <div class="gval" id="w-of-v"></div>
     <div id="w-of-m"></div>
-    <div class="ctl" style="margin-top:12px"><input type="range" id="w-of" min="-40" max="15" step="0.5" value="0" aria-label="Nivel de rebanada OFDM"></div>
+    <div class="ctl" style="margin-top:12px"><input type="range" id="w-of" min="-40" max="22" step="0.5" value="0" aria-label="Nivel de rebanada OFDM"></div>
     <svg class="wviz" id="w-of-g" viewBox="0 0 600 170" role="img" aria-label="Un bloque OFDM, dividido en rebanadas de 6 MHz. El control pone la rebanada más débil; aquí la parte de arriba del bloque se está cayendo (roll-off)."></svg><p class="wcap">Un bloque OFDM, dividido en rebanadas de 6 MHz. El control pone la rebanada más débil; aquí la parte de arriba del bloque se está cayendo (roll-off).</p>
     <div class="cons" id="w-of-c"></div>
     <div class="whatis"><h4>¿Qué es el “MER promedio” (mean MER)?</h4>
@@ -1976,7 +1976,7 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
     <svg class="wviz" id="w-om-g" viewBox="0 0 600 170" role="img" aria-label="Las barras grises son el nivel, que no cambia. Los puntos morados son el MER de cada grupo de subportadoras, y la línea morada gruesa es el MER promedio que califica el PHT."></svg><p class="wcap">Como en el escaneo del medidor: <b>las barras grises son el nivel</b> (escala izquierda), y aquí no se mueven. <b style="color:#a855f7">Los puntos morados son el MER</b> de cada grupo de subportadoras (escala derecha), y la línea morada gruesa es el <b style="color:#a855f7">MER promedio</b>, el número que califica el PHT. Un bloque puede tener un nivel perfecto y aun así fallar por MER.</p>
     <div class="cons" id="w-om-c"></div>
   </div>
-  <p style="font-size:12px">Las líneas de falla son iguales a las del PHT. El RX de SC-QAM falla pasando de ±12 dBmV (12.0 pasa, 12.1 falla), y un canal SC-QAM falla si su SNR está por debajo de 33 dB. Las rebanadas OFDM fallan por debajo de −15 dBmV, y un bloque OFDM falla si su MER promedio está por debajo de 33 dB. El TX falla por debajo de 33 o de 53 para arriba. No se muestra el límite superior de nivel de OFDM.</p>
+  <p style="font-size:12px">Las líneas de falla son iguales a las del PHT. El RX de SC-QAM falla pasando de ±12 dBmV (12.0 pasa, 12.1 falla), y un canal SC-QAM falla si su SNR está por debajo de 33 dB. Las rebanadas OFDM fallan pasando de ±15 dBmV (por debajo de −15 o por encima de +15), y un bloque OFDM falla si su MER promedio está por debajo de 33 dB. El TX falla por debajo de 33 o de 53 para arriba.</p>
   <div class="take">Dentro de la ventana no es “lo más alto posible”. Es <span class="k">en el centro, con espacio para los dos lados.</span></div>
   <button class="scriptbtn" data-script="s-windows" style="margin-top:14px">🎙 Guion de la narración</button>
   <div class="script" id="s-windows"><span class="lbl">Módulo 4 · ~0:55</span><p>Los niveles tienen una ventana, y el PHT te califica con ella. Para el RX, cada canal SC-QAM, todo el bloque de 108 a 633 megahertz, falla en más o menos doce, así que apunta cerca de cero y déjate espacio. Para los bloques OFDM es distinto: cada rebanada falla por debajo de menos quince, y todo el bloque falla si su MER promedio baja de treinta y tres. Para el TX, el PHT falla por debajo de treinta y tres, o de cincuenta y tres para arriba. Cerca de cincuenta y tres, el módem está gritando a través de pérdida en el camino de subida. Pasar por un pelito no es la meta: el centro de la ventana sí, para que siga pasando la semana que viene.</p></div>
@@ -2107,7 +2107,7 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
     </div></div>
     <div class="svgwrap"><svg id="sc-tilt" viewBox="0 0 760 300"></svg></div>
     <div class="stats"><div class="stat"><b id="sc-lo">–</b><span>parte baja (108 MHz)</span></div><div class="stat"><b id="sc-hi">–</b><span>parte alta (~1 GHz)</span></div><div class="stat"><b id="sc-tl">–</b><span>tilt en el módem (alto − bajo)</span></div></div>
-    <div class="tiltstat"><span class="pill" id="sc-st"></span><span style="font-size:12px;color:var(--mut)">Rojo sólido = líneas de falla del PHT (pasando ±12 por debajo de 639 MHz, −15 en OFDM)</span></div>
+    <div class="tiltstat"><span class="pill" id="sc-st"></span><span style="font-size:12px;color:var(--mut)">Rojo sólido = líneas de falla del PHT (pasando ±12 por debajo de 639 MHz, pasando ±15 en OFDM)</span></div>
     <div class="take" id="sc-take"></div>
     <div class="box" style="margin-top:14px"><p><b>¿Un tilt que no se explica con el largo del drop?</b> Revisa el puerto del tap. Si el tap mismo está inclinado mal para su lugar en la calle (ver El tap), eso es planta: <span class="k">anota las lecturas y haz el RTM</span>. No trates de corregirlo en la casa.</p></div>
   </div>
@@ -2894,14 +2894,14 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
     <div class="cs-stat" style="--cc:#e0446a"><b>±12 dBmV</b><span>Línea de falla RX SC-QAM</span></div>
     <div class="cs-stat" style="--cc:#9a5ae6"><b>33 dB</b><span>Mínimo de SNR y MER</span></div>
     <div class="cs-stat" style="--cc:#d9731f"><b>53 dBmV</b><span>TX demasiado alto</span></div>
-    <div class="cs-stat" style="--cc:#138ea0"><b>−15 dBmV</b><span>Mínimo del slice OFDM</span></div>
+    <div class="cs-stat" style="--cc:#138ea0"><b>±15 dBmV</b><span>Ventana del slice OFDM</span></div>
     <div class="cs-stat" style="--cc:#dc2626"><b>−30</b><span>Falla el ingress scan</span></div>
   </div>
   <div class="cs-grid">
     <div class="cs-box" style="--cc:#e0446a;--ic:'🚨'"><h3>Líneas de falla del PHT</h3><table>
       <tr><td>SC-QAM RX</td><td>pasando de ±12 dBmV (12.0 pasa, 12.1 falla)</td></tr>
       <tr><td>SC-QAM SNR</td><td>por debajo de 33 dB</td></tr>
-      <tr><td>Rebanada OFDM</td><td>por debajo de −15 dBmV</td></tr>
+      <tr><td>Rebanada OFDM</td><td>pasando ±15 dBmV</td></tr>
       <tr><td>MER promedio OFDM</td><td>por debajo de 33 dB</td></tr>
       <tr><td>TX</td><td>por debajo de 33, o de 53 para arriba</td></tr>
       <tr><td>Escaneo de ingress</td><td>−30 o más alto falla; pasando de −40 hay que revisar (medidor en el drop, puerto 1)</td></tr></table></div>
@@ -3061,7 +3061,7 @@ function grpLabel(g){ return (g.n>=1&&g.n<=5?g.n+' · ':'')+g.name; }
         if(y<yb-0.5) gg.appendChild(el('rect',{x:xF(d.f)-bw/2,y:y,width:bw,height:yb-y,fill:'var(--warn)',opacity:0.45,rx:1})); }); svg.appendChild(gg); }
     if(opts.ref!=null){ svg.appendChild(el('line',{x1:xF(108),y1:yL(opts.ref),x2:xF(1002),y2:yL(opts.ref),stroke:'var(--warn)','stroke-width':1.6,'stroke-dasharray':'7 4',opacity:0.95}));
       svg.appendChild(txt(xF(1002),yL(opts.ref)-6,'en el tap','end','var(--warn)',11)); }
-    if(opts.limits){ [[108,639,12],[108,639,-12],[639,1002,-15]].forEach(function(L){
+    if(opts.limits){ [[108,639,12],[108,639,-12],[639,1002,15],[639,1002,-15]].forEach(function(L){
       svg.appendChild(el('line',{x1:xF(L[0]),y1:yL(L[2]),x2:xF(L[1]),y2:yL(L[2]),stroke:'#ff5c61','stroke-width':2,opacity:1})); }); }
     if(opts.dots===false){ finish(svg,data,opts); return; }
     var segs=[],cur=[];
@@ -3097,8 +3097,8 @@ function grpLabel(g){ return (g.n>=1&&g.n<=5?g.n+' · ':'')+g.name; }
       var floor = d.level<=LMIN+0.6;
       var lvl = floor ? '≤ '+String(LMIN).replace('-','−')+' dBmV <span class="m">'+(LMIN<=-40?'(en el piso de ruido)':'(debajo de la gráfica)')+'</span>' : fmt(d.level)+' dBmV';
       var ph='';
-      if(o.limits){ var lf = d.f<639 ? (Math.abs(Math.round(d.level*10)/10)>12) : d.level<-15, mf = d.f<639 && d.mer!=null && o.dots!==false && d.mer<33, fail=lf||mf;
-        ph='<br>PHT: '+(fail?'<span class="no">FAIL</span> <span class="m">('+(lf?(d.f<639?'past ±12':'below −15'):'SNR por debajo de 33')+')</span>':'<span class="ok">pass</span>'); }
+      if(o.limits){ var lf = d.f<639 ? (Math.abs(Math.round(d.level*10)/10)>12) : (Math.abs(Math.round(d.level*10)/10)>15), mf = d.f<639 && d.mer!=null && o.dots!==false && d.mer<33, fail=lf||mf;
+        ph='<br>PHT: '+(fail?'<span class="no">FAIL</span> <span class="m">('+(lf?(d.f<639?'past ±12':'pasando ±15'):'SNR por debajo de 33')+')</span>':'<span class="ok">pass</span>'); }
       var mer = o.dots===false ? '' : '<br>MER <b>'+(d.mer!=null?d.mer.toFixed(1)+' dB':'—')+'</b>'+(d.mer==null?' <span class="m">(can\'t qualify)</span>':'');
       tip.innerHTML='<b>~'+Math.round(d.f)+' MHz</b> <span class="m">· '+bandOf(d.f)+'</span><br>Level <b>'+lvl+'</b>'+mer+ph;
       tip.style.display='block';
@@ -3323,7 +3323,7 @@ function grpLabel(g){ return (g.n>=1&&g.n<=5?g.n+' · ':'')+g.name; }
       if(animOK && specPrev) animate(spec,specPrev,data,opts); else draw(spec,data,opts);
       specPrev=data; animOK=false;
       var lo=data[0].level, hi=data[data.length-1].level, nf=0;
-      data.forEach(function(d){ if(d.f<639 ? (Math.abs(Math.round(d.level*10)/10)>12) : d.level<-15) nf++; });
+      data.forEach(function(d){ if(d.f<639 ? (Math.abs(Math.round(d.level*10)/10)>12) : (Math.abs(Math.round(d.level*10)/10)>15)) nf++; });
       $('db-band').innerHTML='Parte baja (108 MHz) <span class="k">'+lo.toFixed(1)+' dBmV</span> · parte alta (~1 GHz) <span class="k">'+hi.toFixed(1)+' dBmV</span> · '+
         'el camino le quitó <span class="k">'+(start-lo).toFixed(1)+' dB</span> a la parte baja y <span class="k">'+(start-hi).toFixed(1)+' dB</span> a la parte alta. '+
         (nf?'<span style="color:#ff8a8e;font-weight:700">'+nf+' de '+data.length+' canales fallan el PHT.</span>':'<span style="color:var(--acc);font-weight:700">Todos los canales pasan el PHT.</span>');
@@ -3341,7 +3341,7 @@ function grpLabel(g){ return (g.n>=1&&g.n<=5?g.n+' · ':'')+g.name; }
   /* ================= 8. Reading a real PHT ================= */
   (function(){
     var CODES=[
-      ["DSRX","Nivel de bajada (RX) fuera de la ventana.","Mira D3.0 Downstreams (SC-QAM, pasando ±12) y D3.1 Downstreams (pedazos de OFDM, por debajo de −15).","Escanea en el tap y avanza hacia adentro, como en Encuéntralo y decide. Una pendiente pareja = pérdida; un precipicio = roll-off."],
+      ["DSRX","Nivel de bajada (RX) fuera de la ventana.","Mira D3.0 Downstreams (SC-QAM, pasando ±12) y D3.1 Downstreams (pedazos de OFDM, pasando ±15).","Escanea en el tap y avanza hacia adentro, como en Encuéntralo y decide. Una pendiente pareja = pérdida; un precipicio = roll-off."],
       ["DSSNR","SNR / MER de bajada muy bajo.","Los canales SC-QAM fallan por debajo de 33 dB de SNR; un bloque OFDM falla si su mean MER está por debajo de 33.","Niveles bien pero SNR mal en unos cuantos canales = ingress. Nivel y MER los dos bajos arriba = pérdida en la parte alta."],
       ["USREG","No se registraron todos los canales de subida (subida parcial).","D3.0 Upstreams: busca “Partial, Reg State <> 4”.","Revisa el TX y el SNR del canal que sí funciona, rehaz los conectores, busca ingress en la banda baja; compara con los vecinos."],
       ["RANGING_STATUS","El módem no pudo terminar el ranging en un canal (por ejemplo “OFDMA Ranging Status not active”).","D3.0 Upstreams o D3.1 OFDMA Upstreams: los T3 subiendo van de la mano.","Casi siempre es la subida: ruido, ingress, o TX muy alto o muy bajo. Revisa que el TX esté en la ventana, los conectores y los puertos abiertos."],
@@ -3656,11 +3656,13 @@ function grpLabel(g){ return (g.n>=1&&g.n<=5?g.n+' · ':'')+g.name; }
       else if(v>51){ pill(st,'st-a','Pasa, pero cerca de la línea'); c.textContent='Pasa, pero a menos de 2 dB de la línea de falla de 53. Encuentra la pérdida de subida de más antes de que se pase.'; }
       else if(v<35){ pill(st,'st-a','Pasa, pero cerca de la línea'); c.textContent='Pasa, pero a menos de 2 dB de la línea de falla de 33. El camino está caliente: muchas veces falta un pad.'; }
       else { pill(st,'st-g','Dentro de la ventana'); c.textContent='Sano: el módem está hablando a un volumen cómodo, con espacio antes de cualquiera de las dos líneas de falla.'; } }
-    var of=makeMeter($('w-of-m'),{min:-40,max:15,signed:true,zones:[[-40,-15,'zr'],[-15,-12,'za'],[-12,15,'zg']],ticks:[-40,-30,-15,0,15]});
+    var of=makeMeter($('w-of-m'),{min:-40,max:22,signed:true,zones:[[-40,-15,'zr'],[-15,-12,'za'],[-12,12,'zg'],[12,15,'za'],[15,22,'zr']],ticks:[-40,-30,-15,0,15]});
     var om=makeMeter($('w-om-m'),{min:20,max:50,zones:[[20,33,'zr'],[33,36,'za'],[36,50,'zg']],ticks:[20,33,40,50]});
     function ofR(){ var v=+$('w-of').value; $('w-of-v').textContent=fmt(v)+' dBmV'; of.set(v); ofV(v);
       var st=$('w-of-st'), c=$('w-of-c');
-      if(v<-15){ pill(st,'st-r','Falla el PHT: rebanada muy baja'); c.textContent='Por debajo de −15 dBmV el PHT falla esa rebanada. Cuando las rebanadas de arriba de OFDM 2 fallan juntas, casi siempre es un roll-off en las frecuencias altas: agua, un conector malo o una pieza que no da para la banda completa.'; }
+      if(v>15){ pill(st,'st-r','Falla el PHT: rebanada muy alta'); c.textContent='Por encima de +15 dBmV el PHT también falla esa rebanada. Demasiada señal satura el receptor del módem: busca un pad que falta o un amplificador que la casa no necesita.'; }
+      else if(v>12){ pill(st,'st-a','Pasa, pero cerca de la línea'); c.textContent='Pasa, pero a menos de 3 dB de la línea de falla de +15. La señal está llegando muy fuerte.'; }
+      else if(v<-15){ pill(st,'st-r','Falla el PHT: rebanada muy baja'); c.textContent='Por debajo de −15 dBmV el PHT falla esa rebanada. Cuando las rebanadas de arriba de OFDM 2 fallan juntas, casi siempre es un roll-off en las frecuencias altas: agua, un conector malo o una pieza que no da para la banda completa.'; }
       else if(v<-12){ pill(st,'st-a','Pasa, pero cerca de la línea'); c.textContent='Pasa, pero a menos de 3 dB de la línea de falla de −15. Si es la parte de arriba de OFDM 2 bajando, el roll-off ya está empezando.'; }
       else { pill(st,'st-g','Dentro de la ventana'); c.textContent='Nivel de rebanada sano.'; } }
     function omR(){ var v=+$('w-om').value; $('w-om-v').textContent=v.toFixed(1)+' dB'; om.set(v); omV(v);
@@ -3720,11 +3722,11 @@ function grpLabel(g){ return (g.n>=1&&g.n<=5?g.n+' · ':'')+g.name; }
       var t2=el('text',{x:sx(15,xa,xb),y:sy(0,ya,yb)-4,'text-anchor':'middle','class':'lb'}); t2.textContent='channel'; g.appendChild(t2);
       var t3=el('text',{x:sx(1,xa,xb),y:Math.min(sy(ya,ya,yb)-4,sy(fl,ya,yb)+16),'class':'lb'}); t3.textContent='noise floor'; g.appendChild(t3); }
     function ofLv(v){ var a=[]; for(var i=0;i<28;i++){ var base=(v>=0?v:0)+JIT[i%12]*.8; if(v<0 && i>=18) base=JIT[i%12]*.4+(v)*Math.pow((i-17)/10,1.4); a.push(base); } a[27]=v; return a; }
-    function ofV(v){ var g=vz('w-of-g'),ya=-40,yb=15,xa=639,xb=807;
+    function ofV(v){ var g=vz('w-of-g'),ya=-40,yb=22,xa=639,xb=807;
       band(g,-15,15,ya,yb,'var(--acc)',.1); axes(g,ya,yb,[-40,-15,0,15],xa,xb,NARROW?[639,723,807]:[639,675,711,747,783,807],'dBmV');
       ofLv(v).forEach(function(lv,i){ var f0=639+i*6, a=sx(f0,xa,xb)+.6,b=sx(f0+6,xa,xb)-.6,y=sy(Math.max(ya,Math.min(yb,lv)),ya,yb);
-        g.appendChild(el('rect',{x:a,y:y,width:b-a,height:sy(ya,ya,yb)-y,fill:stc(lv,function(x){return x>=-12;},function(x){return x>=-15;}),opacity:.85})); });
-      hline(g,-15,ya,yb,'var(--bad)','5 4','−15 falla'); }
+        g.appendChild(el('rect',{x:a,y:y,width:b-a,height:sy(ya,ya,yb)-y,fill:stc(lv,function(x){return x>=-12&&x<=12;},function(x){return x>=-15&&x<=15;}),opacity:.85})); });
+      hline(g,-15,ya,yb,'var(--bad)','5 4','−15 falla'); hline(g,15,ya,yb,'var(--bad)','5 4','+15 falla'); }
     var OMO=(function(){ var o=[]; for(var i=0;i<56;i++) o.push(Math.sin(i*1.7)*0.8+Math.sin(i*.37)*0.6); [21,22,23].forEach(function(i,k){ o[i]-=[7,11,7][k]; }); for(var i=46;i<56;i++) o[i]-=(i-45)*0.9; var m=o.reduce(function(a,b){return a+b;},0)/o.length; return o.map(function(x){ return x-m; }); })();
     var OLV=OMO.map(function(_,i){ return 1.5+Math.sin(i*0.9)*0.6+Math.sin(i*0.23)*0.4; });
     function omV(v){ var g=vz('w-om-g'), Lm=NARROW?34:44, Rm=NARROW?30:40, Tm=26, Bm=26, PW=W-Lm-Rm, PH=H-Tm-Bm;
@@ -3976,7 +3978,7 @@ function grpLabel(g){ return (g.n>=1&&g.n<=5?g.n+' · ':'')+g.name; }
       ['quality','Fuerza vs. calidad','Un canal lee +2 dBmV, justo en el centro de la ventana, pero su MER es 27 dB. ¿Qué está pasando?',['Hay mucha señal, pero está sucia: está entrando ruido o interferencia','El nivel está muy bajo','Nada, el MER no importa si el nivel está bien'],0,'Fuerza y calidad son cosas distintas. Un buen nivel con un MER malo significa que hay ruido mezclado, muchas veces ingress.'],
       ['windows','Niveles dentro de especificación','Un canal SC-QAM lee exactamente +12.0 dBmV. Otro lee +12.1. ¿Qué dice el PHT?',['+12.0 pasa, +12.1 falla','Los dos fallan','Los dos pasan'],0,'La línea de falla de SC-QAM es pasando de ±12. Exactamente 12.0 pasa; aunque sea 12.1 de más, falla.'],
       ['windows','Niveles dentro de especificación','El TX del módem es 54 dBmV. ¿Qué te dice eso?',['Falla: el módem está gritando, hay demasiada pérdida de subida','Está sano, más TX es mejor','Falla porque el TX está muy bajo'],0,'El TX falla de 53 para arriba, y por debajo de 33. Un TX alto significa que el módem tiene que esforzarse para que lo oigan: demasiada pérdida en el camino de regreso.'],
-      ['windows','Niveles dentro de especificación','¿Cuál de estos falla el PHT en la bajada?',['Un canal SC-QAM con SNR de 31 dB','Una rebanada OFDM en −14 dBmV','Un canal SC-QAM en −11.5 dBmV'],0,'El SNR de SC-QAM falla por debajo de 33 dB. Las rebanadas OFDM fallan por debajo de −15, y los niveles de SC-QAM fallan pasando de ±12, así que los otros dos pasan.'],
+      ['windows','Niveles dentro de especificación','¿Cuál de estos falla el PHT en la bajada?',['Un canal SC-QAM con SNR de 31 dB','Una rebanada OFDM en −14 dBmV','Un canal SC-QAM en −11.5 dBmV'],0,'El SNR de SC-QAM falla por debajo de 33 dB. Las rebanadas OFDM fallan pasando de ±15, y los niveles de SC-QAM fallan pasando de ±12, así que los otros dos pasan.'],
       ['tap','El tap','¿Qué significa un número de tap más grande (23 vs. 8)?',['El tap le quita más al hardline, así que la casa recibe menos','El tap le da más señal a la casa','El tap tiene más puertos'],0,'El valor del tap es cuánto quita. Los números grandes van donde el hardline está más fuerte, justo después de un amplificador.'],
       ['tap','El tap','Dos casas, las dos con TX en 45 dBmV. Una está en un tap de 23, la otra en uno de 8. ¿Cuál preocupa?',['La casa en el tap de 8','La casa en el tap de 23','Neither'],0,'El valor del tap cuesta lo mismo de regreso. Un TX de cuarenta y tantos es normal en un tap de 23; en un tap de 8 significa pérdida de más en la casa.'],
       ['scan','Pérdida, tilt y el escaneo','Te conectas después de un tramo largo de RG6. ¿Cómo se ve normalmente el escaneo?',['Una inclinación suave hacia abajo: los altos más bajos que los bajos','Una línea plana','Una caída fuerte en un canal'],0,'El coaxial pierde más en las frecuencias altas, así que un tramo largo inclina el escaneo hacia abajo en una rampa suave.','tilt'],
@@ -4061,7 +4063,7 @@ function grpLabel(g){ return (g.n>=1&&g.n<=5?g.n+' · ':'')+g.name; }
       $('sc-ttv').textContent = T===0 ? 'plano' : (T>0?'+'+T+' dB hacia arriba':T+' dB hacia abajo');
       var lo=d[0].level, hi=d[d.length-1].level, tl=hi-lo;
       $('sc-lo').textContent=fmt(lo)+' dBmV'; $('sc-hi').textContent=fmt(hi)+' dBmV'; $('sc-tl').textContent=fmt(tl)+' dB';
-      var fail=d.some(function(x){ return x.f<639 ? (Math.abs(Math.round(x.level*10)/10)>12) : x.level<-15; });
+      var fail=d.some(function(x){ return x.f<639 ? (Math.abs(Math.round(x.level*10)/10)>12) : (Math.abs(Math.round(x.level*10)/10)>15); });
       var st=$('sc-st'), tk=$('sc-take'), flts=Object.keys(F).filter(function(k){ return F[k]; });
       var shape = Math.abs(tl)<=3 ? 'flat' : (tl<0 ? (tl>=-7?'normal':'down') : 'up');
       if(fail) pill(st,'st-r','Falla el PHT: canales pasando una línea de falla');
@@ -4105,12 +4107,12 @@ function grpLabel(g){ return (g.n>=1&&g.n<=5?g.n+' · ':'')+g.name; }
         for(var f=820; f<=1000; f+=30) svg.appendChild(txt(X(f),h-b+16,f,'middle','var(--mut)',11));
         svg.appendChild(txt(6,13,'dBmV','start','var(--mut)',10)); svg.appendChild(txt(w/2,h-4,'Frecuencia (MHz)','middle','var(--mut)',11));
         var bw=(w-l-r)/R.length*0.72;
-        R.forEach(function(d,i){ var fail=d[1]<-15, y=Y(d[1]), y0=Y(Y0);
+        R.forEach(function(d,i){ var fail=Math.abs(Math.round(d[1]*10)/10)>15, y=Y(d[1]), y0=Y(Y0);
           var rc=el('rect',{x:X(d[0])-bw/2,y:Math.min(y,y0),width:bw,height:Math.max(1,y0-y),rx:1,fill:fail?'var(--bad)':'var(--bar)',opacity:i===sel?1:0.82,stroke:i===sel?'#fff':'none','stroke-width':1.5,style:'cursor:pointer'});
           rc.addEventListener('click',function(){ sel=i; paint(); }); svg.appendChild(rc); });
         svg.appendChild(el('line',{x1:l,y1:Y(-15),x2:w-r,y2:Y(-15),stroke:'#ff5c61','stroke-width':2}));
         svg.appendChild(txt(w-r-6,Y(-15)-7,'Línea de falla del PHT: −15 dBmV','end','#ff8a8e',11.5));
-        var d=R[sel]; $('sc-rf').innerHTML=d[0]+' MHz: '+fmt(d[1])+' <span style="font-size:13px;color:'+(d[1]<-15?'#ff8a8e':'var(--acc)')+'">'+(d[1]<-15?'FALLA':'pasa')+'</span>'; }
+        var d=R[sel]; $('sc-rf').innerHTML=d[0]+' MHz: '+fmt(d[1])+' <span style="font-size:13px;color:'+(Math.abs(Math.round(d[1]*10)/10)>15?'#ff8a8e':'var(--acc)')+'">'+(Math.abs(Math.round(d[1]*10)/10)>15?'FALLA':'pasa')+'</span>'; }
       paint(); })();
     var csvg=$('sc-cmp'), Hd=SIG.healthy(), Fd=SIG.fault(), cur='h';
     draw(csvg,Hd);
@@ -4188,7 +4190,7 @@ function grpLabel(g){ return (g.n>=1&&g.n<=5?g.n+' · ':'')+g.name; }
       {t:"RX",a:"downstream power, receive level",c:"levels",m:"windows",d:"La potencia de cada canal de bajada que llega al módem. El PHT falla cualquier canal SC-QAM pasando ±12 dBmV (12.0 pasa, 12.1 falla): apunta cerca de 0 para tener espacio de los dos lados.",tip:"Muy caliente falla igual que muy bajo: los dos causan errores."},
       {t:"TX",a:"upstream power, transmit level",c:"levels",m:"windows",d:"Qué tan fuerte tiene que transmitir el módem para que el headend lo oiga. El PHT falla el TX por debajo de 33 dBmV o de 53 para arriba.",tip:"TX alto quiere decir que el módem está gritando a través de pérdida en el camino de subida."},
       {t:"Window",a:"in spec, in range",c:"levels",m:"windows",d:"El rango que pasa para un nivel o una lectura. Dentro de la ventana quiere decir que pasa; lo ideal es cerca del medio, con espacio de los dos lados.",tip:""},
-      {t:"PHT",a:"",c:"field",m:"windows",d:"La prueba que se corre al final de un trabajo y que califica los niveles y la señal del módem como pasa/falla. SC-QAM RX falla pasando ±12 dBmV y SC-QAM SNR por debajo de 33 dB; los pedazos de OFDM fallan por debajo de −15 dBmV; el mean MER de OFDM falla por debajo de 33 dB; el TX falla por debajo de 33 o de 53 para arriba.",tip:"Pasar de panzazo no es un arreglo: apunta al medio para que siga pasando la semana que viene."},
+      {t:"PHT",a:"",c:"field",m:"windows",d:"La prueba que se corre al final de un trabajo y que califica los niveles y la señal del módem como pasa/falla. SC-QAM RX falla pasando ±12 dBmV y SC-QAM SNR por debajo de 33 dB; los pedazos de OFDM fallan pasando ±15 dBmV; el mean MER de OFDM falla por debajo de 33 dB; el TX falla por debajo de 33 o de 53 para arriba.",tip:"Pasar de panzazo no es un arreglo: apunta al medio para que siga pasando la semana que viene."},
       {t:"MER",a:"modulation error ratio, mean MER",c:"quality",m:"quality",d:"Qué tan limpia está la señal: qué tan cerca cae cada símbolo recibido de donde debería. Más alto es mejor. En el PHT, un bloque OFDM falla si su mean MER está por debajo de 33 dB.",tip:"El nivel es qué tan fuerte; el MER es qué tan claro. Una señal fuerte puede tener un MER malo."},
       {t:"MER 2nd percentile",a:"MER low 2nd percentile",c:"quality",m:"windows",d:"El MER del 2% peor de las subportadoras de un bloque OFDM. Atrapa un punto malo angosto que un promedio que se ve sano puede esconder.",tip:"¿Promedio bueno y 2nd percentile malo? Busca una muesca angosta o ingress dentro del bloque."},
       {t:"SNR",a:"signal-to-noise ratio",c:"quality",m:"quality",d:"Qué tan arriba del ruido está la señal. Un pariente cercano del MER: muchos módems y medidores le dicen SNR al MER de bajada.",tip:""},
@@ -4207,7 +4209,7 @@ function grpLabel(g){ return (g.n>=1&&g.n<=5?g.n+' · ':'')+g.name; }
       {t:"Reg State",a:"Reg St",c:"modem",m:"pht",d:"Si un canal de subida está registrado. 4 quiere decir registrado completo; cualquier otra cosa quiere decir que ese canal no está llevando datos (“Partial, Reg State <> 4”).",tip:""},
       {t:"USREG",a:"",c:"field",m:"pht",d:"Mensaje del PHT: algunos canales de subida no se registraron, así que el módem está en línea con menos canales de subida de los que debería.",tip:""},
       {t:"DSSNR",a:"",c:"field",m:"pht",d:"Mensaje del PHT: el SNR o MER de bajada está muy bajo: un canal SC-QAM por debajo de 33 dB, o un bloque OFDM con mean MER por debajo de 33.",tip:""},
-      {t:"DSRX",a:"",c:"field",m:"pht",d:"Mensaje del PHT: el nivel de bajada está fuera de la ventana: SC-QAM pasando ±12, o pedazos de OFDM por debajo de −15.",tip:""},
+      {t:"DSRX",a:"",c:"field",m:"pht",d:"Mensaje del PHT: el nivel de bajada está fuera de la ventana: SC-QAM pasando ±12, o pedazos de OFDM pasando ±15.",tip:""},
       {t:"RANGING_STATUS",a:"ranging",c:"field",m:"pht",d:"Mensaje del PHT: el módem no pudo terminar el ranging en un canal de subida, así que no puede transmitir ahí.",tip:"Casi siempre es ruido o ingress en la subida, o el TX fuera de la ventana."},
       {t:"POE filter",a:"point-of-entry filter, MoCA filter",c:"plant",m:"pht",d:"Un filtro en el ground block que mantiene la red MoCA de la casa adentro de la casa. El PHT marca “Possible missing POE filter” bajo MoCA.",tip:""},
       {t:"MoCA",a:"",c:"plant",m:"pht",d:"Red por el coax de la casa entre el gateway y las cajas, en frecuencias por encima de nuestras señales.",tip:""},
