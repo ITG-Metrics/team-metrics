@@ -1115,6 +1115,19 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
   </div>
 
   <div class="card">
+    <h3>Latencia y jitter</h3>
+    <p>La <span class="k">latencia</span> es cuánto tarda ese viaje de ida y vuelta, en milisegundos (ms). El <span class="k">jitter</span> es cuánto cambia de un intento al siguiente. Estable y un poco lento está bien. <b>Lo que brinca es el problema.</b></p>
+    <div class="svgwrap"><svg id="tk-lat" viewBox="0 0 760 230" role="img" aria-label="Diez pings seguidos: con la subida limpia las barras se quedan parejas; con la subida ruidosa algunas se disparan"></svg></div>
+    <div class="tk-cap" id="tk-lat-cap"></div>
+    <p style="font-size:12px;color:var(--mut);margin-top:6px">Números de ejemplo, para mostrar el patrón.</p>
+    <div class="two" style="margin-top:12px">
+      <div class="box"><p><b>Lo que nota el cliente</b></p><p>Videollamadas que se congelan o suenan robóticas, y lag en los juegos en línea. Netflix y YouTube normalmente funcionan bien porque cargan por adelantado. <span class="k">“El streaming funciona pero Zoom no”</span> apunta al jitter.</p></div>
+      <div class="box"><p><b>Lo que puedes arreglar, y lo que no</b></p><p><b>Te toca a ti:</b> ingress y ruido de subida (Port SNR / CM SNR), un módem forzado en TX o con T3 timeouts, Wi-Fi débil o saturado.</p><p><b>No es RF:</b> alguien subiendo archivos grandes al mismo tiempo, o una página web o servidor de juegos lento.</p></div>
+    </div>
+    <p style="margin-top:12px"><span class="k">Consejo:</span> prueba primero con cable en el gateway. Si la latencia y el jitter están limpios ahí, el problema es el Wi-Fi, no la línea.</p>
+  </div>
+
+  <div class="card">
     <h3>Port SNR vs. CM SNR: ¿una casa o todo el nodo?</h3>
     <p>Todas las casas de un nodo comparten la <span class="k">misma subida</span> hasta el CMTS, así que el ruido que entra en una casa lo oyen todos (esa es la demostración de la fuga en El panorama general). El PHT te da dos números para distinguirlos:</p>
     <div class="two" style="margin-top:10px">
@@ -3503,6 +3516,31 @@ function grpLabel(g){ return (g.n>=1&&g.n<=5?g.n+' · ':'')+g.name; }
       function next(){ if(my!==ttok) return; if(seg<5){ $('tk-trip-cap').textContent=CAPS[seg]; var a=N[seg][2], b=N[seg+1][2], wait=seg===2?900:0; seg++; setTimeout(function(){ leg(a,b,62,'var(--warn)',reduce?1:700,next); },wait); }
         else { $('tk-trip-cap').textContent=CAPS[5]; leg(690,40,118,'var(--acc)',reduce?1:1600,function(){}); } }
       next(); });
+
+    // latency & jitter: 10 pings, alternating clean / noisy upstream
+    (function(){ var lsv=$('tk-lat'); if(!lsv) return;
+      var SETS={clean:[19,21,20,22,19,20,23,21,20,19],noisy:[20,22,96,21,24,138,23,71,22,112]}, mode='clean', i=0, tmr=null, YM=150;
+      function on(){ var m=$('m-talk'); return m && m.classList.contains('on'); }
+      function y(v){ return 200-Math.min(v,YM)/YM*150; }
+      function stats(a){ if(!a.length) return [0,0]; var av=a.reduce(function(x,z){return x+z;},0)/a.length, j=0; for(var k=1;k<a.length;k++) j+=Math.abs(a[k]-a[k-1]); return [av, a.length>1?j/(a.length-1):0]; }
+      function draw(){ lsv.innerHTML=''; var cl=mode==='clean', col=cl?'#1f8f6a':'#c4343a';
+        var t=txt(300,26,cl?'Subida limpia: cada ping regresa más o menos igual':'Subida ruidosa: los paquetes dañados se reenvían y algunos pings se disparan','middle','#ffffff',13.5); t.setAttribute('font-weight','700');
+        var bg=el('rect',{y:8,height:26,rx:13,fill:col}); lsv.appendChild(bg); lsv.appendChild(t); try{ var bb=t.getBBox(); bg.setAttribute('x',bb.x-14); bg.setAttribute('width',bb.width+28); }catch(e){ bg.setAttribute('x',40); bg.setAttribute('width',520); }
+        [0,50,100,150].forEach(function(v){ lsv.appendChild(el('line',{x1:60,y1:y(v),x2:540,y2:y(v),stroke:'var(--line)','stroke-width':v?0.6:1.2,opacity:0.7})); lsv.appendChild(txt(52,y(v)+4,String(v),'end','var(--mut)',11)); });
+        lsv.appendChild(txt(20,120,'ms','middle','var(--mut)',11));
+        var a=SETS[mode].slice(0,i);
+        a.forEach(function(v,k){ var x=72+k*46; lsv.appendChild(el('rect',{x:x,y:y(v),width:30,height:200-y(v),rx:4,fill:v>40?'#e5565b':'#37b98a'})); lsv.appendChild(txt(x+15,y(v)-6,String(v),'middle','var(--ink)',11)); });
+        for(var k=a.length;k<10;k++) lsv.appendChild(el('rect',{x:72+k*46,y:196,width:30,height:4,rx:2,fill:'var(--line)'}));
+        lsv.appendChild(txt(300,222,'ping 1 → 10','middle','var(--mut)',11));
+        var st=stats(a);
+        lsv.appendChild(txt(650,84,'Latencia (promedio)','middle','var(--mut)',12)); lsv.appendChild(txt(650,114,a.length?Math.round(st[0])+' ms':'–','middle','var(--ink)',26));
+        lsv.appendChild(txt(650,150,'Jitter','middle','var(--mut)',12)); var jt=txt(650,180,a.length>1?Math.round(st[1])+' ms':'–','middle',st[1]>15?'#ff8a8e':'var(--ink)',26); lsv.appendChild(jt); }
+      function cap(){ $('tk-lat-cap').innerHTML = mode==='clean' ? 'Cada barra es un ping: un mensajito a un servidor y de regreso. En una línea limpia todos regresan en más o menos el mismo tiempo, así que <b>el jitter se queda bajo</b>.' : 'La misma velocidad, pero la subida tiene ruido. Algunos paquetes llegan dañados y hay que mandarlos otra vez, así que esos pings tardan <b>varias veces más</b>. La prueba de velocidad puede salir bien, pero el <b>jitter está alto</b>, y eso es lo que arruina las videollamadas y los juegos.'; }
+      function tick(){ clearTimeout(tmr); if(!on()){ tmr=setTimeout(tick,1000); return; }
+        if(i<10){ i++; draw(); tmr=setTimeout(tick, reduce?700:550); }
+        else { tmr=setTimeout(function(){ mode=mode==='clean'?'noisy':'clean'; i=0; cap(); draw(); tmr=setTimeout(tick,600); }, 2600); } }
+      cap(); draw(); tick();
+    })();
   })();
 
   /* ================= 2. RX / TX ================= */
