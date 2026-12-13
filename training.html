@@ -3248,7 +3248,7 @@ function grpLabel(g){ return (g.n>=1&&g.n<=5?g.n+' · ':'')+g.name; }
     var strip=$('bp-strip'), zs=$('bp-zs'), FMAX=1000, ZMAX=100;
     function pc(f){ return f/FMAX*100; } function pz(f){ return f/ZMAX*100; }
     function fill(host,pfn,max,labels){ BANDS.forEach(function(bd){ if(bd[0]>=max) return; var hi=Math.min(bd[1],max);
-      var d=document.createElement('div'); d.className='bd'+(bd[3]==='var(--warn)'?' q':''); d.style.left=pfn(bd[0])+'%'; d.style.width=(pfn(hi)-pfn(bd[0]))+'%'; d.style.background=bd[3];
+      var d=document.createElement('div'); d.className='bd'+(bd[3]==='var(--warn)'?' q':''); d.style.left=pfn(bd[0])+'%'; d.style.width=(pfn(hi)-pfn(bd[0]))+'%'; d.style.background=bd[3]; if(bd[3]==='#3a4660') d.style.color='#ffffff';
       d.textContent = labels ? (bd[3]==='var(--warn)' ? bd[4].match(/([\d.]+) MHz/)[1] : (bd[3]==='#e8844a' ? 'OFDMA' : (bd[0]>=84.3?'gap → DS':''))) : bd[2];
       host.appendChild(d); }); }
     fill(strip,pc,FMAX,false); fill(zs,pz,ZMAX,true);
