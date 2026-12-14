@@ -1085,6 +1085,7 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
     .tk-step{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:14px} @media (max-width:700px){.tk-step{grid-template-columns:1fr}}
     .tk-step .box{min-height:150px} .tk-step h4{margin:0 0 6px;font-size:16px} .tk-step .fail{border-color:color-mix(in srgb,var(--bad) 45%,var(--line))} .tk-step .fail b{color:#ff8a8e}
     .tk-ctl{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+    #tk-cap-ds,#tk-cap-us{transition:opacity .3s}
     .tk-cap{margin-top:10px;min-height:48px;padding:10px 12px;border-radius:10px;background:var(--panel2);border:1px solid var(--line);font-size:14.5px}
   </style>
   <div class="mhead"><span class="tag">Before you start · part 2</span><h2>🔁 How the modem &amp; CMTS talk</h2>
@@ -3454,32 +3455,33 @@ function grpLabel(g){ return (g.n>=1&&g.n<=5?g.n+' · ':'')+g.name; }
       var u=(t-a)/(1-a), x0=NX+16,y0=CY,x1=NX+120,y1=CY,x2=HX[i]-140,y2=HY[i],x3=HX[i]-36,y3=HY[i], m=1-u;
       return [m*m*m*x0+3*m*m*u*x1+3*m*u*u*x2+u*u*u*x3, m*m*m*y0+3*m*m*u*y1+3*m*u*u*y2+u*u*u*y3]; }
     function cap(s){ $('tk-net-cap').innerHTML=s; }
-    function runDS(){ var my=++tok; base(); var k=0;
-      cap('The CMTS sends <b>everything to every home</b> on the node at the same time. Each packet carries an address, and each modem <span class="k">keeps only its own</span> and ignores the rest.');
+    var dsK=0, usK=0;
+    function runDS(){ var my=++tok; base(); var k=dsK++;
       function send(){ if(my!==tok) return; var who=k%4; k++;
         var dots=HY.map(function(_,i){ var c=el('circle',{r:7,fill:COL[who],stroke:'#0d121b','stroke-width':1}); svg.appendChild(c); return c; });
         var t0=null; function step(ts){ if(my!==tok) return; if(!t0) t0=ts; var t=Math.min(1,(ts-t0)/1500);
           dots.forEach(function(c,i){ var p=pathPt(i,t,'ds'); c.setAttribute('cx',p[0]); c.setAttribute('cy',p[1]); if(t>0.8 && i!==who) c.setAttribute('opacity',String(Math.max(0,1-(t-0.8)*5))); });
           if(t<1) requestAnimationFrame(step); else { dots.forEach(function(c){ c.remove(); }); var h=$('tk-h'+who); if(h){ var r=h.querySelector('rect'); r.setAttribute('fill','color-mix(in srgb,'+COL[who]+' 30%,var(--panel2))'); setTimeout(function(){ r.setAttribute('fill','var(--panel2)'); },500); } } }
-        requestAnimationFrame(step); setTimeout(send, reduce?1600:900); }
+        requestAnimationFrame(step); }
       send(); }
-    function runUS(){ var my=++tok; base(); var k=0;
+    function runUS(){ var my=++tok; base(); var k=usK++;
       var sx=CX-60, sw=120; svg.appendChild(txt(CX,24,'Schedule (MAP)','middle','var(--mut)',11));
       var slots=[0,1,2,3].map(function(i){ var r=el('rect',{x:sx+i*sw/4+1,y:32,width:sw/4-2,height:16,rx:3,fill:COL[i],opacity:0.35}); svg.appendChild(r); svg.appendChild(txt(sx+i*sw/4+sw/8,44,HN[i],'middle','#0d121b',11)); return r; });
-      cap('Going up, they <b>share one return path</b>. The CMTS hands out a schedule — a <span class="k">MAP</span> — that says who talks when, and tells each modem <span class="k">how loud</span> to transmit so they all arrive at about the same level. Modems take turns, never talking over each other.');
       function send(){ if(my!==tok) return; var who=k%4; k++; slots.forEach(function(r,i){ r.setAttribute('opacity',i===who?'1':'0.35'); });
         var c=el('circle',{r:7,fill:COL[who],stroke:'#0d121b','stroke-width':1}); svg.appendChild(c);
         var t0=null; function step(ts){ if(my!==tok) return; if(!t0) t0=ts; var t=Math.min(1,(ts-t0)/1300); var p=pathPt(who,t,'us'); c.setAttribute('cx',p[0]); c.setAttribute('cy',p[1]);
           if(t<1) requestAnimationFrame(step); else c.remove(); }
-        requestAnimationFrame(step); setTimeout(send, reduce?1800:1450); }
+        requestAnimationFrame(step); }
       send(); }
     function banner(m){ var t=m==='ds'?'⬇ Downstream: the CMTS talks to every home at once':'⬆ Upstream: the homes take turns talking back';
       var g=el('g',{}), tx=txt(400,26,t,'middle','#ffffff',13.5); tx.setAttribute('font-weight','700');
       var bg=el('rect',{y:8,height:26,rx:13,fill:m==='ds'?'#1f8f6a':'#8a5cc7'}); g.appendChild(bg); g.appendChild(tx); svg.appendChild(g);
       try{ var bb=tx.getBBox(); bg.setAttribute('x',bb.x-14); bg.setAttribute('width',bb.width+28); }catch(e){ bg.setAttribute('x',220); bg.setAttribute('width',360); } }
     var cyc=null;
+    cap('<span id="tk-cap-ds"><b>⬇</b> '+'The CMTS sends <b>everything to every home</b> on the node at the same time. Each packet carries an address, and each modem <span class="k">keeps only its own</span> and ignores the rest.'+'</span><br><span id="tk-cap-us"><b>⬆</b> '+'Going up, they <b>share one return path</b>. The CMTS hands out a schedule — a <span class="k">MAP</span> — that says who talks when, and tells each modem <span class="k">how loud</span> to transmit so they all arrive at about the same level. Modems take turns, never talking over each other.'+'</span>');
     function setMode(m){ mode=m; (m==='ds'?runDS:runUS)(); banner(m); clearTimeout(cyc);
-      var my=tok; cyc=setTimeout(function(){ if(my===tok && $('m-talk').classList.contains('on')) setMode(m==='ds'?'us':'ds'); }, reduce?9000:7200); }
+      var cd=$('tk-cap-ds'), cu=$('tk-cap-us'); if(cd&&cu){ cd.style.opacity=m==='ds'?'1':'.45'; cu.style.opacity=m==='us'?'1':'.45'; }
+      var my=tok; cyc=setTimeout(function(){ if(my===tok && $('m-talk').classList.contains('on')) setMode(m==='ds'?'us':'ds'); }, m==='ds'?(reduce?3200:2500):(reduce?3000:2300)); }
     function vis(){ if($('m-talk').classList.contains('on')) setMode(mode); else { tok++; clearTimeout(cyc); } }
     window.addEventListener('hashchange',function(){ setTimeout(vis,30); }); setTimeout(vis,30);
 
