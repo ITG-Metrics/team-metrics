@@ -1223,6 +1223,11 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
   <style>
     .eq-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-top:10px}
     .eq-grid4{grid-template-columns:repeat(4,minmax(0,1fr))} @media(max-width:1000px){.eq-grid4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    .pwx-wrap{display:grid;grid-template-columns:220px minmax(0,1fr);gap:18px;align-items:start;margin-top:8px}
+    .pwx-ph{background:#fff;border-radius:14px;border:1px solid var(--line);padding:12px;aspect-ratio:auto}.pwx-ph img{width:100%;height:auto;max-height:260px;object-fit:contain}
+    .pwx-tx p{margin:0 0 10px}.pwx-stock{display:inline-block;font-size:12.5px;font-weight:700;color:#7a4b00;background:#ffd84d;border-radius:999px;padding:2px 10px;margin:0 4px}
+    .pwx-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 10px}.pwx-cols>div{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 12px}.pwx-cols ul{margin:6px 0 0;padding-left:18px}.pwx-cols li{margin:3px 0}
+    @media(max-width:700px){.pwx-wrap{grid-template-columns:1fr}.pwx-ph{max-width:220px;margin:0 auto}.pwx-cols{grid-template-columns:1fr}}
     .eq-old{grid-column:span 2;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-content:start;padding:12px;border-radius:16px;border:2px solid #f0b000;background:color-mix(in srgb,#ffd84d 16%,var(--panel));box-shadow:0 0 0 4px color-mix(in srgb,#ffd84d 22%,transparent)}
     .eq-old-note{grid-column:1/-1;font-size:14px;line-height:1.5;padding:2px 4px}
     @media(max-width:600px){.eq-old{gap:8px;padding:8px}}
@@ -1293,6 +1298,22 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
       <div class="eq-old"><div class="eq-old-note"><b>⚠️ No longer installed.</b> The warehouse doesn't supply these older boxes anymore. When an account with one needs equipment replaced, plan on upgrading the customer to X1, or call the TSC for support.</div>
       <div class="eq-card"><button class="eq-ph" type="button" aria-label="See the DTA full size"><img src="training-img/eq-dta.jpg?v=039c1485" alt="DTA" loading="lazy"></button><div class="eq-tx"><b class="eq-n">DTA</b><span class="eq-tag">Basic box</span><span class="eq-osd no">OSD ✗</span><p>Digital transport adapter: a small box for basic channels on an extra TV.</p></div></div>
       <div class="eq-card"><button class="eq-ph" type="button" aria-label="See the Legacy box full size"><img src="training-img/eq-legacy.jpg?v=8428e85f" alt="Legacy box" loading="lazy"></button><div class="eq-tx"><b class="eq-n">Legacy box</b><span class="eq-tag">Older cable box</span><span class="eq-osd no">OSD ✗</span><p>An older, pre-X1 cable box you may still find in some homes.</p></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Pro WiFi Extender</h3>
+    <div class="pwx-wrap">
+      <button class="eq-ph pwx-ph" type="button" aria-label="See the Pro WiFi Extender full size"><img src="training-img/eq-pro-extender.jpg?v=fc7f275b" alt="Xfinity Pro WiFi Extender" loading="lazy"></button>
+      <div class="pwx-tx">
+        <p>A Wi-Fi extender that pairs with the gateway to cover rooms the gateway can't reach. <span class="pwx-stock">Warehouse: low stock</span> Ask for it when a home really needs the coverage.</p>
+        <div class="pwx-cols">
+          <div><b>Works with</b><ul><li>An <span class="k">XB8, XB9 or XB10</span> gateway</li><li>The gateway <span class="k">not in Bridge Mode</span></li></ul></div>
+          <div><b>Won't work in</b><ul><li>Homes with more than one active Xfinity gateway or modem</li><li>WiFi Ready Apartments</li><li>Fiber-to-the-unit locations</li></ul></div>
+        </div>
+        <p><b>Older extenders:</b> a <span class="k">first-generation</span> extender has to be removed before the Pro is activated. A <span class="k">second-generation</span> extender can stay on the network.</p>
+        <p><b>Setup:</b> it's activated in the Xfinity app in a few minutes.</p>
       </div>
     </div>
   </div>
