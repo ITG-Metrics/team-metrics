@@ -1220,6 +1220,7 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
 <section class="mod" id="m-equip" data-title="Conoce el equipo">
   <style>
     .eq-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-top:10px}
+    .eq-grid4{grid-template-columns:repeat(4,minmax(0,1fr))} @media(max-width:1000px){.eq-grid4{grid-template-columns:repeat(2,minmax(0,1fr))}}
     .eq-card{border:1px solid var(--line);border-radius:14px;background:var(--panel2);overflow:hidden;display:flex;flex-direction:column}
     .eq-ph{padding:0;border:0;background:#fff;cursor:zoom-in;aspect-ratio:4/3;overflow:hidden;display:block;width:100%}
     .eq-ph img{width:100%;height:100%;object-fit:contain;display:block}
@@ -1277,7 +1278,7 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
   <div class="card" style="grid-column:1/-1">
     <h3>Cajas de TV</h3>
     <p>Las cajas principales se conectan al coax. Las cajas adicionales sirven a las otras TVs. <span class="k">Los diagnósticos OSD solo funcionan en las cajas X1 principales con cable</span> (mira 4.3 Pixelación).</p>
-    <div class="eq-grid">
+    <div class="eq-grid eq-grid4">
       <div class="eq-card"><button class="eq-ph" type="button" aria-label="Ver la XG1 en grande"><img src="training-img/eq-xg1.jpg?v=c00a083b" alt="XG1" loading="lazy"></button><div class="eq-tx"><b class="eq-n">XG1</b><span class="eq-tag">Caja X1 principal · coax</span><span class="eq-osd ok">OSD ✓</span><p>La caja X1 principal con DVR. Conectada al coax. Aquí sí funcionan los diagnósticos OSD.</p></div></div>
       <div class="eq-card"><button class="eq-ph" type="button" aria-label="Ver la XG1 V4 4K en grande"><img src="training-img/eq-xg1v4.jpg?v=9b79cdf8" alt="XG1 V4 4K" loading="lazy"></button><div class="eq-tx"><b class="eq-n">XG1 V4 4K</b><span class="eq-tag">Caja X1 principal · coax · 4K</span><span class="eq-osd ok">OSD ✓</span><p>La versión 4K de la XG1. Conectada al coax. Aquí sí funcionan los diagnósticos OSD.</p></div></div>
       <div class="eq-card"><button class="eq-ph" type="button" aria-label="Ver la XG2 en grande"><img src="training-img/eq-xg2.jpg?v=09528764" alt="XG2" loading="lazy"></button><div class="eq-tx"><b class="eq-n">XG2</b><span class="eq-tag">Caja X1 principal · coax</span><span class="eq-osd ok">OSD ✓</span><p>Caja X1 principal conectada al coax. Aquí sí funcionan los diagnósticos OSD.</p></div></div>

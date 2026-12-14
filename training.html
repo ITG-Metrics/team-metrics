@@ -1222,6 +1222,7 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
 <section class="mod" id="m-equip" data-title="Know the equipment">
   <style>
     .eq-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-top:10px}
+    .eq-grid4{grid-template-columns:repeat(4,minmax(0,1fr))} @media(max-width:1000px){.eq-grid4{grid-template-columns:repeat(2,minmax(0,1fr))}}
     .eq-card{border:1px solid var(--line);border-radius:14px;background:var(--panel2);overflow:hidden;display:flex;flex-direction:column}
     .eq-ph{padding:0;border:0;background:#fff;cursor:zoom-in;aspect-ratio:4/3;overflow:hidden;display:block;width:100%}
     .eq-ph img{width:100%;height:100%;object-fit:contain;display:block}
@@ -1279,7 +1280,7 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
   <div class="card" style="grid-column:1/-1">
     <h3>TV boxes</h3>
     <p>Main boxes connect to the coax. Add-on boxes serve the other TVs. <span class="k">OSD diagnostics only work on the wired main X1 boxes</span> (see 4.3 Pixelation).</p>
-    <div class="eq-grid">
+    <div class="eq-grid eq-grid4">
       <div class="eq-card"><button class="eq-ph" type="button" aria-label="See the XG1 full size"><img src="training-img/eq-xg1.jpg?v=c00a083b" alt="XG1" loading="lazy"></button><div class="eq-tx"><b class="eq-n">XG1</b><span class="eq-tag">Main X1 box · coax</span><span class="eq-osd ok">OSD ✓</span><p>The main X1 box with DVR. Wired to coax. OSD diagnostics work here.</p></div></div>
       <div class="eq-card"><button class="eq-ph" type="button" aria-label="See the XG1 V4 4K full size"><img src="training-img/eq-xg1v4.jpg?v=9b79cdf8" alt="XG1 V4 4K" loading="lazy"></button><div class="eq-tx"><b class="eq-n">XG1 V4 4K</b><span class="eq-tag">Main X1 box · coax · 4K</span><span class="eq-osd ok">OSD ✓</span><p>The 4K version of the XG1. Wired to coax. OSD diagnostics work here.</p></div></div>
       <div class="eq-card"><button class="eq-ph" type="button" aria-label="See the XG2 full size"><img src="training-img/eq-xg2.jpg?v=09528764" alt="XG2" loading="lazy"></button><div class="eq-tx"><b class="eq-n">XG2</b><span class="eq-tag">Main X1 box · coax</span><span class="eq-osd ok">OSD ✓</span><p>Main X1 box wired to coax. OSD diagnostics work here.</p></div></div>
