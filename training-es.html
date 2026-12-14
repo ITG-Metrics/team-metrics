@@ -1226,6 +1226,8 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
     .pwx-tx p{margin:0 0 10px}.pwx-stock{display:inline-block;font-size:12.5px;font-weight:700;color:#7a4b00;background:#ffd84d;border-radius:999px;padding:2px 10px;margin:0 4px}
     .pwx-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 10px}.pwx-cols>div{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 12px}.pwx-cols ul{margin:6px 0 0;padding-left:18px}.pwx-cols li{margin:3px 0}
     @media(max-width:700px){.pwx-wrap{grid-template-columns:1fr}.pwx-ph{max-width:220px;margin:0 auto}.pwx-cols{grid-template-columns:1fr}}
+    .collist.gb-grid{grid-template-columns:repeat(4,minmax(0,1fr))} .gb-grid .gb-wide{grid-column:span 2} .gb-grid .gb-never{border-color:color-mix(in srgb,var(--bad) 45%,var(--line));background:color-mix(in srgb,var(--bad) 8%,var(--panel2))}
+    @media(max-width:900px){.collist.gb-grid{grid-template-columns:repeat(2,minmax(0,1fr))}} @media(max-width:520px){.collist.gb-grid{grid-template-columns:1fr} .gb-grid .gb-wide{grid-column:auto}}
     .eq-old{grid-column:span 2;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-content:start;padding:12px;border-radius:16px;border:2px solid #f0b000;background:color-mix(in srgb,#ffd84d 16%,var(--panel));box-shadow:0 0 0 4px color-mix(in srgb,#ffd84d 22%,transparent)}
     .eq-old-note{grid-column:1/-1;font-size:14px;line-height:1.5;padding:2px 4px}
     @media(max-width:600px){.eq-old{gap:8px;padding:8px}}
@@ -1408,14 +1410,14 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
   <div class="card">
     <h3>Aterrizaje y bonding</h3>
     <p>El ground block une el blindaje del cable al sistema de tierra de la casa, para que un rayo o una falla eléctrica en el cable se vaya a tierra en vez de pasar por los equipos del cliente, o por ti. Es un <span class="k">asunto de seguridad</span>, y QC lo revisa.</p>
-    <div class="collist plain">
+    <div class="collist plain gb-grid">
       <div><b>Ubicación</b>: en el lugar donde el cable entra a la casa, o cerca.</div>
       <div><b>Cable</b>: cobre aislado, <b>calibre 14 AWG o más grueso</b>, lo más corto y derecho que puedas.</div>
       <div><b>Largo</b>: en casas de una y dos familias, el cable de tierra no puede ser <b>de más de 20 pies</b>.</div>
       <div><b>Etiquétalo</b>: una <b>etiqueta verde en las dos puntas</b> del cable: en el ground block y en el punto de bonding.</div>
-      <div><b>Dónde se conecta</b>: al sistema de tierra del edificio: la terminal de bonding en el servicio eléctrico, el electrodo de tierra o su cable, o una tubería de agua de metal dentro de 5 pies de donde entra.</div>
+      <div class="gb-wide"><b>Dónde se conecta</b>: al sistema de tierra del edificio: la terminal de bonding en el servicio eléctrico, el electrodo de tierra o su cable, o una tubería de agua de metal dentro de 5 pies de donde entra.</div>
       <div><b>¿Más de 20 pies?</b> El código permite una varilla de tierra aparte, pero solo si está unida (bonding) a la tierra eléctrica. Sigue el procedimiento de tu compañía.</div>
-      <div><b>Nunca</b> dejes un ground block sin aterrizar, ni lo unas a una línea de gas o a algo que no sea parte del sistema de tierra.</div>
+      <div class="gb-never"><b>Nunca</b> dejes un ground block sin aterrizar, ni lo unas a una línea de gas o a algo que no sea parte del sistema de tierra.</div>
     </div>
     <p style="font-size:12px;margin:10px 0 0">Estos son los mínimos del National Electrical Code para TV por cable (Artículo 820). Si la especificación de tu compañía es más estricta, como un cable más grueso, sigue la de la compañía.</p>
   </div>
