@@ -1505,7 +1505,7 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
   </div>
 
 
-  <div class="card">
+  <div class="card wide">
     <h3>Puesta a tierra vs. bonding</h3>
     <div class="two">
       <div class="box"><p><b style="color:var(--dot)">La puesta a tierra</b> (grounding) conecta el sistema eléctrico de la casa a la tierra, normalmente con una varilla de tierra en el medidor de luz. <span class="k">Eso lo hace FPL o el electricista, no nosotros.</span></p></div>
@@ -4524,7 +4524,7 @@ function grpLabel(g){ return (g.n>=1&&g.n<=5?g.n+' · ':'')+g.name; }
     var pref='pc'; try{ pref=localStorage.getItem('rf-layout')||'pc'; }catch(e){}
     if(pref!=='phone') document.body.classList.add('pcok');
     MODS.forEach(function(m){ var kids=[].slice.call(m.el.children).filter(function(c){ return c.tagName!=='STYLE'&&c.tagName!=='SCRIPT'; });
-      function narrow(c){ return c.classList.contains('card') && !c.querySelector('svg,.svgwrap,.glist,.gtools,#lg-grid,.chain,.ptree,.tabwrap,#bp-words,.px-wrap,#up-taps,.up-grid,.sf-flow,.dr-figs,.dr-lay,.dr-steps,.cs-grid,#bl-list,#cl-list,.is-meter,#is-hook,.is-rules,.vp-step,.vp-phone,#fx-tbl,#fx-led,.fx-pipe') ; }
+      function narrow(c){ return c.classList.contains('card') && !c.classList.contains('wide') && !c.querySelector('svg,.svgwrap,.glist,.gtools,#lg-grid,.chain,.ptree,.tabwrap,#bp-words,.px-wrap,#up-taps,.up-grid,.sf-flow,.dr-figs,.dr-lay,.dr-steps,.cs-grid,#bl-list,#cl-list,.is-meter,#is-hook,.is-rules,.vp-step,.vp-phone,#fx-tbl,#fx-led,.fx-pipe') ; }
       for(var i=0;i<kids.length-1;i++){ if(narrow(kids[i])&&narrow(kids[i+1])){ kids[i].classList.add('half'); kids[i+1].classList.add('half'); i++; } } });
     var b=document.createElement('button'); b.className='pclay';
     function lab(){ b.textContent=document.body.classList.contains('pcok')?'📱 Cambiar a vista de teléfono':'🖥 Cambiar a vista de PC'; }
