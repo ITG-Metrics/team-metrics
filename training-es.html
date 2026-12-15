@@ -222,18 +222,26 @@ html[data-mode="dark"] .tsc .sp{animation:tswTw 2.4s ease-in-out infinite} html[
 .tsc .cl{filter:drop-shadow(-1px -1px 1.5px rgba(30,70,120,.28))}
 .tsc .cl2{right:10px;bottom:-12%;opacity:.5}
 html[data-mode="dark"] .tsc .cl,html[data-mode="dark"] .tsc .cl2{transform:translateY(110%);opacity:0}
+.tsc{container-type:inline-size}
+.tsc .hal{top:3px;bottom:3px;left:3px;aspect-ratio:1;transform:translateX(0)}
+.tsc .hal::before,.tsc .hal::after{content:"";position:absolute;left:50%;top:50%;width:190px;width:112cqw;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;transition:opacity .6s}
+.tsc .hal::before{background:radial-gradient(closest-side,rgba(255,255,255,.34) 0 36%,rgba(255,255,255,.24) 38% 56%,rgba(255,255,255,.15) 58% 77%,rgba(255,255,255,.07) 79% 97%,transparent 99%)}
+.tsc .hal::after{opacity:0;background:radial-gradient(closest-side,rgba(150,160,175,.42) 0 36%,rgba(140,150,166,.30) 38% 56%,rgba(130,140,156,.19) 58% 77%,rgba(120,130,146,.09) 79% 97%,transparent 99%)}
+html[data-mode="dark"] .tsc .hal{left:calc(100% - 3px);transform:translateX(-100%)}
+html[data-mode="dark"] .tsc .hal::before{opacity:0} html[data-mode="dark"] .tsc .hal::after{opacity:1}
+.modebtn.tsw:hover .tsc .hal{transform:translateX(3px)} html[data-mode="dark"] .modebtn.tsw:hover .tsc .hal{transform:translateX(calc(-100% - 3px))}
 .tsc .kn{top:3px;bottom:3px;left:3px;aspect-ratio:1;border-radius:50%;transform:translateX(0);
   background:radial-gradient(circle at 35% 30%,#ffe873,#fcd012 55%,#f0b400);
-  box-shadow:inset -2px -3px 4px rgba(176,110,0,.45),inset 2px 2px 3px rgba(255,255,255,.55),1px 2px 4px rgba(0,0,0,.3),0 0 0 7px rgba(255,255,255,.16),0 0 0 15px rgba(255,255,255,.1),0 0 0 24px rgba(255,255,255,.06)}
+  box-shadow:inset -2px -3px 4px rgba(176,110,0,.45),inset 2px 2px 3px rgba(255,255,255,.55),1px 2px 4px rgba(0,0,0,.3)}
 .tsc .kn::after{content:"";position:absolute;inset:0;border-radius:50%;opacity:0;transition:opacity .5s;
   background:radial-gradient(circle at 34% 38%,#8d939b 0 12%,transparent 13%),radial-gradient(circle at 64% 30%,#8d939b 0 8%,transparent 9%),radial-gradient(circle at 58% 66%,#8d939b 0 14%,transparent 15%),radial-gradient(circle at 30% 70%,#8d939b 0 6%,transparent 7%),radial-gradient(circle at 35% 30%,#e4e6ea,#c3c7cd 55%,#a6abb3)}
-html[data-mode="dark"] .tsc .kn{left:calc(100% - 3px);transform:translateX(-100%);box-shadow:inset -2px -3px 4px rgba(0,0,0,.35),inset 2px 2px 3px rgba(255,255,255,.4),1px 2px 4px rgba(0,0,0,.5),0 0 0 7px rgba(255,255,255,.07),0 0 0 15px rgba(255,255,255,.045),0 0 0 24px rgba(255,255,255,.025)}
+html[data-mode="dark"] .tsc .kn{left:calc(100% - 3px);transform:translateX(-100%);box-shadow:inset -2px -3px 4px rgba(0,0,0,.35),inset 2px 2px 3px rgba(255,255,255,.4),1px 2px 4px rgba(0,0,0,.5)}
 html[data-mode="dark"] .tsc .kn::after{opacity:1}
 .modebtn.tsw:hover .tsc .kn{transform:translateX(3px)} html[data-mode="dark"] .modebtn.tsw:hover .tsc .kn{transform:translateX(calc(-100% - 3px))}
 .modebtn.tsw:active{box-shadow:inset 0 3px 7px rgba(0,0,0,.4)}
 @media (prefers-reduced-motion:reduce){.tsc>i,.tsc .kn::after{transition:none !important;animation:none !important}}
 </style>
-<script>function __tsw(b,h){ if(!b.__tsc){ b.classList.add('tsw'); b.innerHTML='<span class="tsc" aria-hidden="true"><i class="sky"></i><i class="ngt"></i><i class="st"></i><i class="sp a"></i><i class="sp b"></i><i class="sp c"></i><i class="cl2"></i><i class="cl"></i><i class="kn"></i></span><span class="tsz"></span>'; b.__tsc=1; } b.querySelector('.tsz').innerHTML=h; b.title=b.getAttribute('aria-label')||''; }</script>
+<script>function __tsw(b,h){ if(!b.__tsc){ b.classList.add('tsw'); b.innerHTML='<span class="tsc" aria-hidden="true"><i class="sky"></i><i class="ngt"></i><i class="hal"></i><i class="st"></i><i class="sp a"></i><i class="sp b"></i><i class="sp c"></i><i class="cl2"></i><i class="cl"></i><i class="kn"></i></span><span class="tsz"></span>'; b.__tsc=1; } b.querySelector('.tsz').innerHTML=h; b.title=b.getAttribute('aria-label')||''; }</script>
 </head>
 <body>
 
