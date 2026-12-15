@@ -281,42 +281,518 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
 </section>
 
 <section class="mod" id="m-ftth" data-title="How fiber to the home works">
-  <div class="mhead"><span class="tag">How fiber works</span><h2>🌐 How fiber to the home works</h2><p>Outline. Content coming next.</p></div>
-  <div class="card" style="grid-column:1/-1"><h3>Planned</h3><ul>
-    <li>From the OLT in the hub, through splitters, to the ONT at the home: a <b>passive</b> network, no amplifiers in the field.</li>
-    <li>One strand shared by many homes (the split ratio) and why that matters for light.</li>
-    <li>How it compares to the coax plant you already know.</li>
-    <li>The equipment at the home <span class="ep-vf">⚠️ verify locally: which ONT and gateway models we install</span></li>
-  </ul></div>
+  <style>
+    #m-ftth .path{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+    #m-ftth .path button{font-size:13.5px;padding:7px 11px;white-space:nowrap}
+    #m-ftth .path .ar{color:var(--mut);font-size:13px}
+    #m-ftth .path button.on{background:color-mix(in srgb,var(--acc) 18%,var(--panel2));border-color:var(--acc);color:var(--ink)}
+    #m-ftth .path button .pz{font-size:10.5px;color:var(--mut);display:block;line-height:1.1}
+    #m-ftth .info{margin-top:12px;padding:12px 14px;border-radius:10px;background:var(--panel2);border:1px solid var(--line);min-height:96px}
+    #m-ftth .info h4{margin:0 0 4px;font-size:16px} #m-ftth .info p{margin:0;font-size:14.5px}
+    #m-ftth .lightbar{height:6px;border-radius:3px;margin:4px 0 12px;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--acc) 85%,#fff) 40%,transparent 60%) 0 0/300% 100%,var(--panel2);animation:lb 2.4s linear infinite}
+    @keyframes lb{from{background-position:100% 0,0 0}to{background-position:-50% 0,0 0}}
+    #m-ftth .houses{display:grid;grid-template-columns:repeat(16,1fr);gap:4px;margin:12px 0 4px;max-width:520px}
+    #m-ftth .houses i{display:block;aspect-ratio:1;border-radius:4px;background:var(--panel2);border:1px solid var(--line);transition:background .2s}
+    #m-ftth .houses i.lit{background:color-mix(in srgb,var(--acc) 60%,var(--panel2));border-color:var(--acc)}
+    #ftth-sim{display:block;width:100%;max-width:760px;border-radius:10px;background:var(--panel2);border:1px solid var(--line)}
+    #ftth-sim text{font:12px -apple-system,Segoe UI,Roboto,sans-serif;fill:var(--mut)} #ftth-sim .lb{fill:var(--ink);font-weight:700}
+    #m-ftth table{width:100%;border-collapse:collapse;font-size:14px}
+    #m-ftth th,#m-ftth td{text-align:left;padding:8px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+    #m-ftth th{color:var(--mut);font-weight:600;font-size:12.5px;text-transform:uppercase;letter-spacing:.04em}
+    #m-ftth td:first-child{color:var(--mut);white-space:nowrap}
+  </style>
+  <div class="mhead"><span class="tag">How fiber works</span><h2>🌐 How fiber to the home works</h2>
+  <p>Coax carries an electrical signal. Fiber carries <span class="k">light</span>, down a glass strand thinner than a hair. In EPON, one strand from the hub gets split to feed a whole group of homes, and <span class="k">nothing between the hub and the house needs power</span>. No amps, no power supplies, no taps to pad. That's what “passive” means in PON (passive optical network).</p></div>
+
+  <div class="card">
+    <h3>Follow the light from the hub to the house</h3>
+    <p>Tap each piece of the path.</p>
+    <div class="lightbar" aria-hidden="true"></div>
+    <div class="path" id="ftth-path"></div>
+    <div class="info" id="ftth-info"></div>
+  </div>
+
+  <div class="card">
+    <h3>One strand, many homes</h3>
+    <p>A splitter takes the light from one strand and divides it evenly between every output. Pick a split and see what it means.</p>
+    <div class="seg" id="ftth-split"><button data-n="8">1×8</button><button data-n="16">1×16</button><button data-n="32" class="on">1×32</button><button data-n="64">1×64</button></div>
+    <div class="houses" id="ftth-houses" aria-hidden="true"></div>
+    <div class="stats">
+      <div class="stat"><small>Homes on one hub port</small><b id="ftth-h">32</b></div>
+      <div class="stat"><small>Light lost in the split</small><b id="ftth-l">≈ 17 dB</b></div>
+      <div class="stat"><small>Fair share if every home maxes out at once</small><b id="ftth-s">≈ 30 Mbps</b><small id="ftth-sn">on 1G EPON · ≈ 300 Mbps on 10G</small></div>
+    </div>
+    <div class="take">Same idea as homes on a coax node: everyone shares, but they almost never all peak at the same moment, so real speeds stay far above the “everyone at once” number. The bigger cost of a big split is <span class="k">light</span>: every doubling of the split takes about another 3.5 dB.</div>
+  </div>
+
+  <div class="card">
+    <h3>How everyone shares one strand without crashing</h3>
+    <div class="seg" id="ftth-dir"><button data-d="dn" class="on">⬇ Downstream</button><button data-d="up">⬆ Upstream</button></div>
+    <svg id="ftth-sim" viewBox="0 0 640 230" role="img" aria-label="Animation of EPON sharing"></svg>
+    <p id="ftth-cap" style="font-size:14px;margin:10px 0 0"></p>
+  </div>
+
+  <div class="card">
+    <h3>Coax vs fiber: what changes for you</h3>
+    <table>
+      <tr><th></th><th>Coax (what you know)</th><th>Fiber (EPON)</th></tr>
+      <tr><td>Signal</td><td>RF, measured in dBmV</td><td>Light, measured in dBm</td></tr>
+      <tr><td>In the field</td><td>Amps, power supplies, taps</td><td>Splitters and glass only. Nothing powered</td></tr>
+      <tr><td>Ingress &amp; noise</td><td>Your biggest enemy</td><td>Light ignores RF, so no ingress</td></tr>
+      <tr><td>What kills the signal</td><td>Bad fittings, cable damage, water</td><td>Dirty connectors, tight bends, breaks</td></tr>
+      <tr><td>Hub device</td><td>CMTS</td><td>OLT</td></tr>
+      <tr><td>Home device</td><td>Modem / gateway</td><td>ONT, then the gateway</td></tr>
+      <tr><td>Main meter</td><td>Signal meter at the tap</td><td>Optical power meter</td></tr>
+    </table>
+    <div class="take">What carries over: dB math, building it clean the first time, and testing at the source before you blame the house.</div>
+  </div>
+
+  <div class="card">
+    <h3>The equipment at the home</h3>
+    <p>The ONT is where the light ends. It turns light back into Ethernet, and the gateway or router plugs into it. Some setups put the ONT and gateway in one box. The ONT needs power at the house, so a power outage takes it down unless there's a battery backup.</p>
+    <p style="margin:0"><span class="ep-vf">⚠️ verify locally: which ONT and gateway models we install, and the battery backup</span></p>
+  </div>
+
+  <script>
+  (function(){
+    var $=function(i){return document.getElementById(i)}; if(!$('ftth-path')) return;
+    var P=[
+      ['Hub','OLT','The OLT (optical line terminal) sits in the hub. It’s the fiber version of the CMTS: it sends the downstream light, tells every ONT when it’s allowed to talk, and collects the upstream. One OLT port feeds one PON, one group of homes.'],
+      ['Feeder','fiber','The feeder fiber runs from the hub out to the neighborhood, often several miles. Glass loses very little light per mile, so distance matters much less than on coax.'],
+      ['Splitter','passive','A small glass part that divides one strand into many (1×8, 1×16, 1×32…). No power, nothing to adjust, and it works both directions. Every split costs light. Some plants use one big splitter, some use two smaller ones in a row. <span class="ep-vf">⚠️ verify locally: our split setup</span>'],
+      ['Distribution','fiber','Fiber from the splitter along the street to the terminals near each group of homes.'],
+      ['Terminal','your “tap”','Where the drop plugs in, the fiber version of the tap. Ports are usually pre-connectorized, so you plug in instead of splicing. <span class="ep-vf">⚠️ verify locally: our terminal and pedestal types</span>'],
+      ['Drop','to the house','The fiber cable from the terminal to the home. Whether this works comes down to two things you control: no tight bends and clean connectors.'],
+      ['ONT','at the home','The ONT (optical network terminal) turns light back into Ethernet. It’s the fiber version of the modem. The standard also calls it an ONU; same thing.'],
+      ['Gateway','Wi-Fi','The router or gateway plugs into the ONT with an Ethernet cable and runs the home network and Wi-Fi.']];
+    var h=''; P.forEach(function(p,i){ if(i) h+='<span class="ar">→</span>'; h+='<button data-i="'+i+'">'+p[0]+'<span class="pz">'+p[1]+'</span></button>'; });
+    $('ftth-path').innerHTML=h;
+    function pick(i){ [].forEach.call($('ftth-path').querySelectorAll('button'),function(b){ b.classList.toggle('on',+b.dataset.i===i); });
+      $('ftth-info').innerHTML='<h4>'+P[i][0]+'</h4><p>'+P[i][2]+'</p>'; }
+    $('ftth-path').addEventListener('click',function(e){ var b=e.target.closest('button'); if(b) pick(+b.dataset.i); }); pick(0);
+
+    /* split ratio */
+    var LOSS={8:10.5,16:14,32:17.5,64:21};
+    function split(n){ [].forEach.call($('ftth-split').querySelectorAll('button'),function(b){ b.classList.toggle('on',+b.dataset.n===n); });
+      var g=''; for(var i=0;i<64;i++) g+='<i class="'+(i<n?'lit':'')+'"></i>'; $('ftth-houses').innerHTML=g;
+      $('ftth-h').textContent=n; $('ftth-l').textContent='≈ '+LOSS[n]+' dB';
+      var s1=1000/n, s10=10000/n; $('ftth-s').textContent='≈ '+Math.round(s1)+' Mbps'; $('ftth-sn').textContent='on 1G EPON · ≈ '+Math.round(s10)+' Mbps on 10G'; }
+    $('ftth-split').addEventListener('click',function(e){ var b=e.target.closest('button'); if(b) split(+b.dataset.n); }); split(32);
+
+    /* sharing animation */
+    var S=$('ftth-sim'), NS='http://www.w3.org/2000/svg', COL=['#4f9dff','#f5a524','#c084fc','#34d399'], dir='dn', t0=performance.now(), dots=[];
+    function el(n,a,t,p){ var e=document.createElementNS(NS,n); for(var k in a) e.setAttribute(k,a[k]); if(t!=null) e.textContent=t; (p||S).appendChild(e); return e; }
+    var OX=70, SX=300, ONX=560, OY=115, ys=[40,90,140,190];
+    el('rect',{x:20,y:90,width:90,height:50,rx:8,fill:'none',stroke:'currentColor','stroke-opacity':.5}); el('text',{x:65,y:120,'text-anchor':'middle','class':'lb'},'OLT');
+    el('line',{x1:110,y1:OY,x2:SX,y2:OY,stroke:'currentColor','stroke-opacity':.35,'stroke-width':3});
+    el('circle',{cx:SX,cy:OY,r:12,fill:'none',stroke:'currentColor','stroke-opacity':.6}); el('text',{x:SX,y:OY+32,'text-anchor':'middle'},'splitter');
+    ys.forEach(function(y,i){ el('line',{x1:SX,y1:OY,x2:ONX-30,y2:y,stroke:'currentColor','stroke-opacity':.35,'stroke-width':2});
+      el('rect',{x:ONX-30,y:y-15,width:62,height:30,rx:6,fill:'none',stroke:COL[i],'stroke-width':2}); el('text',{x:ONX+1,y:y+4,'text-anchor':'middle','class':'lb'},'ONT '+(i+1)); });
+    var layer=el('g',{});
+    S.style.color='var(--ink)';
+    function setDir(d){ dir=d; t0=performance.now(); [].forEach.call($('ftth-dir').querySelectorAll('button'),function(b){ b.classList.toggle('on',b.dataset.d===d); });
+      $('ftth-cap').innerHTML = d==='dn' ? '<b>Downstream:</b> the OLT sends everything to every home. The splitter copies the light down every leg, and each ONT keeps only the data addressed to it and ignores the rest. It’s encrypted, so a neighbor’s ONT can’t read your traffic.'
+        : '<b>Upstream:</b> all the homes share one strand back to the hub, so they take turns. The OLT gives each ONT a time slot, and an ONT only sends light during its slot. Same idea as the CMTS scheduling modems on coax.'; }
+    $('ftth-dir').addEventListener('click',function(e){ var b=e.target.closest('button'); if(b) setDir(b.dataset.d); }); setDir('dn');
+    function lerp(a,b,f){ return a+(b-a)*f; }
+    function frame(now){ if(!S.isConnected) return; if(S.getBoundingClientRect().width){
+      while(layer.firstChild) layer.removeChild(layer.firstChild);
+      var T=(now-t0)/1000, P=4; /* 4 s cycle, one packet per second */
+      for(var k=0;k<4;k++){ var f=((T-k)%P+P)%P/P*2; /* 0..2 over cycle */ if(f>1.6) continue; var c=COL[k];
+        if(dir==='dn'){
+          if(f<.6){ var x=lerp(110,SX,f/.6); el('rect',{x:x-9,y:OY-6,width:18,height:12,rx:3,fill:c},null,layer); }
+          else { var g=(f-.6)/1; ys.forEach(function(y,i){ var fg=Math.min(g,1), x=lerp(SX,ONX-30,fg), yy=lerp(OY,y,fg), keep=i===k, op=fg<.95?1:(keep?1:.25);
+            el('rect',{x:x-8,y:yy-5,width:16,height:10,rx:3,fill:c,'fill-opacity':op},null,layer);
+            if(fg>=.95&&!keep) el('text',{x:x-22,y:yy+4,'text-anchor':'middle',fill:'#ff8a8e'},'✕',layer); }); }
+        } else {
+          var i=k, y=ys[i]; if(f<1){ var fg=f, x=lerp(ONX-30,SX,fg), yy=lerp(y,OY,fg); el('rect',{x:x-9,y:yy-6,width:18,height:12,rx:3,fill:c},null,layer); }
+          else if(f<1.6){ var x2=lerp(SX,110,(f-1)/.6); el('rect',{x:x2-9,y:OY-6,width:18,height:12,rx:3,fill:c},null,layer); }
+        } }
+      if(dir==='up'){ var slot=Math.floor(((T%P)+P)%P); el('text',{x:205,y:200,'text-anchor':'middle'},'time slot: ONT '+(slot+1),layer); }
+    } requestAnimationFrame(frame); }
+    requestAnimationFrame(frame);
+  })();
+  </script>
 </section>
 
 <section class="mod" id="m-waves" data-title="Wavelengths">
-  <div class="mhead"><span class="tag">How fiber works</span><h2>🌈 Wavelengths</h2><p>Outline. Content coming next.</p></div>
-  <div class="card" style="grid-column:1/-1"><h3>Planned</h3><ul>
-    <li>Up and down on one strand: each direction uses its own wavelength.</li>
-    <li>1G EPON: 1490 nm down, 1310 nm up. 10G EPON: 1577 nm down, 1270 nm up. Video overlay (if used): 1550 nm.</li>
-    <li>Why your meter has to be set to the right wavelength. <span class="ep-vf">⚠️ verify locally: which of these our plant uses</span></li>
-  </ul></div>
+  <style>
+    #wv-svg{display:block;width:100%;max-width:780px;border-radius:10px;background:var(--panel2);border:1px solid var(--line)}
+    #wv-svg text{font:12px -apple-system,Segoe UI,Roboto,sans-serif;fill:var(--mut)} #wv-svg .lb{fill:var(--ink);font-weight:700}
+    #wv-svg .mk{cursor:pointer}
+    #m-waves .pal{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0 0}
+    #m-waves .pal button{font-size:13px;padding:7px 11px} #m-waves .pal button.on{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 18%,var(--panel2))}
+    #m-waves .info{margin-top:10px;padding:12px 14px;border-radius:10px;background:var(--panel2);border:1px solid var(--line);min-height:70px}
+    #m-waves .info p{margin:0;font-size:14.5px}
+    #m-waves table{width:100%;border-collapse:collapse;font-size:14.5px}
+    #m-waves th,#m-waves td{text-align:left;padding:8px;border-bottom:1px solid var(--line)} #m-waves th{color:var(--mut);font-size:12.5px;text-transform:uppercase;letter-spacing:.04em}
+    #m-waves td b{font-variant-numeric:tabular-nums}
+    #wv-dip{display:block;width:100%;max-width:640px;border-radius:10px;background:var(--panel2);border:1px solid var(--line)}
+    #wv-dip text{font:12.5px -apple-system,Segoe UI,Roboto,sans-serif;fill:var(--mut)} #wv-dip .lb{fill:var(--ink);font-weight:700}
+    #m-waves .mq{display:grid;gap:10px;grid-template-columns:1fr 1fr} @media(max-width:600px){#m-waves .mq{grid-template-columns:1fr}}
+    #m-waves .mq label{display:block;font-size:13px;color:var(--mut);margin-bottom:6px}
+    #m-waves .mq .seg{margin:0}
+    #wv-res{margin-top:12px}
+  </style>
+  <div class="mhead"><span class="tag">How fiber works</span><h2>🌈 Wavelengths</h2>
+  <p>On coax, upstream and downstream live on different <span class="k">frequencies</span>. Fiber does the same thing with different <span class="k">wavelengths</span> (colors) of light, measured in nanometers (nm). Every one EPON uses is infrared: <span class="k">invisible to your eye</span>, even when the laser is on.</p></div>
+
+  <div class="card">
+    <h3>The colors of light on a PON</h3>
+    <p>Tap a marker or a button.</p>
+    <svg id="wv-svg" viewBox="0 0 760 170" role="img" aria-label="Light spectrum with EPON wavelengths"></svg>
+    <div class="pal" id="wv-pal"></div>
+    <div class="info" id="wv-info"></div>
+  </div>
+
+  <div class="card">
+    <h3>Two directions on one strand</h3>
+    <p>Your house diplexer on coax splits upstream from downstream by frequency. The ONT has the fiber version built in: a <span class="k">wavelength filter</span> (WDM) that sends the downstream color to its receiver and puts its own upstream color on the same glass, headed the other way. Light going in opposite directions at different wavelengths doesn't get in each other's way.</p>
+    <svg id="wv-dip" viewBox="0 0 640 150" role="img" aria-label="One fiber carrying 1490 nm downstream and 1310 nm upstream">
+      <rect x="16" y="45" width="96" height="60" rx="8" fill="none" stroke="currentColor" stroke-opacity=".5"/><text x="64" y="80" text-anchor="middle" class="lb">OLT</text>
+      <rect x="528" y="45" width="96" height="60" rx="8" fill="none" stroke="currentColor" stroke-opacity=".5"/><text x="576" y="74" text-anchor="middle" class="lb">ONT</text><text x="576" y="92" text-anchor="middle">filter inside</text>
+      <line x1="112" y1="75" x2="528" y2="75" stroke="currentColor" stroke-opacity=".3" stroke-width="8" stroke-linecap="round"/>
+      <g><line x1="130" y1="62" x2="500" y2="62" stroke="#4f9dff" stroke-width="3" stroke-dasharray="14 10"><animate attributeName="stroke-dashoffset" from="24" to="0" dur=".6s" repeatCount="indefinite"/></line><text x="320" y="40" text-anchor="middle" class="lb" fill="#4f9dff" style="fill:#4f9dff">⬇ downstream · 1490 nm</text></g>
+      <g><line x1="130" y1="88" x2="500" y2="88" stroke="#f5a524" stroke-width="3" stroke-dasharray="14 10"><animate attributeName="stroke-dashoffset" from="0" to="24" dur=".6s" repeatCount="indefinite"/></line><text x="320" y="122" text-anchor="middle" class="lb" style="fill:#f5a524">⬆ upstream · 1310 nm</text></g>
+      <text x="320" y="142" text-anchor="middle">one glass strand · 1G EPON example</text>
+    </svg>
+  </div>
+
+  <div class="card">
+    <h3>1G and 10G EPON</h3>
+    <table>
+      <tr><th></th><th>Downstream</th><th>Upstream</th></tr>
+      <tr><td>1G EPON</td><td><b>1490 nm</b></td><td><b>1310 nm</b></td></tr>
+      <tr><td>10G EPON</td><td><b>1577 nm</b></td><td><b>1270 nm</b></td></tr>
+      <tr><td>Video overlay (if used)</td><td><b>1550 nm</b></td><td>—</td></tr>
+    </table>
+    <p style="margin:12px 0 0">10G EPON was designed to share the same fiber and splitters with 1G, using its own colors, so a plant can move homes to 10G one at a time without rebuilding anything.</p>
+    <p style="margin:8px 0 0"><span class="ep-vf">⚠️ verify locally: which of these our plant uses, and whether there's a 1550 nm video overlay</span></p>
+  </div>
+
+  <div class="card">
+    <h3>Set the meter to the right wavelength</h3>
+    <p>A power meter is calibrated for each wavelength. Set it to the wrong one and the number on the screen is off. A basic power meter also <span class="k">can't tell colors apart</span>: it adds up all the light hitting it. A PON meter splits the colors out and reads each one on its own.</p>
+    <div class="mq">
+      <div><label>You want to read</label><div class="seg" id="wv-want"><button data-w="1490" class="on">1G downstream</button><button data-w="1577">10G downstream</button><button data-w="1550">Video</button></div></div>
+      <div><label>The meter is set to</label><div class="seg" id="wv-set"><button data-w="1310">1310</button><button data-w="1490" class="on">1490</button><button data-w="1550">1550</button><button data-w="1577">1577</button></div></div>
+    </div>
+    <div class="take" id="wv-res"></div>
+  </div>
+
+  <script>
+  (function(){
+    var $=function(i){return document.getElementById(i)}, S=$('wv-svg'); if(!S) return; S.style.color='var(--ink)';
+    var NS='http://www.w3.org/2000/svg', L=30, R=730, A=600, B=1650;
+    function el(n,a,t,p){ var e=document.createElementNS(NS,n); for(var k in a) e.setAttribute(k,a[k]); if(t!=null) e.textContent=t; (p||S).appendChild(e); return e; }
+    function X(nm){ return L+(nm-A)/(B-A)*(R-L); }
+    var d=el('defs',{}), g=el('linearGradient',{id:'wv-vis',x1:0,x2:1},null,d);
+    [['0','#ff7a2f'],['.5','#ff2d2d'],['1','#7a0000']].forEach(function(s){ el('stop',{offset:s[0],'stop-color':s[1]},null,g); });
+    el('rect',{x:X(600),y:60,width:X(700)-X(600),height:26,fill:'url(#wv-vis)',rx:4});
+    el('rect',{x:X(700),y:60,width:X(1650)-X(700),height:26,fill:'currentColor','fill-opacity':.08,rx:4});
+    el('text',{x:X(650),y:104,'text-anchor':'middle'},'visible');
+    el('text',{x:X(1180),y:104,'text-anchor':'middle'},'infrared: you can’t see any of this');
+    [700,800,900,1000,1100,1200,1300,1400,1500,1600].forEach(function(n){ el('line',{x1:X(n),y1:86,x2:X(n),y2:92,stroke:'currentColor','stroke-opacity':.4}); el('text',{x:X(n),y:150,'text-anchor':'middle','font-size':10},n); });
+    el('text',{x:R,y:166,'text-anchor':'end','font-size':10},'nm');
+    var M=[
+      [650,'650 · red light','#ff4d4d','The visual fault locator (VFL), the red-light tool. It’s the one color here you can actually see, which is the whole point: you see it glow where light is leaking out of a bend or a break.'],
+      [1270,'1270 · 10G up','#c084fc','10G EPON upstream. The ONT sends this color back to the hub.'],
+      [1310,'1310 · 1G up','#f5a524','1G EPON upstream, from the ONT to the hub. It loses a little more light per mile than the downstream colors.'],
+      [1490,'1490 · 1G down','#4f9dff','1G EPON downstream, from the hub to the ONT. This is the main number you read at a 1G home.'],
+      [1550,'1550 · video','#34d399','The video overlay, if a plant uses one: TV sent as its own color on the same fiber. Not every PON has it.'],
+      [1577,'1577 · 10G down','#22d3ee','10G EPON downstream, from the hub to the ONT.']];
+    var mk=[]; M.forEach(function(m,i){ var x=X(m[0]), up=i%2===0, gm=el('g',{'class':'mk','data-i':i});
+      el('line',{x1:x,y1:up?28:118,x2:x,y2:up?60:86,stroke:m[2],'stroke-width':2},null,gm);
+      el('circle',{cx:x,cy:73,r:7,fill:m[2],stroke:'var(--bg)','stroke-width':2},null,gm);
+      el('text',{x:x,y:up?22:134,'text-anchor':'middle','class':'lb','font-size':11.5},m[1],gm); mk.push(gm); });
+    var h=''; M.forEach(function(m,i){ h+='<button data-i="'+i+'"><span style="color:'+m[2]+'">●</span> '+m[1]+'</button>'; }); $('wv-pal').innerHTML=h;
+    function pick(i){ [].forEach.call($('wv-pal').querySelectorAll('button'),function(b){ b.classList.toggle('on',+b.dataset.i===i); });
+      mk.forEach(function(g,j){ g.setAttribute('opacity',j===i?1:.45); }); $('wv-info').innerHTML='<p><b>'+M[i][0]+' nm.</b> '+M[i][3]+'</p>'; }
+    S.addEventListener('click',function(e){ var g=e.target.closest('.mk'); if(g) pick(+g.getAttribute('data-i')); });
+    $('wv-pal').addEventListener('click',function(e){ var b=e.target.closest('button'); if(b) pick(+b.dataset.i); }); pick(3);
+
+    var want='1490', set='1490';
+    function seg(id,v){ [].forEach.call($(id).querySelectorAll('button'),function(b){ b.classList.toggle('on',b.dataset.w===v); }); }
+    function res(){ seg('wv-want',want); seg('wv-set',set); var r=$('wv-res');
+      if(want===set){ r.className='take'; r.innerHTML='✅ <b>Matched.</b> The meter is calibrated for the color you’re reading, so the number is right.'; }
+      else if(set==='1310'){ r.className='take bad'; r.innerHTML='❌ <b>That’s an upstream color.</b> 1310 comes from the ONT, not the hub. You’re reading downstream light with the wrong calibration, so the number is off.'; }
+      else { r.className='take bad'; r.innerHTML='❌ <b>Wrong wavelength.</b> The meter is calibrated for '+set+' nm but the light is '+want+' nm, so the reading is off. Small errors add up when you’re close to a pass/fail line.'; } }
+    $('wv-want').addEventListener('click',function(e){ var b=e.target.closest('button'); if(b){ want=b.dataset.w; res(); } });
+    $('wv-set').addEventListener('click',function(e){ var b=e.target.closest('button'); if(b){ set=b.dataset.w; res(); } }); res();
+  })();
+  </script>
 </section>
 
 <section class="mod" id="m-light" data-title="Light levels &amp; loss">
-  <div class="mhead"><span class="tag">How fiber works</span><h2>💡 Light levels &amp; loss</h2><p>Outline. Content coming next.</p></div>
-  <div class="card" style="grid-column:1/-1"><h3>Planned</h3><ul>
-    <li>dBm vs dB, the same idea as dBmV on coax.</li>
-    <li>Where light is lost: splitters (each 1×2 split ≈ 3.5 dB), connectors, splices, bends, distance.</li>
-    <li>A simple loss budget, worked through.</li>
-    <li>Pass / fail levels at the ONT. <span class="ep-vf">⚠️ verify locally: our receive and transmit limits</span></li>
-  </ul></div>
+  <style>
+    #m-light .cheat{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin-top:4px}
+    #m-light .cheat div{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:13px;color:var(--mut)}
+    #m-light .cheat b{display:block;font-size:18px;color:var(--ink);font-variant-numeric:tabular-nums}
+    #m-light table{width:100%;border-collapse:collapse;font-size:14.5px}
+    #m-light th,#m-light td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top} #m-light th{color:var(--mut);font-size:12.5px;text-transform:uppercase;letter-spacing:.04em}
+    #m-light td.n{white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--ink);font-weight:600}
+    #m-light .ctl select{font:inherit;color:var(--ink);background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:6px 8px}
+    #m-light .step{display:inline-flex;align-items:center;gap:6px} #m-light .step button{padding:4px 11px} #m-light .step b{min-width:22px;text-align:center;font-variant-numeric:tabular-nums}
+    #m-light .tg{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 8px} #m-light .tg button.on{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,var(--panel2))}
+    #lb-chain{display:flex;flex-wrap:wrap;align-items:center;gap:6px;min-height:42px;padding:8px;border-radius:10px;background:var(--panel2);border:1px solid var(--line);margin-top:10px}
+    #lb-chain .chip{font-size:12.5px;padding:5px 10px;border-radius:8px;border:1px solid var(--line);background:var(--panel);white-space:nowrap;font-variant-numeric:tabular-nums}
+    #lb-chain .chip.src{border-color:color-mix(in srgb,var(--acc) 60%,var(--line))} #lb-chain .chip.bad{border-color:var(--bad)} #lb-chain .ar{color:var(--mut);font-size:12px}
+    #m-light .big{font-size:34px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.1}
+  </style>
+  <div class="mhead"><span class="tag">How fiber works</span><h2>💡 Light levels &amp; loss</h2>
+  <p>You already know dBmV: a level measured against 1 millivolt. Fiber uses <span class="k">dBm</span>, a level measured against <span class="k">1 milliwatt</span> of light. Same math, same rule: <span class="k">losses just subtract</span>.</p></div>
+
+  <div class="card half">
+    <h3>Reading dBm</h3>
+    <div class="cheat">
+      <div><b>0 dBm</b>1 mW of light</div><div><b>−3 dBm</b>half of that</div><div><b>−10 dBm</b>1/10</div><div><b>−20 dBm</b>1/100</div><div><b>−30 dBm</b>1/1,000</div>
+    </div>
+    <p style="margin:12px 0 0">At the home, light levels are <span class="k">negative numbers</span>, and that's normal. Closer to zero means more light: −18 dBm is stronger than −24 dBm. A <span class="k">loss</span> is just dB: a 3 dB loss cuts the light in half, wherever it starts.</p>
+  </div>
+
+  <div class="card half">
+    <h3>Where light gets lost</h3>
+    <table>
+      <tr><th>Part</th><th>Typical loss</th></tr>
+      <tr><td>Fiber, per km</td><td class="n">≈ 0.35 dB at 1310 · ≈ 0.25 dB at 1490/1550</td></tr>
+      <tr><td>Connector pair (clean)</td><td class="n">≈ 0.3–0.5 dB</td></tr>
+      <tr><td>Fusion splice</td><td class="n">≈ 0.1 dB or less</td></tr>
+      <tr><td>Splitter 1×2</td><td class="n">≈ 3.5 dB</td></tr>
+      <tr><td>Splitter 1×8 / 1×16 / 1×32</td><td class="n">≈ 10.5 / 14 / 17.5 dB</td></tr>
+      <tr><td>Dirty connector, tight bend</td><td class="n">anything: 1 dB to total loss</td></tr>
+    </table>
+  </div>
+
+  <div class="card" id="lb-card">
+    <h3>Build a loss budget</h3>
+    <p>Start with the light leaving the hub and take away every loss on the way to the ONT. Change the path and watch the level at the house.</p>
+    <div class="ctl"><label for="lb-tx">Hub sends</label><input type="range" id="lb-tx" min="0" max="7" step="0.5" value="3"><output id="lb-txv">+3.0 dBm</output></div>
+    <div class="ctl"><label for="lb-km">Fiber distance</label><input type="range" id="lb-km" min="0" max="20" step="0.5" value="8"><output id="lb-kmv">8 km</output></div>
+    <div class="ctl"><label for="lb-sp">Splitter</label><select id="lb-sp"><option value="10.5">1×8 (≈10.5 dB)</option><option value="14">1×16 (≈14 dB)</option><option value="17.5" selected>1×32 (≈17.5 dB)</option><option value="21">1×64 (≈21 dB)</option><option value="18">1×4 then 1×8 (≈18 dB)</option></select></div>
+    <div class="ctl"><label>Connector pairs</label><span class="step"><button data-s="cn" data-d="-1">−</button><b id="lb-cn">4</b><button data-s="cn" data-d="1">+</button></span><label style="min-width:0;margin-left:14px">Splices</label><span class="step"><button data-s="sl" data-d="-1">−</button><b id="lb-sl">4</b><button data-s="sl" data-d="1">+</button></span></div>
+    <div class="tg"><button id="lb-dirty">🧫 Dirty connector at the ONT</button><button id="lb-bend">🌀 Tight bend in the drop</button></div>
+    <div id="lb-chain"></div>
+    <div class="stats">
+      <div class="stat"><small>Total loss</small><b id="lb-loss">—</b></div>
+      <div class="stat"><small>Level at the ONT</small><b id="lb-rx" class="big">—</b></div>
+    </div>
+    <div class="meter" id="lb-m"><div class="z zr" style="left:0;width:20%"></div><div class="z zg" style="left:20%;width:70%"></div><div class="z zr" style="left:90%;width:10%"></div><div class="needle" id="lb-n"></div></div>
+    <div class="ticks"><span style="left:2%">−30</span><span style="left:20%">−24</span><span style="left:50%">−15</span><span style="left:90%">−3</span></div>
+    <p style="font-size:13px;margin:6px 0 0">Example window only: about −24 to −3 dBm is what a typical 1G EPON receiver can handle. It is <b>not</b> our pass/fail line. <span class="ep-vf">⚠️ verify locally: our ONT receive limits</span></p>
+    <div class="take" id="lb-take"></div>
+  </div>
+
+  <div class="card">
+    <h3>Worked example</h3>
+    <p>The hub sends <b>+3 dBm</b>. The light travels <b>8 km</b> at 1490 nm (8 × 0.25 = <b>2 dB</b>), through a <b>1×32</b> splitter (<b>17.5 dB</b>), <b>4</b> connector pairs (4 × 0.4 = <b>1.6 dB</b>) and <b>4</b> splices (<b>0.4 dB</b>).</p>
+    <p>Total loss = 2 + 17.5 + 1.6 + 0.4 = <b>21.5 dB</b>. Level at the ONT = +3 − 21.5 = <b>−18.5 dBm</b>.</p>
+    <p style="margin:0">Now add one dirty connector at 2 dB: <b>−20.5 dBm</b>. One dirty end cost as much light as 8 more kilometers of fiber. That's why <span class="k">clean every connector, every time</span> is rule one.</p>
+  </div>
+
+  <div class="card">
+    <h3>Too much light is a problem too</h3>
+    <p style="margin:0">A receiver can be overloaded, just like a modem with too much signal. On a very short run with a small split, the level can come in hotter than the ONT likes, and the fix is an attenuator, the fiber version of a pad. Most homes on a big split won't see this, but it's why a reading that's <i>too good</i> still deserves a look. <span class="ep-vf">⚠️ verify locally: our high limit and whether we ever pad</span></p>
+  </div>
+
+  <div class="card">
+    <h3>Pass / fail at the ONT</h3>
+    <p style="margin:0">Our receive (downstream) and transmit (upstream) limits, where they're measured, and with which meter go here once a fiber lead confirms them. <span class="ep-vf">⚠️ verify locally: receive and transmit pass/fail levels</span></p>
+  </div>
+
+  <script>
+  (function(){
+    var $=function(i){return document.getElementById(i)}; if(!$('lb-card')) return;
+    var st={cn:4,sl:4,dirty:false,bend:false};
+    function f1(x){ return (x>0?'+':x<0?'−':'')+Math.abs(x).toFixed(1); }
+    function upd(){
+      var tx=+$('lb-tx').value, km=+$('lb-km').value, sp=+$('lb-sp').value, fib=km*0.25, cn=st.cn*0.4, sl=st.sl*0.1, extra=(st.dirty?2:0)+(st.bend?3:0);
+      $('lb-txv').textContent=f1(tx)+' dBm'; $('lb-kmv').textContent=km+' km'; $('lb-cn').textContent=st.cn; $('lb-sl').textContent=st.sl;
+      $('lb-dirty').classList.toggle('on',st.dirty); $('lb-bend').classList.toggle('on',st.bend);
+      var loss=fib+sp+cn+sl+extra, rx=tx-loss;
+      var c='<span class="chip src">Hub '+f1(tx)+' dBm</span>';
+      [['Fiber '+km+' km',fib],['Splitter',sp],[st.cn+' connectors',cn],[st.sl+' splices',sl]].forEach(function(p){ if(p[1]>0) c+='<span class="ar">→</span><span class="chip">'+p[0]+' −'+p[1].toFixed(1)+'</span>'; });
+      if(st.dirty) c+='<span class="ar">→</span><span class="chip bad">Dirty connector −2.0</span>';
+      if(st.bend) c+='<span class="ar">→</span><span class="chip bad">Tight bend −3.0</span>';
+      c+='<span class="ar">=</span><span class="chip src"><b>'+f1(rx)+' dBm</b> at ONT</span>'; $('lb-chain').innerHTML=c;
+      $('lb-loss').textContent=loss.toFixed(1)+' dB'; $('lb-rx').textContent=f1(rx)+' dBm';
+      var p=Math.max(0,Math.min(100,(rx+30)/30*100)); $('lb-n').style.left=p+'%';
+      var t=$('lb-take');
+      if(rx<-24){ t.className='take bad'; t.innerHTML='Below about −24 dBm: a typical 1G ONT may not lock at all, or it drops in and out. Find the loss before you blame the ONT.'; }
+      else if(rx>-3){ t.className='take bad'; t.innerHTML='Hotter than about −3 dBm: the receiver can be overloaded. Short run, small split? This is where an attenuator comes in.'; }
+      else if(st.dirty||st.bend){ t.className='take bad'; t.innerHTML='It may still light up, but you just gave away '+((st.dirty?2:0)+(st.bend?3:0))+' dB of margin. That margin is what keeps the home working when the plant ages or a connector gets bumped. Fix it now.'; }
+      else { t.className='take'; t.innerHTML='Inside the example window with margin to spare. The splitter is almost always the biggest loss, and it’s the one you can’t change. The connectors and bends are the ones you can.'; }
+    }
+    ['lb-tx','lb-km','lb-sp'].forEach(function(i){ $(i).addEventListener('input',upd); });
+    $('lb-card').addEventListener('click',function(e){ var b=e.target.closest('button[data-s]'); if(!b) return; var k=b.dataset.s; st[k]=Math.max(0,Math.min(k==='cn'?8:12,st[k]+(+b.dataset.d))); upd(); });
+    $('lb-dirty').addEventListener('click',function(){ st.dirty=!st.dirty; upd(); });
+    $('lb-bend').addEventListener('click',function(){ st.bend=!st.bend; upd(); });
+    upd();
+  })();
+  </script>
 </section>
 
 <section class="mod" id="m-handle" data-title="Handling fiber &amp; connectors">
-  <div class="mhead"><span class="tag">Build it right</span><h2>🧤 Handling fiber &amp; connectors</h2><p>Outline. Content coming next.</p></div>
-  <div class="card" style="grid-column:1/-1"><h3>Planned</h3><ul>
-    <li>Bend radius: why a tight bend kills light, and how to coil a drop.</li>
-    <li>Clean, inspect, then connect, every time. One dirty connector can fail a whole install.</li>
-    <li>APC (green) vs UPC (blue): never mix them.</li>
-    <li>Laser safety: never look into a fiber or connector.</li>
-  </ul></div>
+  <style>
+    #m-handle .safe{border-color:color-mix(in srgb,var(--bad) 55%,var(--line))}
+    #m-handle .safe ul{margin:0;padding-left:20px} #m-handle .safe li{margin:5px 0;color:var(--ink)}
+    #bd-svg,#sc-svg{display:block;width:100%;border-radius:10px;background:var(--panel2);border:1px solid var(--line)}
+    #bd-svg{max-width:560px} #sc-svg{max-width:300px;margin:0 auto;background:#0b0f14}
+    #bd-svg text,#sc-svg text{font:12px -apple-system,Segoe UI,Roboto,sans-serif;fill:var(--mut)}
+    #m-handle .scw{display:grid;grid-template-columns:300px 1fr;gap:16px;align-items:start} @media(max-width:640px){#m-handle .scw{grid-template-columns:1fr}}
+    #m-handle .acts{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
+    #m-handle .log{font-size:14px;padding:10px 12px;border-radius:10px;background:var(--panel2);border:1px solid var(--line);min-height:64px}
+    #m-handle .log p{margin:0 0 6px;color:var(--ink)} #m-handle .log p:last-child{margin:0}
+    #m-handle .steps{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px} #m-handle .steps span{font-size:12.5px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);color:var(--mut)}
+    #m-handle .steps span.on{border-color:var(--acc);color:var(--ink);background:color-mix(in srgb,var(--acc) 14%,transparent)}
+    #m-handle .cx{display:grid;grid-template-columns:1fr 1fr;gap:12px} @media(max-width:600px){#m-handle .cx{grid-template-columns:1fr}}
+    #m-handle .cx label{display:block;font-size:13px;color:var(--mut);margin-bottom:6px} #m-handle .cx .seg{margin:0}
+    #m-handle .sw{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:5px}
+    #m-handle .do{display:grid;grid-template-columns:1fr 1fr;gap:12px} @media(max-width:600px){#m-handle .do{grid-template-columns:1fr}}
+    #m-handle .do ul{margin:0;padding-left:20px} #m-handle .do li{margin:5px 0;font-size:14.5px}
+  </style>
+  <div class="mhead"><span class="tag">Build it right</span><h2>🧤 Handling fiber &amp; connectors</h2>
+  <p>On coax, a bad fitting lets noise in. On fiber, a dirty connector or a tight bend <span class="k">lets light out</span>, and there's no amp down the line to make up for it. Nearly every fiber problem you'll cause or fix comes down to the three things on this page: <span class="k">bends, dirt, and mixing connector types</span>.</p></div>
+
+  <div class="card safe">
+    <h3>⚠️ Safety first</h3>
+    <ul>
+      <li><b>Never look into a fiber, a connector, or an open port</b>, even when you see nothing. The light is infrared and invisible, and it can hurt your eyes before you know it's there.</li>
+      <li>Check for light with a <b>meter</b> or look at an end with a <b>scope</b>, never with your eye. Point open connectors away from people.</li>
+      <li>Keep <b>dust caps on</b> every connector and port until the moment you plug in.</li>
+      <li>Bare glass splinters like a tiny needle. Wear safety glasses, drop scraps in a scrap container (not on the floor or in the customer's trash), and don't rub your eyes.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Bend radius: why a tight bend kills light</h3>
+    <p>Light stays in the glass by bouncing off the edge of the core. Bend the fiber too tight and the angle gets too steep, so light <span class="k">leaks out the side</span>. Shrink the loop and watch.</p>
+    <div class="seg" id="bd-type"><button data-t="std" class="on">Standard fiber</button><button data-t="bi">Bend-insensitive fiber</button></div>
+    <div class="ctl"><label for="bd-r">Loop diameter</label><input type="range" id="bd-r" min="0.4" max="4" step="0.1" value="3"><output id="bd-rv">3.0 in</output></div>
+    <svg id="bd-svg" viewBox="0 0 560 220" role="img" aria-label="Fiber loop showing light leaking at tight bends"></svg>
+    <div class="stats"><div class="stat"><small>Extra loss from this loop (illustration)</small><b id="bd-l">—</b></div></div>
+    <div class="take" id="bd-take"></div>
+    <p style="font-size:13px;margin:8px 0 0">The numbers here show the shape of the problem, not a spec. The real minimum bend radius is on the cable's spec sheet. A common rule of thumb: <b>10× the cable's diameter</b> at rest, <b>20×</b> while pulling. <span class="ep-vf">⚠️ verify locally: our drop's bend spec</span></p>
+  </div>
+
+  <div class="card">
+    <h3>Inspect, clean, inspect, connect. Every time.</h3>
+    <div class="steps" id="sc-steps"><span data-k="i1">1 · Inspect</span><span data-k="cl">2 · Clean if dirty</span><span data-k="i2">3 · Inspect again</span><span data-k="co">4 · Connect</span></div>
+    <div class="scw">
+      <svg id="sc-svg" viewBox="0 0 300 300" role="img" aria-label="Connector end face through an inspection scope"></svg>
+      <div>
+        <div class="acts"><button id="sc-in">🔍 Inspect</button><button id="sc-dry">🖊 Dry clean (click cleaner)</button><button id="sc-wet">💧 Wet-to-dry clean</button><button id="sc-co">🔌 Connect</button></div>
+        <div class="log" id="sc-log"></div>
+        <button id="sc-next" style="margin-top:10px">Next connector ↻</button>
+      </div>
+    </div>
+    <div class="take">A brand-new connector straight out of the bag is not clean until you've looked at it. And always check <span class="k">both sides</span>: plugging a clean connector into a dirty port makes both dirty.</div>
+  </div>
+
+  <div class="card">
+    <h3>APC (green) vs UPC (blue): never mix them</h3>
+    <p>The two common connector polishes look the same except for the color. <span class="k"><span class="sw" style="background:#22c55e"></span>APC is green</span>: the end is cut at an 8° angle, so any light that reflects off it bounces into the cladding instead of back down the line. <span class="k"><span class="sw" style="background:#3b82f6"></span>UPC is blue</span>: the end is flat.</p>
+    <div class="cx">
+      <div><label>Connector</label><div class="seg" id="cx-a"><button data-c="apc" class="on">🟩 APC</button><button data-c="upc">🟦 UPC</button></div></div>
+      <div><label>Plugged into</label><div class="seg" id="cx-b"><button data-c="apc" class="on">🟩 APC</button><button data-c="upc">🟦 UPC</button></div></div>
+    </div>
+    <svg id="cx-svg" viewBox="0 0 560 120" style="display:block;width:100%;max-width:560px;border-radius:10px;background:var(--panel2);border:1px solid var(--line)" role="img" aria-label="Two connector end faces meeting"></svg>
+    <div class="take" id="cx-res"></div>
+    <p style="font-size:13px;margin:8px 0 0">PON plants commonly use SC/APC, the square green push-pull connector. <span class="ep-vf">⚠️ verify locally: which connector types we use</span></p>
+  </div>
+
+  <div class="card">
+    <h3>Coiling and securing the drop</h3>
+    <div class="do">
+      <div><b style="color:var(--acc)">Do</b><ul><li>Coil slack in loose, round loops that keep the bend radius.</li><li>Use the slack storage in the terminal and the fiber box.</li><li>Use cable clips or Velcro made for fiber, snug but not tight.</li><li>Keep the drop away from doors, windows, and anywhere it can get pinched.</li></ul></div>
+      <div><b style="color:#ff8a8e">Don't</b><ul><li>Kink it, fold it, or wrap it around a sharp corner.</li><li>Crush it with a staple or a cranked zip tie.</li><li>Pull on the connector. Pull on the cable or its pulling eye.</li><li>Leave a connector uncapped, even for a minute.</li></ul></div>
+    </div>
+  </div>
+
+  <script>
+  (function(){
+    var $=function(i){return document.getElementById(i)}, NS='http://www.w3.org/2000/svg'; if(!$('bd-svg')) return;
+    function el(S,n,a,t){ var e=document.createElementNS(NS,n); for(var k in a) e.setAttribute(k,a[k]); if(t!=null) e.textContent=t; S.appendChild(e); return e; }
+    function clr(S){ while(S.firstChild) S.removeChild(S.firstChild); }
+
+    /* ---- bend radius ---- */
+    var typ='std', B=$('bd-svg');
+    function loss(d){ var crit=typ==='std'?1.6:0.6; /* inches, illustrative */ if(d>=crit*1.6) return 0; var x=(crit*1.6-d)/(crit*1.6); return +(Math.pow(x,2.2)*(typ==='std'?30:12)).toFixed(1); }
+    function bend(){ var d=+$('bd-r').value; $('bd-rv').textContent=d.toFixed(1)+' in';
+      [].forEach.call($('bd-type').querySelectorAll('button'),function(b){ b.classList.toggle('on',b.dataset.t===typ); });
+      var L=loss(d); clr(B); B.style.color='var(--ink)';
+      var cx=280, cy=118, r=12+d/4*80;
+      el(B,'path',{d:'M20 '+(cy+r)+' L'+cx+' '+(cy+r)+' A'+r+' '+r+' 0 1 0 '+(cx-0.1)+' '+(cy+r)+' L540 '+(cy+r),fill:'none',stroke:'currentColor','stroke-opacity':.35,'stroke-width':6,'stroke-linecap':'round'});
+      el(B,'path',{d:'M20 '+(cy+r)+' L'+cx+' '+(cy+r),fill:'none',stroke:'#ff4d4d','stroke-width':2.5});
+      var after=Math.max(.08,1-L/30);
+      el(B,'path',{d:'M'+cx+' '+(cy+r)+' A'+r+' '+r+' 0 1 0 '+(cx-0.1)+' '+(cy+r)+' L540 '+(cy+r),fill:'none',stroke:'#ff4d4d','stroke-width':2.5,'stroke-opacity':after});
+      if(L>0){ var n=Math.min(14,Math.round(L*1.2)+2); for(var i=0;i<n;i++){ var a=Math.PI/2+ (i/n)*2*Math.PI, x=cx+r*Math.cos(a)*-1, y=cy+r*Math.sin(a)*-1+0; var nx=Math.cos(a)*-1, ny=Math.sin(a)*-1, len=8+L*1.5;
+          el(B,'line',{x1:x,y1:y,x2:x+nx*len,y2:y+ny*len,stroke:'#ff4d4d','stroke-width':2,'stroke-opacity':Math.min(1,.3+L/10)}); } }
+      el(B,'text',{x:24,y:cy+r-12},'light in'); el(B,'text',{x:536,y:cy+r-12,'text-anchor':'end'},L>0?'less light out':'light out');
+      $('bd-l').textContent=L>0?L.toFixed(1)+' dB':'none';
+      var t=$('bd-take');
+      if(L===0){ t.className='take'; t.innerHTML='Gentle loop: the light stays in the glass. This is how slack should look.'; }
+      else if(L<3){ t.className='take bad'; t.innerHTML='It still works, but you’re losing light you’ll never get back. A bend like this can pass at install and fail on a cold night when the cable shrinks.'; }
+      else { t.className='take bad'; t.innerHTML='This bend is eating the signal. On a meter it looks like low light with no obvious cause. With the red light (VFL), this spot glows.'; }
+      if(typ==='bi') t.innerHTML+=' Bend-insensitive fiber forgives much tighter loops, but it is not bend-proof, and you can still crack the glass.'; }
+    $('bd-r').addEventListener('input',bend);
+    $('bd-type').addEventListener('click',function(e){ var b=e.target.closest('button'); if(b){ typ=b.dataset.t; bend(); } }); bend();
+
+    /* ---- scope simulator ---- */
+    var C=$('sc-svg'), sc, inspected=false, cleanedSince=false, conn=0;
+    var KINDS=[
+      {dust:5,oil:0,scr:0,why:'Loose dust, the most common thing you’ll see.'},
+      {dust:0,oil:1,scr:0,why:'An oily smudge, usually from a fingertip.'},
+      {dust:3,oil:1,scr:0,why:'Dust and oil together.'},
+      {dust:0,oil:0,scr:0,why:'Clean.'},
+      {dust:1,oil:0,scr:1,why:'A pit in the core: damage, not dirt.'}];
+    function newSc(){ conn++; var k=KINDS[(conn*3+Math.floor(Math.random()*5))%5]; sc={dust:[],oil:k.oil,scr:k.scr,why:k.why};
+      for(var i=0;i<k.dust;i++){ var a=Math.random()*6.28, rr=Math.random()*(i<2?30:95); sc.dust.push([150+rr*Math.cos(a),150+rr*Math.sin(a),2+Math.random()*4]); }
+      inspected=false; cleanedSince=false; draw(false); steps(''); $('sc-log').innerHTML='<p>Connector #'+conn+' is out of the bag with the cap off. What’s first?</p>'; }
+    function dirty(){ return sc.dust.length>0||sc.oil>0; }
+    function draw(show){ clr(C);
+      el(C,'circle',{cx:150,cy:150,r:140,fill:'#10161d'});
+      if(!show){ el(C,'text',{x:150,y:155,'text-anchor':'middle',fill:'#7b8794'},'Tap Inspect to look'); return; }
+      el(C,'circle',{cx:150,cy:150,r:120,fill:'#5c6570'}); el(C,'circle',{cx:150,cy:150,r:62,fill:'#8a949f'}); el(C,'circle',{cx:150,cy:150,r:14,fill:'#d7dde3'});
+      el(C,'text',{x:150,y:290,'text-anchor':'middle','font-size':10,fill:'#9aa5b1'},'core (center) · cladding · ferrule');
+      if(sc.oil) el(C,'ellipse',{cx:138,cy:142,rx:48,ry:30,fill:'#c9a227','fill-opacity':.28,stroke:'#c9a227','stroke-opacity':.5});
+      sc.dust.forEach(function(d){ el(C,'circle',{cx:d[0],cy:d[1],r:d[2],fill:'#1b1f24'}); });
+      if(sc.scr){ el(C,'path',{d:'M144 146 l6 3 l-2 6 l-6 -2 z',fill:'#20262c'}); el(C,'line',{x1:118,y1:132,x2:178,y2:164,stroke:'#2a3038','stroke-width':2}); } }
+    function steps(k){ [].forEach.call($('sc-steps').querySelectorAll('span'),function(s){ s.classList.toggle('on',s.dataset.k===k); }); }
+    function log(h){ $('sc-log').innerHTML='<p>'+h+'</p>'; }
+    $('sc-in').addEventListener('click',function(){ draw(true); steps(cleanedSince?'i2':'i1'); inspected=true;
+      if(sc.scr) log('🔍 '+sc.why+' Cleaning won’t fix a pit or scratch in the core. <b>Replace this connector or jumper.</b>');
+      else if(dirty()) log('🔍 '+(cleanedSince?'Still not clean. ':'')+(sc.oil?'Oil on the end face. A dry click won’t lift it: wet-to-dry clean.':'Dust on the end face. Dry clean it with a click cleaner.'));
+      else log('🔍 '+(cleanedSince?'Clean now. ':'Clean. ')+'Core and cladding are clear. Good to connect.'); });
+    function clean(wet){ steps('cl'); cleanedSince=true; inspected=false;
+      if(wet){ sc.oil=0; sc.dust=sc.dust.filter(function(){ return Math.random()<.1; }); }
+      else { sc.dust=sc.dust.filter(function(){ return Math.random()<.2; }); if(sc.oil) sc.oil=1; }
+      draw(false); log((wet?'💧 Wet-to-dry: a touch of fiber cleaning fluid, then wiped dry on a clean spot.':'🖊 One click with the cleaner.')+' Now look again. Never assume it worked.'); }
+    $('sc-dry').addEventListener('click',function(){ clean(false); });
+    $('sc-wet').addEventListener('click',function(){ clean(true); });
+    $('sc-co').addEventListener('click',function(){ steps('co');
+      if(sc.scr) log('❌ You plugged in a damaged connector. It will read low no matter what, and it can scratch the port it touches. Replace it.');
+      else if(!inspected) log('❌ You connected without looking'+(cleanedSince?' after cleaning':'')+'. '+(dirty()?'It was dirty: that dirt is now pressed into the port too, and both sides need cleaning.':'This time it happened to be clean. Next time it won’t be.'));
+      else if(dirty()) log('❌ You saw dirt and connected anyway. One dirty end can cost more light than miles of fiber, and it can scratch the other side for good.');
+      else log('✅ Inspected, clean, connected. That’s the job. Tap Next connector for another.'); });
+    $('sc-next').addEventListener('click',newSc); newSc();
+
+    /* ---- APC vs UPC ---- */
+    var a='apc', b='apc', X=$('cx-svg');
+    function cx(){ [['cx-a',a],['cx-b',b]].forEach(function(p){ [].forEach.call($(p[0]).querySelectorAll('button'),function(x){ x.classList.toggle('on',x.dataset.c===p[1]); }); });
+      clr(X); var ca=a==='apc'?'#22c55e':'#3b82f6', cb=b==='apc'?'#22c55e':'#3b82f6', ta=a==='apc'?10:0, tb=b==='apc'?10:0;
+      /* left ferrule ends at x≈280 with its own angle; right starts at 280 with its own */
+      el(X,'path',{d:'M60 35 L'+(280+ta/2)+' 35 L'+(280-ta/2)+' 85 L60 85 Z',fill:ca,'fill-opacity':.35,stroke:ca,'stroke-width':2});
+      el(X,'path',{d:'M'+(280+tb/2+(a!==b?14:0))+' 35 L500 35 L500 85 L'+(280-tb/2+(a!==b?14:0))+' 85 Z',fill:cb,'fill-opacity':.35,stroke:cb,'stroke-width':2});
+      el(X,'line',{x1:60,y1:60,x2:500,y2:60,stroke:'#ff4d4d','stroke-width':2,'stroke-dasharray':'4 3'});
+      el(X,'text',{x:60,y:104,fill:'var(--mut)'},a.toUpperCase()); el(X,'text',{x:500,y:104,'text-anchor':'end',fill:'var(--mut)'},b.toUpperCase());
+      var r=$('cx-res');
+      if(a===b){ r.className='take'; r.innerHTML='✅ <b>Match.</b> The two end faces meet flush and the light crosses with only a few tenths of a dB lost.'+(a==='apc'?' APC to APC is what PON plants are usually built with.':''); }
+      else { el(X,'text',{x:288,y:24,'text-anchor':'middle',fill:'#ff8a8e'},'air gap');
+        r.className='take bad'; r.innerHTML='❌ <b>Mismatch.</b> An angled face against a flat one only touches at one edge, leaving an air gap. You lose a lot of light, get strong reflections, and can chip both end faces. Colors must match, every time.'; } }
+    $('cx-a').addEventListener('click',function(e){ var x=e.target.closest('button'); if(x){ a=x.dataset.c; cx(); } });
+    $('cx-b').addEventListener('click',function(e){ var x=e.target.closest('button'); if(x){ b=x.dataset.c; cx(); } }); cx();
+  })();
+  </script>
 </section>
 
 <section class="mod" id="m-install" data-title="The install, step by step">
@@ -331,14 +807,140 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
 </section>
 
 <section class="mod" id="m-ftools" data-title="Fiber tools">
-  <div class="mhead"><span class="tag">Test &amp; troubleshoot</span><h2>🧪 Fiber tools</h2><p>Outline. Content coming next.</p></div>
-  <div class="card" style="grid-column:1/-1"><h3>Planned</h3><ul>
-    <li>Optical power meter: what to read and where.</li>
-    <li>Visual fault locator (red light): finding breaks and bad bends.</li>
-    <li>Inspection scope and cleaning tools.</li>
-    <li>OTDR: what it shows, and when you'd see one.</li>
-    <li><span class="ep-vf">⚠️ verify locally: which meters and kits our techs carry</span></li>
-  </ul></div>
+  <style>
+    #m-ftools table{width:100%;border-collapse:collapse;font-size:14.5px}
+    #m-ftools th,#m-ftools td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top} #m-ftools th{color:var(--mut);font-size:12.5px;text-transform:uppercase;letter-spacing:.04em}
+    #m-ftools td:first-child{white-space:nowrap;color:var(--ink);font-weight:600}
+    #vf-svg,#ot-svg{display:block;width:100%;border-radius:10px;background:var(--panel2);border:1px solid var(--line)}
+    #vf-svg text,#ot-svg text{font:12px -apple-system,Segoe UI,Roboto,sans-serif;fill:var(--mut)} #vf-svg .lb,#ot-svg .lb{fill:var(--ink);font-weight:700}
+    #vf-svg.dark{background:#0b0f14} #vf-svg.dark text{fill:#9aa5b1} #vf-svg.dark rect,#vf-svg.dark path{color:#9aa5b1} #vf-svg .hit{cursor:crosshair}
+    #m-ftools .acts{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
+    #m-ftools .ev{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0 0} #m-ftools .ev button{font-size:13px;padding:7px 11px} #m-ftools .ev button.on{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 18%,var(--panel2))}
+    #m-ftools .info{margin-top:10px;padding:12px 14px;border-radius:10px;background:var(--panel2);border:1px solid var(--line);min-height:60px} #m-ftools .info p{margin:0;font-size:14.5px}
+  </style>
+  <div class="mhead"><span class="tag">Test &amp; troubleshoot</span><h2>🧪 Fiber tools</h2>
+  <p>Five tools cover almost every fiber job. Each answers one question. Know which question you're asking and you'll grab the right one.</p></div>
+
+  <div class="card">
+    <h3>Which tool answers which question</h3>
+    <table>
+      <tr><th>Tool</th><th>Answers</th><th>Coax cousin</th></tr>
+      <tr><td>Optical power meter</td><td><b>How much light is here?</b> Reads dBm at a chosen wavelength.</td><td>Signal meter</td></tr>
+      <tr><td>Inspection scope</td><td><b>Is this end face clean and undamaged?</b></td><td>Looking at the fitting</td></tr>
+      <tr><td>Cleaners</td><td><b>Make it clean.</b> Click pens for connectors and ports, wipes and fluid for stubborn dirt.</td><td>—</td></tr>
+      <tr><td>Visual fault locator (VFL)</td><td><b>Where is light leaking?</b> Red light that glows at breaks, bends, and bad connectors.</td><td>Following the cable by hand</td></tr>
+      <tr><td>OTDR</td><td><b>How far down the strand is the problem?</b> A map of every loss along the fiber.</td><td>TDR on coax</td></tr>
+    </table>
+    <p style="margin:10px 0 0"><span class="ep-vf">⚠️ verify locally: which meters, scopes and cleaning kits our techs carry</span></p>
+  </div>
+
+  <div class="card">
+    <h3>Power meter: test the drop from both ends</h3>
+    <p>Same idea as testing at the tap and then at the house on coax. Read the light at the terminal port, then at the end of the drop at the house. The difference is what your drop is losing. Set the meter to the downstream wavelength both times.</p>
+    <div class="ctl"><label for="pm-a">At the terminal</label><input type="range" id="pm-a" min="-26" max="-10" step="0.1" value="-17.4"><output id="pm-av">−17.4 dBm</output></div>
+    <div class="ctl"><label for="pm-b">At the house</label><input type="range" id="pm-b" min="-30" max="-10" step="0.1" value="-18.2"><output id="pm-bv">−18.2 dBm</output></div>
+    <div class="stats"><div class="stat"><small>Your drop is losing</small><b id="pm-d">—</b></div></div>
+    <div class="take" id="pm-t"></div>
+    <p style="font-size:13px;margin:8px 0 0">A short drop with one or two clean connector pairs should lose about 1 dB or less; the glass itself barely counts. A <b>PON meter</b> can also sit in line between the drop and the ONT and read the downstream and the ONT's upstream at the same time. <span class="ep-vf">⚠️ verify locally: our drop loss limit and how we test</span></p>
+  </div>
+
+  <div class="card">
+    <h3>Visual fault locator: find the leak</h3>
+    <p>The VFL shines bright red visible light into the fiber. Wherever light escapes, it glows. Turn it on, then tap where you see the glow.</p>
+    <div class="acts"><button id="vf-on">🔴 Turn on the red light</button><button id="vf-new">New drop ↻</button></div>
+    <svg id="vf-svg" viewBox="0 0 640 230" role="img" aria-label="Drop route from terminal to house"></svg>
+    <div class="take" id="vf-t">Tap “Turn on the red light” first.</div>
+    <p style="font-size:13px;margin:8px 0 0">The red light is easy to see in thin or light-colored jackets and at connectors. Through a thick dark drop jacket you may only see it at a break or the connector. It's still a laser: <b>never look into the end</b>.</p>
+  </div>
+
+  <div class="card">
+    <h3>OTDR: a map of the strand</h3>
+    <p>An OTDR fires short pulses of light down the fiber and times the tiny bit that bounces back, like a TDR on coax. The trace shows distance across the bottom and light level down the side. Every event leaves its own shape. Tap one.</p>
+    <svg id="ot-svg" viewBox="0 0 680 260" role="img" aria-label="Example OTDR trace"></svg>
+    <div class="ev" id="ot-ev"></div>
+    <div class="info" id="ot-info"></div>
+    <p style="font-size:13px;margin:8px 0 0">Shooting through a big splitter from the house side is hard to read, so OTDR work is usually done by construction or plant crews. <span class="ep-vf">⚠️ verify locally: whether our techs ever use one, and who to call when you need one</span></p>
+  </div>
+
+  <script>
+  (function(){
+    var $=function(i){return document.getElementById(i)}, NS='http://www.w3.org/2000/svg'; if(!$('pm-a')) return;
+    function el(S,n,a,t){ var e=document.createElementNS(NS,n); for(var k in a) e.setAttribute(k,a[k]); if(t!=null) e.textContent=t; S.appendChild(e); return e; }
+    function clr(S){ while(S.firstChild) S.removeChild(S.firstChild); }
+    function f1(x){ return (x<0?'−':'')+Math.abs(x).toFixed(1); }
+
+    /* ---- power meter ---- */
+    function pm(){ var a=+$('pm-a').value, b=+$('pm-b').value, d=a-b; $('pm-av').textContent=f1(a)+' dBm'; $('pm-bv').textContent=f1(b)+' dBm';
+      $('pm-d').textContent=(d<0?'?':f1(d)+' dB'); var t=$('pm-t');
+      if(d<-0.2){ t.className='take bad'; t.innerHTML='More light at the house than at the terminal? That can’t happen on a passive drop. Check the meter wavelength, re-seat and clean your test jumper, and test again.'; }
+      else if(d<=1.2){ t.className='take'; t.innerHTML='✅ Drop looks good: about what a couple of clean connectors cost. If the house level is still low, the problem is upstream of the terminal, not in your drop.'; }
+      else if(d<=3){ t.className='take bad'; t.innerHTML='Too much loss for a short drop. Most likely a dirty connector or a tight bend. Scope and clean both ends first, then check the route with the red light.'; }
+      else { t.className='take bad'; t.innerHTML='Big loss: a cracked connector, a crushed or kinked spot, or a break. Go to the VFL and walk the drop.'; } }
+    $('pm-a').addEventListener('input',pm); $('pm-b').addEventListener('input',pm); pm();
+
+    /* ---- VFL game ---- */
+    var V=$('vf-svg'), on=false, fault, found=false;
+    var ROUTE='M60 70 L60 150 Q60 180 90 180 L330 180 Q360 180 360 150 L360 110 Q360 80 390 80 L540 80';
+    var FAULTS=[
+      {x:200,y:180,what:'a staple crushed the drop against the fence post'},
+      {x:360,y:132,what:'the drop was bent hard around the corner of the house'},
+      {x:470,y:80,what:'a cracked spot where the drop was pinched under the gutter bracket'},
+      {x:120,y:180,what:'a kink where the drop came out of the terminal'},
+      {x:540,y:80,what:'the connector at the fiber box: dirty or cracked'}];
+    function vfl(){ clr(V); V.classList.toggle('dark',on); V.style.color=on?'#9aa5b1':'var(--ink)';
+      el(V,'rect',{x:30,y:30,width:60,height:40,rx:6,fill:'none',stroke:'currentColor','stroke-opacity':.5}); el(V,'text',{x:60,y:24,'text-anchor':'middle','class':'lb'},'Terminal');
+      el(V,'path',{d:'M540 120 L540 60 L590 30 L640 60 L640 120',fill:'none',stroke:'currentColor','stroke-opacity':.4,transform:'translate(-20 70)'});
+      el(V,'rect',{x:530,y:66,width:26,height:28,rx:4,fill:'none',stroke:'currentColor','stroke-opacity':.6}); el(V,'text',{x:600,y:216,'text-anchor':'middle','class':'lb'},'House');
+      el(V,'path',{d:ROUTE,fill:'none',stroke:on?'#ff4d4d':'currentColor','stroke-opacity':on?.14:.45,'stroke-width':4});
+      if(on){ var g=el(V,'g',{});
+        el(g,'circle',{cx:fault.x,cy:fault.y,r:16,fill:'#ff3b3b','fill-opacity':.35}); el(g,'circle',{cx:fault.x,cy:fault.y,r:7,fill:'#ff6b6b'});
+        el(g,'animate',{attributeName:'opacity',values:'1;.55;1',dur:'1.2s',repeatCount:'indefinite'});
+        el(V,'circle',{cx:60,cy:70,r:5,fill:'#ff6b6b'}); }
+      var hit=el(V,'path',{d:ROUTE,fill:'none',stroke:'transparent','stroke-width':34,'class':'hit'});
+      if(found){ el(V,'circle',{cx:fault.x,cy:fault.y,r:22,fill:'none',stroke:'#34d399','stroke-width':3}); } }
+    function newDrop(){ fault=FAULTS[Math.floor(Math.random()*FAULTS.length)]; on=false; found=false; $('vf-on').textContent='🔴 Turn on the red light'; $('vf-t').className='take'; $('vf-t').innerHTML='Customer has low light at the ONT and the drop tested lossy. Turn on the red light at the terminal end.'; vfl(); }
+    $('vf-on').addEventListener('click',function(){ on=!on; this.textContent=on?'⚫ Turn it off':'🔴 Turn on the red light'; if(on&&!found) $('vf-t').innerHTML='Light is on at the terminal. Where is it glowing? Tap that spot.'; vfl(); });
+    V.addEventListener('click',function(e){ if(!on||found) return; var pt=V.createSVGPoint(); pt.x=e.clientX; pt.y=e.clientY; var p=pt.matrixTransform(V.getScreenCTM().inverse());
+      var d=Math.hypot(p.x-fault.x,p.y-fault.y), t=$('vf-t');
+      if(d<34){ found=true; t.className='take'; t.innerHTML='✅ Found it: '+fault.what+'. Fix or replace that section, then re-test with the meter. Tap New drop for another.'; }
+      else { t.className='take bad'; t.innerHTML='No glow there. Look for the bright red spot along the route.'; } vfl(); });
+    $('vf-new').addEventListener('click',newDrop); newDrop();
+
+    /* ---- OTDR ---- */
+    var O=$('ot-svg'); O.style.color='var(--ink)';
+    var L=56, R=660, T=20, Bm=226, KM=10, DB=30;
+    function X(km){ return L+km/KM*(R-L); } function Y(db){ return T+db/DB*(Bm-T); }
+    var E=[
+      {k:0,n:'Launch',d:'The dead zone at the start: the OTDR’s own connector reflects so hard the trace can’t see anything for the first few meters. That’s why techs use a launch cable.'},
+      {k:2.2,n:'Connector',d:'A spike up (reflection) and a small step down (loss). The spike is light bouncing off the glass-to-glass joint. Bigger spike = worse connector.'},
+      {k:4.1,n:'Fusion splice',d:'A tiny step down and no spike. Good splices barely show at all.'},
+      {k:6,n:'Splitter',d:'A big step down: about 17 dB for a 1×32. After a splitter, the trace is everyone’s fibers added together, which is why it’s hard to read from the house side.'},
+      {k:7.3,n:'Bend',d:'A step down with no spike, like a splice, but bigger. Here’s the tell: a bend loses more at 1550 than at 1310, so a two-wavelength OTDR can tell a bend from a bad splice.'},
+      {k:8.6,n:'End / break',d:'A big spike, then the trace falls into noise. At the real end of the fiber that’s expected. If it shows up where the fiber should keep going, that’s your break, and the OTDR tells you how far away it is.'}];
+    var pts=[], lv=2, last=0;
+    function seg(to){ lv+=(to-last)*0.3; last=to; pts.push([to,lv]); }
+    pts.push([0.05,lv]);
+    seg(2.2); pts.push([2.2,lv-1.6]); pts.push([2.23,lv]); lv+=0.5; pts.push([2.25,lv]);
+    seg(4.1); lv+=0.15; pts.push([4.12,lv]);
+    seg(6); lv+=17; pts.push([6.03,lv]);
+    seg(7.3); lv+=1.8; pts.push([7.35,lv]);
+    seg(8.6); var endLv=lv; pts.push([8.6,lv-3.5]); pts.push([8.64,lv+1]);
+    function drawOt(sel){ clr(O);
+      for(var i=0;i<=KM;i+=2){ el(O,'line',{x1:X(i),y1:T,x2:X(i),y2:Bm,stroke:'currentColor','stroke-opacity':.08}); el(O,'text',{x:X(i),y:Bm+16,'text-anchor':'middle'},i+' km'); }
+      for(var j=0;j<=DB;j+=10){ el(O,'text',{x:L-8,y:Y(j)+4,'text-anchor':'end'},j?'−'+j:'0'); }
+      el(O,'text',{x:14,y:T+4},'dB');
+      var d='M'+X(0)+' '+Y(0.5)+' L'+X(0.03)+' '+Y(-.2)+' L'+X(0.05)+' '+Y(2);
+      pts.forEach(function(p){ d+=' L'+X(p[0])+' '+Y(p[1]); });
+      var nx=8.66, s=''; for(var q=0;q<40;q++){ nx+=0.033; s+=' L'+X(nx)+' '+Y(Math.min(29.5,endLv+3+Math.random()*3)); } d+=s;
+      el(O,'path',{d:d,fill:'none',stroke:'#4f9dff','stroke-width':2});
+      E.forEach(function(e,i){ var on=i===sel; el(O,'line',{x1:X(e.k),y1:T,x2:X(e.k),y2:Bm,stroke:on?'#f5a524':'currentColor','stroke-opacity':on?.9:.18,'stroke-dasharray':'3 3'});
+        var lbl=el(O,'text',{x:X(e.k)+(i?4:6),y:T+12+(i%2)*14,'class':on?'lb':'' ,style:'cursor:pointer'},e.n); lbl.addEventListener('click',function(){ pick(i); }); }); }
+    var h=''; E.forEach(function(e,i){ h+='<button data-i="'+i+'">'+e.n+'</button>'; }); $('ot-ev').innerHTML=h;
+    function pick(i){ [].forEach.call($('ot-ev').querySelectorAll('button'),function(b){ b.classList.toggle('on',+b.dataset.i===i); }); drawOt(i);
+      $('ot-info').innerHTML='<p><b>'+E[i].n+(E[i].k?' · '+E[i].k+' km':'')+'.</b> '+E[i].d+'</p>'; }
+    $('ot-ev').addEventListener('click',function(e){ var b=e.target.closest('button'); if(b) pick(+b.dataset.i); }); pick(1);
+  })();
+  </script>
 </section>
 
 <section class="mod" id="m-ftrouble" data-title="Common problems">
@@ -5247,6 +5849,16 @@ function grpLabel(g){ return (g.n>=1&&g.n<=5?g.n+' · ':'')+g.name; }
   (function(){
     // [question, options (first one is right), why]
     var QC={
+      ftth:[['What does “passive” mean in a passive optical network?',['Nothing between the hub and the home needs power','The ONT has no power supply','The signal is never amplified at the hub'],'No amps or power supplies in the field: only glass and splitters between the OLT and the ONT.'],
+        ['On the upstream, how do all the ONTs share one strand?',['The OLT gives each ONT its own time slot','Each ONT gets its own fiber back to the hub','They all send at once and the OLT sorts it out'],'The ONTs take turns. The OLT schedules them so their light never collides, like the CMTS scheduling modems.']],
+      waves:[['On 1G EPON, which wavelength is the downstream?',['1490 nm','1310 nm','1550 nm'],'1G EPON sends 1490 nm down and 1310 nm up. 1550 nm is the video overlay, if there is one.'],
+        ['Which of these wavelengths can you actually see?',['650 nm, the VFL red light','1310 nm','1490 nm'],'All the PON wavelengths are infrared and invisible. Only the VFL’s red light is visible, which is why you should never trust your eye to tell you a fiber is dark.']],
+      light:[['Which light level is stronger?',['−18 dBm','−24 dBm','They’re the same'],'Closer to zero means more light. −18 dBm is 6 dB, about four times, stronger than −24 dBm.'],
+        ['On a typical PON, what’s the biggest single loss between the hub and the home?',['The splitter','The fiber distance','The connectors'],'A 1×32 split costs about 17.5 dB, more than everything else combined. You can’t change it, which is why every connector and bend you control matters.']],
+      handle:[['A brand-new jumper comes out of the bag. What do you do before plugging it in?',['Inspect it with the scope, and clean it if it isn’t clean','Plug it in, new is clean','Blow on the end'],'New isn’t clean until you’ve looked. Inspect, clean if needed, inspect again, then connect.'],
+        ['Can you plug a green APC connector into a blue UPC port?',['No: the colors must match','Yes, if it clicks in','Yes, it just loses a little light'],'An angled APC face against a flat UPC face leaves an air gap: big loss, strong reflection, and it can chip both end faces.']],
+      ftools:[['You need to know if a connector end face is clean. Which tool?',['The inspection scope','The power meter','The VFL'],'Only the scope shows you the end face. A meter only tells you light is missing, not why.'],
+        ['The terminal reads −17.4 dBm and the end of the drop reads −21.0 dBm. What next?',['The drop is losing too much: scope and clean both ends, then check for bends with the VFL','It’s fine, the house is above −24','Replace the ONT'],'3.6 dB on a short drop is far too much. Start with the connectors, then walk it with the red light.']],
       basics:[['Which way does the signal go from the headend?',['Out through the node, hardline and tap, down the drop to the house','Straight from the headend to each house on its own cable','From the house to the headend only'],'One shared plant fans out: headend → node → hardline → tap → drop → house.'],
         ['What is the tap?',['The box on the hardline where your drop connects','The modem’s power supply','A splitter inside the house'],'The tap pulls a little signal off the hardline for each house.']],
       talk:[['Which device does every modem on the node talk back to?',['The CMTS','The tap','The TV box'],'The CMTS runs the node: it hands out channels, times every modem, and listens to all of them.'],
