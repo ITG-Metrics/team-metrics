@@ -1487,7 +1487,7 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
     #bd-scene text{font:12px -apple-system,Segoe UI,Roboto,sans-serif;fill:var(--mut)} #bd-scene .lb{fill:var(--ink);font-weight:700}
     #bd-scene .pin{cursor:pointer} #bd-scene .pin circle{fill:var(--panel);stroke:var(--hue);stroke-width:2.5} #bd-scene .pin text{fill:var(--ink);font-weight:800;font-size:14px}
     #bd-scene .pin.on circle{fill:var(--hue)} #bd-scene .pin.on text{fill:#fff}
-    @media(max-width:700px){#bd-scene text{font-size:19px} #bd-scene .pin circle{r:21px} #bd-scene .pin text{font-size:22px;transform:translateY(3px);transform-box:fill-box} #bd-scene .bdx{display:none}}
+    @media(max-width:700px){#bd-scene text{font-size:17px} #bd-scene .pin circle{r:21px} #bd-scene .pin text{font-size:22px;transform:translateY(3px);transform-box:fill-box} #bd-scene .bdx{display:none}}
     .bd-list{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:8px}
     .bd-list li{display:grid;grid-template-columns:38px 1fr 120px;gap:10px;align-items:start;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--panel2);cursor:pointer;transition:border-color .15s,background .15s}
     .bd-list li .n{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:800;border:2px solid var(--hue);color:var(--ink)}
@@ -1521,7 +1521,7 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
   <div class="card">
     <h3>Dónde hacer el bonding, del mejor al último</h3>
     <p>Usa la <span class="k">primera opción de la lista a la que puedas llegar</span>. Solo baja en la lista cuando la de arriba no está o no puedes llegar a ella. Toca un número, o una foto para ver una real.</p>
-    <svg id="bd-scene" viewBox="0 0 720 360" role="img" aria-label="Pared de la casa con el medidor de luz y los seis lugares donde puedes hacer el bonding, numerados del mejor al último">
+    <svg id="bd-scene" viewBox="0 0 720 360" role="img" aria-label="House wall with the house box and MoCA ground block, the drop and outlet cables, the power meter and the six places you can bond, numbered from best to last">
       <rect x="0" y="0" width="720" height="300" fill="var(--panel2)"/>
       <rect x="0" y="300" width="720" height="60" fill="color-mix(in srgb,#6b8f3a 30%,var(--panel))"/>
       <line x1="0" y1="300" x2="720" y2="300" stroke="var(--line)" stroke-width="2"/>
@@ -1542,16 +1542,34 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
       <rect x="230" y="200" width="46" height="26" rx="4" fill="#e9eef2" stroke="#6b7480" stroke-width="2"/>
       <circle cx="243" cy="213" r="3.5" fill="#6b7480"/><circle cx="253" cy="213" r="3.5" fill="#6b7480"/><circle cx="263" cy="213" r="3.5" fill="#6b7480"/>
       <path d="M276 213 L300 213" stroke="#c98a3a" stroke-width="2.5"/>
-      <text x="234" y="200" text-anchor="end">Bond block</text>
-      <!-- our ground block + drop -->
-      <path d="M40 30 C70 60 90 150 100 205" fill="none" stroke="#1d1d1d" stroke-width="4"/>
-      <rect x="88" y="200" width="30" height="22" rx="4" fill="#9aa4ae" stroke="#6b7480" stroke-width="2"/>
-      <path d="M118 211 L160 211 L160 120" fill="none" stroke="#1d1d1d" stroke-width="4"/>
-      <text x="14" y="292" text-anchor="start" class="lb">Ground block</text>
-      <path d="M103 222 C110 262 200 262 243 216" fill="none" stroke="#2fae5a" stroke-width="3" stroke-dasharray="7 4"/>
-      <g transform="translate(110 238) rotate(-15)"><rect x="-7" y="-11" width="14" height="20" rx="3" fill="#2fae5a" stroke="#1d7a3d"/><circle cx="0" cy="-6" r="2" fill="var(--panel2)"/></g><g transform="translate(236 236) rotate(30)"><rect x="-7" y="-11" width="14" height="20" rx="3" fill="#2fae5a" stroke="#1d7a3d"/><circle cx="0" cy="-6" r="2" fill="var(--panel2)"/></g>
+      <text x="256" y="250" text-anchor="middle">Bond block</text>
+      <!-- drop from the tap -->
+      <path d="M14 22 C40 50 56 120 60 226 L60 252 L82 252 L82 238" fill="none" stroke="#1d1d1d" stroke-width="4" stroke-linejoin="round"/>
+      <text x="22" y="16" text-anchor="start" class="lb">Drop (desde el tap)</text>
+      <!-- house box, lid open -->
+      <rect x="68" y="122" width="104" height="116" rx="8" fill="#eceef0" stroke="#7d858f" stroke-width="2"/>
+      <rect x="76" y="130" width="88" height="100" rx="5" fill="#f8f9fa" stroke="#c3c8ce"/>
+      <circle cx="82" cy="238" r="5" fill="#7d858f"/><circle cx="158" cy="238" r="5" fill="#7d858f"/><circle cx="120" cy="238" r="5" fill="#7d858f"/>
+      <text x="120" y="114" text-anchor="middle" class="lb">Caja de la casa</text>
+      <!-- drop inside the box to the ground block -->
+      <path d="M82 236 L82 196 L90 196" fill="none" stroke="#1d1d1d" stroke-width="4" stroke-linejoin="round"/>
+      <!-- MoCA ground block -->
+      <rect x="90" y="184" width="60" height="24" rx="4" fill="#9aa4ae" stroke="#5f6873" stroke-width="2"/>
+      <rect x="84" y="190" width="8" height="12" rx="2" fill="#c9a33a" stroke="#8a6a3a"/><rect x="148" y="190" width="8" height="12" rx="2" fill="#c9a33a" stroke="#8a6a3a"/>
+      <text x="120" y="200" text-anchor="middle" style="font-size:9px;font-weight:800;fill:#fff">MoCA</text>
+      <circle cx="120" cy="214" r="4" fill="#c98a3a" stroke="#8a5a2a"/>
+      <text x="120" y="152" text-anchor="middle" class="lb" style="font-size:11px">MoCA</text><text x="120" y="166" text-anchor="middle" class="lb" style="font-size:11px">ground block</text>
+      <path d="M120 170 L120 182" stroke="var(--mut)" stroke-width="1.5"/>
+      <!-- outlet into the home (light gray) -->
+      <path d="M156 196 L158 196 L158 236 L158 262 L196 262 L196 290" fill="none" stroke="#8f979f" stroke-width="6" stroke-linejoin="round"/>
+      <path d="M156 196 L158 196 L158 236 L158 262 L196 262 L196 290" fill="none" stroke="#eef0f2" stroke-width="3.5" stroke-linejoin="round"/>
+      <circle cx="196" cy="292" r="5" fill="#5f6873"/>
+      <text x="206" y="279" text-anchor="start" class="lb">Outlet</text><text x="206" y="296" text-anchor="start" class="lb" style="font-weight:600">(hacia la casa)</text>
+      <!-- bonding wire from the ground lug to the bond block -->
+      <path d="M120 218 L120 236 C120 272 196 276 218 222 L232 213" fill="none" stroke="#2fae5a" stroke-width="3" stroke-dasharray="7 4"/>
+      <g transform="translate(128 252) rotate(-15)"><rect x="-7" y="-11" width="14" height="20" rx="3" fill="#2fae5a" stroke="#1d7a3d"/><circle cx="0" cy="-6" r="2" fill="var(--panel2)"/></g><g transform="translate(198 258) rotate(-35)"><rect x="-7" y="-11" width="14" height="20" rx="3" fill="#2fae5a" stroke="#1d7a3d"/><circle cx="0" cy="-6" r="2" fill="var(--panel2)"/></g>
                   <text class="bdx" x="704" y="334" text-anchor="end" style="fill:#2fae5a;font-weight:700">🏷 Etiqueta verde en las dos puntas del cable</text>
-      <text class="bdx" x="171" y="278" text-anchor="middle" style="fill:#2fae5a;font-weight:700">cable de bonding</text>
+      <text class="bdx" x="96" y="284" text-anchor="middle" style="fill:#2fae5a;font-weight:700">cable de bonding</text>
       <!-- water pipe -->
       <rect x="560" y="130" width="14" height="170" fill="#c8823a" stroke="#8a5a2a"/>
       <rect x="574" y="186" width="40" height="12" fill="#c8823a" stroke="#8a5a2a"/>
@@ -1573,6 +1591,7 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
       <li data-i="5"><span class="n">5</span><div><b class="h">Tubo de agua de metal</b><p>La línea de agua de la casa, cerca de donde entra a la casa. <span class="k">Solo tubo de metal, nunca PVC.</span></p></div><button class="bd-ph" aria-label="Ver una foto real"><img src="training-img/bond-5.jpg?v=82ffc7e8" alt="Ejemplo real: tubo de agua de metal" loading="lazy"></button></li>
       <li data-i="6"><span class="n">6</span><div><b class="h">Clip de la caja del medidor</b><p>El clip chiquito con el tornillo verde arriba de la caja del medidor. La última opción, cuando no hay nada de lo de arriba.</p></div><button class="bd-ph" aria-label="Ver una foto real"><img src="training-img/bond-6.jpg?v=ff31ef6f" alt="Ejemplo real: clip de la caja del medidor" loading="lazy"></button></li>
     </ol>
+    <p class="bd-hint" style="margin:10px 0 0;font-size:14px;color:var(--mut)">🔊 Toca un punto de bonding, en la lista o en el dibujo, para escuchar qué es y por qué está en ese lugar de la lista.</p>
   </div>
 
   <div class="card">
@@ -1751,8 +1770,13 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
   (function(){
     var sc=document.getElementById('bd-scene'), li=[].slice.call(document.querySelectorAll('#bd-list li')), pins=[].slice.call(sc.querySelectorAll('.pin'));
     function pick(i){ pins.forEach(function(p){ p.classList.toggle('on',p.getAttribute('data-i')===i); }); li.forEach(function(l){ l.classList.toggle('on',l.getAttribute('data-i')===i); }); }
-    pins.forEach(function(p){ p.addEventListener('click',function(){ var i=p.getAttribute('data-i'); pick(i); var l=li[+i-1]; if(l&&l.scrollIntoView) l.scrollIntoView({block:'nearest',behavior:'smooth'}); }); });
-    li.forEach(function(l){ l.addEventListener('click',function(){ pick(l.getAttribute('data-i')); }); });
+    var CL=new Audio(); CL.preload='none'; var hooked=false;
+    function clipLang(){ var b=document.querySelector('#m-bond .vlb.on'); return b?b.getAttribute('data-l'):(document.documentElement.lang==='es'?'es':'en'); }
+    function say(i){ var main=window.__voAudio; if(main){ if(!main.paused) main.pause(); if(!hooked){ hooked=true; main.addEventListener('play',function(){ CL.pause(); }); } }
+      CL.pause(); CL.src=(clipLang()==='es'?'voice/es/':'voice/')+'bond-'+i+'.mp4?v=20261214a'; CL.play().catch(function(){}); }
+    window.addEventListener('hashchange',function(){ CL.pause(); });
+    pins.forEach(function(p){ p.addEventListener('click',function(){ var i=p.getAttribute('data-i'); pick(i); say(i); var l=li[+i-1]; if(l&&l.scrollIntoView) l.scrollIntoView({block:'nearest',behavior:'smooth'}); }); });
+    li.forEach(function(l){ l.addEventListener('click',function(){ var i=l.getAttribute('data-i'); pick(i); say(i); }); });
     var z=document.getElementById('bd-zoom');
     li.forEach(function(l){ var b=l.querySelector('.bd-ph'); if(!b) return; b.addEventListener('click',function(e){ e.stopPropagation(); var im=b.querySelector('img'); pick(l.getAttribute('data-i'));
       z.querySelector('img').src=im.src; z.querySelector('img').alt=im.alt; z.querySelector('figcaption').textContent=l.querySelector('.n').textContent+' · '+l.querySelector('b.h').textContent; z.classList.add('on'); }); });
