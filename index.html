@@ -236,7 +236,7 @@ html.scdk .msw3 .kn::after{opacity:1}
   /* team switch: Dillon on the left, Jim on the right */
   var nav=document.querySelector('.team-toggle'), a=nav&&nav.querySelector('a');
   if(a&&!nav.classList.contains('tmsw')){ var onJim=/Jim/.test(a.querySelector('b')?a.querySelector('b').textContent:'');
-    var AV={d:'avatars/7294.jpg?v=207f26df',j:'avatars/jim.jpg?v=1859720c'};
+    var AV={d:'avatars/dillon-switch.jpg?v=60002833',j:'avatars/jim.jpg?v=1859720c'};
     function avStyle(k){ return AV[k]?' style="background-image:url(\''+AV[k]+'\')"':''; }
     function avCls(k){ return AV[k]?'':' av-init'; } function avTxt(k){ return AV[k]?'':(k==='j'?'J':'D'); }
     nav.classList.add('tmsw'); nav.classList.toggle('r',onJim);
