@@ -718,6 +718,10 @@ html[lang="es"] .sc-l-es, html[lang="ht"] .sc-l-ht { display: inline; }
   .sc-pills button:hover { color: var(--color-fg); }
   .sc-pills button[aria-pressed="true"] { background: var(--color-fg); color: var(--color-bg); }
   .sc-pills button:focus-visible { outline: 2px solid var(--cds-chart-axis); outline-offset: 2px; }
+  /* Dec 15: Weekly / Daily toggle and team-or-tech picker on the Weekly tab */
+  .sc-wk-bar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin: 4px 0 10px; }
+  .sc-wk-bar .sc-pills button { white-space: nowrap; }
+  .sc-wk-note { margin: -4px 0 10px; }
   .sc-mk-sum { display: grid; gap: var(--cds-gap-sm); grid-template-columns: repeat(4, minmax(0, 1fr)); }
   @media (max-width: 40rem) { .sc-mk-sum { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   .sc-mk-sum .sc-tile .v { font-size: calc(var(--cds-font-size-title) * .8); }
@@ -1269,6 +1273,17 @@ html[lang="es"] .sc-l-es, html[lang="ht"] .sc-l-ht { display: inline; }
       <h2 class="sc-h2">Week by week</h2>
       <p class="sc-note">Monday-to-Sunday weeks, so a slide shows up before the fiscal month closes. The last week is partial.</p>
     </div>
+    <div class="sc-wk-bar">
+      <div class="sc-pills small" role="group" aria-label="FTR and tNPS view">
+        <button type="button" data-wkview="week" aria-pressed="true">Weekly</button>
+        <button type="button" data-wkview="day" aria-pressed="false">Daily</button>
+      </div>
+      <select class="dash-select" id="sc-wkwho" aria-label="Team or tech" data-draw="wkwho" data-source="weekly daily"></select>
+    </div>
+    <div class="sc-wk-note" id="sc-wknote" hidden>
+      <p class="sc-note">Daily shows the week so far: Monday alone, then Monday to Tuesday, and so on, so Sunday is the whole week. A day with no jobs or surveys keeps the week-so-far number; a gap means none yet that week.</p>
+      <p class="sc-note" data-draw="wknote" data-source="daily_wtd">—</p>
+    </div>
     <div class="sc-grid">
       <article class="sc-card"><h3 class="small">Team FTR by week</h3><div class="sc-chart sm" data-draw="wtrend" data-kpi="ftr" data-source="weekly_team"></div></article>
       <article class="sc-card"><h3 class="small">Team tNPS by week</h3><div class="sc-chart sm" data-draw="wtrend" data-kpi="tnps" data-source="weekly_team"></div></article>
@@ -1513,7 +1528,7 @@ html[lang="es"] .sc-l-es, html[lang="ht"] .sc-l-ht { display: inline; }
       return r;
     };
     // Rewrite each row in place (once) whenever data arrives, so the page's own calculations see the same numbers.
-    const SETS = ['metrics', 'weekly', 'last30', 'market', 'prev_pull'], done = new WeakSet();
+    const SETS = ['metrics', 'weekly', 'daily', 'last30', 'market', 'prev_pull'], done = new WeakSet();
     const apply = () => {
       for (const id of SETS) {
         let d; try { d = window.dash.data(id); } catch (e) { continue; }
@@ -1824,12 +1839,68 @@ html[lang="es"] .sc-l-es, html[lang="ht"] .sc-l-ht { display: inline; }
       }));
     }
   });
+
+  /* Dec 15 (Dillon): the Daily view of FTR and tNPS on the Weekly tab. Each day is the week so far (Monday-Sunday weeks):
+     Monday alone, then Monday-Tuesday, ... Sunday = the whole week, so a finished week's FTR ends on its Weekly number.
+     Current week + last week, ending on BP-Ontrac's latest day. FTR: BP-Ontrac's single-day rows (the `daily` dataset,
+     pull script 0.1.4+). tNPS: the Medallia surveys (Feedback) counted by survey date for days in the fiscal month the
+     surveys cover (same source as the open month's tNPS); earlier days use BP-Ontrac's day rows. A day with nothing new
+     keeps the week-so-far number (carried forward); null = nothing yet that week. The day's `_team` (Totals) rows only
+     mark which days were pulled (an empty day has just that row); the team line adds up the techs, after the team rules. */
+  dash.calc('daily_wtd', {
+    inputs: ['daily', 'feedback'],
+    title: 'Week so far, by day',
+    description: 'FTR and tNPS for each day as the week so far, for the team and each tech.',
+    fn: (daily, feedback) => {
+      const n = (v) => +v || 0, rate = (a, b) => b > 0 ? Math.round(1000 * a / b) / 10 : null;
+      const out = { days: [], labels: [], tips: [], series: {}, end: '', fbFrom: '', fbUsed: false };
+      if (!daily || !daily.length) return out;
+      const iso = (d) => d.toISOString().slice(0, 10), D = (s) => new Date(s + 'T00:00:00Z');
+      const end = daily.reduce((a, r) => (r.period_start > a ? r.period_start : a), '');
+      const e = D(end), dow = (e.getUTCDay() + 6) % 7, st = new Date(e.getTime() - (dow + 7) * 864e5);
+      const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], WD = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+      for (let d = st, i = 0; d <= e; d = new Date(d.getTime() + 864e5), i++) {
+        out.days.push(iso(d)); out.labels.push(WD[i % 7] + ' ' + d.getUTCDate()); out.tips.push(WD[i % 7] + ' ' + MON[d.getUTCMonth()] + ' ' + d.getUTCDate());
+      }
+      const first = out.days[0], idx = new Map(out.days.map((d, i) => [d, i]));
+      // The surveys cover the fiscal month of the newest survey (22nd to 21st).
+      const fbLast = (feedback || []).reduce((a, r) => (r.date > a ? r.date : a), '');
+      let fbFrom = '9999-99-99';
+      if (fbLast) { const f = D(fbLast); fbFrom = f.getUTCDate() >= 22 ? iso(new Date(Date.UTC(f.getUTCFullYear(), f.getUTCMonth(), 22))) : iso(new Date(Date.UTC(f.getUTCFullYear(), f.getUTCMonth() - 1, 22))); }
+      out.end = end; out.fbFrom = fbFrom; out.fbUsed = fbFrom <= end;
+      const L = out.days.length, acc = {};
+      const get = (id) => acc[id] || (acc[id] = { ft: Array(L).fill(0), ff: Array(L).fill(0), p: Array(L).fill(0), dt: Array(L).fill(0), s: Array(L).fill(0) });
+      for (const r of daily) {
+        const i = idx.get(r.period_start); if (i == null || r.tech_id === '_team') continue;   // Totals rows only mark pulled days
+        for (const id of [r.tech_id, '_team']) {
+          const a = get(id); a.ft[i] += n(r.ftr_total_jobs); a.ff[i] += n(r.ftr_fail_jobs);
+          if (r.period_start < fbFrom) { a.p[i] += n(r.promoters); a.dt[i] += n(r.detractors); a.s[i] += n(r.tnps_surveys); }
+        }
+      }
+      for (const r of feedback || []) {
+        if (!(r.date >= fbFrom && r.date >= first && r.date <= end)) continue;
+        const i = idx.get(r.date), v = parseFloat(r.score); if (i == null || isNaN(v)) continue;
+        for (const id of [r.tech_id, '_team']) { const a = get(id); a.s[i]++; if (v >= 9) a.p[i]++; else if (v <= 6) a.dt[i]++; }
+      }
+      for (const [id, a] of Object.entries(acc)) {
+        const o = { ftr: [], tnps: [], ftr_jobs: [], surveys: [] };
+        let ft = 0, ff = 0, p = 0, dt = 0, s = 0;
+        for (let i = 0; i < L; i++) {
+          if (i % 7 === 0) { ft = ff = p = dt = s = 0; }   // a new Monday: the week starts over
+          ft += a.ft[i]; ff += a.ff[i]; p += a.p[i]; dt += a.dt[i]; s += a.s[i];
+          o.ftr.push(rate(ft - ff, ft)); o.tnps.push(rate(p - dt, s)); o.ftr_jobs.push(ft); o.surveys.push(s);
+        }
+        out.series[id] = o;
+      }
+      return out;
+    }
+  });
 </script>
 
 <script>
   /* Line chart over periods: series, optional dashed target, optional note markers. */
   window.SC.line = function (el, opts) {
-    const { labels, series, target, lowBetter, marks } = opts;
+    const { labels, series, target, lowBetter, marks, dividers, tips, tipRows } = opts;
     el.replaceChildren();
     el.classList.remove('dash-skeleton');
     const W = Math.max(220, el.clientWidth || 300), H = el.classList.contains('sm') ? 140 : 170;
@@ -1886,6 +1957,11 @@ html[lang="es"] .sc-l-es, html[lang="ht"] .sc-l-ht { display: inline; }
           .attr('fill', bad ? 'var(--cds-chart-status-critical)' : 'var(--color-fg)').attr('paint-order', 'stroke').attr('stroke', 'var(--color-panel)').attr('stroke-width', 3).attr('stroke-linejoin', 'round')
           .text(window.SC.pct(v));
       } }
+    /* Dec 15: a dotted line between weeks (Daily view) */
+    (dividers || []).forEach((l) => {
+      if (x(l) == null) return; const xd = x(l) - x.step() / 2;
+      g.append('line').attr('x1', xd).attr('x2', xd).attr('y1', top - 6).attr('y2', H - 22).attr('stroke', 'var(--cds-chart-axis)').attr('stroke-dasharray', '1 3').attr('opacity', 0.7);
+    });
     (marks || []).forEach((m) => {
       if (x(m.label) == null) return;
       g.append('path').attr('d', `M${x(m.label) - 5},2 L${x(m.label) + 5},2 L${x(m.label)},10 Z`).attr('fill', 'var(--color-warn)');
@@ -1899,13 +1975,14 @@ html[lang="es"] .sc-l-es, html[lang="ht"] .sc-l-ht { display: inline; }
         const i = labels.indexOf(d);
         rule.attr('x1', x(d)).attr('x2', x(d)).attr('opacity', 1);
         tip.replaceChildren();
-        const k = document.createElement('div'); k.className = 'k'; k.textContent = d; tip.appendChild(k);
+        const k = document.createElement('div'); k.className = 'k'; k.textContent = (tips && tips[i]) || d; tip.appendChild(k);
         series.forEach((s) => {
           const row = document.createElement('div');
           if (series.length > 1) { const sw = document.createElement('span'); sw.className = 'sw'; sw.style.background = s.color; row.appendChild(sw); }
           row.appendChild(document.createTextNode((series.length > 1 ? s.name + ' ' : '') + window.SC.pct(s.values[i])));
           tip.appendChild(row);
         });
+        if (tipRows && tipRows[i]) { const nt = document.createElement('div'); nt.className = 'nt'; nt.textContent = tipRows[i]; tip.appendChild(nt); }
         (marks || []).filter((m) => m.label === d).forEach((m) => { const nt = document.createElement('div'); nt.className = 'nt'; nt.textContent = '▼ ' + m.text; tip.appendChild(nt); });
         tip.hidden = false;
         const px = x(d) / W * el.clientWidth, tw = tip.offsetWidth;
@@ -2693,11 +2770,52 @@ html[lang="es"] .sc-l-es, html[lang="ht"] .sc-l-ht { display: inline; }
   });
 
   /* Weekly */
+  /* Dec 15 (Dillon): Weekly / Daily toggle for the FTR and tNPS charts (repeat rate stays weekly), and a team-or-tech
+     picker for all three: a picked tech is drawn over a muted team line, like the Techs tab's detail charts. */
+  SC.wkView = 'week'; SC.wkWho = '';
+  const WKT = {
+    week: { ftr: ['Team FTR by week', 'FTR by week'], tnps: ['Team tNPS by week', 'tNPS by week'], repeat: ['Team repeat rate by week', 'Repeat rate by week'] },
+    day: { ftr: ['Team FTR by day (week so far)', 'FTR by day (week so far)'], tnps: ['Team tNPS by day (week so far)', 'tNPS by day (week so far)'] }
+  };
+  const wkSync = () => {
+    for (const b of document.querySelectorAll('[data-wkview]')) b.setAttribute('aria-pressed', String(b.dataset.wkview === SC.wkView));
+    for (const n of document.querySelectorAll('#sc-wknote')) n.hidden = SC.wkView !== 'day';
+  };
+  for (const b of document.querySelectorAll('[data-wkview]')) b.addEventListener('click', () => { SC.wkView = b.dataset.wkview; wkSync(); dash.draw('wtrend'); dash.draw('wknote'); });
+  for (const sel of document.querySelectorAll('#sc-wkwho')) sel.addEventListener('change', () => { SC.wkWho = sel.value; dash.draw('wtrend'); });
+  dash.draw('wkwho', (sel) => {
+    const ids = new Set();
+    for (const id of ['weekly', 'daily']) { const d = dash.data(id); if (d.status === 'ok') d.data.forEach((r) => { if (r.tech_id && r.tech_id !== '_team') ids.add(r.tech_id); }); }
+    const keep = SC.wkWho; sel.replaceChildren();
+    const o0 = document.createElement('option'); o0.value = ''; o0.textContent = 'Team'; sel.appendChild(o0);
+    [...ids].sort().forEach((id) => { const o = document.createElement('option'); o.value = id; o.textContent = id + (SC.names && SC.names[id] ? ' · ' + SC.names[id] : ''); o.setAttribute('data-no-tr', ''); sel.appendChild(o); });
+    sel.value = ids.has(keep) ? keep : ''; SC.wkWho = sel.value; wkSync();
+  });
+  dash.draw('wknote', (el) => {
+    const d = dash.data('daily_wtd').data;
+    if (!d || !d.days.length) { el.textContent = 'No daily numbers yet. They come with the next BP-Ontrac pull.'; return; }
+    const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], f = (s) => MON[+s.slice(5, 7) - 1] + ' ' + (+s.slice(8, 10));
+    el.textContent = 'Through ' + f(d.end) + ' (BP-Ontrac). FTR: BP-Ontrac. tNPS: ' + (!d.fbUsed ? 'BP-Ontrac.' : d.fbFrom <= d.days[0] ? 'Medallia surveys by survey date.' : 'Medallia surveys by survey date from ' + f(d.fbFrom) + ', BP-Ontrac before.');
+  });
   dash.draw('wtrend', (el) => {
+    const k = el.dataset.kpi, who = SC.wkWho || '', day = SC.wkView === 'day' && k !== 'repeat';
+    const h = el.closest('.sc-card') && el.closest('.sc-card').querySelector('h3');
+    const title = WKT[day ? 'day' : 'week'][k][who ? 1 : 0]; if (h && h.textContent !== title) h.textContent = title;
+    const mine = (name, values) => who ? [{ name: 'Team', values: values.team, color: 'var(--cds-chart-muted)', width: 1.5, dot: 2 }, { name: 'Tech ' + who, values: values.tech, color: dash.colors[0] }] : [{ name: 'Team', values: values.team, color: dash.colors[0] }];
+    if (day) {
+      const d = dash.data('daily_wtd').data;
+      if (!d || !d.days.length) { el.replaceChildren(); el.classList.remove('dash-skeleton'); const p = document.createElement('p'); p.className = 'sc-note'; p.textContent = 'No daily numbers yet. They come with the next BP-Ontrac pull.'; el.appendChild(p); return; }
+      const T = d.series._team || { ftr: [], tnps: [], ftr_jobs: [], surveys: [] }, M = d.series[who] || { ftr: d.days.map(() => null), tnps: d.days.map(() => null), ftr_jobs: d.days.map(() => 0), surveys: d.days.map(() => 0) };
+      const src = who ? M : T, cnt = k === 'ftr' ? src.ftr_jobs : src.surveys;
+      const tipRows = cnt.map((c) => (k === 'ftr' ? c + (c === 1 ? ' job' : ' jobs') : c + (c === 1 ? ' survey' : ' surveys')) + ' so far this week');
+      SC.line(el, { labels: d.labels, tips: d.tips, tipRows, dividers: [d.labels[7]], target: SC.T[k], lowBetter: SC.LOW[k], series: mine(k, { team: T[k], tech: M[k] }) });
+      return;
+    }
     const d = dash.data('weekly_team');
     if (d.status !== 'ok') { SC.reset(el, d.status); return; }
-    const k = el.dataset.kpi;
-    SC.line(el, { labels: d.data.map((r) => r.period_label), series: [{ name: 'Team', values: d.data.map((r) => r[k]), color: dash.colors[0] }], target: SC.T[k], lowBetter: SC.LOW[k] });
+    const wt = who ? dash.data('weekly_tech').data.filter((r) => r.tech_id === who) : [];
+    const tech = d.data.map((p) => { const x = wt.find((r) => r.period_start === p.period_start); return x ? x[k] : null; });
+    SC.line(el, { labels: d.data.map((r) => r.period_label), target: SC.T[k], lowBetter: SC.LOW[k], series: mine(k, { team: d.data.map((r) => r[k]), tech }) });
   });
   for (const sel of document.querySelectorAll('#sc-heatmetric')) sel.addEventListener('change', () => { SC.heat = sel.value; dash.draw('heat'); });
   dash.draw('heat', (el) => {
@@ -3989,6 +4107,13 @@ html[lang="es"] .sc-l-es, html[lang="ht"] .sc-l-ht { display: inline; }
     'Selected tech': 'Técnico seleccionado', 'Team': 'Equipo', 'Coaching note': 'Nota de coaching', 'Coaching notes': 'Notas de coaching',
     'No coaching notes for this tech yet. Ask Claude to log one, for example: “Log a coaching note for 7189: reviewed drop bonding on 11/6.”': 'Todavía no hay notas de coaching para este técnico.',
     'Week by week': 'Semana por semana',
+    /* Dec 15: Daily view */
+    'Weekly': 'Semanal', 'Daily': 'Diario', 'FTR and tNPS view': 'Vista de FTR y tNPS', 'Team or tech': 'Equipo o técnico',
+    'FTR by week': 'FTR por semana', 'tNPS by week': 'tNPS por semana', 'Repeat rate by week': 'Tasa de repetición por semana',
+    'Team FTR by day (week so far)': 'FTR del equipo por día (semana hasta la fecha)', 'Team tNPS by day (week so far)': 'tNPS del equipo por día (semana hasta la fecha)',
+    'FTR by day (week so far)': 'FTR por día (semana hasta la fecha)', 'tNPS by day (week so far)': 'tNPS por día (semana hasta la fecha)',
+    'Daily shows the week so far: Monday alone, then Monday to Tuesday, and so on, so Sunday is the whole week. A day with no jobs or surveys keeps the week-so-far number; a gap means none yet that week.': 'Diario muestra la semana hasta la fecha: el lunes solo, luego de lunes a martes, y así, de modo que el domingo es la semana completa. Un día sin trabajos ni encuestas mantiene el número de la semana hasta ese día; un hueco significa que todavía no hay ninguno esa semana.',
+    'No daily numbers yet. They come with the next BP-Ontrac pull.': 'Todavía no hay números diarios. Llegan con la próxima descarga de BP-Ontrac.',
     'Monday-to-Sunday weeks, so a slide shows up before the fiscal month closes. The last week is partial.': 'Semanas de lunes a domingo, para ver una baja antes de que cierre el mes fiscal. La última semana es parcial.',
     'Team FTR by week': 'FTR del equipo por semana', 'Team tNPS by week': 'tNPS del equipo por semana', 'Team repeat rate by week': 'Tasa de repetición del equipo por semana',
     'Each tech by week': 'Cada técnico por semana',
@@ -4441,6 +4566,11 @@ html[lang="es"] .sc-l-es, html[lang="ht"] .sc-l-ht { display: inline; }
     [/^(\d+) accounts? came back more than once:$/, (m) => `${m[1]} ${m[1] === '1' ? 'cuenta volvió' : 'cuentas volvieron'} más de una vez:`],
     [/^This account came back (\d+) times$/, (m) => `Esta cuenta volvió ${m[1]} veces`],
     [/^Visit (\d+)$/, (m) => `Visita ${m[1]}`],
+    /* Dec 15: Daily view */
+    [/^(Mon|Tue|Wed|Thu|Fri|Sat|Sun) (\d{1,2})$/, (m) => `${{ Mon: 'Lun', Tue: 'Mar', Wed: 'Mié', Thu: 'Jue', Fri: 'Vie', Sat: 'Sáb', Sun: 'Dom' }[m[1]]} ${m[2]}`],
+    [/^(Mon|Tue|Wed|Thu|Fri|Sat|Sun) ([A-Z][a-z]{2}) (\d{1,2})$/, (m) => `${{ Mon: 'Lun', Tue: 'Mar', Wed: 'Mié', Thu: 'Jue', Fri: 'Vie', Sat: 'Sáb', Sun: 'Dom' }[m[1]]} ${m[3]} ${mo(m[2])}`],
+    [/^(\d+) (jobs?|surveys?) so far this week$/, (m) => `${m[1]} ${{ job: 'trabajo', jobs: 'trabajos', survey: 'encuesta', surveys: 'encuestas' }[m[2]]} en lo que va de la semana`],
+    [/^Through ([A-Z][a-z]{2}) (\d{1,2}) \(BP-Ontrac\)\. FTR: BP-Ontrac\. tNPS: (.+)$/, (m) => `Hasta el ${m[2]} ${mo(m[1])} (BP-Ontrac). FTR: BP-Ontrac. tNPS: ${m[3] === 'BP-Ontrac.' ? 'BP-Ontrac.' : m[3] === 'Medallia surveys by survey date.' ? 'encuestas de Medallia por fecha de encuesta.' : m[3].replace(/^Medallia surveys by survey date from ([A-Z][a-z]{2}) (\d{1,2}), BP-Ontrac before\.$/, (x, a, b) => `encuestas de Medallia por fecha de encuesta desde el ${b} ${mo(a)}, BP-Ontrac antes.`)}`],
     [/^Filled to ([\d.]+%); the dashed line is the ([\d.]+%) target$/, (m) => `Lleno hasta ${m[1]}; la línea punteada es la meta de ${m[2]}`],
     [/^([A-Z][a-z]{2}) (\d{1,2}) · (\d+) days? after visit (\d+)$/, (m) => `${m[2]} ${mo(m[1])} · ${m[3]} ${m[3] === '1' ? 'día' : 'días'} después de la visita ${m[4]}`],
     [/^([A-Z][a-z]{2}) (\d{1,2}) · (\d+) days? later$/, (m) => `${m[2]} ${mo(m[1])} · ${m[3]} ${m[3] === '1' ? 'día' : 'días'} después`],
