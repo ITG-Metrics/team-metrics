@@ -72,7 +72,7 @@ body { margin: 0; background: var(--color-bg); color: var(--color-fg); font-fami
 [hidden] { display: none !important; }
 </style>
 <script src="https://itg-metrics.github.io/team-metrics/vendor/d3.min.js"></script>
-<script src="https://itg-metrics.github.io/team-metrics/data/market-leaders.js?v=1797359371"></script><script src="https://itg-metrics.github.io/team-metrics/data/jim.js?v=1797359371"></script><script>
+<script src="https://itg-metrics.github.io/team-metrics/data/market-leaders.js?v=1797301655"></script><script src="https://itg-metrics.github.io/team-metrics/data/jim.js?v=1797301655"></script><script>
 (function () {
   const RAW = Object.assign({}, window.SC_RAW, { market: window.SC_MARKET || [] });
   const calcs = {}, draws = {}, onDatas = [], cache = {};
@@ -197,16 +197,16 @@ body { margin: 0; background: var(--color-bg); color: var(--color-fg); font-fami
   .sc-tablebox { overflow: auto; max-height: 36rem; }
 .sc-l-es, .sc-l-ht, html[lang="es"] .sc-l-en, html[lang="ht"] .sc-l-en { display: none; }
 html[lang="es"] .sc-l-es, html[lang="ht"] .sc-l-ht { display: inline; }
-/* #1 finisher for a fiscal month in view: soft gold glow around the whole row */
-#sc-techtable tbody tr.lead { position: relative; }
-#sc-techtable tbody tr.lead td { background: color-mix(in srgb, var(--gold, #e8b931) 9%, transparent); }
-#sc-techtable tbody tr.lead.click:hover td, #sc-techtable tbody tr.lead.is-picked td { background: color-mix(in srgb, var(--gold, #e8b931) 15%, transparent); }
-#sc-techtable tbody tr.lead::after { content: ''; position: absolute; inset: 2px 2px 3px; border-radius: 10px; pointer-events: none;
+/* Team total row (Dillon, Dec 15; was the #1 finisher): soft gold glow around the whole row */
+#sc-techtable tbody tr.total { position: relative; }
+#sc-techtable tbody tr.total.total td { background: color-mix(in srgb, var(--gold, #e8b931) 9%, transparent); }
+#sc-techtable tbody tr.total.click:hover td, #sc-techtable tbody tr.total.is-picked td { background: color-mix(in srgb, var(--gold, #e8b931) 15%, transparent); }
+#sc-techtable tbody tr.total::after { content: ''; position: absolute; inset: 2px 2px 3px; border-radius: 10px; pointer-events: none;
   border: 1px solid color-mix(in srgb, var(--gold, #e8b931) 55%, transparent);
   box-shadow: 0 0 10px color-mix(in srgb, var(--gold, #e8b931) 30%, transparent), inset 0 0 12px color-mix(in srgb, var(--gold, #e8b931) 16%, transparent);
   animation: sc-lead-glow 3.2s ease-in-out infinite; }
 @keyframes sc-lead-glow { 50% { box-shadow: 0 0 16px color-mix(in srgb, var(--gold, #e8b931) 42%, transparent), inset 0 0 16px color-mix(in srgb, var(--gold, #e8b931) 22%, transparent); } }
-@media (prefers-reduced-motion: reduce) { #sc-techtable tbody tr.lead::after { animation: none; } }
+@media (prefers-reduced-motion: reduce) { #sc-techtable tbody tr.total::after { animation: none; } }
   .sc-table { width: 100%; border-collapse: collapse; font-size: var(--cds-font-size-body); font-variant-numeric: tabular-nums; }
   .sc-table th { position: sticky; top: 0; background: var(--color-panel); text-align: right; font-weight: var(--cds-font-weight-medium); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); border-bottom: 1px solid var(--color-border-line); padding: 0; white-space: nowrap; z-index: 1; vertical-align: bottom; }
   .sc-table th:first-child, .sc-table td:first-child, .sc-table th.l, .sc-table td.l { text-align: left; }
