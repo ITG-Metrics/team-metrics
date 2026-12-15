@@ -1556,6 +1556,7 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
       <!-- ground wire down to rod -->
       <path d="M340 230 L340 268 L330 268 L330 312" fill="none" stroke="#c98a3a" stroke-width="3"/>
       <rect x="326" y="298" width="8" height="52" fill="#8a6a3a"/>
+      <rect id="bd-sbolt" x="324" y="281" width="12" height="10" rx="2" fill="#c9a33a" stroke="#8a6a3a" style="opacity:0"/>
       <rect x="322" y="304" width="16" height="10" rx="3" fill="#c9a33a" stroke="#8a6a3a"/>
       <!-- bond block -->
       <rect x="230" y="200" width="46" height="26" rx="4" fill="#e9eef2" stroke="#6b7480" stroke-width="2"/>
@@ -1580,15 +1581,18 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
       <text x="120" y="152" text-anchor="middle" class="lb" style="font-size:11px">MoCA</text><text x="120" y="166" text-anchor="middle" class="lb" style="font-size:11px">ground block</text>
       <path d="M120 170 L120 182" stroke="var(--mut)" stroke-width="1.5"/>
       <!-- outlet into the home (light gray) -->
-      <path d="M156 196 L158 196 L158 236 L158 262 L196 262 L196 290" fill="none" stroke="#8f979f" stroke-width="6" stroke-linejoin="round"/>
-      <path d="M156 196 L158 196 L158 236 L158 262 L196 262 L196 290" fill="none" stroke="#eef0f2" stroke-width="3.5" stroke-linejoin="round"/>
-      <circle cx="196" cy="292" r="5" fill="#5f6873"/>
-      <text x="206" y="279" text-anchor="start" class="lb">Outlet</text><text x="206" y="296" text-anchor="start" class="lb" style="font-weight:600">(hacia la casa)</text>
-      <!-- bonding wire from the ground lug to the bond block -->
-      <path d="M120 218 L120 236 C120 272 196 276 218 222 L232 213" fill="none" stroke="#2fae5a" stroke-width="3" stroke-dasharray="7 4"/>
-      <g transform="translate(128 252) rotate(-15)"><rect x="-7" y="-11" width="14" height="20" rx="3" fill="#2fae5a" stroke="#1d7a3d"/><circle cx="0" cy="-6" r="2" fill="var(--panel2)"/></g><g transform="translate(198 258) rotate(-35)"><rect x="-7" y="-11" width="14" height="20" rx="3" fill="#2fae5a" stroke="#1d7a3d"/><circle cx="0" cy="-6" r="2" fill="var(--panel2)"/></g>
+      <path d="M156 196 L158 196 L158 236 L158 290" fill="none" stroke="#8f979f" stroke-width="6" stroke-linejoin="round"/>
+      <path d="M156 196 L158 196 L158 236 L158 290" fill="none" stroke="#eef0f2" stroke-width="3.5" stroke-linejoin="round"/>
+      <circle cx="158" cy="292" r="5" fill="#5f6873"/>
+      <text x="168" y="279" text-anchor="start" class="lb">Outlet</text><text x="168" y="296" text-anchor="start" class="lb" style="font-weight:600">(hacia la casa)</text>
+      <!-- bonding wire: redrawn to the selected bond point (script below) -->
+      <defs><mask id="bd-wm" maskUnits="userSpaceOnUse" x="0" y="0" width="720" height="360"><path id="bd-wmp" fill="none" stroke="#fff" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/></mask></defs>
+      <path id="bd-wire" d="M120 218 L120 256 L214 256 L214 213 L236 213" fill="none" stroke="#2fae5a" stroke-width="3" stroke-dasharray="7 4" stroke-linejoin="round" mask="url(#bd-wm)"/>
+      <circle id="bd-wend" cx="236" cy="213" r="4.5" fill="#1d7a3d" stroke="#fff" stroke-width="1.5"/>
+      <g id="bd-tagA" class="bd-tag" transform="translate(120 256)"><rect x="-7" y="-11" width="14" height="20" rx="3" fill="#2fae5a" stroke="#1d7a3d"/><circle cx="0" cy="-6" r="2" fill="var(--panel2)"/></g>
+      <g id="bd-tagB" class="bd-tag" transform="translate(214 238)"><rect x="-7" y="-11" width="14" height="20" rx="3" fill="#2fae5a" stroke="#1d7a3d"/><circle cx="0" cy="-6" r="2" fill="var(--panel2)"/></g>
                   <text class="bdx" x="704" y="334" text-anchor="end" style="fill:#2fae5a;font-weight:700">🏷 Etiqueta verde en las dos puntas del cable</text>
-      <text class="bdx" x="96" y="284" text-anchor="middle" style="fill:#2fae5a;font-weight:700">cable de bonding</text>
+      <text class="bdx" x="76" y="292" text-anchor="middle" style="fill:#2fae5a;font-weight:700">cable de bonding</text>
       <!-- water pipe -->
       <rect x="560" y="130" width="14" height="170" fill="#c8823a" stroke="#8a5a2a"/>
       <rect x="574" y="186" width="40" height="12" fill="#c8823a" stroke="#8a5a2a"/>
@@ -1795,7 +1799,27 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
   <script>
   (function(){
     var sc=document.getElementById('bd-scene'), li=[].slice.call(document.querySelectorAll('#bd-list li')), pins=[].slice.call(sc.querySelectorAll('.pin'));
-    function pick(i){ pins.forEach(function(p){ p.classList.toggle('on',p.getAttribute('data-i')===i); }); li.forEach(function(l){ l.classList.toggle('on',l.getAttribute('data-i')===i); }); }
+    var W={ '1':[[120,218],[120,256],[214,256],[214,213],[236,213]],
+            '2':[[120,218],[120,256],[300,256],[300,309],[322,309]],
+            '3':[[120,218],[120,256],[300,256],[300,286],[324,286]],
+            '4':[[120,218],[120,256],[214,256],[214,70],[331,70]],
+            '5':[[120,218],[120,256],[530,256],[530,219],[555,219]],
+            '6':[[120,218],[120,256],[214,256],[214,76],[366,76],[366,104]] };
+    var wire=document.getElementById('bd-wire'), wm=document.getElementById('bd-wmp'), wend=document.getElementById('bd-wend'), tA=document.getElementById('bd-tagA'), tB=document.getElementById('bd-tagB'), sb=document.getElementById('bd-sbolt'), cur='';
+    function at(pts,dist){ var segs=[],tot=0,k; for(k=1;k<pts.length;k++){ var dx=pts[k][0]-pts[k-1][0],dy=pts[k][1]-pts[k-1][1],L=Math.sqrt(dx*dx+dy*dy); segs.push([pts[k-1],dx,dy,L]); tot+=L; }
+      if(dist<0) dist=tot+dist; var acc=0; for(k=0;k<segs.length;k++){ var g=segs[k]; if(acc+g[3]>=dist||k===segs.length-1){ var f=g[3]?(dist-acc)/g[3]:0; return {x:g[0][0]+g[1]*f,y:g[0][1]+g[2]*f,a:Math.atan2(g[2],g[1])*180/Math.PI,tot:tot}; } acc+=g[3]; } }
+    function setWire(i){ var pts=W[i]; if(!pts||!wire||i===cur) return; cur=i; var d='M'+pts.map(function(q){return q[0]+' '+q[1];}).join(' L');
+      wire.setAttribute('d',d); wm.setAttribute('d',d); var e=pts[pts.length-1]; wend.setAttribute('cx',e[0]); wend.setAttribute('cy',e[1]);
+      var a=at(pts,30), b=at(pts,-22), tot=a.tot;
+      tA.setAttribute('transform','translate('+a.x+' '+a.y+') rotate('+(a.a-90)+')'); tB.setAttribute('transform','translate('+b.x+' '+b.y+') rotate('+(b.a-90)+')');
+      if(sb) sb.style.opacity=(i==='3'?1:0);
+      var still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+      [tB,wend].forEach(function(x){ x.style.transition='none'; x.style.opacity=still?1:0; });
+      wm.style.transition='none'; wm.setAttribute('stroke-dasharray',tot+' '+tot); wm.style.strokeDashoffset=still?0:tot; wm.getBoundingClientRect();
+      if(!still){ var ms=Math.min(900,300+tot*0.9); wm.style.transition='stroke-dashoffset '+ms+'ms ease-out'; wm.style.strokeDashoffset=0;
+        setTimeout(function(){ [tB,wend].forEach(function(x){ x.style.transition='opacity .2s'; x.style.opacity=1; }); }, ms-80); } }
+    function pick(i){ pins.forEach(function(p){ p.classList.toggle('on',p.getAttribute('data-i')===i); }); li.forEach(function(l){ l.classList.toggle('on',l.getAttribute('data-i')===i); }); setWire(i); }
+    (function(){ var on=li.filter(function(l){return l.classList.contains('on');})[0]; setWire(on?on.getAttribute('data-i'):'1'); })();
     var CL=new Audio(); CL.preload='none'; var hooked=false;
     function clipLang(){ var b=document.querySelector('#m-bond .vlb.on'); return b?b.getAttribute('data-l'):(document.documentElement.lang==='es'?'es':'en'); }
     function say(i){ var main=window.__voAudio; if(main){ if(!main.paused) main.pause(); if(!hooked){ hooked=true; main.addEventListener('play',function(){ CL.pause(); }); } }
