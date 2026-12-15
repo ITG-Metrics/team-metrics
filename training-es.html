@@ -1506,7 +1506,16 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
     .bd-best{color:#2fae5a} .bd-last{color:#d9822b} .bd-down{font-weight:800;color:var(--hue)!important;margin:0!important}
     @media(max-width:1000px){.bd-row{flex-direction:column;align-items:stretch} .bd-side{flex:none;display:grid;grid-template-columns:auto 1fr;gap:4px 12px;text-align:left;align-items:center;padding:12px 14px}
       .bd-side .bd-ic{grid-row:span 2;margin:0} .bd-side b.h{margin:0} .bd-side p{margin:0} .bd-rank,.bd-down{display:none}}
+    .bd-row{position:sticky;top:var(--bd-top,12px);z-index:6;background:var(--panel);padding:6px 0 8px;margin-left:-4px;margin-right:-4px;padding-left:4px;padding-right:4px;box-shadow:0 10px 12px -12px rgb(0 0 0/.35)}
+    .bd-hint2{display:none;margin:10px 0 0;font-size:14px;color:var(--mut)}
+    @media(max-width:1000px){.bd-row #bd-scene{flex:none}}
+    @media(max-width:700px){.bd-row .bd-side{display:none} .bd-hint2{display:block}}
     .bd-list{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:8px}
+    @media(min-width:1200px){.bd-wrap{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(330px,1fr);gap:18px;align-items:start}
+      .bd-wrap .bd-row{flex-direction:column;align-items:stretch;gap:12px;box-shadow:none;padding-bottom:0} .bd-wrap .bd-row #bd-scene{flex:none;max-width:none}
+      .bd-wrap .bd-side{max-width:none;flex:none;display:grid;grid-template-columns:auto 1fr;gap:4px 12px;text-align:left;align-items:center;padding:12px 14px}
+      .bd-wrap .bd-side .bd-ic{grid-row:span 2;margin:0} .bd-wrap .bd-side b.h{margin:0} .bd-wrap .bd-side p{margin:0} .bd-wrap .bd-rank{grid-column:1/-1;margin:6px 0 0} .bd-wrap .bd-down{display:none}
+      .bd-wrap .bd-list{margin-top:0} .bd-wrap .bd-list li{grid-template-columns:32px 1fr 92px} .bd-wrap .bd-ph{width:92px;height:68px}}
     .bd-list li{display:grid;grid-template-columns:38px 1fr 120px;gap:10px;align-items:start;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--panel2);cursor:pointer;transition:border-color .15s,background .15s}
     .bd-list li .n{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:800;border:2px solid var(--hue);color:var(--ink)}
     .bd-list li.on{border-color:var(--hue);background:color-mix(in srgb,var(--hue) 12%,var(--panel2))} .bd-list li.on .n{background:var(--hue);color:#fff}
@@ -1539,6 +1548,7 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
   <div class="card">
     <h3>Dónde hacer el bonding, del mejor al último</h3>
     <p>Usa la <span class="k">primera opción de la lista a la que puedas llegar</span>. Solo baja en la lista cuando la de arriba no está o no puedes llegar a ella. Toca un número, o una foto para ver una real.</p>
+    <div class="bd-wrap">
     <div class="bd-row">
     <svg id="bd-scene" viewBox="0 0 720 360" role="img" aria-label="House wall with the house box and MoCA ground block, the drop and outlet cables, the power meter and the six places you can bond, numbered from best to last">
       <rect x="0" y="0" width="720" height="300" fill="var(--panel2)"/>
@@ -1609,11 +1619,12 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
       <aside class="bd-side">
         <div class="bd-ic">🔊</div>
         <b class="h">Toca para escuchar cada uno</b>
-        <p>Escoge cualquier punto de bonding en la lista de abajo, o toca un número en el dibujo. Suena un clip corto: qué es, en qué lugar está y por qué.</p>
+        <p>Escoge cualquier punto de bonding en la lista, o toca un número en el dibujo. Suena un clip corto: qué es, en qué lugar está y por qué.</p>
         <div class="bd-rank"><span class="bd-best">1 = el mejor</span><span class="bd-bar"></span><span class="bd-last">6 = el último</span></div>
         <p class="bd-down">Empieza por el número 1 ↓</p>
       </aside>
     </div>
+    <p class="bd-hint2">🔊 Escoge cualquier punto de bonding en la lista, o toca un número en el dibujo. Suena un clip corto: qué es, en qué lugar está y por qué.</p>
     <ol class="bd-list" id="bd-list">
       <li data-i="1"><span class="n">1</span><div><b class="h">Bond block</b><p>El bloque de terminales de bonding en el medidor de luz, hecho para esto. Pon el cable en una terminal y apriétala.</p></div><button class="bd-ph" aria-label="Ver una foto real"><img src="training-img/bond-1.jpg?v=d13b8832" alt="Ejemplo real: Bond block" loading="lazy"></button></li>
       <li data-i="2"><span class="n">2</span><div><b class="h">Varilla de tierra de FPL</b><p>La varilla que FPL clavó en la tierra junto al medidor. Agárrate a la varilla con una abrazadera de tierra aprobada, por encima de la tierra donde se pueda ver.</p></div><button class="bd-ph" aria-label="Ver una foto real"><img src="training-img/bond-2.jpg?v=e9b15491" alt="Ejemplo real: varilla de tierra de FPL" loading="lazy"></button></li>
@@ -1622,6 +1633,7 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
       <li data-i="5"><span class="n">5</span><div><b class="h">Tubo de agua de metal</b><p>La línea de agua de la casa, cerca de donde entra a la casa. <span class="k">Solo tubo de metal, nunca PVC.</span></p></div><button class="bd-ph" aria-label="Ver una foto real"><img src="training-img/bond-5.jpg?v=82ffc7e8" alt="Ejemplo real: tubo de agua de metal" loading="lazy"></button></li>
       <li data-i="6"><span class="n">6</span><div><b class="h">Clip de la caja del medidor</b><p>El clip chiquito con el tornillo verde arriba de la caja del medidor. La última opción, cuando no hay nada de lo de arriba.</p></div><button class="bd-ph" aria-label="Ver una foto real"><img src="training-img/bond-6.jpg?v=ff31ef6f" alt="Ejemplo real: clip de la caja del medidor" loading="lazy"></button></li>
     </ol>
+    </div>
   </div>
 
   <div class="card">
@@ -1818,6 +1830,10 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
       wm.style.transition='none'; wm.setAttribute('stroke-dasharray',tot+' '+tot); wm.style.strokeDashoffset=still?0:tot; wm.getBoundingClientRect();
       if(!still){ var ms=Math.min(900,300+tot*0.9); wm.style.transition='stroke-dashoffset '+ms+'ms ease-out'; wm.style.strokeDashoffset=0;
         setTimeout(function(){ [tB,wend].forEach(function(x){ x.style.transition='opacity .2s'; x.style.opacity=1; }); }, ms-80); } }
+    function bdTop(){ var t=8, row=document.querySelector('#m-bond .bd-row'); if(!row) return; var hd=document.querySelector('.top'); if(hd&&getComputedStyle(hd).position==='sticky') t=hd.offsetHeight;
+      [].slice.call(document.querySelectorAll('.vo')).forEach(function(vo){ if(vo.offsetHeight&&getComputedStyle(vo).position==='sticky') t=Math.max(t,(parseFloat(getComputedStyle(vo).top)||0)+vo.offsetHeight+8); });
+      row.style.setProperty('--bd-top',t+'px'); var ls=document.getElementById('bd-list'); if(ls){ var two=matchMedia('(min-width:1200px)').matches; ls.style.paddingBottom=two?'':Math.max(0,row.offsetHeight-40)+'px'; } }
+    bdTop(); window.addEventListener('resize',bdTop); var bdQ=0; window.addEventListener('scroll',function(){ if(bdQ) return; bdQ=1; requestAnimationFrame(function(){ bdQ=0; if(location.hash.indexOf('bond')>-1||document.getElementById('m-bond').offsetHeight) bdTop(); }); },{passive:true}); window.addEventListener('hashchange',function(){ setTimeout(bdTop,60); });
     function pick(i){ pins.forEach(function(p){ p.classList.toggle('on',p.getAttribute('data-i')===i); }); li.forEach(function(l){ l.classList.toggle('on',l.getAttribute('data-i')===i); }); setWire(i); }
     (function(){ var on=li.filter(function(l){return l.classList.contains('on');})[0]; setWire(on?on.getAttribute('data-i'):'1'); })();
     var CL=new Audio(); CL.preload='none'; var hooked=false;
