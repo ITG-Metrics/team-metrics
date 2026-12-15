@@ -1281,7 +1281,7 @@ html[lang="es"] .sc-l-es, html[lang="ht"] .sc-l-ht { display: inline; }
       <select class="dash-select" id="sc-wkwho" aria-label="Team or tech" data-draw="wkwho" data-source="weekly daily"></select>
     </div>
     <div class="sc-wk-note" id="sc-wknote" hidden>
-      <p class="sc-note">Daily shows the week so far: Monday alone, then Monday to Tuesday, and so on, so Sunday is the whole week. A day with no jobs or surveys keeps the week-so-far number; a gap means none yet that week.</p>
+      <p class="sc-note">Daily shows each tech’s fiscal-month number as it stood on each of the last 14 days, the same number as the Techs tab, so you can see if they’re going up or down. The month starts over on the 22nd (dotted line). The newest days read a little high: a job only counts as an FTR fail once a trouble call comes in within 30 days.</p>
       <p class="sc-note" data-draw="wknote" data-source="daily_wtd">—</p>
     </div>
     <div class="sc-grid">
@@ -1550,13 +1550,17 @@ html[lang="es"] .sc-l-es, html[lang="ht"] .sc-l-ht { display: inline; }
   (function () {
     const get = (id) => { try { const d = window.dash.data(id); return d && d.status === 'ok' && Array.isArray(d.data) ? d.data : []; } catch (e) { return []; } };
     const fb = get('feedback'); if (!fb.length) return;
-    const first = fb.reduce((a, r) => (r.date && r.date < a ? r.date : a), '9999'), last = fb.reduce((a, r) => (r.date > a ? r.date : a), '');
+    const last = fb.reduce((a, r) => (r.date > a ? r.date : a), '');
+    const fmStart = (x) => { const [y, m, d] = x.split('-').map(Number); return new Date(Date.UTC(y, m - 1 - (d >= 22 ? 0 : 1), 22)).toISOString().slice(0, 10); };
     const tally = (tid, from, to) => { let p = 0, d = 0, s = 0; for (const r of fb) { if (r.tech_id !== tid || !(r.date >= from && r.date <= to)) continue; const v = parseFloat(r.score); if (isNaN(v)) continue; s++; if (v >= 9) p++; else if (v <= 6) d++; } return { p, d, s }; };
     let used = false;
     const patch = (rows, upToLast) => {
       for (const r of rows) {
         if (!r || r.__fbTnps || !/\(to date\)$/.test(r.period_label || '')) continue;
-        if (first > r.period_start || last < r.period_end) continue;
+        /* Dec 15: the surveys must be this fiscal month's (ingest keeps the whole month from the 22nd) and reach the row's
+           end. Was "earliest survey on or before the 22nd", which turned the switch off whenever nobody got a survey on the
+           22nd itself (Dec FM: earliest Nov 23), so the Techs tab quietly showed BP-Ontrac's tNPS. */
+        if (fmStart(last) !== r.period_start || last < r.period_end) continue;
         const c = tally(r.tech_id, r.period_start, upToLast ? last : r.period_end);
         r.tnps_rate_bp = r.tnps_rate; r.tnps_surveys_bp = r.tnps_surveys;
         r.promoters = String(c.p); r.detractors = String(c.d); r.tnps_surveys = String(c.s);
@@ -1840,74 +1844,70 @@ html[lang="es"] .sc-l-es, html[lang="ht"] .sc-l-ht { display: inline; }
     }
   });
 
-  /* Dec 15 (Dillon): the Daily view of FTR and tNPS on the Weekly tab. Each day is the week so far (Monday-Sunday weeks):
-     Monday alone, then Monday-Tuesday, ... Sunday = the whole week, so a finished week's FTR ends on its Weekly number.
-     Current week + last week, ending on BP-Ontrac's latest day. FTR: BP-Ontrac's week-to-date rows (the `daily` dataset,
-     pull script 0.1.5+: one Monday-to-that-day range per day). tNPS: the Medallia surveys (Feedback) counted by survey date for days in the fiscal month the
-     surveys cover (same source as the open month's tNPS); earlier days use BP-Ontrac's day rows. A day with nothing new
-     keeps the week-so-far number (carried forward); null = nothing yet that week. The day's `_team` (Totals) rows only
-     mark which days were pulled (an empty day has just that row); the team line adds up the techs, after the team rules. */
+  /* Dec 15 (Dillon): the Daily view of FTR and tNPS on the Weekly tab: each day's point is the fiscal month so far through
+     that day, the same number the Techs tab ranks on, so you can see whether a tech is climbing or slipping without
+     remembering what they were at a few days ago. Last 14 days; the month starts over on the 22nd.
+     FTR: BP-Ontrac's month-to-date rows (the `daily` dataset, pull script 0.1.6+: one 22nd-to-that-day range per day; label
+     "MTD <day>"). Older scripts' rows (WTD / Day) aren't drawn. tNPS: like the Techs tab, the Medallia surveys (Feedback)
+     counted from the 22nd through that day when the surveys cover that fiscal month, and it runs on to the newest survey
+     (so its last point is the Techs tab's tNPS); otherwise BP-Ontrac's month-to-date rows. A tech with no row on a day keeps
+     the day before's number; null = nothing yet this month. `_team` rows only mark pulled days; the team line adds up the
+     techs' month-to-date counts (after the team rules). */
   dash.calc('daily_wtd', {
     inputs: ['daily', 'feedback'],
-    title: 'Week so far, by day',
-    description: 'FTR and tNPS for each day as the week so far, for the team and each tech.',
+    title: 'Fiscal month so far, by day',
+    description: 'FTR and tNPS for each day as the fiscal month so far, for the team and each tech.',
     fn: (daily, feedback) => {
       const n = (v) => +v || 0, rate = (a, b) => b > 0 ? Math.round(1000 * a / b) / 10 : null;
-      const out = { days: [], labels: [], tips: [], series: {}, end: '', fbFrom: '', fbUsed: false };
-      if (!daily || !daily.length) return out;
-      const iso = (d) => d.toISOString().slice(0, 10), D = (s) => new Date(s + 'T00:00:00Z');
-      const end = daily.reduce((a, r) => (r.period_end > a ? r.period_end : a), '');
-      const e = D(end), dow = (e.getUTCDay() + 6) % 7, st = new Date(e.getTime() - (dow + 7) * 864e5);
-      const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], WD = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
-      for (let d = st, i = 0; d <= e; d = new Date(d.getTime() + 864e5), i++) {
-        out.days.push(iso(d)); out.labels.push(WD[i % 7] + ' ' + d.getUTCDate()); out.tips.push(WD[i % 7] + ' ' + MON[d.getUTCMonth()] + ' ' + d.getUTCDate());
-      }
-      const first = out.days[0], idx = new Map(out.days.map((d, i) => [d, i]));
-      // The surveys cover the fiscal month of the newest survey (22nd to 21st).
+      const out = { days: [], labels: [], tips: [], series: {}, end: '', fbFrom: '', fbUsed: false, nFtr: 0, old: false, resets: [] };
+      const rows = (daily || []).filter((r) => /^MTD /.test(r.period_label || ''));
+      out.old = !rows.length && !!(daily || []).length;
+      if (!rows.length) return out;
+      const iso = (d) => d.toISOString().slice(0, 10), D = (x) => new Date(x + 'T00:00:00Z');
+      const fstart = (x) => { const f = D(x); return iso(f.getUTCDate() >= 22 ? new Date(Date.UTC(f.getUTCFullYear(), f.getUTCMonth(), 22)) : new Date(Date.UTC(f.getUTCFullYear(), f.getUTCMonth() - 1, 22))); };
+      const end = rows.reduce((a, r) => (r.period_end > a ? r.period_end : a), '');
       const fbLast = (feedback || []).reduce((a, r) => (r.date > a ? r.date : a), '');
-      let fbFrom = '9999-99-99';
-      if (fbLast) { const f = D(fbLast); fbFrom = f.getUTCDate() >= 22 ? iso(new Date(Date.UTC(f.getUTCFullYear(), f.getUTCMonth(), 22))) : iso(new Date(Date.UTC(f.getUTCFullYear(), f.getUTCMonth() - 1, 22))); }
-      out.end = end; out.fbFrom = fbFrom; out.fbUsed = fbFrom <= end; out.old = !daily.some((r) => /^WTD /.test(r.period_label || ''));
-      const L = out.days.length, acc = {};
-      const get = (id) => acc[id] || (acc[id] = { ft: Array(L).fill(0), ff: Array(L).fill(0), p: Array(L).fill(0), dt: Array(L).fill(0), s: Array(L).fill(0) });
-      /* Rows are BP-Ontrac week-to-date ranges (script 0.1.5, label "WTD <day>": Monday through that day), keyed by their end
-         day. 0.1.4's single days (label "Day <day>") are added up instead, but their FTR fails come out short of the week. */
-      const wtd = daily.some((r) => /^WTD /.test(r.period_label || ''));
-      const day = (r) => wtd ? r.period_end : r.period_start;
-      for (const r of daily) {
-        const i = idx.get(day(r)); if (i == null || r.tech_id === '_team') continue;   // Totals rows only mark pulled days
-        const a = get(r.tech_id);
-        a.ft[i] += n(r.ftr_total_jobs); a.ff[i] += n(r.ftr_fail_jobs); a.p[i] += n(r.promoters); a.dt[i] += n(r.detractors); a.s[i] += n(r.tnps_surveys);
+      const fbFrom = fbLast ? fstart(fbLast) : '9999-99-99';
+      // tNPS runs on to the newest survey when the surveys are this same fiscal month (max 3 days past BP-Ontrac)
+      const last = fbLast > end && fstart(fbLast) === fstart(end) && (D(fbLast) - D(end)) <= 3 * 864e5 ? fbLast : end;
+      const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], WD = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+      for (let d = new Date(D(end).getTime() - 13 * 864e5); d <= D(last); d = new Date(d.getTime() + 864e5)) {
+        const w = WD[(d.getUTCDay() + 6) % 7];
+        out.days.push(iso(d)); out.labels.push(w + ' ' + d.getUTCDate()); out.tips.push(w + ' ' + MON[d.getUTCMonth()] + ' ' + d.getUTCDate());
       }
-      // Medallia surveys per tech per day (only days in the fiscal month the surveys cover)
-      const fbDay = {};
-      for (const r of feedback || []) {
-        if (!(r.date >= fbFrom && r.date >= first && r.date <= end)) continue;
-        const i = idx.get(r.date), v = parseFloat(r.score); if (i == null || isNaN(v)) continue;
-        const f = fbDay[r.tech_id] || (fbDay[r.tech_id] = { p: Array(L).fill(0), dt: Array(L).fill(0), s: Array(L).fill(0) });
-        f.s[i]++; if (v >= 9) f.p[i]++; else if (v <= 6) f.dt[i]++;
+      const L = out.days.length, idx = new Map(out.days.map((x, i) => [x, i]));
+      out.nFtr = idx.get(end) + 1; out.end = end; out.fbFrom = fbFrom; out.fbUsed = out.days.some((x) => x >= fbFrom); out.last = last;
+      out.resets = out.days.map((x, i) => i > 0 && x.slice(8) === '22' ? out.labels[i] : null).filter(Boolean);
+      const acc = {}, get = (id) => acc[id] || (acc[id] = { has: Array(L).fill(false), ft: Array(L).fill(0), ff: Array(L).fill(0), p: Array(L).fill(0), dt: Array(L).fill(0), s: Array(L).fill(0), fb: Array(L).fill(null) });
+      for (const r of rows) {
+        const i = idx.get(r.period_end); if (i == null || r.tech_id === '_team') continue;
+        const a = get(r.tech_id); a.has[i] = true;
+        a.ft[i] = n(r.ftr_total_jobs); a.ff[i] = n(r.ftr_fail_jobs); a.p[i] = n(r.promoters); a.dt[i] = n(r.detractors); a.s[i] = n(r.tnps_surveys);
       }
-      Object.keys(fbDay).forEach(get);
-      const wk = {};   // per tech, week-to-date counts for each day
+      // Medallia: per tech, month-to-date counts for each day in the surveys' fiscal month
+      const fbBy = {};
+      for (const r of feedback || []) { const v = parseFloat(r.score); if (r.date >= fbFrom && !isNaN(v)) (fbBy[r.tech_id] || (fbBy[r.tech_id] = [])).push([r.date, v]); }
+      Object.keys(fbBy).forEach(get);
+      const W = {};
       for (const [id, a] of Object.entries(acc)) {
-        const W = { ft: [], ff: [], p: [], dt: [], s: [] }, f = fbDay[id];
-        let ft = 0, ff = 0, p = 0, dt = 0, s = 0, lastBp = { p: 0, dt: 0, s: 0 }, fp = 0, fd = 0, fs = 0;
+        const o = { ft: [], ff: [], p: [], dt: [], s: [] };
+        let c = { ft: 0, ff: 0, p: 0, dt: 0, s: 0 };
         for (let i = 0; i < L; i++) {
-          if (i % 7 === 0) { ft = ff = p = dt = s = fp = fd = fs = 0; lastBp = { p: 0, dt: 0, s: 0 }; }   // a new Monday: the week starts over
-          if (wtd) { if (a.ft[i] || a.s[i] || a.p[i]) { ft = a.ft[i]; ff = a.ff[i]; p = a.p[i]; dt = a.dt[i]; s = a.s[i]; } }   // no row = nothing new (carried forward)
-          else { ft += a.ft[i]; ff += a.ff[i]; p += a.p[i]; dt += a.dt[i]; s += a.s[i]; }
-          // tNPS: BP-Ontrac's week-to-date as of the last day before the surveys' month, then Medallia from there on
-          if (out.days[i] < fbFrom) lastBp = { p, dt, s };
-          else if (f) { fp += f.p[i]; fd += f.dt[i]; fs += f.s[i]; }
-          W.ft.push(ft); W.ff.push(ff); W.p.push(lastBp.p + fp); W.dt.push(lastBp.dt + fd); W.s.push(lastBp.s + fs);
+          const day = out.days[i];
+          if (i > 0 && day.slice(8) === '22') c = { ft: 0, ff: 0, p: 0, dt: 0, s: 0 };   // new fiscal month
+          if (a.has[i]) c = { ft: a.ft[i], ff: a.ff[i], p: a.p[i], dt: a.dt[i], s: a.s[i] };   // no row = no change
+          let p = c.p, dt = c.dt, s = c.s;
+          if (day >= fbFrom) { p = dt = s = 0; for (const [d, v] of fbBy[id] || []) if (d <= day) { s++; if (v >= 9) p++; else if (v <= 6) dt++; } }
+          o.ft.push(i < out.nFtr ? c.ft : 0); o.ff.push(i < out.nFtr ? c.ff : 0); o.p.push(p); o.dt.push(dt); o.s.push(s);
         }
-        wk[id] = W;
+        W[id] = o;
       }
-      const ids = Object.keys(wk), T = { ft: [], ff: [], p: [], dt: [], s: [] };
-      for (let i = 0; i < L; i++) for (const k of Object.keys(T)) T[k].push(ids.reduce((x, id) => x + wk[id][k][i], 0));
-      wk._team = T;
-      for (const [id, W] of Object.entries(wk)) {
-        out.series[id] = { ftr: W.ft.map((v, i) => rate(v - W.ff[i], v)), tnps: W.s.map((v, i) => rate(W.p[i] - W.dt[i], v)), ftr_jobs: W.ft, surveys: W.s };
+      // team line: only techs the page lists (BP-Ontrac rows after the team rules), not someone who only shows up in the surveys
+      const ids = Object.keys(W).filter((id) => acc[id].has.some(Boolean)), T = { ft: [], ff: [], p: [], dt: [], s: [] };
+      for (let i = 0; i < L; i++) for (const k of Object.keys(T)) T[k].push(ids.reduce((x, id) => x + W[id][k][i], 0));
+      W._team = T;
+      for (const [id, o] of Object.entries(W)) {
+        out.series[id] = { ftr: o.ft.map((v, i) => i < out.nFtr ? rate(v - o.ff[i], v) : null), tnps: o.s.map((v, i) => rate(o.p[i] - o.dt[i], v)), ftr_jobs: o.ft, surveys: o.s };
       }
       return out;
     }
@@ -2792,7 +2792,7 @@ html[lang="es"] .sc-l-es, html[lang="ht"] .sc-l-ht { display: inline; }
   SC.wkView = 'week'; SC.wkWho = '';
   const WKT = {
     week: { ftr: ['Team FTR by week', 'FTR by week'], tnps: ['Team tNPS by week', 'tNPS by week'], repeat: ['Team repeat rate by week', 'Repeat rate by week'] },
-    day: { ftr: ['Team FTR by day (week so far)', 'FTR by day (week so far)'], tnps: ['Team tNPS by day (week so far)', 'tNPS by day (week so far)'] }
+    day: { ftr: ['Team FTR by day (month so far)', 'FTR by day (month so far)'], tnps: ['Team tNPS by day (month so far)', 'tNPS by day (month so far)'] }
   };
   const wkSync = () => {
     for (const b of document.querySelectorAll('[data-wkview]')) b.setAttribute('aria-pressed', String(b.dataset.wkview === SC.wkView));
@@ -2810,9 +2810,9 @@ html[lang="es"] .sc-l-es, html[lang="ht"] .sc-l-ht { display: inline; }
   });
   dash.draw('wknote', (el) => {
     const d = dash.data('daily_wtd').data;
-    if (!d || !d.days.length) { el.textContent = 'No daily numbers yet. They come with the next BP-Ontrac pull.'; return; }
-    const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], f = (s) => MON[+s.slice(5, 7) - 1] + ' ' + (+s.slice(8, 10));
-    el.textContent = (d.old ? '⚠ These daily numbers came from an older pull script, so FTR reads too high. The next pull (script 0.1.5) fixes it. ' : '') + 'Through ' + f(d.end) + ' (BP-Ontrac). FTR: BP-Ontrac. tNPS: ' + (!d.fbUsed ? 'BP-Ontrac.' : d.fbFrom <= d.days[0] ? 'Medallia surveys by survey date.' : 'Medallia surveys by survey date from ' + f(d.fbFrom) + ', BP-Ontrac before.');
+    if (!d || !d.days.length) { el.textContent = d && d.old ? 'The daily numbers on the site are from an older pull script. The next pull (script 0.1.6) fills this in.' : 'No daily numbers yet. They come with the next BP-Ontrac pull.'; return; }
+    const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], f = (x) => MON[+x.slice(5, 7) - 1] + ' ' + (+x.slice(8, 10));
+    el.textContent = 'FTR through ' + f(d.end) + ' (BP-Ontrac). tNPS through ' + f(d.last) + (d.fbUsed ? ' (Medallia surveys, like the Techs tab).' : ' (BP-Ontrac).');
   });
   dash.draw('wtrend', (el) => {
     const k = el.dataset.kpi, who = SC.wkWho || '', day = SC.wkView === 'day' && k !== 'repeat';
@@ -2822,10 +2822,12 @@ html[lang="es"] .sc-l-es, html[lang="ht"] .sc-l-ht { display: inline; }
     if (day) {
       const d = dash.data('daily_wtd').data;
       if (!d || !d.days.length) { el.replaceChildren(); el.classList.remove('dash-skeleton'); const p = document.createElement('p'); p.className = 'sc-note'; p.textContent = 'No daily numbers yet. They come with the next BP-Ontrac pull.'; el.appendChild(p); return; }
-      const T = d.series._team || { ftr: [], tnps: [], ftr_jobs: [], surveys: [] }, M = d.series[who] || { ftr: d.days.map(() => null), tnps: d.days.map(() => null), ftr_jobs: d.days.map(() => 0), surveys: d.days.map(() => 0) };
-      const src = who ? M : T, cnt = k === 'ftr' ? src.ftr_jobs : src.surveys;
-      const tipRows = cnt.map((c) => (k === 'ftr' ? c + (c === 1 ? ' job' : ' jobs') : c + (c === 1 ? ' survey' : ' surveys')) + ' so far this week');
-      SC.line(el, { labels: d.labels, tips: d.tips, tipRows, dividers: [d.labels[7]], target: SC.T[k], lowBetter: SC.LOW[k], series: mine(k, { team: T[k], tech: M[k] }) });
+      const N = k === 'ftr' ? d.nFtr : d.days.length, cut = (a) => a.slice(0, N);
+      const blank = { ftr: d.days.map(() => null), tnps: d.days.map(() => null), ftr_jobs: d.days.map(() => 0), surveys: d.days.map(() => 0) };
+      const T = d.series._team || blank, M = d.series[who] || blank;
+      const src = who ? M : T, cnt = cut(k === 'ftr' ? src.ftr_jobs : src.surveys);
+      const tipRows = cnt.map((c) => (k === 'ftr' ? c + (c === 1 ? ' job' : ' jobs') : c + (c === 1 ? ' survey' : ' surveys')) + ' so far this fiscal month');
+      SC.line(el, { labels: cut(d.labels), tips: cut(d.tips), tipRows, dividers: d.resets, target: SC.T[k], lowBetter: SC.LOW[k], series: mine(k, { team: cut(T[k]), tech: cut(M[k]) }) });
       return;
     }
     const d = dash.data('weekly_team');
@@ -4127,10 +4129,10 @@ html[lang="es"] .sc-l-es, html[lang="ht"] .sc-l-ht { display: inline; }
     /* Dec 15: Daily view */
     'Weekly': 'Semanal', 'Daily': 'Diario', 'FTR and tNPS view': 'Vista de FTR y tNPS', 'Team or tech': 'Equipo o técnico',
     'FTR by week': 'FTR por semana', 'tNPS by week': 'tNPS por semana', 'Repeat rate by week': 'Tasa de repetición por semana',
-    'Team FTR by day (week so far)': 'FTR del equipo por día (semana hasta la fecha)', 'Team tNPS by day (week so far)': 'tNPS del equipo por día (semana hasta la fecha)',
-    'FTR by day (week so far)': 'FTR por día (semana hasta la fecha)', 'tNPS by day (week so far)': 'tNPS por día (semana hasta la fecha)',
-    'Daily shows the week so far: Monday alone, then Monday to Tuesday, and so on, so Sunday is the whole week. A day with no jobs or surveys keeps the week-so-far number; a gap means none yet that week.': 'Diario muestra la semana hasta la fecha: el lunes solo, luego de lunes a martes, y así, de modo que el domingo es la semana completa. Un día sin trabajos ni encuestas mantiene el número de la semana hasta ese día; un hueco significa que todavía no hay ninguno esa semana.',
-    '⚠ These daily numbers came from an older pull script, so FTR reads too high. The next pull (script 0.1.5) fixes it.': '⚠ Estos números diarios vienen de una versión anterior del script, así que el FTR sale demasiado alto. La próxima descarga (script 0.1.5) lo corrige.',
+    'Team FTR by day (month so far)': 'FTR del equipo por día (mes hasta la fecha)', 'Team tNPS by day (month so far)': 'tNPS del equipo por día (mes hasta la fecha)',
+    'FTR by day (month so far)': 'FTR por día (mes hasta la fecha)', 'tNPS by day (month so far)': 'tNPS por día (mes hasta la fecha)',
+    'Daily shows each tech’s fiscal-month number as it stood on each of the last 14 days, the same number as the Techs tab, so you can see if they’re going up or down. The month starts over on the 22nd (dotted line). The newest days read a little high: a job only counts as an FTR fail once a trouble call comes in within 30 days.': 'Diario muestra el número del mes fiscal de cada técnico tal como estaba en cada uno de los últimos 14 días, el mismo número de la pestaña Técnicos, para ver si va subiendo o bajando. El mes empieza de nuevo el día 22 (línea punteada). Los días más recientes salen un poco altos: un trabajo solo cuenta como falla de FTR cuando entra una llamada de servicio dentro de 30 días.',
+    'The daily numbers on the site are from an older pull script. The next pull (script 0.1.6) fills this in.': 'Los números diarios del sitio vienen de una versión anterior del script. La próxima descarga (script 0.1.6) los completa.',
     'No daily numbers yet. They come with the next BP-Ontrac pull.': 'Todavía no hay números diarios. Llegan con la próxima descarga de BP-Ontrac.',
     'Monday-to-Sunday weeks, so a slide shows up before the fiscal month closes. The last week is partial.': 'Semanas de lunes a domingo, para ver una baja antes de que cierre el mes fiscal. La última semana es parcial.',
     'Team FTR by week': 'FTR del equipo por semana', 'Team tNPS by week': 'tNPS del equipo por semana', 'Team repeat rate by week': 'Tasa de repetición del equipo por semana',
@@ -4587,9 +4589,8 @@ html[lang="es"] .sc-l-es, html[lang="ht"] .sc-l-ht { display: inline; }
     /* Dec 15: Daily view */
     [/^(Mon|Tue|Wed|Thu|Fri|Sat|Sun) (\d{1,2})$/, (m) => `${{ Mon: 'Lun', Tue: 'Mar', Wed: 'Mié', Thu: 'Jue', Fri: 'Vie', Sat: 'Sáb', Sun: 'Dom' }[m[1]]} ${m[2]}`],
     [/^(Mon|Tue|Wed|Thu|Fri|Sat|Sun) ([A-Z][a-z]{2}) (\d{1,2})$/, (m) => `${{ Mon: 'Lun', Tue: 'Mar', Wed: 'Mié', Thu: 'Jue', Fri: 'Vie', Sat: 'Sáb', Sun: 'Dom' }[m[1]]} ${m[3]} ${mo(m[2])}`],
-    [/^(\d+) (jobs?|surveys?) so far this week$/, (m) => `${m[1]} ${{ job: 'trabajo', jobs: 'trabajos', survey: 'encuesta', surveys: 'encuestas' }[m[2]]} en lo que va de la semana`],
-    [/^⚠ These daily numbers came from an older pull script, so FTR reads too high\. The next pull \(script 0\.1\.5\) fixes it\. (.+)$/, (m) => '⚠ Estos números diarios vienen de una versión anterior del script, así que el FTR sale demasiado alto. La próxima descarga (script 0.1.5) lo corrige. ' + (tr(m[1]) || m[1])],
-    [/^Through ([A-Z][a-z]{2}) (\d{1,2}) \(BP-Ontrac\)\. FTR: BP-Ontrac\. tNPS: (.+)$/, (m) => `Hasta el ${m[2]} ${mo(m[1])} (BP-Ontrac). FTR: BP-Ontrac. tNPS: ${m[3] === 'BP-Ontrac.' ? 'BP-Ontrac.' : m[3] === 'Medallia surveys by survey date.' ? 'encuestas de Medallia por fecha de encuesta.' : m[3].replace(/^Medallia surveys by survey date from ([A-Z][a-z]{2}) (\d{1,2}), BP-Ontrac before\.$/, (x, a, b) => `encuestas de Medallia por fecha de encuesta desde el ${b} ${mo(a)}, BP-Ontrac antes.`)}`],
+    [/^(\d+) (jobs?|surveys?) so far this fiscal month$/, (m) => `${m[1]} ${{ job: 'trabajo', jobs: 'trabajos', survey: 'encuesta', surveys: 'encuestas' }[m[2]]} en lo que va del mes fiscal`],
+    [/^FTR through ([A-Z][a-z]{2}) (\d{1,2}) \(BP-Ontrac\)\. tNPS through ([A-Z][a-z]{2}) (\d{1,2}) \((.+)\)\.$/, (m) => `FTR hasta el ${m[2]} ${mo(m[1])} (BP-Ontrac). tNPS hasta el ${m[4]} ${mo(m[3])} (${m[5] === 'BP-Ontrac' ? 'BP-Ontrac' : 'encuestas de Medallia, como la pestaña Técnicos'}).`],
     [/^Filled to ([\d.]+%); the dashed line is the ([\d.]+%) target$/, (m) => `Lleno hasta ${m[1]}; la línea punteada es la meta de ${m[2]}`],
     [/^([A-Z][a-z]{2}) (\d{1,2}) · (\d+) days? after visit (\d+)$/, (m) => `${m[2]} ${mo(m[1])} · ${m[3]} ${m[3] === '1' ? 'día' : 'días'} después de la visita ${m[4]}`],
     [/^([A-Z][a-z]{2}) (\d{1,2}) · (\d+) days? later$/, (m) => `${m[2]} ${mo(m[1])} · ${m[3]} ${m[3] === '1' ? 'día' : 'días'} después`],
