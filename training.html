@@ -1490,6 +1490,14 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
     #bd-scene .pin{cursor:pointer} #bd-scene .pin circle{fill:var(--panel);stroke:var(--hue);stroke-width:2.5} #bd-scene .pin text{fill:var(--ink);font-weight:800;font-size:14px}
     #bd-scene .pin.on circle{fill:var(--hue)} #bd-scene .pin.on text{fill:#fff}
     @media(max-width:700px){#bd-scene text{font-size:17px} #bd-scene .pin circle{r:21px} #bd-scene .pin text{font-size:22px;transform:translateY(3px);transform-box:fill-box} #bd-scene .bdx{display:none}}
+    .bd-row{display:flex;gap:18px;align-items:center;margin-top:10px}
+    .bd-row #bd-scene{margin-top:0;flex:0 1 760px;min-width:0}
+    .bd-side{flex:1 1 240px;max-width:340px;border:2px dashed color-mix(in srgb,var(--hue) 55%,var(--line));border-radius:16px;padding:16px;background:color-mix(in srgb,var(--hue) 7%,var(--panel2));text-align:center}
+    .bd-side .bd-ic{font-size:30px;line-height:1;margin-bottom:6px} .bd-side b.h{display:block;font-size:17px;margin-bottom:6px} .bd-side p{margin:0 0 10px;font-size:14px}
+    .bd-rank{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;margin:4px 0 10px} .bd-bar{flex:1;height:6px;border-radius:3px;background:linear-gradient(90deg,#2fae5a,#e0b13a,#d9822b)}
+    .bd-best{color:#2fae5a} .bd-last{color:#d9822b} .bd-down{font-weight:800;color:var(--hue)!important;margin:0!important}
+    @media(max-width:1000px){.bd-row{flex-direction:column;align-items:stretch} .bd-side{flex:none;display:grid;grid-template-columns:auto 1fr;gap:4px 12px;text-align:left;align-items:center;padding:12px 14px}
+      .bd-side .bd-ic{grid-row:span 2;margin:0} .bd-side b.h{margin:0} .bd-side p{margin:0} .bd-rank,.bd-down{display:none}}
     .bd-list{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:8px}
     .bd-list li{display:grid;grid-template-columns:38px 1fr 120px;gap:10px;align-items:start;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--panel2);cursor:pointer;transition:border-color .15s,background .15s}
     .bd-list li .n{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:800;border:2px solid var(--hue);color:var(--ink)}
@@ -1523,6 +1531,7 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
   <div class="card">
     <h3>Where to bond, best to last</h3>
     <p>Use the <span class="k">first option on the list you can reach</span>. Only move down the list when the one above isn't there or you can't get to it. Tap a number, or a photo to see a real one.</p>
+    <div class="bd-row">
     <svg id="bd-scene" viewBox="0 0 720 360" role="img" aria-label="House wall with the house box and MoCA ground block, the drop and outlet cables, the power meter and the six places you can bond, numbered from best to last">
       <rect x="0" y="0" width="720" height="300" fill="var(--panel2)"/>
       <rect x="0" y="300" width="720" height="60" fill="color-mix(in srgb,#6b8f3a 30%,var(--panel))"/>
@@ -1585,6 +1594,14 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
       <g class="pin" data-i="5"><circle cx="604" cy="230" r="14"/><text x="604" y="235" text-anchor="middle">5</text></g>
       <g class="pin" data-i="6"><circle cx="404" cy="96" r="14"/><text x="404" y="101" text-anchor="middle">6</text></g>
     </svg>
+      <aside class="bd-side">
+        <div class="bd-ic">🔊</div>
+        <b class="h">Tap to hear each one</b>
+        <p>Pick any bond point in the list below, or tap a number in the drawing. A short clip plays: what it is, where it ranks, and why.</p>
+        <div class="bd-rank"><span class="bd-best">1 = best</span><span class="bd-bar"></span><span class="bd-last">6 = last</span></div>
+        <p class="bd-down">Start with number 1 ↓</p>
+      </aside>
+    </div>
     <ol class="bd-list" id="bd-list">
       <li data-i="1"><span class="n">1</span><div><b class="h">Bond block</b><p>The bonding terminal block at the power meter, made for this. Land the wire on a terminal and tighten it.</p></div><button class="bd-ph" aria-label="See a real photo"><img src="training-img/bond-1.jpg?v=d13b8832" alt="Real example: Bond block" loading="lazy"></button></li>
       <li data-i="2"><span class="n">2</span><div><b class="h">FPL ground rod</b><p>The rod FPL drove into the ground at the meter. Clamp to the rod with an approved ground clamp, above the dirt where you can see it.</p></div><button class="bd-ph" aria-label="See a real photo"><img src="training-img/bond-2.jpg?v=4007b9df" alt="Real example: FPL ground rod" loading="lazy"></button></li>
@@ -1593,7 +1610,6 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
       <li data-i="5"><span class="n">5</span><div><b class="h">Metal water pipe</b><p>The home's water line, close to where it comes into the house. <span class="k">Metal pipe only, never PVC.</span></p></div><button class="bd-ph" aria-label="See a real photo"><img src="training-img/bond-5.jpg?v=82ffc7e8" alt="Real example: Metal water pipe" loading="lazy"></button></li>
       <li data-i="6"><span class="n">6</span><div><b class="h">Meter box clip</b><p>The small clip with the green screw on the top of the meter box. Last choice, when nothing above is there.</p></div><button class="bd-ph" aria-label="See a real photo"><img src="training-img/bond-6.jpg?v=ff31ef6f" alt="Real example: Meter box clip" loading="lazy"></button></li>
     </ol>
-    <p class="bd-hint" style="margin:10px 0 0;font-size:14px;color:var(--mut)">🔊 Tap a bond point, in the list or the drawing, to hear what it is and why it sits where it does on the list.</p>
   </div>
 
   <div class="card">
