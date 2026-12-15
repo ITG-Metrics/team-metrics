@@ -320,6 +320,7 @@ html.scdk .msw3 .kn::after{opacity:1}
   .sc-pill.bad::before { background: var(--color-bad); }
   .sc-chart { position: relative; min-height: 170px; }
   .sc-chart.sm { min-height: 140px; }
+  .sc-chart.lg { min-height: 240px; }
   .sc-chart svg { display: block; overflow: visible; }
   .sc-tip { position: absolute; pointer-events: none; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); border-radius: var(--cds-radius); box-shadow: var(--cds-shadow-popover); padding: var(--cds-pad-xs) var(--cds-pad-sm); font-size: var(--cds-font-size-caption); white-space: nowrap; z-index: 3; top: 0; }
   .sc-tip .k { color: var(--cds-text-secondary); }
@@ -1285,9 +1286,8 @@ html[lang="es"] .sc-l-es, html[lang="ht"] .sc-l-ht { display: inline; }
       <p class="sc-note" data-draw="wknote" data-source="daily_wtd">—</p>
     </div>
     <div class="sc-grid">
-      <article class="sc-card"><h3 class="small">Team FTR by week</h3><div class="sc-chart sm" data-draw="wtrend" data-kpi="ftr" data-source="weekly_team"></div></article>
-      <article class="sc-card"><h3 class="small">Team tNPS by week</h3><div class="sc-chart sm" data-draw="wtrend" data-kpi="tnps" data-source="weekly_team"></div></article>
-      <article class="sc-card"><h3 class="small">Team repeat rate by week</h3><div class="sc-chart sm" data-draw="wtrend" data-kpi="repeat" data-source="weekly_team"></div></article>
+      <article class="sc-card"><h3 class="small">Team FTR by week</h3><div class="sc-chart lg" data-draw="wtrend" data-kpi="ftr" data-source="weekly_team"></div></article>
+      <article class="sc-card"><h3 class="small">Team tNPS by week</h3><div class="sc-chart lg" data-draw="wtrend" data-kpi="tnps" data-source="weekly_team"></div></article>
     </div>
     <div class="sc-card">
       <div class="sc-sec-head">
@@ -1920,7 +1920,7 @@ html[lang="es"] .sc-l-es, html[lang="ht"] .sc-l-ht { display: inline; }
     const { labels, series, target, lowBetter, marks, dividers, tips, tipRows } = opts;
     el.replaceChildren();
     el.classList.remove('dash-skeleton');
-    const W = Math.max(220, el.clientWidth || 300), H = el.classList.contains('sm') ? 140 : 170;
+    const W = Math.max(220, el.clientWidth || 300), H = el.classList.contains('lg') ? 240 : el.classList.contains('sm') ? 140 : 170;   /* lg: Weekly tab FTR/tNPS (Dec 15) */
     const vals = series.flatMap((s) => s.values.filter((v) => v != null && !isNaN(v)));
     if (!vals.length) return;
     const withT = target != null ? [...vals, target] : vals;
