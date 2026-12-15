@@ -6,7 +6,7 @@ Run by .github/workflows/inbox.yml whenever a file lands in inbox/ (also works b
 
 Files it understands (recognized by name):
   ontrac_pull_through_<date>*.csv   BP-Ontrac Team Metrics pull -> both team pages (metrics, weekly,
-                                    daily (single days, script 0.1.4+), last 30 days, prev_pull, snapshot line), market leaders table and
+                                    daily (week-to-date per day, script 0.1.5+), last 30 days, prev_pull, snapshot line), market leaders table and
                                     data/market.json (Tech Metrics page)
   medallia_surveys_<date>*.csv      Medallia tNPS surveys -> both team pages' Feedback
   qc_progress_<date>*.csv           Catalyst QC progress -> both team pages' Monthly QCs
@@ -227,13 +227,15 @@ def do_ontrac(path, pages, state, log):
             allw = [r for r in allw if r['period_start'] in keep]
             allw.sort(key=lambda r: (r['period_start'], r['tech_id']))
             pg.sets['weekly'] = (pg.cols('weekly') or MC, allw)
-        # Dec 15: single days (last week's Monday through the Through date) for the Daily FTR/tNPS view. The pages add
-        # them up into week-to-date. Each pull that has days replaces the whole daily set; a pull without days keeps it.
-        nd = [proj(r) for r in new if r['period_kind'] == 'day']
+        # Dec 15: week-to-date ranges, one per day from last week's Monday through the Through date (script 0.1.5,
+        # kind 'wtd'; 0.1.4's single days, kind 'day', don't add up to the week's FTR fails), for the Daily FTR/tNPS view.
+        # Each pull that has them replaces the whole daily set; a pull without them keeps it.
+        DK = ('wtd', 'day')
+        nd = [proj(r) for r in new if r['period_kind'] in DK]
         # the Totals row of each day too: it tells the page which days were pulled (an empty day has only this row)
-        nd += [proj(r) for r in rows if r['team_id'] == team_id and r['period_kind'] == 'day' and r['tech_id'] == '_team']
-        if any(r['team_id'] == team_id and r['period_kind'] == 'day' for r in rows):
-            nd.sort(key=lambda r: (r['period_start'], r['tech_id']))
+        nd += [proj(r) for r in rows if r['team_id'] == team_id and r['period_kind'] in DK and r['tech_id'] == '_team']
+        if any(r['team_id'] == team_id and r['period_kind'] in DK for r in rows):
+            nd.sort(key=lambda r: (r['period_end'], r['tech_id']))
             pg.sets['daily'] = (pg.cols('daily') or MC, nd)
         m = re.match(r'Snapshot of (.+?) to (.+?), made (.+?)\.', pg.stamp)
         frm = m.group(1) if m else nice(min(r['period_start'] for r in pg.rows('metrics')))
