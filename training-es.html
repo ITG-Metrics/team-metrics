@@ -1839,7 +1839,7 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
     var CL=new Audio(); CL.preload='none'; var hooked=false;
     function clipLang(){ var b=document.querySelector('#m-bond .vlb.on'); return b?b.getAttribute('data-l'):(document.documentElement.lang==='es'?'es':'en'); }
     function say(i){ var main=window.__voAudio; if(main){ if(!main.paused) main.pause(); if(!hooked){ hooked=true; main.addEventListener('play',function(){ CL.pause(); }); } }
-      CL.pause(); CL.src=(clipLang()==='es'?'voice/es/':'voice/')+'bond-'+i+'.mp4?v=20261214a'; CL.play().catch(function(){}); }
+      CL.pause(); CL.src=(clipLang()==='es'?'voice/es/':'voice/')+'bond-'+i+'.mp4?v=20261215a'; CL.play().catch(function(){}); }
     window.addEventListener('hashchange',function(){ CL.pause(); });
     pins.forEach(function(p){ p.addEventListener('click',function(){ var i=p.getAttribute('data-i'); pick(i); say(i); var l=li[+i-1]; if(l&&l.scrollIntoView) l.scrollIntoView({block:'nearest',behavior:'smooth'}); }); });
     li.forEach(function(l){ l.addEventListener('click',function(){ var i=l.getAttribute('data-i'); pick(i); say(i); }); });
