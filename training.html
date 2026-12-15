@@ -244,6 +244,53 @@ html[data-mode="dark"] .tsc .kn::after{opacity:1}
 @media (prefers-reduced-motion:reduce){.tsc>i,.tsc .kn::after{transition:none !important;animation:none !important}}
 </style>
 <script>function __tsw(b,h){ if(!b.__tsc){ b.classList.add('tsw'); b.innerHTML='<span class="tsc" aria-hidden="true"><i class="sky"></i><i class="ngt"></i><i class="hal"></i><i class="st"></i><i class="sp a"></i><i class="sp b"></i><i class="sp c"></i><i class="cl2"></i><i class="cl"></i><i class="kn"></i></span><span class="tsz"></span>'; b.__tsc=1; } b.querySelector('.tsz').innerHTML=h; b.title=b.getAttribute('aria-label')||''; }</script>
+<style id="btn2-css">
+/* ---- language toggle: soft gray track, flag fills behind the knob (Dec 15) ---- */
+#langsw.lsx{position:relative;overflow:hidden;isolation:isolate;background:#e6e9ee !important;border-color:#d3d8df !important;box-shadow:inset 2px 2px 4px rgba(0,0,0,.14),inset -2px -2px 4px rgba(255,255,255,.9)}
+html[data-mode="dark"] #langsw.lsx{background:#1f2633 !important;border-color:#2e3747 !important;box-shadow:inset 2px 2px 5px rgba(0,0,0,.45),inset -1px -1px 3px rgba(255,255,255,.06)}
+#langsw.lsx .lsz{visibility:hidden;display:inline-flex;align-items:center;gap:inherit}
+#langsw .lsc{position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(rgba(0,0,0,.09) .6px,transparent 1px) 0 0/4px 4px}
+html[data-mode="dark"] #langsw .lsc{background:radial-gradient(rgba(255,255,255,.06) .6px,transparent 1px) 0 0/4px 4px}
+#langsw .lsc i{position:absolute;display:block}
+#langsw .lsc .fl{inset:3px;border-radius:999px;overflow:hidden}
+#langsw .lsc .fl::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 1px 1px 3px rgba(0,0,0,.35)}
+#langsw .lsc .fu,#langsw .lsc .fe{inset:0;transition:clip-path .55s cubic-bezier(.6,0,.2,1)}
+#langsw .lsc .fu{background:linear-gradient(#3c3b6e,#3c3b6e) 0 0/40% 54% no-repeat,repeating-linear-gradient(180deg,#b22234 0 7.69%,#fff 7.69% 15.38%);clip-path:inset(0 14px 0 0 round 999px)}
+#langsw .lsc .usc{left:0;top:0;width:40%;height:54%;background:radial-gradient(circle,#fff 0 .8px,transparent 1.2px) 1px 1px/6px 4.5px}
+#langsw .lsc .fe{background:linear-gradient(180deg,#c60b1e 0 25%,#ffc400 25% 75%,#c60b1e 75%);clip-path:inset(0 0 0 100% round 999px)}
+#langsw.es .lsc .fu{clip-path:inset(0 100% 0 0 round 999px)} #langsw.es .lsc .fe{clip-path:inset(0 0 0 14px round 999px)}
+#langsw .lsc .kn{top:2px;bottom:2px;aspect-ratio:1;border-radius:50%;left:calc(100% - 2px);transform:translateX(-100%);z-index:2;
+  background:radial-gradient(circle at 35% 30%,#fff,#eef0f3 55%,#d3d7dd);box-shadow:1px 2px 4px rgba(0,0,0,.3),inset -1px -1px 2px rgba(0,0,0,.08);
+  transition:left .55s cubic-bezier(.6,0,.2,1),transform .55s cubic-bezier(.6,0,.2,1)}
+html[data-mode="dark"] #langsw .lsc .kn{background:radial-gradient(circle at 35% 30%,#eef0f3,#c9ced6 55%,#9aa1ab);box-shadow:1px 2px 5px rgba(0,0,0,.6)}
+#langsw.es .lsc .kn{left:2px;transform:none}
+#langsw.lsx:hover .lsc .kn{transform:translateX(calc(-100% - 3px))} #langsw.lsx.es:hover .lsc .kn{transform:translateX(3px)}
+/* ---- Scorecard button: number stream (option C, Dec 15) ---- */
+#backsc.scx{position:relative;overflow:hidden;isolation:isolate;color:#fff !important;background:#2a3f5c !important;border-color:#1d2b40 !important;
+  box-shadow:inset 0 2px 5px rgba(0,0,0,.3),inset 0 -1px 2px rgba(255,255,255,.12);text-shadow:0 1px 2px rgba(0,0,0,.6),0 0 6px rgba(0,0,0,.4)}
+html[data-mode="dark"] #backsc.scx{background:#111b2c !important;border-color:#26344d !important}
+#backsc .scn{position:absolute;inset:0;border-radius:inherit;overflow:hidden;pointer-events:none;z-index:-1}
+#backsc .scn i{position:absolute;display:block}
+#backsc .scn .num{left:0;right:0;top:-2px;font:600 8.5px/9.5px ui-monospace,Menlo,Consolas,monospace;color:rgba(110,231,255,.4);white-space:pre;letter-spacing:1px;padding-left:3px;text-shadow:none;text-align:left}
+@media (max-width:1099px){#backsc .scn .num{font-size:10px;line-height:11px}}
+#backsc .scn .num b{color:rgba(56,242,143,.8);font-weight:700} #backsc .scn .num s{text-decoration:none;color:rgba(255,120,120,.7)}
+#backsc .scn .fade{inset:0;background:radial-gradient(ellipse 60% 90% at 50% 50%,rgba(42,63,92,.9),transparent 85%)}
+html[data-mode="dark"] #backsc .scn .fade{background:radial-gradient(ellipse 60% 90% at 50% 50%,rgba(17,27,44,.9),transparent 85%)}
+#backsc.scx:hover .scn .num{animation:scnScr 2s linear infinite} @keyframes scnScr{to{transform:translateY(-19px)}}
+@media (prefers-reduced-motion:reduce){#langsw .lsc i,#backsc .scn i{transition:none !important;animation:none !important}}
+</style>
+<script>document.addEventListener('DOMContentLoaded',function(){
+  var a=document.getElementById('langsw');
+  if(a&&!a.classList.contains('lsx')){ var es=(document.documentElement.lang||'').slice(0,2)==='es';
+    a.classList.add('lsx'); a.classList.toggle('es',es);
+    a.innerHTML='<span class="lsc" aria-hidden="true"><i class="fl"><i class="fu"><i class="usc"></i></i><i class="fe"></i></i><i class="kn"></i></span><span class="lsz">'+a.innerHTML+'</span>';
+    a.setAttribute('aria-label',es?'Switch to English':'Cambiar a español'); a.title=a.getAttribute('aria-label');
+    a.addEventListener('click',function(e){ if(e.metaKey||e.ctrlKey||e.shiftKey||a.__go) return; e.preventDefault(); a.__go=1; a.classList.toggle('es'); var u=a.href; setTimeout(function(){ location.href=u; },560); }); }
+  var b=document.getElementById('backsc');
+  if(b&&!b.classList.contains('scx')){ var v=['-3.2','+4.1','38.6','52.0','-12','1.8','41.2','0.4','36','+2.7','43.9','-0.6','12.5','97%','88%','3.5','-7.1','45.3','8.2','40.0','17.5','-24','1490','1310','99.1'], L=[];
+    for(var r=0;r<7;r++){ var l=''; for(var c=0;c<16;c++){ var x=v[(r*7+c*3)%v.length]; if((r+c)%7===2) x='<b>'+x+'</b>'; else if((r*3+c)%11===4) x='<s>'+x+'</s>'; l+=x+'  '; } L.push(l); }
+    b.classList.add('scx'); b.insertAdjacentHTML('afterbegin','<span class="scn" aria-hidden="true"><i class="num">'+L.join('\n')+'</i><i class="fade"></i></span>'); }
+});</script>
 </head>
 <body>
 
