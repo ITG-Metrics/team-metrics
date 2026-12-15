@@ -1810,7 +1810,8 @@ html[lang="es"] .sc-l-es, html[lang="ht"] .sc-l-ht { display: inline; }
   for (const b of document.querySelectorAll('.sc-tab')) b.addEventListener('click', () => { try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: location.pathname + '#' + b.dataset.page, title: b.textContent.trim() }); } catch (e) {} });
   /* The top tech banner no longer folds on scroll (Dillon, Nov 9); the Hide/Show button on the gold bar still folds it. */
   const named = (location.hash || '').slice(1);
-  if (['overview', 'techs', 'weekly', 'feedback', 'qc', 'market', 'repeats'].includes(named)) showPage(named);
+  /* Techs is the landing page (Dillon, Dec 15): techs go straight to their numbers; a #hash still opens that tab. */
+  showPage(['overview', 'techs', 'weekly', 'feedback', 'qc', 'market', 'repeats'].includes(named) ? named : 'techs');
   if (named) { try { history.scrollRestoration = 'manual'; } catch (e) {} window.scrollTo(0, 0); }
 
   /* Header and team cards */
