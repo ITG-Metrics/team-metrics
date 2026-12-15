@@ -25,6 +25,7 @@ import json
 import os
 import sys
 
+NEW_KEYS = {'daily'}   # datasets a data file may not have yet (added Dec 15)
 VARS = {'SC_RAW': 'window.SC_RAW = ', 'SC_MARKET': 'window.SC_MARKET = ', 'SC_STAMP': 'window.SC_STAMP = '}
 
 
@@ -105,7 +106,7 @@ def main(a):
         s = s[:j] + json.dumps(new_val) + s[end:]
     else:
         raw, j, end = parts['SC_RAW']
-        unknown = [k for k in sets if k not in raw]
+        unknown = [k for k in sets if k not in raw and k not in NEW_KEYS]
         if unknown:
             sys.exit(f'unknown keys {unknown}; known: {list(raw)}')
         for k, v in sets.items():
