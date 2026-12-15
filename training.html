@@ -1600,6 +1600,15 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
       .mh-kit figure{margin:0;border:1px solid var(--line);border-radius:12px;background:var(--panel2);overflow:hidden;text-align:center}
       .mh-kit img{width:100%;height:110px;object-fit:contain;background:#fff;display:block}
       .mh-kit figcaption{padding:6px 8px 8px;font-size:13px} .mh-kit figcaption b{display:block;font-size:14px}
+      .mh-lh{margin:16px 0 8px;font-size:16px}
+      .mh-look{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+      .mh-look figure{position:relative;margin:0;border:1px solid var(--line);border-radius:12px;background:var(--panel2);overflow:hidden}
+      .mh-look svg{display:block;width:100%;height:auto;background:var(--panel)}
+      .mh-look svg text{font:11px -apple-system,Segoe UI,Roboto,sans-serif;fill:var(--mut)} .mh-look svg .lb{fill:var(--ink);font-weight:700}
+      .mh-look figcaption{padding:8px 10px 10px;font-size:13px;line-height:1.35} .mh-look figcaption b{display:block;font-size:14px;margin-bottom:2px}
+      .mh-n{position:absolute;top:6px;left:6px;width:24px;height:24px;border-radius:50%;background:#d9822b;color:#fff;font-weight:800;font-size:13px;display:grid;place-items:center;z-index:1}
+      @media(max-width:1000px){.mh-look{grid-template-columns:repeat(3,minmax(0,1fr))}}
+      @media(max-width:600px){.mh-look{grid-template-columns:repeat(2,minmax(0,1fr))} .mh-look svg text{font-size:13px}}
       .mh-note{margin-top:12px;font-size:14px;color:var(--mut)}
       @media(max-width:760px){.mh-grid{grid-template-columns:minmax(0,1fr)} .mh-case{padding:10px 8px} .mh-case svg text{font-size:13.5px}}
     </style>
@@ -1636,7 +1645,7 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
         </ol>
       </div>
       <div class="mh-case mh-noo">
-        <div class="mh-h"><i>NO</i> Drive a rod and bond to the frame</div>
+        <div class="mh-h"><i>NO</i> Find another ground, bond it to the frame</div>
         <svg viewBox="0 0 420 220" role="img" aria-label="Mobile home with the power far away. A ground rod is driven by the ground block, and a second wire bonds the rod to the steel frame under the home.">
           <rect x="0" y="186" width="420" height="34" fill="#8a6a45" opacity=".28"/><line x1="0" y1="186" x2="420" y2="186" stroke="#8a6a45" stroke-width="2"/>
           <rect x="14" y="88" width="230" height="70" rx="5" fill="var(--panel)" stroke="var(--ink)" stroke-width="2"/>
@@ -1648,7 +1657,7 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
           <rect x="210" y="134" width="16" height="12" rx="2" fill="#c9cdd4" stroke="var(--ink)"/>
           <text class="lb" x="236" y="126" text-anchor="end">ground block</text>
           <rect x="284" y="172" width="6" height="46" fill="#b87333"/><rect x="280" y="176" width="14" height="8" rx="2" fill="#8a5a2a"/>
-          <text class="lb" x="300" y="214">ground rod</text>
+          <text class="lb" x="300" y="214">ground (existing first)</text>
           <path d="M226 140 H287 V176" fill="none" stroke="#2fae5a" stroke-width="3" stroke-linejoin="round"/>
           <path d="M280 182 H246 L230 164" fill="none" stroke="#2fae5a" stroke-width="3" stroke-linejoin="round"/>
           <circle cx="230" cy="164" r="4" fill="#2fae5a"/>
@@ -1661,11 +1670,72 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
           <text class="lb" x="350" y="40" text-anchor="middle">power: over 30 ft</text>
         </svg>
         <ol>
-          <li>Drive a <b>ground rod</b> next to the ground block and bond the block to it with a ground rod clamp.</li>
-          <li>Run a second copper wire, <b>12 AWG or bigger</b>, from the rod to the home's <b>steel frame</b> under the skirting. Clamp it to clean, bare metal.</li>
-          <li>Green tag on the bonding wire at both ends.</li>
+          <li><b>Look for a disconnect at the home.</b> One on a post or on the wall within 30 ft counts as a YES: bond there.</li>
+          <li><b>Look for an existing ground:</b> a ground rod already at the home with a wire on it, or a metal water line going into the ground. Bond the ground block to it.</li>
+          <li><b>Bond to the steel beam:</b> copper, 12 AWG or bigger, from that ground to the steel beam under the home, on clean bare metal.</li>
+          <li><b>Last resort, a ground rod:</b> here a 5 ft, ½ in rod is enough, not the 8 ft power rod. Call in locates before you drive it. Can't get one? Call your supervisor before you cancel.</li>
+          <li>Green tag at both ends.</li>
         </ol>
       </div>
+    </div>
+    <h4 class="mh-lh">NO side: what to look for, in order</h4>
+    <div class="mh-look">
+      <figure><span class="mh-n">1</span>
+        <svg viewBox="0 0 220 150" role="img" aria-label="A gray disconnect box with a handle on a wooden post near the mobile home">
+          <rect x="0" y="128" width="220" height="22" fill="#8a6a45" opacity=".28"/><line x1="0" y1="128" x2="220" y2="128" stroke="#8a6a45" stroke-width="2"/>
+          <rect x="150" y="40" width="70" height="70" rx="4" fill="var(--panel)" stroke="var(--mut)" stroke-width="2"/><rect x="150" y="110" width="70" height="18" fill="var(--line)"/>
+          <rect x="70" y="30" width="14" height="98" fill="#a0784c"/>
+          <rect x="48" y="40" width="58" height="62" rx="4" fill="#b9bec7" stroke="#5b6270" stroke-width="2"/>
+          <rect x="54" y="48" width="38" height="8" rx="2" fill="#5b6270"/>
+          <rect x="94" y="62" width="18" height="7" rx="2" fill="#d23c3c" transform="rotate(-25 94 66)"/>
+          <rect x="70" y="102" width="10" height="26" fill="#9aa2ad"/>
+          <path d="M112 30 H150" stroke="var(--hue)" stroke-width="2"/><path d="M112 25 V35 M150 25 V35" stroke="var(--hue)" stroke-width="2"/>
+          <text class="lb" x="131" y="20" text-anchor="middle">≤ 30 ft</text>
+        </svg>
+        <figcaption><b>Disconnect at the home</b>A gray box with a handle, on a post or the wall. Within 30 ft = bond there.</figcaption></figure>
+      <figure><span class="mh-n">2</span>
+        <svg viewBox="0 0 220 150" role="img" aria-label="An existing copper ground rod sticking out of the dirt with a clamp and a bare copper wire on it">
+          <rect x="0" y="110" width="220" height="40" fill="#8a6a45" opacity=".28"/><line x1="0" y1="110" x2="220" y2="110" stroke="#8a6a45" stroke-width="2"/>
+          <rect x="104" y="96" width="10" height="54" fill="#b87333"/><ellipse cx="109" cy="96" rx="5" ry="2" fill="#d08a4a"/>
+          <rect x="98" y="100" width="22" height="9" rx="3" fill="#8a5a2a"/><rect x="118" y="101" width="7" height="7" rx="1" fill="#5b4020"/>
+          <path d="M109 100 C 100 70 70 50 40 30" fill="none" stroke="#c98a4b" stroke-width="3"/>
+          <text class="lb" x="116" y="56">wire on it</text>
+          <g transform="translate(168 0)"><rect x="10" y="80" width="7" height="50" fill="#7d7266"/><text x="13" y="72" text-anchor="middle" style="font-size:10px">rebar?</text><path d="M-2 86 l30 30 M28 86 l-30 30" stroke="#d23c3c" stroke-width="3"/></g>
+        </svg>
+        <figcaption><b>Existing ground rod</b>Already in the ground with a wire on it. A bare stake or rebar doesn't count.</figcaption></figure>
+      <figure><span class="mh-n">3</span>
+        <svg viewBox="0 0 220 150" role="img" aria-label="A copper water pipe coming out of the ground with a ground clamp and green wire; a white PVC pipe crossed out">
+          <rect x="0" y="110" width="220" height="40" fill="#8a6a45" opacity=".28"/><line x1="0" y1="110" x2="220" y2="110" stroke="#8a6a45" stroke-width="2"/>
+          <rect x="0" y="0" width="220" height="22" fill="var(--line)" opacity=".7"/>
+          <path d="M70 150 V22" stroke="#c07a3a" stroke-width="12"/>
+          <rect x="60" y="64" width="20" height="14" rx="2" fill="#b9a06a" stroke="#7a6a3a"/>
+          <path d="M80 70 C 100 70 110 60 128 52" fill="none" stroke="#2fae5a" stroke-width="3"/>
+          <text class="lb" x="88" y="96">metal pipe</text>
+          <g transform="translate(160 0)"><path d="M20 150 V22" stroke="#eef0f3" stroke-width="12"/><path d="M20 150 V22" stroke="#9aa2ad" stroke-width="12" stroke-dasharray="0" opacity=".25"/><text x="20" y="44" text-anchor="middle" style="font-size:10px">PVC</text><path d="M2 60 l36 36 M38 60 l-36 36" stroke="#d23c3c" stroke-width="3"/></g>
+        </svg>
+        <figcaption><b>Metal water line</b>Copper or galvanized pipe going into the ground. Never PVC or PEX, never the gas line.</figcaption></figure>
+      <figure><span class="mh-n">4</span>
+        <svg viewBox="0 0 220 150" role="img" aria-label="The steel I-beam under the home, seen through an opening in the skirting, with a clamp and green wire on its bottom flange">
+          <rect x="0" y="0" width="220" height="26" fill="var(--panel)" stroke="var(--mut)"/><text x="110" y="17" text-anchor="middle">floor of the home</text>
+          <rect x="30" y="26" width="160" height="10" fill="#5b6270"/><rect x="104" y="36" width="12" height="44" fill="#5b6270"/><rect x="30" y="80" width="160" height="10" fill="#5b6270"/>
+          <text class="lb" x="124" y="64">steel I-beam</text>
+          <rect x="150" y="84" width="22" height="16" rx="2" fill="#a8743a" stroke="#6b4a22"/>
+          <path d="M161 100 C 160 120 180 130 210 134" fill="none" stroke="#2fae5a" stroke-width="3"/>
+          <rect x="0" y="118" width="70" height="32" fill="var(--line)" opacity=".7"/><text x="35" y="138" text-anchor="middle">skirting</text>
+        </svg>
+        <figcaption><b>Steel beam under the home</b>Clamp to bare metal on the I-beam. Never the siding or skirting.</figcaption></figure>
+      <figure><span class="mh-n">5</span>
+        <svg viewBox="0 0 220 150" role="img" aria-label="A new 5 foot ground rod next to locate flags, marked last resort">
+          <rect x="0" y="100" width="220" height="50" fill="#8a6a45" opacity=".28"/><line x1="0" y1="100" x2="220" y2="100" stroke="#8a6a45" stroke-width="2"/>
+          <rect x="70" y="14" width="8" height="132" fill="#b87333" opacity=".9"/><path d="M70 146 l4 4 4 -4" fill="#b87333"/>
+          <path d="M92 14 V146" stroke="var(--mut)" stroke-width="1.5"/><path d="M88 14 H96 M88 146 H96" stroke="var(--mut)" stroke-width="1.5"/>
+          <text class="lb" x="100" y="64">5 ft</text><text class="lb" x="100" y="80">½ in</text>
+          <g><path d="M150 100 V58" stroke="#444" stroke-width="2"/><rect x="150" y="58" width="22" height="14" fill="#f08a24"/>
+             <path d="M180 100 V64" stroke="#444" stroke-width="2"/><rect x="180" y="64" width="22" height="14" fill="#d23c3c"/>
+             <path d="M196 100 V72" stroke="#444" stroke-width="2"/><rect x="196" y="72" width="20" height="14" fill="#f2c400"/></g>
+          <text class="lb" x="216" y="46" text-anchor="end">locates first</text>
+        </svg>
+        <figcaption><b>Last resort: new rod</b>5 ft, ½ in is enough here. Call in locates first, or call your supervisor.</figcaption></figure>
     </div>
     <p style="margin-top:12px"><b>Why the frame?</b> Inside a mobile home the neutral is kept separate from ground, and the steel frame is tied to the ground wire that runs back to the power pedestal. Bonding to the frame puts your coax ground on the same ground as the home's power. A rod by itself, with no tie to the frame, does not.</p>
     <div class="mh-kit">
@@ -1675,7 +1745,7 @@ html[data-theme="manual"] .thsel{background:#fffdf8;border:1.5px solid #1c1f26;b
       <figure><img src="training-img/stock-ground-tag.jpg?v=9910d0d7" alt="Green ground tag" loading="lazy"><figcaption><b>Green tag</b>Both ends of the wire</figcaption></figure>
     </div>
     <div class="bd-no"><b class="h">Never bond to the siding or skirting</b><p>The metal skin, skirting and trim of a mobile home are not ground. Bond to the steel frame (the I-beams underneath), never to the outside walls. The same "never" list applies here: no gas pipe, no plastic pipe.</p></div>
-    <p class="mh-note"><b>Plugged in with a cord?</b> A mobile home that plugs in with a power cord goes the NO way: rod at the ground block plus the bond to the frame. A travel trailer or RV isn't named in this code rule, but bond it the same way, to its steel frame, never the skin. These are code minimums (NEC 820.106, now in Article 800). If your company has a stricter procedure, follow it.</p>
+    <p class="mh-note"><b>Plugged in with a cord?</b> A mobile home that plugs in with a power cord goes the NO way: find a ground and bond it to the frame. A travel trailer or RV isn't named in this code rule, but bond it the same way, to its steel frame, never the skin. These are code minimums (NEC 820.106, now in Article 800). If your company has a stricter procedure, follow it.</p>
   </div>
   <div class="take">Bond to the <span class="k">home's existing ground</span>, highest option you can reach: bond block first, meter box clip last. <span class="k">Green tag on both ends.</span></div>
   <div class="bd-zoom" id="bd-zoom"><figure><img alt=""><figcaption></figcaption></figure></div>
