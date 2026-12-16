@@ -5076,7 +5076,7 @@ function grpLabel(g){ return (g.n>=1&&g.n<=5?g.n+' · ':'')+g.name; }
     var voRO=window.ResizeObserver?new ResizeObserver(function(es){ es.forEach(function(e){ voPaint(e.target); }); }):null;
     function voFlags(fs){ [].slice.call(fs.querySelectorAll('[data-flag]')).forEach(function(el){ voPaint(el); if(voRO) voRO.observe(el); }); }
     function voNoteOff(){ try{ return localStorage.getItem('rf-vo-note')==='off'; }catch(e){ return false; } }
-    function voNoteDone(){ try{ localStorage.setItem('rf-vo-note','off'); }catch(e){} [].slice.call(document.querySelectorAll('.vo-note')).forEach(function(n){ n.remove(); }); [].slice.call(document.querySelectorAll('.vo .vob.pulse')).forEach(function(b){ b.classList.remove('pulse'); }); }
+    function voNoteDone(){ try{ localStorage.setItem('rf-vo-note','off'); }catch(e){} [].slice.call(document.querySelectorAll('.vo-note')).forEach(function(n){ n.remove(); }); }
     MODS.forEach(function(m){ if(!VO[m.id]) return;
       var bar=document.createElement('div'); bar.className='vo';
       bar.innerHTML='<button class="vob" aria-label="Reproducir narración">▶</button><span class="vot"><b>🎙 Narración</b> <span class="tm">0:00</span></span><div class="vop" role="slider" aria-label="Posición de la narración"><i></i></div><span class="vol"></span><label><input type="checkbox" class="voa"> Reproducción automática</label><span class="vohint">Toca ▶ para oír este módulo: tu navegador necesita un toque antes de reproducir sonido.</span>';
@@ -5090,9 +5090,9 @@ function grpLabel(g){ return (g.n>=1&&g.n<=5?g.n+' · ':'')+g.name; }
       var fs=document.createElement('button'); fs.type='button'; fs.className='scsw lsw3'; fs.innerHTML='<i class="fl"><i class="fu" data-flag="us"></i><i class="fe" data-flag="es" data-ex="after"></i></i><i class="kn"></i>';
       fs.addEventListener('click',function(){ var to=lang==='es'?'en':'es'; fs.classList.toggle('es',to==='es'); setTimeout(function(){ var b=o.lang.querySelector('.vlb[data-l="'+to+'"]'); if(b) b.click(); },380); });
       o.lang.classList.add('flagmode'); o.lang.appendChild(fs); o.flag=fs; voFlags(fs);
-      /* "this module has audio" until the tech dismisses it or plays a voiceover once (remembered on this device) */
+      /* "this module has audio" card until the tech dismisses it or plays a voiceover once (remembered on this device); the pulse is separate (see sync) */
       if(!voNoteOff()){ var nt=document.createElement('div'); nt.className='vo-note'; nt.innerHTML='<span class="ic" aria-hidden="true">🎧</span><span><b>Este módulo tiene audio</b>Toca ▶ para escucharlo mientras lees. <small>Tu navegador necesita un toque antes de reproducir sonido.</small></span><button type="button" class="x" aria-label="Cerrar">×</button>';
-        nt.querySelector('.x').addEventListener('click',function(){ voNoteDone(); }); m.el.insertBefore(nt,bar); o.btn.classList.add('pulse'); }
+        nt.querySelector('.x').addEventListener('click',function(){ voNoteDone(); }); m.el.insertBefore(nt,bar); }
       try{ var rs=JSON.parse(sessionStorage.getItem('rf-vo-resume')||'null'); if(rs&&rs.id===m.id){ sessionStorage.removeItem('rf-vo-resume'); setTimeout(function(){ load(m.id); if(rs.play){ want=true; audio.play().then(sync,function(){}); } },400); } }catch(e){}
       o.btn.addEventListener('click',function(){ if(curId!==m.id) load(m.id); if(audio.paused){ want=true; audio.play().then(sync,function(){}); } else { want=false; audio.pause(); } });
       bar.querySelector('.vop').addEventListener('click',function(e){ if(curId!==m.id) load(m.id); var r=this.getBoundingClientRect(); var go=function(){ if(audio.duration) audio.currentTime=(e.clientX-r.left)/r.width*audio.duration; };
@@ -5112,7 +5112,7 @@ function grpLabel(g){ return (g.n>=1&&g.n<=5?g.n+' · ':'')+g.name; }
     audio.addEventListener('playing',function(){ voNoteDone(); });   /* actually playing (a blocked auto-play doesn't count) */
     paintLang();
     function sync(){ Object.keys(ui).forEach(function(k){ var o=ui[k], on=k===curId, play=on&&!audio.paused;
-      o.btn.textContent=play?'❚❚':'▶'; o.btn.setAttribute('aria-label',play?'Pausar narración':'Reproducir narración');
+      o.btn.textContent=play?'❚❚':'▶'; o.btn.classList.toggle('pulse',!play);   /* Dec 15 (Dillon): play buttons pulse whenever their audio isn't playing */ o.btn.setAttribute('aria-label',play?'Pausar narración':'Reproducir narración');
       var d=on&&audio.duration?audio.duration:0, t=on?audio.currentTime:0;
       o.tm.textContent=mm(t)+(d?' / '+mm(d):''); o.fill.style.width=(d?t/d*100:0)+'%'; if(play && !audio._fb) o.hint.style.display='none'; }); }
     ['play','pause','timeupdate','loadedmetadata','ended'].forEach(function(ev){ audio.addEventListener(ev,sync); });
