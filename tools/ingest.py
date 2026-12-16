@@ -12,6 +12,10 @@ Files it understands (recognized by name):
   qc_progress_<date>*.csv           Catalyst QC progress -> both team pages' Monthly QCs
   repeats_locked_<date>*.json       NSR FTR Detail repeats from the Tampermonkey script 0.2.0+, account numbers
                                     already locked with the site passcode -> both team pages' Repeats tab
+  itg_report_<Market>_<date>.json   the Shift Calendar site's Performance & Metrics report (Tampermonkey rankings
+                                    mirror) -> data/itg/<Market>.json (every report kept, shown as-is on the Tech
+                                    Metrics page) and the market roster in data/market.json (adds and supervisor moves
+                                    follow their report; nobody is removed)
 
 Refused on purpose:
   ftr_repeats_*.csv / anything with an account number column -> customer account numbers must never be
@@ -422,6 +426,124 @@ def do_repeats(path, pages, log):
 
 
 # ------------------------------------------------------------------ main
+# ---------------------------------------------------------------- ITG website report (rankings mirror, Dec 15)
+ITG_NUM = ['jobs', 'tu', 'prom', 'det', 'surveys', 'tnps', 'fails', 'ftr']
+ITG_TECH = ['id', 'name', 'sup', 'area'] + ITG_NUM
+ITG_SUP = ['sup', 'techs'] + ITG_NUM
+
+
+def title_case(s):
+    return re.sub(r"(^|[\s'-])(\S)", lambda m: m.group(1) + m.group(2).upper(), s.lower())
+
+
+def itg_keep(reports):
+    """Every report from the newest two fiscal months, then the last report of each older fiscal month."""
+    dates = sorted(reports)
+    if not dates:
+        return reports
+    months = sorted({fiscal_start(d) for d in dates})
+    recent = set(months[-2:])
+    keep = {d for d in dates if fiscal_start(d) in recent}
+    for fm in months:
+        if fm not in recent:
+            keep.add(max(d for d in dates if fiscal_start(d) == fm))
+    return {d: reports[d] for d in sorted(keep)}
+
+
+def do_itg(path, state, log):
+    name = os.path.basename(path)
+    m = re.match(r'itg_report_(broward|dade)_(\d{4}-\d{2}-\d{2})', name.lower())
+    if not m:
+        raise Bad('an ITG report must be named itg_report_<Broward or Dade>_<YYYY-MM-DD>.json (the mirror script names it).')
+    try:
+        r = json.load(open(path, encoding='utf-8'))
+    except Exception:
+        raise Bad('this ITG report isn\'t valid JSON. Download it again from the Shift Calendar site.')
+    market = 'Broward' if m.group(1) == 'broward' else 'Dade'
+    if r.get('kind') != 'itg_report' or r.get('market') != market or r.get('reportDate') != m.group(2):
+        raise Bad('the market or date inside the file doesn\'t match its name.')
+    techs, sups, area = r.get('techs') or [], r.get('sups') or [], r.get('area') or {}
+    if not techs or not sups:
+        raise Bad('the report has no techs or no supervisors.')
+    for t in techs:
+        if not re.match(r'^[A-Z0-9]{3,6}$', str(t.get('id', ''))):
+            raise Bad(f'tech number {t.get("id")!r} doesn\'t look like a tech number.')
+        for k in ITG_NUM:
+            v = t.get(k)
+            if v is not None and not (isinstance(v, (int, float)) and -100 <= v <= 100000):
+                raise Bad(f'{t["id"]}: {k} = {v!r} is out of range.')
+        for k in ('tu', 'ftr'):
+            if t.get(k) is not None and not 0 <= t[k] <= 100:
+                raise Bad(f'{t["id"]}: {k} = {t[k]} is not a percentage.')
+    if len({t['id'] for t in techs}) != len(techs):
+        raise Bad('a tech number shows up twice in the report.')
+    if area.get('jobs') is not None and sum(t.get('jobs') or 0 for t in techs) != area['jobs']:
+        raise Bad(f'the techs\' jobs add up to {sum(t.get("jobs") or 0 for t in techs)}, not the area total {area["jobs"]}.')
+    if any(r.get(k) for k in ('accountNumber', 'account_number')) or re.search(r'\b\d{12,}\b', json.dumps(r)):
+        raise Bad('the file has a long number that could be an account number; nothing was used.')
+    rep = {
+        'date': r['reportDate'], 'file': str(r.get('filename', ''))[:120], 'by': str(r.get('savedBy', ''))[:40],
+        'saved': str(r.get('savedAt', ''))[:30], 'site': str(r.get('site', ''))[:60],
+        'area': {k: area.get(k) for k in ['name', 'techs'] + ITG_NUM},
+        'sups': [[s.get(k) for k in ITG_SUP] for s in sups],
+        'techs': [[t.get(k) for k in ITG_TECH] for t in techs if t['id'] not in EXCLUDE],
+    }
+    ipath = os.path.join(ROOT, 'data', 'itg', f'{market}.json')
+    cur = json.load(open(ipath, encoding='utf-8')) if os.path.exists(ipath) else {
+        'market': market, 'note': 'Performance & Metrics reports from the Shift Calendar site, as they showed them. Written by tools/ingest.py.',
+        'tech_cols': ITG_TECH, 'sup_cols': ITG_SUP, 'reports': {}}
+    same = cur['reports'].get(rep['date']) == rep
+    cur['reports'][rep['date']] = rep
+    cur['reports'] = itg_keep(cur['reports'])
+    cur['latest'] = max(cur['reports'])
+    if not same:
+        os.makedirs(os.path.dirname(ipath), exist_ok=True)
+        json.dump(cur, open(ipath, 'w', encoding='utf-8'), separators=(',', ':'))
+        state.setdefault('itg_changed', []).append(f'data/itg/{market}.json')
+    a = rep['area']
+    log.append(f'- {market} report {nice(rep["date"])} ({rep["file"] or "no file name"}, uploaded by {rep["by"] or "?"}): '
+               f'{len(rep["techs"])} techs, {a.get("jobs")} jobs, tool usage {a.get("tu")}%, tNPS {a.get("tnps")}%, FTR {a.get("ftr")}%.'
+               + (' Already on the site.' if same else ''))
+    log.append(f'- Reports kept for {market}: {len(cur["reports"])} (newest {nice(cur["latest"])}).')
+    if rep['date'] != cur['latest']:
+        log.append('- Older than the newest report on the site, so the roster was left alone.')
+        return
+    # Roster follows their report: new techs are added and supervisors follow theirs. Nobody is removed, and a tech is
+    # never taken out of the other market: their two sites list some techs in both (Dec 15: 6125, I0KF, I0CW, I0QL).
+    mj = state['market_json']
+    mk = mj.setdefault('markets', {}).setdefault(market, {'team': market, 'roster': [], 'months': []})
+    known = {}
+    for mm in mj['markets'].values():
+        for t in mm.get('roster', []):
+            known[t['sup'].lower()] = t['sup']
+    names = {t['id']: t['name'] for mm in mj['markets'].values() for t in mm.get('roster', [])}
+    roster = mk.setdefault('roster', [])
+    by_id = {t['id']: t for t in roster}
+    moves = []
+    for row in rep['techs']:
+        tid, tname, tsup = row[0], row[1], row[2]
+        if not tsup:
+            continue
+        sup = known.get(tsup.lower()) or title_case(tsup)
+        known[sup.lower()] = sup
+        if tid not in by_id:
+            by_id[tid] = {'id': tid, 'name': names.get(tid) or title_case(tname), 'sup': sup}
+            roster.append(by_id[tid])
+            also = [om for om, omm in mj['markets'].items() if om != market and any(t['id'] == tid for t in omm.get('roster', []))]
+            moves.append(f'{tid} {by_id[tid]["name"]}: added under {sup}' + (f' (also stays on {", ".join(also)}, as on their site)' if also else ''))
+        elif by_id[tid]['sup'] != sup:
+            moves.append(f'{tid} {by_id[tid]["name"]}: {by_id[tid]["sup"]} → {sup}')
+            by_id[tid]['sup'] = sup
+    if moves:
+        roster.sort(key=lambda t: (t['sup'], t['name']))
+        state['market_changed'] = True
+        log.append(f'- {market} roster now follows their report ({len(moves)} change{"s" if len(moves) != 1 else ""}):')
+        log += [f'  - {x}' for x in moves]
+    gone = sorted(t['id'] for t in roster if t['id'] not in {row[0] for row in rep['techs']})
+    if gone:
+        log.append(f'- On our {market} roster but not on their report (kept; no jobs yet or gone): {", ".join(gone)}')
+
+
 def main(inbox):
     files = sorted(f for f in glob.glob(os.path.join(inbox, '*')) if os.path.isfile(f) and not os.path.basename(f).upper().startswith(('README', 'LAST_RUN')))
     stamp = now_et()
@@ -445,6 +567,18 @@ def main(inbox):
                           'inbox without being used. Use the Tampermonkey repeats button that makes repeats_locked_….json, or send it to Claude.')
             if low.startswith('roster_'):
                 raise Bad('roster files need a person to look over the changes. Send them to Claude.')
+            if low.startswith('itg_report') and low.endswith('.json'):
+                snap = json.dumps(state, default=str)
+                try:
+                    do_itg(f, state, log)
+                except Exception:
+                    state.clear(); state.update(json.loads(snap))
+                    raise
+                report.append(f'## ✅ {name}')
+                report += log
+                report.append('')
+                os.remove(f)
+                continue
             if low.startswith('repeats_locked') and low.endswith('.json'):
                 do_repeats(f, pages, log)
                 report.append(f'## ✅ {name}')
@@ -453,7 +587,7 @@ def main(inbox):
                 os.remove(f)
                 continue
             if not low.endswith('.csv'):
-                raise Bad('only the Tampermonkey CSV files (and repeats_locked_….json) go in the inbox.')
+                raise Bad('only the Tampermonkey CSV files (and repeats_locked_….json, itg_report_….json) go in the inbox.')
             if low.startswith('ontrac_pull'):
                 snap = (json.dumps({k: p.sets for k, p in pages.items()}, default=str), json.dumps(state, default=str))
                 try:
@@ -495,6 +629,7 @@ def main(inbox):
     if state.get('market_changed'):
         json.dump(state['market_json'], open(mpath, 'w', encoding='utf-8'), separators=(',', ':'))
         changed.append('data/market.json')
+    changed += state.get('itg_changed', [])
     report.append('Changed: ' + (', '.join(changed) if changed else 'nothing'))
     open(os.path.join(inbox, 'LAST_RUN.md'), 'w', encoding='utf-8').write('\n'.join(report) + '\n')
     print('\n'.join(report))
