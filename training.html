@@ -2683,6 +2683,7 @@ html[data-mode="dark"] #backsc .scn .fade{background:radial-gradient(ellipse 60%
     .sp-ans{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px} .sp-ans button.right{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 22%,var(--panel2))} .sp-ans button.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 18%,var(--panel2))}
     .sp-rule{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:14.5px;align-items:baseline}
     .sp-rule b:nth-child(odd){font-variant-numeric:tabular-nums;color:var(--ink)}
+    @media (max-width:600px){.sp-rule{grid-template-columns:1fr;gap:2px} .sp-rule span{margin-bottom:10px}}
     /* XM2-M settings replica */
     .xm{background:#1c1c1e;border-radius:18px;padding:6px 16px;max-width:420px;color:#f2f2f7;font:15px -apple-system,Segoe UI,Roboto,sans-serif}
     .xm .r{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid #38383a} .xm .r:last-child{border-bottom:0}
