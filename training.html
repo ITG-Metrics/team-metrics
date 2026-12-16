@@ -2749,7 +2749,7 @@ html[data-mode="dark"] #backsc .scn .fade{background:radial-gradient(ellipse 60%
       </div>
       <div class="box"><p id="sp-xm-txt"></p>
         <div class="collist plain" style="margin-top:10px">
-          <div><b>Diplexer</b> — has to match the node's split. It decides where the meter stops listening for upstream on the ingress scan.</div>
+          <div><b>Diplexer</b> — has to match the node's split. It sets how high the ingress scan checks for noise coming back from the house. (You run that scan on the drop going to the house, never on the tap.)</div>
           <div><b>Thresholds → PHT</b> — so the meter grades readings against the same limits the PHT uses.</div>
           <div><b>Max Frequency → 1.2 GHz</b> — so the scan shows the whole band, including the top of the second OFDM block.</div>
           <div><b>Save Settings</b> — tap it at the bottom of the page so the meter keeps them after a restart.</div>
@@ -2763,7 +2763,7 @@ html[data-mode="dark"] #backsc .scn .fade{background:radial-gradient(ellipse 60%
   <div class="card">
     <h3>Common mistakes</h3>
     <div class="collist plain">
-      <div><b>Diplexer left on 42 at a mid-split node</b> — the ingress scan stops at 42 MHz. Our OFDMA upstream block runs from about 40 to 84 MHz, so noise sitting there never shows up and a bad drop can pass.</div>
+      <div><b>Diplexer left on 42 at a mid-split node</b> — you run the ingress scan on the drop going to the house, and with the Diplexer on 42 the meter only checks that drop up to 42 MHz. Our OFDMA upstream runs from about 40 to 84 MHz, so noise the house wiring lets in between 42 and 85 never gets checked, and a drop that hurts the OFDMA block can still pass.</div>
       <div><b>Diplexer on 85 at a sub-split node</b> — the meter filters out the low downstream channels (about 54–108 MHz), so they look missing. That's the meter, not the plant.</div>
       <div><b>Calling the 85–108 gap a suck-out</b> — on mid-split, nothing is supposed to be there. A suck-out is a dip in the middle of channels that are there.</div>
       <div><b>An old 42 MHz drop amp or filter on a mid-split home</b> — it blocks the OFDMA block. Watch for high TX or the block not ranging. Take it out.</div>
@@ -2773,7 +2773,7 @@ html[data-mode="dark"] #backsc .scn .fade{background:radial-gradient(ellipse 60%
 
   <div class="take">Highest upstream + first downstream = your plant. Ours is <span class="k">mid-split: up to 85, down from 108</span>. Set the meter's <span class="k">Diplexer to match</span> before the ingress scan.</div>
   <button class="scriptbtn" data-script="s-split" style="margin-top:14px">🎙 Voiceover script</button>
-  <div class="script" id="s-split"><span class="lbl">Module 3.4 · ~1:00</span><p>Every node splits the cable into upstream and downstream, but not always in the same place. There are four setups. Sub-split: upstream stops at 42, and downstream starts around 54. Mid-split, which is our normal plant: upstream runs up to 85, nothing between 85 and 108, and downstream starts at 108. High-split: upstream runs up to 204, and downstream doesn't start until about 258. And FDX: upstream and downstream share the same frequencies above 108, and the PHT shows a D4.0 OFDMA Upstream table. The quick way to tell: look at the highest upstream frequency on the PHT and the first downstream channel on the scan. Then set your meter to match. In the XM app, go to Configuration, Meter Settings, and set the diplexer to 85 on a mid-split node, 42 on sub-split. Set Thresholds to PHT and Max Frequency to 1.2 gigahertz, then save. If you leave the diplexer on 42 at a mid-split node, your ingress scan misses the whole OFDMA block.</p></div>
+  <div class="script" id="s-split"><span class="lbl">Module 3.4 · ~1:00</span><p>Every node splits the cable into upstream and downstream, but not always in the same place. There are four setups. Sub-split: upstream stops at 42, and downstream starts around 54. Mid-split, which is our normal plant: upstream runs up to 85, nothing between 85 and 108, and downstream starts at 108. High-split: upstream runs up to 204, and downstream doesn't start until about 258. And FDX: upstream and downstream share the same frequencies above 108, and the PHT shows a D4.0 OFDMA Upstream table. The quick way to tell: look at the highest upstream frequency on the PHT and the first downstream channel on the scan. Then set your meter to match. In the XM app, go to Configuration, Meter Settings, and set the diplexer to 85 on a mid-split node, 42 on sub-split. Set Thresholds to PHT and Max Frequency to 1.2 gigahertz, then save. If you leave the diplexer on 42 at a mid-split node, the ingress scan on the drop only checks up to 42. Noise from the house between 42 and 85, right where our OFDMA upstream lives, never gets checked.</p></div>
 </section>
 
 <script>
@@ -2823,7 +2823,7 @@ html[data-mode="dark"] #backsc .scn .fade{background:radial-gradient(ellipse 60%
     {a:'mid',meta:'Meter diplexer: 85 MHz',why:'Mid-split. The upstream OFDMA block runs up to about 84 MHz, nothing sits from 85 to 108, and the first downstream channel is at 108.'},
     {a:'sub',meta:'Meter diplexer: 42 MHz',why:'Sub-split. Every upstream carrier is under 42 MHz with no OFDMA block above it, and the downstream starts down at about 54 MHz.'},
     {a:'fdx',meta:'Meter diplexer: 204 MHz',why:'FDX. Upstream blocks sit above 108 MHz, underneath downstream channels that read lower than the rest. Confirm with Node State = FDX and the D4.0 OFDMA table.'},
-    {a:'mid',hide:true,meta:'Meter diplexer: 42 MHz',why:'Mid-split, with the meter set wrong. The empty 54–108 range and downstream starting at 108 give it away. The OFDMA block is missing because the diplexer is on 42: switch it to 85 and the block shows up.'},
+    {a:'mid',meta:'Meter diplexer: 42 MHz',why:'Mid-split: the OFDMA block runs up to about 84 MHz and the downstream starts at 108. But the meter is set wrong for this node. With the Diplexer on 42, the ingress scan on the drop only checks up to 42 MHz. Switch it to 85 before you run it.'},
     {a:'high',meta:'Meter diplexer: 204 MHz',why:'High-split. The upstream runs past 85 all the way to about 204 MHz, and the downstream doesn\'t start until about 258.'}];
   var si=0, right=0, tried=0;
   function bars(lo,hi,lvl,opts){ opts=opts||{}; for(var f=lo; f+6<=hi+0.1; f+=6){ var t=(f-108)/900*6, v=lvl+t+Math.sin(f*1.7)*0.8; var y=yL(v); mk(scan,'rect',{x:X(f),y:y,width:Math.max(1.4,X(f+6)-X(f)-0.8),height:base-y,fill:opts.c||C.dn,opacity:opts.o||.8}); } }
@@ -5691,7 +5691,7 @@ function grpLabel(g){ return (g.n>=1&&g.n<=5?g.n+' · ':'')+g.name; }
       maps:[['The Design Map won\u2019t load. What do you check first?',['That F5 Access says Connected','That the XM app is updated','That location is on'],'The plant map only loads over the Comcast BP VPN, so F5 has to be connected first.'],
         ['When you add the configuration in F5, which switch has to be on?',['Web Logon','Use Certificate','Connect On Demand'],'Turn on Web Logon so you sign in with your work BP login. Leave the others off.']],
       split:[['The PHT shows an upstream OFDMA block up to about 84 MHz, and the first downstream channel is at 108. What plant is it?',['Mid-split','Sub-split','FDX'],'Upstream to 85, nothing from 85 to 108, downstream from 108: that\u2019s mid-split, our normal plant.'],
-        ['You\u2019re on a mid-split node and the meter\u2019s Diplexer is on 42 MHz. What goes wrong?',['The ingress scan misses noise in the OFDMA block (about 40\u201384 MHz)','Nothing: 42 covers the whole upstream','The OFDM downstream blocks disappear'],'Set the Diplexer to 85 on mid-split, or the scan stops at 42 and a noisy drop can pass.']],
+        ['You\u2019re on a mid-split node and the meter\u2019s Diplexer is on 42 MHz. What goes wrong?',['The ingress scan on the drop only checks up to 42 MHz, so noise from the house in the OFDMA range (42\u201385 MHz) isn\u2019t checked','Nothing: 42 covers the whole upstream','The OFDM downstream blocks disappear'],'Set the Diplexer to 85 on mid-split so the ingress scan checks the drop across the whole upstream band, where the OFDMA block lives.']],
       fdx:[['On the D4.0 OFDMA Upstream table, what range must Actual Tx Power be in?',['25–54 dBmV','33–53 dBmV','Under 3 dB'],'FDX OFDMA upstream has its own window: 25 to 54 dBmV.'],
         ['What lets FDX send upstream and downstream on the same frequencies?',['Echo cancellation at the node','A bigger diplexer in the house','Higher TX power'],'The node cancels out its own downstream so it can still hear the modems talking up.']],
       drop:[['How far past the front of the fitting should the center conductor stick out?',['About ⅛ inch','Flush or recessed','About an inch'],'About ⅛ inch makes solid contact without bending or damaging the port.'],
