@@ -3389,15 +3389,23 @@ html[data-mode="dark"] #backsc .scn .fade{background:radial-gradient(ellipse 60%
     .fq-score{font-size:44px;font-weight:800;line-height:1;margin:6px 0}
     .fq-rev{display:grid;gap:8px;margin-top:12px} .fq-rev div{padding:10px 12px;border-radius:10px;background:var(--panel2);border:1px solid var(--line);font-size:14px}
     .fq-rev b.no{color:#ff8a8e} .fq-rev a{color:var(--dot)}
+    .fq-opts button.picked{border-color:var(--dot);background:color-mix(in srgb,var(--dot) 16%,var(--panel2))}
+    .fq-pass{color:var(--acc)} .fq-fail{color:var(--ink)} .fq-revq{padding:10px 12px;border-radius:10px;background:var(--panel2);border:1px solid var(--line);font-size:14px;line-height:1.45}
+    .fq-revq .a{display:block;margin-top:4px;color:var(--ink)} .fq-revq .w{display:block;margin-top:4px;color:var(--mut)}
+    .fq-modal{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;background:rgba(0,0,0,.55);padding:16px}
+    .fq-modal .bx{width:min(420px,100%);background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 20px 60px #0007;display:grid;gap:10px}
+    .fq-modal h3{margin:0;color:var(--ink)} .fq-modal p{margin:0;color:var(--mut)} .fq-modal label{display:grid;gap:4px;font-size:13px;color:var(--mut)}
+    .fq-modal input{padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);font:inherit;font-size:15px}
+    .fq-modal .row{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap} .fq-modal .msg{font-size:13.5px;color:var(--mut);min-height:1em} .fq-modal .msg.bad{color:#ff8a8e}
   </style>
   <div class="mhead"><span class="tag">Ponte a prueba</span><h2>🏁 Examen final</h2>
-  <p>Preguntas de cada módulo, más <span class="k">casos reales de troubleshooting</span>. Escoge una respuesta para ver por qué está bien o mal. Al final vas a ver tu puntaje y a qué módulos regresar.</p></div>
+  <p>Preguntas de cada módulo, más <span class="k">casos reales de troubleshooting</span>. Este es el examen final: las respuestas se muestran al final, con lo que debes repasar. <b>Apruebas con 36 de 40 (90%).</b> Puedes repetirlo las veces que necesites.</p></div>
   <div class="card" id="fq-card">
     <div class="fq-top"><span class="fq-meta" id="fq-pos"></span><div class="fq-bar"><i id="fq-prog"></i></div><span class="fq-meta" id="fq-pts"></span></div>
     <div id="fq-body"></div>
   </div>
   <button class="scriptbtn" data-script="s-quiz" style="margin-top:14px">🎙 Guion de la narración</button>
-  <div class="script" id="s-quiz"><span class="lbl">Módulo 5.2 · ~0:15</span><p>Hora de ponerte a prueba. Cuarenta preguntas y escenarios de campo de todos los módulos. Escoge una respuesta para ver por qué está bien o mal. Al final vas a ver tu puntuación, y una lista de los módulos a los que vale la pena regresar.</p></div>
+  <div class="script" id="s-quiz"><span class="lbl">Módulo 5.2 · ~0:15</span><p>Hora de ponerte a prueba. Cuarenta preguntas y escenarios de campo de todos los módulos. Este es el examen final, así que las respuestas se muestran al final, con lo que debes repasar. Apruebas con treinta y seis de cuarenta, y puedes repetirlo las veces que necesites.</p></div>
 </section>
 
 <!-- ===================== CHEAT SHEET ===================== -->
@@ -4581,7 +4589,7 @@ function grpLabel(g){ return (g.n>=1&&g.n<=5?g.n+' · ':'')+g.name; }
     var i=0, answers=[], best=0; try{ best=+(localStorage.getItem('rf-quiz-best')||0); }catch(e){}
     function title(id){ var m=MODS.filter(function(x){ return x.id===id; })[0]; return m?((m.code&&m.num?'Módulo '+m.code+': ':'')+m.el.getAttribute('data-title')):id; }
     function head(){ $('fq-pos').textContent=i<Q.length?'Pregunta '+(i+1)+' de '+Q.length:'Listo'; $('fq-prog').style.width=(Math.min(i,Q.length)/Q.length*100)+'%';
-      var right=answers.filter(function(a){ return a.ok; }).length; $('fq-pts').textContent=right+' bien'+(best?' · mejor '+best+'/'+Q.length:''); }
+      $('fq-pts').textContent=i<Q.length?'Se aprueba con 36 de 40'+(best?' · mejor '+best+'/'+Q.length:''):(best?'mejor '+best+'/'+Q.length:''); }
     function shuffle(n){ var a=[]; for(var k=0;k<n;k++) a.push(k); for(k=n-1;k>0;k--){ var j=Math.floor(Math.random()*(k+1)); var t=a[k]; a[k]=a[j]; a[j]=t; } return a; }
     function show(){ head(); if(i>=Q.length) return done();
       var q=Q[i], ord=shuffle(q[3].length);
@@ -4589,20 +4597,44 @@ function grpLabel(g){ return (g.n>=1&&g.n<=5?g.n+' · ':'')+g.name; }
         '<div class="fq-opts"></div><div class="take fq-why"></div><div class="fq-nav"><button id="fq-next" style="display:none">Siguiente pregunta →</button></div>';
       if(q[6]) draw($('fq-scan'),SCN[q[6]](),{limits:true});
       var box=body.querySelector('.fq-opts'), why=body.querySelector('.fq-why');
-      ord.forEach(function(k){ var b=document.createElement('button'); b.textContent=q[3][k]; b.addEventListener('click',function(){ if(answers[i]) return;
-        var ok=k===q[4]; answers[i]={ok:ok}; box.querySelectorAll('button').forEach(function(x,n){ if(ord[n]===q[4]) x.classList.add('right'); });
-        if(!ok) b.classList.add('wrong'); why.className='take fq-why show'+(ok?'':' bad'); why.innerHTML=(ok?'<b>Correcto.</b> ':'<b>No exactamente.</b> ')+q[5]+' <a href="#'+q[0]+'" style="color:var(--dot)">Repasar '+title(q[0])+' →</a>';
-        var nx=$('fq-next'); nx.style.display=''; nx.textContent=i<Q.length-1?'Siguiente pregunta →':'Ver mi puntaje →'; head(); }); box.appendChild(b); });
+      // Dec 16 (Dillon): exam mode. Answers stay hidden until the end; a pick can be changed until Next.
+      ord.forEach(function(k){ var b=document.createElement('button'); b.textContent=q[3][k]; b.addEventListener('click',function(){
+        answers[i]={ok:k===q[4],pick:k}; box.querySelectorAll('button').forEach(function(x){ x.classList.remove('picked'); }); b.classList.add('picked');
+        var nx=$('fq-next'); nx.style.display=''; nx.textContent=i<Q.length-1?'Siguiente pregunta →':'Ver mi puntaje →'; }); box.appendChild(b); });
       $('fq-next').addEventListener('click',function(){ i++; show(); var c=$('fq-card'); if(c.scrollIntoView) c.scrollIntoView({block:'start',behavior:reduce?'auto':'smooth'}); });
     }
+    var PASS=Math.ceil(Q.length*0.9);
     function done(){ var right=answers.filter(function(a){ return a.ok; }).length; if(right>best){ best=right; try{ localStorage.setItem('rf-quiz-best',String(best)); }catch(e){} } head();
-      var pct=Math.round(right/Q.length*100), miss={};
-      Q.forEach(function(q,k){ if(answers[k] && !answers[k].ok) (miss[q[0]]=miss[q[0]]||[]).push(k+1); });
-      var msg=pct>=90?'Excelente: estás listo para el campo.':pct>=75?'Bien. Repasa los módulos de abajo.':'Vale la pena darles otra pasada a los módulos de abajo.';
-      body.innerHTML='<div class="fq-score">'+right+' / '+Q.length+'</div><p style="color:var(--ink);font-size:16px">'+pct+'% — '+msg+'</p>'+
-        (Object.keys(miss).length?'<h3 style="margin-top:14px">Regresa a</h3><div class="fq-rev">'+Object.keys(miss).sort(function(x,y){ var ix=MODS.findIndex(function(m){return m.id===x;}), iy=MODS.findIndex(function(m){return m.id===y;}); return ix-iy; }).map(function(id){ return '<div><a href="#'+id+'"><b>'+title(id)+'</b></a>: pregunta fallada'+(miss[id].length>1?'s ':' ')+miss[id].join(', ')+'</div>'; }).join('')+'</div>':'<div class="take">Las contestaste todas bien. 🎉</div>')+
-        '<div class="fq-nav"><button id="fq-again">↻ Hacerlo otra vez</button></div>';
-      $('fq-again').addEventListener('click',function(){ i=0; answers=[]; show(); }); }
+      var pct=Math.round(right/Q.length*100), ok=right>=PASS, missed=[];
+      Q.forEach(function(q,k){ if(!answers[k] || !answers[k].ok) missed.push(k); });
+      body.innerHTML='<div class="fq-score '+(ok?'fq-pass':'fq-fail')+'">'+right+' / '+Q.length+'</div><p style="color:var(--ink);font-size:16px"><b>'+(ok?'✅ ¡Aprobaste!':'Todavía no: necesitas 36 de 40 (90%) para aprobar.')+'</b> '+pct+'%</p>'+
+        (ok?'<div class="fq-nav"><button id="fq-rec">'+(recDone()?'✓ Tu aprobación quedó registrada.':'Registrar mi aprobación')+'</button></div>':'')+
+        (missed.length?'<h3 style="margin-top:14px">Lo que fallaste</h3><div class="fq-rev">'+missed.map(function(k){ var q=Q[k]; return '<div class="fq-revq"><b>'+(k+1)+'. '+q[2]+'</b><span class="a">Respuesta correcta: '+q[3][q[4]]+'</span><span class="w">'+q[5]+' <a href="#'+q[0]+'">'+title(q[0])+' →</a></span></div>'; }).join('')+'</div>':'<div class="take">Las contestaste todas bien. 🎉</div>')+
+        '<div class="fq-nav"><button id="fq-again">↻ Hacer el examen otra vez</button></div>';
+      $('fq-again').addEventListener('click',function(){ i=0; answers=[]; show(); });
+      if(ok){ $('fq-rec').addEventListener('click',function(){ recPopup(right); }); if(!recDone()) recPopup(right); } }
+    // ---- record a pass on the Index site (Firestore REST, project tech-info-d; staff-only to read). cand = the candidate's onboarding link, if they came from it.
+    try{ var cq=new URLSearchParams(location.search).get('cand'); if(cq && /^[A-Za-z0-9]{30,64}$/.test(cq)) localStorage.setItem('rf-cand',cq); }catch(e){}
+    function recDone(){ try{ return localStorage.getItem('rf-pass-recorded')==='1'; }catch(e){ return false; } }
+    function recPopup(score){
+      var saved={}; try{ saved=JSON.parse(localStorage.getItem('rf-pass-who')||'{}'); }catch(e){}
+      var esc=function(v){ return String(v||'').replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); };
+      var m=document.createElement('div'); m.className='fq-modal'; m.setAttribute('role','dialog'); m.setAttribute('aria-modal','true');
+      m.innerHTML='<form class="bx"><h3>🎓 Aprobaste el examen final de RF</h3><p>Escribe tu nombre y correo para que ITG tenga el registro de tu aprobación.</p><label>Nombre completo<input name="n" autocomplete="name" maxlength="120" value="'+esc(saved.n)+'"></label><label>Correo electrónico<input name="e" type="email" autocomplete="email" maxlength="120" value="'+esc(saved.e)+'"></label><div class="msg"></div><div class="row"><button type="button" class="ghost" data-x>Ahora no</button><button type="submit">Enviar</button></div></form>';
+      document.body.appendChild(m); var f=m.querySelector('form'), msg=m.querySelector('.msg'); setTimeout(function(){ f.n.focus(); },50);
+      m.querySelector('[data-x]').addEventListener('click',function(){ m.remove(); });
+      f.addEventListener('submit',function(ev){ ev.preventDefault();
+        var n=f.n.value.trim().replace(/\s+/g,' '), e=f.e.value.trim();
+        if(n.length<2 || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)){ msg.className='msg bad'; msg.textContent='Escribe tu nombre completo y un correo válido.'; return; }
+        var cand=''; try{ cand=localStorage.getItem('rf-cand')||''; localStorage.setItem('rf-pass-who',JSON.stringify({n:n,e:e})); }catch(x){}
+        var fields={name:{stringValue:n},email:{stringValue:e},score:{integerValue:String(score)},total:{integerValue:String(Q.length)},course:{stringValue:'rf'},lang:{stringValue:'es'},at:{stringValue:new Date().toISOString()}};
+        if(cand) fields.cand={stringValue:cand};
+        var btn=f.querySelector('[type=submit]'); btn.disabled=true; msg.className='msg'; msg.textContent='…';
+        fetch('https://firestore.googleapis.com/v1/projects/tech-info-d/databases/(default)/documents/trainingResults?key=AIzaSyDf490H0uuzxJ4GOyxT8HGhG0vqmvx6VoM',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields:fields})})
+          .then(function(r){ if(!r.ok) throw new Error(r.status); try{ localStorage.setItem('rf-pass-recorded','1'); }catch(x){} msg.textContent='Registrado. Tu supervisor ya lo puede ver.'; var rb=$('fq-rec'); if(rb) rb.textContent='✓ Tu aprobación quedó registrada.'; setTimeout(function(){ m.remove(); },2200); })
+          .catch(function(){ btn.disabled=false; msg.className='msg bad'; msg.textContent='No se pudo enviar. Revisa tu conexión e inténtalo otra vez.'; });
+      });
+    }
     show();
   })();
 
