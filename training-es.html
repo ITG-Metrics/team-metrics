@@ -32,6 +32,33 @@ button.on{background:color-mix(in srgb,var(--acc) 16%,var(--panel2));border-colo
 .vo .vop i{position:absolute;left:0;top:0;bottom:0;border-radius:3px;background:var(--acc);width:0}
 .vo label{font-size:12.5px;color:var(--mut);display:inline-flex;align-items:center;gap:6px;cursor:pointer;white-space:nowrap}
 .vo .vohint{flex-basis:100%;font-size:12.5px;color:var(--warn);display:none}
+/* Dec 15 (Dillon): voiceover language = the scorecard's US / Spain flag slider; "this module has audio" card above each bar */
+.scsw-hide{display:none !important}
+.scsw{position:relative;display:inline-block;flex:0 0 auto;width:64px;height:30px;border-radius:999px;overflow:hidden;isolation:isolate;cursor:pointer;border:1px solid #d3d8df;padding:0;font:inherit;vertical-align:middle;
+  -webkit-tap-highlight-color:transparent}
+.scsw:focus-visible{outline:2px solid var(--cds-chart-axis,#3b82f6);outline-offset:2px}
+.scsw i{position:absolute;display:block;pointer-events:none}
+/* --- language --- */
+.lsw3{background:#e6e9ee radial-gradient(rgba(0,0,0,.09) .6px,transparent 1px) 0 0/4px 4px;box-shadow:inset 2px 2px 4px rgba(0,0,0,.14),inset -2px -2px 4px rgba(255,255,255,.9)}
+html[data-mode="dark"] .lsw3{background:#1f2633 radial-gradient(rgba(255,255,255,.06) .6px,transparent 1px) 0 0/4px 4px;border-color:#2e3747;box-shadow:inset 2px 2px 5px rgba(0,0,0,.45),inset -1px -1px 3px rgba(255,255,255,.06)}
+.lsw3 .fl{inset:3px;border-radius:999px;overflow:hidden}
+.lsw3 .fl::before{content:"";position:absolute;inset:0;z-index:3;border-radius:inherit;background:linear-gradient(180deg,rgba(255,255,255,.38) 0,rgba(255,255,255,.1) 38%,rgba(255,255,255,0) 52%,rgba(0,0,0,.16) 100%),linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.1) 22%,rgba(0,0,0,.07) 44%,rgba(255,255,255,.09) 66%,rgba(0,0,0,.06) 86%,rgba(255,255,255,0))}
+.lsw3 .fl::after{content:"";position:absolute;inset:0;z-index:3;border-radius:inherit;box-shadow:inset 1px 1px 3px rgba(0,0,0,.35)}
+.lsw3 .fu,.lsw3 .fe{inset:0;background-size:100% 100%;background-repeat:no-repeat;transition:clip-path .55s cubic-bezier(.6,0,.2,1)}
+.lsw3 .fu{background-color:#b31942;clip-path:inset(0 11px 0 0 round 999px)} .lsw3 .fe{background-color:#f1bf00;clip-path:inset(0 0 0 100% round 999px)}
+.lsw3.es .fu{clip-path:inset(0 100% 0 0 round 999px)} .lsw3.es .fe{clip-path:inset(0 0 0 11px round 999px)}
+.lsw3 .kn{top:2px;bottom:2px;aspect-ratio:1;border-radius:50%;left:calc(100% - 2px);transform:translateX(-100%);z-index:4;background:radial-gradient(circle at 35% 30%,#fff,#eef0f3 55%,#d3d7dd);box-shadow:1px 2px 4px rgba(0,0,0,.3),inset -1px -1px 2px rgba(0,0,0,.08);transition:left .55s cubic-bezier(.6,0,.2,1),transform .55s cubic-bezier(.6,0,.2,1)}
+html[data-mode="dark"] .lsw3 .kn{background:radial-gradient(circle at 35% 30%,#eef0f3,#c9ced6 55%,#9aa1ab);box-shadow:1px 2px 5px rgba(0,0,0,.6)}
+.lsw3.es .kn{left:2px;transform:none}
+.lsw3:hover .kn{transform:translateX(calc(-100% - 2px))} .lsw3.es:hover .kn{transform:translateX(2px)}
+
+.vo .vol.flagmode{border:0;overflow:visible;border-radius:0} .vo .vol.flagmode .vlb{display:none}
+.vo-note{display:flex;gap:12px;align-items:flex-start;margin:6px 0 8px;padding:11px 14px;border-radius:12px;border:1px solid color-mix(in srgb,var(--acc) 45%,var(--line));background:color-mix(in srgb,var(--acc) 10%,var(--panel2));font-size:13.5px;line-height:1.45;color:var(--ink)}
+.vo-note .ic{font-size:20px;line-height:1} .vo-note b{display:block;margin-bottom:1px} .vo-note small{color:var(--mut)}
+.vo-note .x{margin-left:auto;border:0;background:transparent;color:var(--mut);font-size:18px;line-height:1;cursor:pointer;padding:2px 6px}
+.vo .vob.pulse{animation:voPulse 1.8s ease-out infinite}
+@keyframes voPulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--acc) 55%,transparent)}100%{box-shadow:0 0 0 12px transparent}}
+@media (prefers-reduced-motion:reduce){.vo .vob.pulse{animation:none}.scsw i{transition:none!important}}
 .vo .vol{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden} .vo .vlb{border:0;border-radius:0;padding:4px 10px;font-size:12px;background:transparent;color:var(--mut)} .vo .vlb.on{background:color-mix(in srgb,var(--acc) 22%,transparent);color:var(--ink);font-weight:700}
 </style>
 <style id="pc-layout">
@@ -5009,6 +5036,47 @@ function grpLabel(g){ return (g.n>=1&&g.n<=5?g.n+' · ':'')+g.name; }
     /* narration language follows the page: English page = English, Spanish page = Spanish. The EN/ES buttons switch the whole page (and resume the voiceover there). */
     if(!LANGS[lang]) lang='en';
     function mm(t){ t=Math.max(0,Math.floor(t||0)); return Math.floor(t/60)+':'+String(t%60).padStart(2,'0'); }
+    /* Dec 15: flags (same drawings as the scorecard's slider) and the audio card's on/off memory */
+      function star(cx,cy,r){ var p=''; for(var k=0;k<10;k++){ var ang=-Math.PI/2+k*Math.PI/5, rr=k%2?r*.382:r; p+=(k?'L':'M')+(cx+rr*Math.cos(ang)).toFixed(2)+' '+(cy+rr*Math.sin(ang)).toFixed(2); } return p+'Z'; }
+      function usSVG(W,H){ var h=H/13, o='', ch=h*7, cw=Math.min(W*.46,ch*1.41*1.15);
+        for(var i=0;i<13;i++) o+='<rect x="0" y="'+(i*h).toFixed(2)+'" width="'+W+'" height="'+(h+.05).toFixed(2)+'" fill="'+(i%2?'#ffffff':'#b31942')+'"/>';
+        o+='<rect width="'+cw.toFixed(2)+'" height="'+ch.toFixed(2)+'" fill="#0a3161"/>';
+        var st='', r=Math.max(ch*.06,.62);
+        for(var row=0;row<9;row++){ var y=ch*(row+1)/10, n=row%2?5:6; for(var c=0;c<n;c++){ var x=cw*(row%2?(2*c+2):(2*c+1))/12; st+=star(x,y,r); } }
+        o+='<path d="'+st+'" fill="#fff"/>';
+        return '<svg xmlns="http://www.w3.org/2000/svg" width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'" shape-rendering="geometricPrecision">'+o+'</svg>'; }
+      function esSVG(W,H,ex){ var o='<rect width="'+W+'" height="'+H+'" fill="#aa151b"/><rect y="'+(H/4)+'" width="'+W+'" height="'+(H/2)+'" fill="#f1bf00"/>';
+        var s=(H*.46)/40, cx=ex==='after'?H*1.6:Math.max(H*.62,9), tx=cx-20*s, ty=H/2-21*s, k='stroke="#5a3d00" stroke-width="0.6" stroke-linejoin="round"';
+        var e=''
+        /* pillars of Hercules */
+        +[3,33].map(function(x){ return '<rect x="'+x+'" y="13" width="4" height="21" fill="#c9c9c9" '+k+'/><rect x="'+(x-1)+'" y="11" width="6" height="2.2" fill="#e0b400" '+k+'/><rect x="'+(x-1)+'" y="33.5" width="6" height="2.5" fill="#e0b400" '+k+'/><path d="M'+(x-1.6)+' 21.5 H'+(x+5.6)+' V24.5 H'+(x-1.6)+'Z" fill="#c8102e" '+k+'/><path d="M'+(x-.6)+' 11 L'+(x+.4)+' 7.5 L'+(x+2)+' 9.5 L'+(x+3.6)+' 7.5 L'+(x+4.6)+' 11Z" fill="#f1bf00" '+k+'/>'; }).join('')
+        /* shield */
+        +'<clipPath id="shc"><path d="M11 12 H29 V26 Q29 33.5 20 35 Q11 33.5 11 26Z"/></clipPath>'
+        +'<g clip-path="url(#shc)"><rect x="11" y="12" width="9" height="11" fill="#c8102e"/><rect x="14" y="15" width="3" height="5" fill="#f1bf00"/><rect x="13.4" y="14.2" width="1" height="1.2" fill="#f1bf00"/><rect x="15.5" y="14.2" width="1" height="1.2" fill="#f1bf00"/><rect x="17.6" y="14.2" width="1" height="1.2" fill="#f1bf00"/>'
+        +'<rect x="20" y="12" width="9" height="11" fill="#f4f1ea"/><path d="M22.5 20 q.5-4 2.6-4.6 q1.8.3 1.4 2.1 q-.6 .7-1.3 .5 q.4 1.6-.3 2.8Z" fill="#7a2a8c"/>'
+        +'<rect x="11" y="23" width="9" height="12" fill="#f1bf00"/><rect x="12.2" y="23" width="1.3" height="12" fill="#c8102e"/><rect x="14.8" y="23" width="1.3" height="12" fill="#c8102e"/><rect x="17.4" y="23" width="1.3" height="12" fill="#c8102e"/>'
+        +'<rect x="20" y="23" width="9" height="12" fill="#c8102e"/><path d="M21.6 25 h5.8 v6 h-5.8z M23.2 26.6 h2.6 v2.8 h-2.6z" fill="none" stroke="#f1bf00" stroke-width=".8"/>'
+        +'<path d="M18.8 33.2 q1.2-1.8 2.4 0 q-1.2 1.4-2.4 0z" fill="#3a7d2c"/></g>'
+        +'<path d="M11 12 H29 V26 Q29 33.5 20 35 Q11 33.5 11 26Z" fill="none" '+k+'/>'
+        +'<ellipse cx="20" cy="23" rx="2.7" ry="3.1" fill="#1f3a93" stroke="#c8102e" stroke-width="1"/><path d="M18.9 23 h2.2 M20 21.9 v2.2" stroke="#f1bf00" stroke-width=".5"/>'
+        /* royal crown */
+        +'<path d="M12.5 11.6 H27.5 L28.4 7.8 Q24.5 9.6 20 9.6 Q15.5 9.6 11.6 7.8Z" fill="#f1bf00" '+k+'/>'
+        +'<path d="M13.4 8.4 Q14.6 3.6 20 2.8 Q25.4 3.6 26.6 8.4" fill="#c8102e" '+k+'/>'
+        +'<path d="M20 2.8 V9.6 M16.4 3.9 Q17 7 16.2 9.2 M23.6 3.9 Q23 7 23.8 9.2" fill="none" stroke="#f1bf00" stroke-width=".9"/>'
+        +'<circle cx="20" cy="1.6" r="1.1" fill="#f1bf00" '+k+'/><rect x="13" y="10.2" width="14" height="1.4" fill="#e0a800"/>'
+        +'<circle cx="15.2" cy="10.9" r=".45" fill="#1f3a93"/><circle cx="20" cy="10.9" r=".5" fill="#c8102e"/><circle cx="24.8" cy="10.9" r=".45" fill="#3a7d2c"/>';
+        o+='<g transform="translate('+tx.toFixed(2)+' '+ty.toFixed(2)+') scale('+s.toFixed(4)+')">'+e+'</g>';
+        return '<svg xmlns="http://www.w3.org/2000/svg" width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'" shape-rendering="geometricPrecision">'+o+'</svg>'; }
+    
+      function paint(el,code){ var r=el.getBoundingClientRect(); if(!r.width) return; var W=Math.round(r.width),H=Math.round(r.height),k=code+W+'x'+H; if(el.__k===k) return; el.__k=k;
+        el.style.backgroundImage='url("data:image/svg+xml,'+encodeURIComponent(code==='us'?usSVG(W,H):esSVG(W,H,el.getAttribute('data-ex')))+'")'; }
+    
+    function voPaint(el){ var r=el.getBoundingClientRect(); if(!r.width) return; var W=Math.round(r.width),H=Math.round(r.height),k=el.getAttribute('data-flag')+W+'x'+H; if(el.__k===k) return; el.__k=k;
+      el.style.backgroundImage='url("data:image/svg+xml,'+encodeURIComponent(el.getAttribute('data-flag')==='us'?usSVG(W,H):esSVG(W,H,el.getAttribute('data-ex')))+'")'; }
+    var voRO=window.ResizeObserver?new ResizeObserver(function(es){ es.forEach(function(e){ voPaint(e.target); }); }):null;
+    function voFlags(fs){ [].slice.call(fs.querySelectorAll('[data-flag]')).forEach(function(el){ voPaint(el); if(voRO) voRO.observe(el); }); }
+    function voNoteOff(){ try{ return localStorage.getItem('rf-vo-note')==='off'; }catch(e){ return false; } }
+    function voNoteDone(){ try{ localStorage.setItem('rf-vo-note','off'); }catch(e){} [].slice.call(document.querySelectorAll('.vo-note')).forEach(function(n){ n.remove(); }); [].slice.call(document.querySelectorAll('.vo .vob.pulse')).forEach(function(b){ b.classList.remove('pulse'); }); }
     MODS.forEach(function(m){ if(!VO[m.id]) return;
       var bar=document.createElement('div'); bar.className='vo';
       bar.innerHTML='<button class="vob" aria-label="Reproducir narración">▶</button><span class="vot"><b>🎙 Narración</b> <span class="tm">0:00</span></span><div class="vop" role="slider" aria-label="Posición de la narración"><i></i></div><span class="vol"></span><label><input type="checkbox" class="voa"> Reproducción automática</label><span class="vohint">Toca ▶ para oír este módulo: tu navegador necesita un toque antes de reproducir sonido.</span>';
@@ -5018,6 +5086,13 @@ function grpLabel(g){ return (g.n>=1&&g.n<=5?g.n+' · ':'')+g.name; }
       Object.keys(LANGS).forEach(function(L){ var b=document.createElement('button'); b.type='button'; b.className='vlb'; b.textContent=LANGS[L]; b.setAttribute('data-l',L);
         b.addEventListener('click',function(){ if(L===lang) return; var playing=curId===m.id&&!audio.paused; var sw=document.getElementById('langsw'); if(sw){ try{ localStorage.setItem('rf-page-lang',L); sessionStorage.setItem('rf-vo-resume',JSON.stringify({id:m.id,play:playing})); }catch(e){} if(playing) audio.pause(); location.href=sw.getAttribute('href').split('#')[0]+(location.hash||('#'+m.id)); return; } lang=L; paintLang();
           if(curId===m.id){ load(m.id); if(playing){ want=true; audio.play().catch(function(){}); } } }); o.lang.appendChild(b); });
+      /* Dec 15: the flag slider presses the (now hidden) EN / ES buttons, so the language logic is unchanged */
+      var fs=document.createElement('button'); fs.type='button'; fs.className='scsw lsw3'; fs.innerHTML='<i class="fl"><i class="fu" data-flag="us"></i><i class="fe" data-flag="es" data-ex="after"></i></i><i class="kn"></i>';
+      fs.addEventListener('click',function(){ var to=lang==='es'?'en':'es'; fs.classList.toggle('es',to==='es'); setTimeout(function(){ var b=o.lang.querySelector('.vlb[data-l="'+to+'"]'); if(b) b.click(); },380); });
+      o.lang.classList.add('flagmode'); o.lang.appendChild(fs); o.flag=fs; voFlags(fs);
+      /* "this module has audio" until the tech dismisses it or plays a voiceover once (remembered on this device) */
+      if(!voNoteOff()){ var nt=document.createElement('div'); nt.className='vo-note'; nt.innerHTML='<span class="ic" aria-hidden="true">🎧</span><span><b>Este módulo tiene audio</b>Toca ▶ para escucharlo mientras lees. <small>Tu navegador necesita un toque antes de reproducir sonido.</small></span><button type="button" class="x" aria-label="Cerrar">×</button>';
+        nt.querySelector('.x').addEventListener('click',function(){ voNoteDone(); }); m.el.insertBefore(nt,bar); o.btn.classList.add('pulse'); }
       try{ var rs=JSON.parse(sessionStorage.getItem('rf-vo-resume')||'null'); if(rs&&rs.id===m.id){ sessionStorage.removeItem('rf-vo-resume'); setTimeout(function(){ load(m.id); if(rs.play){ want=true; audio.play().then(sync,function(){}); } },400); } }catch(e){}
       o.btn.addEventListener('click',function(){ if(curId!==m.id) load(m.id); if(audio.paused){ want=true; audio.play().then(sync,function(){}); } else { want=false; audio.pause(); } });
       bar.querySelector('.vop').addEventListener('click',function(e){ if(curId!==m.id) load(m.id); var r=this.getBoundingClientRect(); var go=function(){ if(audio.duration) audio.currentTime=(e.clientX-r.left)/r.width*audio.duration; };
@@ -5032,7 +5107,9 @@ function grpLabel(g){ return (g.n>=1&&g.n<=5?g.n+' · ':'')+g.name; }
     audio.addEventListener('error',function(){ if(audio._fb||!curId||lang==='en') return; audio._fb=true;
       var u=ui[curId]; if(u){ u.hint.textContent='Todavía no hay narración en '+({es:'español'}[lang]||lang)+' para este módulo: se reproduce en inglés.'; u.hint.style.display='block'; }
       audio.src=srcFor(curId,'en'); audio.load(); if(want) audio.play().catch(function(){}); });
-    function paintLang(){ Object.keys(ui).forEach(function(k){ ui[k].lang.querySelectorAll('.vlb').forEach(function(b){ b.classList.toggle('on',b.getAttribute('data-l')===lang); }); }); }
+    function paintLang(){ Object.keys(ui).forEach(function(k){ ui[k].lang.querySelectorAll('.vlb').forEach(function(b){ b.classList.toggle('on',b.getAttribute('data-l')===lang); });
+      var f=ui[k].flag; if(f){ f.classList.toggle('es',lang==='es'); f.setAttribute('aria-label',lang==='es'?'Voz en español. Toca para inglés.':'Voz en inglés. Toca para español.'); } }); }
+    audio.addEventListener('playing',function(){ voNoteDone(); });   /* actually playing (a blocked auto-play doesn't count) */
     paintLang();
     function sync(){ Object.keys(ui).forEach(function(k){ var o=ui[k], on=k===curId, play=on&&!audio.paused;
       o.btn.textContent=play?'❚❚':'▶'; o.btn.setAttribute('aria-label',play?'Pausar narración':'Reproducir narración');
