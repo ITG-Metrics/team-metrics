@@ -5830,8 +5830,10 @@ function grpLabel(g){ return (g.n>=1&&g.n<=5?g.n+' · ':'')+g.name; }
     window.addEventListener('hashchange',onOpen); onOpen();
     if('IntersectionObserver' in window){
       var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(!e.isIntersecting) return; var id=e.target.getAttribute('data-end');
-        if(id!==cur) return; var wait=Math.max(0,6000-(Date.now()-openedAt)); setTimeout(function(){ if(cur===id) window.__rfDone(id); },wait); }); });
-      nums.forEach(function(m){ var s=document.createElement('div'); s.className='rf-end'; s.setAttribute('data-end',m.id); m.el.appendChild(s); io.observe(s); });
+        if(id!==cur) return; var wait=Math.max(0,45000-(Date.now()-openedAt)); setTimeout(function(){ if(cur===id) window.__rfDone(id); },wait); }); });
+      // Dec 17 (Dillon): a module with a quick check is done only when every question is answered (the quick-check code calls __rfDone);
+      // reaching the bottom no longer counts there. Modules without one still count when you reach the end, but only after 45 s on the page.
+      nums.forEach(function(m){ if(m.el.querySelector('.card.qc')) return; var s=document.createElement('div'); s.className='rf-end'; s.setAttribute('data-end',m.id); m.el.appendChild(s); io.observe(s); });
     }
   })();
 
