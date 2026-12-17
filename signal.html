@@ -62,7 +62,7 @@
   <div class="tiles" id="tiles"></div>
   <div class="card" id="lvcard" hidden>
     <h2>Levels</h2>
-    <p class="n">From the meter's own readings (pulls with "with levels" on). The pass/fail lines are your PHT lines, checked on each job's last full scan taken inside: Tx fails at 53 and up or under 33, Rx on the SC-QAM channels fails past ±12 dBmV. Tap and ground block scans aren't judged (levels there run hotter on purpose); they're used for the loss through the house.</p>
+    <p class="n">From the meter's own readings (pulls with "with levels" on). A hot downstream or low upstream inside can just be pre-splitter, so levels aren't passed or failed on their own. What's flagged is what's worth a second look: high Tx or very low Rx with no tap scan, an inside scan that's worse than its tap scan, and inside impairments with no tap scan to compare.</p>
     <div class="tiles" id="lvtiles"></div>
     <div id="lvlist"></div>
   </div>
@@ -105,22 +105,35 @@
   }
   // ---- levels (script 0.3.0+) ----
   function f1(v){ return (v>0?'+':'')+(Math.round(v*10)/10).toFixed(1); }
+  // Flags (Dillon, Dec 17): a hot downstream or low upstream inside can just be pre-splitter, so levels alone aren't judged.
+  // What's flagged: (A) high Tx or very low Rx on a job with no tap scan to show the drop was fine; (B) an inside scan with
+  // an impairment its tap scan doesn't have; (C) an inside impairment with no tap scan to compare it to.
+  var TXHI=50, RXLO=-12;
+  function okSig(v){ return v && !(v.rxAvg!=null && v.rxAvg<-35); }
+  function imp(v){ var w=[]; if(v.dip>=6) w.push('suck-out '+v.dip.toFixed(0)+' dB at '+v.dipF+' MHz'); if(v.snr!=null&&v.snr<30) w.push('upstream SNR '+v.snr.toFixed(1));
+    if(v.mer!=null&&v.mer<33) w.push('MER '+v.mer.toFixed(1)); if(v.mtr!=null&&v.mtr>-15) w.push('pre-eq main tap '+v.mtr.toFixed(1)+' dB'); return w; }
   function lvOf(sc){
-    var o={has:false,full:[],lastIn:null,lastTap:null,why:[],look:[],loss:null,ing:null,ingN:null};
-    sc.forEach(function(s){ var v=s[3]; if(!v) return; o.has=true;
-      if(s[0]==='COMPOSITE_DATA'){ o.full.push(s); if(isTap(s[1])) o.lastTap=s; else if(isIn(s[1])) o.lastIn=s; if(v.dip>=6) o.look.push('Suck-out about '+v.dip.toFixed(0)+' dB at '+v.dipF+' MHz ('+s[1]+', '+hhmm(s[2])+')'); }
-      if(s[0]==='INGRESS'&&v.ing!=null){ if(o.ing==null||v.ing>o.ing){ o.ing=v.ing; o.ingN=v.n; } } });
-    var L=o.lastIn&&o.lastIn[3];
-    if(L){
-      if(L.txMax!=null&&L.txMax>=53) o.why.push('Tx '+L.txMax.toFixed(1)+' (fails at 53+)');
-      if(L.txMin!=null&&L.txMin<33) o.why.push('Tx '+L.txMin.toFixed(1)+' (fails under 33)');
-      if(L.rxAvg!=null&&L.rxAvg<-35) o.look.push('No signal on the last inside scan ('+o.lastIn[1]+', '+hhmm(o.lastIn[2])+'): channels around '+f1(L.rxAvg)+' dBmV, so Rx isn\'t judged');
-      else {
-        if(L.rxMax!=null&&L.rxMax>12) o.why.push('Rx '+f1(L.rxMax)+' (over +12)');
-        if(L.rxMin!=null&&L.rxMin<-12) o.why.push('Rx '+f1(L.rxMin)+' (under −12)');
-      }
-      o.pass=!o.why.length;
-      var T=o.lastTap&&o.lastTap[3]; if(T&&T.rxAvg!=null&&L.rxAvg!=null&&T.rxAvg>-35&&L.rxAvg>-35) o.loss=Math.round((T.rxAvg-L.rxAvg)*10)/10;
+    var o={has:false,flags:[],tap:null,ins:null,nosig:[]};
+    sc.forEach(function(s){ var v=s[3]; if(!v) return; o.has=true; if(s[0]!=='COMPOSITE_DATA') return;
+      if(!okSig(v)){ o.nosig.push(s); return; } if(isTap(s[1])) o.tap=s; else if(isIn(s[1])) o.ins=s; });
+    var F=sc.filter(function(s){ return s[0]==='COMPOSITE_DATA'&&s[3]&&okSig(s[3]); }), at=function(s){ return s[1]+', '+hhmm(s[2]); };
+    if(!o.tap){
+      F.forEach(function(s){ var v=s[3], w=[];
+        if(v.txMax!=null&&v.txMax>=TXHI) w.push('Tx '+v.txMax.toFixed(1)+(v.txMax>=53?' (fail line 53)':''));
+        if(v.rxMin!=null&&v.rxMin<RXLO) w.push('Rx down to '+f1(v.rxMin)+' (avg '+f1(v.rxAvg)+')');
+        if(w.length) o.flags.push({k:'A',t:w.join(', ')+' at '+at(s)+', no tap scan'}); });
+    }
+    if(o.ins){
+      var I=o.ins[3];
+      if(o.tap){ var T=o.tap[3], w=[];
+        if(I.dip>=6&&!(T.dip>=4)) w.push('suck-out '+I.dip.toFixed(0)+' dB at '+I.dipF+' MHz (not at the tap)');
+        if(I.snr!=null&&T.snr!=null&&T.snr-I.snr>=5&&I.snr<35) w.push('upstream SNR '+T.snr.toFixed(1)+' → '+I.snr.toFixed(1));
+        if(I.mer!=null&&T.mer!=null&&T.mer-I.mer>=3&&I.mer<36) w.push('MER '+T.mer.toFixed(1)+' → '+I.mer.toFixed(1));
+        if(I.mtr!=null&&T.mtr!=null&&I.mtr-T.mtr>=6) w.push('pre-eq main tap '+T.mtr.toFixed(1)+' → '+I.mtr.toFixed(1)+' dB');
+        if(I.icfr!=null&&T.icfr!=null&&I.icfr-T.icfr>=2) w.push('ICFR '+T.icfr.toFixed(1)+' → '+I.icfr.toFixed(1)+' dB');
+        if(I.tilt!=null&&T.tilt!=null&&Math.abs(I.tilt-T.tilt)>=6) w.push('tilt '+f1(T.tilt)+' → '+f1(I.tilt));
+        if(w.length) o.flags.push({k:'B',t:'Inside ('+at(o.ins)+') vs tap ('+at(o.tap)+'): '+w.join(', ')});
+      } else { var w2=imp(I); if(w2.length) o.flags.push({k:'C',t:'Inside ('+at(o.ins)+'): '+w2.join(', ')+', no tap scan to compare'}); }
     }
     return o;
   }
@@ -134,25 +147,25 @@
   function paintLevels(J){
     var withLv=J.filter(function(j){ return j.lv.has; });
     $('lvcard').hidden=!withLv.length; if(!withLv.length) return;
-    var ins=withLv.filter(function(j){ return j.lv.lastIn&&j.lv.lastIn[3]; }), pass=ins.filter(function(j){ return j.lv.pass; });
-    var fails=ins.filter(function(j){ return !j.lv.pass; }), looks=withLv.filter(function(j){ return j.lv.look.length; });
-    var losses=withLv.map(function(j){ return j.lv.loss; }).filter(function(x){ return x!=null; });
-    var avgLoss=losses.length? losses.reduce(function(a,b){return a+b;},0)/losses.length : null;
-    $('lvtiles').innerHTML=[['Jobs with levels',withLv.length,''],['Inside full scan',ins.length,pct(ins.length,withLv.length)+'% of those jobs'],
-      ['In spec inside',ins.length?pct(pass.length,ins.length)+'%':'—',pass.length+' of '+ins.length],['Out of spec',fails.length,'last inside scan failed'],
-      ['Worth a look',looks.length,'suck-outs, no-signal scans'],['Tap → inside',avgLoss==null?'—':avgLoss.toFixed(1)+' dB',losses.length+' jobs with both']]
+    var by=function(k){ return withLv.filter(function(j){ return j.lv.flags.some(function(f){ return f.k===k; }); }); };
+    var A=by('A'), B=by('B'), C=by('C');
+    var both=withLv.filter(function(j){ return j.lv.tap&&j.lv.ins; }).length, noTap=withLv.filter(function(j){ return !j.lv.tap; }).length;
+    $('lvtiles').innerHTML=[['Jobs with levels',withLv.length,''],['No tap scan',noTap,pct(noTap,withLv.length)+'% of those jobs'],
+      ['High Tx / low Rx',A.length,'and no tap scan'],['Tap and inside',both,'jobs to compare'],['Worse inside',B.length,'than at the tap'],['Inside issue',C.length,'no tap scan to compare']]
       .map(function(x){ return '<div class="tile"><span>'+x[0]+'</span><b>'+x[1]+'</b><span>'+x[2]+'</span></div>'; }).join('');
-    var list=fails.concat(looks.filter(function(j){ return fails.indexOf(j)<0; }));
-    var big=withLv.filter(function(j){ return j.lv.loss!=null; }).sort(function(a,b){ return b.lv.loss-a.lv.loss; }).slice(0,8);
-    var row=function(j,what){ return '<tr>'+(DAY==='7'?'<td>'+niceDay(j.day)+'</td>':'')+'<td><span class="nm">'+esc(j.t.short)+'</span><span class="id">'+esc(j.id)+'</span></td><td>'+esc(j.job)+'</td><td>'+esc(j.type)+'</td><td class="why">'+what+'</td></tr>'; };
     var head='<table class="jobs"><thead><tr>'+(DAY==='7'?'<th>Day</th>':'')+'<th>Tech</th><th>Job</th><th>Type</th><th>What</th></tr></thead><tbody>';
-    var h='<h3>Worth a look ('+list.length+')</h3>'+(list.length? head+list.map(function(j){
-        var w=j.lv.why.map(function(x){return '<b>'+esc(x)+'</b>';}).concat(j.lv.look.map(function(x){return '<i>'+esc(x)+'</i>';}));
-        if(j.lv.why.length) w.unshift('Last inside scan ('+esc(j.lv.lastIn[1])+', '+hhmm(j.lv.lastIn[2])+'):'); return row(j,w.join(' '));
-      }).join('')+'</tbody></table>' : '<p class="n">Nothing out of spec and nothing else flagged.</p>');
-    if(big.length) h+='<h3>Most loss from the tap to inside</h3><p class="n">Average SC-QAM level at the last tap scan minus the last inside scan. A big drop can mean a bad splitter, fitting or cable left in the house.</p>'+head+
-      big.map(function(j){ return row(j,j.lv.loss.toFixed(1)+' dB (tap avg '+f1(j.lv.lastTap[3].rxAvg)+', inside avg '+f1(j.lv.lastIn[3].rxAvg)+')'); }).join('')+'</tbody></table>';
-    $('lvlist').innerHTML=h;
+    var sec=function(title,note,list,k){
+      if(!list.length) return '<h3>'+title+' (0)</h3>';
+      return '<h3>'+title+' ('+list.length+')</h3><p class="n">'+note+'</p>'+head+list.map(function(j){
+        return '<tr>'+(DAY==='7'?'<td>'+niceDay(j.day)+'</td>':'')+'<td><span class="nm">'+esc(j.t.short)+'</span><span class="id">'+esc(j.id)+'</span></td><td>'+esc(j.job)+'</td><td>'+esc(j.type)+'</td><td class="why">'+
+          j.lv.flags.filter(function(f){ return f.k===k; }).map(function(f){ return esc(f.t); }).join('<br>')+'</td></tr>'; }).join('')+'</tbody></table>';
+    };
+    var ns=withLv.filter(function(j){ return j.lv.nosig.length; });
+    $('lvlist').innerHTML=
+      sec('High Tx or very low Rx, no tap scan','Tx '+TXHI+'+ or a channel under '+RXLO+' dBmV on a full scan, on a job with no full scan at the tap to show the drop was good.',A,'A')+
+      sec('Worse inside than at the tap','The last inside scan shows something the last tap scan doesn\'t: a new suck-out, upstream SNR down 5+ dB (to under 35), MER down 3+ dB (to under 36), pre-eq main tap 6+ dB worse, ICFR up 2+ dB, or tilt changed 6+ dB.',B,'B')+
+      sec('Inside issue, no tap scan to compare','A suck-out, upstream SNR under 30, MER under 33 or pre-eq main tap worse than −15 dB inside, with no tap scan on the job.',C,'C')+
+      (ns.length?'<p class="n">'+ns.length+' job'+(ns.length>1?'s':'')+' had a full scan with no signal (every channel around −50); those scans are left out.</p>':'');
   }
   function pct(n,d){ return d? Math.round(n*100/d) : 0; }
   function color(p){ return p>=90?'var(--ok)':(p>=60?'var(--mid)':'var(--bad)'); }
@@ -173,17 +186,17 @@
     paintLevels(J);
     if(!n){ $('techs').innerHTML='<div class="empty">No jobs for this day.</div>'; $('types').innerHTML=''; return; }
     // by tech
-    var T={}; J.forEach(function(j){ var o=T[j.id]=T[j.id]||{id:j.id,t:j.t,jobs:[],ing:0,tap:0,gb:0,ins:0,all:0,none:0,lvIn:0,lvOk:0}; o.jobs.push(j); if(j.lv.lastIn&&j.lv.lastIn[3]){ o.lvIn++; if(j.lv.pass) o.lvOk++; } ['ing','tap','gb','ins','all','none'].forEach(function(k){ if(j.c[k]) o[k]++; }); });
-    var L=Object.keys(T).map(function(k){ var o=T[k]; o.n=o.jobs.length; o.spec=o.lvIn?o.lvOk/o.lvIn:-1; return o; });
-    var anyLv=J.some(function(j){ return j.lv.lastIn&&j.lv.lastIn[3]; });
+    var T={}; J.forEach(function(j){ var o=T[j.id]=T[j.id]||{id:j.id,t:j.t,jobs:[],ing:0,tap:0,gb:0,ins:0,all:0,none:0,lvIn:0,lvOk:0}; o.jobs.push(j); if(j.lv.has){ o.lvIn++; if(j.lv.flags.length) o.lvOk++; } ['ing','tap','gb','ins','all','none'].forEach(function(k){ if(j.c[k]) o[k]++; }); });
+    var L=Object.keys(T).map(function(k){ var o=T[k]; o.n=o.jobs.length; o.spec=o.lvOk; return o; });
+    var anyLv=J.some(function(j){ return j.lv.has; });
     L.sort(function(a,b){ var k=SORT.k; var va=k==='name'?a.t.short:k==='spec'?a.spec:(k==='n'||k==='none'?a[k]:a[k]/a.n), vb=k==='name'?b.t.short:k==='spec'?b.spec:(k==='n'||k==='none'?b[k]:b[k]/b.n);
       return (va<vb?-1:va>vb?1:0)*SORT.d || (a.t.short<b.t.short?-1:1); });
     var H=[['name','Tech',''],['n','Jobs','r'],['ing','Ingress',''],['tap','Tap',''],['gb','Ground block',''],['ins','Inside',''],['all','All four','']];
-    if(anyLv) H.push(['spec','In spec inside','']);
+    if(anyLv) H.push(['spec','Flagged jobs','r']);
     var h='<table><thead><tr>'+H.map(function(x){ return '<th class="'+x[2]+'" data-k="'+x[0]+'">'+x[1]+(SORT.k===x[0]?(SORT.d>0?' ▲':' ▼'):'')+'</th>'; }).join('')+'</tr></thead><tbody>';
     L.forEach(function(o){
       h+='<tr class="tech" data-id="'+esc(o.id)+'"><td><span class="nm">'+esc(o.t.short)+'</span><span class="id">'+esc(o.id)+(TEAM==='All'?' · '+esc(o.t.team):'')+'</span></td><td class="r">'+o.n+'</td>'+
-        ['ing','tap','gb','ins','all'].map(function(k){ return '<td>'+bar(o[k],o.n)+'</td>'; }).join('')+(anyLv?'<td>'+(o.lvIn?bar(o.lvOk,o.lvIn)+' <span class="id">'+o.lvOk+'/'+o.lvIn+'</span>':'<span class="id">no inside scan</span>')+'</td>':'')+'</tr>';
+        ['ing','tap','gb','ins','all'].map(function(k){ return '<td>'+bar(o[k],o.n)+'</td>'; }).join('')+(anyLv?'<td class="r">'+(o.lvOk||'')+'</td>':'')+'</tr>';
       h+='<tr class="detail" data-for="'+esc(o.id)+'" hidden><td colspan="'+(anyLv?8:7)+'">'+jobs(o.jobs)+'</td></tr>';
     });
     $('techs').innerHTML=h+'</tbody></table>';
@@ -198,7 +211,7 @@
     var chip=function(v,l){ return '<span class="chip '+(v?'y':'x')+'" title="'+l+'">'+(v?'✓':'✗')+'</span>'; };
     return '<table class="jobs"><thead><tr>'+(DAY==='7'?'<th>Day</th>':'')+'<th>Job</th><th>Type</th><th>First scan</th><th>Ingress</th><th>Tap</th><th>GB</th><th>Inside</th><th>Scans</th></tr></thead><tbody>'+
       list.map(function(j){
-        var seen={}, tags=[], cls={}; j.sc.forEach(function(s){ var k=(NAMES[s[0]]||s[0])+' · '+s[1]+lvTag(s); if(s[3]&&s===j.lv.lastIn) cls[k]=j.lv.pass?'':' bad'; if(s[3]&&s[3].dip>=6&&!cls[k]) cls[k]=' warn'; if(seen[k]) seen[k]++; else { seen[k]=1; tags.push(k); } });
+        var seen={}, tags=[], cls={}; j.sc.forEach(function(s){ var k=(NAMES[s[0]]||s[0])+' · '+s[1]+lvTag(s); if(s[3]&&j.lv.flags.length&&(s===j.lv.ins||!j.lv.tap)&&s[0]==='COMPOSITE_DATA') cls[k]=' warn'; if(seen[k]) seen[k]++; else { seen[k]=1; tags.push(k); } });
         return '<tr>'+(DAY==='7'?'<td>'+niceDay(j.day)+'</td>':'')+'<td>'+esc(j.job)+'</td><td>'+esc(j.type)+'</td><td>'+(j.sc[0]?hhmm(j.sc[0][2]):'—')+'</td><td>'+chip(j.c.ing,'Ingress')+'</td><td>'+chip(j.c.tap,'Tap')+'</td><td>'+chip(j.c.gb,'Ground block')+'</td><td>'+chip(j.c.ins,'Inside')+'</td><td class="sc">'+
           (tags.length? tags.map(function(k){ return '<span class="tag'+(cls[k]||'')+'">'+esc(k)+(seen[k]>1?' ×'+seen[k]:'')+'</span>'; }).join('') : 'No scans in XM')+'</td></tr>';
       }).join('')+'</tbody></table>';
