@@ -4878,8 +4878,8 @@ function grpLabel(g){ return (g.n>=1&&g.n<=5?g.n+' · ':'')+g.name; }
       $('fq-again').addEventListener('click',function(){ i=0; answers=[]; show(); });
       if(ok){ $('fq-rec').addEventListener('click',function(){ recPopup(right); }); if(!recDone()) recPopup(right); } }
     // ---- record a pass on the Index site (Firestore REST, project tech-info-d; staff-only to read). cand = the candidate's onboarding link, if they came from it.
-    try{ var cq=new URLSearchParams(location.search).get('cand'); if(cq && /^[A-Za-z0-9]{30,64}$/.test(cq)) localStorage.setItem('rf-cand',cq); }catch(e){}
-    try{ var tq=new URLSearchParams(location.search).get('t'); if(tq && /^[A-Za-z0-9]{20,64}$/.test(tq)) localStorage.setItem('rf-tech',tq); }catch(e){}
+    try{ var cq=new URLSearchParams(location.search).get('cand'); if(cq && /^[A-Za-z0-9_-]{20,64}$/.test(cq)) localStorage.setItem('rf-cand',cq); }catch(e){}
+    try{ var tq=new URLSearchParams(location.search).get('t'); if(tq && /^[A-Za-z0-9_-]{20,64}$/.test(tq)) localStorage.setItem('rf-tech',tq); }catch(e){}
     function recDone(){ try{ return localStorage.getItem('rf-pass-recorded')==='1'; }catch(e){ return false; } }
     function recPopup(score){
       var saved={}; try{ saved=JSON.parse(localStorage.getItem('rf-pass-who')||'{}'); }catch(e){}
