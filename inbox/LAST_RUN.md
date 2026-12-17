@@ -1,10 +1,10 @@
-# Last inbox run: Dec 16, 2026 08:21 PM (Eastern)
+# Last inbox run: Dec 17, 2026 04:23 PM (Eastern)
 
-## ✅ medallia_surveys_2026-12-16.csv
-- Dillon: surveys through Dec 16, 2026 — 4 new, 104 this fiscal month.
-- Jim: surveys through Dec 16, 2026 — 17 new, 223 this fiscal month.
+## ✅ ontrac_pull_through_2026-12-15.csv
+- Dillon: top tech (last 30 days) changed from 7134 to no winner.
+- Dillon: BP-Ontrac through Dec 15, 2026 — 7 month rows, 21 week rows, 0 day rows, 7 last-30-day rows.
+- Jim: BP-Ontrac through Dec 15, 2026 — 10 month rows, 30 week rows, 0 day rows, 10 last-30-day rows.
+- Broward market: through Dec 15, 2026, 52 techs this month.
+- Dade market: through Dec 15, 2026, 56 techs this month.
 
-## ❌ repeats_locked_2026-12-16.json
-- Not used: jim: the repeats include a tech who isn't on that team (7026, 7044, 7189).
-
-Changed: data/dillon.js, data/jim.js
+Changed: data/dillon.js, data/jim.js, data/market-leaders.js, data/market.json
