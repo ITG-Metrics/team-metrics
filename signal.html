@@ -47,6 +47,11 @@
   .tag.bad{border-color:var(--bad);color:var(--bad)}.tag.warn{border-color:var(--mid);color:var(--mid)}
   .why{font-size:12.5px}.why b{color:var(--bad)}.why i{color:var(--mid);font-style:normal}
   #lvcard h3{font-size:14px;margin:14px 0 6px}
+  .tag.cv{cursor:pointer}.tag.cv:hover{border-color:var(--acc);color:var(--ink)}
+  .cvbox:empty{display:none}.cvbox{margin-top:8px;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+  .cvbox svg{width:100%;height:auto;display:block}.cvbox .t{font-size:12px;color:var(--mut);margin-bottom:4px}
+  .rp input{background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:6px 10px;font:inherit}
+  .rp button{background:var(--acc);color:#06202a;border:0;border-radius:8px;padding:6px 12px;font:inherit;font-weight:700;cursor:pointer}
 </style>
 </head>
 <body>
@@ -66,6 +71,12 @@
     <div class="tiles" id="lvtiles"></div>
     <div id="lvlist"></div>
   </div>
+  <div class="card rp" id="rpcard">
+    <h2>Repeats</h2>
+    <p class="n">FTR repeats from the team site, matched to the scans on their first job. Matching uses a code made from the account number and the site passcode, so it only works on pulls done with the passcode, and only here after you type it (it isn't saved).</p>
+    <form id="rpform"><input type="password" id="rppass" autocomplete="off" placeholder="Site passcode"> <button type="submit">Match repeats</button> <span class="n" id="rpmsg"></span></form>
+    <div id="rplist"></div>
+  </div>
   <div class="card">
     <h2>By tech</h2>
     <p class="n">Share of each tech's jobs with that scan. Tap a tech to see every job. Tap a column to sort.</p>
@@ -82,6 +93,7 @@
     <b>Tap</b>: a full scan (composite, OFDM or OFDMA) tagged at the tap.<br>
     <b>Ground block</b>: a full scan tagged at the ground block.<br>
     <b>Inside</b>: a full scan tagged anywhere inside (a room, a media box, "Other").<br>
+    <b>First → last scan</b>: minutes from the first meter scan to the last one on a job (jobs with 2+ scans). It's a floor for time on site, not the whole visit.<br>
     <b>Levels</b> (when pulled): Rx is the lowest and highest SC-QAM channel on the channel scan (54–639 MHz), Tx the upstream channels, SNR the lowest upstream SNR, MER the lowest downstream carrier, tilt the high end minus the low end, and a suck-out a channel 6 dB or more under its neighbours.<br>
     Pings, speed tests and howler checks are listed but don't count. Jobs with no scans at all are left out.
   </div>
@@ -167,6 +179,80 @@
       sec('Inside issue, no tap scan to compare','A suck-out, upstream SNR under 30, MER under 33 or pre-eq main tap worse than −15 dB inside, with no tap scan on the job.',C,'C')+
       (ns.length?'<p class="n">'+ns.length+' job'+(ns.length>1?'s':'')+' had a full scan with no signal (every channel around −50); those scans are left out.</p>':'');
   }
+  // ---- curves (script 0.4.0+): the channel scan and the ingress max-hold, drawn from the meter's own numbers ----
+  var CV={};
+  function loadCurves(day){ if(!CV[day]) CV[day]=fetch('data/signal-curves/'+day+'.json?v='+Date.now(),{cache:'no-store'}).then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); }); return CV[day]; }
+  function chart(pts,opt){
+    var W=720,H=200,L=40,R=10,T=10,B=26, xs=pts.map(function(p){return p[0];}), ys=pts.map(function(p){return p[1];});
+    var x0=opt.x0!=null?opt.x0:Math.min.apply(null,xs), x1=opt.x1!=null?opt.x1:Math.max.apply(null,xs);
+    var y0=opt.y0!=null?opt.y0:Math.floor(Math.min.apply(null,ys)/10)*10, y1=opt.y1!=null?opt.y1:Math.ceil(Math.max.apply(null,ys)/10)*10; if(y1<=y0) y1=y0+10;
+    var X=function(v){ return L+(v-x0)/(x1-x0)*(W-L-R); }, Y=function(v){ return T+(y1-v)/(y1-y0)*(H-T-B); };
+    var g='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(opt.label)+'">';
+    for(var v=y0; v<=y1; v+=10){ g+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="var(--line)" stroke-width="1"/><text x="'+(L-6)+'" y="'+(Y(v)+4)+'" text-anchor="end" font-size="11" fill="var(--mut)">'+v+'</text>'; }
+    (opt.lines||[]).forEach(function(l){ if(l.v<y0||l.v>y1) return; g+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(l.v)+'" y2="'+Y(l.v)+'" stroke="'+l.c+'" stroke-dasharray="5 4" stroke-width="1.5"/><text x="'+(W-R-4)+'" y="'+(Y(l.v)-4)+'" text-anchor="end" font-size="11" fill="'+l.c+'">'+esc(l.t)+'</text>'; });
+    var step=(x1-x0)>300?100:(x1-x0)>60?10:5; for(var f=Math.ceil(x0/step)*step; f<=x1; f+=step){ g+='<text x="'+X(f)+'" y="'+(H-8)+'" text-anchor="middle" font-size="11" fill="var(--mut)">'+f+'</text>'; }
+    if(opt.bars){ var bw=Math.max(1.5,(W-L-R)/pts.length*0.7); pts.forEach(function(p){ var y=Y(Math.max(y0,Math.min(y1,p[1]))); g+='<rect x="'+(X(p[0])-bw/2)+'" y="'+y+'" width="'+bw+'" height="'+Math.max(0,Y(y0)-y)+'" fill="'+(opt.hl&&Math.abs(p[0]-opt.hl)<0.6?'var(--mid)':'var(--acc)')+'" opacity="'+(p[0]>=639?0.55:0.9)+'"/>'; }); }
+    else g+='<polyline fill="none" stroke="var(--acc)" stroke-width="1.6" points="'+pts.map(function(p){ return X(p[0]).toFixed(1)+','+Y(Math.max(y0,Math.min(y1,p[1]))).toFixed(1); }).join(' ')+'"/>';
+    return g+'<text x="'+((L+W-R)/2)+'" y="'+H+'" text-anchor="middle" font-size="10" fill="var(--mut)">MHz</text></svg>';
+  }
+  function showCurve(el){
+    var box=el.parentNode.querySelector('.cvbox'), p=el.getAttribute('data-cv').split('|'), key=p[1]+'|'+p[2]+'|'+p[3];
+    if(box.getAttribute('data-k')===key){ box.innerHTML=''; box.removeAttribute('data-k'); return; }
+    box.setAttribute('data-k',key); box.innerHTML='<div class="t">Loading…</div>';
+    loadCurves(p[0]).then(function(c){
+      var v=(c.scans||{})[key]; if(!v){ box.innerHTML='<div class="t">No curve saved for this scan.</div>'; return; }
+      var sc=null; (D.days[p[0]].jobs||[]).forEach(function(r){ if(r[0]===p[1]&&r[1]===p[2]) sc=r[3][+p[3]]; });
+      var lv=sc&&sc[3]||{};
+      if(v.cs) box.innerHTML='<div class="t">Channel scan · '+esc(p[5])+(lv.dip>=6?' · suck-out '+lv.dip.toFixed(0)+' dB at '+lv.dipF+' MHz (amber)':'')+'</div>'+chart(v.cs,{bars:true,label:'Channel scan',y0:-30,y1:30,hl:lv.dip>=6?lv.dipF:null,lines:[{v:12,c:'var(--bad)',t:'+12'},{v:-12,c:'var(--bad)',t:'−12'}]})+'<div class="t">Bars past 639 MHz (lighter) are the OFDM block.</div>';
+      else if(v.ig) box.innerHTML='<div class="t">Ingress max hold · '+esc(p[5])+(lv.n!=null?' · '+lv.n+' samples':'')+'</div>'+chart(v.ig,{label:'Ingress',x0:5,x1:42});
+    }).catch(function(){ box.innerHTML='<div class="t">Couldn\'t load the curve.</div>'; });
+  }
+  // ---- repeats matched to their first job (script 0.4.0+ with the passcode) ----
+  var REP=null;
+  function b64u(x){ return Uint8Array.from(atob(x),function(c){ return c.charCodeAt(0); }); }
+  function teamData(f){ return fetch('data/'+f+'?v='+Date.now(),{cache:'no-store'}).then(function(r){ return r.text(); }).then(function(t){ var i=t.indexOf('window.SC_RAW = '); var j=t.indexOf('\n',i); return JSON.parse(t.slice(i+16,j).replace(/;\s*$/,'')); }); }
+  function unlockRepeats(pass){
+    var te=new TextEncoder();
+    return teamData('dillon.js').then(function(raw){
+      var l=raw.repeats_lock[0], reps=(raw.repeats||[]).map(function(r){ return {r:r,k:r.rid}; }).concat((raw.repeats_other||[]).map(function(r){ return {r:r,k:'o'+r.rid}; }));
+      return crypto.subtle.importKey('raw',te.encode(pass),'PBKDF2',false,['deriveKey','deriveBits']).then(function(base){
+        return crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:b64u(l.salt),iterations:l.iter||310000},base,{name:'AES-GCM',length:256},false,['decrypt'])
+          .then(function(k){ return crypto.subtle.decrypt({name:'AES-GCM',iv:b64u(l.iv)},k,b64u(l.ct)); })
+          .then(function(pt){ var acct=JSON.parse(new TextDecoder().decode(pt));
+            return crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:te.encode('itg-signal-acct-v1'),iterations:310000},base,256)
+              .then(function(bits){ return crypto.subtle.importKey('raw',bits,{name:'HMAC',hash:'SHA-256'},false,['sign']); })
+              .then(function(hk){ var A='abcdefghijklmnop';
+                return Promise.all(reps.map(function(x){ var d=String(acct[x.k]||'').replace(/\D/g,'').replace(/^0+/,''); if(d.length<6) return Promise.resolve(null);
+                  return crypto.subtle.sign('HMAC',hk,te.encode(d)).then(function(h){ h=new Uint8Array(h); var c=''; for(var i=0;i<8;i++) c+=A[h[i]>>4]+A[h[i]&15]; x.code=c; return x; }); }));
+              }); });
+      });
+    }).then(function(list){ return list.filter(Boolean); });
+  }
+  function paintRepeats(){
+    var box=$('rplist'); if(!REP){ return; }
+    var all=[]; Object.keys(D.days).forEach(function(d){ (D.days[d].jobs||[]).forEach(function(r){ if(r[4]&&r[4].a) all.push({day:d,r:r}); }); });
+    var byCode={}; all.forEach(function(x){ (byCode[x.r[4].a]=byCode[x.r[4].a]||[]).push(x); });
+    var days=Object.keys(D.days).sort(), lo=days[0], hi=days[days.length-1];
+    var inWin=REP.filter(function(x){ return x.r.wo1_date>=lo&&x.r.wo1_date<=hi; });
+    var hit=[]; inWin.forEach(function(x){ var m=(byCode[x.code]||[]).filter(function(y){ return y.day===x.r.wo1_date; })[0]; if(m) hit.push({rep:x.r,day:m.day,row:m.r}); });
+    var coded=all.length;
+    if(!coded){ box.innerHTML='<p class="n">No repeat codes in the pulls yet. Pull on XM with the site passcode typed in the panel.</p>'; return; }
+    var job=function(h){ var r=h.row, c=check(r[3]), lv=lvOf(r[3]); return {c:c,lv:lv}; };
+    var base=all.map(function(x){ return {c:check(x.r[3]),lv:lvOf(x.r[3])}; }), hj=hit.map(job);
+    var share=function(arr,f){ return arr.length? pct(arr.filter(f).length,arr.length)+'%' : '—'; };
+    var F=[['Tap scan',function(j){return j.c.tap;}],['Ground block scan',function(j){return j.c.gb;}],['Inside scan',function(j){return j.c.ins;}],['All four',function(j){return j.c.all;}],['Flagged in Levels',function(j){return j.lv.flags.length>0;}]];
+    var h='<p class="n">'+inWin.length+' repeat'+(inWin.length===1?'':'s')+' had their first job in the pulled days; '+hit.length+' matched to that job\'s scans (the rest were pulled without the passcode, or the job had no scans). Repeats show up days after the first job, so the newest days fill in over time.</p>';
+    h+='<table><thead><tr><th>On the first job</th><th>Repeats</th><th>All jobs</th></tr></thead><tbody>'+F.map(function(f){ return '<tr><td>'+f[0]+'</td><td>'+share(hj,f[1])+'</td><td>'+share(base,f[1])+'</td></tr>'; }).join('')+'</tbody></table>';
+    if(hit.length) h+='<h3>Matched repeats</h3><table class="jobs"><thead><tr><th>First job</th><th>Tech</th><th>Job</th><th>Fix on the first job</th><th>Came back for</th><th>Scans on the first job</th></tr></thead><tbody>'+
+      hit.sort(function(a,b){ return a.day<b.day?1:-1; }).map(function(x){ var t=R[x.row[0]]||{short:x.row[0]}, j=job(x);
+        var chips=[['Ingress',j.c.ing],['Tap',j.c.tap],['GB',j.c.gb],['Inside',j.c.ins]].map(function(q){ return '<span class="chip '+(q[1]?'y':'x')+'" title="'+q[0]+'">'+q[0]+'</span>'; }).join(' ');
+        return '<tr><td>'+niceDay(x.day)+'</td><td><span class="nm">'+esc(t.short)+'</span><span class="id">'+esc(x.row[0])+'</span></td><td>'+esc(x.row[1])+' · '+esc(x.row[2])+'</td><td>'+esc(x.rep.wo1_fix)+'</td><td>'+esc(x.rep.wo2_reason)+' · '+esc(x.rep.wo2_fix)+' ('+esc(x.rep.days)+' days)</td><td>'+chips+(j.lv.flags.length?'<div class="why"><i>'+esc(j.lv.flags.map(function(f){return f.t;}).join(' · '))+'</i></div>':'')+'</td></tr>'; }).join('')+'</tbody></table>';
+    box.innerHTML=h;
+  }
+  // ---- time on site, from the first scan to the last scan on a job ----
+  function span(j){ var m=j.sc.map(function(s){ return s[2]; }).filter(function(x){ return x>=0; }); return m.length>=2? Math.max.apply(null,m)-Math.min.apply(null,m) : null; }
+  function med(a){ if(!a.length) return null; a=a.slice().sort(function(x,y){return x-y;}); var i=Math.floor(a.length/2); return a.length%2?a[i]:(a[i-1]+a[i])/2; }
+  function mins(v){ return v==null?'—':(v>=60?Math.floor(v/60)+'h '+String(Math.round(v%60)).padStart(2,'0')+'m':Math.round(v)+' min'); }
   function pct(n,d){ return d? Math.round(n*100/d) : 0; }
   function color(p){ return p>=90?'var(--ok)':(p>=60?'var(--mid)':'var(--bad)'); }
   function bar(n,d){ var p=pct(n,d); return '<span class="bar"><i style="--w:'+p+'%;--c:'+color(p)+'"></i>'+p+'%</span>'; }
@@ -183,45 +269,50 @@
     var cnt=function(k){ return J.filter(function(j){return j.c[k];}).length; };
     $('tiles').innerHTML=[['Jobs',n,''],['Ingress',pct(cnt('ing'),n)+'%',cnt('ing')+' jobs'],['Tap scan',pct(cnt('tap'),n)+'%',cnt('tap')+' jobs'],['Ground block',pct(cnt('gb'),n)+'%',cnt('gb')+' jobs'],['Inside scan',pct(cnt('ins'),n)+'%',cnt('ins')+' jobs'],['All four',pct(cnt('all'),n)+'%',cnt('all')+' jobs']]
       .map(function(x){ return '<div class="tile"><span>'+x[0]+'</span><b>'+x[1]+'</b><span>'+x[2]+'</span></div>'; }).join('');
-    paintLevels(J);
+    paintLevels(J); paintRepeats();
     if(!n){ $('techs').innerHTML='<div class="empty">No jobs for this day.</div>'; $('types').innerHTML=''; return; }
     // by tech
     var T={}; J.forEach(function(j){ var o=T[j.id]=T[j.id]||{id:j.id,t:j.t,jobs:[],ing:0,tap:0,gb:0,ins:0,all:0,none:0,lvIn:0,lvOk:0}; o.jobs.push(j); if(j.lv.has){ o.lvIn++; if(j.lv.flags.length) o.lvOk++; } ['ing','tap','gb','ins','all','none'].forEach(function(k){ if(j.c[k]) o[k]++; }); });
-    var L=Object.keys(T).map(function(k){ var o=T[k]; o.n=o.jobs.length; o.spec=o.lvOk; return o; });
+    var L=Object.keys(T).map(function(k){ var o=T[k]; o.n=o.jobs.length; o.spec=o.lvOk; o.span=med(o.jobs.map(span).filter(function(x){return x!=null;})); return o; });
     var anyLv=J.some(function(j){ return j.lv.has; });
-    L.sort(function(a,b){ var k=SORT.k; var va=k==='name'?a.t.short:k==='spec'?a.spec:(k==='n'||k==='none'?a[k]:a[k]/a.n), vb=k==='name'?b.t.short:k==='spec'?b.spec:(k==='n'||k==='none'?b[k]:b[k]/b.n);
+    L.sort(function(a,b){ var k=SORT.k; var va=k==='name'?a.t.short:k==='spec'?a.spec:k==='span'?(a.span==null?-1:a.span):(k==='n'||k==='none'?a[k]:a[k]/a.n), vb=k==='name'?b.t.short:k==='spec'?b.spec:k==='span'?(b.span==null?-1:b.span):(k==='n'||k==='none'?b[k]:b[k]/b.n);
       return (va<vb?-1:va>vb?1:0)*SORT.d || (a.t.short<b.t.short?-1:1); });
     var H=[['name','Tech',''],['n','Jobs','r'],['ing','Ingress',''],['tap','Tap',''],['gb','Ground block',''],['ins','Inside',''],['all','All four','']];
+    H.push(['span','First → last scan','r']);
     if(anyLv) H.push(['spec','Flagged jobs','r']);
     var h='<table><thead><tr>'+H.map(function(x){ return '<th class="'+x[2]+'" data-k="'+x[0]+'">'+x[1]+(SORT.k===x[0]?(SORT.d>0?' ▲':' ▼'):'')+'</th>'; }).join('')+'</tr></thead><tbody>';
     L.forEach(function(o){
       h+='<tr class="tech" data-id="'+esc(o.id)+'"><td><span class="nm">'+esc(o.t.short)+'</span><span class="id">'+esc(o.id)+(TEAM==='All'?' · '+esc(o.t.team):'')+'</span></td><td class="r">'+o.n+'</td>'+
-        ['ing','tap','gb','ins','all'].map(function(k){ return '<td>'+bar(o[k],o.n)+'</td>'; }).join('')+(anyLv?'<td class="r">'+(o.lvOk||'')+'</td>':'')+'</tr>';
-      h+='<tr class="detail" data-for="'+esc(o.id)+'" hidden><td colspan="'+(anyLv?8:7)+'">'+jobs(o.jobs)+'</td></tr>';
+        ['ing','tap','gb','ins','all'].map(function(k){ return '<td>'+bar(o[k],o.n)+'</td>'; }).join('')+'<td class="r" title="Typical time from the first scan to the last scan on a job">'+mins(o.span)+'</td>'+(anyLv?'<td class="r">'+(o.lvOk||'')+'</td>':'')+'</tr>';
+      h+='<tr class="detail" data-for="'+esc(o.id)+'" hidden><td colspan="'+(anyLv?9:8)+'">'+jobs(o.jobs)+'</td></tr>';
     });
     $('techs').innerHTML=h+'</tbody></table>';
     // by job type
-    var Y={}; J.forEach(function(j){ var o=Y[j.type]=Y[j.type]||{type:j.type,n:0,ing:0,tap:0,gb:0,ins:0,all:0,none:0}; o.n++; ['ing','tap','gb','ins','all','none'].forEach(function(k){ if(j.c[k]) o[k]++; }); });
+    var Y={}; J.forEach(function(j){ var o=Y[j.type]=Y[j.type]||{type:j.type,n:0,ing:0,tap:0,gb:0,ins:0,all:0,none:0,sp:[]}; o.n++; var q=span(j); if(q!=null) o.sp.push(q); ['ing','tap','gb','ins','all','none'].forEach(function(k){ if(j.c[k]) o[k]++; }); });
     var YL=Object.keys(Y).map(function(k){return Y[k];}).sort(function(a,b){return b.n-a.n;});
-    $('types').innerHTML='<table><thead><tr><th>Job type</th><th class="r">Jobs</th><th>Ingress</th><th>Tap</th><th>Ground block</th><th>Inside</th><th>All four</th></tr></thead><tbody>'+
-      YL.map(function(o){ return '<tr><td>'+esc(o.type)+'</td><td class="r">'+o.n+'</td>'+['ing','tap','gb','ins','all'].map(function(k){return '<td>'+bar(o[k],o.n)+'</td>';}).join('')+'</tr>'; }).join('')+'</tbody></table>';
+    $('types').innerHTML='<table><thead><tr><th>Job type</th><th class="r">Jobs</th><th>Ingress</th><th>Tap</th><th>Ground block</th><th>Inside</th><th>All four</th><th class="r">First → last scan</th></tr></thead><tbody>'+
+      YL.map(function(o){ return '<tr><td>'+esc(o.type)+'</td><td class="r">'+o.n+'</td>'+['ing','tap','gb','ins','all'].map(function(k){return '<td>'+bar(o[k],o.n)+'</td>';}).join('')+'<td class="r">'+mins(med(o.sp))+'</td></tr>'; }).join('')+'</tbody></table>';
   }
   function jobs(list){
     list=list.slice().sort(function(a,b){ return (a.day<b.day?-1:a.day>b.day?1:0) || ((a.sc[0]?a.sc[0][2]:9999)-(b.sc[0]?b.sc[0][2]:9999)); });
     var chip=function(v,l){ return '<span class="chip '+(v?'y':'x')+'" title="'+l+'">'+(v?'✓':'✗')+'</span>'; };
     return '<table class="jobs"><thead><tr>'+(DAY==='7'?'<th>Day</th>':'')+'<th>Job</th><th>Type</th><th>First scan</th><th>Ingress</th><th>Tap</th><th>GB</th><th>Inside</th><th>Scans</th></tr></thead><tbody>'+
       list.map(function(j){
-        var seen={}, tags=[], cls={}; j.sc.forEach(function(s){ var k=(NAMES[s[0]]||s[0])+' · '+s[1]+lvTag(s); if(s[3]&&j.lv.flags.length&&(s===j.lv.ins||!j.lv.tap)&&s[0]==='COMPOSITE_DATA') cls[k]=' warn'; if(seen[k]) seen[k]++; else { seen[k]=1; tags.push(k); } });
+        var seen={}, tags=[], cls={}, ref={}; j.sc.forEach(function(s,i){ var k=(NAMES[s[0]]||s[0])+' · '+s[1]+lvTag(s); if(s[3]&&j.lv.flags.length&&(s===j.lv.ins||!j.lv.tap)&&s[0]==='COMPOSITE_DATA') cls[k]=' warn'; if(seen[k]) seen[k]++; else { seen[k]=1; tags.push(k); if(s[3]&&D.days[j.day].curves&&(s[0]==='COMPOSITE_DATA'||s[0]==='INGRESS')) ref[k]=j.day+'|'+j.id+'|'+j.job+'|'+i+'|'+s[0]+'|'+s[1]+' '+hhmm(s[2]); } });
         return '<tr>'+(DAY==='7'?'<td>'+niceDay(j.day)+'</td>':'')+'<td>'+esc(j.job)+'</td><td>'+esc(j.type)+'</td><td>'+(j.sc[0]?hhmm(j.sc[0][2]):'—')+'</td><td>'+chip(j.c.ing,'Ingress')+'</td><td>'+chip(j.c.tap,'Tap')+'</td><td>'+chip(j.c.gb,'Ground block')+'</td><td>'+chip(j.c.ins,'Inside')+'</td><td class="sc">'+
-          (tags.length? tags.map(function(k){ return '<span class="tag'+(cls[k]||'')+'">'+esc(k)+(seen[k]>1?' ×'+seen[k]:'')+'</span>'; }).join('') : 'No scans in XM')+'</td></tr>';
+          (tags.length? tags.map(function(k){ return '<span class="tag'+(cls[k]||'')+(ref[k]?' cv" data-cv="'+esc(ref[k]):'')+'">'+esc(k)+(seen[k]>1?' ×'+seen[k]:'')+(ref[k]?' 📈':'')+'</span>'; }).join('')+'<div class="cvbox"></div>' : 'No scans in XM')+'</td></tr>';
       }).join('')+'</tbody></table>';
   }
   document.addEventListener('click',function(e){
     var th=e.target.closest('th[data-k]'); if(th){ var k=th.getAttribute('data-k'); SORT=SORT.k===k?{k:k,d:-SORT.d}:{k:k,d:(k==='name'?1:1)}; paint(); return; }
+    var cv=e.target.closest('.tag.cv'); if(cv){ showCurve(cv); return; }
     var tr=e.target.closest('tr.tech'); if(tr){ var d=document.querySelector('tr.detail[data-for="'+tr.getAttribute('data-id')+'"]'); if(d) d.hidden=!d.hidden; return; }
     var p=e.target.closest('.pill[data-t]'); if(p){ TEAM=p.getAttribute('data-t'); try{localStorage.setItem('sig-team',TEAM);}catch(x){} paintTeams(); paint(); }
   });
   $('day').addEventListener('change',function(){ DAY=this.value; paint(); });
+  $('rpform').addEventListener('submit',function(e){ e.preventDefault(); var p=$('rppass').value; if(!p) return; $('rpmsg').textContent='Unlocking…';
+    unlockRepeats(p).then(function(list){ REP=list; $('rppass').value=''; $('rpmsg').textContent=list.length+' repeats unlocked.'; paintRepeats(); })
+      .catch(function(){ $('rpmsg').textContent='That passcode didn\'t open the repeats.'; }); });
   function paintTeams(){ $('teams').innerHTML=['All','Dillon','Jim'].map(function(t){ return '<button class="pill'+(TEAM===t?' on':'')+'" data-t="'+t+'" type="button">'+(t==='All'?'Both teams':t)+'</button>'; }).join(' '); }
   function load(u){ return fetch(u+'?v='+Date.now(),{cache:'no-store'}).then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); }); }
   Promise.all([load('data/signal.json'),load('data/signal-roster.json')]).then(function(v){
