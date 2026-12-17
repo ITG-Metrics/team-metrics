@@ -592,7 +592,7 @@ def do_signal(path, state, log):
                 one = [str(x[0])[:20], str(x[1])[:24], x[2]]
                 if len(x) == 4:   # levels (script 0.3.0+): only these numbers are kept
                     lv = {}
-                    for ck, cap in (('cs', 400), ('ig', 200)):   # curves (0.4.0+) go to data/signal-curves/<day>.json
+                    for ck, cap in (('cs', 400), ('ig', 200), ('ds', 64), ('us', 32)):   # curves (0.4.0+) go to data/signal-curves/<day>.json
                         cv = x[3].get(ck) if isinstance(x[3], dict) else None
                         if cv is None:
                             continue
@@ -604,10 +604,10 @@ def do_signal(path, state, log):
                                 if q[0] - last >= 1:
                                     thin.append(q); last = q[0]
                             cv = thin
-                        if not (isinstance(cv, list) and len(cv) <= cap and all(isinstance(q, list) and len(q) == 2 and all(isinstance(z, (int, float)) and not isinstance(z, bool) for z in q)
-                                                                              and 0 <= q[0] <= 2000 and -120 <= q[1] <= 120 for q in cv)):
+                        if not (isinstance(cv, list) and len(cv) <= cap and all(isinstance(q, list) and len(q) in (2, 3) and all(isinstance(z, (int, float)) and not isinstance(z, bool) for z in q)
+                                                                              and 0 <= q[0] <= 2000 and -120 <= q[1] <= 120 and (len(q) == 2 or 0 <= q[2] <= 80) for q in cv)):
                             raise Bad(f'{d}: a scan curve on job {job} doesn\'t look right.')
-                        curves.setdefault(d, {}).setdefault(f'{tid}|{job}|{len(sc)}', {})[ck] = [[round(float(q[0]), 1), round(float(q[1]), 1)] for q in cv]
+                        curves.setdefault(d, {}).setdefault(f'{tid}|{job}|{len(sc)}', {})[ck] = [[round(float(z), 1) for z in q] for q in cv]
                     for k, v in (x[3] or {}).items() if isinstance(x[3], dict) else []:
                         if k in SIGNAL_LEVELS and isinstance(v, (int, float)) and not isinstance(v, bool) and SIGNAL_LEVELS[k][0] <= v <= SIGNAL_LEVELS[k][1]:
                             lv[k] = round(float(v), 1) if k not in ('n', 'dipF', 'chN') else int(v)
