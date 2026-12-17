@@ -596,6 +596,14 @@ def do_signal(path, state, log):
                         cv = x[3].get(ck) if isinstance(x[3], dict) else None
                         if cv is None:
                             continue
+                        if ck == 'ig' and isinstance(cv, list) and cv and all(isinstance(q, list) and len(q) == 2 and isinstance(q[0], (int, float)) for q in cv):
+                            if max(q[0] for q in cv) > 2000:   # XM gives the ingress trace in Hz (script 0.4.0); keep MHz, about 1 point per MHz
+                                cv = [[q[0] / 1e6, q[1]] for q in cv]
+                            thin, last = [], -9.0
+                            for q in sorted(cv, key=lambda q: q[0]):
+                                if q[0] - last >= 1:
+                                    thin.append(q); last = q[0]
+                            cv = thin
                         if not (isinstance(cv, list) and len(cv) <= cap and all(isinstance(q, list) and len(q) == 2 and all(isinstance(z, (int, float)) and not isinstance(z, bool) for z in q)
                                                                               and 0 <= q[0] <= 2000 and -120 <= q[1] <= 120 for q in cv)):
                             raise Bad(f'{d}: a scan curve on job {job} doesn\'t look right.')
