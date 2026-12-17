@@ -546,7 +546,7 @@ def do_itg(path, state, log):
 
 SIGNAL_KEEP = 45
 # level summaries per scan (name: allowed range)
-SIGNAL_LEVELS = {'rxMin': (-80, 80), 'rxMax': (-80, 80), 'rxAvg': (-80, 80), 'tilt': (-60, 60), 'dip': (0, 80), 'dipF': (0, 2000),
+SIGNAL_LEVELS = {'chN': (0, 400), 'rxMin': (-80, 80), 'rxMax': (-80, 80), 'rxAvg': (-80, 80), 'tilt': (-60, 60), 'dip': (0, 80), 'dipF': (0, 2000),
                  'txMax': (0, 80), 'txMin': (0, 80), 'snr': (0, 80), 'mer': (0, 80), 'mtr': (-80, 10), 'icfr': (0, 80),
                  'ing': (-120, 60), 'n': (0, 1000000)}   # days of XM signal checks kept
 
@@ -589,7 +589,7 @@ def do_signal(path, state, log):
                     lv = {}
                     for k, v in (x[3] or {}).items() if isinstance(x[3], dict) else []:
                         if k in SIGNAL_LEVELS and isinstance(v, (int, float)) and not isinstance(v, bool) and SIGNAL_LEVELS[k][0] <= v <= SIGNAL_LEVELS[k][1]:
-                            lv[k] = round(float(v), 1) if k not in ('n', 'dipF') else int(v)
+                            lv[k] = round(float(v), 1) if k not in ('n', 'dipF', 'chN') else int(v)
                     if lv:
                         one.append(lv)
                 sc.append(one)
