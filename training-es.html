@@ -4854,6 +4854,7 @@ function grpLabel(g){ return (g.n>=1&&g.n<=5?g.n+' · ':'')+g.name; }
         g.left.map(function(id){ var el=document.getElementById('m-'+id); return '<li><a href="#'+id+'">'+(MODCODE[id]?MODCODE[id]+' \u00b7 ':'')+(el?el.getAttribute('data-title'):id)+'</a></li>'; }).join('')+'</ul>';
       return true; }
     window.addEventListener('hashchange',function(){ if((location.hash||'')==='#quiz' && i===0 && !answers.length) show(); });
+    window.addEventListener('rf-synced',function(){ if((location.hash||'')==='#quiz' && i===0 && !answers.length) show(); });
     function show(){ if(i===0 && !answers.length && gate()) return; head(); if(i>=Q.length) return done();
       var q=Q[i], ord=shuffle(q[3].length);
       body.innerHTML='<span class="fq-tag">'+q[1]+'</span><div class="fq-q">'+q[2]+'</div>'+(q[6]?'<div class="svgwrap" style="margin-bottom:12px"><svg id="fq-scan" viewBox="0 0 760 300" role="img" aria-label="Escaneo del espectro para esta pregunta"></svg></div>':'')+
@@ -4878,6 +4879,7 @@ function grpLabel(g){ return (g.n>=1&&g.n<=5?g.n+' · ':'')+g.name; }
       if(ok){ $('fq-rec').addEventListener('click',function(){ recPopup(right); }); if(!recDone()) recPopup(right); } }
     // ---- record a pass on the Index site (Firestore REST, project tech-info-d; staff-only to read). cand = the candidate's onboarding link, if they came from it.
     try{ var cq=new URLSearchParams(location.search).get('cand'); if(cq && /^[A-Za-z0-9]{30,64}$/.test(cq)) localStorage.setItem('rf-cand',cq); }catch(e){}
+    try{ var tq=new URLSearchParams(location.search).get('t'); if(tq && /^[A-Za-z0-9]{20,64}$/.test(tq)) localStorage.setItem('rf-tech',tq); }catch(e){}
     function recDone(){ try{ return localStorage.getItem('rf-pass-recorded')==='1'; }catch(e){ return false; } }
     function recPopup(score){
       var saved={}; try{ saved=JSON.parse(localStorage.getItem('rf-pass-who')||'{}'); }catch(e){}
@@ -4892,6 +4894,7 @@ function grpLabel(g){ return (g.n>=1&&g.n<=5?g.n+' · ':'')+g.name; }
         var cand=''; try{ cand=localStorage.getItem('rf-cand')||''; localStorage.setItem('rf-pass-who',JSON.stringify({n:n,e:e})); }catch(x){}
         var fields={name:{stringValue:n},email:{stringValue:e},score:{integerValue:String(score)},total:{integerValue:String(Q.length)},course:{stringValue:'rf'},lang:{stringValue:'es'},at:{stringValue:new Date().toISOString()}};
         if(cand) fields.cand={stringValue:cand};
+        var tk=''; try{ tk=cand?'':(localStorage.getItem('rf-tech')||''); }catch(x){} if(tk) fields.tech={stringValue:tk};
         var btn=f.querySelector('[type=submit]'); btn.disabled=true; msg.className='msg'; msg.textContent='…';
         fetch('https://firestore.googleapis.com/v1/projects/tech-info-d/databases/(default)/documents/trainingResults?key=AIzaSyDf490H0uuzxJ4GOyxT8HGhG0vqmvx6VoM',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields:fields})})
           .then(function(r){ if(!r.ok) throw new Error(r.status); try{ localStorage.setItem('rf-pass-recorded','1'); }catch(x){} msg.textContent='Registrado. Tu supervisor ya lo puede ver.'; var rb=$('fq-rec'); if(rb) rb.textContent='✓ Tu aprobación quedó registrada.'; setTimeout(function(){ m.remove(); },2200); })
@@ -5844,9 +5847,29 @@ function grpLabel(g){ return (g.n>=1&&g.n<=5?g.n+' · ':'')+g.name; }
       var fl=box.querySelector('.rf-flow'), sv=document.querySelector('#m-start .st-flow'); if(fl&&sv){ var cl=sv.cloneNode(true); cl.removeAttribute('class'); fl.appendChild(cl); }
       dkPaint(n,nums.length,resume,rm);
       var g=box.querySelector('.rf-go'); if(g) g.addEventListener('click',function(){ location.hash=resume; });
-      var r=box.querySelector('.rf-reset'); if(r) r.addEventListener('click',function(){ P={done:{},last:''}; save(); paint(); if(window.__mbarUpd) window.__mbarUpd(); });
+      var r=box.querySelector('.rf-reset'); if(r) r.addEventListener('click',function(){ P={done:{},last:''}; save(); paint(); if(window.__mbarUpd) window.__mbarUpd(); push(); });
     }
-    window.__rfDone=function(id){ if(P.done[id]) return; P.done[id]=1; save(); paint(); if(window.__mbarUpd) window.__mbarUpd(); };
+    // Dec 17 (Dillon): progress follows the person, not the device. Candidates (rf-cand, from their onboarding link) and techs
+    // (rf-tech, from the RF Field Training card on their Index Home) keep it in Firestore trainingProgress/{token}, which staff
+    // see on the Index site (Manage → Training Progress). Anyone else keeps it on this device only, as before.
+    var SY={tok:'',kind:'',t:0,url:''};
+    try{ SY.tok=localStorage.getItem('rf-cand')||''; SY.kind=SY.tok?'cand':''; if(!SY.tok){ SY.tok=localStorage.getItem('rf-tech')||''; SY.kind=SY.tok?'tech':''; } }catch(e){}
+    if(SY.tok) SY.url='https://firestore.googleapis.com/v1/projects/tech-info-d/databases/(default)/documents/trainingProgress/'+encodeURIComponent(SY.tok)+'?key=AIzaSyDf490H0uuzxJ4GOyxT8HGhG0vqmvx6VoM';
+    function push(){ if(!SY.url) return; clearTimeout(SY.t); SY.t=setTimeout(function(){
+      var f={}; Object.keys(P.done).forEach(function(k){ if(P.done[k]) f[k]={integerValue:'1'}; });
+      var mask=['done','at','lang','kind','tot','n'].map(function(k){ return 'updateMask.fieldPaths='+k; }).join('&');
+      var n=nums.filter(function(m){ return P.done[m.id]; }).length;
+      fetch(SY.url+'&'+mask,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields:{done:{mapValue:{fields:f}},at:{timestampValue:new Date().toISOString()},lang:{stringValue:'es'},kind:{stringValue:SY.kind},tot:{integerValue:String(nums.length)},n:{integerValue:String(n)}}})}).catch(function(){});
+    },800); }
+    window.__rfDone=function(id){ if(P.done[id]) return; P.done[id]=1; save(); paint(); if(window.__mbarUpd) window.__mbarUpd(); push(); };
+    if(SY.url) fetch(SY.url).then(function(r){ return r.ok?r.json():(r.status===404?{}:null); }).then(function(d){ if(!d) return;
+      var rem=(((d.fields||{}).done||{}).mapValue||{}).fields||{}, add=0, mine=0;
+      Object.keys(rem).forEach(function(k){ if(!P.done[k]){ P.done[k]=1; add++; } });
+      Object.keys(P.done).forEach(function(k){ if(P.done[k] && !rem[k]) mine++; });
+      if(add){ save(); paint(); if(window.__mbarUpd) window.__mbarUpd(); }
+      if(mine) push();
+      try{ window.dispatchEvent(new Event('rf-synced')); }catch(e){}
+    }).catch(function(){});
     var openedAt=0, cur='';
     function onOpen(){ cur=(location.hash||'').replace('#','')||'start'; openedAt=Date.now(); if(nums.some(function(m){ return m.id===cur; })){ P.last=cur; save(); } paint(); }
     window.addEventListener('hashchange',onOpen); onOpen();
