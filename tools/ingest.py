@@ -581,6 +581,8 @@ def do_signal(path, state, log):
                 if not (isinstance(x, list) and len(x) == 3 and isinstance(x[2], int) and -1 <= x[2] < 1440):
                     raise Bad(f'{d}: a scan on job {job} doesn\'t look right.')
                 sc.append([str(x[0])[:20], str(x[1])[:24], x[2]])
+            if not sc:
+                continue  # jobs with no scans are left out
             out.append([tid, str(job), str(typ)[:40], sc])
         clean[d] = out
     spath = os.path.join(ROOT, 'data', 'signal.json')
@@ -597,7 +599,7 @@ def do_signal(path, state, log):
         state.setdefault('itg_changed', []).append('data/signal.json')
     for d in sorted(clean):
         rows = clean[d]
-        log.append(f'- {nice(d)}: {len(rows)} jobs, {len({x[0] for x in rows})} techs, {sum(1 for x in rows if not x[3])} with no scans.')
+        log.append(f'- {nice(d)}: {len(rows)} jobs, {len({x[0] for x in rows})} techs.')
     if r.get('skipped'):
         log.append(f'- {r["skipped"]} XM team member(s) with jobs aren\'t on the team-site roster (left out by the script).')
     log.append(f'- Days kept: {len(cur["days"])} (newest {nice(max(cur["days"]))}).')
