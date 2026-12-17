@@ -1,0 +1,107 @@
+{
+ "note": "Techs on Dillon's and Jim's team pages (newest metrics period). Written by tools/signal_roster.py.",
+ "techs": [
+  {
+   "id": "7044",
+   "team": "Dillon",
+   "name": "Vladimir Sanchez Rodriguez",
+   "short": "Vladimir Sanchez Rodriguez"
+  },
+  {
+   "id": "7134",
+   "team": "Dillon",
+   "name": "Kervin Millien",
+   "short": "Kervin Millien"
+  },
+  {
+   "id": "7302",
+   "team": "Dillon",
+   "name": "Angelo Valable",
+   "short": "Angelo Valable"
+  },
+  {
+   "id": "7338",
+   "team": "Dillon",
+   "name": "William Suarez Leal",
+   "short": "William Suarez"
+  },
+  {
+   "id": "I04A",
+   "team": "Dillon",
+   "name": "Luis Adrian Perez",
+   "short": "Luis Perez"
+  },
+  {
+   "id": "I08Y",
+   "team": "Dillon",
+   "name": "Magdiel Docando Vazquez",
+   "short": "Magdiel Docando"
+  },
+  {
+   "id": "I0N1",
+   "team": "Dillon",
+   "name": "Rafael Rovira Nunez",
+   "short": "Rafael Rovira"
+  },
+  {
+   "id": "7126",
+   "team": "Jim",
+   "name": "Julio Cesar Hernandez",
+   "short": "Julio Cesar Hernandez"
+  },
+  {
+   "id": "7152",
+   "team": "Jim",
+   "name": "Alexander Acosta",
+   "short": "Alexander Acosta"
+  },
+  {
+   "id": "7203",
+   "team": "Jim",
+   "name": "Joel Pol",
+   "short": "Joel Pol"
+  },
+  {
+   "id": "7345",
+   "team": "Jim",
+   "name": "Jorge Martinez Medina",
+   "short": "Jorge Martinez Medina"
+  },
+  {
+   "id": "7442",
+   "team": "Jim",
+   "name": "Yoslay Medina",
+   "short": "Yoslay Medina"
+  },
+  {
+   "id": "8567",
+   "team": "Jim",
+   "name": "Orlando Gonzalez Diaz",
+   "short": "Orlando Gonzalez Diaz"
+  },
+  {
+   "id": "I0BP",
+   "team": "Jim",
+   "name": "Ebel Quesada Gutierrez",
+   "short": "Ebel Quesada Gutierrez"
+  },
+  {
+   "id": "I0BQ",
+   "team": "Jim",
+   "name": "Yudiesby Sancho Gonzalez",
+   "short": "Yudiesby Sancho Gonzalez"
+  },
+  {
+   "id": "I0I1",
+   "team": "Jim",
+   "name": "Lester Roca Blanco",
+   "short": "Lester Roca Blanco"
+  },
+  {
+   "id": "I0PF",
+   "team": "Jim",
+   "name": "Leiner Cordero Morejon",
+   "short": "Leiner Cordero Morejon"
+  }
+ ]
+}

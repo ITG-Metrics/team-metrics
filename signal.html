@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Signal check</title>
+<style>
+  :root{--bg:#111722;--panel:#1a2230;--panel2:#212b3b;--line:#2d394c;--ink:#e8edf5;--mut:#93a0b4;--ok:#2fbf71;--mid:#e0a63a;--bad:#e5584f;--acc:#3fb6d6}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 -apple-system,Segoe UI,Roboto,system-ui,sans-serif}
+  .wrap{max-width:1180px;margin:0 auto;padding:18px 16px 60px}
+  header{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin-bottom:14px}
+  h1{font-size:22px;margin:0;display:flex;align-items:center;gap:8px}
+  .sub{color:var(--mut);font-size:13px}
+  .ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-left:auto}
+  select,.pill{background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font:inherit;cursor:pointer}
+  .pill.on{background:var(--acc);border-color:var(--acc);color:#06202a;font-weight:700}
+  .tiles{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;margin:6px 0 16px}
+  @media(max-width:900px){.tiles{grid-template-columns:repeat(4,minmax(0,1fr))}}
+  @media(max-width:520px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  .tile{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px}
+  .tile b{display:block;font-size:24px;line-height:1.1}
+  .tile span{color:var(--mut);font-size:12px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:16px;overflow:auto}
+  .card h2{font-size:16px;margin:0 0 4px}
+  .card p.n{margin:0 0 10px;color:var(--mut);font-size:12.5px}
+  table{width:100%;border-collapse:collapse;min-width:640px}
+  th,td{padding:8px 8px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+  th{color:var(--mut);font-size:12px;font-weight:600;cursor:pointer;user-select:none}
+  th.r,td.r{text-align:right}
+  tr.tech{cursor:pointer}
+  tr.tech:hover td{background:var(--panel2)}
+  .nm{font-weight:700}.id{color:var(--mut);font-size:12px;margin-left:6px}
+  .bar{display:inline-flex;align-items:center;gap:6px;min-width:96px}
+  .bar i{display:block;height:7px;border-radius:4px;background:var(--line);width:56px;position:relative;overflow:hidden}
+  .bar i::after{content:"";position:absolute;inset:0;width:var(--w);background:var(--c);border-radius:4px}
+  .chip{display:inline-block;min-width:24px;text-align:center;border-radius:6px;padding:1px 6px;font-size:12px;font-weight:700}
+  .y{background:color-mix(in srgb,var(--ok) 22%,transparent);color:var(--ok)}.x{background:color-mix(in srgb,var(--bad) 20%,transparent);color:var(--bad)}
+  .jobs td{font-size:13px;white-space:normal}
+  .jobs .sc{color:var(--mut);font-size:12px}
+  .detail>td{background:var(--bg);padding:6px 10px 14px}
+  .tag{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:0 7px;margin:1px 3px 1px 0;font-size:11.5px;color:var(--mut)}
+  .empty{color:var(--mut);padding:30px;text-align:center}
+  .leg{color:var(--mut);font-size:12.5px;line-height:1.6}
+  .leg b{color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>📡 Signal check</h1>
+    <div class="sub" id="sub">Loading…</div>
+    <div class="ctl">
+      <select id="day" aria-label="Day"></select>
+      <span id="teams"></span>
+    </div>
+  </header>
+  <div class="tiles" id="tiles"></div>
+  <div class="card">
+    <h2>By tech</h2>
+    <p class="n">Share of each tech's jobs with that scan. Tap a tech to see every job. Tap a column to sort.</p>
+    <div id="techs"></div>
+  </div>
+  <div class="card">
+    <h2>By job type</h2>
+    <p class="n">Some job types don't call for every scan (an outside drop, a fiber job), so read these with that in mind.</p>
+    <div id="types"></div>
+  </div>
+  <div class="card leg">
+    <b>How a job is checked</b> (from the meter scans XM has for the job):<br>
+    <b>Ingress</b>: an ingress scan. The meter logs each one for both ports (Tap and Ground Block), so where it's tagged doesn't matter.<br>
+    <b>Tap</b>: a full scan (composite, OFDM or OFDMA) tagged at the tap.<br>
+    <b>Ground block</b>: a full scan tagged at the ground block.<br>
+    <b>Inside</b>: a full scan tagged anywhere inside (a room, a media box, "Other").<br>
+    Pings, speed tests and howler checks are listed but don't count. A job XM lists with no scans at all shows ✗ on all four.
+  </div>
+</div>
+<script>
+(function(){
+  var D=null, R={}, TEAM='All', DAY='', SORT={k:'all',d:1};
+  var FULL={COMPOSITE_DATA:1,OFDM:1,OFDMA:1};
+  var NAMES={COMPOSITE_DATA:'Full',OFDM:'OFDM',OFDMA:'OFDMA',INGRESS:'Ingress',SPEED_TEST:'Speed test',PING:'Ping',HOWLER:'Howler'};
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+  function isTap(l){ return /tap/i.test(l); }
+  function isGB(l){ return /ground ?block/i.test(l); }
+  function isIn(l){ return l && !isTap(l) && !isGB(l) && !/^n\/?a$/i.test(l); }
+  function check(sc){
+    var c={ing:false,tap:false,gb:false,ins:false};
+    sc.forEach(function(s){ var t=s[0], l=s[1];
+      if(t==='INGRESS') c.ing=true;
+      if(FULL[t]){ if(isTap(l)) c.tap=true; else if(isGB(l)) c.gb=true; else if(isIn(l)) c.ins=true; } });
+    c.all=c.ing&&c.tap&&c.gb&&c.ins; c.none=!sc.length; return c;
+  }
+  function pct(n,d){ return d? Math.round(n*100/d) : 0; }
+  function color(p){ return p>=90?'var(--ok)':(p>=60?'var(--mid)':'var(--bad)'); }
+  function bar(n,d){ var p=pct(n,d); return '<span class="bar"><i style="--w:'+p+'%;--c:'+color(p)+'"></i>'+p+'%</span>'; }
+  function hhmm(m){ if(m<0) return ''; var h=Math.floor(m/60), mm=m%60, ap=h>=12?'PM':'AM'; h=h%12||12; return h+':'+(mm<10?'0':'')+mm+' '+ap; }
+  function niceDay(iso){ var d=new Date(iso+'T12:00:00'); return d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'}); }
+  function rows(){
+    var days=DAY==='7'? Object.keys(D.days).sort().slice(-7) : [DAY];
+    var out=[];
+    days.forEach(function(d){ (D.days[d]&&D.days[d].jobs||[]).forEach(function(r){ var t=R[r[0]]||{team:'?',short:r[0]}; if(TEAM!=='All'&&t.team!==TEAM) return; out.push({day:d,id:r[0],t:t,job:r[1],type:r[2]||'—',sc:r[3]||[],c:check(r[3]||[])}); }); });
+    return out;
+  }
+  function paint(){
+    var J=rows(), n=J.length;
+    var cnt=function(k){ return J.filter(function(j){return j.c[k];}).length; };
+    $('tiles').innerHTML=[['Jobs',n,''],['Ingress',pct(cnt('ing'),n)+'%',cnt('ing')+' jobs'],['Tap scan',pct(cnt('tap'),n)+'%',cnt('tap')+' jobs'],['Ground block',pct(cnt('gb'),n)+'%',cnt('gb')+' jobs'],['Inside scan',pct(cnt('ins'),n)+'%',cnt('ins')+' jobs'],['All four',pct(cnt('all'),n)+'%',cnt('all')+' jobs'],['No scans',cnt('none'),'jobs with no scans']]
+      .map(function(x){ return '<div class="tile"><span>'+x[0]+'</span><b>'+x[1]+'</b><span>'+x[2]+'</span></div>'; }).join('');
+    if(!n){ $('techs').innerHTML='<div class="empty">No jobs for this day.</div>'; $('types').innerHTML=''; return; }
+    // by tech
+    var T={}; J.forEach(function(j){ var o=T[j.id]=T[j.id]||{id:j.id,t:j.t,jobs:[],ing:0,tap:0,gb:0,ins:0,all:0,none:0}; o.jobs.push(j); ['ing','tap','gb','ins','all','none'].forEach(function(k){ if(j.c[k]) o[k]++; }); });
+    var L=Object.keys(T).map(function(k){ var o=T[k]; o.n=o.jobs.length; return o; });
+    L.sort(function(a,b){ var k=SORT.k; var va=k==='name'?a.t.short:(k==='n'||k==='none'?a[k]:a[k]/a.n), vb=k==='name'?b.t.short:(k==='n'||k==='none'?b[k]:b[k]/b.n);
+      return (va<vb?-1:va>vb?1:0)*SORT.d || (a.t.short<b.t.short?-1:1); });
+    var H=[['name','Tech',''],['n','Jobs','r'],['ing','Ingress',''],['tap','Tap',''],['gb','Ground block',''],['ins','Inside',''],['all','All four',''],['none','No scans','r']];
+    var h='<table><thead><tr>'+H.map(function(x){ return '<th class="'+x[2]+'" data-k="'+x[0]+'">'+x[1]+(SORT.k===x[0]?(SORT.d>0?' ▲':' ▼'):'')+'</th>'; }).join('')+'</tr></thead><tbody>';
+    L.forEach(function(o){
+      h+='<tr class="tech" data-id="'+esc(o.id)+'"><td><span class="nm">'+esc(o.t.short)+'</span><span class="id">'+esc(o.id)+(TEAM==='All'?' · '+esc(o.t.team):'')+'</span></td><td class="r">'+o.n+'</td>'+
+        ['ing','tap','gb','ins','all'].map(function(k){ return '<td>'+bar(o[k],o.n)+'</td>'; }).join('')+'<td class="r">'+(o.none||'')+'</td></tr>';
+      h+='<tr class="detail" data-for="'+esc(o.id)+'" hidden><td colspan="8">'+jobs(o.jobs)+'</td></tr>';
+    });
+    $('techs').innerHTML=h+'</tbody></table>';
+    // by job type
+    var Y={}; J.forEach(function(j){ var o=Y[j.type]=Y[j.type]||{type:j.type,n:0,ing:0,tap:0,gb:0,ins:0,all:0,none:0}; o.n++; ['ing','tap','gb','ins','all','none'].forEach(function(k){ if(j.c[k]) o[k]++; }); });
+    var YL=Object.keys(Y).map(function(k){return Y[k];}).sort(function(a,b){return b.n-a.n;});
+    $('types').innerHTML='<table><thead><tr><th>Job type</th><th class="r">Jobs</th><th>Ingress</th><th>Tap</th><th>Ground block</th><th>Inside</th><th>All four</th><th class="r">No scans</th></tr></thead><tbody>'+
+      YL.map(function(o){ return '<tr><td>'+esc(o.type)+'</td><td class="r">'+o.n+'</td>'+['ing','tap','gb','ins','all'].map(function(k){return '<td>'+bar(o[k],o.n)+'</td>';}).join('')+'<td class="r">'+(o.none||'')+'</td></tr>'; }).join('')+'</tbody></table>';
+  }
+  function jobs(list){
+    list=list.slice().sort(function(a,b){ return (a.day<b.day?-1:a.day>b.day?1:0) || ((a.sc[0]?a.sc[0][2]:9999)-(b.sc[0]?b.sc[0][2]:9999)); });
+    var chip=function(v,l){ return '<span class="chip '+(v?'y':'x')+'" title="'+l+'">'+(v?'✓':'✗')+'</span>'; };
+    return '<table class="jobs"><thead><tr>'+(DAY==='7'?'<th>Day</th>':'')+'<th>Job</th><th>Type</th><th>First scan</th><th>Ingress</th><th>Tap</th><th>GB</th><th>Inside</th><th>Scans</th></tr></thead><tbody>'+
+      list.map(function(j){
+        var seen={}, tags=[]; j.sc.forEach(function(s){ var k=(NAMES[s[0]]||s[0])+' · '+s[1]; if(seen[k]) seen[k]++; else { seen[k]=1; tags.push(k); } });
+        return '<tr>'+(DAY==='7'?'<td>'+niceDay(j.day)+'</td>':'')+'<td>'+esc(j.job)+'</td><td>'+esc(j.type)+'</td><td>'+(j.sc[0]?hhmm(j.sc[0][2]):'—')+'</td><td>'+chip(j.c.ing,'Ingress')+'</td><td>'+chip(j.c.tap,'Tap')+'</td><td>'+chip(j.c.gb,'Ground block')+'</td><td>'+chip(j.c.ins,'Inside')+'</td><td class="sc">'+
+          (tags.length? tags.map(function(k){ return '<span class="tag">'+esc(k)+(seen[k]>1?' ×'+seen[k]:'')+'</span>'; }).join('') : 'No scans in XM')+'</td></tr>';
+      }).join('')+'</tbody></table>';
+  }
+  document.addEventListener('click',function(e){
+    var th=e.target.closest('th[data-k]'); if(th){ var k=th.getAttribute('data-k'); SORT=SORT.k===k?{k:k,d:-SORT.d}:{k:k,d:(k==='name'?1:1)}; paint(); return; }
+    var tr=e.target.closest('tr.tech'); if(tr){ var d=document.querySelector('tr.detail[data-for="'+tr.getAttribute('data-id')+'"]'); if(d) d.hidden=!d.hidden; return; }
+    var p=e.target.closest('.pill[data-t]'); if(p){ TEAM=p.getAttribute('data-t'); try{localStorage.setItem('sig-team',TEAM);}catch(x){} paintTeams(); paint(); }
+  });
+  $('day').addEventListener('change',function(){ DAY=this.value; paint(); });
+  function paintTeams(){ $('teams').innerHTML=['All','Dillon','Jim'].map(function(t){ return '<button class="pill'+(TEAM===t?' on':'')+'" data-t="'+t+'" type="button">'+(t==='All'?'Both teams':t)+'</button>'; }).join(' '); }
+  function load(u){ return fetch(u+'?v='+Date.now(),{cache:'no-store'}).then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); }); }
+  Promise.all([load('data/signal.json'),load('data/signal-roster.json')]).then(function(v){
+    D=v[0]; (v[1].techs||[]).forEach(function(t){ R[t.id]=t; });
+    var days=Object.keys(D.days||{}).sort().reverse();
+    if(!days.length){ $('sub').textContent='No signal checks yet. Pull a day on XM.'; return; }
+    try{ TEAM=localStorage.getItem('sig-team')||'All'; }catch(x){}
+    DAY=days[0];
+    $('day').innerHTML=days.map(function(d){ return '<option value="'+d+'">'+niceDay(d)+'</option>'; }).join('')+(days.length>1?'<option value="7">Last 7 days pulled</option>':'');
+    var p=D.days[days[0]].pulled; $('sub').textContent='Newest day '+niceDay(days[0])+(p?' · pulled '+new Date(p).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}):'');
+    paintTeams(); paint();
+  }).catch(function(e){ $('sub').textContent='No signal check data yet ('+e.message+'). Pull a day on XM.'; });
+})();
+</script>
+</body>
+</html>

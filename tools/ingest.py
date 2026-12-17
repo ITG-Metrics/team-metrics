@@ -544,6 +544,65 @@ def do_itg(path, state, log):
         log.append(f'- On our {market} roster but not on their report (kept; no jobs yet or gone): {", ".join(gone)}')
 
 
+SIGNAL_KEEP = 45   # days of XM signal checks kept
+
+
+def do_signal(path, state, log):
+    """xm_signal_<date>[_<date>].json from the XM signal check script: every job and meter scan of the roster techs."""
+    name = os.path.basename(path)
+    try:
+        r = json.load(open(path, encoding='utf-8'))
+    except Exception:
+        raise Bad('this signal check file isn\'t valid JSON. Pull it again on XM.')
+    if r.get('kind') != 'xm_signal' or not isinstance(r.get('days'), dict) or not r['days']:
+        raise Bad('this isn\'t a signal check file from the XM script.')
+    if re.search(r'\d{10,}', json.dumps(r.get('days'))):
+        raise Bad('the file has a long number that could be an account number; nothing was used.')
+    rpath = os.path.join(ROOT, 'data', 'signal-roster.json')
+    ids = {t['id'] for t in json.load(open(rpath, encoding='utf-8'))['techs']} if os.path.exists(rpath) else set()
+    clean = {}
+    for d, rows in r['days'].items():
+        if not re.match(r'^\d{4}-\d{2}-\d{2}$', d) or not isinstance(rows, list):
+            raise Bad(f'day {d!r} doesn\'t look right.')
+        out = []
+        for row in rows:
+            if not (isinstance(row, list) and len(row) == 4):
+                raise Bad(f'{d}: a job row doesn\'t look right.')
+            tid, job, typ, scans = row
+            tid = str(tid)
+            if ids and tid not in ids:
+                raise Bad(f'{d}: tech {tid} isn\'t on the team-site roster.')
+            if tid in EXCLUDE:
+                continue
+            if not re.match(r'^\d{0,9}$', str(job)):
+                raise Bad(f'{d}: job number {job!r} doesn\'t look like a job number.')
+            sc = []
+            for x in scans or []:
+                if not (isinstance(x, list) and len(x) == 3 and isinstance(x[2], int) and -1 <= x[2] < 1440):
+                    raise Bad(f'{d}: a scan on job {job} doesn\'t look right.')
+                sc.append([str(x[0])[:20], str(x[1])[:24], x[2]])
+            out.append([tid, str(job), str(typ)[:40], sc])
+        clean[d] = out
+    spath = os.path.join(ROOT, 'data', 'signal.json')
+    cur = json.load(open(spath, encoding='utf-8')) if os.path.exists(spath) else {
+        'note': 'XM signal checks: [tech, job, job type, [[scan type, location, minute of day (ET)], ...]] per day. Written by tools/ingest.py.', 'days': {}}
+    before = json.dumps(cur['days'], sort_keys=True)
+    for d, rows in clean.items():
+        cur['days'][d] = {'pulled': str(r.get('made', ''))[:30], 'jobs': rows}
+    keep = sorted(cur['days'])[-SIGNAL_KEEP:]
+    cur['days'] = {d: cur['days'][d] for d in keep}
+    if json.dumps(cur['days'], sort_keys=True) != before:
+        cur['latest'] = max(cur['days'])
+        json.dump(cur, open(spath, 'w', encoding='utf-8'), separators=(',', ':'))
+        state.setdefault('itg_changed', []).append('data/signal.json')
+    for d in sorted(clean):
+        rows = clean[d]
+        log.append(f'- {nice(d)}: {len(rows)} jobs, {len({x[0] for x in rows})} techs, {sum(1 for x in rows if not x[3])} with no scans.')
+    if r.get('skipped'):
+        log.append(f'- {r["skipped"]} XM team member(s) with jobs aren\'t on the team-site roster (left out by the script).')
+    log.append(f'- Days kept: {len(cur["days"])} (newest {nice(max(cur["days"]))}).')
+
+
 def main(inbox):
     files = sorted(f for f in glob.glob(os.path.join(inbox, '*')) if os.path.isfile(f) and not os.path.basename(f).upper().startswith(('README', 'LAST_RUN')))
     stamp = now_et()
@@ -579,6 +638,13 @@ def main(inbox):
                 report.append('')
                 os.remove(f)
                 continue
+            if low.startswith('xm_signal') and low.endswith('.json'):
+                do_signal(f, state, log)
+                report.append(f'## ✅ {name}')
+                report += log
+                report.append('')
+                os.remove(f)
+                continue
             if low.startswith('repeats_locked') and low.endswith('.json'):
                 do_repeats(f, pages, log)
                 report.append(f'## ✅ {name}')
@@ -587,7 +653,7 @@ def main(inbox):
                 os.remove(f)
                 continue
             if not low.endswith('.csv'):
-                raise Bad('only the Tampermonkey CSV files (and repeats_locked_….json, itg_report_….json) go in the inbox.')
+                raise Bad('only the Tampermonkey CSV files (and repeats_locked_….json, itg_report_….json, xm_signal_….json) go in the inbox.')
             if low.startswith('ontrac_pull'):
                 snap = (json.dumps({k: p.sets for k, p in pages.items()}, default=str), json.dumps(state, default=str))
                 try:
@@ -629,6 +695,12 @@ def main(inbox):
     if state.get('market_changed'):
         json.dump(state['market_json'], open(mpath, 'w', encoding='utf-8'), separators=(',', ':'))
         changed.append('data/market.json')
+    try:
+        import signal_roster
+        if signal_roster.write():
+            changed.append('data/signal-roster.json')
+    except Exception as e:   # never block the inbox on it
+        report.append(f'- Signal roster not refreshed ({type(e).__name__}: {e}).')
     changed += state.get('itg_changed', [])
     report.append('Changed: ' + (', '.join(changed) if changed else 'nothing'))
     open(os.path.join(inbox, 'LAST_RUN.md'), 'w', encoding='utf-8').write('\n'.join(report) + '\n')
