@@ -544,7 +544,11 @@ def do_itg(path, state, log):
         log.append(f'- On our {market} roster but not on their report (kept; no jobs yet or gone): {", ".join(gone)}')
 
 
-SIGNAL_KEEP = 45   # days of XM signal checks kept
+SIGNAL_KEEP = 45
+# level summaries per scan (name: allowed range)
+SIGNAL_LEVELS = {'rxMin': (-80, 80), 'rxMax': (-80, 80), 'rxAvg': (-80, 80), 'tilt': (-60, 60), 'dip': (0, 80), 'dipF': (0, 2000),
+                 'txMax': (0, 80), 'txMin': (0, 80), 'snr': (0, 80), 'mer': (0, 80), 'mtr': (-80, 10), 'icfr': (0, 80),
+                 'ing': (-120, 60), 'n': (0, 1000000)}   # days of XM signal checks kept
 
 
 def do_signal(path, state, log):
@@ -578,9 +582,17 @@ def do_signal(path, state, log):
                 raise Bad(f'{d}: job number {job!r} doesn\'t look like a job number.')
             sc = []
             for x in scans or []:
-                if not (isinstance(x, list) and len(x) == 3 and isinstance(x[2], int) and -1 <= x[2] < 1440):
+                if not (isinstance(x, list) and len(x) in (3, 4) and isinstance(x[2], int) and -1 <= x[2] < 1440):
                     raise Bad(f'{d}: a scan on job {job} doesn\'t look right.')
-                sc.append([str(x[0])[:20], str(x[1])[:24], x[2]])
+                one = [str(x[0])[:20], str(x[1])[:24], x[2]]
+                if len(x) == 4:   # levels (script 0.3.0+): only these numbers are kept
+                    lv = {}
+                    for k, v in (x[3] or {}).items() if isinstance(x[3], dict) else []:
+                        if k in SIGNAL_LEVELS and isinstance(v, (int, float)) and not isinstance(v, bool) and SIGNAL_LEVELS[k][0] <= v <= SIGNAL_LEVELS[k][1]:
+                            lv[k] = round(float(v), 1) if k not in ('n', 'dipF') else int(v)
+                    if lv:
+                        one.append(lv)
+                sc.append(one)
             if not sc:
                 continue  # jobs with no scans are left out
             out.append([tid, str(job), str(typ)[:40], sc])
