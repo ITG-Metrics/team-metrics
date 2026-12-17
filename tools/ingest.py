@@ -545,6 +545,7 @@ def do_itg(path, state, log):
 
 
 SIGNAL_KEEP = 45
+SIGNAL_CURVES_KEEP = 14   # days of channel-scan / ingress curves kept
 # level summaries per scan (name: allowed range)
 SIGNAL_LEVELS = {'chN': (0, 400), 'rxMin': (-80, 80), 'rxMax': (-80, 80), 'rxAvg': (-80, 80), 'tilt': (-60, 60), 'dip': (0, 80), 'dipF': (0, 2000),
                  'txMax': (0, 80), 'txMin': (0, 80), 'snr': (0, 80), 'mer': (0, 80), 'mtr': (-80, 10), 'icfr': (0, 80),
@@ -564,15 +565,19 @@ def do_signal(path, state, log):
         raise Bad('the file has a long number that could be an account number; nothing was used.')
     rpath = os.path.join(ROOT, 'data', 'signal-roster.json')
     ids = {t['id'] for t in json.load(open(rpath, encoding='utf-8'))['techs']} if os.path.exists(rpath) else set()
-    clean = {}
+    clean, curves = {}, {}
     for d, rows in r['days'].items():
         if not re.match(r'^\d{4}-\d{2}-\d{2}$', d) or not isinstance(rows, list):
             raise Bad(f'day {d!r} doesn\'t look right.')
         out = []
         for row in rows:
-            if not (isinstance(row, list) and len(row) == 4):
+            if not (isinstance(row, list) and len(row) in (4, 5)):
                 raise Bad(f'{d}: a job row doesn\'t look right.')
-            tid, job, typ, scans = row
+            tid, job, typ, scans = row[:4]
+            meta = row[4] if len(row) == 5 and isinstance(row[4], dict) else {}
+            acode = str(meta.get('a', ''))
+            if acode and not re.match(r'^[a-p]{16}$', acode):
+                raise Bad(f'{d}: a repeat-match code on job {job} doesn\'t look right.')
             tid = str(tid)
             if ids and tid not in ids:
                 raise Bad(f'{d}: tech {tid} isn\'t on the team-site roster.')
@@ -587,6 +592,14 @@ def do_signal(path, state, log):
                 one = [str(x[0])[:20], str(x[1])[:24], x[2]]
                 if len(x) == 4:   # levels (script 0.3.0+): only these numbers are kept
                     lv = {}
+                    for ck, cap in (('cs', 400), ('ig', 200)):   # curves (0.4.0+) go to data/signal-curves/<day>.json
+                        cv = x[3].get(ck) if isinstance(x[3], dict) else None
+                        if cv is None:
+                            continue
+                        if not (isinstance(cv, list) and len(cv) <= cap and all(isinstance(q, list) and len(q) == 2 and all(isinstance(z, (int, float)) and not isinstance(z, bool) for z in q)
+                                                                              and 0 <= q[0] <= 2000 and -120 <= q[1] <= 120 for q in cv)):
+                            raise Bad(f'{d}: a scan curve on job {job} doesn\'t look right.')
+                        curves.setdefault(d, {}).setdefault(f'{tid}|{job}|{len(sc)}', {})[ck] = [[round(float(q[0]), 1), round(float(q[1]), 1)] for q in cv]
                     for k, v in (x[3] or {}).items() if isinstance(x[3], dict) else []:
                         if k in SIGNAL_LEVELS and isinstance(v, (int, float)) and not isinstance(v, bool) and SIGNAL_LEVELS[k][0] <= v <= SIGNAL_LEVELS[k][1]:
                             lv[k] = round(float(v), 1) if k not in ('n', 'dipF', 'chN') else int(v)
@@ -595,7 +608,7 @@ def do_signal(path, state, log):
                 sc.append(one)
             if not sc:
                 continue  # jobs with no scans are left out
-            out.append([tid, str(job), str(typ)[:40], sc])
+            out.append([tid, str(job), str(typ)[:40], sc] + ([{'a': acode}] if acode else []))
         clean[d] = out
     spath = os.path.join(ROOT, 'data', 'signal.json')
     cur = json.load(open(spath, encoding='utf-8')) if os.path.exists(spath) else {
@@ -605,6 +618,23 @@ def do_signal(path, state, log):
         cur['days'][d] = {'pulled': str(r.get('made', ''))[:30], 'jobs': rows}
     keep = sorted(cur['days'])[-SIGNAL_KEEP:]
     cur['days'] = {d: cur['days'][d] for d in keep}
+    cdir = os.path.join(ROOT, 'data', 'signal-curves')
+    for d in clean:
+        if d in curves and d in cur['days']:
+            os.makedirs(cdir, exist_ok=True)
+            json.dump({'note': 'Channel scans (cs) and ingress max traces (ig) per scan, keyed tech|job|scan index. Written by tools/ingest.py.', 'scans': curves[d]},
+                      open(os.path.join(cdir, d + '.json'), 'w', encoding='utf-8'), separators=(',', ':'))
+            cur['days'][d]['curves'] = True
+            state.setdefault('itg_changed', []).append(f'data/signal-curves/{d}.json')
+    ckeep = set(sorted(cur['days'])[-SIGNAL_CURVES_KEEP:])   # curves are big: only the newest days keep them
+    for d in cur['days']:
+        if d not in ckeep:
+            cur['days'][d].pop('curves', None)
+    if os.path.isdir(cdir):
+        for f in os.listdir(cdir):
+            if f.endswith('.json') and f[:-5] not in ckeep:
+                os.unlink(os.path.join(cdir, f))
+                state.setdefault('itg_changed', []).append(f'data/signal-curves/{f}')
     if json.dumps(cur['days'], sort_keys=True) != before:
         cur['latest'] = max(cur['days'])
         json.dump(cur, open(spath, 'w', encoding='utf-8'), separators=(',', ':'))
