@@ -4018,7 +4018,7 @@ html[data-mode="dark"] #backsc .scn .fade{background:radial-gradient(ellipse 60%
   <div class="card">
     <h3>How to read these</h3>
     <p>Every graph is the real scan, redrawn from the meter's own numbers. <b class="k">Hover or tap any bar</b> to read its level and MER.</p>
-    <div class="rsx-lg"><div><span class="rsx-sw" style="background:var(--bar)"></span><span><b class="k">Bars</b> = level (dBmV, left axis)</span></div><div><span class="rsx-sw" style="background:var(--dot);border-radius:999px;width:11px"></span><span><b class="k">Dots</b> = MER (dB, right axis)</span></div><div><span class="rsx-sw" style="width:11px;height:11px;border-radius:50%;border:1.6px solid var(--ink);background:none"></span><span><b class="k">Rings</b> = the DOCSIS carriers the modem locks to (from the meter's DOCSIS table)</span></div><div><span class="rsx-sw" style="background:#ff5c61;height:3px"></span><span><b class="k">Red</b> = PHT fail lines (±12 below 633 MHz, ±15 on OFDM)</span></div></div>
+    <div class="rsx-lg"><div><span class="rsx-sw" style="background:var(--bar)"></span><span><b class="k">Bars</b> = level (dBmV, left axis)</span></div><div><span class="rsx-sw" style="background:var(--dot);border-radius:999px;width:11px"></span><span><b class="k">Dots</b> = MER (dB, right axis)</span></div><div><span class="rsx-sw" style="width:11px;height:11px;border-radius:50%;border:1.6px solid var(--ink);background:none"></span><span><b class="k">Rings</b> = the DOCSIS carriers the modem locks to (from the meter's DOCSIS table)</span></div><div><span class="rsx-sw" style="background:#ff5c61;height:3px"></span><span><b class="k">Red</b> = PHT fail lines (±12 below 633 MHz, ±15 on OFDM)</span></div><div style="flex-basis:100%;align-items:flex-start"><span class="rsx-sw" style="width:11px;height:11px;border-radius:50%;border:1.4px solid var(--mut);background:none;margin-top:6px"></span><span><b class="k">Hollow dot</b> = a single MER reading under 33 with good channels on both sides. In 600 of our scans they keep landing on the same spots: 741 and 765 (the edges of the OFDM exclusion band), a few video channels (153, 189, 195) and the very top of the band. That's the meter, not the line. A <b class="k">run of solid red dots</b> is a real MER problem, and the answer will say so.</span></div></div>
   </div>
   <div class="card rsx">
     <h3>Spot the problem</h3>
@@ -4120,11 +4120,15 @@ html[data-mode="dark"] #backsc .scn .fade{background:radial-gradient(ellipse 60%
       [[108,630,12],[108,630,-12],[630,1002,15],[630,1002,-15]].forEach(function(q){ svg.appendChild(el('line',{x1:xF(q[0]),y1:yL(q[2]),x2:xF(q[1]),y2:yL(q[2]),stroke:'#ff5c61','stroke-width':2})); });
       var mer=pts.filter(function(p){ return p.length>2&&p[2]>0; });
       if(!mer.length&&ds) mer=ds.filter(function(q){ return q[2]>0; }).map(function(q){ return [q[0],q[1],q[2]]; });
-      mer.forEach(function(p){ svg.appendChild(el('circle',{cx:xF(p[0]),cy:yM(p[2]),r:mer.length<10?4:2.6,fill:'var(--dot)'})); });
+      var LONE={}; if(mer.length>=10){ var run=[]; mer.concat([[1e9,0,99]]).forEach(function(p,i){ if(p[2]<33&&(!run.length||p[0]-mer[run[run.length-1]][0]<=6.5)){ run.push(i); return; }
+        if(run.length&&run.length<=2){ var a=mer[run[0]-1], b=mer[run[run.length-1]+1]; if(a&&b&&a[2]>=33&&b[2]>=33&&mer[run[0]][0]-a[0]<=12.5&&b[0]-mer[run[run.length-1]][0]<=12.5) run.forEach(function(j){ LONE[j]=1; }); }
+        run=p[2]<33?[i]:[]; }); }
+      var lone=function(i){ return !!LONE[i]; };
+      mer.forEach(function(p,i){ var ln=lone(i), bad=p[2]<33&&!ln; p.lone=ln; svg.appendChild(el('circle',{cx:xF(p[0]),cy:yM(p[2]),r:mer.length<10?4:(ln||bad?3.4:2.6),fill:ln?'none':bad?'#ff5c61':'var(--dot)',stroke:ln?'var(--mut)':'none','stroke-width':ln?1.4:0})); });
       (ds||[]).forEach(function(q){ svg.appendChild(el('circle',{cx:xF(q[0]),cy:yL(q[1]),r:4.5,fill:'none',stroke:'var(--ink)','stroke-width':1.6})); });
       hover(svg,pts,function(p){ return xF(p[0]); },function(p,i){
         var isDs=(ds||[]).some(function(q){ return Math.abs(q[0]-p[0])<1.5; });
-        var lines=[p[0].toFixed(p[0]%1?1:0)+' MHz · '+(p[0]>=630?T.tip.ofdm:T.tip.sc)+(isDs?' · '+T.tip.ds:''), f1(p[1])+' '+T.tip.lvl+(p.length>2&&p[2]>0?'   ·   '+T.tip.mer+' '+p[2].toFixed(1)+' dB':'')];
+        var lines=[p[0].toFixed(p[0]%1?1:0)+' MHz · '+(p[0]>=630?T.tip.ofdm:T.tip.sc)+(isDs?' · '+T.tip.ds:''), f1(p[1])+' '+T.tip.lvl+(p.length>2&&p[2]>0?'   ·   '+T.tip.mer+' '+p[2].toFixed(1)+' dB'+(mer.some(function(q){ return q.lone&&q[0]===p[0]; })?' ('+"lone reading: usually the meter"+')':''):'')];
         return {lines:lines, y:yL(p[1]), bar:bars[i]};
       });
     }

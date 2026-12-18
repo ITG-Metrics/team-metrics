@@ -88,7 +88,7 @@
      "It's too hot and needs a pad",
      "Nothing, it's normal"
     ],
-    "a": "The low channels are close to the tap, but the high end falls about 25 dB. Loss that grows with frequency is cable: a long or damaged run (kinked, wet, wrong cable) or a bad fitting or splitter. A pad wouldn't fix it; it would just push everything lower."
+    "a": "The low channels are close to the tap, but the high end falls about 25 dB. Loss that grows with frequency is cable: a long or damaged run (kinked, wet, wrong cable) or a bad fitting or splitter. MER sinks under 33 at the top end too (about 31), so the high channels fail on quality as well as level. A pad wouldn't fix it; it would just push everything lower."
    },
    "es": {
     "t": "Adentro, en la sala",
@@ -101,7 +101,7 @@
      "Está muy caliente y necesita un pad",
      "Nada, es normal"
     ],
-    "a": "Los canales bajos están cerca del tap, pero la parte alta cae unos 25 dB. Una pérdida que crece con la frecuencia es el cable: un tramo largo o dañado (doblado, mojado, cable equivocado) o un conector o splitter malo. Un pad no lo arregla; solo baja todo."
+    "a": "Los canales bajos están cerca del tap, pero la parte alta cae unos 25 dB. Una pérdida que crece con la frecuencia es el cable: un tramo largo o dañado (doblado, mojado, cable equivocado) o un conector o splitter malo. El MER también baja de 33 en la parte alta (unos 31), así que los canales altos fallan por calidad además de nivel. Un pad no lo arregla; solo baja todo."
    },
    "ok": 1,
    "cat": "house",
@@ -452,7 +452,7 @@
      "Ingress",
      "The tap"
     ],
-    "a": "Loss that's the same at every frequency comes from splitters and other passives, not cable. Cable loses more at the high end, so it tilts the scan. 16 dB is about two splitters stacked, or one bad one. Tx went up about 12 dB too: the same loss on the way back. Cut the extra splits or replace the splitter, then scan again."
+    "a": "Loss that's the same at every frequency comes from splitters and other passives, not cable. Cable loses more at the high end, so it tilts the scan. 16 dB is about two splitters stacked, or one bad one. With the level this low, MER slips to about 28–32 in the OFDM block, under the 33 line. Tx went up about 12 dB too: the same loss on the way back. Cut the extra splits or replace the splitter, then scan again."
    },
    "es": {
     "t": "Adentro, cuarto principal",
@@ -465,7 +465,7 @@
      "Ingress",
      "El tap"
     ],
-    "a": "Una pérdida igual en todas las frecuencias viene de splitters y otros pasivos, no del cable. El cable pierde más en la parte alta, así que inclina el escaneo. 16 dB es como dos splitters seguidos, o uno malo. El Tx también subió unos 12 dB: la misma pérdida de regreso. Quita los splitters de más o cambia el splitter y vuelve a escanear."
+    "a": "Una pérdida igual en todas las frecuencias viene de splitters y otros pasivos, no del cable. El cable pierde más en la parte alta, así que inclina el escaneo. 16 dB es como dos splitters seguidos, o uno malo. Con el nivel tan bajo, el MER baja a unos 28–32 en el bloque OFDM, por debajo de la línea de 33. El Tx también subió unos 12 dB: la misma pérdida de regreso. Quita los splitters de más o cambia el splitter y vuelve a escanear."
    },
    "status": "draft",
    "added": "2026-12-17",
