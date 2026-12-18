@@ -548,7 +548,7 @@
     ],
     "a": "El ground block perdió unos 17 dB en el downstream y el Tx subió a 59.3, así que hay la misma pérdida en las dos direcciones, y el tap estaba limpio. Eso lo pone en el drop: un conector malo en el tap o en el ground block, un drop dañado o mojado, o un ground block malo. Fíjate que la parte baja fue la más afectada: una conexión floja o rota deja pasar mejor las frecuencias altas que las bajas, así que un escaneo que sube así apunta más a una conexión que al cable. Después del arreglo, el mismo ground block leyó +11.2 a +9.1 con Tx 37.8, igual que el tap."
    },
-   "status": "draft",
+   "status": "live",
    "added": "2026-12-18",
    "curve": "e01a",
    "cmpFirst": 1,
@@ -584,7 +584,7 @@
     ],
     "a": "Las dos direcciones están muy calientes: la parte baja pasa de sobra los +12, y un Tx de 28 está por debajo de la línea de falla de 33, o sea que el regreso casi no tiene pérdida. Agrégale pérdida antes del box hasta que las dos vuelvan a la ventana: un splitter con cada puerto sin usar terminado (una salida de 3-way quita unos 7 dB), o un pad si tienes uno. El escaneo también baja unos 19 dB hasta el tope de la banda, así que revisa el tramo de cable antes de agregar pérdida, y vuelve a escanear."
    },
-   "status": "draft",
+   "status": "live",
    "added": "2026-12-18",
    "curve": "e02a"
   },
