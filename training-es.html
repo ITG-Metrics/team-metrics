@@ -2951,6 +2951,7 @@ html[data-mode="dark"] #backsc .scn .fade{background:radial-gradient(ellipse 60%
     })();
     </script>
   </div>
+  <div class="take" style="margin-top:14px"><b class="k">No persigas estos: MER bajo que el medidor muestra en líneas buenas.</b> En 600 de nuestros propios escaneos, una sola lectura de MER por debajo de 33 con canales buenos a cada lado cae siempre en los mismos lugares:<ul style="margin:8px 0 6px 18px"><li><b>741 y 765 MHz</b>: los bordes de la banda de exclusión dentro del OFDM 1 (en un 13% de los escaneos)</li><li><b>Canales de video 153, 189 y 195</b> (un 7–8%)</li><li><b>El tope de la banda</b>, de unos 987 MHz para arriba</li></ul>Uno o dos puntos bajos ahí, con buen MER a cada lado, es el medidor, no la línea. Una <b>fila</b> de MER bajo en varios canales, o MER bajo en los canales DOCSIS que califica el PHT, sí es un problema real: eso sí persíguelo.</div>
   <p style="font-size:12px">Las líneas de falla son iguales a las del PHT. El RX de SC-QAM falla pasando de ±12 dBmV (12.0 pasa, 12.1 falla), y un canal SC-QAM falla si su SNR está por debajo de 33 dB. Las rebanadas OFDM fallan pasando de ±15 dBmV (por debajo de −15 o por encima de +15), y un bloque OFDM falla si su MER promedio está por debajo de 33 dB. El TX falla por debajo de 33 o de 53 para arriba.</p>
   <div class="take">Dentro de la ventana no es “lo más alto posible”. Es <span class="k">en el centro, con espacio para los dos lados.</span></div>
   <button class="scriptbtn" data-script="s-windows" style="margin-top:14px">🎙 Guion de la narración</button>

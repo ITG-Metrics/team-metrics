@@ -2953,6 +2953,7 @@ html[data-mode="dark"] #backsc .scn .fade{background:radial-gradient(ellipse 60%
     })();
     </script>
   </div>
+  <div class="take" style="margin-top:14px"><b class="k">Don't chase these: low MER the meter shows on good lines.</b> In 600 of our own scans, a single MER reading under 33 with good channels on both sides keeps landing on the same spots:<ul style="margin:8px 0 6px 18px"><li><b>741 and 765 MHz</b>: the edges of the exclusion band inside OFDM 1 (in about 13% of scans)</li><li><b>Video channels 153, 189 and 195</b> (about 7–8%)</li><li><b>The very top of the band</b>, from about 987 MHz up</li></ul>One or two low dots there, with good MER on both sides, is the meter, not the line. A <b>run</b> of low MER across several channels, or low MER on the DOCSIS carriers the PHT grades, is a real problem: chase that.</div>
   <p style="font-size:12px">Fail lines match the PHT. SC-QAM RX fails past ±12 dBmV (12.0 passes, 12.1 fails), and an SC-QAM channel fails if its SNR is under 33 dB. OFDM slices fail past ±15 dBmV (below −15 or above +15), and an OFDM block fails if its mean MER is under 33 dB. TX fails under 33 or at 53 and up.</p>
   <div class="take">In window isn't “as high as possible.” It's <span class="k">in the middle, with room either way.</span></div>
   <button class="scriptbtn" data-script="s-windows" style="margin-top:14px">🎙 Voiceover script</button>
