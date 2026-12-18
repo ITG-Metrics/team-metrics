@@ -1619,24 +1619,23 @@ html[data-mode="light"] #m-uniform{--hue:#2563eb} html[data-mode="light"] #m-lad
       #lg-card .lgstat.mtr{border-color:color-mix(in srgb,var(--dot) 50%,var(--line));background:color-mix(in srgb,var(--dot) 9%,var(--panel2))}
       #lg-tog{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:2px 0 8px} #lg-tog button{border:0;border-radius:0;padding:8px 14px;font-size:14px}
       #lg-tog button.on{background:var(--acc);color:#fff}
-      #lg-svg{display:block;width:100%;max-width:760px;height:auto;border-radius:10px;background:var(--panel2);border:1px solid var(--line)}
-      #lg-svg text{font:12px -apple-system,Segoe UI,Roboto,sans-serif;fill:var(--mut)} #lg-svg .lb{fill:var(--ink);font-weight:700}
+      #lg-pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:4px} @media(max-width:760px){#lg-pair{grid-template-columns:1fr}} #lg-pair p{font-size:13.5px;color:var(--mut);margin:6px 2px 0}
+      #lg-pair svg{display:block;width:100%;height:auto;border-radius:10px;background:var(--panel2);border:1px solid var(--line)}
+      #lg-pair svg text{font:12px -apple-system,Segoe UI,Roboto,sans-serif;fill:var(--mut)} #lg-pair svg .lb{fill:var(--ink);font-weight:700}
       #lg-card{--pur:#a78bfa} html[data-mode="light"] #lg-card,html[data-theme="manual"] #lg-card{--pur:#7c3aed}
     </style>
     <h3>Por qué importa que sea “logarítmico”: míralo</h3>
     <p>Mueve el control. El número en dB se mueve en pasos pequeños y parejos, pero la potencia debajo se multiplica. Cada <span class="k">+10 dB es otro ×10</span> y cada <span class="k">+3 dB es otro ×2</span>, así que +20 dB son dos pasos hacia arriba pero 100 veces la potencia.</p>
     <div class="ctl"><label for="lg-db">Cambio</label><input type="range" id="lg-db" min="-30" max="20" step="1" value="10"><output id="lg-dbv">+10 dB</output></div>
     <div class="lgstats"><div class="lgstat"><small>La potencia queda en</small><b id="lg-mult">10×</b></div><div class="lgstat"><small>Cómo lo dirías</small><b id="lg-say" style="font-size:16px">Unas 10 veces más fuerte</b></div><div class="lgstat mtr"><small>En tu medidor (empezando en 0 dBmV)</small><b id="lg-dbmv">0 → +10 dBmV</b></div></div>
-    <div id="lg-tog" role="group" aria-label="Escala de la gráfica"><button data-m="lin" class="on">Vista de potencia</button><button data-m="log">Vista en dB</button></div>
-    <svg id="lg-svg" role="img" aria-label="Potencia vs. cambio en dB"></svg>
-    <p id="lg-cap" style="font-size:13.5px;color:var(--mut);margin:8px 0 0"></p>
+    <div id="lg-pair"><div><svg id="lg-svg" role="img" aria-label="Potencia vs. cambio en dB, escala real"></svg><p id="lg-cap"></p></div><div><svg id="lg-svg2" role="img" aria-label="Potencia vs. cambio en dB, escala de dB"></svg><p id="lg-cap2">El mismo cambio en dB: una línea recta. Cada 10 dB es el mismo paso, ya sea de 1/1000 → 1/100 o de 10× → 100×. Así lee tu medidor.</p></div></div>
     <div class="take">La misma idea en un drop: no puedes sumar pérdidas en milivatios, pero en dB solo restas. Eso es lo que hace el armador de camino de abajo.</div>
   </div>
   <script>
   (function(){
-    var $=function(i){return document.getElementById(i)}, S=$('lg-svg'); if(!S) return;
-    var mode='lin', NS='http://www.w3.org/2000/svg', NAR=innerWidth<600, W=NAR?380:640, H=NAR?260:300, L=NAR?50:56, R=NAR?24:30, T=30, B=34;
-    S.setAttribute('viewBox','0 0 '+W+' '+H);
+    var $=function(i){return document.getElementById(i)}, S, S1=$('lg-svg'), S2=$('lg-svg2'); if(!S1||!S2) return;
+    var mode='lin', NS='http://www.w3.org/2000/svg', NAR=innerWidth<600, W=NAR?380:480, H=NAR?260:300, L=NAR?50:56, R=NAR?24:30, T=30, B=34;
+    S1.setAttribute('viewBox','0 0 '+W+' '+H); S2.setAttribute('viewBox','0 0 '+W+' '+H);
     function el(n,a,t){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]); if(t!=null)e.textContent=t; S.appendChild(e); return e;}
     function fmt(x){return x>=1?(x>=100?Math.round(x).toLocaleString():String(+x.toFixed(1))):'1/'+Math.round(1/x).toLocaleString()}
     function sg(d){return (d>0?'+':d<0?'\u2212':'')+Math.abs(d)}
@@ -1646,9 +1645,9 @@ html[data-mode="light"] #m-uniform{--hue:#2563eb} html[data-mode="light"] #m-lad
       var d=+$('lg-db').value, m=Math.pow(10,d/10), s;
       $('lg-dbv').textContent=sg(d)+' dB';
       $('lg-mult').textContent=d===0?'Igual':(m>=1?fmt(m)+'×':fmt(m));
-      if(d===0)s='Sin cambio';else if(Math.abs(d)===3)s=d>0?'Más o menos el doble':'Más o menos la mitad';else if(d>0)s='Unas '+fmt(m)+' veces más fuerte';else s='Only '+fmt(m)+' de lo que tenías';
+      if(d===0)s='Sin cambio';else if(Math.abs(d)===3)s=d>0?'Más o menos el doble':'Más o menos la mitad';else if(d>0)s='Unas '+fmt(m)+' veces más fuerte';else s='Solo '+fmt(m)+' de lo que tenías';
       $('lg-say').textContent=s; $('lg-dbmv').textContent='0 → '+sg(d)+' dBmV';
-      S.innerHTML='';
+      [['lin',S1],['log',S2]].forEach(function(v){ mode=v[0]; S=v[1]; S.innerHTML='';
       var yt=mode==='lin'?[[0,'0'],[25,'25×'],[50,'50×'],[75,'75×'],[100,'100×']]:[[-30,'1/1000'],[-20,'1/100'],[-10,'1/10'],[0,'1×'],[10,'10×'],[20,'100×']];
       yt.forEach(function(t){ var y=mode==='lin'?H-B-t[0]/100*(H-T-B):Y(t[0]); el('line',{x1:L,x2:W-R,y1:y,y2:y,stroke:'var(--line)'}); el('text',{x:L-6,y:y+4,'text-anchor':'end'},t[1]); });
       (NAR?[-30,-10,10,20]:[-30,-20,-10,0,10,20]).forEach(function(t){ el('text',{x:X(t),y:H-12,'text-anchor':'middle'},sg(t)+' dB'); });
@@ -1660,11 +1659,9 @@ html[data-mode="light"] #m-uniform{--hue:#2563eb} html[data-mode="light"] #m-lad
       var right=X(d)>W*0.62;
       el('text',{x:right?X(d)-12:X(d)+12,y:Math.max(T+14,Y(d)-10),'text-anchor':right?'end':'start','class':'lb'},d===0?'1×':(m>=1?fmt(m)+'×':fmt(m)));
       el('text',{x:L+2,y:18,'class':'lb'},mode==='lin'?'Potencia en su escala real':'La misma potencia en la escala de dB');
-      $('lg-cap').textContent = mode==='lin'
-        ? (d<5 ? '¿Se ve plano aquí abajo? Sí está cambiando, pero es muy chico para verse junto a 100×. Por eso usamos dB.' : 'Cada paso de 10 dB hacia la derecha es del mismo tamaño, pero la curva brinca ×10 cada vez.')
-        : 'En dB la curva se vuelve una línea recta: cada 10 dB es el mismo paso, ya sea de 1/1000 → 1/100 o de 10× → 100×. Por eso los medidores leen en dB.';
+      });
+      $('lg-cap').textContent = (d<5 ? '¿Se ve plano aquí abajo? Sí está cambiando, pero es muy chico para verse junto a 100×. La gráfica en dB lo muestra.' : 'Cada paso de 10 dB hacia la derecha es del mismo tamaño, pero la curva brinca ×10 cada vez.');
     }
-    [].forEach.call($('lg-tog').children,function(b){ b.addEventListener('click',function(){ mode=b.getAttribute('data-m'); [].forEach.call($('lg-tog').children,function(x){x.classList.toggle('on',x===b);}); upd(); }); });
     $('lg-db').addEventListener('input',upd); upd();
   })();
   </script>
