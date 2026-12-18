@@ -7,7 +7,7 @@
    "kind": "cs",
    "en": {
     "t": "Full scan at the tap",
-    "meta": "Rx +6.1 to +8.1 · tilt +0.5 · Tx 41.5–43.0 · MER 40",
+    "meta": "Rx +8.1 to +6.1 · tilt +0.5 · Tx 41.5–43.0 · MER 40",
     "q": "What's wrong with this scan?",
     "o": [
      "A suck-out",
@@ -19,7 +19,7 @@
    },
    "es": {
     "t": "Escaneo completo en el tap",
-    "meta": "Rx +6.1 a +8.1 · tilt +0.5 · Tx 41.5–43.0 · MER 40",
+    "meta": "Rx +8.1 a +6.1 · tilt +0.5 · Tx 41.5–43.0 · MER 40",
     "q": "¿Qué tiene de malo este escaneo?",
     "o": [
      "Un suck-out",
@@ -42,9 +42,9 @@
    "cmp": "s02b",
    "en": {
     "t": "Inside, at the media box",
-    "meta": "Rx −32 to 0 (average −21) · MER 31.7",
-    "cmpT": "Same job, ground block: clean, +2 to +5",
-    "q": "The ground block scan on this job was clean (+2 to +5). Where is the problem?",
+    "meta": "Rx 0 to −32 (average −21) · MER 31.7",
+    "cmpT": "Same job, ground block: clean, +5 to +2",
+    "q": "The ground block scan on this job was clean (+5 to +2). Where is the problem?",
     "o": [
      "At the tap",
      "In the house, between the ground block and this outlet",
@@ -55,9 +55,9 @@
    },
    "es": {
     "t": "Adentro, en el media box",
-    "meta": "Rx −32 a 0 (promedio −21) · MER 31.7",
-    "cmpT": "Mismo trabajo, ground block: limpio, +2 a +5",
-    "q": "El escaneo del ground block en este trabajo salió limpio (+2 a +5). ¿Dónde está el problema?",
+    "meta": "Rx 0 a −32 (promedio −21) · MER 31.7",
+    "cmpT": "Mismo trabajo, ground block: limpio, +5 a +2",
+    "q": "El escaneo del ground block en este trabajo salió limpio (+5 a +2). ¿Dónde está el problema?",
     "o": [
      "En el tap",
      "En la casa, entre el ground block y esta salida",
@@ -79,7 +79,7 @@
    "cmp": "s03b",
    "en": {
     "t": "Inside, living room",
-    "meta": "Rx −16.5 to +2.8 · tilt −15.2",
+    "meta": "Rx +2.8 to −16.5 · tilt −15.2",
     "cmpT": "Same job, tap: flat at about +10",
     "q": "At the tap this job was flat at about +10. What does this shape tell you?",
     "o": [
@@ -92,7 +92,7 @@
    },
    "es": {
     "t": "Adentro, en la sala",
-    "meta": "Rx −16.5 a +2.8 · tilt −15.2",
+    "meta": "Rx +2.8 a −16.5 · tilt −15.2",
     "cmpT": "Mismo trabajo, tap: parejo en unos +10",
     "q": "En el tap este trabajo estaba parejo en unos +10. ¿Qué te dice esta forma?",
     "o": [
@@ -190,7 +190,7 @@
    "kind": "cs",
    "en": {
     "t": "Ground block",
-    "meta": "Tx 55.3 · Rx +2.7 to +12.7 · tilt +7.2 · no tap scan on this job",
+    "meta": "Tx 55.3 · Rx +12.7 to +2.7 · tilt +7.2 · no tap scan on this job",
     "q": "What should happen before this tech leaves?",
     "o": [
      "Nothing, the downstream is fine",
@@ -202,7 +202,7 @@
    },
    "es": {
     "t": "Ground block",
-    "meta": "Tx 55.3 · Rx +2.7 a +12.7 · tilt +7.2 · sin escaneo en el tap",
+    "meta": "Tx 55.3 · Rx +12.7 a +2.7 · tilt +7.2 · sin escaneo en el tap",
     "q": "¿Qué debe pasar antes de que este técnico se vaya?",
     "o": [
      "Nada, el downstream está bien",
@@ -263,7 +263,7 @@
    "ok": 1,
    "en": {
     "t": "Full scan at the tap",
-    "meta": "Rx +7.9 to +11.9 · Tx 38.3–39.3 · MER 40.9",
+    "meta": "Rx +11.9 to +7.9 · Tx 38.3–39.3 · MER 40.9",
     "cmpT": "Same job, living room: same dip",
     "q": "There's a dip from about 600 to 700 MHz, and this is the tap scan. Where is the problem?",
     "o": [
@@ -276,7 +276,7 @@
    },
    "es": {
     "t": "Escaneo completo en el tap",
-    "meta": "Rx +7.9 a +11.9 · Tx 38.3–39.3 · MER 40.9",
+    "meta": "Rx +11.9 a +7.9 · Tx 38.3–39.3 · MER 40.9",
     "cmpT": "Mismo trabajo, sala: la misma caída",
     "q": "Hay una caída de unos 600 a 700 MHz, y este es el escaneo del tap. ¿Dónde está el problema?",
     "o": [
@@ -301,7 +301,7 @@
    "ok": 1,
    "en": {
     "t": "Full scan at the tap",
-    "meta": "Rx −11.3 to +2.5 · tilt −8.6 · Tx 40.3–42.0",
+    "meta": "Rx +2.5 to −11.3 · tilt −8.6 · Tx 40.3–42.0",
     "q": "This is the tap scan. What does it tell you?",
     "o": [
      "The house is losing the high end",
@@ -313,7 +313,7 @@
    },
    "es": {
     "t": "Escaneo completo en el tap",
-    "meta": "Rx −11.3 a +2.5 · tilt −8.6 · Tx 40.3–42.0",
+    "meta": "Rx +2.5 a −11.3 · tilt −8.6 · Tx 40.3–42.0",
     "q": "Este es el escaneo del tap. ¿Qué te dice?",
     "o": [
      "La casa está perdiendo la parte alta",
@@ -335,7 +335,7 @@
    "ok": 1,
    "en": {
     "t": "Full scan at the tap",
-    "meta": "Rx +12.3 to +23.4 · tilt +7.8 · Tx 34.8–36.5",
+    "meta": "Rx +23.4 to +12.3 · tilt +7.8 · Tx 34.8–36.5",
     "q": "The tap reads up to +23 at the high end. What's the right move?",
     "o": [
      "Put a pad on the tap right away",
@@ -347,7 +347,7 @@
    },
    "es": {
     "t": "Escaneo completo en el tap",
-    "meta": "Rx +12.3 a +23.4 · tilt +7.8 · Tx 34.8–36.5",
+    "meta": "Rx +23.4 a +12.3 · tilt +7.8 · Tx 34.8–36.5",
     "q": "El tap lee hasta +23 en la parte alta. ¿Qué es lo correcto?",
     "o": [
      "Ponerle un pad al tap de una vez",
@@ -369,7 +369,7 @@
    "ok": 1,
    "en": {
     "t": "Full scan at the tap",
-    "meta": "Tx 51.8–52.3 · Rx +10.1 to +17.8 · tilt +4.5",
+    "meta": "Tx 51.8–52.3 · Rx +17.8 to +10.1 · tilt +4.5",
     "cmpT": "Same job, office: Tx 53.0",
     "q": "Tx is already 52 with the meter right on the tap. What does that mean?",
     "o": [
@@ -382,7 +382,7 @@
    },
    "es": {
     "t": "Escaneo completo en el tap",
-    "meta": "Tx 51.8–52.3 · Rx +10.1 a +17.8 · tilt +4.5",
+    "meta": "Tx 51.8–52.3 · Rx +17.8 a +10.1 · tilt +4.5",
     "cmpT": "Mismo trabajo, oficina: Tx 53.0",
     "q": "El Tx ya está en 52 con el medidor directo en el tap. ¿Qué quiere decir?",
     "o": [
@@ -406,7 +406,7 @@
    "ok": 1,
    "en": {
     "t": "Full scan at the tap",
-    "meta": "Rx +8.4 to +17.7 · tilt +0.1 · Tx 39.3–40.8",
+    "meta": "Rx +17.7 to +8.4 · tilt +0.1 · Tx 39.3–40.8",
     "cmpT": "Same job, ground block: SNR 28.5",
     "q": "The downstream is clean. Look at the upstream. What's wrong?",
     "o": [
@@ -419,7 +419,7 @@
    },
    "es": {
     "t": "Escaneo completo en el tap",
-    "meta": "Rx +8.4 a +17.7 · tilt +0.1 · Tx 39.3–40.8",
+    "meta": "Rx +17.7 a +8.4 · tilt +0.1 · Tx 39.3–40.8",
     "cmpT": "Mismo trabajo, ground block: SNR 28.5",
     "q": "El downstream está limpio. Mira el upstream. ¿Qué está mal?",
     "o": [
@@ -443,8 +443,8 @@
    "ok": 0,
    "en": {
     "t": "Inside, main bedroom",
-    "meta": "Rx −11.7 to −9.8 · Tx 45.0–46.3 · MER 37.4",
-    "cmpT": "Same job, ground block: +3.8 to +6.0, Tx 33",
+    "meta": "Rx −9.8 to −11.7 · Tx 45.0–46.3 · MER 37.4",
+    "cmpT": "Same job, ground block: +6.0 to +3.8, Tx 33",
     "q": "The bedroom reads about 16 dB below the ground block, and it's flat. Most likely cause?",
     "o": [
      "Too much splitting, or a bad splitter",
@@ -456,8 +456,8 @@
    },
    "es": {
     "t": "Adentro, cuarto principal",
-    "meta": "Rx −11.7 a −9.8 · Tx 45.0–46.3 · MER 37.4",
-    "cmpT": "Mismo trabajo, ground block: +3.8 a +6.0, Tx 33",
+    "meta": "Rx −9.8 a −11.7 · Tx 45.0–46.3 · MER 37.4",
+    "cmpT": "Mismo trabajo, ground block: +6.0 a +3.8, Tx 33",
     "q": "El cuarto lee unos 16 dB por debajo del ground block, y parejo. ¿Cuál es la causa más probable?",
     "o": [
      "Demasiados splitters, o un splitter malo",
