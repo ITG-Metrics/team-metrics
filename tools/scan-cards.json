@@ -570,7 +570,7 @@
      "Replace the box",
      "Send it to maintenance"
     ],
-    "a": "Both directions are too hot: the low end is well past +12, and Tx 28 is under the 33 fail line, which means the return path has almost no loss. Add loss in front of the box until both come back into the window: a splitter with every unused port terminated (a 3-way leg takes off about 7 dB), or a pad if you have one. The scan also slopes down about 19 dB to the top of the band, so check the cable run before you add loss, then scan again."
+    "a": "Both directions are too hot: the low end is well past +12, and Tx 28 is under the 33 fail line, which means the return path has almost no loss. Add loss in front of the box until both come back into the window: a splitter with every unused port terminated (a balanced 3-way takes off about 5.5 dB per port), or a pad if you have one. The scan also slopes down about 19 dB to the top of the band, so check the cable run before you add loss, then scan again."
    },
    "es": {
     "t": "Adentro, en el media box",
@@ -582,7 +582,7 @@
      "Cambiar el box",
      "Mandarlo a mantenimiento"
     ],
-    "a": "Las dos direcciones están muy calientes: la parte baja pasa de sobra los +12, y un Tx de 28 está por debajo de la línea de falla de 33, o sea que el regreso casi no tiene pérdida. Agrégale pérdida antes del box hasta que las dos vuelvan a la ventana: un splitter con cada puerto sin usar terminado (una salida de 3-way quita unos 7 dB), o un pad si tienes uno. El escaneo también baja unos 19 dB hasta el tope de la banda, así que revisa el tramo de cable antes de agregar pérdida, y vuelve a escanear."
+    "a": "Las dos direcciones están muy calientes: la parte baja pasa de sobra los +12, y un Tx de 28 está por debajo de la línea de falla de 33, o sea que el regreso casi no tiene pérdida. Agrégale pérdida antes del box hasta que las dos vuelvan a la ventana: un splitter con cada puerto sin usar terminado (un 3 vías balanceado quita unos 5.5 dB por puerto), o un pad si tienes uno. El escaneo también baja unos 19 dB hasta el tope de la banda, así que revisa el tramo de cable antes de agregar pérdida, y vuelve a escanear."
    },
    "status": "live",
    "added": "2026-12-18",
