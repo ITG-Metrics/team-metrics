@@ -893,6 +893,37 @@ html[data-mode="dark"] #backsc .scn .fade{background:radial-gradient(ellipse 60%
 </section>
 
 <!-- ===================== PLANT MAPS ===================== -->
+<section class="mod" id="m-uniform" data-title="Uniforme de trabajo">
+  <style>
+    #m-uniform .un-wrap{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:18px;align-items:start;margin-top:10px} @media(max-width:760px){#m-uniform .un-wrap{grid-template-columns:1fr} #m-uniform .un-ph{max-width:340px;margin:0 auto}}
+    #m-uniform .un-ph{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line)} #m-uniform .un-ph img{display:block;width:100%;height:auto}
+    #m-uniform .un-pin{position:absolute;transform:translate(-50%,-50%);width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:800 14px/1 inherit;color:#fff;background:#10a86a;border:2px solid #fff;box-shadow:0 2px 8px rgb(0 0 0/.45);transition:transform .2s,background .2s}
+    #m-uniform .un-pin.on{background:#f08a24;transform:translate(-50%,-50%) scale(1.35)}
+    #m-uniform .un-rules{display:grid;gap:8px}
+    #m-uniform .un-r{display:flex;gap:12px;align-items:flex-start;text-align:left;padding:11px 13px;border-radius:12px;background:var(--panel2);border:1px solid var(--line);font:inherit;color:var(--ink);cursor:pointer}
+    #m-uniform .un-r.on{border-color:#f08a24;box-shadow:inset 0 0 0 1px #f08a24;background:color-mix(in srgb,#f08a24 10%,var(--panel2))}
+    #m-uniform .un-r b{display:block;font-size:16px;margin-bottom:2px} #m-uniform .un-r small{display:block;font-size:14px;color:var(--mut);line-height:1.45} #m-uniform .un-r small b{display:inline;font-size:inherit;margin:0;color:var(--ink)}
+    #m-uniform .un-n{flex:0 0 auto;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;background:#10a86a} #m-uniform .un-r.on .un-n{background:#f08a24}
+  </style>
+  <div class="mhead"><span class="tag">Da la imagen</span><h2>👕 Uniforme de trabajo</h2>
+  <p>Cada turno, cada trabajo. Esto es lo que ve el cliente cuando abre la puerta, así que tiene que decir <span class="k">“llegó el técnico de Xfinity.”</span></p></div>
+
+  <div class="card" style="grid-column:1/-1">
+    <h3>El uniforme, de pies a cabeza</h3>
+    <p style="font-size:13.5px;margin:0">Toca una regla para encontrarla en la foto.</p>
+    <div class="un-wrap">
+      <div class="un-ph"><img src="training-img/uniform-tech.jpg?v=1" alt="Un técnico con el uniforme completo junto a su van: polo azul de Xfinity, chaleco reflectivo amarillo, badge al frente, pantalón largo de trabajo y botas de trabajo" loading="lazy" width="700" height="960"><span class="un-pin" data-k="shirt" style="left:66%;top:35%">1</span><span class="un-pin" data-k="vest" style="left:56%;top:45%">2</span><span class="un-pin" data-k="badge" style="left:41%;top:63%">3</span><span class="un-pin" data-k="pants" style="left:56%;top:74%">4</span><span class="un-pin" data-k="boots" style="left:59%;top:90%">5</span></div>
+      <div class="un-rules" id="un-rules"><button type="button" class="un-r" data-k="shirt"><span class="un-n">1</span><span><b>Polo de Xfinity</b><small>El polo de Xfinity es la parte de arriba del uniforme. Así el cliente sabe que eres el técnico que está esperando.</small></span></button><button type="button" class="un-r" data-k="vest"><span class="un-n">2</span><span><b>Chaleco reflectivo</b><small>Úsalo siempre que estés en el trabajo, para que los conductores y cualquiera cerca te vean.</small></span></button><button type="button" class="un-r" data-k="badge"><span class="un-n">3</span><span><b>Badge de trabajo, visible</b><small>Lleva tu badge donde se vea <b>cuando tengas puesto el chaleco</b>: por fuera, no escondido debajo.</small></span></button><button type="button" class="un-r" data-k="pants"><span class="un-n">4</span><span><b>Pantalón largo</b><small>Nada de shorts. El pantalón largo de trabajo te protege las piernas en áticos, debajo de la casa, en patios y en la escalera.</small></span></button><button type="button" class="un-r" data-k="boots"><span class="un-n">5</span><span><b>Botas con punta de acero</b><small>Te protegen los pies de escaleras, herramientas que se caen y equipo.</small></span></button></div>
+    </div>
+    <script>(function(){var r=document.getElementById('un-rules');if(!r)return;var sec=document.getElementById('m-uniform');
+      function on(k){sec.querySelectorAll('[data-k]').forEach(function(e){e.classList.toggle('on',e.dataset.k===k);});}
+      r.addEventListener('click',function(e){var b=e.target.closest('.un-r');if(b)on(b.dataset.k);});
+      sec.querySelector('.un-ph').addEventListener('click',function(e){var p=e.target.closest('.un-pin');if(p)on(p.dataset.k);});})();</script>
+  </div>
+
+  <div class="take">Uniforme completo en <span class="k">cada trabajo</span>: polo, chaleco, badge a la vista, pantalón largo y botas con punta de acero.</div>
+</section>
+
 <section class="mod" id="m-maps" data-title="VPN y mapas de planta">
   <style>
     .vp-step{display:grid;grid-template-columns:200px 1fr;gap:16px;align-items:start;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--panel2);margin-top:12px}
@@ -973,7 +1004,7 @@ html[data-mode="dark"] #backsc .scn .fade{background:radial-gradient(ellipse 60%
   <div class="take">Conecta F5 primero, y luego abre <span class="k">XM → Design Map</span>. Sin VPN, no hay mapa.</div>
   <div class="vp-zoom" id="vp-zoom"><img alt=""></div>
   <button class="scriptbtn" data-script="s-maps" style="margin-top:14px">🎙 Guion de la narración</button>
-  <div class="script" id="s-maps"><span class="lbl">Módulo 0.2 · ~0:50</span><p>Antes de tu primer trabajo, prepara tu teléfono para poder ver la planta. Descarga F5 Access de la App Store. Ábrela, toca Settings abajo a la derecha, y luego Add Configuration. Ponle de nombre Comcast BP VPN, pon el servidor vendor punto VPN punto Comcast punto net, prende Web Logon, y guarda. Asegúrate de que esa configuración tenga la palomita. De vuelta en la pantalla principal, prende la conexión y entra con tu usuario de trabajo de BP. Cuando F5 diga Connected, abre la app XM, baja y toca Design Map. Si te pide entrar otra vez, hazlo, y el mapa de planta carga: hardline, amplificadores, taps y sus valores encima del mapa de calles. Si el mapa no carga, revisa F5 primero.</p></div>
+  <div class="script" id="s-maps"><span class="lbl">Módulo 0.3 · ~0:50</span><p>Antes de tu primer trabajo, prepara tu teléfono para poder ver la planta. Descarga F5 Access de la App Store. Ábrela, toca Settings abajo a la derecha, y luego Add Configuration. Ponle de nombre Comcast BP VPN, pon el servidor vendor punto VPN punto Comcast punto net, prende Web Logon, y guarda. Asegúrate de que esa configuración tenga la palomita. De vuelta en la pantalla principal, prende la conexión y entra con tu usuario de trabajo de BP. Cuando F5 diga Connected, abre la app XM, baja y toca Design Map. Si te pide entrar otra vez, hazlo, y el mapa de planta carga: hardline, amplificadores, taps y sus valores encima del mapa de calles. Si el mapa no carga, revisa F5 primero.</p></div>
 </section>
 
 <!-- ===================== TOOLS ===================== -->
@@ -1053,7 +1084,7 @@ html[data-mode="dark"] #backsc .scn .fade{background:radial-gradient(ellipse 60%
 
   <div class="take">Revisa tu kit antes de cada turno. <span class="k">La herramienta correcta es la diferencia entre un conector que aguanta y una visita repetida.</span></div>
   <button class="scriptbtn" data-script="s-tools" style="margin-top:14px">🎙 Guion de la narración</button>
-  <div class="script" id="s-tools"><span class="lbl">Módulo 0.3 · ~1:05</span><p>Llega con el kit completo. La mayoría de los conectores mal puestos y los atajos peligrosos empiezan con una herramienta que falta. Primero la seguridad: lentes de seguridad, chaleco reflectivo, casco, un probador de voltaje sin contacto, y un cinturón de arnés con una eslinga con amortiguador. Para el coaxial, el kit de herramientas pela y comprime cada conector, una llave de siete dieciseisavos los deja apretados con llave, y la herramienta de terminadores se encarga de los puertos del tap. Para entrar a la planta, lleva el kit de llaves estrella y la llave del pedestal. Para instalar, necesitas el taladro percutor inalámbrico, la broca larga de tres octavos para meter el drop por la pared, la broca chica de tres dieciseisavos para los tornillos de montaje, el juego de dados para taladro, la guía pasacables, un martillo y el porta carretes. Para líneas de teléfono, un butt set. Cada tarjeta tiene foto, precio y un enlace para comprarla, y el botón de la lista de deseos pide todo el kit de una vez. Las mejoras opcionales, como la engrapadora RG6, no están en el total. Revisa tu kit antes de cada turno.</p></div>
+  <div class="script" id="s-tools"><span class="lbl">Módulo 0.4 · ~1:05</span><p>Llega con el kit completo. La mayoría de los conectores mal puestos y los atajos peligrosos empiezan con una herramienta que falta. Primero la seguridad: lentes de seguridad, chaleco reflectivo, casco, un probador de voltaje sin contacto, y un cinturón de arnés con una eslinga con amortiguador. Para el coaxial, el kit de herramientas pela y comprime cada conector, una llave de siete dieciseisavos los deja apretados con llave, y la herramienta de terminadores se encarga de los puertos del tap. Para entrar a la planta, lleva el kit de llaves estrella y la llave del pedestal. Para instalar, necesitas el taladro percutor inalámbrico, la broca larga de tres octavos para meter el drop por la pared, la broca chica de tres dieciseisavos para los tornillos de montaje, el juego de dados para taladro, la guía pasacables, un martillo y el porta carretes. Para líneas de teléfono, un butt set. Cada tarjeta tiene foto, precio y un enlace para comprarla, y el botón de la lista de deseos pide todo el kit de una vez. Las mejoras opcionales, como la engrapadora RG6, no están en el total. Revisa tu kit antes de cada turno.</p></div>
   </section>
 
 <section class="mod" id="m-stock" data-title="Material del camión">
@@ -1154,7 +1185,7 @@ html[data-mode="dark"] #backsc .scn .fade{background:radial-gradient(ellipse 60%
 
   <div class="take">Revisa tu material antes de salir, no en el primer trabajo. <span class="k">Quedarse sin material a mitad de ruta es como los drops terminan empalmados, sin sellar o sin fijar.</span></div>
     <button class="scriptbtn" data-script="s-stock" style="margin-top:14px">🎙 Guion de la narración</button>
-  <div class="script" id="s-stock"><span class="lbl">Módulo 0.4 · ~1:10</span><p>Antes de salir a tu ruta, pasa por el almacén y carga el camión. Lleva al menos un poco de todo lo de esta lista, todos los días. Una pieza que falta significa un viaje de vuelta, un atajo o un repeat. Empieza con el cable: cable aéreo negro, cable subterráneo naranja, RG6 blanco para tendidos adentro y por la pared exterior, y una bolsa de cable RG6. Para drops aéreos, lleva colgadores de drop, ganchos P, abrazaderas de strand y etiquetas de drop. Luego los conectores: RG6 para interior y exterior, RG11 para exterior, y barriles. Splitters: el de dos vías, el de tres vías balanceado, unos menos cinco y medio en cada puerto, y el de cuatro vías. Para la tierra, el ground block MoCA, un filtro MoCA, el clip de bonding para la caja del medidor, abrazaderas de tierra y etiquetas verdes de tierra. El ground block sin MoCA es solo para instalaciones FDX. Para terminar el trabajo: una caja de la casa, silicona blanca y transparente, bujes para pared, grapas de clavo, grapas de tornillo, y amarres plásticos negros y blancos. Toca Cargado en cada artículo cuando lo subas al camión. Las marcas se borran cada mañana.</p></div>
+  <div class="script" id="s-stock"><span class="lbl">Módulo 0.5 · ~1:10</span><p>Antes de salir a tu ruta, pasa por el almacén y carga el camión. Lleva al menos un poco de todo lo de esta lista, todos los días. Una pieza que falta significa un viaje de vuelta, un atajo o un repeat. Empieza con el cable: cable aéreo negro, cable subterráneo naranja, RG6 blanco para tendidos adentro y por la pared exterior, y una bolsa de cable RG6. Para drops aéreos, lleva colgadores de drop, ganchos P, abrazaderas de strand y etiquetas de drop. Luego los conectores: RG6 para interior y exterior, RG11 para exterior, y barriles. Splitters: el de dos vías, el de tres vías balanceado, unos menos cinco y medio en cada puerto, y el de cuatro vías. Para la tierra, el ground block MoCA, un filtro MoCA, el clip de bonding para la caja del medidor, abrazaderas de tierra y etiquetas verdes de tierra. El ground block sin MoCA es solo para instalaciones FDX. Para terminar el trabajo: una caja de la casa, silicona blanca y transparente, bujes para pared, grapas de clavo, grapas de tornillo, y amarres plásticos negros y blancos. Toca Cargado en cada artículo cuando lo subas al camión. Las marcas se borran cada mañana.</p></div>
   <script>
   (function(){
     var sec=document.getElementById('m-stock'); if(!sec) return;
@@ -1316,7 +1347,7 @@ html[data-mode="dark"] #backsc .scn .fade{background:radial-gradient(ellipse 60%
   </div>
   <div class="take">Haz el scan después de ponerte en el trabajo, cierra con un PHT que pase, explícale todo al cliente y <span class="k">no dejes nada que traiga una TC de vuelta en 30 días</span>.</div>
   <button class="scriptbtn" data-script="s-score" style="margin-top:14px">🎙 Guion de la narración</button>
-  <div class="script" id="s-score"><span class="lbl">Módulo 0.5 · ~1:30</span><p>Tres números deciden cómo te va: tool usage, tNPS y FTR. Tool usage tiene una meta de noventa y nueve y medio por ciento, y un trabajo solo pasa cuando se cumplen dos cosas. Primero, haces y subes el ingress scan después de ponerte en el trabajo. Un scan de antes de tu hora de inicio no cuenta, aunque haya salido limpio. Segundo, el PHT tiene que pasar cuando cierras. Si falla cualquiera de las dos, el trabajo falla. La única excepción es un RTM U31 que afecta el servicio: cuando un problema de planta antes del tap está afectando el servicio del cliente y lo comprobaste en el puerto del tap, el trabajo sale por completo de tool usage. No cuenta ni a favor ni en contra. Un fallo en cien trabajos te baja a noventa y nueve, y hacen falta unos cien trabajos limpios para recuperarte. El tNPS es la encuesta del cliente, del cero al diez. Los nueve y diez te ayudan, del cero al seis te perjudican, y los siete y ocho igual te bajan la puntuación. Así que llama antes, explica lo que hiciste, diles qué pasa después y deja todo limpio y funcionando. FTR significa bien a la primera: si se completa una llamada de problema en ese cliente dentro de treinta días de tu trabajo, cuenta en tu contra. La meta es noventa y tres por ciento. La mayoría de las repeticiones son algo que ya estaba ahí cuando te fuiste. Haz el scan después de ponerte en el trabajo, cierra con un PHT que pase y no dejes nada que te haga volver.</p></div>
+  <div class="script" id="s-score"><span class="lbl">Módulo 0.6 · ~1:30</span><p>Tres números deciden cómo te va: tool usage, tNPS y FTR. Tool usage tiene una meta de noventa y nueve y medio por ciento, y un trabajo solo pasa cuando se cumplen dos cosas. Primero, haces y subes el ingress scan después de ponerte en el trabajo. Un scan de antes de tu hora de inicio no cuenta, aunque haya salido limpio. Segundo, el PHT tiene que pasar cuando cierras. Si falla cualquiera de las dos, el trabajo falla. La única excepción es un RTM U31 que afecta el servicio: cuando un problema de planta antes del tap está afectando el servicio del cliente y lo comprobaste en el puerto del tap, el trabajo sale por completo de tool usage. No cuenta ni a favor ni en contra. Un fallo en cien trabajos te baja a noventa y nueve, y hacen falta unos cien trabajos limpios para recuperarte. El tNPS es la encuesta del cliente, del cero al diez. Los nueve y diez te ayudan, del cero al seis te perjudican, y los siete y ocho igual te bajan la puntuación. Así que llama antes, explica lo que hiciste, diles qué pasa después y deja todo limpio y funcionando. FTR significa bien a la primera: si se completa una llamada de problema en ese cliente dentro de treinta días de tu trabajo, cuenta en tu contra. La meta es noventa y tres por ciento. La mayoría de las repeticiones son algo que ya estaba ahí cuando te fuiste. Haz el scan después de ponerte en el trabajo, cierra con un PHT que pase y no dejes nada que te haga volver.</p></div>
   <script>(function(){
     var sc=document.getElementById('tu-sc'),res=document.getElementById('tu-res');if(!sc)return;
     function tu(r){res.className='tu-res '+(r==='pass'||r==='pwo'?'pass':r==='ex'?'ex':'fail');res.querySelectorAll('[data-r]').forEach(function(d){d.classList.toggle('on',d.dataset.r===r);});sc.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x.dataset.r===r);});}
@@ -2645,7 +2676,7 @@ html[data-mode="dark"] #backsc .scn .fade{background:radial-gradient(ellipse 60%
       <p style="margin:0 0 8px">A veces la única ruta cruza la entrada o la acera <span class="k">del propio cliente</span>. Entonces la parte del temporal que la cruza <span class="k">tiene que ir bajo una cubierta de drop</span>.</p>
       <div class="collist plain">
       <div><b>Cubre todo el cruce,</b> de borde a borde, con el cable dentro del canal de la cubierta y nada a la vista.</div>
-      <div><b>Búscalas en el almacén,</b> gratis. Lleva un par en el camión (está en la lista de 0.4 Material del camión).</div>
+      <div><b>Búscalas en el almacén,</b> gratis. Lleva un par en el camión (está en la lista de 0.5 Material del camión).</div>
       <div><b>Solo en la propiedad del cliente.</b> Nunca cruces la entrada de un vecino ni una acera pública, ni siquiera con cubierta.</div>
       </div></div>
     </div>
@@ -4527,7 +4558,7 @@ html[data-mode="dark"] #backsc .scn .fade{background:radial-gradient(ellipse 60%
 
 <script>
 /* Training groups: order and numbering. Module code = group.position (e.g. 2.1). Voiceover files are keyed by id, not code. */
-var GROUPS=[{n:0,name:'Para empezar',ids:['start','maps','tools','stock','score']},
+var GROUPS=[{n:0,name:'Para empezar',ids:['start','uniform','maps','tools','stock','score']},
   {n:1,name:'Cómo funciona el cable',ids:['basics','decibel','rx-tx','talk','quality','equip']},
   {n:2,name:'Hazlo bien',ids:['drop','bond','qcx','ug','mdu']},
   {n:3,name:'Lee el medidor',ids:['windows','tap','scan','split','iscan','pht']},
@@ -5952,6 +5983,7 @@ function grpLabel(g){ return (g.n>=1&&g.n<=5?g.n+' · ':'')+g.name; }
     split:'Sub, mid, high o FDX: lee dos números para saber en qué planta estás y configura el medidor a juego.',
     fdx:'DOCSIS 4.0: banda compartida de subida y bajada, el XB10, y la tabla D4.0 OFDMA de subida.',
     calls:'Las llamadas que más vas a ver, con qué revisar primero, la causa común, el arreglo, y cuándo hacer el RTM.',
+    uniform:'Qué ponerte en cada trabajo: polo de Xfinity, chaleco reflectivo, badge a la vista, pantalón largo y botas con punta de acero.',
     maps:'Configura el Comcast BP VPN en tu teléfono y abre el mapa de planta en XM.',
     iscan:'Hazlo en cada trabajo: el medidor en el drop (puerto 1), no en el tap. Plana en −50 está bien, −30 falla.',
     bond:'Une el drop a la tierra que ya tiene la casa: seis lugares, del mejor al último.',
@@ -5967,7 +5999,7 @@ function grpLabel(g){ return (g.n>=1&&g.n<=5?g.n+' · ':'')+g.name; }
     cheat:'Cada límite y número en una sola página para imprimir.',
     quiz:'40 preguntas y escenarios de campo de todos los módulos, con tu puntuación.',
     glossary:'Definiciones sencillas de más de 60 palabras: búscalas o ponte a prueba.'};
-  var ICON={realscans:'🔬 ',basics:'🧭 ',talk:'🔁 ',calls:'📞 ',maps:'🗺️ ',iscan:'📡 ',bond:'⚡ ',equip:'📦 ',tools:'🧰 ',stock:'🚚 ',score:'🎯 ',sim:'🕹️ ',qcx:'📸 ',ug:'⛏️ ',mdu:'🏢 ',leave:'✅ ',quiz:'🏁 ',cheat:'📋 ',glossary:'📖 '}, KICK={basics:'ANTES DE EMPEZAR',talk:'ANTES DE EMPEZAR · PARTE 2',calls:'JUNTÁNDOLO TODO',maps:'HERRAMIENTAS DE CAMPO',iscan:'CADA TRABAJO',bond:'CADA TRABAJO',qcx:'ASÍ SE VE BIEN',leave:'CADA TRABAJO',quiz:'PONTE A PRUEBA',cheat:'REFERENCE',glossary:'REFERENCE'}, cnt=0;
+  var ICON={uniform:'👕 ',realscans:'🔬 ',basics:'🧭 ',talk:'🔁 ',calls:'📞 ',maps:'🗺️ ',iscan:'📡 ',bond:'⚡ ',equip:'📦 ',tools:'🧰 ',stock:'🚚 ',score:'🎯 ',sim:'🕹️ ',qcx:'📸 ',ug:'⛏️ ',mdu:'🏢 ',leave:'✅ ',quiz:'🏁 ',cheat:'📋 ',glossary:'📖 '}, KICK={uniform:'ANTES DE EMPEZAR',basics:'ANTES DE EMPEZAR',talk:'ANTES DE EMPEZAR · PARTE 2',calls:'JUNTÁNDOLO TODO',maps:'HERRAMIENTAS DE CAMPO',iscan:'CADA TRABAJO',bond:'CADA TRABAJO',qcx:'ASÍ SE VE BIEN',leave:'CADA TRABAJO',quiz:'PONTE A PRUEBA',cheat:'REFERENCE',glossary:'REFERENCE'}, cnt=0;
   MODS.forEach(function(m){ m.code=MODCODE[m.id]||''; m.grp=MODGRP[m.id]; m.num=NOPROG[m.id]?0:++cnt; });
   function num(m){ return m.num; }
   function label(i){ var m=MODS[i]; return (m.code?m.code+' ':'')+(ICON[m.id]||'')+m.title; }
@@ -6514,6 +6546,8 @@ function grpLabel(g){ return (g.n>=1&&g.n<=5?g.n+' · ':'')+g.name; }
         ['Una ondulación pareja de sube y baja por toda la banda apunta a…',['Un reflejo: conector malo, doblez o puerto abierto','Tilt normal','Un canal fuerte'],'La señal rebotando en un desajuste se mezcla consigo misma y hace ondas.']],
       localize:[['Mal en el ground block, limpio en el tap. ¿De quién es?',['Tuyo: es el drop','Planta: hazle RTM','El módem'],'Donde se pone mal es la pieza que acabas de pasar: el drop entre el tap y el ground block.'],
         ['La velocidad por Wi-Fi está lenta, por cable en el gateway está rápida. ¿Qué es?',['Wi-Fi, no RF','El drop','La planta'],'Una prueba rápida por cable prueba que el RF está llegando bien. Trabaja el Wi-Fi.']],
+      uniform:[['Hace 95° afuera. ¿Puedes hacer tu ruta en shorts de trabajo?',['No: pantalón largo en cada trabajo','Sí, si hace calor','Solo en instalaciones'],'El pantalón largo es parte del uniforme, en cada trabajo.'],
+        ['Tu badge está en la camisa, debajo del chaleco reflectivo. ¿Está bien?',['No: el badge tiene que verse con el chaleco puesto','Sí, mientras lo tengas','Solo en MDUs'],'Lleva el badge donde se vea, por fuera del chaleco.']],
       pht:[['El PHT dice DSSNR. ¿Qué falló?',['SNR/MER de bajada en uno o más canales','Niveles de subida','El módem está desconectado'],'DSSNR = señal a ruido de bajada muy bajo.'],
         ['Premise Health muestra un diamante naranja: Pass with overrides (Port SNR por debajo de 27). No falla nada más y corriste el ingress scan. ¿Falla tool usage?',['No: un trabajo solo PWO cerrado así cuenta como pase','Sí: cualquier falla del PHT cuenta','Solo si lo cierras como U31'],'El override cubre el problema conocido del nodo. Solo se vuelve un PHT fallando si algo más falla también, o si Premise Health muestra una falla al cerrar.'],
         ['Flux muestra ICFR > 3.0 en una caja, pero el gateway pasa. ¿Dónde buscas?',['La pata de ese equipo: sus conectores, cable y puerto del splitter','El tap','El nodo'],'Flux lee el camino de subida propio de cada equipo, así que revisa la pata que alimenta ese equipo.']],
