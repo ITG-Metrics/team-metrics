@@ -70,7 +70,8 @@
    "cat": "house",
    "level": 1,
    "status": "live",
-   "added": "2026-12-17"
+   "added": "2026-12-17",
+   "cmpFirst": 1
   },
   {
    "id": "s03",
@@ -107,7 +108,8 @@
    "cat": "house",
    "level": 2,
    "status": "live",
-   "added": "2026-12-17"
+   "added": "2026-12-17",
+   "cmpFirst": 1
   },
   {
    "id": "s04",
@@ -182,7 +184,8 @@
    "cat": "upstream",
    "level": 3,
    "status": "live",
-   "added": "2026-12-17"
+   "added": "2026-12-17",
+   "cmpFirst": 1
   },
   {
    "id": "s06",
@@ -434,7 +437,8 @@
    "status": "live",
    "added": "2026-12-18",
    "curve": "d05a",
-   "cmp": "d05b"
+   "cmp": "d05b",
+   "cmpFirst": 1
   },
   {
    "id": "d06",
@@ -471,7 +475,8 @@
    "status": "live",
    "added": "2026-12-18",
    "curve": "d06a",
-   "cmp": "d06b"
+   "cmp": "d06b",
+   "cmpFirst": 1
   },
   {
    "id": "d07",
@@ -508,7 +513,8 @@
    "status": "live",
    "added": "2026-12-18",
    "curve": "d07a",
-   "cmp": "d07b"
+   "cmp": "d07b",
+   "cmpFirst": 1
   },
   {
    "id": "e01",
@@ -519,32 +525,33 @@
    "en": {
     "t": "Ground block",
     "meta": "Rx −3.0 to −14.5 · tilt +7.7 · Tx 59.3",
-    "cmpT": "Same ground block after the fix: +11.2 to +9.1, Tx 37.8",
-    "q": "The tap on this job read +11.0 to +8.3 with Tx 37.5. Then the ground block read this. Where is the problem?",
+    "cmpT": "Same job, tap: +11.0 to +8.3, Tx 37.5",
+    "q": "The tap on this job was clean (tap the compare button to see it). Then the ground block read this. Where is the problem?",
     "o": [
      "In the house",
      "Between the tap and the ground block: the drop or its fittings",
      "In the plant",
      "In the modem"
     ],
-    "a": "The ground block lost about 17 dB on the downstream and Tx jumped to 59.3, so the same loss is there in both directions, and the tap was clean. That puts it on the drop: a bad fitting at the tap or the ground block, a damaged or wet drop, or a bad ground block. Notice the low end took the biggest hit: a loose or broken connection passes the high frequencies better than the low ones, so a scan that slopes up like this points to a connection more than to cable. After the fix, the ground block matched the tap."
+    "a": "The ground block lost about 17 dB on the downstream and Tx jumped to 59.3, so the same loss is there in both directions, and the tap was clean. That puts it on the drop: a bad fitting at the tap or the ground block, a damaged or wet drop, or a bad ground block. Notice the low end took the biggest hit: a loose or broken connection passes the high frequencies better than the low ones, so a scan that slopes up like this points to a connection more than to cable. After the fix, the same ground block read +11.2 to +9.1 with Tx 37.8, matching the tap."
    },
    "es": {
     "t": "Ground block",
     "meta": "Rx −3.0 a −14.5 · tilt +7.7 · Tx 59.3",
-    "cmpT": "El mismo ground block después del arreglo: +11.2 a +9.1, Tx 37.8",
-    "q": "El tap de este trabajo leyó +11.0 a +8.3 con Tx 37.5. Luego el ground block leyó esto. ¿Dónde está el problema?",
+    "cmpT": "Mismo trabajo, tap: +11.0 a +8.3, Tx 37.5",
+    "q": "El tap de este trabajo estaba limpio (toca el botón de comparar para verlo). Luego el ground block leyó esto. ¿Dónde está el problema?",
     "o": [
      "En la casa",
      "Entre el tap y el ground block: el drop o sus conectores",
      "En la planta",
      "En el módem"
     ],
-    "a": "El ground block perdió unos 17 dB en el downstream y el Tx subió a 59.3, así que hay la misma pérdida en las dos direcciones, y el tap estaba limpio. Eso lo pone en el drop: un conector malo en el tap o en el ground block, un drop dañado o mojado, o un ground block malo. Fíjate que la parte baja fue la más afectada: una conexión floja o rota deja pasar mejor las frecuencias altas que las bajas, así que un escaneo que sube así apunta más a una conexión que al cable. Después del arreglo, el ground block quedó igual que el tap."
+    "a": "El ground block perdió unos 17 dB en el downstream y el Tx subió a 59.3, así que hay la misma pérdida en las dos direcciones, y el tap estaba limpio. Eso lo pone en el drop: un conector malo en el tap o en el ground block, un drop dañado o mojado, o un ground block malo. Fíjate que la parte baja fue la más afectada: una conexión floja o rota deja pasar mejor las frecuencias altas que las bajas, así que un escaneo que sube así apunta más a una conexión que al cable. Después del arreglo, el mismo ground block leyó +11.2 a +9.1 con Tx 37.8, igual que el tap."
    },
    "status": "draft",
    "added": "2026-12-18",
    "curve": "e01a",
+   "cmpFirst": 1,
    "cmp": "e01b"
   },
   {
@@ -616,7 +623,8 @@
    "status": "draft",
    "added": "2026-12-18",
    "curve": "e03a",
-   "cmp": "e03b"
+   "cmp": "e03b",
+   "cmpFirst": 1
   },
   {
    "id": "e04",
@@ -653,7 +661,8 @@
    "status": "draft",
    "added": "2026-12-18",
    "curve": "e04a",
-   "cmp": "e04b"
+   "cmp": "e04b",
+   "cmpFirst": 1
   },
   {
    "id": "e05",
