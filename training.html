@@ -2811,6 +2811,7 @@ html[data-mode="dark"] #backsc .scn .fade{background:radial-gradient(ellipse 60%
       #o12-card .o12-x div:last-child{border-color:color-mix(in srgb,var(--acc) 45%,var(--line))}
       #o12-card table.o12-n{width:100%;border-collapse:collapse;margin-top:10px;font-size:13.5px} #o12-card table.o12-n td,#o12-card table.o12-n th{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left}
       #o12-card .ok{color:var(--acc);font-weight:700} #o12-card .no{color:var(--bad);font-weight:700}
+      #o12-card .o12-leg{display:grid;grid-template-columns:1fr 1fr;gap:6px 18px;margin:4px 0 12px;font-size:13px;color:var(--mut)} @media(max-width:700px){#o12-card .o12-leg{grid-template-columns:1fr}} #o12-card .o12-leg b{color:var(--ink)}
       #o12-tip{font:600 12.5px/1.4 ui-monospace,"Cascadia Mono",Consolas,Menlo,monospace;color:var(--mut);margin-top:6px;min-height:18px}
     </style>
     <h3>OFDM 1 vs OFDM 2: why each one fails differently</h3>
@@ -2820,6 +2821,7 @@ html[data-mode="dark"] #backsc .scn .fade{background:radial-gradient(ellipse 60%
     <p class="o12-note"><b>Profiles.</b> Each block can run at different modulation profiles. When MER drops, the modem can move to a slower profile and stay online, just slower. That's why a block with a passing mean MER can still cost the customer speed.</p>
     <h3 style="margin-top:18px">Troubleshooting: pick a scenario</h3>
     <div class="o12-sc"><button type="button" data-s="0" class="on">🔻 OFDM 2 fails, OFDM 1 passes</button><button type="button" data-s="1">📶 OFDM 1 passes but the customer is slow</button><button type="button" data-s="2">🐢 Online, but way under plan on a gig tier</button><button type="button" data-s="3">📐 Slices inside one block vary a lot</button><button type="button" data-s="4">🏘 Every home on the node fails the same block</button></div>
+    <div class="o12-leg"><div><b>Bars</b> = level of each 6 MHz slice (dBmV, left scale). A <b style="color:#ff5c61">red bar</b> is past its fail line.</div><div><b style="color:#ff5c61">Solid red lines</b> = level fail lines: ±12 dBmV on SC-QAM, ±15 dBmV on the OFDM blocks.</div><div><b style="color:var(--dot)">Dots</b> = MER of each slice (dB, <b>right scale</b>). A <b style="color:#ff5c61">red dot</b> is under 33.</div><div><b style="color:#ff5c61">Dashed red line</b> = the 33 dB MER fail line (right scale).</div><div><b style="color:#a855f7">Purple line</b> = the block's mean MER, the number the PHT grades.</div><div><b>Gray band</b> = the exclusion band inside OFDM 1 (left empty on purpose).</div></div>
     <div class="svgwrap"><svg id="o12-svg" viewBox="0 0 760 280" role="img" aria-label="OFDM"></svg></div>
     <div id="o12-tip"></div>
     <div id="o12-out"></div>
@@ -2852,13 +2854,14 @@ html[data-mode="dark"] #backsc .scn .fade{background:radial-gradient(ellipse 60%
         for(v=MMIN; v<=MMAX; v+=10) svg.appendChild(tx(W-P.r+7,yM(v)+3,v,'start','var(--dot)',11));
         for(v=650; v<=1000; v+=50) svg.appendChild(tx(xF(v),H-P.b+16,v,'middle','var(--mut)',11));
         svg.appendChild(tx(6,P.t-8,T.lab.lvl,'start','var(--mut)',10)); svg.appendChild(tx(W-6,P.t-8,T.lab.mer,'end','var(--dot)',10)); svg.appendChild(tx(W/2,H-4,T.lab.freq,'middle','var(--mut)',11));
-        [[600,630,12],[600,630,-12],[630,1002,15],[630,1002,-15]].forEach(function(q){ svg.appendChild(el('line',{x1:xF(q[0]),y1:yL(q[2]),x2:xF(q[1]),y2:yL(q[2]),stroke:'#ff5c61','stroke-width':2})); });
-        svg.appendChild(el('line',{x1:xF(630),y1:yM(33),x2:W-P.r,y2:yM(33),stroke:'#ff8c1a','stroke-width':1.4,'stroke-dasharray':'6 4'}));
         var bw=(W-P.l-P.r)/((FMAX-FMIN)/6)*0.78, hot=[];
         o.forEach(function(d){ if(d.l==null) return; var y=yL(d.l), y0=yL(LMIN);
           var r=el('rect',{x:xF(d.f)-bw/2,y:Math.min(y,y0),width:bw,height:Math.max(1,Math.abs(y0-y)),fill:d.nl?'none':'var(--bar)',stroke:d.nl?'var(--mut)':'none','stroke-dasharray':d.nl?'3 3':'',opacity:d.nl?.6:(Math.abs(d.l)>(d.b==='sc'?12:15)?1:.9),rx:1});
           if(!d.nl&&Math.abs(d.l)>(d.b==='sc'?12:15)) r.setAttribute('fill','#ff5c61'); svg.appendChild(r);
-          if(d.m!=null&&!d.nl) svg.appendChild(el('circle',{cx:xF(d.f),cy:yM(d.m),r:3,fill:d.m<33?'#ff8c1a':'var(--dot)'})); hot.push(d); });
+          hot.push(d); });
+        [[600,630,12],[600,630,-12],[630,1002,15],[630,1002,-15]].forEach(function(q){ svg.appendChild(el('line',{x1:xF(q[0]),y1:yL(q[2]),x2:xF(q[1]),y2:yL(q[2]),stroke:'#ff5c61','stroke-width':2.2})); var lb=tx(q[0]===600?xF(q[0])+3:xF(q[1])-4,yL(q[2])+(q[2]>0?-5:13),(q[2]>0?'+':'−')+Math.abs(q[2]),q[0]===600?'start':'end','#ff5c61',10,700); lb.setAttribute('paint-order','stroke'); lb.setAttribute('stroke','var(--panel2)'); lb.setAttribute('stroke-width','3'); svg.appendChild(lb); });
+        svg.appendChild(el('line',{x1:xF(630),y1:yM(33),x2:W-P.r,y2:yM(33),stroke:'#ff5c61','stroke-width':2,'stroke-dasharray':'7 5'})); svg.appendChild(tx(W-P.r-4,yM(33)-5,'MER 33','end','#ff5c61',10,700));
+        o.forEach(function(d){ if(d.m==null||d.nl) return; var badm=d.m<33; svg.appendChild(el('circle',{cx:xF(d.f),cy:yM(d.m),r:badm?5:3,fill:badm?'#ff5c61':'var(--dot)',stroke:badm?'#fff':'none','stroke-width':badm?1.5:0})); });
         if(s===2) svg.appendChild(tx((xF(633)+xF(807))/2,yL(0),T.notlk,'middle','var(--mut)',14,700));
         ['o1','o2'].forEach(function(b){ var m=mean(o,b); if(m==null) return; var x0=xF(b==='o1'?633:813)-3, x1=xF(b==='o1'?807:999)+3, y=yM(m);
           svg.appendChild(el('line',{x1:x0,x2:x1,y1:y,y2:y,stroke:'#a855f7','stroke-width':2.4})); var lt=tx(x0+4,y-6,T.lab.mean+' '+m.toFixed(1),'start','#a855f7',11,700); lt.setAttribute('paint-order','stroke'); lt.setAttribute('stroke','var(--panel2)'); lt.setAttribute('stroke-width','4'); svg.appendChild(lt); });
