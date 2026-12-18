@@ -1,8 +1,8 @@
-# Last inbox run: Dec 18, 2026 08:26 AM (Eastern)
+# Last inbox run: Dec 18, 2026 08:27 AM (Eastern)
 
-## ✅ itg_report_Dade_2026-12-11.json
-- Dade report Dec 11, 2026 (Dade Metrics 12112026 75044.xlsx, uploaded by lprieto): 61 techs, 4389 jobs, tool usage 99.5%, tNPS 92.1%, FTR 93%.
+## ✅ itg_report_Dade_2026-12-15.json
+- Dade report Dec 15, 2026 (Dade Metrics 12152026 103154.xlsx, uploaded by lprieto): 60 techs, 5688 jobs, tool usage 99.3%, tNPS 93.6%, FTR 92.7%. Already on the site.
 - Reports kept for Dade: 2 (newest Dec 15, 2026).
-- Older than the newest report on the site, so the roster was left alone.
+- On our Dade roster but not on their report (kept; no jobs yet or gone): I0VQ
 
-Changed: data/itg/Dade.json
+Changed: nothing
