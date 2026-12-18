@@ -6238,4 +6238,37 @@ document.addEventListener('play',function(e){ var v=e.target; if(!v||v.tagName!=
 </script>
 <script>(function(){ var c=document.getElementById('db-chain'); if(!c||!window.MutationObserver) return; new MutationObserver(function(){ c.scrollLeft=c.scrollWidth; }).observe(c,{childList:true}); })();</script>
 </body>
-</html>
+</html><div class="card" style="grid-column:1/-1" id="qx-cfg">
+    <style>
+      #qx-cfg .qc-cfg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:12px} @media(max-width:1000px){#qx-cfg .qc-cfg{grid-template-columns:repeat(2,minmax(0,1fr))}} @media(max-width:700px){#qx-cfg .qc-cfg{grid-template-columns:1fr}}
+      #qx-cfg .qc-c{border:1px solid var(--line);border-radius:14px;background:var(--panel2);overflow:hidden;display:flex;flex-direction:column}
+      #qx-cfg .qc-c>.qc-t{padding:12px 14px 8px} #qx-cfg .qc-c h4{margin:0 0 4px;font-size:17px} #qx-cfg .qc-c .qc-sub{font-size:13.5px;color:var(--mut);margin:0}
+      #qx-cfg .qc-c button{padding:0;border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#fff;cursor:zoom-in;display:block;width:100%}
+      #qx-cfg .qc-c img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover}
+      #qx-cfg .qc-c ul{margin:0;padding:10px 14px 12px 30px;font-size:14px} #qx-cfg .qc-c li{margin:3px 0}
+      #qx-cfg .qc-tag{display:inline-block;font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:999px;background:color-mix(in srgb,var(--acc) 16%,transparent);color:var(--acc);margin-bottom:6px}
+      #qc-cz{position:fixed;inset:0;background:rgba(0,0,0,.88);display:none;place-items:center;z-index:10000;padding:16px;cursor:zoom-out} #qc-cz.on{display:grid} #qc-cz img{max-width:94vw;max-height:86vh;border-radius:14px} #qc-cz p{color:#fff;font-weight:700;text-align:center;margin:10px 0 0}
+    </style>
+    <h3>Box setups: what each one should look like</h3>
+    <p>Real boxes set up the way we want them, one for each splitter setup. Tap a photo to see it full size.</p>
+    <div class="qc-cfg">
+      <div class="qc-c"><div class="qc-t"><span class="qc-tag">Direct</span><h4>No splitter (single line)</h4><p class="qc-sub">One line into the home, usually just the gateway.</p></div>
+        <button type="button" data-src="training-img/qc-cfg-direct.jpg?v=1" data-cap="No splitter (single line)" aria-label="No splitter (single line)"><img src="training-img/qc-cfg-direct.jpg?v=1" alt="No splitter (single line)" loading="lazy" width="900" height="1200"></button>
+        <ul><li>Drop comes up in conduit into the box and lands on the <b>ground block, mounted inside the box</b>.</li><li><b>Green bonding wire</b> on the ground block, run straight down, with the green tag.</li><li>One jumper from the ground block, dressed in a <b>clean loop</b> with no kinks, out the bottom.</li><li>The line to the home is <b>clipped to the wall</b> right under the box.</li></ul></div>
+      <div class="qc-c"><div class="qc-t"><span class="qc-tag">2 lines</span><h4>2-way splitter</h4><p class="qc-sub">Two lines into the home, like the gateway and one TV box.</p></div>
+        <button type="button" data-src="training-img/qc-cfg-2way.jpg?v=1" data-cap="2-way splitter" aria-label="2-way splitter"><img src="training-img/qc-cfg-2way.jpg?v=1" alt="2-way splitter" loading="lazy" width="900" height="1200"></button>
+        <ul><li>Same start: drop into the <b>ground block in the box</b>, bonded and tagged.</li><li>A jumper loops over to a <b>balanced 2-way (CommScope SV2G, −3.5 dB per port)</b>, screwed down inside the box.</li><li><b>Both ports used</b>: two lines out the bottom, each clipped to the wall. An unused port gets a terminator.</li><li>Bonding wire tagged at the box and again lower down, everything run straight and level.</li></ul></div>
+      <div class="qc-c"><div class="qc-t"><span class="qc-tag">3 lines + terminator</span><h4>3 outlets on a 4-way</h4><p class="qc-sub">Three lines into the home on a 4-way, with the spare port terminated.</p></div>
+        <button type="button" data-src="training-img/qc-cfg-3on4.jpg?v=1" data-cap="3 outlets on a 4-way" aria-label="3 outlets on a 4-way"><img src="training-img/qc-cfg-3on4.jpg?v=1" alt="3 outlets on a 4-way" loading="lazy" width="900" height="1200"></button>
+        <ul><li>Drop into the <b>ground block in the box</b>, bonded and tagged.</li><li>A jumper loops up to a <b>balanced 4-way (CommScope CSM4G, about −7.5 dB per port)</b>, screwed down in the middle of the box.</li><li>Three ports feed the home. The <b>fourth port has a terminator</b>: never leave a port open.</li><li>The three lines leave together, <b>bundled and clipped</b> in a neat run along the wall.</li></ul></div>
+      <div class="qc-c"><div class="qc-t"><span class="qc-tag">Big homes</span><h4>8-way splitter</h4><p class="qc-sub">For homes with many outlets. Every port is in use or terminated.</p></div>
+        <button type="button" data-src="training-img/qc-cfg-8way.jpg?v=1" data-cap="8-way splitter" aria-label="8-way splitter"><img src="training-img/qc-cfg-8way.jpg?v=1" alt="8-way splitter" loading="lazy" width="900" height="1200"></button>
+        <ul><li>Drop into the <b>ground block in the box</b>, bonded and tagged.</li><li>A jumper loops over to a <b>balanced 8-way (about −11 dB per port)</b>, screwed down in the box.</li><li>Each port not in use gets a <b>terminator</b> (the blue caps).</li><li>The lines leave the bottom together, <b>bundled and clipped</b> in one neat run.</li><li>An 8-way costs a lot of signal: <b>check levels at the modem</b> before you close.</li></ul></div>
+    </div>
+    <div id="qc-cz"><div><img alt=""><p></p></div></div>
+    <script>(function(){var w=document.getElementById('qx-cfg'),z=document.getElementById('qc-cz');if(!w||!z)return;
+      w.addEventListener('click',function(e){var b=e.target.closest('button[data-src]');if(!b)return;z.querySelector('img').src=b.dataset.src;z.querySelector('img').alt=b.dataset.cap;z.querySelector('p').textContent=b.dataset.cap;z.classList.add('on');});
+      z.addEventListener('click',function(){z.classList.remove('on');});document.addEventListener('keydown',function(e){if(e.key==='Escape')z.classList.remove('on');});})();</script>
+  </div>
+
+  

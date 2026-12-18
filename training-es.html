@@ -2495,6 +2495,39 @@ html[data-mode="dark"] #backsc .scn .fade{background:radial-gradient(ellipse 60%
   <div class="mhead"><span class="tag">Así se ve bien</span><h2>📸 Ejemplos de buenos QC</h2>
   <p>Trabajos reales de nuestros técnicos que <span class="k">pasan el QC y muestran el estándar</span>. Haz esto en cada trabajo y el QC se cuida solo.</p></div>
 
+  <div class="card" style="grid-column:1/-1" id="qx-cfg">
+    <style>
+      #qx-cfg .qc-cfg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:12px} @media(max-width:1000px){#qx-cfg .qc-cfg{grid-template-columns:repeat(2,minmax(0,1fr))}} @media(max-width:700px){#qx-cfg .qc-cfg{grid-template-columns:1fr}}
+      #qx-cfg .qc-c{border:1px solid var(--line);border-radius:14px;background:var(--panel2);overflow:hidden;display:flex;flex-direction:column}
+      #qx-cfg .qc-c>.qc-t{padding:12px 14px 8px} #qx-cfg .qc-c h4{margin:0 0 4px;font-size:17px} #qx-cfg .qc-c .qc-sub{font-size:13.5px;color:var(--mut);margin:0}
+      #qx-cfg .qc-c button{padding:0;border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#fff;cursor:zoom-in;display:block;width:100%}
+      #qx-cfg .qc-c img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover}
+      #qx-cfg .qc-c ul{margin:0;padding:10px 14px 12px 30px;font-size:14px} #qx-cfg .qc-c li{margin:3px 0}
+      #qx-cfg .qc-tag{display:inline-block;font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:999px;background:color-mix(in srgb,var(--acc) 16%,transparent);color:var(--acc);margin-bottom:6px}
+      #qc-cz{position:fixed;inset:0;background:rgba(0,0,0,.88);display:none;place-items:center;z-index:10000;padding:16px;cursor:zoom-out} #qc-cz.on{display:grid} #qc-cz img{max-width:94vw;max-height:86vh;border-radius:14px} #qc-cz p{color:#fff;font-weight:700;text-align:center;margin:10px 0 0}
+    </style>
+    <h3>Armado de la caja: cómo debe quedar cada uno</h3>
+    <p>Cajas reales armadas como las queremos, una por cada configuración de splitter. Toca una foto para verla en grande.</p>
+    <div class="qc-cfg">
+      <div class="qc-c"><div class="qc-t"><span class="qc-tag">Directo</span><h4>Sin splitter (una sola línea)</h4><p class="qc-sub">Una sola línea a la casa, casi siempre solo el gateway.</p></div>
+        <button type="button" data-src="training-img/qc-cfg-direct.jpg?v=1" data-cap="Sin splitter (una sola línea)" aria-label="Sin splitter (una sola línea)"><img src="training-img/qc-cfg-direct.jpg?v=1" alt="Sin splitter (una sola línea)" loading="lazy" width="900" height="1200"></button>
+        <ul><li>El drop sube en conduit hasta la caja y llega al <b>ground block, montado dentro de la caja</b>.</li><li><b>Cable verde de bonding</b> en el ground block, derecho hacia abajo, con la etiqueta verde.</li><li>Un jumper desde el ground block, con un <b>loop limpio</b> sin dobleces, que sale por abajo.</li><li>La línea a la casa queda <b>sujeta a la pared</b> justo debajo de la caja.</li></ul></div>
+      <div class="qc-c"><div class="qc-t"><span class="qc-tag">2 líneas</span><h4>Splitter de 2 vías</h4><p class="qc-sub">Dos líneas a la casa, por ejemplo el gateway y una caja de TV.</p></div>
+        <button type="button" data-src="training-img/qc-cfg-2way.jpg?v=1" data-cap="Splitter de 2 vías" aria-label="Splitter de 2 vías"><img src="training-img/qc-cfg-2way.jpg?v=1" alt="Splitter de 2 vías" loading="lazy" width="900" height="1200"></button>
+        <ul><li>Empieza igual: el drop al <b>ground block dentro de la caja</b>, con bonding y etiqueta.</li><li>Un jumper hace un loop hasta un <b>2 vías balanceado (CommScope SV2G, −3.5 dB por puerto)</b>, atornillado dentro de la caja.</li><li><b>Los dos puertos en uso</b>: dos líneas salen por abajo, cada una sujeta a la pared. Un puerto sin usar lleva terminador.</li><li>El cable de bonding etiquetado en la caja y otra vez más abajo, todo derecho y nivelado.</li></ul></div>
+      <div class="qc-c"><div class="qc-t"><span class="qc-tag">3 líneas + terminador</span><h4>3 salidas en un 4 vías</h4><p class="qc-sub">Tres líneas a la casa en un 4 vías, con el puerto que sobra terminado.</p></div>
+        <button type="button" data-src="training-img/qc-cfg-3on4.jpg?v=1" data-cap="3 salidas en un 4 vías" aria-label="3 salidas en un 4 vías"><img src="training-img/qc-cfg-3on4.jpg?v=1" alt="3 salidas en un 4 vías" loading="lazy" width="900" height="1200"></button>
+        <ul><li>El drop al <b>ground block dentro de la caja</b>, con bonding y etiqueta.</li><li>Un jumper hace un loop hasta un <b>4 vías balanceado (CommScope CSM4G, unos −7.5 dB por puerto)</b>, atornillado en el centro de la caja.</li><li>Tres puertos van a la casa. El <b>cuarto puerto lleva terminador</b>: nunca dejes un puerto abierto.</li><li>Las tres líneas salen juntas, <b>agrupadas y sujetas</b> en un recorrido limpio por la pared.</li></ul></div>
+      <div class="qc-c"><div class="qc-t"><span class="qc-tag">Casas grandes</span><h4>Splitter de 8 vías</h4><p class="qc-sub">Para casas con muchas salidas. Cada puerto está en uso o terminado.</p></div>
+        <button type="button" data-src="training-img/qc-cfg-8way.jpg?v=1" data-cap="Splitter de 8 vías" aria-label="Splitter de 8 vías"><img src="training-img/qc-cfg-8way.jpg?v=1" alt="Splitter de 8 vías" loading="lazy" width="900" height="1200"></button>
+        <ul><li>El drop al <b>ground block dentro de la caja</b>, con bonding y etiqueta.</li><li>Un jumper hace un loop hasta un <b>8 vías balanceado (unos −11 dB por puerto)</b>, atornillado en la caja.</li><li>Cada puerto sin usar lleva un <b>terminador</b> (las tapas azules).</li><li>Las líneas salen juntas por abajo, <b>agrupadas y sujetas</b> en un solo recorrido limpio.</li><li>Un 8 vías cuesta mucha señal: <b>revisa los niveles en el módem</b> antes de cerrar.</li></ul></div>
+    </div>
+    <div id="qc-cz"><div><img alt=""><p></p></div></div>
+    <script>(function(){var w=document.getElementById('qx-cfg'),z=document.getElementById('qc-cz');if(!w||!z)return;
+      w.addEventListener('click',function(e){var b=e.target.closest('button[data-src]');if(!b)return;z.querySelector('img').src=b.dataset.src;z.querySelector('img').alt=b.dataset.cap;z.querySelector('p').textContent=b.dataset.cap;z.classList.add('on');});
+      z.addEventListener('click',function(){z.classList.remove('on');});document.addEventListener('keydown',function(e){if(e.key==='Escape')z.classList.remove('on');});})();</script>
+  </div>
+
   <div class="card" style="grid-column:1/-1">
     <h3>En qué fijarte</h3>
     <div class="qx-look">
