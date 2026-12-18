@@ -4005,14 +4005,10 @@ html[data-mode="dark"] #backsc .scn .fade{background:radial-gradient(ellipse 60%
 <!-- ===================== FDX ===================== -->
 <section class="mod" id="m-fdx" data-title="Nodos FDX">
   <style>
-    .fx-pipe{display:block;width:100%;max-width:none;height:auto;max-height:240px}
-    .fx-pipe .ar{animation:fxr 2.4s linear infinite} .fx-pipe .al{animation:fxl 2.4s linear infinite}
-    @keyframes fxr{from{transform:translateX(-90px)}to{transform:translateX(90px)}} @keyframes fxl{from{transform:translateX(90px)}to{transform:translateX(-90px)}}
-    @media (prefers-reduced-motion:reduce){.fx-pipe .ar,.fx-pipe .al{animation:none}}
-    .fx-vwrap{position:relative;max-width:900px;margin:12px auto 0} .fx-vid{display:block;width:100%;height:auto;aspect-ratio:848/480;border-radius:14px;background:#000;border:1px solid var(--line)}
-    .fx-vwrap .fx-vl{position:absolute;top:10px;font-weight:800;font-size:15px;color:#fff;text-shadow:0 1px 6px rgb(0 0 0/.9);letter-spacing:.02em} .fx-vwrap .fx-vl.l{left:7%;color:#d8b4fe} .fx-vwrap .fx-vl.r{right:9%}
-    .fx-vleg{text-align:center;margin:8px 0 0;font-size:14.5px;color:var(--mut)}
-    .fx-pipe.fx-fb{display:none} @media (prefers-reduced-motion:reduce){.fx-vwrap{display:none} .fx-pipe.fx-fb{display:block}}
+    .fx-pipe{display:block;width:100%;max-width:1000px;margin:0 auto;height:auto}
+    .fx-pipe .ar{animation:fxr 2.6s linear infinite} .fx-pipe .al{animation:fxl 2.6s linear infinite}
+    @keyframes fxr{from{transform:translateX(0)}to{transform:translateX(160px)}} @keyframes fxl{from{transform:translateX(0)}to{transform:translateX(-160px)}} .fx-pipe .fx-ping{animation:fxp 2.6s ease-out infinite;transform-origin:96px 93px;transform-box:view-box} @keyframes fxp{0%{opacity:.8;transform:scale(.6)}100%{opacity:0;transform:scale(3.2)}}
+    @media (prefers-reduced-motion:reduce){.fx-pipe .ar,.fx-pipe .al,.fx-pipe .fx-ping{animation:none}}
     #fx-spec,#fx-scan{display:block;width:100%;max-width:none;height:auto;border-radius:10px;background:var(--panel2);border:1px solid var(--line);margin-top:8px}
     #fx-spec text,#fx-scan text,.fx-pipe text{font:12px -apple-system,Segoe UI,Roboto,sans-serif;fill:var(--mut)} #fx-spec .lb,#fx-scan .lb,.fx-pipe .lb{fill:var(--ink);font-weight:700}
     .fx-tbl{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px} .fx-tbl th,.fx-tbl td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:center;font-variant-numeric:tabular-nums}
@@ -4030,18 +4026,28 @@ html[data-mode="dark"] #backsc .scn .fade{background:radial-gradient(ellipse 60%
   <div class="card">
     <h3>Dos direcciones, un mismo grupo de frecuencias</h3>
     <p>En un nodo mid-split normal, cada frecuencia tiene un solo trabajo: subir <i>o</i> bajar. FDX usa <b>canales que se cruzan</b>: las mismas frecuencias llevan datos en las dos direcciones a la vez, y el nodo usa <b>cancelación de eco</b> para sacar su propia bajada de lo que oye, y así todavía distingue a los módems que le hablan de subida.</p>
-    <div class="fx-vwrap"><video class="fx-vid" src="training-vid/fdx-pipe.mp4?v=1" poster="training-vid/fdx-pipe.jpg?v=1" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video><span class="fx-vl l">Nodo</span><span class="fx-vl r">Casa</span></div>
-    <p class="fx-vleg"><span style="color:#3b82f6;font-weight:700">→ bajada</span> y <span style="color:#ef4444;font-weight:700">← subida</span> en las mismas frecuencias</p>
-    <svg class="fx-pipe fx-fb" viewBox="0 0 640 150" aria-hidden="true">
-      <rect x="40" y="40" width="560" height="70" rx="35" fill="color-mix(in srgb,#a855f7 10%,transparent)" stroke="var(--ink)" stroke-width="1.5"/>
-      <ellipse cx="75" cy="75" rx="14" ry="35" fill="none" stroke="var(--ink)" stroke-width="1.5"/>
-      <clipPath id="fx-clip"><rect x="62" y="42" width="530" height="66"/></clipPath>
-      <g clip-path="url(#fx-clip)">
-        <g class="ar"><path d="M120 62 h60 m-10 -8 l10 8 l-10 8 M300 62 h60 m-10 -8 l10 8 l-10 8 M480 62 h60 m-10 -8 l10 8 l-10 8" stroke="#3b82f6" stroke-width="4" fill="none"/></g>
-        <g class="al"><path d="M200 90 h60 m-50 -8 l-10 8 l10 8 M380 90 h60 m-50 -8 l-10 8 l10 8 M560 90 h60 m-50 -8 l-10 8 l10 8 M20 90 h60 m-50 -8 l-10 8 l10 8" stroke="#ef4444" stroke-width="4" fill="none"/></g>
+    <svg class="fx-pipe" viewBox="0 0 760 180" aria-hidden="true">
+      <defs>
+        <linearGradient id="fx-tg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a855f7" stop-opacity=".30"/><stop offset=".5" stop-color="#a855f7" stop-opacity=".08"/><stop offset="1" stop-color="#a855f7" stop-opacity=".24"/></linearGradient>
+        <linearGradient id="fx-sh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+        <filter id="fx-gl" x="-20%" y="-60%" width="140%" height="220%"><feGaussianBlur stdDeviation="3.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        <clipPath id="fx-clip2"><rect x="96" y="50" width="578" height="86"/></clipPath>
+        <linearGradient id="fx-fade" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".08" stop-color="#fff"/><stop offset=".92" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+        <mask id="fx-mask"><rect x="96" y="40" width="578" height="110" fill="url(#fx-fade)"/></mask>
+      </defs>
+      <path d="M96 48 H674 A17 45 0 0 1 674 138 H96 A17 45 0 0 1 96 48 Z" fill="url(#fx-tg)"/>
+      <path d="M96 48 H674 M96 138 H674" stroke="var(--ink)" stroke-opacity=".55" stroke-width="1.5"/>
+      <rect x="112" y="55" width="546" height="12" rx="6" fill="url(#fx-sh)"/>
+      <line x1="100" y1="93" x2="690" y2="93" stroke="#c98b4a" stroke-opacity=".35" stroke-width="2" stroke-dasharray="2 6"/>
+      <g clip-path="url(#fx-clip2)" mask="url(#fx-mask)" filter="url(#fx-gl)" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="5">
+        <g transform="translate(0 74)"><path class="ar" d="M-160 0 h52 m-12 -10 l12 10 l-12 10 M0 0 h52 m-12 -10 l12 10 l-12 10 M160 0 h52 m-12 -10 l12 10 l-12 10 M320 0 h52 m-12 -10 l12 10 l-12 10 M480 0 h52 m-12 -10 l12 10 l-12 10 M640 0 h52 m-12 -10 l12 10 l-12 10 M800 0 h52 m-12 -10 l12 10 l-12 10 " stroke="#4f8ef7"/></g>
+        <g transform="translate(0 112)"><path class="al" d="M-80 0 h-52 m12 -10 l-12 10 l12 10 M80 0 h-52 m12 -10 l-12 10 l12 10 M240 0 h-52 m12 -10 l-12 10 l12 10 M400 0 h-52 m12 -10 l-12 10 l12 10 M560 0 h-52 m12 -10 l-12 10 l12 10 M720 0 h-52 m12 -10 l-12 10 l12 10 M880 0 h-52 m12 -10 l-12 10 l12 10 " stroke="#f05252"/></g>
       </g>
-      <text x="40" y="24" class="lb">Node</text><text x="600" y="24" text-anchor="end" class="lb">Home</text>
-      <text x="320" y="134" text-anchor="middle"><tspan style="fill:#3b82f6;font-weight:700">→ bajada</tspan>  y  <tspan style="fill:#ef4444;font-weight:700">← subida</tspan>  en las mismas frecuencias</text>
+      <ellipse cx="96" cy="93" rx="17" ry="45" fill="none" stroke="#c084fc" stroke-width="3" filter="url(#fx-gl)"/>
+      <ellipse cx="674" cy="93" rx="17" ry="45" fill="none" stroke="var(--ink)" stroke-opacity=".7" stroke-width="2"/>
+      <circle class="fx-ping" cx="96" cy="93" r="6" fill="#c084fc"/>
+      <text x="96" y="30" text-anchor="middle" class="lb" style="fill:#a855f7">Nodo</text><text x="674" y="30" text-anchor="middle" class="lb">Casa</text>
+      <text x="385" y="168" text-anchor="middle"><tspan style="fill:#4f8ef7;font-weight:700">→ bajada</tspan>  y  <tspan style="fill:#f05252;font-weight:700">← subida</tspan>  en las mismas frecuencias</text>
     </svg>
     <div class="collist plain">
       <div><b>Por qué importa</b>: mucha más velocidad de subida sin sacrificar la bajada, en el coaxial que ya está en el suelo.</div>
