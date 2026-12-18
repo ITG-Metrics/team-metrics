@@ -3991,7 +3991,8 @@ html[data-mode="dark"] #backsc .scn .fade{background:radial-gradient(ellipse 60%
     .fx-pipe{display:block;width:100%;max-width:1000px;margin:0 auto;height:auto}
     .fx-pipe .ar{animation:fxr 2.6s linear infinite} .fx-pipe .al{animation:fxl 2.6s linear infinite}
     @keyframes fxr{from{transform:translateX(0)}to{transform:translateX(160px)}} @keyframes fxl{from{transform:translateX(0)}to{transform:translateX(-160px)}} .fx-pipe .fx-ping{animation:fxp 2.6s ease-out infinite;transform-origin:96px 93px;transform-box:view-box} @keyframes fxp{0%{opacity:.8;transform:scale(.6)}100%{opacity:0;transform:scale(3.2)}}
-    @media (prefers-reduced-motion:reduce){.fx-pipe .ar,.fx-pipe .al,.fx-pipe .fx-ping{animation:none}}
+    #fx-spec .ar{animation:fxr 2.6s linear infinite} #fx-spec .al{animation:fxl 2.6s linear infinite} #fx-spec .fxb{animation:fxin .45s ease-out both} @keyframes fxin{from{opacity:0}to{opacity:1}} #fx-spec text.fxl{fill:#fff;font-weight:700;paint-order:stroke;stroke:rgb(0 0 0/.25);stroke-width:3px}
+    @media (prefers-reduced-motion:reduce){.fx-pipe .ar,.fx-pipe .al,.fx-pipe .fx-ping,#fx-spec .ar,#fx-spec .al,#fx-spec .fxb{animation:none}}
     #fx-spec,#fx-scan{display:block;width:100%;max-width:none;height:auto;border-radius:10px;background:var(--panel2);border:1px solid var(--line);margin-top:8px}
     #fx-spec text,#fx-scan text,.fx-pipe text{font:12px -apple-system,Segoe UI,Roboto,sans-serif;fill:var(--mut)} #fx-spec .lb,#fx-scan .lb,.fx-pipe .lb{fill:var(--ink);font-weight:700}
     .fx-tbl{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px} .fx-tbl th,.fx-tbl td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:center;font-variant-numeric:tabular-nums}
@@ -5926,15 +5927,25 @@ function grpLabel(g){ return (g.n>=1&&g.n<=5?g.n+' · ':'')+g.name; }
       ['FDX phase 1','The first shared slots go in at about 111–396 MHz, where upstream and downstream overlap. To make room, downstream at the top of the band (about 909–999 MHz) is pulled, and the DOCSIS 3.0 downstream moves up to about 861–999 MHz.',[[5,85,'up','Up'],[111,396,'fdx','FDX shared'],[396,861,'dn','Downstream'],[861,1002,'dn','D3.0']]],
       ['FDX full','The shared band grows to about 111–684 MHz. The old 5–85 MHz upstream stays, video and voice sit above the FDX band, and the DOCSIS 3.0 and 3.1 downstream live at about 800–999 MHz.',[[5,85,'up','Up'],[111,684,'fdx','FDX shared (up + down)'],[684,800,'vid','Video'],[800,1002,'dn','D3.0 / 3.1']]]];
     var cur=1;
-    function drawSpec(){ spec.innerHTML=''; var st=STEPS[cur];
-      mk(spec,'line',{x1:14,x2:W-14,y1:H-40,y2:H-40,stroke:'var(--ink)','stroke-width':1.5});
-      st[2].forEach(function(b){ var x0=fx(b[0]),x1=fx(b[1]),c=C[b[2]];
-        if(b[2]==='fdx'){ mk(spec,'rect',{x:x0,y:H-120,width:x1-x0-2,height:36,rx:5,fill:C.dn,opacity:.85}); mk(spec,'rect',{x:x0,y:H-82,width:x1-x0-2,height:36,rx:5,fill:C.up,opacity:.85});
-          mk(spec,'text',{x:(x0+x1)/2,y:H-97,'text-anchor':'middle',style:'fill:#fff;font-weight:700'},'down'); mk(spec,'text',{x:(x0+x1)/2,y:H-59,'text-anchor':'middle',style:'fill:#fff;font-weight:700'},'up');
+    function drawSpec(){ spec.innerHTML=''; var st=STEPS[cur], uid=0;
+      var d=mk(spec,'defs',{});
+      Object.keys(C).forEach(function(k){ var g=mk(d,'linearGradient',{id:'fxg-'+k,x1:0,y1:0,x2:0,y2:1}); mk(g,'stop',{offset:0,'stop-color':C[k],'stop-opacity':1}); mk(g,'stop',{offset:1,'stop-color':C[k],'stop-opacity':.62}); });
+      var fl=mk(d,'filter',{id:'fxs-gl',x:'-10%',y:'-40%',width:'120%',height:'180%'}); mk(fl,'feGaussianBlur',{stdDeviation:4,result:'b'}); var fm=mk(fl,'feMerge',{}); mk(fm,'feMergeNode',{'in':'b'}); mk(fm,'feMergeNode',{'in':'SourceGraphic'});
+      function block(x,y,w,h,k,dir,lab,labLb){ var g=mk(spec,'g',{'class':'fxb'}), id='fxc'+(uid++);
+        var cp=mk(d,'clipPath',{id:id}); mk(cp,'rect',{x:x,y:y,width:w,height:h,rx:6});
+        mk(g,'rect',{x:x,y:y,width:w,height:h,rx:6,fill:C[k],opacity:.35,filter:'url(#fxs-gl)'});
+        mk(g,'rect',{x:x,y:y,width:w,height:h,rx:6,fill:'url(#fxg-'+k+')',stroke:C[k],'stroke-width':1.2});
+        mk(g,'rect',{x:x+3,y:y+2,width:Math.max(0,w-6),height:Math.min(8,h*.22),rx:4,fill:'#fff',opacity:.12});
+        if(dir&&w>24){ var c=mk(g,'g',{'clip-path':'url(#'+id+')'}), p='', yc=y+h/2-6, sp=40;
+          for(var xx=x-160+((x*7)%sp); xx<x+w+160; xx+=sp) p+=dir==='r'?'M'+xx+' '+yc+' l7 6 l-7 6 ':'M'+(xx+7)+' '+yc+' l-7 6 l7 6 ';
+          mk(c,'path',{d:p,'class':dir==='r'?'ar':'al',stroke:'#fff','stroke-opacity':.32,'stroke-width':2,fill:'none','stroke-linecap':'round','stroke-linejoin':'round'}); }
+        if(lab){ var lw=lab.length*7.4+22; if(dir&&w>lw+10) mk(g,'rect',{x:x+w/2-lw/2,y:y+h/2-10,width:lw,height:20,rx:10,fill:C[k]}); mk(g,'text',{x:x+w/2,y:y+h/2+4,'text-anchor':'middle','class':'fxl'},lab); } }
+      mk(spec,'line',{x1:14,x2:W-14,y1:H-40,y2:H-40,stroke:'var(--ink)','stroke-width':1.5,'stroke-opacity':.7});
+      st[2].forEach(function(b){ var x0=fx(b[0]),x1=fx(b[1]),w=Math.max(4,x1-x0-2);
+        if(b[2]==='fdx'){ block(x0,H-120,w,36,'dn','r','down'); block(x0,H-82,w,36,'up','l','up');
           mk(spec,'text',{x:(x0+x1)/2,y:H-128,'text-anchor':'middle','class':'lb'},b[3]); }
-        else { mk(spec,'rect',{x:x0,y:b[2]==='up'?H-82:H-120,width:Math.max(4,x1-x0-2),height:b[2]==='up'?36:74,rx:5,fill:c,opacity:.85});
-          if(x1-x0>40) mk(spec,'text',{x:(x0+x1)/2,y:b[2]==='up'?H-59:H-78,'text-anchor':'middle',style:'fill:#fff;font-weight:700'},b[3]);
-          else mk(spec,'text',{x:(x0+x1)/2,y:H-88,'text-anchor':'middle','class':'lb'},b[3]); } });
+        else { var up=b[2]==='up'; block(x0,up?H-82:H-120,w,up?36:74,b[2],up?'l':(b[2]==='vid'?null:'r'),x1-x0>40?b[3]:null);
+          if(x1-x0<=40) mk(spec,'text',{x:(x0+x1)/2,y:H-88,'text-anchor':'middle','class':'lb'},b[3]); } });
       (NAR?[5,108,396,684,1002]:[5,108,396,684,800,1002]).forEach(function(f){ mk(spec,'text',{x:fx(f),y:H-22,'text-anchor':f===1002?'end':'middle'},f===1002?'1 GHz':f); });
       $('fx-step-txt').textContent=st[1];
       [].forEach.call($('fx-steps').children,function(b,i){ b.classList.toggle('on',i===cur); }); }
