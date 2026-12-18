@@ -935,12 +935,19 @@ html[data-mode="dark"] #backsc .scn .fade{background:radial-gradient(ellipse 60%
     #m-ladder #lad-svg{width:100%;height:auto;display:block;background:var(--panel2);border:1px solid var(--line);border-radius:12px}
     #m-ladder .lad-out{display:grid;gap:8px} #m-ladder .lad-out>div{padding:10px 12px;border-radius:10px;background:var(--panel2);border:1px solid var(--line)} #m-ladder .lad-out small{display:block;color:var(--mut);font-size:12.5px} #m-ladder .lad-out b{font-size:24px;font-variant-numeric:tabular-nums}
     #m-ladder .lad-src{font-size:12px;color:var(--mut);margin:10px 0 0}
+  
+    #m-ladder .card:nth-of-type(2){border-top:4px solid #e0446a} #m-ladder .card:nth-of-type(3){border-top:4px solid #f5b942} #m-ladder .card:nth-of-type(4){border-top:4px solid #10a86a}
+    #m-ladder .lad-g>div{--h:#e0446a;background:color-mix(in srgb,var(--h) 11%,var(--panel2));border-color:color-mix(in srgb,var(--h) 35%,var(--line));border-left:4px solid var(--h)}
+    #m-ladder .card:nth-of-type(2) .lad-g>div:nth-child(2){--h:#f08a24} #m-ladder .card:nth-of-type(2) .lad-g>div:nth-child(3){--h:#c2410c}
+    #m-ladder .card:nth-of-type(3) .lad-g>div{--h:#f5b942} #m-ladder .card:nth-of-type(3) .lad-g>div:nth-child(2){--h:#d49400} #m-ladder .card:nth-of-type(3) .lad-g>div:nth-child(3){--h:#7c3aed}
+    #m-ladder .card:nth-of-type(4) .lad-g>div{--h:#10a86a} #m-ladder .card:nth-of-type(4) .lad-g>div:nth-child(2){--h:#138ea0} #m-ladder .card:nth-of-type(4) .lad-g>div:nth-child(3){--h:#3f6be0} #m-ladder .card:nth-of-type(4) .lad-g>div:nth-child(4){--h:#7c3aed} #m-ladder .card:nth-of-type(4) .lad-g>div:nth-child(5){--h:#0ea5e9}
+    #m-ladder .lad-out>div{background:color-mix(in srgb,#f5b942 10%,var(--panel2));border-color:color-mix(in srgb,#f5b942 40%,var(--line))} #m-ladder .lad-out>div:nth-child(2){background:color-mix(in srgb,#7c3aed 10%,var(--panel2));border-color:color-mix(in srgb,#7c3aed 40%,var(--line))} #m-ladder .lad-out>div:nth-child(2) b{color:#7c3aed} #m-ladder .lad-out>div:nth-child(3) b{color:#d49400}
+    #m-ladder #lad-svg{background:linear-gradient(180deg,color-mix(in srgb,#3f6be0 12%,var(--panel2)),var(--panel2) 70%,color-mix(in srgb,#10a86a 14%,var(--panel2)))}
   </style>
   <div class="mhead"><span class="tag">Safety first</span><h2>🪜 Ladder & line safety</h2>
   <p>Ladders and overhead lines are where techs get hurt worst. Every climb: <span class="k">look up, set it at 4 to 1, keep three points of contact.</span></p></div>
-  <div class="lad-draft" style="grid-column:1/-1">🛠 Draft for supervisor review. Built from OSHA basics (29 CFR 1910.23, 1926.1053, OSHA extension ladder fact sheet). Check it against the ITG safety policy before it goes live to techs.</div>
 
-  <div class="card" style="grid-column:1/-1"><h3>1 · Look up first</h3><div class="lad-g"><div><b class="lh">⚡ Treat every overhead line as live</b>Power lines sit above ours on a shared pole. Stay at least <b>10 ft</b> away from overhead power lines, you and the ladder. <span class="ep-vf">⚠️ confirm the exact distance with ITG safety</span></div><div><b class="lh">🔍 Survey before you set up</b>Check for lines, branches, wasps, dogs, soft ground and doors. If the ladder is in front of a door, block or lock the door.</div><div><b class="lh">🧯 Use the right ladder</b>Fiberglass near electricity, never aluminum. Inspect it before every climb: cracked or bent rails, loose rungs, worn feet, locks that don't catch. A bad ladder comes off the truck, today.</div></div></div>
+  <div class="card" style="grid-column:1/-1"><h3>1 · Look up first</h3><div class="lad-g"><div><b class="lh">⚡ Treat every overhead line as live</b>Power lines sit above ours on a shared pole. Stay at least <b>10 ft</b> away from overhead power lines, you and the ladder.</div><div><b class="lh">🔍 Survey before you set up</b>Check for lines, branches, wasps, dogs, soft ground and doors. If the ladder is in front of a door, block or lock the door.</div><div><b class="lh">🧯 Use the right ladder</b>Fiberglass near electricity, never aluminum. Inspect it before every climb: cracked or bent rails, loose rungs, worn feet, locks that don't catch. A bad ladder comes off the truck, today.</div></div></div>
 
   <div class="card" style="grid-column:1/-1">
     <h3>2 · Set it at 4 to 1</h3>
@@ -1058,7 +1065,7 @@ html[data-mode="dark"] #backsc .scn .fade{background:radial-gradient(ellipse 60%
   <div class="take">Connect F5 first, then open <span class="k">XM → Design Map</span>. No VPN, no map.</div>
   <div class="vp-zoom" id="vp-zoom"><img alt=""></div>
   <button class="scriptbtn" data-script="s-maps" style="margin-top:14px">🎙 Voiceover script</button>
-  <div class="script" id="s-maps"><span class="lbl">Module 0.3 · ~0:50</span><p>Before your first job, set up your phone so you can see the plant. Download F5 Access from the App Store. Open it, tap Settings in the bottom right, then Add Configuration. Name it Comcast BP VPN, set the server to vendor dot VPN dot Comcast dot net, turn on Web Logon, and save. Make sure that configuration has the check mark. Back on the main screen, flip the connection on and sign in with your work BP login. Once F5 says Connected, open the XM app, scroll down and tap Design Map. Sign in again if it asks, and the plant map loads: hardline, amps, taps and tap values on top of the street map. If the map won't load, check F5 first.</p></div>
+  <div class="script" id="s-maps"><span class="lbl">Module 0.4 · ~0:50</span><p>Before your first job, set up your phone so you can see the plant. Download F5 Access from the App Store. Open it, tap Settings in the bottom right, then Add Configuration. Name it Comcast BP VPN, set the server to vendor dot VPN dot Comcast dot net, turn on Web Logon, and save. Make sure that configuration has the check mark. Back on the main screen, flip the connection on and sign in with your work BP login. Once F5 says Connected, open the XM app, scroll down and tap Design Map. Sign in again if it asks, and the plant map loads: hardline, amps, taps and tap values on top of the street map. If the map won't load, check F5 first.</p></div>
 </section>
 
 <!-- ===================== TOOLS ===================== -->
@@ -1138,7 +1145,7 @@ html[data-mode="dark"] #backsc .scn .fade{background:radial-gradient(ellipse 60%
 
   <div class="take">Check your kit before every shift. <span class="k">The right tool is the difference between a fitting that holds and a repeat.</span></div>
   <button class="scriptbtn" data-script="s-tools" style="margin-top:14px">🎙 Voiceover script</button>
-  <div class="script" id="s-tools"><span class="lbl">Module 0.4 · ~1:05</span><p>Show up with the full kit. Most bad fittings and unsafe shortcuts start with a missing tool. Safety comes first: safety glasses, a hi-vis vest, a hard hat, a non-contact voltage tester, and a harness belt with a shock-absorbing lanyard. For coax, the coax tool kit strips and compresses every fitting, a seven-sixteenths wrench gets them wrench-tight, and the terminator tool handles tap ports. For plant access, carry the can wrench kit and the pedestal key. To install, you need the cordless hammer drill, the long three-eighths masonry bit to bring the drop through the wall, the small three-sixteenths bit for mounting screws, the nut driver set, the fish tape, a claw hammer and the cable caddy. For phone lines, a butt set. Each card has a photo, a price and a link to buy it, and the wish list button orders the whole kit at once. Optional upgrades, like the RG6 stapler, aren't in the kit total. Check your kit before every shift.</p></div>
+  <div class="script" id="s-tools"><span class="lbl">Module 0.5 · ~1:05</span><p>Show up with the full kit. Most bad fittings and unsafe shortcuts start with a missing tool. Safety comes first: safety glasses, a hi-vis vest, a hard hat, a non-contact voltage tester, and a harness belt with a shock-absorbing lanyard. For coax, the coax tool kit strips and compresses every fitting, a seven-sixteenths wrench gets them wrench-tight, and the terminator tool handles tap ports. For plant access, carry the can wrench kit and the pedestal key. To install, you need the cordless hammer drill, the long three-eighths masonry bit to bring the drop through the wall, the small three-sixteenths bit for mounting screws, the nut driver set, the fish tape, a claw hammer and the cable caddy. For phone lines, a butt set. Each card has a photo, a price and a link to buy it, and the wish list button orders the whole kit at once. Optional upgrades, like the RG6 stapler, aren't in the kit total. Check your kit before every shift.</p></div>
   </section>
 
 <section class="mod" id="m-stock" data-title="Truck stock">
@@ -1247,7 +1254,7 @@ html[data-mode="dark"] #backsc .scn .fade{background:radial-gradient(ellipse 60%
 
   <div class="take">Check your stock before you leave, not at the first job. <span class="k">Running out mid-route is how drops end up spliced, unsealed or unsecured.</span></div>
     <button class="scriptbtn" data-script="s-stock" style="margin-top:14px">🎙 Voiceover script</button>
-  <div class="script" id="s-stock"><span class="lbl">Module 0.5 · ~1:10</span><p>Before you run your route, stop at the warehouse and load your truck. Carry at least some of everything on this list, every day. A missing part means a return trip, a shortcut or a repeat. Start with cable: black aerial cable, orange underground cable, white RG6 for runs inside and along the outside wall, and an RG6 reel bag. For aerial drops, bring drop hangers, P-hooks, span clamps and drop tags. Then fittings: RG6 indoor and outdoor, RG11 outdoor, and barrels. Splitters: the two-way, the balanced three-way, about minus five and a half on every port, and the four-way. For grounding, the MoCA ground block, a MoCA filter, the meter box bonding clip, ground straps and green ground tags. The non-MoCA ground block is for FDX installs only. To finish the job: a house box, white and clear silicone, wall bushings, hammer clips, screw clips, and zip ties in black and white. Tap Loaded on each item as it goes on the truck. Your checks reset every morning.</p></div>
+  <div class="script" id="s-stock"><span class="lbl">Module 0.6 · ~1:10</span><p>Before you run your route, stop at the warehouse and load your truck. Carry at least some of everything on this list, every day. A missing part means a return trip, a shortcut or a repeat. Start with cable: black aerial cable, orange underground cable, white RG6 for runs inside and along the outside wall, and an RG6 reel bag. For aerial drops, bring drop hangers, P-hooks, span clamps and drop tags. Then fittings: RG6 indoor and outdoor, RG11 outdoor, and barrels. Splitters: the two-way, the balanced three-way, about minus five and a half on every port, and the four-way. For grounding, the MoCA ground block, a MoCA filter, the meter box bonding clip, ground straps and green ground tags. The non-MoCA ground block is for FDX installs only. To finish the job: a house box, white and clear silicone, wall bushings, hammer clips, screw clips, and zip ties in black and white. Tap Loaded on each item as it goes on the truck. Your checks reset every morning.</p></div>
   <script>
   (function(){
     var sec=document.getElementById('m-stock'); if(!sec) return;
@@ -1409,7 +1416,7 @@ html[data-mode="dark"] #backsc .scn .fade{background:radial-gradient(ellipse 60%
   </div>
   <div class="take">Scan after you go on the job, close on a passing PHT, explain everything to the customer, and <span class="k">leave nothing that brings a trouble call back in 30 days</span>.</div>
   <button class="scriptbtn" data-script="s-score" style="margin-top:14px">🎙 Voiceover script</button>
-  <div class="script" id="s-score"><span class="lbl">Module 0.6 · ~1:30</span><p>Three numbers decide how you're doing: tool usage, tNPS and FTR. Tool usage has a target of ninety-nine and a half percent, and a job only passes when two things happen. First, you run and upload the ingress scan after you put yourself on the job. A scan from before your on-job time doesn't count, even if it was clean. Second, the PHT has to pass when you close. Miss either one and the job fails. The one exception is a U31 service-affecting RTM: when a plant problem upstream of the tap is hurting the customer's service and you've proven it at the tap port, the job drops out of tool usage completely. It doesn't count for you or against you. One miss in a hundred jobs drops you to ninety-nine, and it takes about a hundred clean jobs to climb back. tNPS is the customer's survey, zero to ten. Nines and tens help you, zero to six hurt you, and sevens and eights still pull your score down. So call ahead, explain what you did, tell them what happens next, and leave everything clean and working. FTR means first time right: if a trouble call gets completed at that customer within thirty days of your job, it counts against you. The target is ninety-three percent. Most repeats are something that was already there when you left. Scan after you go on the job, close on a passing PHT, and leave nothing behind that brings you back.</p></div>
+  <div class="script" id="s-score"><span class="lbl">Module 0.7 · ~1:30</span><p>Three numbers decide how you're doing: tool usage, tNPS and FTR. Tool usage has a target of ninety-nine and a half percent, and a job only passes when two things happen. First, you run and upload the ingress scan after you put yourself on the job. A scan from before your on-job time doesn't count, even if it was clean. Second, the PHT has to pass when you close. Miss either one and the job fails. The one exception is a U31 service-affecting RTM: when a plant problem upstream of the tap is hurting the customer's service and you've proven it at the tap port, the job drops out of tool usage completely. It doesn't count for you or against you. One miss in a hundred jobs drops you to ninety-nine, and it takes about a hundred clean jobs to climb back. tNPS is the customer's survey, zero to ten. Nines and tens help you, zero to six hurt you, and sevens and eights still pull your score down. So call ahead, explain what you did, tell them what happens next, and leave everything clean and working. FTR means first time right: if a trouble call gets completed at that customer within thirty days of your job, it counts against you. The target is ninety-three percent. Most repeats are something that was already there when you left. Scan after you go on the job, close on a passing PHT, and leave nothing behind that brings you back.</p></div>
   <script>(function(){
     var sc=document.getElementById('tu-sc'),res=document.getElementById('tu-res');if(!sc)return;
     function tu(r){res.className='tu-res '+(r==='pass'||r==='pwo'?'pass':r==='ex'?'ex':'fail');res.querySelectorAll('[data-r]').forEach(function(d){d.classList.toggle('on',d.dataset.r===r);});sc.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x.dataset.r===r);});}
@@ -2752,7 +2759,7 @@ html[data-mode="dark"] #backsc .scn .fade{background:radial-gradient(ellipse 60%
       <p style="margin:0 0 8px">Sometimes the only path crosses <span class="k">the customer's own</span> driveway or sidewalk. Then the part of the temp that crosses it <span class="k">must be under a drop cover</span>.</p>
       <div class="collist plain">
       <div><b>Cover the whole crossing,</b> edge to edge, with the cable inside the cover's channel and nothing showing.</div>
-      <div><b>Get them at the warehouse,</b> free. Keep a couple on the truck (it's on the 0.5 Truck stock list).</div>
+      <div><b>Get them at the warehouse,</b> free. Keep a couple on the truck (it's on the 0.6 Truck stock list).</div>
       <div><b>Only the customer's own property.</b> Never cross a neighbor's driveway or a public sidewalk, even with a cover.</div>
       </div></div>
     </div>
@@ -4506,6 +4513,19 @@ html[data-mode="dark"] #backsc .scn .fade{background:radial-gradient(ellipse 60%
     #m-walk .wk-chk label:has(input:checked){border-color:#10a86a;background:color-mix(in srgb,#10a86a 10%,var(--panel2))}
     #m-walk .wk-bar{display:flex;align-items:center;gap:12px;margin-top:10px} #m-walk .wk-bar .pb{flex:1;height:8px;border-radius:4px;background:var(--line);overflow:hidden} #m-walk .wk-bar .pb i{display:block;height:100%;width:0;background:#10a86a;transition:width .25s}
     #m-walk .wk-done{display:none;margin-top:10px;padding:10px 12px;border-radius:10px;background:color-mix(in srgb,#10a86a 14%,var(--panel2));border:1px solid #10a86a;font-weight:700} #m-walk .wk-done.on{display:block}
+  
+    #m-walk .wk-why>div{--h:#7c3aed;background:color-mix(in srgb,var(--h) 12%,var(--panel2));border-color:color-mix(in srgb,var(--h) 38%,var(--line));border-top:4px solid var(--h)} #m-walk .wk-why>div:nth-child(1){--h:#7c3aed} #m-walk .wk-why>div:nth-child(2){--h:#2f6fd6} #m-walk .wk-why>div:nth-child(3){--h:#10a86a}
+    #m-walk .wk-s{--h:#7c3aed;background:color-mix(in srgb,var(--h) 9%,var(--panel2));border-color:color-mix(in srgb,var(--h) 30%,var(--line));border-left:4px solid var(--h)} #m-walk .wk-s .wk-n{background:var(--h)} #m-walk .wk-s .wk-say{border-left-color:var(--h);background:color-mix(in srgb,var(--h) 13%,var(--panel))} #m-walk .wk-s.on{border-color:var(--h);box-shadow:inset 0 0 0 1px var(--h)}
+    #m-walk .wk-s:nth-child(1){--h:#e0446a}
+    #m-walk .wk-s:nth-child(2){--h:#f08a24}
+    #m-walk .wk-s:nth-child(3){--h:#d49400}
+    #m-walk .wk-s:nth-child(4){--h:#10a86a}
+    #m-walk .wk-s:nth-child(5){--h:#138ea0}
+    #m-walk .wk-s:nth-child(6){--h:#3f6be0}
+    #m-walk .wk-s:nth-child(7){--h:#7c3aed}
+    #m-walk .wk-s:nth-child(8){--h:#6b7a90}
+    #m-walk .card:nth-of-type(3){border-top:4px solid #7c3aed} #m-walk .card:nth-of-type(4){border-top:4px solid #10a86a}
+    #m-walk .wk-chk label{background:color-mix(in srgb,#10a86a 6%,var(--panel2))}
   </style>
   <div class="mhead"><span class="tag">Close it out</span><h2>🤝 Walk the customer through it</h2>
   <p>The last five minutes of the job. Show the customer everything works, how to fix the small stuff, and what happens next. A customer who knows how to restart the gateway <span class="k">doesn't call back</span>, and one who saw it all working <span class="k">scores you higher</span>.</p></div>
@@ -4691,8 +4711,7 @@ html[data-mode="dark"] #backsc .scn .fade{background:radial-gradient(ellipse 60%
 
 <script>
 /* Training groups: order and numbering. Module code = group.position (e.g. 2.1). Voiceover files are keyed by id, not code. */
-if(!/[?&]review=1/.test(location.search)){var _lad=document.getElementById('m-ladder'); if(_lad) _lad.parentNode.removeChild(_lad);}
-var GROUPS=[{n:0,name:'Get started',ids:['start','uniform'].concat(/[?&]review=1/.test(location.search)?['ladder']:[]).concat(['maps','tools','stock','score'])},
+var GROUPS=[{n:0,name:'Get started',ids:['start','uniform','ladder','maps','tools','stock','score']},
   {n:1,name:'How cable works',ids:['basics','decibel','rx-tx','talk','quality','equip']},
   {n:2,name:'Build it right',ids:['drop','bond','qcx','ug','mdu']},
   {n:3,name:'Read the meter',ids:['windows','tap','scan','split','iscan','pht']},
