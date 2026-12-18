@@ -4005,11 +4005,11 @@ html[data-mode="dark"] #backsc .scn .fade{background:radial-gradient(ellipse 60%
 <!-- ===================== FDX ===================== -->
 <section class="mod" id="m-fdx" data-title="Nodos FDX">
   <style>
-    .fx-pipe{display:block;width:100%;max-width:720px;height:auto}
+    .fx-pipe{display:block;width:100%;max-width:none;height:auto;max-height:240px}
     .fx-pipe .ar{animation:fxr 2.4s linear infinite} .fx-pipe .al{animation:fxl 2.4s linear infinite}
     @keyframes fxr{from{transform:translateX(-90px)}to{transform:translateX(90px)}} @keyframes fxl{from{transform:translateX(90px)}to{transform:translateX(-90px)}}
     @media (prefers-reduced-motion:reduce){.fx-pipe .ar,.fx-pipe .al{animation:none}}
-    #fx-spec,#fx-scan{display:block;width:100%;max-width:760px;height:auto;border-radius:10px;background:var(--panel2);border:1px solid var(--line);margin-top:8px}
+    #fx-spec,#fx-scan{display:block;width:100%;max-width:none;height:auto;border-radius:10px;background:var(--panel2);border:1px solid var(--line);margin-top:8px}
     #fx-spec text,#fx-scan text,.fx-pipe text{font:12px -apple-system,Segoe UI,Roboto,sans-serif;fill:var(--mut)} #fx-spec .lb,#fx-scan .lb,.fx-pipe .lb{fill:var(--ink);font-weight:700}
     .fx-tbl{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px} .fx-tbl th,.fx-tbl td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:center;font-variant-numeric:tabular-nums}
     .fx-tbl th:first-child,.fx-tbl td:first-child{text-align:left;color:var(--ink);font-weight:600} .fx-tbl thead th{color:var(--mut);font-size:12.5px}
@@ -6309,6 +6309,8 @@ function grpLabel(g){ return (g.n>=1&&g.n<=5?g.n+' · ':'')+g.name; }
       [].forEach.call($('fx-steps').children,function(b,i){ b.classList.toggle('on',i===cur); }); }
     STEPS.forEach(function(s,i){ var b=document.createElement('button'); b.textContent=(i+1)+'. '+s[0]; b.addEventListener('click',function(){ cur=i; drawSpec(); }); $('fx-steps').appendChild(b); });
     drawSpec();
+    function fitSpec(){ var w=Math.round(spec.clientWidth); if(NAR||w<200) return; w=Math.max(700,Math.min(1300,w)); if(Math.abs(w-W)<16) return; W=w; spec.setAttribute('viewBox','0 0 '+W+' '+H); drawSpec(); }
+    if(window.ResizeObserver) new ResizeObserver(fitSpec).observe(spec);
     // --- LEDs
     var LED=[['#f0b000','','Ámbar fija','Encendiendo y arrancando'],['#f0b000','bl','Ámbar parpadeando','Registrándose: buscando la bajada'],['#2fbf71','bl','Verde parpadeando','Registrándose: preparando la subida'],['','alt','Ámbar / verde','Descarga opcional de firmware'],['#e8edf3','bl','Blanca parpadeando','Conectado pero todavía sin activar (sin nombres ni contraseñas de Wi-Fi)'],['#e8edf3','','Blanca fija','Conectado y funcionando'],['#e5565b','','Roja fija','Error: sin conexión a internet'],['#3b82f6','bl','Azul parpadeando','Modo de emparejamiento WPS (se apaga después de 2 minutos)'],['#2fbf71','fast','Verde rápido','Restablecimiento de fábrica en proceso']];
     $('fx-led').innerHTML=LED.map(function(l){ return '<span><i class="'+l[1]+'" style="'+(l[0]?'background:'+l[0]+';':'')+'box-shadow:0 0 0 1px var(--line)"></i><b>'+l[2]+'</b></span><span>'+l[3]+'</span>'; }).join(''); var eqL=$('eq-led'); if(eqL) eqL.innerHTML=$('fx-led').innerHTML;
@@ -6350,6 +6352,8 @@ function grpLabel(g){ return (g.n>=1&&g.n<=5?g.n+' · ':'')+g.name; }
       [].forEach.call($('fx-scn').children,function(b,i){ b.classList.toggle('on',i===scur); }); }
     SCN.forEach(function(s,i){ var b=document.createElement('button'); b.textContent=s[0]; b.addEventListener('click',function(){ scur=i; drawScan(); }); $('fx-scn').appendChild(b); });
     drawScan();
+    function fitScan(){ var w=Math.round(sc.clientWidth); if(NAR||w<200) return; w=Math.max(700,Math.min(1300,w)); if(Math.abs(w-SW)<16) return; SW=w; sc.setAttribute('viewBox','0 0 '+SW+' '+SH); drawScan(); }
+    if(window.ResizeObserver) new ResizeObserver(fitScan).observe(sc);
   })();
 
 
