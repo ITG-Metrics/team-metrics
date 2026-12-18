@@ -197,11 +197,11 @@
     "q": "What should happen before this tech leaves?",
     "o": [
      "Nothing, the downstream is fine",
-     "Tx is past the 53 fail line: find the upstream loss and take a tap scan to compare",
+     "Tx is past the 54 fail line: find the upstream loss and take a tap scan to compare",
      "Put a pad on it",
      "Run another ingress scan"
     ],
-    "a": "Tx at 55.3 means the modem is shouting to be heard: too much loss on the way back. The downstream can look fine while the upstream fails. Check the drop and the tap, take a tap scan so you know whether the loss is outside or in the drop, and don't close it above 53."
+    "a": "Tx at 55.3 means the modem is shouting to be heard: too much loss on the way back. The downstream can look fine while the upstream fails. Check the drop and the tap, take a tap scan so you know whether the loss is outside or in the drop, and don't close it above 54."
    },
    "es": {
     "t": "Ground block",
@@ -209,11 +209,11 @@
     "q": "¿Qué debe pasar antes de que este técnico se vaya?",
     "o": [
      "Nada, el downstream está bien",
-     "El Tx pasó la línea de falla de 53: busca la pérdida del upstream y toma un escaneo en el tap para comparar",
+     "El Tx pasó la línea de falla de 54: busca la pérdida del upstream y toma un escaneo en el tap para comparar",
      "Ponerle un pad",
      "Correr otro escaneo de ingress"
     ],
-    "a": "Un Tx de 55.3 quiere decir que el módem está gritando para que lo oigan: demasiada pérdida en el regreso. El downstream puede verse bien mientras el upstream falla. Revisa el drop y el tap, toma un escaneo en el tap para saber si la pérdida está afuera o en el drop, y no lo cierres por encima de 53."
+    "a": "Un Tx de 55.3 quiere decir que el módem está gritando para que lo oigan: demasiada pérdida en el regreso. El downstream puede verse bien mientras el upstream falla. Revisa el drop y el tap, toma un escaneo en el tap para saber si la pérdida está afuera o en el drop, y no lo cierres por encima de 54."
    },
    "ok": 1,
    "cat": "upstream",
@@ -570,7 +570,7 @@
      "Replace the box",
      "Send it to maintenance"
     ],
-    "a": "Both directions are too hot: the low end is well past +12, and Tx 28 is under the 33 fail line, which means the return path has almost no loss. Add loss in front of the box until both come back into the window: a splitter with every unused port terminated (a balanced 3-way takes off about 5.5 dB per port), or a pad if you have one. The scan also slopes down about 19 dB to the top of the band, so check the cable run before you add loss, then scan again."
+    "a": "Both directions are too hot: the low end is well past +12, and Tx 28 is close to the 25 fail line, which means the return path has almost no loss. Add loss in front of the box until both come back into the window: a splitter with every unused port terminated (a balanced 3-way takes off about 5.5 dB per port), or a pad if you have one. The scan also slopes down about 19 dB to the top of the band, so check the cable run before you add loss, then scan again."
    },
    "es": {
     "t": "Adentro, en el media box",
@@ -582,7 +582,7 @@
      "Cambiar el box",
      "Mandarlo a mantenimiento"
     ],
-    "a": "Las dos direcciones están muy calientes: la parte baja pasa de sobra los +12, y un Tx de 28 está por debajo de la línea de falla de 33, o sea que el regreso casi no tiene pérdida. Agrégale pérdida antes del box hasta que las dos vuelvan a la ventana: un splitter con cada puerto sin usar terminado (un 3 vías balanceado quita unos 5.5 dB por puerto), o un pad si tienes uno. El escaneo también baja unos 19 dB hasta el tope de la banda, así que revisa el tramo de cable antes de agregar pérdida, y vuelve a escanear."
+    "a": "Las dos direcciones están muy calientes: la parte baja pasa de sobra los +12, y un Tx de 28 está cerca de la línea de falla de 25, o sea que el regreso casi no tiene pérdida. Agrégale pérdida antes del box hasta que las dos vuelvan a la ventana: un splitter con cada puerto sin usar terminado (un 3 vías balanceado quita unos 5.5 dB por puerto), o un pad si tienes uno. El escaneo también baja unos 19 dB hasta el tope de la banda, así que revisa el tramo de cable antes de agregar pérdida, y vuelve a escanear."
    },
    "status": "live",
    "added": "2026-12-18",
