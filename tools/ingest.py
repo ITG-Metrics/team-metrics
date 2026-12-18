@@ -634,6 +634,13 @@ def do_signal(path, state, log):
                       open(os.path.join(cdir, d + '.json'), 'w', encoding='utf-8'), separators=(',', ':'))
             cur['days'][d]['curves'] = True
             state.setdefault('itg_changed', []).append(f'data/signal-curves/{d}.json')
+            try:   # keep the scans worth teaching from (RF course 4.7 library); never blocks the ingest
+                import scan_pool
+                pp, pn = scan_pool.pool_day(ROOT, d, clean[d], curves[d])
+                state.setdefault('itg_changed', []).append(os.path.relpath(pp, ROOT))
+                log.append(f'- {nice(d)}: {pn} scans kept for the training scan library.')
+            except Exception as e:
+                log.append(f'- {nice(d)}: scan library pool skipped ({e}).')
     ckeep = set(sorted(cur['days'])[-SIGNAL_CURVES_KEEP:])   # curves are big: only the newest days keep them
     for d in cur['days']:
         if d not in ckeep:

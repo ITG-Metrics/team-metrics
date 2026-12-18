@@ -1,0 +1,513 @@
+{
+ "note": "RF course 4.7 real-scan cards. status: live | draft | rejected. cat: clean, house, connection, plant, levels, upstream, ingress. level 1-3. Build with tools/build_scan_library.py.",
+ "cards": [
+  {
+   "id": "s01",
+   "curve": "s01a",
+   "kind": "cs",
+   "en": {
+    "t": "Full scan at the tap",
+    "meta": "Rx +6.1 to +8.1 · tilt +0.5 · Tx 41.5–43.0 · MER 40",
+    "q": "What's wrong with this scan?",
+    "o": [
+     "A suck-out",
+     "Too much tilt",
+     "Nothing, it's a clean scan",
+     "Ingress"
+    ],
+    "a": "Flat levels, healthy Tx and MER: this is what a good tap looks like. The odd single short bar is an empty slot in the channel lineup, not a suck-out. A suck-out takes out a group of channels next to each other."
+   },
+   "es": {
+    "t": "Escaneo completo en el tap",
+    "meta": "Rx +6.1 a +8.1 · tilt +0.5 · Tx 41.5–43.0 · MER 40",
+    "q": "¿Qué tiene de malo este escaneo?",
+    "o": [
+     "Un suck-out",
+     "Demasiado tilt",
+     "Nada, es un escaneo limpio",
+     "Ingress"
+    ],
+    "a": "Niveles parejos, Tx y MER sanos: así se ve un buen tap. Alguna barra corta suelta es un espacio vacío en la lista de canales, no un suck-out. Un suck-out se lleva un grupo de canales seguidos."
+   },
+   "ok": 2,
+   "cat": "clean",
+   "level": 1,
+   "status": "live",
+   "added": "2026-12-17"
+  },
+  {
+   "id": "s02",
+   "curve": "s02a",
+   "kind": "cs",
+   "cmp": "s02b",
+   "en": {
+    "t": "Inside, at the media box",
+    "meta": "Rx −32 to 0 (average −21) · MER 31.7",
+    "cmpT": "Same job, ground block: clean, +2 to +5",
+    "q": "The ground block scan on this job was clean (+2 to +5). Where is the problem?",
+    "o": [
+     "At the tap",
+     "In the house, between the ground block and this outlet",
+     "Nowhere, it's normal splitter loss",
+     "The meter"
+    ],
+    "a": "About 25 dB down from the ground block, ragged, and MER under 33. Splitter loss is a few dB and stays flat, so this is in the house: a bad fitting, splitter or damaged cable between the ground block and the outlet. Find it, fix it, scan again."
+   },
+   "es": {
+    "t": "Adentro, en el media box",
+    "meta": "Rx −32 a 0 (promedio −21) · MER 31.7",
+    "cmpT": "Mismo trabajo, ground block: limpio, +2 a +5",
+    "q": "El escaneo del ground block en este trabajo salió limpio (+2 a +5). ¿Dónde está el problema?",
+    "o": [
+     "En el tap",
+     "En la casa, entre el ground block y esta salida",
+     "En ningún lado, es pérdida normal del splitter",
+     "El medidor"
+    ],
+    "a": "Unos 25 dB por debajo del ground block, disparejo y con MER por debajo de 33. La pérdida de un splitter es de pocos dB y se queda pareja, así que esto está en la casa: un conector, splitter o cable dañado entre el ground block y la salida. Encuéntralo, arréglalo y vuelve a escanear."
+   },
+   "ok": 1,
+   "cat": "house",
+   "level": 1,
+   "status": "live",
+   "added": "2026-12-17"
+  },
+  {
+   "id": "s03",
+   "curve": "s03a",
+   "kind": "cs",
+   "cmp": "s03b",
+   "en": {
+    "t": "Inside, living room",
+    "meta": "Rx −16.5 to +2.8 · tilt −15.2",
+    "cmpT": "Same job, tap: flat at about +10",
+    "q": "At the tap this job was flat at about +10. What does this shape tell you?",
+    "o": [
+     "Ingress",
+     "The high end is being lost in the house",
+     "It's too hot and needs a pad",
+     "Nothing, it's normal"
+    ],
+    "a": "The low channels are close to the tap, but the high end falls about 25 dB. Loss that grows with frequency is cable: a long or damaged run (kinked, wet, wrong cable) or a bad fitting or splitter. A pad wouldn't fix it; it would just push everything lower."
+   },
+   "es": {
+    "t": "Adentro, en la sala",
+    "meta": "Rx −16.5 a +2.8 · tilt −15.2",
+    "cmpT": "Mismo trabajo, tap: parejo en unos +10",
+    "q": "En el tap este trabajo estaba parejo en unos +10. ¿Qué te dice esta forma?",
+    "o": [
+     "Ingress",
+     "Se está perdiendo la parte alta dentro de la casa",
+     "Está muy caliente y necesita un pad",
+     "Nada, es normal"
+    ],
+    "a": "Los canales bajos están cerca del tap, pero la parte alta cae unos 25 dB. Una pérdida que crece con la frecuencia es el cable: un tramo largo o dañado (doblado, mojado, cable equivocado) o un conector o splitter malo. Un pad no lo arregla; solo baja todo."
+   },
+   "ok": 1,
+   "cat": "house",
+   "level": 2,
+   "status": "live",
+   "added": "2026-12-17"
+  },
+  {
+   "id": "s04",
+   "curve": "s04a",
+   "kind": "cs",
+   "cmp": "s04b",
+   "cmpFirst": 1,
+   "en": {
+    "t": "Inside, living room, first scan",
+    "meta": "Only 34 of the 87 channels read",
+    "cmpT": "Same outlet, a few minutes later",
+    "q": "A few minutes later the same outlet scanned like the second graph (tap \"Same outlet, a few minutes later\" above the graph to see it). What most likely happened in between?",
+    "o": [
+     "Nothing, the plant fixed itself",
+     "A bad or loose connection was fixed",
+     "A pad was added",
+     "An ingress filter was put on"
+    ],
+    "a": "Missing and jumbled channels are a bad connection: a loose or corroded fitting, a damaged connector or a bad splitter port. Once it's fixed, every channel comes back and the scan is flat. Always scan again after the fix: the second scan is the proof."
+   },
+   "es": {
+    "t": "Adentro, en la sala, primer escaneo",
+    "meta": "Solo 34 de los 87 canales leídos",
+    "cmpT": "La misma salida, unos minutos después",
+    "q": "Unos minutos después la misma salida escaneó como la segunda gráfica (toca \"La misma salida, unos minutos después\" arriba de la gráfica para verla). ¿Qué pasó probablemente entre los dos?",
+    "o": [
+     "Nada, la planta se arregló sola",
+     "Se arregló una conexión mala o floja",
+     "Se puso un pad",
+     "Se puso un filtro de ingress"
+    ],
+    "a": "Canales que faltan y salen revueltos son una conexión mala: un conector flojo o corroído, un conector dañado o un puerto de splitter malo. Al arreglarlo vuelven todos los canales y el escaneo queda parejo. Siempre vuelve a escanear después del arreglo: el segundo escaneo es la prueba."
+   },
+   "ok": 1,
+   "cat": "connection",
+   "level": 1,
+   "status": "live",
+   "added": "2026-12-17"
+  },
+  {
+   "id": "s05",
+   "curve": "s05a",
+   "kind": "cs",
+   "cmp": "s05b",
+   "en": {
+    "t": "Inside, living room",
+    "meta": "Upstream SNR 11.0 dB (17.6 at the tap) · Tx 43.3–45.5 · tilt −6.3",
+    "cmpT": "Same job, tap",
+    "q": "The downstream is usable. What's the real problem on this job?",
+    "o": [
+     "The downstream tilt",
+     "Upstream noise, and it's already there at the tap",
+     "Tx is too high",
+     "Nothing"
+    ],
+    "a": "An upstream SNR this low means noise on the return path. It was already 17.6 at the tap, so the noise is getting in before the house: check the drop, the tap port and the fittings outside, and escalate if the tap or plant is the source. Fixing the inside alone won't fix this customer."
+   },
+   "es": {
+    "t": "Adentro, en la sala",
+    "meta": "SNR de upstream 11.0 dB (17.6 en el tap) · Tx 43.3–45.5 · tilt −6.3",
+    "cmpT": "Mismo trabajo, tap",
+    "q": "El downstream se puede usar. ¿Cuál es el problema real en este trabajo?",
+    "o": [
+     "El tilt del downstream",
+     "Ruido en el upstream, y ya está en el tap",
+     "El Tx está muy alto",
+     "Nada"
+    ],
+    "a": "Un SNR de upstream tan bajo es ruido en el camino de retorno. Ya estaba en 17.6 en el tap, así que el ruido entra antes de la casa: revisa el drop, el puerto del tap y los conectores de afuera, y escala si la fuente es el tap o la planta. Arreglar solo lo de adentro no le va a resolver a este cliente."
+   },
+   "ok": 1,
+   "cat": "upstream",
+   "level": 3,
+   "status": "live",
+   "added": "2026-12-17"
+  },
+  {
+   "id": "s06",
+   "curve": "s06a",
+   "kind": "cs",
+   "en": {
+    "t": "Ground block",
+    "meta": "Tx 55.3 · Rx +2.7 to +12.7 · tilt +7.2 · no tap scan on this job",
+    "q": "What should happen before this tech leaves?",
+    "o": [
+     "Nothing, the downstream is fine",
+     "Tx is past the 53 fail line: find the upstream loss and take a tap scan to compare",
+     "Put a pad on it",
+     "Run another ingress scan"
+    ],
+    "a": "Tx at 55.3 means the modem is shouting to be heard: too much loss on the way back. The downstream can look fine while the upstream fails. Check the drop and the tap, take a tap scan so you know whether the loss is outside or in the drop, and don't close it above 53."
+   },
+   "es": {
+    "t": "Ground block",
+    "meta": "Tx 55.3 · Rx +2.7 a +12.7 · tilt +7.2 · sin escaneo en el tap",
+    "q": "¿Qué debe pasar antes de que este técnico se vaya?",
+    "o": [
+     "Nada, el downstream está bien",
+     "El Tx pasó la línea de falla de 53: busca la pérdida del upstream y toma un escaneo en el tap para comparar",
+     "Ponerle un pad",
+     "Correr otro escaneo de ingress"
+    ],
+    "a": "Un Tx de 55.3 quiere decir que el módem está gritando para que lo oigan: demasiada pérdida en el regreso. El downstream puede verse bien mientras el upstream falla. Revisa el drop y el tap, toma un escaneo en el tap para saber si la pérdida está afuera o en el drop, y no lo cierres por encima de 53."
+   },
+   "ok": 1,
+   "cat": "upstream",
+   "level": 2,
+   "status": "live",
+   "added": "2026-12-17"
+  },
+  {
+   "id": "s07",
+   "curve": "s07a",
+   "kind": "ig",
+   "cmp": "s07b",
+   "en": {
+    "t": "Ingress scan, ground block",
+    "meta": "Highest reading −9.4 dBmV",
+    "cmpT": "Same job, 26 minutes later: highest −44",
+    "q": "What does this ingress scan show?",
+    "o": [
+     "A clean drop",
+     "Strong ingress at the low end and a big spike around 100 MHz",
+     "A suck-out",
+     "Too much tilt"
+    ],
+    "a": "Noise is getting into the wiring. The spike sits in the FM radio band (88–108 MHz), which usually means a shield break letting the cable act like an antenna. Look for loose or damaged fittings, cracked cable and open ports. On this job it was found: 26 minutes later the same drop read clean."
+   },
+   "es": {
+    "t": "Escaneo de ingress, ground block",
+    "meta": "Lectura más alta −9.4 dBmV",
+    "cmpT": "Mismo trabajo, 26 minutos después: más alta −44",
+    "q": "¿Qué muestra este escaneo de ingress?",
+    "o": [
+     "Un drop limpio",
+     "Ingress fuerte en la parte baja y un pico grande cerca de 100 MHz",
+     "Un suck-out",
+     "Demasiado tilt"
+    ],
+    "a": "Está entrando ruido en el cableado. El pico está en la banda de radio FM (88–108 MHz), lo que casi siempre es una rotura del blindaje que hace que el cable funcione como antena. Busca conectores flojos o dañados, cable rajado y puertos abiertos. En este trabajo lo encontraron: 26 minutos después el mismo drop salió limpio."
+   },
+   "ok": 1,
+   "cat": "ingress",
+   "level": 1,
+   "status": "live",
+   "added": "2026-12-17"
+  },
+  {
+   "id": "d01",
+   "kind": "cs",
+   "cat": "plant",
+   "level": 2,
+   "ok": 1,
+   "en": {
+    "t": "Full scan at the tap",
+    "meta": "Rx +7.9 to +11.9 · Tx 38.3–39.3 · MER 40.9",
+    "cmpT": "Same job, living room: same dip",
+    "q": "There's a dip from about 600 to 700 MHz, and this is the tap scan. Where is the problem?",
+    "o": [
+     "In the house wiring",
+     "In the plant, before the tap",
+     "In the meter",
+     "Nowhere, that's normal tilt"
+    ],
+    "a": "The dip is already there with the meter on the tap, so it comes from the plant, not the house. Nothing you change inside will fix it, and the living room scan shows the same dip. Check the tap port and fitting, scan another port if you can, and send the scan to maintenance."
+   },
+   "es": {
+    "t": "Escaneo completo en el tap",
+    "meta": "Rx +7.9 a +11.9 · Tx 38.3–39.3 · MER 40.9",
+    "cmpT": "Mismo trabajo, sala: la misma caída",
+    "q": "Hay una caída de unos 600 a 700 MHz, y este es el escaneo del tap. ¿Dónde está el problema?",
+    "o": [
+     "En el cableado de la casa",
+     "En la planta, antes del tap",
+     "En el medidor",
+     "En ningún lado, es tilt normal"
+    ],
+    "a": "La caída ya está con el medidor en el tap, así que viene de la planta, no de la casa. Nada que cambies adentro lo va a arreglar, y el escaneo de la sala muestra la misma caída. Revisa el puerto y el conector del tap, escanea otro puerto si puedes y mándale el escaneo a mantenimiento."
+   },
+   "status": "rejected",
+   "added": "2026-12-17",
+   "curve": "d01a",
+   "cmp": "d01b",
+   "why": "Claude: the dip is too subtle on the redrawn graph to teach from"
+  },
+  {
+   "id": "d02",
+   "kind": "cs",
+   "cat": "plant",
+   "level": 2,
+   "ok": 1,
+   "en": {
+    "t": "Full scan at the tap",
+    "meta": "Rx −11.3 to +2.5 · tilt −8.6 · Tx 40.3–42.0",
+    "q": "This is the tap scan. What does it tell you?",
+    "o": [
+     "The house is losing the high end",
+     "The high end is already gone at the tap: it's outside the house",
+     "It's too hot and needs a pad",
+     "Ingress"
+    ],
+    "a": "Levels hold up to about 600 MHz, then fall away, and most of OFDM is missing. MER falls right along with it. With the meter on the tap there's no house wiring in the way, so this is the tap or the plant. Check the tap port and fitting first (a loose or corroded port can do this), then send it to maintenance with the scan."
+   },
+   "es": {
+    "t": "Escaneo completo en el tap",
+    "meta": "Rx −11.3 a +2.5 · tilt −8.6 · Tx 40.3–42.0",
+    "q": "Este es el escaneo del tap. ¿Qué te dice?",
+    "o": [
+     "La casa está perdiendo la parte alta",
+     "La parte alta ya no está en el tap: es afuera de la casa",
+     "Está muy caliente y necesita un pad",
+     "Ingress"
+    ],
+    "a": "Los niveles aguantan hasta unos 600 MHz y luego se caen, y casi todo el OFDM falta. El MER cae junto con ellos. Con el medidor en el tap no hay cableado de la casa de por medio, así que es el tap o la planta. Revisa primero el puerto y el conector del tap (un puerto flojo o corroído puede hacer esto) y luego mándalo a mantenimiento con el escaneo."
+   },
+   "status": "draft",
+   "added": "2026-12-17",
+   "curve": "d02a"
+  },
+  {
+   "id": "d03",
+   "kind": "cs",
+   "cat": "levels",
+   "level": 1,
+   "ok": 1,
+   "en": {
+    "t": "Full scan at the tap",
+    "meta": "Rx +12.3 to +23.4 · tilt +7.8 · Tx 34.8–36.5",
+    "q": "The tap reads up to +23 at the high end. What's the right move?",
+    "o": [
+     "Put a pad on the tap right away",
+     "Scan at the modem's outlet, and pad only if it's still too hot there",
+     "Replace the tap",
+     "Nothing ever needs a pad"
+    ],
+    "a": "A hot tap is common, and the splitters in the house take a lot of it away. What matters is what the modem sees, so scan at its outlet. If it's still over the fail lines there (+12 on SC-QAM, +15 on OFDM), add a pad at the ground block. The low Tx (about 35) goes with a hot, short drop."
+   },
+   "es": {
+    "t": "Escaneo completo en el tap",
+    "meta": "Rx +12.3 a +23.4 · tilt +7.8 · Tx 34.8–36.5",
+    "q": "El tap lee hasta +23 en la parte alta. ¿Qué es lo correcto?",
+    "o": [
+     "Ponerle un pad al tap de una vez",
+     "Escanear en la salida del módem y poner pad solo si allí sigue muy caliente",
+     "Cambiar el tap",
+     "Nunca hace falta un pad"
+    ],
+    "a": "Un tap caliente es común, y los splitters de la casa le quitan bastante. Lo que importa es lo que ve el módem, así que escanea en su salida. Si allí sigue por encima de las líneas de falla (+12 en SC-QAM, +15 en OFDM), pon un pad en el ground block. El Tx bajo (unos 35) va de la mano con un drop corto y caliente."
+   },
+   "status": "draft",
+   "added": "2026-12-17",
+   "curve": "d03a"
+  },
+  {
+   "id": "d04",
+   "kind": "cs",
+   "cat": "upstream",
+   "level": 2,
+   "ok": 1,
+   "en": {
+    "t": "Full scan at the tap",
+    "meta": "Tx 51.8–52.3 · Rx +10.1 to +17.8 · tilt +4.5",
+    "cmpT": "Same job, office: Tx 53.0",
+    "q": "Tx is already 52 with the meter right on the tap. What does that mean?",
+    "o": [
+     "The house wiring is bad",
+     "The return loss is outside the house: the tap or the plant",
+     "The modem is broken",
+     "It's fine, anything under 55 passes"
+    ],
+    "a": "On the tap there's no house wiring in the way, so a Tx this high means the return path is losing signal outside: the tap port or the plant. Check the tap fitting, try another port, and escalate if it stays high. Inside it only got worse (53.0 in the office), which is past the close-out limit."
+   },
+   "es": {
+    "t": "Escaneo completo en el tap",
+    "meta": "Tx 51.8–52.3 · Rx +10.1 a +17.8 · tilt +4.5",
+    "cmpT": "Mismo trabajo, oficina: Tx 53.0",
+    "q": "El Tx ya está en 52 con el medidor directo en el tap. ¿Qué quiere decir?",
+    "o": [
+     "El cableado de la casa está malo",
+     "La pérdida del regreso está afuera de la casa: el tap o la planta",
+     "El módem está dañado",
+     "Está bien, todo lo que esté por debajo de 55 pasa"
+    ],
+    "a": "En el tap no hay cableado de la casa de por medio, así que un Tx tan alto quiere decir que el regreso está perdiendo señal afuera: el puerto del tap o la planta. Revisa el conector del tap, prueba otro puerto y escálalo si sigue alto. Adentro solo empeoró (53.0 en la oficina), que ya pasa el límite para cerrar."
+   },
+   "status": "draft",
+   "added": "2026-12-17",
+   "curve": "d04a",
+   "cmp": "d04b"
+  },
+  {
+   "id": "d05",
+   "kind": "cs",
+   "cat": "upstream",
+   "level": 3,
+   "ok": 1,
+   "en": {
+    "t": "Full scan at the tap",
+    "meta": "Rx +8.4 to +17.7 · tilt +0.1 · Tx 39.3–40.8",
+    "cmpT": "Same job, ground block: SNR 28.5",
+    "q": "The downstream is clean. Look at the upstream. What's wrong?",
+    "o": [
+     "Tx is too high",
+     "Low SNR on the lowest upstream channel (16.4 MHz): noise on the node",
+     "A suck-out",
+     "Nothing"
+    ],
+    "a": "Only the 16.4 MHz channel is low (24.5 dB); the others read 37 to 44. Noise is worst at the bottom of the return band, and upstream SNR is measured at the headend for the whole node, so this house may not be the source. It was still low at the ground block (28.5). Make sure this drop isn't adding to it (fittings, open ports), then report it."
+   },
+   "es": {
+    "t": "Escaneo completo en el tap",
+    "meta": "Rx +8.4 a +17.7 · tilt +0.1 · Tx 39.3–40.8",
+    "cmpT": "Mismo trabajo, ground block: SNR 28.5",
+    "q": "El downstream está limpio. Mira el upstream. ¿Qué está mal?",
+    "o": [
+     "El Tx está muy alto",
+     "SNR baja en el canal de upstream más bajo (16.4 MHz): ruido en el nodo",
+     "Un suck-out",
+     "Nada"
+    ],
+    "a": "Solo el canal de 16.4 MHz está bajo (24.5 dB); los demás leen de 37 a 44. El ruido es peor en la parte baja del regreso, y la SNR de upstream se mide en el headend para todo el nodo, así que esta casa puede no ser la fuente. En el ground block seguía baja (28.5). Asegúrate de que este drop no esté sumando (conectores, puertos abiertos) y luego repórtalo."
+   },
+   "status": "draft",
+   "added": "2026-12-17",
+   "curve": "d05a",
+   "cmp": "d05b"
+  },
+  {
+   "id": "d06",
+   "kind": "cs",
+   "cat": "house",
+   "level": 2,
+   "ok": 0,
+   "en": {
+    "t": "Inside, main bedroom",
+    "meta": "Rx −11.7 to −9.8 · Tx 45.0–46.3 · MER 37.4",
+    "cmpT": "Same job, ground block: +3.8 to +6.0, Tx 33",
+    "q": "The bedroom reads about 16 dB below the ground block, and it's flat. Most likely cause?",
+    "o": [
+     "Too much splitting, or a bad splitter",
+     "A long run of damaged cable",
+     "Ingress",
+     "The tap"
+    ],
+    "a": "Loss that's the same at every frequency comes from splitters and other passives, not cable. Cable loses more at the high end, so it tilts the scan. 16 dB is about two splitters stacked, or one bad one. Tx went up about 12 dB too: the same loss on the way back. Cut the extra splits or replace the splitter, then scan again."
+   },
+   "es": {
+    "t": "Adentro, cuarto principal",
+    "meta": "Rx −11.7 a −9.8 · Tx 45.0–46.3 · MER 37.4",
+    "cmpT": "Mismo trabajo, ground block: +3.8 a +6.0, Tx 33",
+    "q": "El cuarto lee unos 16 dB por debajo del ground block, y parejo. ¿Cuál es la causa más probable?",
+    "o": [
+     "Demasiados splitters, o un splitter malo",
+     "Un tramo largo de cable dañado",
+     "Ingress",
+     "El tap"
+    ],
+    "a": "Una pérdida igual en todas las frecuencias viene de splitters y otros pasivos, no del cable. El cable pierde más en la parte alta, así que inclina el escaneo. 16 dB es como dos splitters seguidos, o uno malo. El Tx también subió unos 12 dB: la misma pérdida de regreso. Quita los splitters de más o cambia el splitter y vuelve a escanear."
+   },
+   "status": "draft",
+   "added": "2026-12-17",
+   "curve": "d06a",
+   "cmp": "d06b"
+  },
+  {
+   "id": "d07",
+   "kind": "cs",
+   "cat": "plant",
+   "level": 3,
+   "ok": 1,
+   "en": {
+    "t": "Full scan at the tap",
+    "meta": "ICFR 7.9 · Main tap ratio −11.0 · Tx 45.0–51.0",
+    "cmpT": "Same job, ground block: ICFR 8.1",
+    "q": "The scan looks flat. What problem is the meter flagging?",
+    "o": [
+     "Nothing, it passes",
+     "Echoes: high ICFR and a weak main tap ratio",
+     "A suck-out",
+     "Ingress"
+    ],
+    "a": "A flat scan doesn't mean a clean line. ICFR is the ripple across the OFDM block, and the main tap ratio shows how hard the modem's upstream correction is working against echoes. 7.9 and −11 are both poor, and they're already there at the tap, so the echo is in the plant: a loose or damaged tap or connector, or a cracked line. Tx is uneven too (45 on two channels, 51 on the others). Report it with the scan."
+   },
+   "es": {
+    "t": "Escaneo completo en el tap",
+    "meta": "ICFR 7.9 · Main tap ratio −11.0 · Tx 45.0–51.0",
+    "cmpT": "Mismo trabajo, ground block: ICFR 8.1",
+    "q": "El escaneo se ve parejo. ¿Qué problema está marcando el medidor?",
+    "o": [
+     "Nada, pasa",
+     "Ecos: ICFR alto y un main tap ratio débil",
+     "Un suck-out",
+     "Ingress"
+    ],
+    "a": "Un escaneo parejo no quiere decir una línea limpia. El ICFR es la ondulación a lo largo del bloque OFDM, y el main tap ratio muestra cuánto está trabajando la corrección de upstream del módem contra los ecos. 7.9 y −11 están mal los dos, y ya están en el tap, así que el eco está en la planta: un tap o conector flojo o dañado, o una línea rajada. El Tx también está disparejo (45 en dos canales, 51 en los otros). Repórtalo con el escaneo."
+   },
+   "status": "draft",
+   "added": "2026-12-17",
+   "curve": "d07a",
+   "cmp": "d07b"
+  }
+ ]
+}
