@@ -444,6 +444,10 @@ html[data-mode="dark"] #backsc .scn .fade{background:radial-gradient(ellipse 60%
   addEventListener('resize',function(){ requestAnimationFrame(upd); });
   apply();
 },300); });</script>
+<style>/* module tints for modules added later */
+#m-uniform{--hue:#60a5fa} #m-ladder{--hue:#fbbf24}
+html[data-mode="light"] #m-uniform{--hue:#2563eb} html[data-mode="light"] #m-ladder{--hue:#b45309}
+</style>
 </head>
 <body>
 

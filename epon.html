@@ -365,6 +365,10 @@ html[data-mode="dark"] #backsc .scn .fade{background:radial-gradient(ellipse 60%
     for(var r=0;r<7;r++){ var l=''; for(var c=0;c<16;c++){ var x=v[(r*7+c*3)%v.length]; if((r+c)%7===2) x='<b>'+x+'</b>'; else if((r*3+c)%11===4) x='<s>'+x+'</s>'; l+=x+'  '; } L.push(l); }
     b.classList.add('scx'); b.insertAdjacentHTML('afterbegin','<span class="scn" aria-hidden="true"><i class="num">'+L.join('\n')+'</i><i class="fade"></i></span>'); }
 });</script>
+<style>/* module tints for modules added later */
+#m-uniform{--hue:#60a5fa} #m-ladder{--hue:#fbbf24} #m-ftth{--hue:#22d3ee} #m-waves{--hue:#a78bfa} #m-light{--hue:#f472b6} #m-handle{--hue:#fb923c} #m-install{--hue:#4ade80} #m-ftools{--hue:#ea580c} #m-ftrouble{--hue:#f87171} #m-walk{--hue:#38bdf8} #m-fquestions{--hue:#37e29a}
+html[data-mode="light"] #m-uniform{--hue:#2563eb} html[data-mode="light"] #m-ladder{--hue:#b45309} html[data-mode="light"] #m-ftth{--hue:#0891b2} html[data-mode="light"] #m-waves{--hue:#7c3aed} html[data-mode="light"] #m-light{--hue:#be185d} html[data-mode="light"] #m-handle{--hue:#c2410c} html[data-mode="light"] #m-install{--hue:#15803d} html[data-mode="light"] #m-ftools{--hue:#c2410c} html[data-mode="light"] #m-ftrouble{--hue:#dc2626} html[data-mode="light"] #m-walk{--hue:#0284c7} html[data-mode="light"] #m-fquestions{--hue:#10a86a}
+</style>
 </head>
 <body>
 
