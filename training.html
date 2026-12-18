@@ -611,7 +611,7 @@ html[data-mode="dark"] #backsc .scn .fade{background:radial-gradient(ellipse 60%
           :{on:'Sound on',off:'Sound',ton:'Turn on the scan sound',toff:'Turn off the scan sound',hint:'Hover to tune · click a channel to read it',
             ch:'Channel',tx:'TX',rx:'RX',mer:'MER',cm:'CM SNR',port:'Port SNR',icfr:'ICFR (flux)',wid:'Width',cen:'Center',merm:'Mean MER',avg:'avg per 6 MHz',mod:'Modulation',
             pre:'Pre-errors',post:'Post-errors',qam:'QAM analysis',close:'Close',pass:'Pass',fail:'Fail',
-            nTx:'TX 53 or higher fails: the modem is shouting to be heard, so something between it and the tap is eating the upstream.',nRx:'RX past -12 fails the PHT (exactly 12.0 still passes). This channel sits at the bottom of a suckout: look for a bad fitting or splitter.',nIcfr:'Flux over 3 dB: the signal isn\'t flat across the channel. Something in the home is distorting it (loose fitting, bad splitter, damaged cable).',
+            nTx:'TX 53 or higher fails: the modem is shouting to be heard, so something between it and the tap is eating the upstream.',nRx:'RX and MER both fail here. With the level this low there\'s less room above the noise, so MER drops and the dots smear into their neighbors: the modem misreads symbols. Pre-errors climb fast, and post-errors (the ones error correction can\'t fix) show up as pixelation on TV and slow speeds, retries or a modem that drops channels. This channel sits at the bottom of a suckout: look for a bad fitting or splitter.',nIcfr:'Flux over 3 dB: the signal isn\'t flat across the channel. Something in the home is distorting it (loose fitting, bad splitter, damaged cable).',
             nSnr:function(d){ return 'CM SNR is '+d+' dB under the Port SNR: the noise is getting in near this house, not out in the plant.'; },
             nLte:'LTE (cell) ingress on this channel: MER drops and post-errors show up. The customer sees it as pixelation. Check fittings and open ports.',
             nNotch:'This channel sits in a suckout: the level drops in a notch and MER sags with it. Look for a bad fitting or splitter.',
@@ -623,7 +623,7 @@ html[data-mode="dark"] #backsc .scn .fade{background:radial-gradient(ellipse 60%
         function hash(i){ var x=Math.sin(i*12.9898+4.1)*43758.5453; return x-Math.floor(x); }
         var DS=[].slice.call(svg.querySelectorAll('rect[fill="#37e29a"],rect[data-bad="ds"]')).map(function(r,i){ var h=+r.getAttribute('height'), lo=108+6*i, c=lo+3;
           var d={el:r,lo:lo,c:c,rx:(h-80)/5,mer:38.4+hash(i)*2.3,pre:0.15,post:0,why:''}, dn=Math.abs(c-465);
-          if(dn<22){ d.mer-=(1-dn/22)*5.2; d.pre=0.4+(1-dn/22)*5; if(dn<10) d.why='notch'; }
+          if(dn<22){ var k=1-dn/22; d.mer-=k*k*10.5; d.pre=0.4+k*k*40; if(dn<10){ d.why='notch'; if(Math.abs(d.rx)>12||d.mer<33) d.post=0.4+(1-dn/10)*2.2; } }
           if(c===627){ d.mer=29.4; d.pre=38; d.post=1.6; d.why='lte'; d.lte=1; } else if(c===621){ d.mer=33.6; d.pre=7; d.why='lte'; }
           return d; });
         var URECT=[].slice.call(svg.querySelectorAll('rect[fill="#ff8f5a"],rect[data-bad="us"]'));
@@ -731,6 +731,7 @@ html[data-mode="dark"] #backsc .scn .fade{background:radial-gradient(ellipse 60%
           qx.fillStyle='rgba(15,21,32,.2)'; qx.fillRect(0,0,240,240); qx.fillStyle=qd.mer<33?'#ff9a8a':'#5ff0c0';
           for(var n=0;n<60;n++){ var a=(Math.floor(Math.random()*4)*2-3), b=(Math.floor(Math.random()*4)*2-3), x=a+gauss()*s, y=b+gauss()*s;
             if(qd.lte){ var ph=Math.sin(t/180+n)*0.06; var xr=x*Math.cos(ph)-y*Math.sin(ph); y=x*Math.sin(ph)+y*Math.cos(ph); x=xr; }
+            if(qd.mer<33&&Math.random()<(33-qd.mer)*0.012){ x+=(Math.random()<.5?-1:1)*(1.1+Math.random()*.6); qx.fillStyle='#ff3b3b'; qx.fillRect(120+x*27-2.5,120-y*27-2.5,5,5); qx.fillStyle='#ff9a8a'; continue; }
             qx.fillRect(120+x*27-2,120-y*27-2,4,4); }
           qerr.pre+=qd.pre*dt*(0.5+Math.random()); qerr.post+=qd.post*dt*(0.5+Math.random()*1);
           if(t-qlast>250){ qlast=t; var p=qp.querySelector('.q-pre'), q=qp.querySelector('.q-post'); if(p) p.textContent=Math.floor(qerr.pre).toLocaleString(); if(q) q.textContent=Math.floor(qerr.post).toLocaleString(); } }

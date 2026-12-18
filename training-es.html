@@ -601,7 +601,7 @@ html[data-mode="dark"] #backsc .scn .fade{background:radial-gradient(ellipse 60%
         var T=ES?{on:'Sonido activado',off:'Sonido',ton:'Activar el sonido del escaneo',toff:'Apagar el sonido del escaneo',hint:'Pasa el mouse para sintonizar · haz clic en un canal para leerlo',
             ch:'Canal',tx:'TX',rx:'RX',mer:'MER',cm:'CM SNR',port:'Port SNR',icfr:'ICFR (flux)',wid:'Ancho',cen:'Centro',merm:'MER promedio',avg:'prom. por 6 MHz',mod:'Modulación',
             pre:'Errores pre',post:'Errores post',qam:'Análisis QAM',close:'Cerrar',pass:'Pasa',fail:'Falla',
-            nTx:'TX de 53 o más falla: el módem está gritando para que lo oigan, así que algo entre él y el tap se está comiendo la subida.',nRx:'RX por debajo de -12 falla el PHT (12.0 exacto todavía pasa). Este canal está en el fondo de un suckout: busca un conector o splitter malo.',nIcfr:'Flux de más de 3 dB: la señal no es pareja a lo ancho del canal. Algo en la casa la está distorsionando (conector flojo, splitter malo, cable dañado).',
+            nTx:'TX de 53 o más falla: el módem está gritando para que lo oigan, así que algo entre él y el tap se está comiendo la subida.',nRx:'Aquí fallan el RX y el MER. Con el nivel tan bajo hay menos margen sobre el ruido, así que el MER baja y los puntos se corren hacia sus vecinos: el módem lee mal los símbolos. Los errores pre suben rápido, y los errores post (los que la corrección de errores no puede arreglar) se ven como pixelación en la TV y velocidad lenta, reintentos o un módem que pierde canales. Este canal está en el fondo de un suckout: busca un conector o splitter malo.',nIcfr:'Flux de más de 3 dB: la señal no es pareja a lo ancho del canal. Algo en la casa la está distorsionando (conector flojo, splitter malo, cable dañado).',
             nSnr:function(d){ return 'El CM SNR está '+d+' dB por debajo del Port SNR: el ruido entra cerca de esta casa, no en la planta.'; },
             nLte:'Ingress de LTE (celular) en este canal: el MER cae y aparecen errores post. El cliente lo ve como pixelación. Revisa conectores y puertos abiertos.',
             nNotch:'Este canal está dentro de un suckout: el nivel cae en forma de muesca y el MER baja. Busca un conector o splitter malo.',
@@ -621,7 +621,7 @@ html[data-mode="dark"] #backsc .scn .fade{background:radial-gradient(ellipse 60%
         function hash(i){ var x=Math.sin(i*12.9898+4.1)*43758.5453; return x-Math.floor(x); }
         var DS=[].slice.call(svg.querySelectorAll('rect[fill="#37e29a"],rect[data-bad="ds"]')).map(function(r,i){ var h=+r.getAttribute('height'), lo=108+6*i, c=lo+3;
           var d={el:r,lo:lo,c:c,rx:(h-80)/5,mer:38.4+hash(i)*2.3,pre:0.15,post:0,why:''}, dn=Math.abs(c-465);
-          if(dn<22){ d.mer-=(1-dn/22)*5.2; d.pre=0.4+(1-dn/22)*5; if(dn<10) d.why='notch'; }
+          if(dn<22){ var k=1-dn/22; d.mer-=k*k*10.5; d.pre=0.4+k*k*40; if(dn<10){ d.why='notch'; if(Math.abs(d.rx)>12||d.mer<33) d.post=0.4+(1-dn/10)*2.2; } }
           if(c===627){ d.mer=29.4; d.pre=38; d.post=1.6; d.why='lte'; d.lte=1; } else if(c===621){ d.mer=33.6; d.pre=7; d.why='lte'; }
           return d; });
         var URECT=[].slice.call(svg.querySelectorAll('rect[fill="#ff8f5a"],rect[data-bad="us"]'));
@@ -729,6 +729,7 @@ html[data-mode="dark"] #backsc .scn .fade{background:radial-gradient(ellipse 60%
           qx.fillStyle='rgba(15,21,32,.2)'; qx.fillRect(0,0,240,240); qx.fillStyle=qd.mer<33?'#ff9a8a':'#5ff0c0';
           for(var n=0;n<60;n++){ var a=(Math.floor(Math.random()*4)*2-3), b=(Math.floor(Math.random()*4)*2-3), x=a+gauss()*s, y=b+gauss()*s;
             if(qd.lte){ var ph=Math.sin(t/180+n)*0.06; var xr=x*Math.cos(ph)-y*Math.sin(ph); y=x*Math.sin(ph)+y*Math.cos(ph); x=xr; }
+            if(qd.mer<33&&Math.random()<(33-qd.mer)*0.012){ x+=(Math.random()<.5?-1:1)*(1.1+Math.random()*.6); qx.fillStyle='#ff3b3b'; qx.fillRect(120+x*27-2.5,120-y*27-2.5,5,5); qx.fillStyle='#ff9a8a'; continue; }
             qx.fillRect(120+x*27-2,120-y*27-2,4,4); }
           qerr.pre+=qd.pre*dt*(0.5+Math.random()); qerr.post+=qd.post*dt*(0.5+Math.random()*1);
           if(t-qlast>250){ qlast=t; var p=qp.querySelector('.q-pre'), q=qp.querySelector('.q-post'); if(p) p.textContent=Math.floor(qerr.pre).toLocaleString(); if(q) q.textContent=Math.floor(qerr.post).toLocaleString(); } }
