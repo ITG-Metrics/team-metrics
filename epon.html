@@ -3462,7 +3462,7 @@ html[data-mode="dark"] #backsc .scn .fade{background:radial-gradient(ellipse 60%
       <tr><td>35.6</td><td>46.8</td><td>−0.3</td><td>40.0</td><td>40.3</td><td>0</td><td>0</td><td>0.869</td><td>4</td><td>Pass</td></tr></table></div>
     <div class="collist">
       <div><b>Tx Pwr</b> — how loud the modem transmits on that one channel (window 25–54).</div>
-      <div><b>Act TX</b> — the modem's <i>total</i> output, all channels added together. Here only one channel is sending, so it equals that channel: 46.8. See the next card.</div>
+      <div><b>Act TX</b> — what the modem is actually sending, next to what it was told to send (Tx Pwr). Here they match: 46.8. See the next card.</div>
       <div><b>Rx Pwr</b> — what the CMTS hears. It's set to land near <b>0</b>.</div>
       <div><b>Cm SNR</b> — how clean this modem's signal is at the CMTS.</div>
       <div><b>Port SNR</b> — how clean the whole upstream port is (every home on the node).</div>
@@ -3473,38 +3473,44 @@ html[data-mode="dark"] #backsc .scn .fade{background:radial-gradient(ellipse 60%
     <div class="take">The one working channel looks healthy (TX 46.8, Rx −0.3, SNR 40, no T3/T4), and the port SNR is fine on all four, so the node isn't noisy — <span class="k">this modem's connection is</span>. Re-make the fittings from the tap in, check for low-band ingress (loose fittings, open ports), and compare TX at the tap with a meter. If neighbors on the same tap show the same partial upstream, it's the plant.</div>
   </div>
 
-  <div class="card" style="grid-column:1/-1">
-    <h3>Tx Pwr vs Act TX: one channel vs the whole modem</h3>
-    <p><b>Tx Pwr</b> is per channel. <b>Act TX</b> is what the modem is really putting out: <span class="k">every upstream channel added together</span>. The modem has one transmitter, and all its channels share it. Two equal channels together are <span class="k">3 dB more</span> than one; four are 6 dB more; six are about 7.8 dB more.</p>
-    <div class="ctl"><label for="ax-tx">Tx Pwr per channel</label><input type="range" id="ax-tx" min="25" max="54" step="0.5" value="46"><output id="ax-txv">46.0 dBmV</output></div>
-    <div class="seg" id="ax-n"><button type="button" data-n="1">1 channel</button><button type="button" data-n="4" class="on">4 channels</button><button type="button" data-n="6">6 channels</button></div>
+  <div class="card" style="grid-column:1/-1" id="actx-card">
+    <h3>Tx Pwr vs Act TX: what it was told vs what it really sends</h3>
+    <p><b>Tx Pwr</b> is the level the CMTS told the modem to transmit on that channel. <b>Act TX</b> (Actual TX) is what the modem is <span class="k">really putting out</span>. It is not a total of the channels. On a healthy line they match, channel by channel.</p>
+    <div class="seg" id="ax-pre"><button type="button" data-i="0" class="on">Healthy</button><button type="button" data-i="1">High, but passing</button><button type="button" data-i="2">Fails high</button><button type="button" data-i="3">Shouting</button><button type="button" data-i="4">Too low</button></div>
+    <div class="ctl"><label for="ax-tx">Tx Pwr (told to send)</label><input type="range" id="ax-tx" min="20" max="60" step="0.5" value="44.8"><output id="ax-txv">44.8 dBmV</output></div>
+    <div class="ctl"><label for="ax-act">Act TX (really sending)</label><input type="range" id="ax-act" min="20" max="62" step="0.5" value="44.8"><output id="ax-actv">44.8 dBmV</output></div>
     <div class="ax-bars" id="ax-bars"></div>
-    <div class="ax-out"><div><small>Each channel</small><b id="ax-each">46.0</b></div><div class="ax-plus">+</div><div><small>For the number of channels</small><b id="ax-add">+6.0</b></div><div class="ax-plus">=</div><div class="ax-tot"><small>Act TX</small><b id="ax-tot">52.0</b></div></div>
+    <div class="ax-verd" id="ax-verd"></div>
     <div class="collist plain" style="margin-top:12px">
-      <div><b>Don't compare Act TX to the 25–54 window.</b> That window is for Tx Pwr, one channel at a time. Act TX is always higher when more than one channel is sending.</div>
-      <div><b>More channels, less room per channel.</b> The modem can only put out so much in total. On a node with 6 upstream channels, each one runs out of room sooner than on a node with 4.</div>
-      <div><b>Act TX equal to Tx Pwr?</b> Only one channel is sending. Check Reg St on the others: that's a partial upstream, like case 5.</div>
+      <div><b>Both are graded on the same window: 25–54.</b> The PHT fails "Actual US TX &gt; 54" one channel at a time, and Tx under 25.</div><div><b>Act TX above Tx Pwr</b> means the modem is pushing harder than it was told, trying to reach the CMTS. Something between the modem and the tap is eating its signal.</div><div><b>Tx 55 and Act even higher</b> is a <span class="k">severe impairment on the premise side</span>. Hunt the loss from the modem to the tap: splitters, bad fittings, damaged or wet cable, long runs. Then check TX at the tap with your meter.</div>
     </div>
-    <p style="font-size:12px;margin:8px 0 0">Example from a real modem page: 6 channels at 45–46.5 dBmV each add up to about 53.7 dBmV Act TX.</p>
+    <p style="font-size:12px;margin:8px 0 0">Example from a real passing PHT (Dec 18, 2026): 4 upstream channels, Tx Pwr 44.8 and Act TX 44.8 on each.</p>
     <style>
-      .ax-bars{display:flex;gap:6px;align-items:flex-end;height:110px;margin:12px 0 4px;padding:8px;border-radius:10px;background:var(--panel2);border:1px solid var(--line)}
-      .ax-bars i{flex:1;background:var(--hue,var(--acc));border-radius:5px 5px 0 0;position:relative;transition:height .25s}
-      .ax-bars i span{position:absolute;top:-17px;left:0;right:0;text-align:center;font-size:11px;font-style:normal;color:var(--mut)}
-      .ax-bars i.tot{background:linear-gradient(#d49400,#b37a00);flex:1.4}
-      .ax-bars i.tot span{color:#b37a00;font-weight:700}
-      .ax-out{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
-      .ax-out>div{padding:8px 12px;border-radius:10px;background:var(--panel2);border:1px solid var(--line)} .ax-out small{display:block;font-size:11.5px;color:var(--mut)} .ax-out b{font-size:22px;font-variant-numeric:tabular-nums}
-      .ax-out .ax-plus{background:none;border:0;padding:0;font-size:20px;color:var(--mut)}
-      .ax-out .ax-tot{border:2px solid #d49400;background:color-mix(in srgb,#d49400 10%,var(--panel2))} .ax-out .ax-tot b{color:#b37a00}
+      #actx-card .ax-bars{position:relative;display:flex;gap:18px;align-items:flex-end;height:150px;margin:14px 0 4px;padding:8px 18px 0;border-radius:10px;background:var(--panel2);border:1px solid var(--line)}
+      #actx-card .ax-win{position:absolute;left:0;right:0;background:color-mix(in srgb,#2fa36b 12%,transparent);border-top:2px dashed #d33;border-bottom:2px dashed #d33;pointer-events:none}
+      #actx-card .ax-win span{position:absolute;right:6px;font-size:11px;color:#d33;font-weight:700}
+      #actx-card .ax-bars i{flex:1;max-width:120px;border-radius:6px 6px 0 0;position:relative;transition:height .25s,background .25s;z-index:1}
+      #actx-card .ax-bars i span{position:absolute;top:-18px;left:0;right:0;text-align:center;font-size:12px;font-style:normal;font-weight:700;color:var(--ink)}
+      #actx-card .ax-bars i em{position:absolute;bottom:4px;left:0;right:0;text-align:center;font-size:11px;font-style:normal;color:#fff}
+      #actx-card .ax-verd{margin-top:10px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);border-left:5px solid var(--vc,#2fa36b);background:color-mix(in srgb,var(--vc,#2fa36b) 10%,var(--panel2));font-size:14px}
       .ptab .actx,.ptab tr.bad td.actx{color:#b37a00 !important;font-weight:700;background:color-mix(in srgb,#d49400 9%,transparent);vertical-align:middle;text-align:center}
     </style>
-    <script>(function(){var tx=document.getElementById('ax-tx'),n=4,seg=document.getElementById('ax-n');if(!tx)return;
-      var ES=document.documentElement.lang==='es', ch=ES?'Act TX':'Act TX';
-      function f(v){return v.toFixed(1);}
-      function draw(){var p=+tx.value,add=10*Math.log10(n),tot=p+add;
-        document.getElementById('ax-txv').textContent=f(p)+' dBmV';document.getElementById('ax-each').textContent=f(p);document.getElementById('ax-add').textContent='+'+f(add);document.getElementById('ax-tot').textContent=f(tot);
-        var h='';for(var k=0;k<n;k++)h+='<i style="height:'+(p-30)/26*100+'%"><span>'+f(p)+'</span></i>';h+='<i class="tot" style="height:'+Math.min(100,(tot-30)/26*100)+'%"><span>'+f(tot)+'</span></i>';document.getElementById('ax-bars').innerHTML=h;}
-      tx.addEventListener('input',draw);seg.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;n=+b.dataset.n;seg.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b);});draw();});draw();})();</script>
+    <script>(function(){var tx=document.getElementById('ax-tx'),ac=document.getElementById('ax-act'),seg=document.getElementById('ax-pre');if(!tx||!ac)return;
+      var V={"ok": "Healthy: Act TX matches Tx Pwr, in the middle of the window.", "hi": "Passes, but high. The modem has little room left: look for extra loss on the way to the tap.", "up": "Passes, but Act TX is above Tx Pwr: the modem is pushing harder than it was told. Something in the house is eating its signal.", "fh": "Fails: over 54. Too much loss between the modem and the CMTS. Hunt it from the modem to the tap.", "sv": "Fails, severe: Tx over 54 and Act TX even higher. The modem is shouting louder and louder to reach the CMTS. A serious impairment on the premise side.", "lo": "Fails: under 25. There's very little loss on the way back to the node, often an amp in the line. Check the setup and re-run."},P=[[44.8, 44.8], [50.5, 50.5], [55.0, 55.0], [55.0, 58.5], [23.0, 23.0]],LT="Tx Pwr",LA="Act TX",MIN=20,MAX=62;
+      function y(v){return Math.max(0,Math.min(100,(v-MIN)/(MAX-MIN)*100));}
+      function f(v){return (+v).toFixed(1);}
+      function col(v){return v>54||v<25?'#d33':(v>=48?'#d49400':'#2fa36b');}
+      function draw(){var a=+tx.value,b=+ac.value,k;
+        document.getElementById('ax-txv').textContent=f(a)+' dBmV';document.getElementById('ax-actv').textContent=f(b)+' dBmV';
+        if(a<25||b<25)k='lo';else if(a>54&&b>a+1)k='sv';else if(a>54||b>54)k='fh';else if(b>a+1)k='up';else if(a>=48||b>=48)k='hi';else k='ok';
+        var h='<div class="ax-win" style="bottom:'+y(25)*0.95*0.9467+'%;height:'+(y(54)-y(25))*0.95*0.9467+'%"><span style="top:-15px">54</span><span style="bottom:-15px">25</span></div>';
+        h+='<i style="height:'+y(a)*0.95+'%;background:'+col(a)+'"><span>'+f(a)+'</span><em>'+LT+'</em></i>';
+        h+='<i style="height:'+y(b)*0.95+'%;background:'+col(b)+'"><span>'+f(b)+'</span><em>'+LA+'</em></i>';
+        document.getElementById('ax-bars').innerHTML=h;
+        var v=document.getElementById('ax-verd');v.textContent=V[k];v.style.setProperty('--vc',k==='ok'?'#2fa36b':(k==='hi'||k==='up'?'#d49400':'#d33'));}
+      tx.addEventListener('input',function(){seg.querySelectorAll('button').forEach(function(x){x.classList.remove('on');});draw();});
+      ac.addEventListener('input',function(){seg.querySelectorAll('button').forEach(function(x){x.classList.remove('on');});draw();});
+      seg.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var p=P[+b.dataset.i];tx.value=p[0];ac.value=p[1];seg.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b);});draw();});draw();})();</script>
   </div>
 
   <div class="card">
