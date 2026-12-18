@@ -4480,82 +4480,33 @@ html[data-mode="dark"] #backsc .scn .fade{background:radial-gradient(ellipse 60%
 <!-- ===================== BEFORE YOU LEAVE ===================== -->
 <section class="mod" id="m-leave" data-title="Antes de irte">
   <style>
-    .bl-grp{margin-top:12px} .bl-grp h3{margin:0 0 6px}
-    .bl-item{display:flex;gap:12px;align-items:flex-start;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);margin-top:6px;cursor:pointer;font-size:14.5px}
-    .bl-item input{width:22px;height:22px;margin:0;flex:0 0 auto;accent-color:var(--acc)} .bl-item.on{border-color:color-mix(in srgb,var(--acc) 55%,var(--line));background:color-mix(in srgb,var(--acc) 10%,var(--panel2))}
-    .bl-item small{display:block;color:var(--mut);font-size:12.5px;margin-top:2px}
+    .bl-ph{display:grid;grid-template-columns:1fr auto 1fr auto auto;gap:10px;align-items:center;margin:4px 0 2px} @media(max-width:700px){.bl-ph{grid-template-columns:1fr;}.bl-ph .ar{display:none}}
+    .bl-ph>div{padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:color-mix(in srgb,var(--h) 13%,var(--panel2));border-top:4px solid var(--h)} .bl-ph b{display:block;font-size:16px} .bl-ph small{color:var(--mut);font-size:13px}
+    .bl-ph .ar{font-size:22px;color:var(--mut)} .bl-ph .end{--h:#10a86a;text-align:center;font-weight:800;font-size:15px}
+    .bl-grp{margin-top:14px;padding:10px 12px 12px;border-radius:14px;background:color-mix(in srgb,var(--h) 7%,transparent);border:1px solid color-mix(in srgb,var(--h) 30%,var(--line))} .bl-grp h3{margin:0 0 4px;display:flex;align-items:center;gap:8px;color:var(--ink)} .bl-grp h3 .bl-tag{font-size:11px;font-weight:800;letter-spacing:.06em;padding:2px 8px;border-radius:999px;background:var(--h);color:#fff}
+    .bl-item{display:flex;gap:12px;align-items:flex-start;padding:10px 12px;border-radius:10px;border:1px solid var(--line);border-left:4px solid var(--h);background:var(--panel2);margin-top:6px;cursor:pointer;font-size:14.5px}
+    .bl-item input{width:22px;height:22px;margin:0;flex:0 0 auto;accent-color:var(--h)} .bl-item.on{background:color-mix(in srgb,var(--h) 14%,var(--panel2));border-color:color-mix(in srgb,var(--h) 55%,var(--line))}
+    .bl-item small{display:block;color:var(--mut);font-size:12.5px;margin-top:2px} .bl-item em{display:block;margin-top:6px;padding:6px 9px;border-radius:8px;font-style:normal;font-size:13.5px;background:color-mix(in srgb,var(--h) 12%,var(--panel));border-left:3px solid var(--h);color:var(--ink)}
     .bl-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+    .bl-why{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px} @media(max-width:640px){.bl-why{grid-template-columns:1fr}} .bl-why>div{padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--h) 11%,var(--panel2));border:1px solid color-mix(in srgb,var(--h) 35%,var(--line));font-size:14px} .bl-why b{display:block}
   </style>
   <div class="mhead"><span class="tag">Cada trabajo</span><h2>✅ Antes de irte</h2>
-  <p>Dos minutos aquí te ahorran un repetido. Marca cada uno antes de cerrar el trabajo. <span class="k">Si no lo puedes marcar, no has terminado.</span></p></div>
-  <div class="card">
+  <p>Cinco minutos, dos partes: <span class="k">asegura el trabajo</span>, y luego <span class="k">explícale todo al cliente</span>. Si no lo puedes marcar, no has terminado.</p></div>
+  <div class="card" style="grid-column:1/-1">
+    <div class="bl-ph"><div style="--h:#2f6fd6"><b>🔧 1 · Asegura el trabajo</b><small>Señal, el drop, adentro. Unos 2 minutos.</small></div><span class="ar">→</span><div style="--h:#7c3aed"><b>🤝 2 · Explícale al cliente</b><small>Muéstralo, enséñalo, déjalo limpio. Unos 3 minutos.</small></div><span class="ar">→</span><div class="end">✅ Cierra<br>el trabajo</div></div>
+    <div class="bl-why"><div style="--h:#7c3aed"><b>📈 tNPS</b>Vio cada servicio funcionando y sabe lo que hiciste.</div><div style="--h:#10a86a"><b>🔁 FTR</b>La mayoría de los repeats son un reinicio o una contraseña que no sabían. Enséñalo ahora.</div></div>
+  </div>
+  <div class="card" style="grid-column:1/-1">
     <div class="bl-top"><div class="fq-bar" style="flex:1 1 200px"><i id="bl-prog"></i></div><span class="fq-meta" id="bl-count"></span><button id="bl-reset">↺ Trabajo nuevo</button></div>
     <div id="bl-list"></div>
     <div class="take" id="bl-done" style="display:none;margin-top:14px">Todo listo. Ciérralo con confianza. 👍</div>
   </div>
+  <div class="take">No solo lo arregles. <span class="k">Asegúralo, muéstralo, enséñalo y déjalo limpio.</span></div>
   <button class="scriptbtn" data-script="s-leave" style="margin-top:14px">🎙 Guion de la narración</button>
-  <div class="script" id="s-leave"><span class="lbl">Módulo 5.1 · ~0:40</span><p>Dos minutos antes de cerrar el trabajo. El PHT pasa, y lo guardaste. El TX tiene sentido para el valor del tap. Ninguna advertencia que no puedas explicar. Corriste el escaneo de ingress en el drop. Cada conector está bien hecho y apretado con llave, cada puerto sin usar está terminado, y el ground block tiene bonding con una etiqueta verde en las dos puntas. El cable está asegurado y tiene drip loop. El módem está en la pata con menos pérdida, y ya no hay splitters de más. Hiciste una prueba de velocidad por cable, probaste cada servicio con el cliente, y dejaste todo limpio. Márcalos todos, en cada trabajo.</p></div>
+  <div class="script" id="s-leave"><span class="lbl">Módulo 5.1 · ~1:00</span><p>Cinco minutos antes de cerrar el trabajo, en dos partes. Primero, asegura el trabajo. El PHT pasa y lo guardaste, y el escaneo de ingress está en el drop. Cada conector está apretado con llave y sellado, cada puerto sin usar está terminado, y el ground block está aterrizado con etiqueta verde en las dos puntas. El drop está asegurado con un drip loop y etiquetado con el número de la casa. El módem está en la pata con menos pérdida, y corriste una prueba de velocidad por cable. Después, explícale todo al cliente. Muéstrale cada servicio funcionando. Dale el nombre y la contraseña de su Wi-Fi, y ayúdale a entrar a la app de Xfinity. Enséñale a reiniciar el gateway y las cajas de TV, porque eso evita la mayoría de las llamadas. Dile lo que arreglaste en palabras simples, y qué pasa después. Pregunta si hay algo más, y deja el área limpia. Márcalos, en cada trabajo.</p></div>
 </section>
 
 <!-- ===================== FINAL QUIZ ===================== -->
-<section class="mod" id="m-walk" data-title="Explícale todo al cliente">
-  <style>
-    #m-walk .wk-why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px} @media(max-width:700px){#m-walk .wk-why{grid-template-columns:1fr}}
-    #m-walk .wk-why>div{padding:12px 14px;border-radius:12px;background:var(--panel2);border:1px solid var(--line);font-size:14px} #m-walk .wk-why b{display:block;font-size:16px;margin-bottom:3px}
-    #m-walk .wk-steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px} @media(max-width:760px){#m-walk .wk-steps{grid-template-columns:1fr}}
-    #m-walk .wk-s{display:flex;gap:12px;align-items:flex-start;text-align:left;padding:11px 13px;border-radius:12px;background:var(--panel2);border:1px solid var(--line);font:inherit;color:var(--ink);cursor:pointer}
-    #m-walk .wk-s b{display:block;font-size:15.5px;margin-bottom:2px} #m-walk .wk-s small{display:block;font-size:14px;color:var(--mut);line-height:1.45}
-    #m-walk .wk-n{flex:0 0 auto;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;background:#7c3aed}
-    #m-walk .wk-say{display:none;margin-top:8px;padding:8px 10px;border-radius:10px;font-style:normal;font-size:14px;background:color-mix(in srgb,#7c3aed 12%,var(--panel));border-left:4px solid #7c3aed;color:var(--ink)} #m-walk .wk-s.on .wk-say{display:block} #m-walk .wk-s.on{border-color:#7c3aed;box-shadow:inset 0 0 0 1px #7c3aed}
-    #m-walk .wk-chk{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px;margin-top:8px}
-    #m-walk .wk-chk label{display:flex;gap:9px;align-items:flex-start;padding:10px 12px;border-radius:10px;background:var(--panel2);border:1px solid var(--line);font-size:14px;cursor:pointer} #m-walk .wk-chk input{margin-top:2px;width:18px;height:18px;accent-color:#10a86a;flex:0 0 auto}
-    #m-walk .wk-chk label:has(input:checked){border-color:#10a86a;background:color-mix(in srgb,#10a86a 10%,var(--panel2))}
-    #m-walk .wk-bar{display:flex;align-items:center;gap:12px;margin-top:10px} #m-walk .wk-bar .pb{flex:1;height:8px;border-radius:4px;background:var(--line);overflow:hidden} #m-walk .wk-bar .pb i{display:block;height:100%;width:0;background:#10a86a;transition:width .25s}
-    #m-walk .wk-done{display:none;margin-top:10px;padding:10px 12px;border-radius:10px;background:color-mix(in srgb,#10a86a 14%,var(--panel2));border:1px solid #10a86a;font-weight:700} #m-walk .wk-done.on{display:block}
-  
-    #m-walk .wk-why>div{--h:#7c3aed;background:color-mix(in srgb,var(--h) 12%,var(--panel2));border-color:color-mix(in srgb,var(--h) 38%,var(--line));border-top:4px solid var(--h)} #m-walk .wk-why>div:nth-child(1){--h:#7c3aed} #m-walk .wk-why>div:nth-child(2){--h:#2f6fd6} #m-walk .wk-why>div:nth-child(3){--h:#10a86a}
-    #m-walk .wk-s{--h:#7c3aed;background:color-mix(in srgb,var(--h) 9%,var(--panel2));border-color:color-mix(in srgb,var(--h) 30%,var(--line));border-left:4px solid var(--h)} #m-walk .wk-s .wk-n{background:var(--h)} #m-walk .wk-s .wk-say{border-left-color:var(--h);background:color-mix(in srgb,var(--h) 13%,var(--panel))} #m-walk .wk-s.on{border-color:var(--h);box-shadow:inset 0 0 0 1px var(--h)}
-    #m-walk .wk-s:nth-child(1){--h:#e0446a}
-    #m-walk .wk-s:nth-child(2){--h:#f08a24}
-    #m-walk .wk-s:nth-child(3){--h:#d49400}
-    #m-walk .wk-s:nth-child(4){--h:#10a86a}
-    #m-walk .wk-s:nth-child(5){--h:#138ea0}
-    #m-walk .wk-s:nth-child(6){--h:#3f6be0}
-    #m-walk .wk-s:nth-child(7){--h:#7c3aed}
-    #m-walk .wk-s:nth-child(8){--h:#6b7a90}
-    #m-walk .card:nth-of-type(3){border-top:4px solid #7c3aed} #m-walk .card:nth-of-type(4){border-top:4px solid #10a86a}
-    #m-walk .wk-chk label{background:color-mix(in srgb,#10a86a 6%,var(--panel2))}
-  </style>
-  <div class="mhead"><span class="tag">Para cerrar</span><h2>🤝 Explícale todo al cliente</h2>
-  <p>Los últimos cinco minutos del trabajo. Muéstrale al cliente que todo funciona, cómo arreglar lo pequeño y qué pasa después. Un cliente que sabe reiniciar el gateway <span class="k">no vuelve a llamar</span>, y uno que vio todo funcionando <span class="k">te da mejor calificación</span>.</p></div>
-
-  <div class="card" style="grid-column:1/-1">
-    <div class="wk-why"><div><b>📈 tNPS</b>Vio cada servicio funcionando y sabe lo que hiciste. Así se ve un 9 o un 10.</div><div><b>🔁 FTR</b>La mayoría de los "repeats" son un reinicio o una contraseña que el cliente no sabía. Enséñaselo ahora y la llamada nunca llega.</div><div><b>🔍 Encuéntralo ahora</b>Si algo sigue mal, te enteras mientras todavía estás ahí, no en un repeat la semana que viene.</div></div>
-  </div>
-
-  <div class="card" style="grid-column:1/-1">
-    <h3>La explicación, paso a paso</h3>
-    <p style="font-size:13.5px;margin:0">Toca un paso para ver qué decir.</p>
-    <div class="wk-steps" id="wk-steps"><button type="button" class="wk-s" data-i="1"><span class="wk-n">1</span><span><b>Muestra cada servicio funcionando</b><small>Cada TV y caja sintoniza TV en vivo y On Demand. El gateway está en línea. Haz una prueba de velocidad en su teléfono o computadora, en el cuarto que más usan.</small><em class="wk-say">“Vamos a revisar cada TV juntos para que sepa que todo funciona antes de irme.”</em></span></button><button type="button" class="wk-s" data-i="2"><span class="wk-n">2</span><span><b>Wi-Fi: nombre y contraseña</b><small>Muéstrale el nombre y la contraseña de su Wi-Fi (en la etiqueta del gateway o en la app). Ayúdale a conectar sus equipos principales si te lo pide. Señala los puntos débiles y la solución (Pods o un Pro extender) si la necesita.</small><em class="wk-say">“Aquí está el nombre y la contraseña de su Wi-Fi. ¿Quiere que le conecte el teléfono y el TV ahora?”</em></span></button><button type="button" class="wk-s" data-i="3"><span class="wk-n">3</span><span><b>La app de Xfinity</b><small>Ayúdale a iniciar sesión. Muéstrale cómo ver sus equipos, hacer una prueba de velocidad y reiniciar el gateway desde la app.</small><em class="wk-say">“Si el internet falla, abra la app y toque Reiniciar. Eso arregla casi todo en dos minutos.”</em></span></button><button type="button" class="wk-s" data-i="4"><span class="wk-n">4</span><span><b>Cómo reiniciar las cosas</b><small>El gateway: reinícialo en la app, o desconéctalo 30 segundos. Una caja de TV: desconéctala, espera y vuelve a conectarla. Muéstrale dónde está cada uno.</small><em class="wk-say">“Si un TV se congela, desconecte esta caja 30 segundos. Casi siempre es todo lo que necesita.”</em></span></button><button type="button" class="wk-s" data-i="5"><span class="wk-n">5</span><span><b>Lo que hiciste, en palabras simples</b><small>Explica el problema y la solución sin palabras técnicas. Muestra la pieza vieja si le ayuda a entender.</small><em class="wk-say">“La señal estaba débil porque este splitter viejo estaba corroído. Lo cambié, y ahora todo llega limpio.”</em></span></button><button type="button" class="wk-s" data-i="6"><span class="wk-n">6</span><span><b>Qué pasa después</b><small>Lo que quede pendiente: la cuadrilla que entierra un drop temporal, un ticket de mantenimiento para la planta, una devolución de equipo. Y cómo pedir ayuda: la app de Xfinity o el 1-800-XFINITY.</small><em class="wk-say">“Una cuadrilla va a enterrar la línea temporal en las próximas semanas. No tiene que estar en casa.”</em></span></button><button type="button" class="wk-s" data-i="7"><span class="wk-n">7</span><span><b>Pregunta antes de irte</b><small>Pregunta si hay algo más que no funcione como quiere. Arréglalo ahora si te toca a ti.</small><em class="wk-say">“¿Hay algo más que quiera que revise mientras estoy aquí?”</em></span></button><button type="button" class="wk-s" data-i="8"><span class="wk-n">8</span><span><b>Déjalo como lo encontraste</b><small>Cables ordenados y sujetos, cajas y empaques fuera, muebles en su lugar, nada de basura adentro ni afuera.</small></span></button></div>
-  </div>
-
-  <div class="card" style="grid-column:1/-1">
-    <h3>Antes de salir por la puerta</h3>
-    <p style="font-size:13.5px;margin:0">Márcalos con el cliente.</p>
-    <div class="wk-chk" id="wk-chk"><label><input type="checkbox"> <span>Cada TV y caja funciona</span></label><label><input type="checkbox"> <span>Prueba de velocidad en el cuarto que más usan</span></label><label><input type="checkbox"> <span>Sabe el nombre y la contraseña de su Wi-Fi</span></label><label><input type="checkbox"> <span>Puede abrir la app de Xfinity</span></label><label><input type="checkbox"> <span>Sabe reiniciar el gateway y las cajas</span></label><label><input type="checkbox"> <span>Le explicaste lo que arreglaste</span></label><label><input type="checkbox"> <span>Sabe qué pasa después y cómo pedir ayuda</span></label><label><input type="checkbox"> <span>Le preguntaste "¿algo más?"</span></label><label><input type="checkbox"> <span>El área de trabajo quedó limpia</span></label></div>
-    <div class="wk-bar"><div class="pb"><i id="wk-pb"></i></div><b id="wk-ct">0/9</b><button type="button" id="wk-reset">↺ Nuevo trabajo</button></div>
-    <div class="wk-done" id="wk-done">Listo. Ese es un cliente que no va a tener que volver a llamar. 👍</div>
-    <script>(function(){var st=document.getElementById('wk-steps'),ck=document.getElementById('wk-chk');if(!st||!ck)return;
-      st.addEventListener('click',function(e){var b=e.target.closest('.wk-s');if(b)b.classList.toggle('on');});
-      var bx=ck.querySelectorAll('input'),K='rf-walk';
-      function upd(save){var n=0,a=[];bx.forEach(function(x,i){if(x.checked){n++;a.push(i);}});document.getElementById('wk-ct').textContent=n+'/'+bx.length;document.getElementById('wk-pb').style.width=(n/bx.length*100)+'%';document.getElementById('wk-done').classList.toggle('on',n===bx.length);if(save)try{localStorage.setItem(K,JSON.stringify(a));}catch(e){}}
-      try{(JSON.parse(localStorage.getItem(K)||'[]')).forEach(function(i){if(bx[i])bx[i].checked=true;});}catch(e){}
-      ck.addEventListener('change',function(){upd(true);});document.getElementById('wk-reset').addEventListener('click',function(){bx.forEach(function(x){x.checked=false;});upd(true);});upd(false);})();</script>
-  </div>
-
-  <div class="take">No solo lo arregles. <span class="k">Muéstralo, enséñalo y déjalo limpio.</span> La explicación es la parte del trabajo que el cliente recuerda.</div>
-</section>
-
 <section class="mod" id="m-quiz" data-title="Examen final">
   <style>
     .fq-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}
@@ -4586,7 +4537,7 @@ html[data-mode="dark"] #backsc .scn .fade{background:radial-gradient(ellipse 60%
     <div id="fq-body"></div>
   </div>
   <button class="scriptbtn" data-script="s-quiz" style="margin-top:14px">🎙 Guion de la narración</button>
-  <div class="script" id="s-quiz"><span class="lbl">Módulo 5.3 · ~0:15</span><p>Hora de ponerte a prueba. Cuarenta preguntas y escenarios de campo de todos los módulos. Este es el examen final, así que las respuestas se muestran al final, con lo que debes repasar. Apruebas con treinta y seis de cuarenta, y puedes repetirlo las veces que necesites.</p></div>
+  <div class="script" id="s-quiz"><span class="lbl">Módulo 5.2 · ~0:15</span><p>Hora de ponerte a prueba. Cuarenta preguntas y escenarios de campo de todos los módulos. Este es el examen final, así que las respuestas se muestran al final, con lo que debes repasar. Apruebas con treinta y seis de cuarenta, y puedes repetirlo las veces que necesites.</p></div>
 </section>
 
 <!-- ===================== CHEAT SHEET ===================== -->
@@ -4715,7 +4666,7 @@ var GROUPS=[{n:0,name:'Para empezar',ids:['start','uniform','ladder','maps','too
   {n:2,name:'Hazlo bien',ids:['drop','bond','qcx','ug','mdu']},
   {n:3,name:'Lee el medidor',ids:['windows','tap','scan','split','iscan','pht']},
   {n:4,name:'Resuelve problemas',ids:['impairments','localize','pixel','upstream','fdx','calls','realscans']},
-  {n:5,name:'Para cerrar',ids:['leave','walk','quiz']},
+  {n:5,name:'Para cerrar',ids:['leave','quiz']},
   {n:6,name:'Referencia',ids:['cheat','glossary']}];
 var MODCODE={}, MODGRP={}, NOPROG={start:1,quiz:1,cheat:1,glossary:1};
 GROUPS.forEach(function(g){ g.ids.forEach(function(id,i){ MODCODE[id]=g.n+'.'+(i+1); MODGRP[id]=g; }); });
@@ -6149,7 +6100,7 @@ function grpLabel(g){ return (g.n>=1&&g.n<=5?g.n+' · ':'')+g.name; }
     sim:'A real job as a game: test, fix, close, and see if it comes back in 30 days.',
     score:'Tool usage, tNPS y FTR: qué mide cada uno, cómo un trabajo lo falla y cómo llegar a la meta.',
     equip:'Planes de velocidad, y cada gateway y caja de TV que vas a encontrar en una casa, con fotos: qué es cada uno y qué significa para tus pruebas.',
-    leave:'La lista de dos minutos para marcar antes de cerrar cada trabajo.',
+    leave:'Cinco minutos, dos partes: asegura el trabajo y luego explícale todo al cliente.',
     cheat:'Cada límite y número en una sola página para imprimir.',
     quiz:'40 preguntas y escenarios de campo de todos los módulos, con tu puntuación.',
     glossary:'Definiciones sencillas de más de 60 palabras: búscalas o ponte a prueba.'};
@@ -6662,14 +6613,14 @@ function grpLabel(g){ return (g.n>=1&&g.n<=5?g.n+' · ':'')+g.name; }
   /* ================= Before you leave ================= */
   (function(){
     var list=$('bl-list'); if(!list) return;
-    var G=[['📶 Signal',[['El PHT pasa, y lo guardaste','En una llamada de servicio, guarda el antes y el después.'],['El TX tiene sentido para el valor del tap','Mediados de 40 en un tap de 23 está bien; en un tap de 8, busca la pérdida.'],['Ninguna advertencia que no puedas explicar','Una advertencia de WAN Score o de Flux se revisa, no se ignora.'],['Escaneo de ingress corrido en el drop','Puerto 1 del medidor en el drop, no en el tap. Plana cerca de −50; nada en −30 o más.']]],
-      ['🔧 Drop',[['Cada conector bien hecho y apretado con llave','Sellado contra el clima afuera.'],['Cada puerto sin usar terminado','En el tap, el ground block y cada splitter.'],['Ground block aterrizado','Cobre, calibre 14 AWG o más grueso, corto y derecho, 20 pies o menos en una casa. Etiqueta verde en las dos puntas.'],['Cable asegurado, drip loop, sin dobleces ni partes aplastadas',''],['Drop etiquetado con el número de la casa','En el tap o el pedestal, para que el próximo técnico sepa cuál drop es de esta casa.']]],
-      ['🏠 Inside',[['Módem en la pata con menos pérdida','Primer splitter, o el puerto de −3.5 si es un 3 vías desbalanceado.'],['Splitters de más y patas muertas quitados','']]],
-      ['🙋 Customer',[['Prueba de velocidad por cable hecha','Luego revisa el Wi-Fi en los cuartos que de verdad usan.'],['Cada servicio probado con el cliente','TV, internet y voz, lo que tengan.'],['Área de trabajo limpia','']]]];
-    var KEY='rf-leave', st={}; try{ st=JSON.parse(localStorage.getItem(KEY)||'{}')||{}; }catch(e){ st={}; }
+    var G=[['📶 Señal','#138ea0','ASEGURA',[['El PHT pasa, y lo guardaste','Ninguna advertencia que no puedas explicar. En una llamada de servicio, guarda el antes y el después.',''],['Escaneo de ingress corrido en el drop','Puerto 1 del medidor en el drop, no en el tap. Plana cerca de −50; nada en −30 o más.',''],['El TX tiene sentido para el valor del tap','Mediados de 40 en un tap de 23 está bien; en un tap de 8, busca la pérdida.','']]],
+      ['🔧 El drop','#2f6fd6','ASEGURA',[['Conectores apretados con llave y sellados, puertos sin usar terminados','En el tap, el ground block y cada splitter.',''],['Ground block aterrizado, etiqueta verde en las dos puntas','Cobre, calibre 14 AWG o más grueso, corto y derecho.',''],['Cable asegurado, drip loop, drop etiquetado con el número de la casa','Sin dobleces ni partes aplastadas.','']]],
+      ['🏠 Adentro','#3f6be0','ASEGURA',[['Módem en la pata con menos pérdida, sin splitters de más','',''],['Prueba de velocidad por cable, y luego el Wi-Fi en los cuartos que usan','','']]],
+      ['🤝 El cliente','#7c3aed','EXPLÍCALE',[['Cada servicio funcionando, mostrado al cliente','TV, internet y voz, lo que tengan.','“Vamos a revisar cada TV juntos antes de irme.”'],['Nombre y contraseña del Wi-Fi, y la app de Xfinity','Ayúdale a iniciar sesión y a conectar sus equipos principales.','“Si el internet falla, abra la app y toque Reiniciar.”'],['Sabe reiniciar el gateway y las cajas','Reiniciar en la app, o desconectar 30 segundos.','“Si un TV se congela, desconecte esta caja 30 segundos.”'],['Lo que arreglaste, y qué pasa después','En palabras simples. Cuadrilla para enterrar, ticket de mantenimiento, devolución de equipo, y cómo pedir ayuda.','“La línea temporal se entierra en las próximas semanas. No tiene que estar en casa.”'],['Preguntaste “¿algo más?” y lo dejaste limpio','Cables ordenados, empaques fuera, nada olvidado.','“¿Hay algo más que quiera que revise mientras estoy aquí?”']]]];
+    var KEY='rf-leave2', st={}; try{ st=JSON.parse(localStorage.getItem(KEY)||'{}')||{}; }catch(e){ st={}; }
     var total=0, html='';
-    G.forEach(function(g,gi){ html+='<div class="bl-grp"><h3>'+g[0]+'</h3>'; g[1].forEach(function(it,ii){ var id=gi+'-'+ii; total++;
-      html+='<label class="bl-item" data-id="'+id+'"><input type="checkbox"><span><b>'+it[0]+'</b>'+(it[1]?'<small>'+it[1]+'</small>':'')+'</span></label>'; }); html+='</div>'; });
+    G.forEach(function(g,gi){ html+='<div class="bl-grp" style="--h:'+g[1]+'"><h3>'+g[0]+' <span class="bl-tag">'+g[2]+'</span></h3>'; g[3].forEach(function(it,ii){ var id=gi+'-'+ii; total++;
+      html+='<label class="bl-item" data-id="'+id+'"><input type="checkbox"><span><b>'+it[0]+'</b>'+(it[1]?'<small>'+it[1]+'</small>':'')+(it[2]?'<em>'+it[2]+'</em>':'')+'</span></label>'; }); html+='</div>'; });
     list.innerHTML=html;
     function paint(){ var n=0; list.querySelectorAll('.bl-item').forEach(function(l){ var on=!!st[l.getAttribute('data-id')]; l.querySelector('input').checked=on; l.classList.toggle('on',on); if(on) n++; });
       $('bl-count').textContent=n+' de '+total; $('bl-prog').style.width=(n/total*100)+'%'; $('bl-done').style.display=n===total?'block':'none';
@@ -6695,7 +6646,8 @@ function grpLabel(g){ return (g.n>=1&&g.n<=5?g.n+' · ':'')+g.name; }
       "mdu":[["La oficina está cerrada y el cuarto de medidores con llave. ¿Qué hace?", ["Llama al número de administración o mantenimiento, y a su supervisor si nadie puede abrir", "Fuerza la cerradura con cuidado", "Tira una línea nueva por fuera"], "Nunca fuerce una cerradura, puerta o panel. Si no puede entrar, llame a su supervisor."], ["El drop de la unidad no está etiquetado en el lockbox. ¿Cómo lo encuentra?", ["Con el generador de tono en la toma de la unidad, pasando la sonda por los drops hasta el tono más fuerte, y lo etiqueta", "Desconectando drops uno por uno hasta que el cliente pierda el servicio", "Escogiendo el que está en la posición de la unidad"], "Encuéntrelo con el tono y etiquételo antes de hacer cualquier otra cosa. Quitar drops puede dejar sin servicio a un vecino."]],
       "tap":[["La misma línea troncal, un tap 23 y un tap 8. ¿Cuál le da menos señal a la casa?", ["El tap 23", "El tap 8", "Dan lo mismo"], "El valor del tap es cuánto quita. El 23 le da a la casa 15 dB menos que el 8."], ["Justo después de un amplificador, ¿qué valor de tap espera?", ["Un número grande, como 23", "Un número pequeño, como 8", "No importa"], "Después de un amplificador la línea está fuerte, así que ese tap quita más. Los valores bajan de 3 en 3 por la calle."]],
       "calls":[["¿Cuál es el orden en cada llamada?", ["Lo que dice el cliente, probar en la casa, probar en el tap, y luego arreglar o RTM", "Probar en el tap y luego preguntarle al cliente", "Primero RTM y luego probar"], "El mismo orden siempre."], ["Está mal en el tap en todos los puertos. ¿Qué es?", ["La planta: haga RTM", "El cableado de la casa", "El gateway"], "Mal en el tap en todos los puertos es planta. Limpio en el tap quiere decir que es suyo."]],
-      "leave":[["¿Dónde va el módem?", ["En la rama con menos pérdida, quitando los splitters de más", "Detrás del splitter con más puertos", "Donde el cliente quiera"], "En la rama con menos pérdida, y quite los splitters que la casa no necesita."], ["¿Qué prueba de velocidad corre antes de cerrar?", ["Una prueba de velocidad por cable", "El teléfono del cliente por Wi-Fi", "Ninguna, el PHT ya lo cubre"], "Corra una prueba de velocidad por cable y luego pruebe cada servicio con el cliente."]],
+      "leave":[['El trabajo está arreglado y el PHT pasa. ¿Qué falta antes de irte?',['Explicarle todo al cliente: mostrar que funciona, enseñar reinicios y la app, decir qué sigue','Nada, cierra el trabajo','Solo dejar tu número'],'La explicación es lo que evita que el cliente llame por un reinicio o una contraseña.'],
+        ['Al cliente le falla el internet después de que te vas. ¿Qué debiste enseñarle primero?',['Cómo reiniciar el gateway, en la app o desconectándolo 30 segundos','Cómo leer un medidor de señal','Cómo cambiar el splitter'],'La mayoría de las llamadas se arreglan con un reinicio. Enséñalo y la llamada nunca llega.'],["¿Dónde va el módem?", ["En la rama con menos pérdida, quitando los splitters de más", "Detrás del splitter con más puertos", "Donde el cliente quiera"], "En la rama con menos pérdida, y quite los splitters que la casa no necesita."], ["¿Qué prueba de velocidad corre antes de cerrar?", ["Una prueba de velocidad por cable", "El teléfono del cliente por Wi-Fi", "Ninguna, el PHT ya lo cubre"], "Corra una prueba de velocidad por cable y luego pruebe cada servicio con el cliente."]],
       basics:[['¿Hacia dónde va la señal desde el headend?',['Sale por el nodo, el hardline y el tap, y baja por el drop a la casa','Directo del headend a cada casa por su propio cable','De la casa al headend nada más'],'Una sola planta compartida se abre: headend → nodo → hardline → tap → drop → casa.'],
         ['¿Qué es el tap?',['La caja en el hardline donde se conecta tu drop','La fuente de poder del módem','Un splitter dentro de la casa'],'El tap saca un poquito de señal del hardline para cada casa.']],
       talk:[['¿Con qué equipo habla de regreso cada módem del nodo?',['El CMTS','El tap','La caja de TV'],'El CMTS maneja el nodo: reparte los canales, le marca el tiempo a cada módem y los escucha a todos.'],
@@ -6716,8 +6668,6 @@ function grpLabel(g){ return (g.n>=1&&g.n<=5?g.n+' · ':'')+g.name; }
         ['La velocidad por Wi-Fi está lenta, por cable en el gateway está rápida. ¿Qué es?',['Wi-Fi, no RF','El drop','La planta'],'Una prueba rápida por cable prueba que el RF está llegando bien. Trabaja el Wi-Fi.']],
       uniform:[['Hace 95° afuera. ¿Puedes hacer tu ruta en shorts de trabajo?',['No: pantalón largo en cada trabajo','Sí, si hace calor','Solo en instalaciones'],'El pantalón largo es parte del uniforme, en cada trabajo.'],
         ['Tu badge está en la camisa, debajo del chaleco reflectivo. ¿Está bien?',['No: el badge tiene que verse con el chaleco puesto','Sí, mientras lo tengas','Solo en MDUs'],'Lleva el badge donde se vea, por fuera del chaleco.']],
-      walk:[['El trabajo está arreglado y el PHT pasa. ¿Qué falta antes de irte?',['Explicarle todo al cliente: mostrar que funciona, enseñar reinicios y la app, decir qué sigue','Nada, cierra el trabajo','Solo dejar tu número'],'La explicación es lo que evita que el cliente llame por un reinicio o una contraseña.'],
-        ['Al cliente le falla el internet después de que te vas. ¿Qué debiste enseñarle primero?',['Cómo reiniciar el gateway, en la app o desconectándolo 30 segundos','Cómo leer un medidor de señal','Cómo cambiar el splitter'],'La mayoría de las llamadas se arreglan con un reinicio. Enséñalo y la llamada nunca llega.']],
       ladder:[['La escalera toca la pared a 16 pies de altura. ¿A qué distancia va la base?',['Unos 4 pies','Unos 8 pies','Como 1 pie'],'4 por 1: 16 pies de altura quiere decir que la base va a unos 4 pies.'],
         ['Vas a subir al techo. ¿Cuánto debe pasar la escalera del borde del techo?',['Por lo menos 3 pies','Al ras del borde','6 pulgadas'],'Por lo menos 3 pies sobre el borde, o amarra la parte de arriba y usa un agarre.'],
         ['¿Qué necesitas tener en la escalera todo el tiempo?',['Tres puntos de contacto','Solo los dos pies','Una mano para las herramientas'],'Dos manos y un pie, o dos pies y una mano. Las herramientas van en el cinturón o con una cuerda.']],
