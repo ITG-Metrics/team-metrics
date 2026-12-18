@@ -3930,8 +3930,8 @@ html[data-mode="dark"] #backsc .scn .fade{background:radial-gradient(ellipse 60%
     .rsx-steps{display:flex;gap:6px}.rsx-steps button{width:30px;height:30px;border-radius:50%;border:1.5px solid var(--line);background:var(--panel2);color:var(--mut);font:600 12px/1 system-ui,sans-serif;cursor:pointer;font-variant-numeric:tabular-nums;transition:all .15s}
     .rsx-steps button.cur{border-color:var(--hue);color:var(--ink);box-shadow:0 0 0 3px color-mix(in srgb,var(--hue) 22%,transparent)}
     .rsx-steps button.ok{background:color-mix(in srgb,var(--acc) 22%,var(--panel2));border-color:var(--acc);color:var(--ink)}.rsx-steps button.no{background:color-mix(in srgb,var(--bad) 20%,var(--panel2));border-color:var(--bad);color:var(--ink)}
-    .rsx h3.rsx-t{margin:10px 0 2px;font-size:20px;letter-spacing:-.01em}
-    .rsx-chips{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 12px}.rsx-chips span{font:600 12px/1 ui-monospace,"Cascadia Mono",Consolas,Menlo,monospace;padding:6px 10px;border-radius:999px;background:var(--panel2);border:1px solid var(--line);color:var(--ink)}
+    .rsx h3.rsx-t{margin:14px 0 4px;font:700 22px/1.2 Inter,'Segoe UI Variable Text','Segoe UI',system-ui,-apple-system,Roboto,sans-serif;letter-spacing:-.02em;text-align:center}
+    .rsx-chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:8px 0 14px}.rsx-chips span{display:inline-flex;align-items:baseline;gap:6px;font:600 13px/1 Inter,'Segoe UI Variable Text','Segoe UI',system-ui,-apple-system,Roboto,sans-serif;font-variant-numeric:tabular-nums;padding:7px 12px;border-radius:999px;background:color-mix(in srgb,var(--hue,var(--acc)) 8%,var(--panel2));border:1px solid color-mix(in srgb,var(--hue,var(--acc)) 22%,var(--line));color:var(--ink)} .rsx-chips span i{font-style:normal;font-weight:600;font-size:12px;color:var(--mut)}
     .rsx .svgwrap svg{display:block;width:100%;height:auto;touch-action:pan-y}
     .rsx .svgwrap{cursor:crosshair}
     .rsx .stats .stat{flex:1 1 140px;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
@@ -4129,7 +4129,7 @@ html[data-mode="dark"] #backsc .scn .fade{background:radial-gradient(ellipse 60%
         $('rsx-again').onclick=function(){ res={}; view={}; at=0; CARDS.forEach(function(c){ delete c._p; }); paint(); }; wire(); return; }
       var c=CARDS[at], x=c[L], picked=res[c.id], showCmp=view[c.id]==='cmp'&&picked!=null&&c.cmp, key=showCmp?c.cmp:c.curve;
       var h='<div class="rsx-top"><span class="rsx-count">'+T.scan+' '+(at+1)+' '+T.of+' '+CARDS.length+'</span>'+steps+'</div>';
-      h+='<h3 class="rsx-t">'+esc(x.t)+'</h3><div class="rsx-chips">'+x.meta.split(' · ').map(function(m){ return '<span>'+esc(m)+'</span>'; }).join('')+'</div>';
+      h+='<h3 class="rsx-t">'+esc(x.t)+'</h3><div class="rsx-chips">'+x.meta.split(' · ').map(function(m){ var k=m.match(/^(Rx|Tx|tilt|MER)\s+(.+)$/); return k?'<span><i>'+esc(k[1])+'</i>'+esc(k[2])+'</span>':'<span>'+esc(m)+'</span>'; }).join('')+'</div>';
       if(picked!=null&&c.cmp) h+='<div class="seg"><button type="button" data-v="this" class="'+(showCmp?'':'on')+'">'+esc(T.this)+'</button><button type="button" data-v="cmp" class="'+(showCmp?'on':'')+'">'+esc(x.cmpT)+'</button></div>';
       h+='<div class="svgwrap"><svg id="rsx-svg" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(x.t)+'"></svg></div>'+stats(c,key);
       h+='<div class="rsx-q">'+esc(x.q)+'</div><div class="rsx-o">'+x.o.map(function(o,i){ var cl=picked==null?'':(i===c.ok?'right':(c._p===i?'wrong':'')); return '<button type="button" data-i="'+i+'" class="'+cl+'"'+(picked!=null?' disabled':'')+'><i>'+'ABCD'[i]+'</i><span>'+esc(o)+'</span></button>'; }).join('')+'</div>';
