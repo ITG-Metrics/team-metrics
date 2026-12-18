@@ -1189,7 +1189,7 @@ html[data-mode="dark"] #backsc .scn .fade{background:radial-gradient(ellipse 60%
     .tu-line>div:last-child::after{display:none}
     .tu-line>div.k::before{border-color:#10a86a;background:color-mix(in srgb,#10a86a 18%,var(--panel2))}
     .tu-line>div.k b{color:var(--ink)}
-    .tu-sc{display:grid;grid-template-columns:1fr;gap:8px;margin-top:8px} .tu-sc button{font-size:13.5px;padding:9px 12px;border-radius:12px;text-align:left;line-height:1.35} @media (min-width:1000px){.tu-sc{grid-template-columns:repeat(5,minmax(0,1fr))} .tu-sc button{font-size:13px;padding:10px;text-align:center}} .tu-sc button.on{border-color:#7c3aed;box-shadow:inset 0 0 0 1px #7c3aed;background:color-mix(in srgb,#7c3aed 14%,var(--panel2));font-weight:600}
+    .tu-sc{display:grid;grid-template-columns:1fr;gap:8px;margin-top:8px} .tu-sc button{font-size:13.5px;padding:9px 12px;border-radius:12px;text-align:left;line-height:1.35} @media (min-width:1000px){.tu-sc{grid-template-columns:repeat(4,minmax(0,1fr))} .tu-sc button{font-size:13px;padding:10px;text-align:center}} .tu-sc button.on{border-color:#7c3aed;box-shadow:inset 0 0 0 1px #7c3aed;background:color-mix(in srgb,#7c3aed 14%,var(--panel2));font-weight:600}
     .tu-chk{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin-top:8px}
     .tu-chk label{display:flex;gap:9px;align-items:flex-start;padding:10px 12px;border-radius:10px;background:var(--panel2);border:1px solid var(--line);font-size:13.5px;cursor:pointer}
     .tu-chk input{margin-top:2px;width:18px;height:18px;accent-color:#10a86a;flex:0 0 auto}
@@ -1234,6 +1234,7 @@ html[data-mode="dark"] #backsc .scn .fade{background:radial-gradient(ellipse 60%
     <div class="collist plain">
       <div><b>Ingress scan hecho y subido después de ponerte en el trabajo.</b> El scan lleva hora. Un scan de antes de tu hora de inicio no cuenta, aunque haya salido limpio.</div>
       <div><b>El PHT pasa al cerrar.</b> Un trabajo cerrado con un PHT fallando falla tool usage, aunque el scan esté bien.</div>
+      <div><b><span class="pwo-d">◆</span> Pass with overrides (PWO) cuenta como pase</b>, siempre que el problema conocido de la red sea lo único que falla y Premise Health no muestre una falla al cerrar. Mira <a href="#pht">3.6 Leer un PHT real</a>.</div>
     </div>
     <div class="sc-f">Tool usage = trabajos que pasan ÷ trabajos elegibles</div>
     <div class="tu-line">
@@ -1250,6 +1251,8 @@ html[data-mode="dark"] #backsc .scn .fade{background:radial-gradient(ellipse 60%
       <button type="button" data-r="noscan">📵 Se olvidó el ingress scan</button>
       <button type="button" data-r="before">🚚 Scan en la entrada, y luego se puso en el trabajo</button>
       <button type="button" data-r="pht">🧪 Buen scan, cerrado con un PHT fallando</button>
+      <button type="button" data-r="pwo">🔶 Buen scan, el PHT muestra solo un PWO (Port SNR &lt; 27)</button>
+      <button type="button" data-r="pwo2">🔶 PWO, pero también hay otra falla</button>
       <button type="button" data-r="ex">🚧 Problema de planta comprobado en el tap: RTM U31</button>
     </div>
     <div class="tu-res pass" id="tu-res">
@@ -1258,6 +1261,8 @@ html[data-mode="dark"] #backsc .scn .fade{background:radial-gradient(ellipse 60%
       <div data-r="noscan"><b>❌ Falla: sin ingress scan</b>El PHT pasó, pero sin un scan subido el trabajo falla.</div>
       <div data-r="before"><b>❌ Falla: scan antes de iniciar</b>La hora del scan es antes de que te pusieras en el trabajo, así que no cuenta. Primero ponte en el trabajo, luego haz el scan.</div>
       <div data-r="pht"><b>❌ Falla: PHT fallando al cerrar</b>El scan estaba bien, pero el trabajo se cerró con un PHT fallando.</div>
+      <div data-r="pwo"><b>✅ Pasa tool usage</b>Pasa con overrides: la única falla es un problema conocido de la red que mantenimiento ya tiene. Cerrado así, con el scan hecho, cuenta como un PHT que pasa.</div>
+      <div data-r="pwo2"><b>❌ Falla: cuenta como PHT fallado</b>El override solo cubre el problema conocido de la red. Cualquier otra falla, o una falla en Premise Health al cerrar, lo convierte en un PHT fallando. Arréglalo, o si el problema de planta está comprobado y afecta el servicio, ciérralo como U31.</div>
     </div>
     <div class="sc-u31">
       <div class="od-appr-ic">🚧</div>
@@ -1313,7 +1318,7 @@ html[data-mode="dark"] #backsc .scn .fade{background:radial-gradient(ellipse 60%
   <div class="script" id="s-score"><span class="lbl">Módulo 0.5 · ~1:30</span><p>Tres números deciden cómo te va: tool usage, tNPS y FTR. Tool usage tiene una meta de noventa y nueve y medio por ciento, y un trabajo solo pasa cuando se cumplen dos cosas. Primero, haces y subes el ingress scan después de ponerte en el trabajo. Un scan de antes de tu hora de inicio no cuenta, aunque haya salido limpio. Segundo, el PHT tiene que pasar cuando cierras. Si falla cualquiera de las dos, el trabajo falla. La única excepción es un RTM U31 que afecta el servicio: cuando un problema de planta antes del tap está afectando el servicio del cliente y lo comprobaste en el puerto del tap, el trabajo sale por completo de tool usage. No cuenta ni a favor ni en contra. Un fallo en cien trabajos te baja a noventa y nueve, y hacen falta unos cien trabajos limpios para recuperarte. El tNPS es la encuesta del cliente, del cero al diez. Los nueve y diez te ayudan, del cero al seis te perjudican, y los siete y ocho igual te bajan la puntuación. Así que llama antes, explica lo que hiciste, diles qué pasa después y deja todo limpio y funcionando. FTR significa bien a la primera: si se completa una llamada de problema en ese cliente dentro de treinta días de tu trabajo, cuenta en tu contra. La meta es noventa y tres por ciento. La mayoría de las repeticiones son algo que ya estaba ahí cuando te fuiste. Haz el scan después de ponerte en el trabajo, cierra con un PHT que pase y no dejes nada que te haga volver.</p></div>
   <script>(function(){
     var sc=document.getElementById('tu-sc'),res=document.getElementById('tu-res');if(!sc)return;
-    function tu(r){res.className='tu-res '+(r==='pass'?'pass':r==='ex'?'ex':'fail');res.querySelectorAll('[data-r]').forEach(function(d){d.classList.toggle('on',d.dataset.r===r);});sc.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x.dataset.r===r);});}
+    function tu(r){res.className='tu-res '+(r==='pass'||r==='pwo'?'pass':r==='ex'?'ex':'fail');res.querySelectorAll('[data-r]').forEach(function(d){d.classList.toggle('on',d.dataset.r===r);});sc.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x.dataset.r===r);});}
     sc.addEventListener('click',function(e){var b=e.target.closest('button');if(b)tu(b.dataset.r);});tu('pass');
     var n={p:19,s:1,d:0};
     function np(){['p','s','d'].forEach(function(k){document.getElementById('np-'+k).textContent=n[k];});var t=n.p+n.s+n.d;document.getElementById('np-v').textContent=t?Math.round((n.p-n.d)/t*1000)/10:'–';}
@@ -3542,14 +3547,29 @@ html[data-mode="dark"] #backsc .scn .fade{background:radial-gradient(ellipse 60%
     <div class="take">Léelo como una tendencia, no como un número de pasa/falla. <span class="k">Alto y estable</span> significa que la conexión ha estado sana toda la semana. <span class="k">Una diferencia entre ahora y el mínimo de 7 días</span> significa que algo pasó esta semana. <span class="k">Un puntaje bastante más bajo con una advertencia</span> significa que el cliente ha tenido problemas que van y vienen, aunque todas las secciones de RF pasen hoy. Tómalo como un aviso: rehaz los conectores, revisa el drop y los niveles del tap, y busca cable dañado antes de irte, porque ese es el trabajo que se vuelve un repetido.</div>
   </div>
 
-  <div class="card" id="pwo-card">
-    <h3>Port SNR por debajo de 27: la falla es del nodo, no de esta casa</h3>
-    <p>El PHT falla <b>USSNR</b> cuando el <b>Port SNR baja de 27</b>. El Port SNR es todo el puerto de subida en el CMTS, así que cubre <span class="k">todas las casas del nodo</span>, no solo esta.</p>
+  <div class="card" id="pwo-card" style="grid-column:1/-1">
+    <style>.pwo-d{color:#f08a24;font-size:1.1em;line-height:1} .pwo-badge{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;border:1.5px solid #f08a24;background:color-mix(in srgb,#f08a24 12%,var(--panel2));font-weight:700;font-size:13.5px} #pwo-card .ptab tr.pwo-r td{background:color-mix(in srgb,#f08a24 12%,transparent)} #pwo-card .pwo-two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px} @media(max-width:700px){#pwo-card .pwo-two{grid-template-columns:1fr}} #pwo-card .pwo-two>div{padding:10px 12px;border-radius:12px;border:2px solid;font-size:14px} #pwo-card .pwo-ok{border-color:#10a86a;background:color-mix(in srgb,#10a86a 10%,var(--panel2))} #pwo-card .pwo-no{border-color:#e0383e;background:color-mix(in srgb,#e0383e 9%,var(--panel2))} #pwo-card .pwo-two b.pwo-h{display:block;margin-bottom:3px}</style>
+    <h3>Pasa con overrides (PWO): falla solo por un problema conocido de la red</h3>
+    <p>A veces el PHT encuentra una falla que <span class="k">no es de esta casa</span>: un problema de la red que mantenimiento ya conoce. Cuando ese problema conocido es lo <b>único</b> que falla, el PHT le pone un override y el resultado dice <b>Pass w Overrides</b>. En el trabajo, Premise Health muestra un <span class="pwo-badge"><span class="pwo-d">◆</span> Pass with overrides</span> (PWO) en vez de un pase verde.</p>
     <div class="collist plain">
-      <div><b>Lee el Cm SNR al lado.</b> Si el Cm SNR de este módem está bien y solo el Port SNR está bajo, el ruido viene de otra parte del nodo.</div>
-      <div><b>Asegúrate de que esta casa no le sume.</b> Conectores apretados, cada puerto abierto terminado y un escaneo de ingress en el drop.</div>
-      <div><b>Averigua si mantenimiento ya sabe.</b> Casi siempre saben. Entonces el trabajo se cierra como <b>pass con override (PWO)</b>, con una nota de que es un problema del nodo.</div>
-      <div><b>Si no saben,</b> repórtalo a mantenimiento antes de cerrar.</div>
+      <div><b>Lo más común: USSNR.</b> El PHT falla USSNR cuando el <b>Port SNR baja de 27</b>. El Port SNR es todo el puerto de subida en el CMTS, así que cubre <span class="k">todas las casas del nodo</span>. Si mantenimiento ya lo sabe, se le pone override.</div>
+      <div><b>También hay otros overrides:</b> ICFR, ruido LC y otros problemas conocidos del nodo pueden pasar con override de la misma forma.</div>
+      <div><b>Cómo verlo en el PHT:</b> el resultado dice <b>Pass w Overrides</b>, las filas que fallan siguen mostrando su mensaje, y la columna <b>Override</b> tiene un <b>1</b> en cada canal con override.</div>
+    </div>
+    <p style="margin:12px 0 4px"><b>Uno real</b> (subida D3.0, 12 de dic. de 2026): los dos canales bajos fallan Port SNR por debajo de 27, los dos con override. Los otros dos pasan. Fíjate que el Act TX es igual al Tx Pwr en cada canal.</p>
+    <div class="tabwrap"><table class="ptab"><tr><th>Frec.</th><th>Tx Pwr</th><th>Act TX</th><th>Rx Pwr</th><th>Cm SNR</th><th>Port SNR</th><th>T3</th><th>T4</th><th>Icfr</th><th>Reg St</th><th>Mensaje</th><th>Override</th></tr>
+      <tr class="pwo-r"><td>16.4</td><td>41.0</td><td>41.0</td><td>0.0</td><td>23.4</td><td><b>25.0</b></td><td>1</td><td>0</td><td>1.283</td><td>4</td><td>Us Port Snr &lt; 27.0</td><td><b>1</b></td></tr>
+      <tr class="pwo-r"><td>22.8</td><td>41.3</td><td>41.3</td><td>0.0</td><td>23.9</td><td><b>23.7</b></td><td>0</td><td>0</td><td>0.807</td><td>4</td><td>Us Port Snr &lt; 27.0</td><td><b>1</b></td></tr>
+      <tr><td>29.2</td><td>41.8</td><td>41.8</td><td>0.0</td><td>27.7</td><td>29.6</td><td>5</td><td>0</td><td>0.755</td><td>4</td><td>Pass</td><td></td></tr>
+      <tr><td>35.6</td><td>42.3</td><td>42.3</td><td>0.0</td><td>34.7</td><td>34.0</td><td>8</td><td>0</td><td>1.069</td><td>4</td><td>Pass</td><td></td></tr></table></div>
+    <div class="pwo-two">
+      <div class="pwo-ok"><b class="pwo-h">✅ No falla tool usage</b>Un trabajo que es solo PWO, cerrado así, <b>sin nada más fallando</b> y con el ingress scan hecho después de ponerte en el trabajo. Cuenta como un PHT que pasa.</div>
+      <div class="pwo-no"><b class="pwo-h">❌ Cuenta como PHT fallado</b>Si <b>cualquier otra cosa</b> falla junto con el problema conocido, o Premise Health muestra una <b>falla</b> al cerrar, es un PHT fallando. Para no fallar tool usage necesita un <b>U31</b> (solo cuando el problema de planta está comprobado y afecta el servicio).</div>
+    </div>
+    <div class="collist plain" style="margin-top:12px">
+      <div><b>Igual haz tu parte.</b> Lee el Cm SNR junto al Port SNR, asegúrate de que esta casa no le está sumando (conectores bien apretados, puertos abiertos terminados) y corre el ingress scan.</div>
+      <div><b>Arregla todo lo demás.</b> Un PWO solo cubre el problema conocido de la red. Quita cualquier otra falla antes de cerrar.</div>
+      <div><b>¿Port SNR por debajo de 27 sin override?</b> Puede que mantenimiento no lo sepa. Repórtalo antes de cerrar, porque sin el override cuenta como un PHT fallando.</div>
     </div>
   </div>
   <div class="card">
@@ -5483,6 +5503,7 @@ function grpLabel(g){ return (g.n>=1&&g.n<=5?g.n+' · ':'')+g.name; }
     // [module id, tag, question, options, correct index, why, scan signature or null]
     var Q=[
       ["score", "Tu scorecard", "Corrió el escaneo de ingress después de ponerse en el trabajo, pero se le acabó el tiempo y cerró con el PHT todavía fallando. ¿Cómo cuenta el trabajo para tool usage?", ["Falla: un trabajo cerrado con el PHT fallando falla tool usage", "Pasa, porque el escaneo estaba bien", "No se cuenta"], 0, "Tool usage necesita las dos cosas: un escaneo después de ponerse en el trabajo Y un PHT que pase al cerrar. Solo un problema de planta comprobado, cerrado como RTM U31 que afecta el servicio, sale de la cuenta."],
+      ["score", "Tu scorecard", "El PHT muestra Pass w Overrides por USSNR (Port SNR por debajo de 27), y el bloque OFDM 2 del gateway también falla MER. Cierras el trabajo así. ¿Cómo cuenta para tool usage?", ["Falla: el override solo cubre el problema conocido de la red, así que la otra falla lo convierte en un PHT fallando", "Pasa: el PHT dice Pass w Overrides", "No se cuenta"], 0, "Un PWO solo pasa cuando el problema conocido es la única falla. Cualquier otra falla, o una falla en Premise Health al cerrar, cuenta como PHT fallado, a menos que sea un U31 comprobado que afecta el servicio."],
       ["equip", "Conoce el equipo", "El cliente tiene el plan de 2 Gig y un gateway XB6. ¿Qué hace?", ["Lo cambia: el XB6 llega hasta 1 Gig, así que pone un XB7 o XB8", "Nada: cualquier gateway DOCSIS 3.1 aguanta 2 Gig", "Lo cambia por un XB3"], 0, "El XB6 llega como máximo a 1 Gbps. El de 2 Gig necesita un XB7 o XB8 (o un XB10 en FDX). El gateway equivocado es un repeat esperando a pasar."],
       ['decibel','El decibel','La señal sube 3 dB. Más o menos, ¿qué le pasó a la potencia?',['Se duplicó','Subió 3 veces','Subió 30%'],0,'+3 dB es más o menos el doble de potencia, y −3 dB es más o menos la mitad. +10 dB es diez veces.'],
       ['decibel','El decibel','El puerto del tap lee +15 dBmV. Agregas un splitter de 2 vías (−3.5) y 100 pies de RG6 (unos −6). ¿Más o menos qué llega al módem?',['+5.5 dBmV','+24.5 dBmV','+9 dBmV'],0,'En dB solo sumas y restas: 15 − 3.5 − 6 = 5.5 dBmV.'],
@@ -5755,6 +5776,7 @@ function grpLabel(g){ return (g.n>=1&&g.n<=5?g.n+' · ':'')+g.name; }
       {t:"Flux",a:"pre-equalization, pre-EQ",c:"modem",m:"pht",d:"La sección del PHT que lee el ecualizador de subida del módem. El ecualizador corrige los reflejos calladito, y Flux muestra cuánto está trabajando.",tip:""},
       {t:"PMT",a:"main tap",c:"modem",m:"pht",d:"Dónde está el tap principal del ecualizador de subida, en los resultados de Flux. Cerca del medio es normal; la energía alrededor es lo que agrega un reflejo.",tip:""},
       {t:"Port SNR",a:"upstream port SNR",c:"quality",m:"pht",d:"Qué tan limpio está todo el puerto de subida en el CMTS: todas las casas de ese nodo lo comparten.",tip:"Port SNR malo = ruido en todo el nodo (planta). Port SNR bueno pero un módem malo = esa casa."},
+      {t:"PWO",a:"pass with overrides, Pass w Overrides, diamante naranja",c:"modem",m:"pht",d:"El resultado del PHT cuando la única falla es un problema conocido de la red que mantenimiento ya tiene, casi siempre USSNR (Port SNR por debajo de 27); ICFR o ruido LC también pueden tener override. Premise Health muestra un diamante naranja.",tip:"Solo PWO, nada más fallando, scan hecho: no falla tool usage. Cualquier otra falla, o una falla en Premise Health al cerrar: cuenta como PHT fallado."},
       {t:"CM SNR",a:"modem SNR",c:"quality",m:"pht",d:"Qué tan limpia llega al CMTS la señal de subida de un módem.",tip:""},
       {t:"Reg State",a:"Reg St",c:"modem",m:"pht",d:"Si un canal de subida está registrado. 4 quiere decir registrado completo; cualquier otra cosa quiere decir que ese canal no está llevando datos (“Partial, Reg State <> 4”).",tip:""},
       {t:"USREG",a:"",c:"field",m:"pht",d:"Mensaje del PHT: algunos canales de subida no se registraron, así que el módem está en línea con menos canales de subida de los que debería.",tip:""},
@@ -6453,6 +6475,7 @@ function grpLabel(g){ return (g.n>=1&&g.n<=5?g.n+' · ':'')+g.name; }
       localize:[['Mal en el ground block, limpio en el tap. ¿De quién es?',['Tuyo: es el drop','Planta: hazle RTM','El módem'],'Donde se pone mal es la pieza que acabas de pasar: el drop entre el tap y el ground block.'],
         ['La velocidad por Wi-Fi está lenta, por cable en el gateway está rápida. ¿Qué es?',['Wi-Fi, no RF','El drop','La planta'],'Una prueba rápida por cable prueba que el RF está llegando bien. Trabaja el Wi-Fi.']],
       pht:[['El PHT dice DSSNR. ¿Qué falló?',['SNR/MER de bajada en uno o más canales','Niveles de subida','El módem está desconectado'],'DSSNR = señal a ruido de bajada muy bajo.'],
+        ['Premise Health muestra un diamante naranja: Pass with overrides (Port SNR por debajo de 27). No falla nada más y corriste el ingress scan. ¿Falla tool usage?',['No: un trabajo solo PWO cerrado así cuenta como pase','Sí: cualquier falla del PHT cuenta','Solo si lo cierras como U31'],'El override cubre el problema conocido del nodo. Solo se vuelve un PHT fallando si algo más falla también, o si Premise Health muestra una falla al cerrar.'],
         ['Flux muestra ICFR > 3.0 en una caja, pero el gateway pasa. ¿Dónde buscas?',['La pata de ese equipo: sus conectores, cable y puerto del splitter','El tap','El nodo'],'Flux lee el camino de subida propio de cada equipo, así que revisa la pata que alimenta ese equipo.']],
       pixel:[['¿Qué errores son señal de alarma en cualquier cantidad?',['Post-errores','Pre-errores'],'Los pre-errores los arregló la corrección de errores. Los post-errores no: el cliente los vio.'],
         ['153000000 Hz son…',['153 MHz','15.3 MHz','1,530 MHz'],'Quítale seis ceros para pasar de hertz a megahertz.']],
