@@ -4102,9 +4102,14 @@ html[data-mode="dark"] #backsc .scn .fade{background:radial-gradient(ellipse 60%
     var X2={"newset": "New set of scans", "cats": {"clean": "Clean", "house": "In the house", "connection": "Connection", "plant": "Plant", "levels": "Levels", "upstream": "Upstream", "ingress": "Ingress"}, "new": "New", "rv": "Review mode", "rvp": "drafts. Approve or reject each one, then copy your picks at the end and send them to Claude.", "ap": "Approve", "rj": "Reject", "cp": "Copy my picks", "cpd": "Copied. Paste it in the chat with Claude.", "sum": "Your picks"}, POOL=CARDS, NEWD='', REVIEW=/[?&]review=1/.test(location.search), DEC={};
     try{ DEC=JSON.parse(localStorage.getItem('rsx-review')||'{}'); }catch(e){}
     function shuf(a){ a=a.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)), t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
-    function pick(pool){ if(pool.length<=7) return shuf(pool); var g={}; shuf(pool).forEach(function(c){ (g[c.cat||'x']=g[c.cat||'x']||[]).push(c); }); var ks=shuf(Object.keys(g)), out=[];
+    var SEEN={}; try{ SEEN=JSON.parse(localStorage.getItem('rsx-seen')||'{}'); }catch(e){}
+    function lv(a,b){ return (a.level||2)-(b.level||2); }
+    function pick(pool){ if(pool.length<=7) return shuf(pool);
+      var un=pool.filter(function(c){ return !SEEN[c.id]; });   // cards this tech hasn't answered yet come first
+      if(un.length<7){ var rest=shuf(pool.filter(function(c){ return SEEN[c.id]; })).slice(0,7-un.length); SEEN={}; try{ localStorage.setItem('rsx-seen','{}'); }catch(e){} return shuf(un).concat(rest).sort(lv); }
+      var g={}; shuf(un).forEach(function(c){ (g[c.cat||'x']=g[c.cat||'x']||[]).push(c); }); var ks=shuf(Object.keys(g)), out=[];
       while(out.length<7){ ks.forEach(function(k){ if(out.length<7&&g[k].length) out.push(g[k].shift()); }); }
-      return out.sort(function(a,b){ return (a.level||2)-(b.level||2); }); }
+      return out.sort(lv); }
     function fresh(){ res={}; view={}; at=0; CARDS.forEach(function(c){ delete c._p; }); }
     function $(id){ return document.getElementById(id); }
     function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
@@ -4223,7 +4228,7 @@ html[data-mode="dark"] #backsc .scn .fade{background:radial-gradient(ellipse 60%
       h+='<div class="rsx-nav"><button type="button" id="rsx-back"'+(at?'':' style="visibility:hidden"')+'>← '+esc(T.back)+'</button><button type="button" class="go" id="rsx-next"'+(picked==null?' style="visibility:hidden"':'')+'>'+esc(T.next)+' →</button></div>';
       st.innerHTML=h;
       var svg=$('rsx-svg'); if(c.kind==='ig') ingress(svg,EX[key].v); else scan(svg,EX[key].v,EX[key].ds);
-      st.querySelectorAll('.rsx-o button').forEach(function(b){ b.onclick=function(){ var i=+b.getAttribute('data-i'); c._p=i; res[c.id]=(i===c.ok); paint(); }; });
+      st.querySelectorAll('.rsx-o button').forEach(function(b){ b.onclick=function(){ var i=+b.getAttribute('data-i'); c._p=i; res[c.id]=(i===c.ok); if(!REVIEW){ SEEN[c.id]=1; try{ localStorage.setItem('rsx-seen',JSON.stringify(SEEN)); }catch(e){} } paint(); }; });
       st.querySelectorAll('.rsx-dec button').forEach(function(b){ b.onclick=function(){ var d=b.getAttribute('data-d'); DEC[c.id]=DEC[c.id]===d?undefined:d; if(!DEC[c.id]) delete DEC[c.id]; try{ localStorage.setItem('rsx-review',JSON.stringify(DEC)); }catch(e){} paint(); }; });
       st.querySelectorAll('.seg button').forEach(function(b){ b.onclick=function(){ view[c.id]=b.getAttribute('data-v'); paint(); }; });
       $('rsx-back').onclick=function(){ at=Math.max(0,at-1); paint(); }; $('rsx-next').onclick=function(){ at++; paint(); st.closest('.card').scrollIntoView({behavior:'smooth',block:'start'}); };
