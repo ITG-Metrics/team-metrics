@@ -1902,9 +1902,17 @@ html[data-mode="light"] #m-uniform{--hue:#2563eb} html[data-mode="light"] #m-lad
     .qdrop.hot{color:#ff8a8e;background:color-mix(in srgb,var(--bad) 16%,transparent)}
     .qdrop.weak{color:var(--warn);background:color-mix(in srgb,var(--warn) 16%,transparent)}
     .tubcap{font-size:12px;margin:8px 0 0}
+    @media (min-width:701px){.qgrid.q3d-on{grid-template-columns:minmax(0,460px) 1fr}} .q-view{margin:0 auto 10px;display:flex;width:max-content}
+    .q3d canvas{display:block;width:100%;touch-action:none;cursor:grab} .q3d canvas:active{cursor:grabbing} .q3d canvas:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
+    .q-cause{margin:14px 0 0;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--panel2)} .q-cause video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#000} .q-cause figcaption{padding:10px 12px;font-size:13.5px;color:var(--ink)}
   </style>
   <div class="mhead"><span class="tag">Module 3 · Foundations</span><h2>Strength vs quality</h2>
   <p><span class="k">Level is how loud. MER is how clear.</span> Two different things — but they're connected at the edges. Each dot cloud is one symbol the modem has to recognize; <span class="k">red dots</span> are symbols it read wrong. Slide the level all the way up or down and watch what happens to the MER.</p></div>
+  <div class="card vid-card" id="q-intro" hidden style="grid-column:1/-1">
+    <div class="vh"><h3 style="margin:0">🎯 The idea in 10 seconds</h3><small>Loud and clean are two different things. Watch three archers, then see it in the constellation.</small></div>
+    <div class="vid-ap"><video class="vid-auto" muted loop playsinline preload="none" poster="training-vid/archer-intro.jpg"><source src="training-vid/archer-intro.mp4" type="video/mp4"></video><button type="button" class="vid-rep">↺ From the start</button><button type="button" class="vid-snd">🔇 Tap for sound</button></div>
+  </div>
+
   <div class="card vid-card" style="grid-column:1/-1">
     <div class="vh"><h3 style="margin:0">🎬 Loud isn't clean</h3><small>Watch a constellation get noisy, then compare a strong but dirty signal to a weak but clean one.</small></div>
     <div class="vid-ap"><video class="vid-auto" muted loop playsinline preload="none" poster="training-vid/loud-clean.jpg?v=ca060a95"><source src="training-vid/loud-clean.mp4?v=0cda298a" type="video/mp4"></video><button type="button" class="vid-rep">↺ From the start</button><button type="button" class="vid-snd">🔇 Tap for sound</button></div>
@@ -1913,8 +1921,10 @@ html[data-mode="light"] #m-uniform{--hue:#2563eb} html[data-mode="light"] #m-lad
   <div class="card">
     <div class="qgrid">
       <div>
-        <div class="svgwrap const"><svg id="q-const" viewBox="0 0 300 300"></svg></div>
-        <p style="font-size:12px;margin:8px 0 14px;text-align:center">16 points so you can see it — scaled to behave like a real 256-point channel.</p>
+        <div class="seg q-view" id="q-view"><button type="button" data-v="2d" class="on" aria-pressed="true">Dots</button><button type="button" data-v="3d" aria-pressed="false">3D view</button></div>
+        <div id="q-2dwrap"><div class="svgwrap const"><svg id="q-const" viewBox="0 0 300 300"></svg></div>
+        <p style="font-size:12px;margin:8px 0 14px;text-align:center">16 points so you can see it — scaled to behave like a real 256-point channel.</p></div>
+        <div id="q-3dwrap" hidden><div class="svgwrap q3d"><canvas id="q-3d" tabindex="0" role="img" aria-label="3D view of the constellation. Drag to turn it."></canvas></div><p class="tubcap" style="margin:8px 0 14px">Each peak is one symbol. <b>Tall and sharp</b> = the modem is sure what it got. <b>Low hills that run into each other</b> = it's guessing, and the <span style="color:#ff8a8e">red</span> is where hits land in the wrong box and get read wrong. Drag to turn it.</p></div>
         <div class="svgwrap const"><svg id="q-tub" viewBox="0 0 320 190"></svg></div>
         <p class="tubcap">The “bathtub”: MER the modem sees vs. level. Too weak and the <span style="color:var(--warn)">noise floor</span> eats it; too hot and <span style="color:#ff8a8e">distortion</span> does. Shaded = PHT window (±12).</p>
       </div>
@@ -1928,6 +1938,7 @@ html[data-mode="light"] #m-uniform{--hue:#2563eb} html[data-mode="light"] #m-lad
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
           <button data-qp="0,38">Clean &amp; solid</button><button data-qp="10,26">Strong but dirty</button><button data-qp="-10,38">Clean but weak</button><button data-qp="19,40">Way too hot</button>
         </div>
+        <figure class="q-cause" id="q-cause" hidden><video muted loop playsinline preload="none"></video><figcaption></figcaption></figure>
       </div>
     </div>
   </div>
@@ -5356,6 +5367,7 @@ function grpLabel(g){ return (g.n>=1&&g.n<=5?g.n+' · ':'')+g.name; }
       LV.forEach(function(ix){ LV.forEach(function(iy){ svg.appendChild(el('circle',{cx:cx(ix),cy:cy(iy),r:4.5,fill:'none',stroke:'#fff','stroke-width':1.2,opacity:0.55})); }); });
       if(!Q.buf.length){ for(var t=0;t<Q.N;t++) addSamples(); } paintDots();
       bathtub(lv,m);
+      window.__qS={sigma:Q.sigma,k:k,lv:lv,m:m,e:e}; try{ document.dispatchEvent(new CustomEvent('q-state',{detail:window.__qS})); }catch(_){}
 
       var st=$('q-status'), why=$('q-why'), dTxt = drop>=0.8 ? ' The modem is reading '+drop.toFixed(1)+' dB worse than the line because of it.' : '';
       if(e<24){ pill(st,'st-r','Can\'t hold lock'); why.textContent = drop>=3 ? (cause==='hot' ? 'Overloaded so hard the distortion swamps the signal — dropouts, even though the line itself is clean.' : 'So weak it\'s sunk into the noise floor — the modem can\'t hold the channel.') : 'So noisy the modem can\'t hold the channel — dropouts and no service, however strong the level is.'; }
@@ -5371,6 +5383,85 @@ function grpLabel(g){ return (g.n>=1&&g.n<=5?g.n+' · ':'')+g.name; }
     presets.forEach(function(bt){ bt.addEventListener('click',function(){
       var v=this.getAttribute('data-qp').split(','); $('q-level').value=v[0]; $('q-mer').value=v[1]; clearP(); this.classList.add('on'); render(); }); });
     render(); startLive();
+  })();
+  window.__q3dText={cause:{"clean": "<b>What a clean line looks like:</b> tight, weather-sealed fittings and good cable all the way in.", "dirty": "<b>What makes it dirty:</b> a loose or corroded fitting, or damaged cable letting noise in. More level won't fix it; fix the path.", "weak": "<b>What makes it weak:</b> too much loss — long or old cable, or too many splitters before the modem.", "hot": "<b>What makes it too hot:</b> a short drop off a hot tap with no pad. Add loss before the modem."}};
+
+  /* ================= 3b. Quality: 3D peaks, cause clips, metaphor intro ================= */
+  (function(){
+    var cv=document.getElementById('q-3d'); if(!cv) return;
+    var T=window.__q3dText||{};
+    var ctx=cv.getContext('2d'), wrap=cv.parentNode;
+    var LV=[-3,-1,1,3], R=4, N=64;           /* grid covers -4..4 in symbol units, N x N cells */
+    var cur=null, tgt=null, st=null, yaw=-0.62, pitch=0.95, drag=null, anim=0;
+    var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function css(n,f){ var v=getComputedStyle(cv).getPropertyValue(n).trim(); return v||f; }
+    function rgb(c){ var d=document.createElement('div'); d.style.color=c; document.body.appendChild(d); var s=getComputedStyle(d).color; d.remove(); var m=s.match(/[\d.]+/g)||[0,200,160], f=s.indexOf('color(')===0?255:1; return [m[0]*f,m[1]*f,m[2]*f]; }
+    function comp(x,y,k){ if(!k) return [x,y]; var r=Math.sqrt(x*x+y*y)/4.25, g=1-k*r*r; return [x*g,y*g]; }
+    function dec(v){ return Math.max(-3,Math.min(3,Math.round((v+3)/2)*2-3)); }
+    /* height field: each symbol is a 2D bell. Height ~ how sure the modem is; red = share of hits from a neighbor landing in this box (misreads) */
+    function field(s){
+      var sig=s.sigma, vs=Math.max(sig,0.17), a=Math.min(1,0.13/sig), h=new Float32Array((N+1)*(N+1)), bad=new Float32Array((N+1)*(N+1)), P=[];
+      LV.forEach(function(ix){ LV.forEach(function(iy){ var c=comp(ix,iy,s.k); P.push([c[0],c[1],ix,iy]); }); });
+      for(var j=0;j<=N;j++) for(var i=0;i<=N;i++){
+        var x=-R+2*R*i/N, y=-R+2*R*j/N, rx=dec(x), ry=dec(y), tot=0, own=0, top=0;
+        for(var p=0;p<16;p++){ var dx=x-P[p][0], dy=y-P[p][1], g=Math.exp(-(dx*dx+dy*dy)/(2*vs*vs)); tot+=g; if(P[p][2]===rx&&P[p][3]===ry) own+=g; if(g>top) top=g; }
+        h[j*(N+1)+i]=a*Math.min(tot,1.6); bad[j*(N+1)+i]=tot>1e-4?1-own/tot:0; }
+      return {h:h,bad:bad,P:P};
+    }
+    function size(){ var w=Math.max(240,wrap.clientWidth), dpr=Math.min(2,window.devicePixelRatio||1); cv.width=w*dpr; cv.height=w*0.86*dpr; cv.style.width=w+'px'; cv.style.height=(w*0.86)+'px'; ctx.setTransform(dpr,0,0,dpr,0,0); draw(); }
+    function proj(x,y,z,W,H){ var cy=Math.cos(yaw), sy=Math.sin(yaw), cp=Math.cos(pitch), sp=Math.sin(pitch);
+      var X=x*cy-y*sy, Y=x*sy+y*cy, sc=W/11.5; return [W/2+X*sc, H*0.6+(Y*cp)*sc*0.92 - z*sc*2.6*sp, Y]; }
+    function draw(){
+      if(!cur) return; var W=cv.clientWidth, H=cv.clientHeight; ctx.clearRect(0,0,W,H);
+      var dot=rgb(css('--dot','#37e29a')), badc=rgb(css('--bad','#ff5d6c')), line=css('--line','#334'), q=[], S=N+1, i, j;
+      /* floor + decision boxes */
+      ctx.strokeStyle=line; ctx.lineWidth=1;
+      [-4,-2,0,2,4].forEach(function(v){ var a=proj(v,-R,0,W,H), b=proj(v,R,0,W,H), c=proj(-R,v,0,W,H), d=proj(R,v,0,W,H);
+        ctx.globalAlpha=(v===0||Math.abs(v)===4)?0.9:0.55; ctx.setLineDash(Math.abs(v)===2?[3,4]:[]); ctx.beginPath(); ctx.moveTo(a[0],a[1]); ctx.lineTo(b[0],b[1]); ctx.moveTo(c[0],c[1]); ctx.lineTo(d[0],d[1]); ctx.stroke(); });
+      ctx.setLineDash([]); ctx.globalAlpha=1;
+      for(j=0;j<N;j++) for(i=0;i<N;i++){
+        var k=j*S+i, hz=(cur.h[k]+cur.h[k+1]+cur.h[k+S]+cur.h[k+S+1])/4; if(hz<0.006) continue;
+        var x0=-R+2*R*i/N, y0=-R+2*R*j/N, d=2*R/N,
+            p1=proj(x0,y0,cur.h[k],W,H), p2=proj(x0+d,y0,cur.h[k+1],W,H), p3=proj(x0+d,y0+d,cur.h[k+S+1],W,H), p4=proj(x0,y0+d,cur.h[k+S],W,H);
+        var nx=cur.h[k]-cur.h[k+1], ny=cur.h[k]-cur.h[k+S], lit=Math.max(0.35,Math.min(1.15,0.78+(nx*1.2-ny*0.8)*6));
+        var b=(cur.bad[k]+cur.bad[k+1]+cur.bad[k+S]+cur.bad[k+S+1])/4, t=Math.min(1,b*2.4);
+        var c=[dot[0]*(1-t)+badc[0]*t, dot[1]*(1-t)+badc[1]*t, dot[2]*(1-t)+badc[2]*t].map(function(v){ return Math.round(Math.min(255,v*lit)); });
+        q.push([(p1[2]+p3[2])/2,p1,p2,p3,p4,'rgba('+c[0]+','+c[1]+','+c[2]+','+Math.min(1,0.35+hz*3)+')']); }
+      q.sort(function(a,b){ return a[0]-b[0]; });
+      for(i=0;i<q.length;i++){ var Q=q[i]; ctx.fillStyle=Q[5]; ctx.beginPath(); ctx.moveTo(Q[1][0],Q[1][1]); ctx.lineTo(Q[2][0],Q[2][1]); ctx.lineTo(Q[3][0],Q[3][1]); ctx.lineTo(Q[4][0],Q[4][1]); ctx.closePath(); ctx.fill(); }
+      /* ideal symbol spots */
+      ctx.fillStyle='#fff'; ctx.globalAlpha=0.7;
+      LV.forEach(function(ix){ LV.forEach(function(iy){ var p=proj(ix,iy,0,W,H); ctx.beginPath(); ctx.arc(p[0],p[1],2,0,7); ctx.fill(); }); }); ctx.globalAlpha=1;
+    }
+    function step(){ var done=true; for(var i=0;i<cur.h.length;i++){ var dh=tgt.h[i]-cur.h[i], db=tgt.bad[i]-cur.bad[i]; if(Math.abs(dh)>0.002||Math.abs(db)>0.004){ done=false; cur.h[i]+=dh*0.22; cur.bad[i]+=db*0.22; } else { cur.h[i]=tgt.h[i]; cur.bad[i]=tgt.bad[i]; } }
+      draw(); anim=done?0:requestAnimationFrame(step); }
+    function setState(s){ st=s; tgt=field(s); if(!cur||reduce||cv.offsetParent===null){ cur={h:new Float32Array(tgt.h),bad:new Float32Array(tgt.bad)}; draw(); return; } if(!anim) anim=requestAnimationFrame(step); }
+    document.addEventListener('q-state',function(e){ setState(e.detail); pickCause(e.detail); });
+    cv.addEventListener('pointerdown',function(e){ drag=[e.clientX,e.clientY,yaw,pitch]; cv.setPointerCapture(e.pointerId); });
+    cv.addEventListener('pointermove',function(e){ if(!drag) return; yaw=drag[2]+(e.clientX-drag[0])*0.008; pitch=Math.max(0.35,Math.min(1.35,drag[3]-(e.clientY-drag[1])*0.006)); draw(); });
+    ['pointerup','pointercancel'].forEach(function(n){ cv.addEventListener(n,function(){ drag=null; }); });
+    cv.addEventListener('keydown',function(e){ if(e.key==='ArrowLeft'){ yaw-=0.15; draw(); e.preventDefault(); } if(e.key==='ArrowRight'){ yaw+=0.15; draw(); e.preventDefault(); } });
+
+    /* 2D / 3D switch */
+    var box=document.getElementById('q-view'), grid=document.querySelector('#m-quality .qgrid');
+    function view(v){ [].forEach.call(box.querySelectorAll('button'),function(b){ b.classList.toggle('on',b.getAttribute('data-v')===v); b.setAttribute('aria-pressed',b.getAttribute('data-v')===v); });
+      document.getElementById('q-2dwrap').hidden=(v!=='2d'); document.getElementById('q-3dwrap').hidden=(v!=='3d'); grid.classList.toggle('q3d-on',v==='3d');
+      if(v==='3d'){ size(); if(st) setState(st); } }
+    [].forEach.call(box.querySelectorAll('button'),function(b){ b.addEventListener('click',function(){ view(b.getAttribute('data-v')); }); });
+    addEventListener('resize',function(){ if(!document.getElementById('q-3dwrap').hidden) size(); });
+
+    /* cause clips: shown only once the clip file exists on the site */
+    var fig=document.getElementById('q-cause'), vid=fig&&fig.querySelector('video'), cap=fig&&fig.querySelector('figcaption'), have={}, shown='';
+    var KEYS=['clean','dirty','weak','hot'];
+    function causeOf(s){ if(s.lv>12) return 'hot'; if(s.lv<-9) return 'weak'; if(s.m<32) return 'dirty'; return 'clean'; }
+    function pickCause(s){ if(!fig) return; var key=causeOf(s); if(!have[key]){ fig.hidden=true; return; }
+      fig.hidden=false; cap.innerHTML=(T.cause&&T.cause[key])||''; if(shown!==key){ shown=key; vid.src='training-vid/cause-'+key+'.mp4'; vid.load(); if(!reduce){ var p=vid.play(); if(p&&p.catch) p.catch(function(){}); } } }
+    if(fig&&window.fetch&&location.protocol!=='file:'){ KEYS.forEach(function(k){ fetch('training-vid/cause-'+k+'.mp4',{method:'HEAD'}).then(function(r){ have[k]=r.ok; if(st) pickCause(st); }).catch(function(){}); }); }
+    /* metaphor intro card: shown only once its clip exists */
+    var intro=document.getElementById('q-intro');
+    if(intro&&window.fetch&&location.protocol!=='file:'){ fetch('training-vid/archer-intro.mp4',{method:'HEAD'}).then(function(r){ if(r.ok) intro.hidden=false; }).catch(function(){}); }
+
+    if(window.__qS) setState(window.__qS);
   })();
 
   /* ================= 4. Windows ================= */
