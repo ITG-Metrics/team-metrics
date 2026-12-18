@@ -1406,7 +1406,7 @@ html[data-mode="dark"] #backsc .scn .fade{background:radial-gradient(ellipse 60%
   <div class="card st-head" style="grid-column:1/-1">
     <h3>Before you leave the warehouse</h3>
     <p style="font-size:13.5px">Tap <b>Loaded</b> on each item as it goes on the truck. Your checks reset each morning.</p>
-    <div class="st-bar"><div class="st-meter"><i></i></div><span class="st-count">0 of 45 loaded</span><button type="button" class="st-reset">Clear checks</button></div>
+    <div class="st-bar"><div class="st-meter"><i></i></div><span class="st-count">0 of 44 loaded</span><button type="button" class="st-reset">Clear checks</button></div>
     <div class="st-done">✅ Everything's on the truck. Have a good route.</div>
   </div>
 
@@ -1457,7 +1457,6 @@ html[data-mode="dark"] #backsc .scn .fade{background:radial-gradient(ellipse 60%
       <div class="tl-card st-row" data-st="phone-7"><div class="tl-ph"><img src="training-img/stock-phone-7.jpg?v=39a1dc50" alt="Phone cord, 7 ft" loading="lazy"></div><div class="tl-tx"><b class="tl-n">Phone cord, 7 ft</b><span class="tl-sub">RJ11, premade</span><p>For a home phone on Xfinity Voice, when the phone sits near the gateway: Tel 1 or Tel 2 port to the phone.</p><button type="button" class="st-chk" aria-pressed="false"><span class="st-box"></span><span class="st-lb">Loaded</span></button></div></div>
       <div class="tl-card st-row" data-st="phone-cord"><div class="tl-ph"><img src="training-img/stock-phone-cord.jpg?v=d1758bbe" alt="Phone cord, 25 ft" loading="lazy"></div><div class="tl-tx"><b class="tl-n">Phone cord, 25 ft</b><span class="tl-sub">RJ11, premade</span><p>For a phone farther from the gateway, or to feed the house phone jack from the Tel 1 or Tel 2 port.</p><button type="button" class="st-chk" aria-pressed="false"><span class="st-box"></span><span class="st-lb">Loaded</span></button></div></div>
       <div class="tl-card st-row" data-st="hdmi-6"><div class="tl-ph"><img src="training-img/stock-hdmi-6.jpg?v=65d4cc91" alt="HDMI cables, 6 ft" loading="lazy"></div><div class="tl-tx"><b class="tl-n">HDMI cables, 6 ft</b><span class="tl-sub">Premade</span><p>Connect the TV box to the TV.</p><button type="button" class="st-chk" aria-pressed="false"><span class="st-box"></span><span class="st-lb">Loaded</span></button></div></div>
-      <div class="tl-card st-row" data-st="wifi-ext"><div class="tl-ph"><img src="training-img/stock-wifi-ext.jpg?v=34afacd3" alt="Pro WiFi extenders" loading="lazy"></div><div class="tl-tx"><b class="tl-n">Pro WiFi extenders</b><span class="tl-sub">WiFi extender</span><p>Keep one on the truck at all times: you'll need it on homes with weak Wi-Fi rooms. Set it up and test the speed where the customer uses it (see 1.6).</p><button type="button" class="st-chk" aria-pressed="false"><span class="st-box"></span><span class="st-lb">Loaded</span></button></div></div>
     </div>
     <div class="st-amp">
       <div class="st-amp-ph"><img src="training-img/stock-amp.jpg?v=ba9acf25" alt="CommScope subscriber amplifier with its power supply" loading="lazy"></div>
@@ -1467,14 +1466,6 @@ html[data-mode="dark"] #backsc .scn .fade{background:radial-gradient(ellipse 60%
         <p class="st-amp-sub"><b>Subscriber amplifier</b> · CommScope CSAPDU9VP + 15V power supply</p>
         <p>Unity gain (0 dB): it feeds 8 outlets with no splitter loss. Put the modem on the <b>VoIP port</b>, which keeps working if the amp loses power. Its upstream only goes to 42 MHz, so it can cut off upstream on mid-split or high-split nodes.</p>
       </div>
-    </div>
-  </div>
-
-  <div class="card" style="grid-column:1/-1" id="eq-card">
-    <h3>📦 Customer equipment: bring what the order calls for</h3>
-    <p style="margin:0 0 10px">Not on the daily checklist: what you need depends on the order. The warehouse has all of these.</p>
-    <div class="tl-grid">
-      <div class="tl-card" data-eq="xfi-pod"><div class="tl-ph"><img src="training-img/stock-xfi-pod.jpg?v=e45c2ff6" alt="xFi WiFi Pods" loading="lazy"></div><div class="tl-tx"><b class="tl-n">xFi WiFi Pods</b><span class="tl-sub">Plug-in WiFi pods</span><p>Fill in rooms where the gateway's WiFi is weak. They pair with the gateway through the Xfinity app.</p></div></div>
     </div>
   </div>
 
@@ -2198,7 +2189,7 @@ html[data-mode="dark"] #backsc .scn .fade{background:radial-gradient(ellipse 60%
     </div>
   </div>
 
-  <div class="card">
+  <div class="card" style="grid-column:1/-1">
     <h3>Pro WiFi Extender</h3>
     <div class="pwx-wrap">
       <button class="eq-ph pwx-ph" type="button" aria-label="See the Pro WiFi Extender full size"><img src="training-img/eq-pro-extender.jpg?v=fc7f275b" alt="Xfinity Pro WiFi Extender" loading="lazy"></button>
@@ -2213,6 +2204,20 @@ html[data-mode="dark"] #backsc .scn .fade{background:radial-gradient(ellipse 60%
       </div>
     </div>
   </div>
+  <div class="card" style="grid-column:1/-1">
+    <h3>xFi Pods</h3>
+    <div class="pwx-wrap">
+      <button class="eq-ph pwx-ph" type="button" aria-label="See the xFi Pod full size"><img src="training-img/stock-xfi-pod.jpg?v=e45c2ff6" alt="xFi Pod" loading="lazy"></button>
+      <div class="pwx-tx">
+        <p>Small plug-in Wi-Fi pods that carry the gateway's Wi-Fi into rooms where it's weak. <span class="pwx-stock">Keep some on your truck</span> Pick them up at the warehouse with your Pro extender: you'll need them on the same kind of jobs.</p>
+        <div class="pwx-cols">
+          <div><b>Use Pods when</b><ul><li>One or two rooms are weak, but the rest of the home is fine</li><li>An outlet sits about halfway between the gateway and the weak room</li></ul></div>
+          <div><b>Use the Pro extender when</b><ul><li>A bigger part of the home needs coverage</li><li>Pods alone don't get the speed up where the customer uses it</li></ul></div>
+        </div>
+        <p><b>Setup:</b> plug it into an outlet (not a power strip) and add it to the gateway in the Xfinity app. Then test the speed in the weak room.</p>
+      </div>
+    </div>
+  </div>
   <div class="take">Spot the gateway and the TV boxes as soon as you walk in. <span class="k">It tells you what to test and which tools will work.</span></div>
   <p style="font-size:12px;margin:10px 0 0">Plans and speeds as of December 2026. Xfinity changes them often and they vary by address.</p>
   <div class="eq-zoom" id="eq-zoom"><figure><img alt=""><figcaption></figcaption></figure></div>
@@ -2220,7 +2225,7 @@ html[data-mode="dark"] #backsc .scn .fade{background:radial-gradient(ellipse 60%
   <div class="script" id="s-equip"><span class="lbl">Module 1.6 · ~1:25</span><p>Know what's in the house before you test it. Start with the speed plan. Each plan has its own color: 300, 500, 1 Gig, 1.2 Gig and 2 Gig. Upload depends on the node, not just the plan. If 2 Gig is offered at the address, the node has been upgraded and gets the higher uploads. X-Class plans are the same speed up and down, and they only run on FDX nodes. Next, the gateway: one box that's both the modem and the Wi-Fi. The XB3 is DOCSIS 3.0 only, so it can't use the OFDM blocks. The XB6, XB7 and XB8 are DOCSIS 3.1, and the XB7 and XB8 handle every plan up to 2 Gig. The XB10 is DOCSIS 4.0, built for FDX nodes and X-Class plans. The color tags on each gateway show which plans it can handle. Then the TV boxes. The XG1, the XG1 4K and the XG2 are main boxes on the coax, and OSD diagnostics only work on these. The Xid is a small add-on box on the coax, and the Xi6 has no coax at all: it runs over the home network. Spot the gateway and the TV boxes as soon as you walk in. It tells you what to test and which tools will work.</p></div>
   <script>
   (function(){ var z=document.getElementById('eq-zoom'); if(!z) return;
-    document.querySelectorAll('#m-equip .eq-ph').forEach(function(b){ b.addEventListener('click',function(){ var i=b.querySelector('img'); z.querySelector('img').src=i.src; z.querySelector('img').alt=i.alt; z.querySelector('figcaption').textContent=b.parentNode.querySelector('.eq-n').textContent; z.classList.add('on'); }); });
+    document.querySelectorAll('#m-equip .eq-ph').forEach(function(b){ b.addEventListener('click',function(){ var i=b.querySelector('img'); z.querySelector('img').src=i.src; z.querySelector('img').alt=i.alt; var nm=b.parentNode.querySelector('.eq-n'); z.querySelector('figcaption').textContent=nm?nm.textContent:i.alt; z.classList.add('on'); }); });
     z.addEventListener('click',function(){ z.classList.remove('on'); }); document.addEventListener('keydown',function(e){ if(e.key==='Escape') z.classList.remove('on'); }); })();
   </script>
 </section>
