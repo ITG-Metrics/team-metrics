@@ -6318,7 +6318,11 @@ document.addEventListener('play',function(e){ var v=e.target; if(!v||v.tagName!=
 </body>
 </html><div class="card" style="grid-column:1/-1" id="qx-cfg">
     <style>
-      #qx-cfg .qc-cfg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:12px} @media(max-width:1000px){#qx-cfg .qc-cfg{grid-template-columns:repeat(2,minmax(0,1fr))}} @media(max-width:700px){#qx-cfg .qc-cfg{grid-template-columns:1fr}}
+            #qx-cfg .qc-sw{position:relative}
+      #qx-cfg .qc-cfg{display:flex;gap:14px;margin-top:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding-bottom:8px;scrollbar-width:thin}
+      #qx-cfg .qc-c{flex:0 0 calc((100% - 42px)/4);scroll-snap-align:start} @media(max-width:1000px){#qx-cfg .qc-c{flex-basis:calc((100% - 28px)/2.6)}} @media(max-width:700px){#qx-cfg .qc-c{flex-basis:82%}}
+      #qx-cfg .qc-ar{position:absolute;top:38%;z-index:2;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:color-mix(in srgb,var(--panel) 88%,transparent);color:var(--ink);font-size:20px;cursor:pointer;box-shadow:0 4px 12px rgb(0 0 0/.25);display:grid;place-items:center} #qx-cfg .qc-ar[disabled]{opacity:0;pointer-events:none} #qx-cfg .qc-prev{left:-10px} #qx-cfg .qc-next{right:-10px}
+      #qx-cfg .qc-dots{display:flex;justify-content:center;gap:6px;margin-top:6px} #qx-cfg .qc-dots i{width:7px;height:7px;border-radius:50%;background:var(--line)} #qx-cfg .qc-dots i.on{background:var(--acc)}
       #qx-cfg .qc-c{border:1px solid var(--line);border-radius:14px;background:var(--panel2);overflow:hidden;display:flex;flex-direction:column}
       #qx-cfg .qc-c>.qc-t{padding:12px 14px 8px} #qx-cfg .qc-c h4{margin:0 0 4px;font-size:17px} #qx-cfg .qc-c .qc-sub{font-size:13.5px;color:var(--mut);margin:0}
       #qx-cfg .qc-c button{padding:0;border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#fff;cursor:zoom-in;display:block;width:100%}
@@ -6329,6 +6333,7 @@ document.addEventListener('play',function(e){ var v=e.target; if(!v||v.tagName!=
     </style>
     <h3>Box setups: what each one should look like</h3>
     <p>Real boxes set up the way we want them, one for each splitter setup. Tap a photo to see it full size.</p>
+    <div class="qc-sw"><button type="button" class="qc-ar qc-prev" aria-label="Previous">‹</button><button type="button" class="qc-ar qc-next" aria-label="Next">›</button>
     <div class="qc-cfg">
       <div class="qc-c"><div class="qc-t"><span class="qc-tag">Direct</span><h4>No splitter (single line)</h4><p class="qc-sub">One line into the home, usually just the gateway.</p></div>
         <button type="button" data-src="training-img/qc-cfg-direct.jpg?v=1" data-cap="No splitter (single line)" aria-label="No splitter (single line)"><img src="training-img/qc-cfg-direct.jpg?v=1" alt="No splitter (single line)" loading="lazy" width="900" height="1200"></button>
@@ -6348,11 +6353,17 @@ document.addEventListener('play',function(e){ var v=e.target; if(!v||v.tagName!=
       <div class="qc-c"><div class="qc-t"><span class="qc-tag">FDX · no MoCA</span><h4>FDX, single line (XB10)</h4><p class="qc-sub">One line straight to the XB10 on an FDX node. No MoCA on FDX.</p></div>
         <button type="button" data-src="training-img/qc-cfg-fdx.jpg?v=1" data-cap="FDX, single line (XB10)" aria-label="FDX, single line (XB10)"><img src="training-img/qc-cfg-fdx.jpg?v=1" alt="FDX, single line (XB10)" loading="lazy" width="900" height="1200"></button>
         <ul><li>Drop into the ground block in the box, bonded and tagged.</li><li><b>Use a NON-MoCA ground block</b>: the plain one, with no built-in MoCA (POE) filter. That's the short ground block in this photo.</li><li><b>Why:</b> a MoCA filter cuts off everything above 1 GHz. FDX uses frequencies up there, so on a scan it looks just like a roll-off impairment at the top of the band.</li><li>No splitter: one jumper in a clean loop, straight out to the XB10.</li><li>Drop and ground wire clipped under the box, the line to the home run straight.</li></ul></div>
-    </div>
+    </div></div>
+    <div class="qc-dots" aria-hidden="true"></div>
     <div id="qc-cz"><div><img alt=""><p></p></div></div>
     <script>(function(){var w=document.getElementById('qx-cfg'),z=document.getElementById('qc-cz');if(!w||!z)return;
       w.addEventListener('click',function(e){var b=e.target.closest('button[data-src]');if(!b)return;z.querySelector('img').src=b.dataset.src;z.querySelector('img').alt=b.dataset.cap;z.querySelector('p').textContent=b.dataset.cap;z.classList.add('on');});
-      z.addEventListener('click',function(){z.classList.remove('on');});document.addEventListener('keydown',function(e){if(e.key==='Escape')z.classList.remove('on');});})();</script>
+      z.addEventListener('click',function(){z.classList.remove('on');});
+      var sc=w.querySelector('.qc-cfg'),pv=w.querySelector('.qc-prev'),nx=w.querySelector('.qc-next'),dt=w.querySelector('.qc-dots'),cs=sc.querySelectorAll('.qc-c');
+      dt.innerHTML=Array.prototype.map.call(cs,function(){return '<i></i>';}).join('');
+      function st(){var m=sc.scrollWidth-sc.clientWidth;pv.disabled=sc.scrollLeft<4;nx.disabled=sc.scrollLeft>m-4;var w0=cs[0].getBoundingClientRect().width+14,a=Math.round(sc.scrollLeft/w0),n=Math.max(1,Math.round(sc.clientWidth/w0));dt.querySelectorAll('i').forEach(function(d,i){d.classList.toggle('on',i>=a&&i<a+n);});dt.style.display=m<4?'none':'flex';}
+      function go(d){sc.scrollBy({left:d*(cs[0].getBoundingClientRect().width+14),behavior:'smooth'});}
+      pv.addEventListener('click',function(){go(-1);});nx.addEventListener('click',function(){go(1);});sc.addEventListener('scroll',st,{passive:true});window.addEventListener('resize',st);setTimeout(st,50);document.addEventListener('keydown',function(e){if(e.key==='Escape')z.classList.remove('on');});})();</script>
   </div>
 
   
