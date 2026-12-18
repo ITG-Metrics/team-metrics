@@ -323,8 +323,8 @@
     ],
     "a": "Los niveles aguantan hasta unos 600 MHz y luego se caen, y casi todo el OFDM falta. El MER cae junto con ellos. Con el medidor en el tap no hay cableado de la casa de por medio, así que es el tap o la planta. Revisa primero el puerto y el conector del tap (un puerto flojo o corroído puede hacer esto) y luego mándalo a mantenimiento con el escaneo."
    },
-   "status": "draft",
-   "added": "2026-12-17",
+   "status": "live",
+   "added": "2026-12-18",
    "curve": "d02a"
   },
   {
@@ -338,27 +338,27 @@
     "meta": "Rx +23.4 to +12.3 · tilt +7.8 · Tx 34.8–36.5",
     "q": "The tap reads up to +23 at the high end. What's the right move?",
     "o": [
-     "Put a pad on the tap right away",
+     "Put a pad on the drop right away",
      "Scan at the modem's outlet, and pad only if it's still too hot there",
      "Replace the tap",
      "Nothing ever needs a pad"
     ],
-    "a": "A hot tap is common, and the splitters in the house take a lot of it away. What matters is what the modem sees, so scan at its outlet. If it's still over the fail lines there (+12 on SC-QAM, +15 on OFDM), add a pad at the ground block. The low Tx (about 35) goes with a hot, short drop."
+    "a": "A hot tap is common, and the splitters in the house take a lot of it away. What matters is what the modem sees, so scan at its outlet. If it's still over the fail lines there (+12 on SC-QAM, +15 on OFDM), add loss before the modem: a splitter with terminators on the unused ports does it, or a pad if you have one. The low Tx (about 35) goes with a hot, short drop."
    },
    "es": {
     "t": "Escaneo completo en el tap",
     "meta": "Rx +23.4 a +12.3 · tilt +7.8 · Tx 34.8–36.5",
     "q": "El tap lee hasta +23 en la parte alta. ¿Qué es lo correcto?",
     "o": [
-     "Ponerle un pad al tap de una vez",
+     "Ponerle un pad al drop de una vez",
      "Escanear en la salida del módem y poner pad solo si allí sigue muy caliente",
      "Cambiar el tap",
      "Nunca hace falta un pad"
     ],
-    "a": "Un tap caliente es común, y los splitters de la casa le quitan bastante. Lo que importa es lo que ve el módem, así que escanea en su salida. Si allí sigue por encima de las líneas de falla (+12 en SC-QAM, +15 en OFDM), pon un pad en el ground block. El Tx bajo (unos 35) va de la mano con un drop corto y caliente."
+    "a": "Un tap caliente es común, y los splitters de la casa le quitan bastante. Lo que importa es lo que ve el módem, así que escanea en su salida. Si allí sigue por encima de las líneas de falla (+12 en SC-QAM, +15 en OFDM), agrégale pérdida antes del módem: un splitter con terminadores en los puertos sin usar lo hace, o un pad si tienes uno. El Tx bajo (unos 35) va de la mano con un drop corto y caliente."
    },
-   "status": "draft",
-   "added": "2026-12-17",
+   "status": "live",
+   "added": "2026-12-18",
    "curve": "d03a"
   },
   {
@@ -393,10 +393,11 @@
     ],
     "a": "En el tap no hay cableado de la casa de por medio, así que un Tx tan alto quiere decir que el regreso está perdiendo señal afuera: el puerto del tap o la planta. Revisa el conector del tap, prueba otro puerto y escálalo si sigue alto. Adentro solo empeoró (53.0 en la oficina), que ya pasa el límite para cerrar."
    },
-   "status": "draft",
+   "status": "rejected",
    "added": "2026-12-17",
    "curve": "d04a",
-   "cmp": "d04b"
+   "cmp": "d04b",
+   "why": "Dillon, Dec 17"
   },
   {
    "id": "d05",
@@ -430,8 +431,8 @@
     ],
     "a": "Solo el canal de 16.4 MHz está bajo (24.5 dB); los demás leen de 37 a 44. El ruido es peor en la parte baja del regreso, y la SNR de upstream se mide en el headend para todo el nodo, así que esta casa puede no ser la fuente. En el ground block seguía baja (28.5). Asegúrate de que este drop no esté sumando (conectores, puertos abiertos) y luego repórtalo."
    },
-   "status": "draft",
-   "added": "2026-12-17",
+   "status": "live",
+   "added": "2026-12-18",
    "curve": "d05a",
    "cmp": "d05b"
   },
@@ -467,8 +468,8 @@
     ],
     "a": "Una pérdida igual en todas las frecuencias viene de splitters y otros pasivos, no del cable. El cable pierde más en la parte alta, así que inclina el escaneo. 16 dB es como dos splitters seguidos, o uno malo. Con el nivel tan bajo, el MER baja a unos 28–32 en el bloque OFDM, por debajo de la línea de 33. El Tx también subió unos 12 dB: la misma pérdida de regreso. Quita los splitters de más o cambia el splitter y vuelve a escanear."
    },
-   "status": "draft",
-   "added": "2026-12-17",
+   "status": "live",
+   "added": "2026-12-18",
    "curve": "d06a",
    "cmp": "d06b"
   },
@@ -504,8 +505,8 @@
     ],
     "a": "Un escaneo parejo no quiere decir una línea limpia. El ICFR es la ondulación a lo largo del bloque OFDM, y el main tap ratio muestra cuánto está trabajando la corrección de upstream del módem contra los ecos. 7.9 y −11 están mal los dos, y ya están en el tap, así que el eco está en la planta: un tap o conector flojo o dañado, o una línea rajada. El Tx también está disparejo (45 en dos canales, 51 en los otros). Repórtalo con el escaneo."
    },
-   "status": "draft",
-   "added": "2026-12-17",
+   "status": "live",
+   "added": "2026-12-18",
    "curve": "d07a",
    "cmp": "d07b"
   }
