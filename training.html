@@ -1626,8 +1626,8 @@ html[data-mode="light"] #m-uniform{--hue:#2563eb} html[data-mode="light"] #m-lad
       #lg-card{--pur:#a78bfa} html[data-mode="light"] #lg-card,html[data-theme="manual"] #lg-card{--pur:#7c3aed}
     </style>
     <h3>Why “logarithmic” matters: see it</h3>
-    <p>Drag the slider. The dB number moves in small, even steps, but the power under it multiplies. Every <span class="k">+10 dB is another ×10</span> and every <span class="k">+3 dB is another ×2</span>, so +30 dB is three steps up but 1,000 times the power.</p>
-    <div class="ctl"><label for="lg-db">Change</label><input type="range" id="lg-db" min="-30" max="30" step="1" value="10"><output id="lg-dbv">+10 dB</output></div>
+    <p>Drag the slider. The dB number moves in small, even steps, but the power under it multiplies. Every <span class="k">+10 dB is another ×10</span> and every <span class="k">+3 dB is another ×2</span>, so +20 dB is two steps up but 100 times the power.</p>
+    <div class="ctl"><label for="lg-db">Change</label><input type="range" id="lg-db" min="-30" max="20" step="1" value="10"><output id="lg-dbv">+10 dB</output></div>
     <div class="lgstats"><div class="lgstat"><small>Power becomes</small><b id="lg-mult">10×</b></div><div class="lgstat"><small>How you'd say it</small><b id="lg-say" style="font-size:16px">About 10 times stronger</b></div><div class="lgstat mtr"><small>On your meter (started at 0 dBmV)</small><b id="lg-dbmv">0 → +10 dBmV</b></div></div>
     <div id="lg-tog" role="group" aria-label="Chart scale"><button data-m="lin" class="on">Power view</button><button data-m="log">dB view</button></div>
     <svg id="lg-svg" role="img" aria-label="Power versus dB change"></svg>
@@ -1642,8 +1642,8 @@ html[data-mode="light"] #m-uniform{--hue:#2563eb} html[data-mode="light"] #m-lad
     function el(n,a,t){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]); if(t!=null)e.textContent=t; S.appendChild(e); return e;}
     function fmt(x){return x>=1?(x>=100?Math.round(x).toLocaleString():String(+x.toFixed(1))):'1/'+Math.round(1/x).toLocaleString()}
     function sg(d){return (d>0?'+':d<0?'\u2212':'')+Math.abs(d)}
-    function X(d){return L+(d+30)/60*(W-L-R);}
-    function Y(d){ return mode==='lin' ? H-B-(Math.pow(10,d/10)/1000)*(H-T-B) : H-B-(d+30)/60*(H-T-B); }
+    function X(d){return L+(d+30)/50*(W-L-R);}
+    function Y(d){ return mode==='lin' ? H-B-(Math.pow(10,d/10)/100)*(H-T-B) : H-B-(d+30)/50*(H-T-B); }
     function upd(){
       var d=+$('lg-db').value, m=Math.pow(10,d/10), s;
       $('lg-dbv').textContent=sg(d)+' dB';
@@ -1651,20 +1651,20 @@ html[data-mode="light"] #m-uniform{--hue:#2563eb} html[data-mode="light"] #m-lad
       if(d===0)s='No change';else if(Math.abs(d)===3)s=d>0?'About double':'About half';else if(d>0)s='About '+fmt(m)+' times stronger';else s='Only '+fmt(m)+' of what you had';
       $('lg-say').textContent=s; $('lg-dbmv').textContent='0 → '+sg(d)+' dBmV';
       S.innerHTML='';
-      var yt=mode==='lin'?[[0,'0'],[250,'250×'],[500,'500×'],[750,'750×'],[1000,'1000×']]:[[-30,'1/1000'],[-20,'1/100'],[-10,'1/10'],[0,'1×'],[10,'10×'],[20,'100×'],[30,'1000×']];
-      yt.forEach(function(t){ var y=mode==='lin'?H-B-t[0]/1000*(H-T-B):Y(t[0]); el('line',{x1:L,x2:W-R,y1:y,y2:y,stroke:'var(--line)'}); el('text',{x:L-6,y:y+4,'text-anchor':'end'},t[1]); });
-      (NAR?[-30,-10,10,30]:[-30,-20,-10,0,10,20,30]).forEach(function(t){ el('text',{x:X(t),y:H-12,'text-anchor':'middle'},sg(t)+' dB'); });
-      var p=''; for(var k=-30;k<=30;k+=0.5) p+=(k===-30?'M':'L')+X(k).toFixed(1)+' '+Y(k).toFixed(1);
+      var yt=mode==='lin'?[[0,'0'],[25,'25×'],[50,'50×'],[75,'75×'],[100,'100×']]:[[-30,'1/1000'],[-20,'1/100'],[-10,'1/10'],[0,'1×'],[10,'10×'],[20,'100×']];
+      yt.forEach(function(t){ var y=mode==='lin'?H-B-t[0]/100*(H-T-B):Y(t[0]); el('line',{x1:L,x2:W-R,y1:y,y2:y,stroke:'var(--line)'}); el('text',{x:L-6,y:y+4,'text-anchor':'end'},t[1]); });
+      (NAR?[-30,-10,10,20]:[-30,-20,-10,0,10,20]).forEach(function(t){ el('text',{x:X(t),y:H-12,'text-anchor':'middle'},sg(t)+' dB'); });
+      var p=''; for(var k=-30;k<=20;k+=0.5) p+=(k===-30?'M':'L')+X(k).toFixed(1)+' '+Y(k).toFixed(1);
       el('path',{d:p,fill:'none',stroke:'var(--pur)','stroke-width':3});
-      for(var k=-30;k<=30;k+=10) el('line',{x1:X(k),x2:X(k),y1:H-B,y2:Y(k),stroke:'var(--pur)','stroke-width':1,'stroke-dasharray':'3 4',opacity:.5});
+      for(var k=-30;k<=20;k+=10) el('line',{x1:X(k),x2:X(k),y1:H-B,y2:Y(k),stroke:'var(--pur)','stroke-width':1,'stroke-dasharray':'3 4',opacity:.5});
       el('line',{x1:X(d),x2:X(d),y1:H-B,y2:Y(d),stroke:'var(--acc)','stroke-width':2});
       el('circle',{cx:X(d),cy:Y(d),r:8,fill:'var(--acc)',stroke:'var(--panel)','stroke-width':2});
       var right=X(d)>W*0.62;
       el('text',{x:right?X(d)-12:X(d)+12,y:Math.max(T+14,Y(d)-10),'text-anchor':right?'end':'start','class':'lb'},d===0?'1×':(m>=1?fmt(m)+'×':fmt(m)));
       el('text',{x:L+2,y:18,'class':'lb'},mode==='lin'?'Power on its real scale':'Same power on the dB scale');
       $('lg-cap').textContent = mode==='lin'
-        ? (d<10 ? 'Looks flat down here? It\u2019s still changing, just too small to see next to 1,000×. That\u2019s why we switch to dB.' : 'Each 10 dB step across is the same size, but the curve jumps ×10 every time.')
-        : 'In dB the curve becomes a straight line: every 10 dB is the same step, whether it\u2019s 1/1000 → 1/100 or 100× → 1000×. That\u2019s why meters read in dB.';
+        ? (d<5 ? 'Looks flat down here? It\u2019s still changing, just too small to see next to 100×. That\u2019s why we switch to dB.' : 'Each 10 dB step across is the same size, but the curve jumps ×10 every time.')
+        : 'In dB the curve becomes a straight line: every 10 dB is the same step, whether it\u2019s 1/1000 → 1/100 or 10× → 100×. That\u2019s why meters read in dB.';
     }
     [].forEach.call($('lg-tog').children,function(b){ b.addEventListener('click',function(){ mode=b.getAttribute('data-m'); [].forEach.call($('lg-tog').children,function(x){x.classList.toggle('on',x===b);}); upd(); }); });
     $('lg-db').addEventListener('input',upd); upd();
