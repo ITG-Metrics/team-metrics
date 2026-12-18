@@ -1589,7 +1589,7 @@ html[data-mode="dark"] #backsc .scn .fade{background:radial-gradient(ellipse 60%
       .wcz-ls{display:flex;gap:8px 18px;flex-wrap:wrap;margin:10px 0}.wcz-l{display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--mut);cursor:default;padding:4px 8px;border-radius:8px;border:1px solid transparent}
       .wcz-l.on{border-color:var(--line);background:var(--panel2);color:var(--ink)}.wcz-l .rsx-sw{width:20px;height:11px;border-radius:3px;flex:none}
       #wcz-svg{display:block;width:100%;height:auto;touch-action:pan-y;cursor:crosshair}
-      .wcz-info{margin-top:10px;min-height:48px;padding:10px 14px;border-radius:10px;background:var(--panel2);border:1px solid var(--line);font-size:14.5px}
+      .wcz-info{transition:background .2s,border-color .2s;margin-top:10px;min-height:48px;padding:10px 14px;border-radius:10px;background:var(--panel2);border:1px solid var(--line);font-size:14.5px}
       .wcz-info b{color:var(--ink)}.wcz-info span{color:var(--mut)}
     </style>
     <h3>Qué lleva cada canal</h3>
@@ -1621,7 +1621,8 @@ html[data-mode="dark"] #backsc .scn .fade{background:radial-gradient(ellipse 60%
       var hot=el('rect',{x:P.l,y:P.t,width:W-P.l-P.r,height:H-P.t-P.b,fill:'transparent'}); svg.appendChild(hot);
       function pick(zi,f,lv){ bands.forEach(function(b,i){ b.setAttribute('opacity',i===zi?.2:.07); }); bars.forEach(function(b){ b[0].setAttribute('opacity',zi<0||b[1]===zi?.95:.3); });
         document.querySelectorAll('#wcz-card .wcz-l').forEach(function(l,i){ l.classList.toggle('on',i===zi); });
-        var z=Z[zi]; info.innerHTML=(f!=null?'<b>'+f+' MHz</b> · '+(lv>0?'+':'')+lv.toFixed(1)+' dBmV — ':'')+(z?'<b>'+z[3]+'</b> · '+z[4]+'<br><span>'+z[5]+'</span>':'<span>—</span>'); }
+        var z=Z[zi]; info.style.background=z?'color-mix(in srgb,'+z[2]+' 16%,var(--panel2))':''; info.style.borderColor=z?'color-mix(in srgb,'+z[2]+' 55%,var(--line))':''; info.style.boxShadow=z?'inset 4px 0 0 '+z[2]:'';
+        info.innerHTML=(f!=null?'<b>'+f+' MHz</b> · '+(lv>0?'+':'')+lv.toFixed(1)+' dBmV — ':'')+(z?'<b>'+z[3]+'</b> · '+z[4]+'<br><span>'+z[5]+'</span>':'<span>—</span>'); }
       function move(ev){ var r=svg.getBoundingClientRect(), x=(ev.clientX-r.left)/r.width*W, best=PTS[0], bd=1e9;
         PTS.forEach(function(p){ var d=Math.abs(xF(p[0])-x); if(d<bd){ bd=d; best=p; } });
         gl.setAttribute('x1',xF(best[0])); gl.setAttribute('x2',xF(best[0])); gl.setAttribute('opacity',.5); pick(zoneOf(best[0]),best[0],best[1]); }
