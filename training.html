@@ -6589,5 +6589,49 @@ document.addEventListener('play',function(e){ var v=e.target; if(!v||v.tagName!=
 </script>
 <script>(function(){ var c=document.getElementById('db-chain'); if(!c||!window.MutationObserver) return; new MutationObserver(function(){ c.scrollLeft=c.scrollWidth; }).observe(c,{childList:true}); })();</script>
 <script>(function(){var n=0,t=0,e=document.getElementById("rfico");if(!e)return;e.addEventListener("click",function(){var k=Date.now();n=(k-t<700)?n+1:1;t=k;if(n>=3){n=0;location.href="epon.html";}});})();</script>
+<style id="hdr2-css">/* Dec 17 (Dillon): header P3 (phone) + D2 (desktop). Off switch: HDR2=false in the script below. */
+html.hdr2 .top .brand #backsc{font-size:0 !important;background:none !important;border:0 !important;box-shadow:none !important;padding:0 !important;height:auto !important;min-width:0 !important;order:-1 !important;flex:0 0 100% !important;justify-content:flex-start !important;margin:0 !important;overflow:visible}
+html.hdr2 .top .brand #backsc>*{display:none !important}
+html.hdr2 .top .brand #backsc{display:flex !important;text-align:left !important;text-shadow:none !important}
+html.hdr2 .top .brand #backsc .h2l{display:inline !important;font-size:12.5px;font-weight:600;color:var(--mut);text-shadow:none !important;filter:none !important}
+html.hdr2 .top .brand #backsc:hover .h2l{color:var(--acc)}
+html.hdr2 .h2t,html.hdr2 .h2seg{display:none}
+@media(max-width:1099px){
+ html.hdr2 .top .brand{flex-wrap:wrap !important;align-items:center !important;gap:6px 8px !important}
+ html.hdr2 .top .brand #rfico{display:none !important}
+ html.hdr2 .top .brand>span:not(#rfico):not(.h2t){flex:1 1 auto !important;order:0 !important;white-space:nowrap}
+  html.hdr2 .top .brand{gap:6px !important} html.hdr2 .top .brand #langsw,html.hdr2 .top .brand .modebtn{flex:0 0 50px !important;width:50px !important;min-width:0 !important;height:26px !important;padding:0 !important;margin:0 !important}
+ html.hdr2 .top .brand #langsw{order:2 !important} html.hdr2 .top .brand .modebtn{order:4 !important;margin-left:6px !important}
+ html.hdr2 .h2t{display:inline;font-size:11.5px;font-weight:700;color:var(--mut);letter-spacing:.02em} html.hdr2 .h2t.on{color:var(--acc)}
+ html.hdr2 .top .brand .h2t{order:2 !important;flex:0 0 auto !important}}
+@media(min-width:1100px){
+ html.hdr2 .top .brand #langsw,html.hdr2 .top .brand .modebtn{display:none !important}
+ html.hdr2 .top .brand #backsc{margin-bottom:2px !important}
+ html.hdr2 .h2seg{display:flex;order:5;flex:0 0 100%;gap:6px;margin-top:4px;min-width:0}
+ html.hdr2 .h2g{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--panel2)}
+ html.hdr2 .h2g button{border:0;border-radius:0;background:transparent;color:var(--mut);font-size:12.5px;font-weight:600;line-height:1;font-family:inherit;padding:8px 9px;cursor:pointer;display:inline-flex;align-items:center;gap:5px;margin:0;box-shadow:none}
+ html.hdr2 .h2g button+button{border-left:1px solid var(--line)}
+ html.hdr2 .h2g button.on{background:var(--acc);color:#fff;cursor:default} html[data-mode="dark"].hdr2 .h2g button.on{color:#06281b}
+ html.hdr2 .h2g.lang{flex:1} html.hdr2 .h2g.lang button{flex:1;justify-content:center}}
+</style>
+<script>
+(function(){ var HDR2=true; if(!HDR2) return;
+  var ES=document.documentElement.lang==='es', br=document.querySelector('.top .brand'), ls=document.getElementById('langsw'), bk=document.getElementById('backsc'), mb=br&&br.querySelector('.modebtn');
+  if(!br||!ls||!bk||!mb) return; document.documentElement.classList.add('hdr2');
+  var l=document.createElement('span'); l.className='h2l'; l.textContent='← Back to Scorecard'; bk.appendChild(l);
+  function mk(t,c){ var e=document.createElement('span'); e.className='h2t '+c; e.textContent=t; e.setAttribute('aria-hidden','true'); return e; }
+  var ta=mk('EN','a'+(ES?'':' on')), tb=mk('ES','b'+(ES?' on':'')); br.insertBefore(ta,ls); ls.parentNode.insertBefore(tb,ls.nextSibling);
+  var sg=document.createElement('div'); sg.className='h2seg';
+  sg.innerHTML='<div class="h2g lang" role="group" aria-label="Language"><button type="button" data-l="en">English</button><button type="button" data-l="es">Español</button></div>'+
+    '<div class="h2g mode" role="group" aria-label="Light or dark"><button type="button" data-m="light" aria-label="Light">☀︎</button><button type="button" data-m="dark" aria-label="Dark">☾</button></div>';
+  br.appendChild(sg);
+  sg.querySelectorAll('[data-l]').forEach(function(b){ var on=(b.getAttribute('data-l')==='es')===ES; b.classList.toggle('on',on); b.setAttribute('aria-pressed',on?'true':'false');
+    b.addEventListener('click',function(){ if(!on) ls.click(); }); });
+  function cur(){ return document.documentElement.getAttribute('data-mode')==='dark'?'dark':'light'; }
+  function paint(){ var m=cur(); sg.querySelectorAll('[data-m]').forEach(function(b){ var on=b.getAttribute('data-m')===m; b.classList.toggle('on',on); b.setAttribute('aria-pressed',on?'true':'false'); }); }
+  sg.querySelectorAll('[data-m]').forEach(function(b){ b.addEventListener('click',function(){ if(b.getAttribute('data-m')!==cur()) mb.click(); setTimeout(paint,30); }); });
+  new MutationObserver(paint).observe(document.documentElement,{attributes:true,attributeFilter:['data-mode']}); paint();
+})();
+</script>
 </body>
 </html>
