@@ -451,6 +451,27 @@ html[data-mode="dark"] #backsc .scn .fade{background:radial-gradient(ellipse 60%
     #m-ftth .path button.on{background:color-mix(in srgb,var(--acc) 18%,var(--panel2));border-color:var(--acc);color:var(--ink)}
     #m-ftth .path button .pz{font-size:10.5px;color:var(--mut);display:block;line-height:1.1}
     #m-ftth .info{margin-top:12px;padding:12px 14px;border-radius:10px;background:var(--panel2);border:1px solid var(--line);min-height:96px}
+    #m-ftth .fm-wrap{margin-top:14px;border-radius:12px;background:var(--panel2);border:1px solid var(--line);padding:8px;overflow-x:auto}
+    #ftth-map{display:block;width:100%;min-width:560px;height:auto}
+    #ftth-map .fm-p{cursor:pointer;pointer-events:bounding-box} #ftth-map .fm-p:hover{filter:brightness(1.25)}
+    #ftth-map .fm-b{fill:color-mix(in srgb,var(--ink) 6%,transparent);stroke:var(--mut);stroke-width:2}
+    #ftth-map .fm-h{fill:color-mix(in srgb,var(--ink) 4%,transparent);stroke:var(--mut);stroke-width:2;stroke-linejoin:round}
+    #ftth-map .fm-dev{fill:var(--panel);stroke:var(--mut);stroke-width:1.6}
+    #ftth-map .fm-led{fill:#2fd39a}
+    #ftth-map .fm-f{fill:none;stroke:#f5b942;stroke-width:3;stroke-linecap:round} #ftth-map .fm-thick{stroke-width:5}
+    #ftth-map .fm-dim{opacity:.35}
+    #ftth-map .fm-sp{fill:var(--panel);stroke:#f5b942;stroke-width:2}
+    #ftth-map .fm-term{fill:var(--panel);stroke:#f5b942;stroke-width:2}
+    #ftth-map .fm-eth{stroke:#5aa9ff;stroke-width:3}
+    #ftth-map .fm-wifi{fill:none;stroke:#5aa9ff;stroke-width:2;stroke-linecap:round}
+    #ftth-map .fm-light{fill:#fff3c4;filter:drop-shadow(0 0 4px #f5b942)}
+    #ftth-map text{text-anchor:middle;font-family:inherit} #ftth-map .fm-t{font-size:14px;font-weight:700;fill:var(--ink)} #ftth-map .fm-t2{font-size:12.5px;font-weight:700;fill:var(--ink)} #ftth-map .fm-s{font-size:11.5px;fill:var(--mut)} #ftth-map .fm-sx{font-size:11px;font-weight:700;fill:#f5b942}
+    #ftth-map .fm-p.on .fm-f,#ftth-map .fm-p.on .fm-sp,#ftth-map .fm-p.on .fm-term{stroke:var(--acc);filter:drop-shadow(0 0 5px var(--acc))}
+    #ftth-map .fm-p.on .fm-b,#ftth-map .fm-p.on .fm-dev{stroke:var(--acc);stroke-width:3;filter:drop-shadow(0 0 5px var(--acc))}
+    #ftth-map .fm-p.on .fm-eth,#ftth-map .fm-p.on .fm-wifi{stroke:var(--acc)}
+    #ftth-map .fm-p.on text.fm-t,#ftth-map .fm-p.on text.fm-t2{fill:var(--acc)}
+    #m-ftth .fm-cap{font-size:12.5px;color:var(--mut);margin:6px 0 0}
+    @media (prefers-reduced-motion:reduce){#ftth-map .fm-light{display:none}}
     #m-ftth .info h4{margin:0 0 4px;font-size:16px} #m-ftth .info p{margin:0;font-size:14.5px}
     #m-ftth .lightbar{height:6px;border-radius:3px;margin:4px 0 12px;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--acc) 85%,#fff) 40%,transparent 60%) 0 0/300% 100%,var(--panel2);animation:lb 2.4s linear infinite}
     @keyframes lb{from{background-position:100% 0,0 0}to{background-position:-50% 0,0 0}}
@@ -473,6 +494,22 @@ html[data-mode="dark"] #backsc .scn .fade{background:radial-gradient(ellipse 60%
     <div class="lightbar" aria-hidden="true"></div>
     <div class="path" id="ftth-path"></div>
     <div class="info" id="ftth-info"></div>
+    <div class="fm-wrap"><svg id="ftth-map" viewBox="0 0 760 300" role="img" aria-label="Map of the fiber network from the hub to the house">
+      <defs><path id="fm-main" d="M110 150 C170 150 230 150 290 150 L330 150 C380 150 420 150 470 150 L490 150 C530 150 560 170 600 170 L630 170 L690 170"/></defs>
+      <g class="fm-p" data-i="0"><rect x="16" y="96" width="94" height="110" rx="8" class="fm-b"/><path d="M16 110 L63 74 L110 110" class="fm-b"/><rect x="34" y="132" width="58" height="34" rx="4" class="fm-dev"/><circle cx="44" cy="149" r="3" class="fm-led"/><circle cx="54" cy="149" r="3" class="fm-led"/><circle cx="64" cy="149" r="3" class="fm-led"/><text x="63" y="226" class="fm-t">Hub</text><text x="63" y="242" class="fm-s">OLT inside</text></g>
+      <g class="fm-p" data-i="1"><path d="M110 150 C170 150 230 150 290 150" class="fm-f fm-thick"/><text x="200" y="138" class="fm-t">Feeder fiber</text><text x="200" y="172" class="fm-s">can run miles</text></g>
+      <g class="fm-p" data-i="2"><rect x="290" y="132" width="40" height="36" rx="8" class="fm-sp"/><text x="310" y="155" class="fm-sx">1×32</text><text x="310" y="194" class="fm-t">Splitter</text><text x="310" y="210" class="fm-s">no power</text></g>
+      <g class="fm-p" data-i="3"><path d="M330 150 C380 150 400 70 470 70" class="fm-f"/><path d="M330 150 C380 150 420 150 470 150" class="fm-f"/><path d="M330 150 C380 150 400 230 470 230" class="fm-f"/><text x="400" y="104" class="fm-s">distribution</text></g>
+      <g class="fm-p" data-i="4"><rect x="470" y="58" width="20" height="24" rx="4" class="fm-term"/><rect x="470" y="138" width="20" height="24" rx="4" class="fm-term"/><rect x="470" y="218" width="20" height="24" rx="4" class="fm-term"/><text x="480" y="270" class="fm-t">Terminals</text><text x="480" y="286" class="fm-s">your “tap”</text></g>
+      <g class="fm-n"><path d="M490 70 L540 70" class="fm-f fm-dim"/><path d="M540 56 L558 42 L576 56 L576 84 L540 84 Z" class="fm-h fm-dim"/><path d="M490 230 L540 230" class="fm-f fm-dim"/><path d="M540 216 L558 202 L576 216 L576 244 L540 244 Z" class="fm-h fm-dim"/><text x="650" y="62" class="fm-s">other homes on the</text><text x="650" y="77" class="fm-s">same PON (same splitter)</text></g>
+      <g class="fm-p" data-i="5"><path d="M490 150 C530 150 560 170 600 170" class="fm-f"/><text x="545" y="148" class="fm-t">Drop</text></g>
+      <path d="M592 140 L660 104 L728 140 L728 214 L592 214 Z" class="fm-h"/><text x="660" y="234" class="fm-s">the customer’s home</text>
+      <g class="fm-p" data-i="6"><rect x="604" y="156" width="36" height="28" rx="5" class="fm-dev"/><circle cx="614" cy="170" r="3" class="fm-led"/><text x="622" y="200" class="fm-t2">ONT</text></g>
+      <g class="fm-p" data-i="7"><path d="M640 170 L670 170" class="fm-eth"/><rect x="670" y="156" width="46" height="28" rx="5" class="fm-dev"/><path d="M682 150 Q693 140 704 150 M686 145 Q693 138 700 145" class="fm-wifi"/><text x="693" y="200" class="fm-t2">Gateway</text></g>
+      <circle r="4.5" class="fm-light"><animateMotion dur="3.2s" repeatCount="indefinite"><mpath href="#fm-main"/></animateMotion></circle>
+      <circle r="4.5" class="fm-light"><animateMotion dur="3.2s" begin="1.6s" repeatCount="indefinite"><mpath href="#fm-main"/></animateMotion></circle>
+    </svg></div>
+    <p class="fm-cap">Tap any piece of the map, or a step above. The moving dots are the light.</p>
   </div>
 
   <div class="card">
@@ -531,8 +568,10 @@ html[data-mode="dark"] #backsc .scn .fade{background:radial-gradient(ellipse 60%
     var h=''; P.forEach(function(p,i){ if(i) h+='<span class="ar">→</span>'; h+='<button data-i="'+i+'">'+p[0]+'<span class="pz">'+p[1]+'</span></button>'; });
     $('ftth-path').innerHTML=h;
     function pick(i){ [].forEach.call($('ftth-path').querySelectorAll('button'),function(b){ b.classList.toggle('on',+b.dataset.i===i); });
+      if($('ftth-map')) [].forEach.call($('ftth-map').querySelectorAll('.fm-p'),function(g){ g.classList.toggle('on',+g.dataset.i===i); });
       $('ftth-info').innerHTML='<h4>'+P[i][0]+'</h4><p>'+P[i][2]+'</p>'; }
     $('ftth-path').addEventListener('click',function(e){ var b=e.target.closest('button'); if(b) pick(+b.dataset.i); }); pick(0);
+    if($('ftth-map')) $('ftth-map').addEventListener('click',function(e){ var g=e.target.closest('.fm-p'); if(g) pick(+g.dataset.i); });
 
     /* split ratio */
     var LOSS={8:10.5,16:14,32:17.5,64:21};
