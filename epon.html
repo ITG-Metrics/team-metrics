@@ -3136,7 +3136,7 @@ html[data-mode="dark"] #backsc .scn .fade{background:radial-gradient(ellipse 60%
     <div class="gtitle"><h3 style="margin:0">⬆ TX — upstream transmit level</h3><span class="pill" id="w-tx-st"></span></div>
     <div class="gval" id="w-tx-v"></div>
     <div id="w-tx-m"></div>
-    <div class="ctl" style="margin-top:12px"><input type="range" id="w-tx" min="28" max="58" step="0.5" value="44" aria-label="TX level"></div>
+    <div class="ctl" style="margin-top:12px"><input type="range" id="w-tx" min="20" max="60" step="0.5" value="44" aria-label="TX level"></div>
     <svg class="wviz" id="w-tx-g" viewBox="0 0 600 170" role="img" aria-label="The four upstream carriers the modem talks on. The green band is the pass window."></svg><p class="wcap">The four upstream carriers the modem talks on. The green band is the pass window.</p>
     <div class="cons" id="w-tx-c"></div>
   </div>
@@ -3172,7 +3172,7 @@ html[data-mode="dark"] #backsc .scn .fade{background:radial-gradient(ellipse 60%
     <svg class="wviz" id="w-om-g" viewBox="0 0 600 170" role="img" aria-label="Gray bars are the level, which stays the same. Purple dots are the MER of each group of subcarriers, and the thick purple line is the mean MER the PHT grades."></svg><p class="wcap">Like the meter's scan: <b>gray bars are the level</b> (left scale), and they don't move here. <b style="color:#a855f7">Purple dots are MER</b> for each group of subcarriers (right scale), and the thick purple line is the <b style="color:#a855f7">mean MER</b>, the number the PHT grades. A block can have a perfect level and still fail on MER.</p>
     <div class="cons" id="w-om-c"></div>
   </div>
-  <p style="font-size:12px">Fail lines match the PHT. SC-QAM RX fails past ±12 dBmV (12.0 passes, 12.1 fails), and an SC-QAM channel fails if its SNR is under 33 dB. OFDM slices fail past ±15 dBmV (below −15 or above +15), and an OFDM block fails if its mean MER is under 33 dB. TX fails under 33 or at 53 and up.</p>
+  <p style="font-size:12px">Fail lines match the PHT. SC-QAM RX fails past ±12 dBmV (12.0 passes, 12.1 fails), and an SC-QAM channel fails if its SNR is under 33 dB. OFDM slices fail past ±15 dBmV (below −15 or above +15), and an OFDM block fails if its mean MER is under 33 dB. TX fails under 25 or over 54.</p>
   <div class="take">In window isn't “as high as possible.” It's <span class="k">in the middle, with room either way.</span></div>
   <button class="scriptbtn" data-script="s-windows" style="margin-top:14px">🎙 Voiceover script</button>
   <div class="script" id="s-windows"><span class="lbl">Module 4 · ~0:55</span><p>Levels have a window, and the PHT grades you on it. For RX, every SC-QAM channel, the whole block from 108 to 633 megahertz, fails at plus or minus twelve — so aim near zero and give yourself room. For the OFDM blocks it's different: each slice fails below minus fifteen, and the whole block fails if its mean MER drops under thirty-three. For TX, the PHT fails under thirty-three, or at fifty-three and up. Up near fifty-three, the modem's shouting through loss in the upstream path. Passing by a hair isn't the goal — the middle of the window is, so it still passes next week.</p></div>
@@ -3461,7 +3461,7 @@ html[data-mode="dark"] #backsc .scn .fade{background:radial-gradient(ellipse 60%
       <tr class="bad"><td>29.2</td><td>0.0</td><td>—</td><td>—</td><td>40.4</td><td></td><td></td><td></td><td>2</td><td>Partial, Reg State &lt;&gt; 4</td></tr>
       <tr><td>35.6</td><td>46.8</td><td>−0.3</td><td>40.0</td><td>40.3</td><td>0</td><td>0</td><td>0.869</td><td>4</td><td>Pass</td></tr></table></div>
     <div class="collist">
-      <div><b>Tx Pwr</b> — how loud the modem transmits on that one channel (window 33–53).</div>
+      <div><b>Tx Pwr</b> — how loud the modem transmits on that one channel (window 25–54).</div>
       <div><b>Act TX</b> — the modem's <i>total</i> output, all channels added together. Here only one channel is sending, so it equals that channel: 46.8. See the next card.</div>
       <div><b>Rx Pwr</b> — what the CMTS hears. It's set to land near <b>0</b>.</div>
       <div><b>Cm SNR</b> — how clean this modem's signal is at the CMTS.</div>
@@ -3476,12 +3476,12 @@ html[data-mode="dark"] #backsc .scn .fade{background:radial-gradient(ellipse 60%
   <div class="card" style="grid-column:1/-1">
     <h3>Tx Pwr vs Act TX: one channel vs the whole modem</h3>
     <p><b>Tx Pwr</b> is per channel. <b>Act TX</b> is what the modem is really putting out: <span class="k">every upstream channel added together</span>. The modem has one transmitter, and all its channels share it. Two equal channels together are <span class="k">3 dB more</span> than one; four are 6 dB more; six are about 7.8 dB more.</p>
-    <div class="ctl"><label for="ax-tx">Tx Pwr per channel</label><input type="range" id="ax-tx" min="33" max="53" step="0.5" value="46"><output id="ax-txv">46.0 dBmV</output></div>
+    <div class="ctl"><label for="ax-tx">Tx Pwr per channel</label><input type="range" id="ax-tx" min="25" max="54" step="0.5" value="46"><output id="ax-txv">46.0 dBmV</output></div>
     <div class="seg" id="ax-n"><button type="button" data-n="1">1 channel</button><button type="button" data-n="4" class="on">4 channels</button><button type="button" data-n="6">6 channels</button></div>
     <div class="ax-bars" id="ax-bars"></div>
     <div class="ax-out"><div><small>Each channel</small><b id="ax-each">46.0</b></div><div class="ax-plus">+</div><div><small>For the number of channels</small><b id="ax-add">+6.0</b></div><div class="ax-plus">=</div><div class="ax-tot"><small>Act TX</small><b id="ax-tot">52.0</b></div></div>
     <div class="collist plain" style="margin-top:12px">
-      <div><b>Don't compare Act TX to the 33–53 window.</b> That window is for Tx Pwr, one channel at a time. Act TX is always higher when more than one channel is sending.</div>
+      <div><b>Don't compare Act TX to the 25–54 window.</b> That window is for Tx Pwr, one channel at a time. Act TX is always higher when more than one channel is sending.</div>
       <div><b>More channels, less room per channel.</b> The modem can only put out so much in total. On a node with 6 upstream channels, each one runs out of room sooner than on a node with 4.</div>
       <div><b>Act TX equal to Tx Pwr?</b> Only one channel is sending. Check Reg St on the others: that's a partial upstream, like case 5.</div>
     </div>
@@ -3534,6 +3534,16 @@ html[data-mode="dark"] #backsc .scn .fade{background:radial-gradient(ellipse 60%
     <div class="take">Read it as a trend, not a pass/fail number. <span class="k">High and steady</span> means the connection has been healthy all week. <span class="k">A gap between now and the 7-day low</span> means something happened this week. <span class="k">A noticeably lower score with a warning</span> means the customer has been having trouble on and off — even if every RF section passes today. Treat it as a heads-up: re-make the fittings, check the drop and tap levels, and look for damaged cable before you leave, because that's the job that turns into a repeat.</div>
   </div>
 
+  <div class="card" id="pwo-card">
+    <h3>Port SNR under 27: the node's fail, not this house</h3>
+    <p>The PHT fails <b>USSNR</b> when <b>Port SNR drops under 27</b>. Port SNR is the whole upstream port at the CMTS, so it covers <span class="k">every home on the node</span>, not just this one.</p>
+    <div class="collist plain">
+      <div><b>Read Cm SNR next to it.</b> If this modem's Cm SNR is fine and only Port SNR is low, the noise is coming from somewhere else on the node.</div>
+      <div><b>Make sure this house isn't adding to it.</b> Tight fittings, every open port terminated, and an ingress scan on the drop.</div>
+      <div><b>Check whether maintenance knows.</b> Most of the time they do. The job then closes as a <b>pass with override (PWO)</b>, with a note that it's a node issue.</div>
+      <div><b>If they don't know,</b> report it to maintenance before you close it out.</div>
+    </div>
+  </div>
   <div class="card">
     <h3>8 · Fails that aren't RF</h3>
     <div class="collist">
@@ -3800,7 +3810,7 @@ html[data-mode="dark"] #backsc .scn .fade{background:radial-gradient(ellipse 60%
     <h3>What upstream trouble looks like</h3>
     <div class="collist plain">
       <div><b>The customer says</b> — uploads are slow, video calls freeze or cut out, games lag, “the internet drops for a minute and comes back.”</div>
-      <div><b>The PHT says</b> — TX fails (53 and up, or under 33), USREG (partial upstream), RANGING_STATUS, T3 or T4 timeouts, resets climbing.</div>
+      <div><b>The PHT says</b> — TX fails (over 54, or under 25), USREG (partial upstream), RANGING_STATUS, T3 or T4 timeouts, resets climbing.</div>
       <div><b>Your meter says</b> — often nothing. Downstream can look perfect while the upstream is a mess, because they ride on different frequencies.</div>
     </div>
   </div>
@@ -3808,7 +3818,7 @@ html[data-mode="dark"] #backsc .scn .fade{background:radial-gradient(ellipse 60%
   <div class="card">
     <h3>The readings that matter</h3>
     <div class="collist plain">
-      <div><b>TX</b> — how loud the modem has to talk. Window 33–53. Judge it against the <b>tap value</b>: low-to-mid 40s is normal on a 23 tap, a warning sign on an 8.</div>
+      <div><b>TX</b> — how loud the modem has to talk. Window 25–54. Judge it against the <b>tap value</b>: low-to-mid 40s is normal on a 23 tap, a warning sign on an 8.</div>
       <div><b>T3</b> — the modem called out and the CMTS didn't answer. Usually noise or a TX problem on the way up.</div>
       <div><b>T4</b> — the modem missed its regular check-ins. Enough of those and it <b>resets</b> and starts over.</div>
       <div><b>Rx at the CMTS</b> — what the CMTS hears. It steers every modem to land near 0, so it's rarely the clue. TX is.</div>
@@ -3825,7 +3835,7 @@ html[data-mode="dark"] #backsc .scn .fade{background:radial-gradient(ellipse 60%
       <div><small style="color:var(--mut)">In the house</small><div class="up-parts" id="up-parts"></div></div>
     </div>
     <div class="up-meter" aria-hidden="true"><i id="up-needle"></i></div>
-    <div class="up-scale"><span>25</span><span>33</span><span>40</span><span>47</span><span>53</span><span>57</span></div>
+    <div class="up-scale"><span>25</span><span>35</span><span>45</span><span>54</span><span>57</span></div>
     <div class="tp-read" id="up-read" style="margin-top:12px"></div>
     <div class="take" id="up-take"></div>
     <p style="font-size:12px;margin:10px 0 0">Approximate numbers to show the pattern: the starting TX per tap value (about 43 on a 23 tap, about 36 on an 8) and the part losses are estimates, not a spec. Your plant's real numbers can run a few dB either way. Upstream rides on low frequencies (about 5–85 MHz), so cable costs much less going up than coming down; splitters cost about the same both ways.</p>
@@ -4089,7 +4099,7 @@ html[data-mode="dark"] #backsc .scn .fade{background:radial-gradient(ellipse 60%
   <div class="cs-stats">
     <div class="cs-stat" style="--cc:#e0446a"><b>±12 dBmV</b><span>SC-QAM RX fail line</span></div>
     <div class="cs-stat" style="--cc:#9a5ae6"><b>33 dB</b><span>SNR and MER floor</span></div>
-    <div class="cs-stat" style="--cc:#d9731f"><b>53 dBmV</b><span>TX too hot</span></div>
+    <div class="cs-stat" style="--cc:#d9731f"><b>54 dBmV</b><span>TX too hot</span></div>
     <div class="cs-stat" style="--cc:#138ea0"><b>±15 dBmV</b><span>OFDM slice window</span></div>
     <div class="cs-stat" style="--cc:#dc2626"><b>−30</b><span>Ingress scan fails</span></div>
   </div>
@@ -4099,7 +4109,7 @@ html[data-mode="dark"] #backsc .scn .fade{background:radial-gradient(ellipse 60%
       <tr><td>SC-QAM SNR</td><td>under 33 dB</td></tr>
       <tr><td>OFDM slice</td><td>past ±15 dBmV</td></tr>
       <tr><td>OFDM mean MER</td><td>under 33 dB</td></tr>
-      <tr><td>TX</td><td>under 33 or 53 and up</td></tr>
+      <tr><td>TX</td><td>under 25 or over 54</td></tr>
       <tr><td>Ingress scan</td><td>−30 or higher fails; past −40 look closer (meter on the drop, port 1)</td></tr></table></div>
     <div class="cs-box" style="--cc:#138ea0;--ic:'📊'"><h3>Bands (mid-split)</h3><table>
       <tr><td>Upstream</td><td>SC-QAM 16.4 · 22.8 · 29.2 · 35.6 MHz + OFDMA to ~85 MHz</td></tr>
@@ -4864,7 +4874,7 @@ function grpLabel(g){ return (g.n>=1&&g.n<=5?g.n+' · ':'')+g.name; }
   /* ================= 4. Windows ================= */
   (function(){
     var rx=makeMeter($('w-rx-m'),{min:-16,max:16,signed:true,zones:[[-16,-12,'zr'],[-12,-9,'za'],[-9,9,'zg'],[9,12,'za'],[12,16,'zr']],ticks:[-16,-12,-9,0,9,12,16]});
-    var tx=makeMeter($('w-tx-m'),{min:28,max:58,zones:[[28,33,'zr'],[33,35,'za'],[35,51,'zg'],[51,53,'za'],[53,58,'zr']],ticks:[28,33,35,43,51,53,58]});
+    var tx=makeMeter($('w-tx-m'),{min:20,max:60,zones:[[20,25,'zr'],[25,30,'za'],[30,50,'zg'],[50,54,'za'],[54,60,'zr']],ticks:[20,25,30,40,50,54,60]});
     function rxR(){ var v=+$('w-rx').value; $('w-rx-v').textContent=fmt(v)+' dBmV'; rx.set(v); rxV(v);
       var st=$('w-rx-st'), c=$('w-rx-c');
       if(Math.round(v*10)/10<-12){ pill(st,'st-r','Fails PHT — too low'); c.textContent='Past −12 dBmV the PHT fails it — even −12.1. (−12.0 itself still passes.) Too weak: errors, pixelation, dropouts. Hunt the loss — splitters, bad cable, bad fittings.'; }
@@ -4874,9 +4884,9 @@ function grpLabel(g){ return (g.n>=1&&g.n<=5?g.n+' · ':'')+g.name; }
       else { pill(st,'st-g','In window'); c.textContent = Math.abs(v)<=3 ? 'Right where you want it — room in both directions.' : 'In window, with room before either fail line.'; } }
     function txR(){ var v=+$('w-tx').value; $('w-tx-v').textContent=v.toFixed(1)+' dBmV'; tx.set(v); txV(v);
       var st=$('w-tx-st'), c=$('w-tx-c');
-      if(v>=53){ pill(st,'st-r','Fails PHT — too high'); c.textContent='The PHT fails TX at 53 and up. The modem is near max power fighting loss in the upstream path — splitters, fittings, bad cable. Expect drops and T3 timeouts.'; }
-      else if(v<33){ pill(st,'st-r','Fails PHT — too low'); c.textContent='The PHT fails TX under 33. The upstream path is too hot — look for a missing return pad or a short, direct run.'; }
-      else if(v>51){ pill(st,'st-a','Passes — close to the line'); c.textContent='Passes, but within 2 dB of the 53 fail line. Find the extra upstream loss before it tips over.'; }
+      if(v>54){ pill(st,'st-r','Fails PHT — too high'); c.textContent='The PHT fails TX over 54. The modem is near max power fighting loss in the upstream path — splitters, fittings, bad cable. Expect drops and T3 timeouts.'; }
+      else if(v<33){ pill(st,'st-r','Fails PHT — too low'); c.textContent='The PHT fails TX under 25. The upstream path is too hot — look for a missing return pad or a short, direct run.'; }
+      else if(v>52){ pill(st,'st-a','Passes — close to the line'); c.textContent='Passes, but within 2 dB of the 54 fail line. Find the extra upstream loss before it tips over.'; }
       else if(v<35){ pill(st,'st-a','Passes — close to the line'); c.textContent='Passes, but within 2 dB of the 33 fail line. The path is running hot — often a missing pad.'; }
       else { pill(st,'st-g','In window'); c.textContent='Healthy — the modem is talking at a comfortable volume, with room before either fail line.'; } }
     var of=makeMeter($('w-of-m'),{min:-40,max:22,signed:true,zones:[[-40,-15,'zr'],[-15,-12,'za'],[-12,12,'zg'],[12,15,'za'],[15,22,'zr']],ticks:[-40,-30,-15,0,15]});
@@ -4929,9 +4939,9 @@ function grpLabel(g){ return (g.n>=1&&g.n<=5?g.n+' · ':'')+g.name; }
       tag(g,(x1+x2)/2,yb2-3,(NARROW?'SC-QAM block · 108–633 MHz':'SC-QAM block · 108–633 MHz · ~88 channels, 6 MHz each'),'middle','var(--dot)');
       hline(g,12,ya,yb,'var(--bad)','5 4','+12 fail'); hline(g,-12,ya,yb,'var(--bad)','5 4','−12 fail'); }
     function txV(v){ var g=vz('w-tx-g'),ya=20,yb=60,xa=10,xb=42;
-      band(g,33,53,ya,yb,'var(--acc)',.13); axes(g,ya,yb,[20,33,43,53,60],xa,xb,[16.4,22.8,29.2,35.6],'dBmV');
-      [16.4,22.8,29.2,35.6].forEach(function(f,i){ var lv=v+JIT[i]*.6; chan(g,f-3,f+3,lv,ya,xa,xb,ya,yb,stc(lv,function(x){return x>=35&&x<=51;},function(x){return x>=33&&x<53;})); });
-      hline(g,53,ya,yb,'var(--bad)','5 4','53 fail'); hline(g,33,ya,yb,'var(--bad)','5 4','33 fail'); }
+      band(g,25,54,ya,yb,'var(--acc)',.13); axes(g,ya,yb,[20,25,40,54,60],xa,xb,[16.4,22.8,29.2,35.6],'dBmV');
+      [16.4,22.8,29.2,35.6].forEach(function(f,i){ var lv=v+JIT[i]*.6; chan(g,f-3,f+3,lv,ya,xa,xb,ya,yb,stc(lv,function(x){return x>=30&&x<=50;},function(x){return x>=25&&x<=54;})); });
+      hline(g,54,ya,yb,'var(--bad)','5 4','54 fail'); hline(g,25,ya,yb,'var(--bad)','5 4','25 fail'); }
     var NZ=[]; for(var i=0;i<60;i++) NZ.push((Math.sin(i*2.3)+Math.sin(i*5.1))*1.1);
     function qmV(v){ var g=vz('w-qm-g'),ya=-55,yb=5,xa=0,xb=30;
       axes(g,ya,yb,[-50,-33,0],xa,xb,[],'dB'); var fl=-v;
@@ -5200,7 +5210,7 @@ function grpLabel(g){ return (g.n>=1&&g.n<=5?g.n+' · ':'')+g.name; }
       ['rx-tx','Downstream vs upstream','What does RX measure?',['The power of each downstream channel arriving at the modem','How loud the modem transmits','How clean the signal is'],0,'RX is downstream receive level, per channel. TX is how loud the modem transmits upstream. MER is how clean.'],
       ['quality','Strength vs quality','A channel reads +2 dBmV, right in the middle of the window, but its MER is 27 dB. What’s going on?',['Plenty of signal, but it’s dirty: noise or interference is getting in','The level is too low','Nothing, MER doesn’t matter if the level is good'],0,'Strength and quality are different things. A good level with poor MER means noise is mixed in, often ingress.'],
       ['windows','Levels in spec','An SC-QAM channel reads exactly +12.0 dBmV. Another reads +12.1. What does the PHT say?',['+12.0 passes, +12.1 fails','Both fail','Both pass'],0,'The SC-QAM fail line is past ±12. Exactly 12.0 passes, even 12.1 over fails.'],
-      ['windows','Levels in spec','The modem’s TX is 54 dBmV. What does that tell you?',['It fails: the modem is shouting, there’s too much upstream loss','It’s healthy, higher TX is better','It fails because TX is too low'],0,'TX fails at 53 and above, and below 33. A high TX means the modem has to work hard to be heard: too much loss on the way back.'],
+      ['windows','Levels in spec','The modem’s TX is 55 dBmV. What does that tell you?',['It fails: the modem is shouting, there’s too much upstream loss','It’s healthy, higher TX is better','It fails because TX is too low'],0,'TX fails over 54, and under 25. A high TX means the modem has to work hard to be heard: too much loss on the way back.'],
       ['windows','Levels in spec','Which of these fails the PHT on the downstream?',['An SC-QAM channel with SNR of 31 dB','An OFDM slice at −14 dBmV','An SC-QAM channel at −11.5 dBmV'],0,'SC-QAM SNR fails under 33 dB. OFDM slices fail past ±15, and SC-QAM levels fail past ±12, so the other two pass.'],
       ['tap','The tap','What does a bigger tap number (23 vs 8) mean?',['The tap takes more off the hardline, so the house gets less','The tap gives the house more signal','The tap has more ports'],0,'The tap value is how much it takes away. Big numbers go where the hardline is strongest, right after an amp.'],
       ['tap','The tap','Two houses, both with TX at 45 dBmV. One is on a 23 tap, one on an 8 tap. Which one is a concern?',['The house on the 8 tap','The house on the 23 tap','Neither'],0,'The tap value costs the same on the way back up. TX in the mid 40s is normal on a 23 tap; on an 8 tap it means extra loss in the house.'],
@@ -5411,9 +5421,9 @@ function grpLabel(g){ return (g.n>=1&&g.n<=5?g.n+' · ':'')+g.name; }
       {t:"Gain",a:"",c:"levels",m:"decibel",d:"Signal added by an amplifier. The opposite of loss.",tip:"An amp can hide a bad drop instead of fixing it — find the loss first."},
       {t:"Tilt",a:"slope, uphill, downhill, positive tilt, negative tilt",c:"levels",m:"scan",d:"The slope across the band. Downhill (negative) means the high channels sit lower — what a long cable run does. Uphill (positive) means the high channels sit higher — common right after an amplifier. Flat at the modem is the goal.",tip:"Loss tilts; faults cliff. A smooth ramp can be corrected — a sudden drop can't."},
       {t:"RX",a:"downstream power, receive level",c:"levels",m:"windows",d:"The power of each downstream channel arriving at the modem. The PHT fails any SC-QAM channel past ±12 dBmV (12.0 passes, 12.1 fails) — aim near 0 to keep room on both sides.",tip:"Too hot fails just like too low — both cause errors."},
-      {t:"TX",a:"upstream power, transmit level",c:"levels",m:"windows",d:"How loud the modem has to transmit for the headend to hear it. The PHT fails TX under 33 dBmV or at 53 and up.",tip:"High TX means the modem is shouting through loss in the upstream path."},
+      {t:"TX",a:"upstream power, transmit level",c:"levels",m:"windows",d:"How loud the modem has to transmit for the headend to hear it. The PHT fails TX under 25 dBmV or over 54.",tip:"High TX means the modem is shouting through loss in the upstream path."},
       {t:"Window",a:"in spec, in range",c:"levels",m:"windows",d:"The passing range for a level or reading. In window means it passes — ideally near the middle, with room on both sides.",tip:""},
-      {t:"PHT",a:"",c:"field",m:"windows",d:"The test run at the end of a job that grades the modem's levels and signal pass/fail. SC-QAM RX fails past ±12 dBmV and SC-QAM SNR under 33 dB; OFDM slices fail past ±15 dBmV; OFDM mean MER fails under 33 dB; TX fails under 33 or at 53 and up.",tip:"Passing by a hair isn't a fix — aim for the middle so it still passes next week."},
+      {t:"PHT",a:"",c:"field",m:"windows",d:"The test run at the end of a job that grades the modem's levels and signal pass/fail. SC-QAM RX fails past ±12 dBmV and SC-QAM SNR under 33 dB; OFDM slices fail past ±15 dBmV; OFDM mean MER fails under 33 dB; TX fails under 25 or over 54.",tip:"Passing by a hair isn't a fix — aim for the middle so it still passes next week."},
       {t:"MER",a:"modulation error ratio, mean MER",c:"quality",m:"quality",d:"How clean the signal is — how close each received symbol lands to where it should. Higher is better. On the PHT, an OFDM block fails if its mean MER is under 33 dB.",tip:"Level is how loud; MER is how clear. A strong signal can still have bad MER."},
       {t:"MER 2nd percentile",a:"MER low 2nd percentile",c:"quality",m:"windows",d:"The MER of the worst 2% of an OFDM block's subcarriers. It catches a narrow bad spot that a healthy-looking mean can hide.",tip:"Good mean, bad 2nd percentile? Look for a narrow notch or ingress inside the block."},
       {t:"SNR",a:"signal-to-noise ratio",c:"quality",m:"quality",d:"How far the signal sits above the noise. A close cousin of MER — many modems and meters label downstream MER as SNR.",tip:""},
@@ -5740,22 +5750,22 @@ function grpLabel(g){ return (g.n>=1&&g.n<=5?g.n+' · ':'')+g.name; }
     PARTS.forEach(function(p){ var b=document.createElement('button'); b.innerHTML=p[1]+' <small style="color:var(--mut)">−'+p[2]+'</small>'; b.setAttribute('data-p',p[0]);
       b.addEventListener('click',function(){ on[p[0]]=!on[p[0]]; paint(); }); partsEl.appendChild(b); });
     var sc=document.querySelector('#m-upstream .up-scale'); sc.innerHTML=''; sc.style.position='relative'; sc.style.height='16px';
-    [25,33,40,47,53,57].forEach(function(v){ var s=document.createElement('span'); s.textContent=v; s.style.position='absolute'; s.style.left=((v-LO)/(HI-LO)*100)+'%'; s.style.transform=v===LO?'none':(v===HI?'translateX(-100%)':'translateX(-50%)'); sc.appendChild(s); });
+    [25,35,45,54,57].forEach(function(v){ var s=document.createElement('span'); s.textContent=v; s.style.position='absolute'; s.style.left=((v-LO)/(HI-LO)*100)+'%'; s.style.transform=v===LO?'none':(v===HI?'translateX(-100%)':'translateX(-50%)'); sc.appendChild(s); });
     var mt=document.querySelector('#m-upstream .up-meter');
     function pc(v){ return ((v-LO)/(HI-LO)*100).toFixed(2)+'%'; }
-    mt.style.background='linear-gradient(90deg,color-mix(in srgb,var(--bad) 35%,var(--panel2)) 0 '+pc(33)+',color-mix(in srgb,var(--acc) 30%,var(--panel2)) '+pc(33)+' '+pc(47)+',color-mix(in srgb,var(--warn) 35%,var(--panel2)) '+pc(47)+' '+pc(53)+',color-mix(in srgb,var(--bad) 35%,var(--panel2)) '+pc(53)+' 100%)';
+    mt.style.background='linear-gradient(90deg,color-mix(in srgb,var(--bad) 35%,var(--panel2)) 0 '+pc(25)+',color-mix(in srgb,var(--acc) 30%,var(--panel2)) '+pc(25)+' '+pc(48)+',color-mix(in srgb,var(--warn) 35%,var(--panel2)) '+pc(48)+' '+pc(54)+',color-mix(in srgb,var(--bad) 35%,var(--panel2)) '+pc(54)+' 100%)';
     function paint(){
       tapsEl.querySelectorAll('button').forEach(function(b){ b.classList.toggle('on',+b.getAttribute('data-v')===tap); });
       partsEl.querySelectorAll('button').forEach(function(b){ b.classList.toggle('on',!!on[b.getAttribute('data-p')]); });
       var base=36+(tap-8)*0.47, add=0, list=[]; PARTS.forEach(function(p){ if(on[p[0]]){ add+=p[2]; list.push(p[1].toLowerCase()); } });
       var tx=base+add; $('up-needle').style.left='calc('+pc(Math.max(LO,Math.min(HI,tx)))+' - 2px)';
-      var st= tx>=53?['st-r','TX fail: 53 and up']: tx<33?['st-r','TX fail: under 33']: tx>=47?['st-a','In window, but high']:['st-g','In window'];
+      var st= tx>54?['st-r','TX fail: over 54']: tx<25?['st-r','TX fail: under 25']: tx>=48?['st-a','In window, but high']:['st-g','In window'];
       $('up-read').innerHTML='<div class="stat"><small>Tap '+tap+' with a normal drop</small><b>'+base.toFixed(1)+' dBmV</b></div>'+
         '<div class="stat"><small>Added in the house</small><b>+'+add.toFixed(1)+' dB</b></div>'+
         '<div class="stat"><small>Modem TX</small><b>'+tx.toFixed(1)+' dBmV</b> <span class="pill '+st[0]+'">'+st[1]+'</span></div>';
       var t;
-      if(tx>=53) t='<b>Fails.</b> The modem can’t talk loud enough to make up for '+(add?'the '+add.toFixed(1)+' dB the house adds':'this much loss')+'. '+(add?'Take out the extra splitting and fix the fittings before anything else.':'With nothing added in the house, look at the drop and the tap.');
-      else if(add>=7) t='<b>Passes, but the house is costing '+add.toFixed(1)+' dB.</b> '+(53-tx<4?'Only '+(53-tx).toFixed(1)+' dB left before 53: one more bad fitting and it fails.':(tap>=17?'The same house on an 8 tap would read about '+(36+add).toFixed(1)+'.':'There\u2019s still room before 53, but that much loss is worth cleaning up.'))+' Home-run the modem if you can.';
+      if(tx>54) t='<b>Fails.</b> The modem can’t talk loud enough to make up for '+(add?'the '+add.toFixed(1)+' dB the house adds':'this much loss')+'. '+(add?'Take out the extra splitting and fix the fittings before anything else.':'With nothing added in the house, look at the drop and the tap.');
+      else if(add>=7) t='<b>Passes, but the house is costing '+add.toFixed(1)+' dB.</b> '+(54-tx<4?'Only '+(54-tx).toFixed(1)+' dB left before 54: one more bad fitting and it fails.':(tap>=17?'The same house on an 8 tap would read about '+(36+add).toFixed(1)+'.':'There\u2019s still room before 54, but that much loss is worth cleaning up.'))+' Home-run the modem if you can.';
       else if(tx>=47) t='<b>Getting high.</b> The '+tap+' tap accounts for about '+base.toFixed(0)+' of it and the house adds '+add.toFixed(1)+' dB. Trim the house losses so there’s room before 53.';
       else t='<b>Healthy.</b> The modem has room to spare. '+(tap<=11?'On a small tap, keep it that way: keep the in-home splitting to a minimum.':'');
       $('up-take').innerHTML=t;
@@ -5882,7 +5892,7 @@ function grpLabel(g){ return (g.n>=1&&g.n<=5?g.n+' · ':'')+g.name; }
         'PHT fails at the tap, or WAN Score keeps showing trouble with a clean drop.',[['localize','Is it even RF?'],['pht','Reading a PHT']]],
       ['net','🔌','Internet drops / modem keeps rebooting','“It cuts out for a minute and comes back.”',
         ['PHT: T3/T4 timeouts, TX, resets, partial upstream (USREG)','WAN Score for the last week'],
-        ['TX too high (53+) from too much loss in the house','Noise getting into the upstream through a bad fitting or open port','A failing modem or power supply'],
+        ['TX too high (over 54) from too much loss in the house','Noise getting into the upstream through a bad fitting or open port','A failing modem or power supply'],
         ['Cut the in-home loss: fewer splitters, modem on the first leg','Re-make fittings, terminate open ports','Home-run test: modem at the ground block, re-run the PHT'],
         'Still timing out with the modem connected at the tap, or Port SNR is low for the whole node.',[['upstream','Upstream'],['pht','Reading a PHT']]],
       ['net','🎥','Slow uploads / choppy video calls','“My Zoom calls freeze” or “Uploads take forever.”',
@@ -6059,7 +6069,7 @@ function grpLabel(g){ return (g.n>=1&&g.n<=5?g.n+' · ':'')+g.name; }
       quality:[['Level +3 dBmV, MER 39 dB. How is this channel?',['Healthy: good level and clean','Too hot','Dirty'],'In the window and MER in the high 30s: strong and clean.'],
         ['Turning the signal up with an amp fixes low MER.',['False: the amp turns up the noise too','True','Only on OFDM'],'Noise that’s already mixed in gets amplified along with the signal. Find where it’s getting in.']],
       windows:[['An SC-QAM channel reads −12.0 dBmV. Pass or fail?',['Pass','Fail'],'The fail line is past ±12. Exactly −12.0 still passes.'],
-        ['TX reads 31 dBmV. What does that say?',['Fails low: the modem is barely talking, often too little loss or a hot plant','Perfect, lower is better','Nothing, TX doesn’t matter'],'TX fails under 33 as well as at 53 and up.']],
+        ['TX reads 23 dBmV. What does that say?',['Fails low: the modem is barely talking, often too little loss or a hot plant','Perfect, lower is better','Nothing, TX doesn’t matter'],'TX fails under 25 as well as over 54.']],
       scan:[['Normal downstream tilt at the modem looks like…',['Lows a little higher than highs, a gentle slope','Perfectly flat','Highs much higher than lows'],'Cable loses more at high frequencies, so a normal scan slopes gently downhill.'],
         ['A scan slopes uphill (highs hotter than lows) at the modem. What’s a likely cause?',['A short run right off a hot tap near the amp','A long run of RG6','A suck-out'],'Equalizers and plant tilt push the highs up. A short drop doesn’t take that tilt back out.']],
       impairments:[['Levels fine, MER dives on 627 and 633 MHz only. What is it?',['Cell (LTE) ingress','Roll-off','Tilt'],'Those channels sit in the 600 MHz cell band. Something is letting outside signal in.'],
