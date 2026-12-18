@@ -2796,10 +2796,91 @@ html[data-mode="dark"] #backsc .scn .fade{background:radial-gradient(ellipse 60%
     <svg class="wviz" id="w-om-g" viewBox="0 0 600 170" role="img" aria-label="Gray bars are the level, which stays the same. Purple dots are the MER of each group of subcarriers, and the thick purple line is the mean MER the PHT grades."></svg><p class="wcap">Like the meter's scan: <b>gray bars are the level</b> (left scale), and they don't move here. <b style="color:#a855f7">Purple dots are MER</b> for each group of subcarriers (right scale), and the thick purple line is the <b style="color:#a855f7">mean MER</b>, the number the PHT grades. A block can have a perfect level and still fail on MER.</p>
     <div class="cons" id="w-om-c"></div>
   </div>
+  <div class="card" id="o12-card">
+    <style>
+      #o12-card .o12-two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0} @media(max-width:700px){#o12-card .o12-two{grid-template-columns:1fr}}
+      #o12-card .o12-b{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px 14px} #o12-card .o12-b h4{margin:0 0 6px;font-size:15px}
+      #o12-card .o12-b.a h4{color:var(--dot)} #o12-card .o12-b.b h4{color:#7aa2ff}
+      #o12-card .o12-note{font-size:14px;margin:8px 0 0;color:var(--mut)} #o12-card .o12-note b{color:var(--ink)}
+      #o12-card .o12-sc{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 12px}
+      #o12-card .o12-sc button{background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:7px 13px;font:inherit;font-size:13.5px;cursor:pointer}
+      #o12-card .o12-sc button.on{border-color:var(--hue,var(--acc));background:color-mix(in srgb,var(--hue,var(--acc)) 16%,var(--panel2));font-weight:600}
+      #o12-svg{display:block;width:100%;height:auto;touch-action:pan-y;cursor:crosshair}
+      #o12-card .o12-x{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px} @media(max-width:700px){#o12-card .o12-x{grid-template-columns:1fr}}
+      #o12-card .o12-x div{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px} #o12-card .o12-x small{display:block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-bottom:4px}
+      #o12-card .o12-x div:last-child{border-color:color-mix(in srgb,var(--acc) 45%,var(--line))}
+      #o12-card table.o12-n{width:100%;border-collapse:collapse;margin-top:10px;font-size:13.5px} #o12-card table.o12-n td,#o12-card table.o12-n th{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left}
+      #o12-card .ok{color:var(--acc);font-weight:700} #o12-card .no{color:var(--bad);font-weight:700}
+      #o12-tip{font:600 12.5px/1.4 ui-monospace,"Cascadia Mono",Consolas,Menlo,monospace;color:var(--mut);margin-top:6px;min-height:18px}
+    </style>
+    <h3>OFDM 1 vs OFDM 2: why each one fails differently</h3>
+    <p>Both blocks are DOCSIS 3.1 internet, and a 3.1 gateway uses both at once along with the 32 SC-QAM channels. On the top speed tiers <b class="k">most of the speed comes from these two blocks</b>. Lose one and the modem stays online on the rest, but the speed test comes in well under the plan.</p>
+    <div class="o12-two"><div class="o12-b a"><h4>OFDM 1 · 633–807 MHz</h4><p style="margin:0;font-size:14px">It sits right on top of the cell-phone bands (600 and 700 MHz LTE). Its usual enemy is <b>narrow ingress</b> from a loose fitting or a broken shield. That shows up as a <b>dip in MER</b>, often with the levels looking fine.</p></div><div class="o12-b b"><h4>OFDM 2 · 813–999 MHz</h4><p style="margin:0;font-size:14px">The highest frequencies in the lineup, so it's the <b>first to suffer from high-end loss</b>: a long or damaged run, water in the cable, RG59, or a splitter, amp or fitting only rated to 900 MHz. Old 5–900 MHz splitters can pass everything below 900 and still cut into OFDM 2.</p></div></div>
+    <p class="o12-note"><b>The gap in OFDM 1.</b> On a real PHT the OFDM 1 slices jump from 741 straight to 765 MHz. That's an exclusion band, a stretch of the block that's left empty on purpose, usually to stay clear of an LTE band. It isn't a missing channel.</p>
+    <p class="o12-note"><b>Profiles.</b> Each block can run at different modulation profiles. When MER drops, the modem can move to a slower profile and stay online, just slower. That's why a block with a passing mean MER can still cost the customer speed.</p>
+    <h3 style="margin-top:18px">Troubleshooting: pick a scenario</h3>
+    <div class="o12-sc"><button type="button" data-s="0" class="on">🔻 OFDM 2 fails, OFDM 1 passes</button><button type="button" data-s="1">📶 OFDM 1 passes but the customer is slow</button><button type="button" data-s="2">🐢 Online, but way under plan on a gig tier</button><button type="button" data-s="3">📐 Slices inside one block vary a lot</button><button type="button" data-s="4">🏘 Every home on the node fails the same block</button></div>
+    <div class="svgwrap"><svg id="o12-svg" viewBox="0 0 760 280" role="img" aria-label="OFDM"></svg></div>
+    <div id="o12-tip"></div>
+    <div id="o12-out"></div>
+    <div class="take">Two blocks, two usual enemies: <span class="k">OFDM 2 loses to high-end loss, OFDM 1 loses to ingress.</span> Check the MER dots, not just the mean.</div>
+    <script>
+    (function(){
+      var T={"sc": [["🔻 OFDM 2 fails, OFDM 1 passes", "OFDM 2 slices fall away above ~870 MHz and its mean MER drops toward 33. OFDM 1 and the SC-QAM channels look fine.", "High-end loss between the tap and the modem.", "Look for a 900 MHz splitter or amp, damaged or wet cable, RG59 or a long run. Compare the tap scan with the inside scan: clean at the tap means it's in the house."], ["📶 OFDM 1 passes but the customer is slow", "Levels are fine and the mean MER passes, but there's a narrow MER dip around 700–740 MHz. The customer sees slowdowns or errors.", "Narrow ingress in the cell bands, hiding inside a passing average.", "Look at the MER dots on the scan, not just the mean. Tighten and re-make fittings, terminate open ports, check the drop for shield damage, then scan again."], ["🐢 Online, but way under plan on a gig tier", "The SC-QAM channels pass, but the PHT's D3.1 section shows an OFDM block missing or not locked.", "The modem has fallen back to SC-QAM only, so it's capped far below the plan speed.", "Check the D3.1 Downstreams on the PHT. Fix whatever is hurting that block (high-end loss for OFDM 2, ingress for OFDM 1), then reboot the gateway and confirm both blocks lock."], ["📐 Slices inside one block vary a lot", "Inside OFDM 2 the low slices read about +10 and the top slices about −8. The block tilts across its own width.", "Tilt or roll-off inside the block, the same physics as a tilted scan.", "Treat it like any tilt problem: check cable length and type, splitters and fittings. If the tap itself is tilted wrong, that's plant."], ["🏘 Every home on the node fails the same block", "Neighbors' PHTs show the same OFDM block failing, with clean fittings and a clean drop at the tap port.", "It's coming from the plant, before the tap.", "Don't chase it in the house. Save the tap scan and the neighbor PHTs and open an RTM with them as proof."]], "neigh": ["Neighbor", "OFDM 1", "OFDM 2"], "pass_": "Pass", "fail": "Fail", "notlk": "not locked", "lab": {"sc": "SC-QAM", "o1": "OFDM 1", "o2": "OFDM 2", "mer": "MER dB", "lvl": "dBmV", "freq": "Frequency (MHz)", "ex": "exclusion band", "mean": "mean MER"}, "see": "What you see", "means": "What it means", "do": "What to do"}, NS='http://www.w3.org/2000/svg', svg=document.getElementById('o12-svg'), out=document.getElementById('o12-out'), tip=document.getElementById('o12-tip');
+      var W=760,H=280,P={l:44,r:44,t:26,b:34}, FMIN=600,FMAX=1010, LMIN=-25,LMAX=25, MMIN=20,MMAX=50, cur=0;
+      function el(n,a){ var e=document.createElementNS(NS,n); for(var k in a) e.setAttribute(k,a[k]); return e; }
+      function tx(x,y,s,an,f,sz,w){ var e=el('text',{x:x,y:y,'text-anchor':an,fill:f,'font-size':sz}); if(w) e.setAttribute('font-weight',w); e.textContent=s; return e; }
+      var xF=function(f){ return P.l+(f-FMIN)/(FMAX-FMIN)*(W-P.l-P.r); }, yL=function(v){ return H-P.b-(Math.max(LMIN,Math.min(LMAX,v))-LMIN)/(LMAX-LMIN)*(H-P.t-P.b); }, yM=function(v){ return H-P.b-(Math.max(MMIN,Math.min(MMAX,v))-MMIN)/(MMAX-MMIN)*(H-P.t-P.b); };
+      function J(i){ return Math.sin(i*2.1)*0.7+Math.sin(i*0.7)*0.5; }
+      // illustrative slices (6 MHz): [freq, level, mer] ; null level = excluded / not locked
+      function mk(s){ var o=[]; for(var f=609; f<=627; f+=6) o.push({f:f,b:'sc',l:6+J(f),m:40+J(f)*.6});
+        for(f=633; f<=807; f+=6){ var ex=f>741&&f<765; o.push({f:f,b:'o1',l:ex?null:7+J(f),m:ex?null:41+J(f)*.8}); }
+        for(f=813; f<=999; f+=6) o.push({f:f,b:'o2',l:7+J(f),m:41+J(f)*.8});
+        o.forEach(function(d){ if(d.l==null) return;
+          if(s===0&&d.b==='o2'&&d.f>860){ var k=(d.f-860)/140; d.l-=Math.pow(k,1.5)*26; d.m-=Math.pow(k,1.5)*14; }
+          if(s===1&&d.b==='o1'){ var g=Math.exp(-Math.pow((d.f-723)/9,2)); d.m-=17*g; }
+          if(s===2&&d.b==='o1'){ d.nl=true; }
+          if(s===3&&d.b==='o2'){ d.l=10-(d.f-813)/186*18+J(d.f)*.4; d.m-=Math.max(0,(d.f-930)/70)*5; }
+          if(s===4&&d.b==='o2'&&d.f>840){ var q=(d.f-840)/160; d.l-=Math.pow(q,1.3)*22; d.m-=Math.pow(q,1.3)*12; } });
+        return o; }
+      function mean(o,b){ var a=o.filter(function(d){ return d.b===b&&d.m!=null&&!d.nl; }).map(function(d){return d.m;}); return a.length? a.reduce(function(x,y){return x+y;},0)/a.length : null; }
+      function draw(s){
+        var o=mk(s); svg.innerHTML='';
+        [['sc',600,630,'var(--acc)'],['o1',630,810,'var(--dot)'],['o2',810,1002,'#7aa2ff']].forEach(function(z){ svg.appendChild(el('rect',{x:xF(z[1]),y:P.t,width:xF(z[2])-xF(z[1]),height:H-P.t-P.b,fill:z[3],opacity:.06})); svg.appendChild(tx((xF(z[1])+xF(z[2]))/2,P.t-8,T.lab[z[0]],'middle',z[3],11,700)); });
+        svg.appendChild(el('rect',{x:xF(744),y:P.t,width:xF(762)-xF(744),height:H-P.t-P.b,fill:'var(--mut)',opacity:.12})); svg.appendChild(tx(xF(753),H-P.b-6,T.lab.ex,'middle','var(--mut)',9));
+        for(var v=LMIN; v<=LMAX; v+=10){ svg.appendChild(el('line',{x1:P.l,y1:yL(v),x2:W-P.r,y2:yL(v),stroke:'var(--line)','stroke-width':v===0?1.2:.6,opacity:.5})); svg.appendChild(tx(P.l-7,yL(v)+3,v,'end','var(--mut)',11)); }
+        for(v=MMIN; v<=MMAX; v+=10) svg.appendChild(tx(W-P.r+7,yM(v)+3,v,'start','var(--dot)',11));
+        for(v=650; v<=1000; v+=50) svg.appendChild(tx(xF(v),H-P.b+16,v,'middle','var(--mut)',11));
+        svg.appendChild(tx(6,P.t-8,T.lab.lvl,'start','var(--mut)',10)); svg.appendChild(tx(W-6,P.t-8,T.lab.mer,'end','var(--dot)',10)); svg.appendChild(tx(W/2,H-4,T.lab.freq,'middle','var(--mut)',11));
+        [[600,630,12],[600,630,-12],[630,1002,15],[630,1002,-15]].forEach(function(q){ svg.appendChild(el('line',{x1:xF(q[0]),y1:yL(q[2]),x2:xF(q[1]),y2:yL(q[2]),stroke:'#ff5c61','stroke-width':2})); });
+        svg.appendChild(el('line',{x1:xF(630),y1:yM(33),x2:W-P.r,y2:yM(33),stroke:'#ff8c1a','stroke-width':1.4,'stroke-dasharray':'6 4'}));
+        var bw=(W-P.l-P.r)/((FMAX-FMIN)/6)*0.78, hot=[];
+        o.forEach(function(d){ if(d.l==null) return; var y=yL(d.l), y0=yL(LMIN);
+          var r=el('rect',{x:xF(d.f)-bw/2,y:Math.min(y,y0),width:bw,height:Math.max(1,Math.abs(y0-y)),fill:d.nl?'none':'var(--bar)',stroke:d.nl?'var(--mut)':'none','stroke-dasharray':d.nl?'3 3':'',opacity:d.nl?.6:(Math.abs(d.l)>(d.b==='sc'?12:15)?1:.9),rx:1});
+          if(!d.nl&&Math.abs(d.l)>(d.b==='sc'?12:15)) r.setAttribute('fill','#ff5c61'); svg.appendChild(r);
+          if(d.m!=null&&!d.nl) svg.appendChild(el('circle',{cx:xF(d.f),cy:yM(d.m),r:3,fill:d.m<33?'#ff8c1a':'var(--dot)'})); hot.push(d); });
+        if(s===2) svg.appendChild(tx((xF(633)+xF(807))/2,yL(0),T.notlk,'middle','var(--mut)',14,700));
+        ['o1','o2'].forEach(function(b){ var m=mean(o,b); if(m==null) return; var x0=xF(b==='o1'?633:813)-3, x1=xF(b==='o1'?807:999)+3, y=yM(m);
+          svg.appendChild(el('line',{x1:x0,x2:x1,y1:y,y2:y,stroke:'#a855f7','stroke-width':2.4})); var lt=tx(x0+4,y-6,T.lab.mean+' '+m.toFixed(1),'start','#a855f7',11,700); lt.setAttribute('paint-order','stroke'); lt.setAttribute('stroke','var(--panel2)'); lt.setAttribute('stroke-width','4'); svg.appendChild(lt); });
+        var gl=el('line',{y1:P.t,y2:H-P.b,stroke:'var(--ink)','stroke-width':1,opacity:0}); svg.appendChild(gl);
+        var hz=el('rect',{x:P.l,y:P.t,width:W-P.l-P.r,height:H-P.t-P.b,fill:'transparent'}); svg.appendChild(hz);
+        function mv(ev){ var r=svg.getBoundingClientRect(), x=(ev.clientX-r.left)/r.width*W, best=hot[0], bd=1e9; hot.forEach(function(d){ var q=Math.abs(xF(d.f)-x); if(q<bd){ bd=q; best=d; } });
+          gl.setAttribute('x1',xF(best.f)); gl.setAttribute('x2',xF(best.f)); gl.setAttribute('opacity',.45);
+          tip.textContent=best.f+' MHz · '+T.lab[best.b]+' · '+(best.nl?T.notlk:((best.l>0?'+':'')+best.l.toFixed(1)+' dBmV'+(best.m!=null?' · MER '+best.m.toFixed(1)+' dB':''))); }
+        hz.addEventListener('pointermove',mv); hz.addEventListener('pointerdown',mv); hz.addEventListener('pointerleave',function(){ gl.setAttribute('opacity',0); tip.textContent=''; });
+        var sc=T.sc[s], h='<div class="o12-x"><div><small>'+T.see+'</small>'+sc[1]+'</div><div><small>'+T.means+'</small>'+sc[2]+'</div><div><small>'+T.do+'</small>'+sc[3]+'</div></div>';
+        if(s===4) h+='<table class="o12-n"><tr><th>'+T.neigh[0]+'</th><th>'+T.neigh[1]+'</th><th>'+T.neigh[2]+'</th></tr>'+['A','B','C','D'].map(function(n){ return '<tr><td>'+n+'</td><td class="ok">'+T.pass_+'</td><td class="no">'+T.fail+'</td></tr>'; }).join('')+'</table>';
+        out.innerHTML=h; tip.textContent='';
+      }
+      document.querySelectorAll('#o12-card .o12-sc button').forEach(function(b){ b.addEventListener('click',function(){ document.querySelectorAll('#o12-card .o12-sc button').forEach(function(x){ x.classList.toggle('on',x===b); }); draw(+b.getAttribute('data-s')); }); });
+      draw(0);
+    })();
+    </script>
+  </div>
   <p style="font-size:12px">Fail lines match the PHT. SC-QAM RX fails past ±12 dBmV (12.0 passes, 12.1 fails), and an SC-QAM channel fails if its SNR is under 33 dB. OFDM slices fail past ±15 dBmV (below −15 or above +15), and an OFDM block fails if its mean MER is under 33 dB. TX fails under 33 or at 53 and up.</p>
   <div class="take">In window isn't “as high as possible.” It's <span class="k">in the middle, with room either way.</span></div>
   <button class="scriptbtn" data-script="s-windows" style="margin-top:14px">🎙 Voiceover script</button>
-  <div class="script" id="s-windows"><span class="lbl">Module 3.1 · ~0:55</span><p>Levels have a window, and the PHT grades you on it. For RX, every SC-QAM channel, the whole block from 108 to 633 megahertz, fails at plus or minus twelve — so aim near zero and give yourself room. For the OFDM blocks it's different: each slice fails below minus fifteen, and the whole block fails if its mean MER drops under thirty-three. For TX, the PHT fails under thirty-three, or at fifty-three and up. Up near fifty-three, the modem's shouting through loss in the upstream path. Passing by a hair isn't the goal — the middle of the window is, so it still passes next week.</p></div>
+  <div class="script" id="s-windows"><span class="lbl">Module 3.1 · ~0:55</span><p>Levels have a window, and the PHT grades you on it. For RX, every SC-QAM channel, the whole block from 108 to 627 megahertz, fails at plus or minus twelve — so aim near zero and give yourself room. For the OFDM blocks it's different: each slice fails below minus fifteen, and the whole block fails if its mean MER drops under thirty-three. For TX, the PHT fails under thirty-three, or at fifty-three and up. Up near fifty-three, the modem's shouting through loss in the upstream path. Passing by a hair isn't the goal — the middle of the window is, so it still passes next week.</p></div>
 </section>
 
 <!-- ===================== TAP ===================== -->
@@ -6212,7 +6293,7 @@ function grpLabel(g){ return (g.n>=1&&g.n<=5?g.n+' · ':'')+g.name; }
         ['On an FDX node, what is different?',['108–684 MHz carries both directions at the same time','There is no upstream','The downstream starts at 1 GHz'],'FDX shares 108–684 MHz in both directions, using echo cancellation at the node.']],
       quality:[['Level +3 dBmV, MER 39 dB. How is this channel?',['Healthy: good level and clean','Too hot','Dirty'],'In the window and MER in the high 30s: strong and clean.'],
         ['Turning the signal up with an amp fixes low MER.',['False: the amp turns up the noise too','True','Only on OFDM'],'Noise that’s already mixed in gets amplified along with the signal. Find where it’s getting in.']],
-      windows:[['An SC-QAM channel reads −12.0 dBmV. Pass or fail?',['Pass','Fail'],'The fail line is past ±12. Exactly −12.0 still passes.'],
+      windows:[["OFDM 2 fails on level and MER, but OFDM 1 and the SC-QAM channels pass. What's the most likely cause?", ["High-end loss, like a 900 MHz splitter or damaged cable", "Cell-phone ingress", "The modem"], "OFDM 2 is the highest frequency in the lineup, so it's the first to suffer from anything that loses the high end."], ["OFDM 1's mean MER passes, but there's a narrow MER dip around 700 MHz. What is it?", ["Narrow ingress in the cell bands", "Normal for OFDM", "A missing channel"], "A narrow problem can hide inside a passing average. Look for the cause the same way as any ingress: fittings, open ports, shield damage."],['An SC-QAM channel reads −12.0 dBmV. Pass or fail?',['Pass','Fail'],'The fail line is past ±12. Exactly −12.0 still passes.'],
         ['TX reads 31 dBmV. What does that say?',['Fails low: the modem is barely talking, often too little loss or a hot plant','Perfect, lower is better','Nothing, TX doesn’t matter'],'TX fails under 33 as well as at 53 and up.']],
       scan:[['Normal downstream tilt at the modem looks like…',['Lows a little higher than highs, a gentle slope','Perfectly flat','Highs much higher than lows'],'Cable loses more at high frequencies, so a normal scan slopes gently downhill.'],
         ['A scan slopes uphill (highs hotter than lows) at the modem. What’s a likely cause?',['A short run right off a hot tap near the amp','A long run of RG6','A suck-out'],'Equalizers and plant tilt push the highs up. A short drop doesn’t take that tilt back out.']],
