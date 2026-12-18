@@ -500,7 +500,7 @@ html[data-mode="dark"] #backsc .scn .fade{background:radial-gradient(ellipse 60%
       <g class="fm-p" data-i="1"><path d="M110 150 C170 150 230 150 290 150" class="fm-f fm-thick"/><text x="200" y="138" class="fm-t">Feeder fiber</text><text x="200" y="172" class="fm-s">can run miles</text></g>
       <g class="fm-p" data-i="2"><rect x="290" y="132" width="40" height="36" rx="8" class="fm-sp"/><text x="310" y="155" class="fm-sx">1×32</text><text x="310" y="194" class="fm-t">Splitter</text><text x="310" y="210" class="fm-s">no power</text></g>
       <g class="fm-p" data-i="3"><path d="M330 150 C380 150 400 70 470 70" class="fm-f"/><path d="M330 150 C380 150 420 150 470 150" class="fm-f"/><path d="M330 150 C380 150 400 230 470 230" class="fm-f"/><text x="400" y="104" class="fm-s">distribution</text></g>
-      <g class="fm-p" data-i="4"><rect x="470" y="58" width="20" height="24" rx="4" class="fm-term"/><rect x="470" y="138" width="20" height="24" rx="4" class="fm-term"/><rect x="470" y="218" width="20" height="24" rx="4" class="fm-term"/><text x="480" y="270" class="fm-t">Terminals</text><text x="480" y="286" class="fm-s">your “tap”</text></g>
+      <g class="fm-p" data-i="4"><rect x="470" y="58" width="20" height="24" rx="4" class="fm-term"/><rect x="470" y="138" width="20" height="24" rx="4" class="fm-term"/><rect x="470" y="218" width="20" height="24" rx="4" class="fm-term"/><text x="480" y="270" class="fm-t">MSTs</text><text x="480" y="286" class="fm-s">your “tap”</text></g>
       <g class="fm-n"><path d="M490 70 L540 70" class="fm-f fm-dim"/><path d="M540 56 L558 42 L576 56 L576 84 L540 84 Z" class="fm-h fm-dim"/><path d="M490 230 L540 230" class="fm-f fm-dim"/><path d="M540 216 L558 202 L576 216 L576 244 L540 244 Z" class="fm-h fm-dim"/><text x="650" y="62" class="fm-s">other homes on the</text><text x="650" y="77" class="fm-s">same PON (same splitter)</text></g>
       <g class="fm-p" data-i="5"><path d="M490 150 C530 150 560 170 600 170" class="fm-f"/><text x="545" y="148" class="fm-t">Drop</text></g>
       <path d="M592 140 L660 104 L728 140 L728 214 L592 214 Z" class="fm-h"/><text x="660" y="234" class="fm-s">the customer’s home</text>
@@ -561,7 +561,7 @@ html[data-mode="dark"] #backsc .scn .fade{background:radial-gradient(ellipse 60%
       ['Feeder','fiber','The feeder fiber runs from the hub out to the neighborhood, often several miles. Glass loses very little light per mile, so distance matters much less than on coax.'],
       ['Splitter','passive','A small glass part that divides one strand into many (1×8, 1×16, 1×32…). No power, nothing to adjust, and it works both directions. Every split costs light. Some plants use one big splitter, some use two smaller ones in a row. <span class="ep-vf">⚠️ verify locally: our split setup</span>'],
       ['Distribution','fiber','Fiber from the splitter along the street to the terminals near each group of homes.'],
-      ['Terminal','your “tap”','Where the drop plugs in, the fiber version of the tap. Ports are usually pre-connectorized, so you plug in instead of splicing. <span class="ep-vf">⚠️ verify locally: our terminal and pedestal types</span>'],
+      ['MST','your “tap”','The <b>MST (Multiport Service Terminal)</b>, often just called a multiport, is where the drop plugs in: the fiber version of the tap. Its ports are hardened and pre-connectorized, so you plug in instead of splicing. Other names you may hear: NAP (network access point) or fiber terminal.'],
       ['Drop','to the house','The fiber cable from the terminal to the home. Whether this works comes down to two things you control: no tight bends and clean connectors.'],
       ['ONT','at the home','The ONT (optical network terminal) turns light back into Ethernet. It’s the fiber version of the modem. The standard also calls it an ONU; same thing.'],
       ['Gateway','Wi-Fi','The router or gateway plugs into the ONT with an Ethernet cable and runs the home network and Wi-Fi.']];
@@ -905,7 +905,7 @@ html[data-mode="dark"] #backsc .scn .fade{background:radial-gradient(ellipse 60%
   <div class="card">
     <h3>Coiling and securing the drop</h3>
     <div class="do">
-      <div><b style="color:var(--acc)">Do</b><ul><li>Coil slack in loose, round loops that keep the bend radius.</li><li>Use the slack storage in the terminal and the fiber box.</li><li>Use cable clips or Velcro made for fiber, snug but not tight.</li><li>Keep the drop away from doors, windows, and anywhere it can get pinched.</li></ul></div>
+      <div><b style="color:var(--acc)">Do</b><ul><li>Coil slack in loose, round loops that keep the bend radius.</li><li>Use the slack storage in the MST and the fiber box.</li><li>Use cable clips or Velcro made for fiber, snug but not tight.</li><li>Keep the drop away from doors, windows, and anywhere it can get pinched.</li></ul></div>
       <div><b style="color:#ff8a8e">Don't</b><ul><li>Kink it, fold it, or wrap it around a sharp corner.</li><li>Crush it with a staple or a cranked zip tie.</li><li>Pull on the connector. Pull on the cable or its pulling eye.</li><li>Leave a connector uncapped, even for a minute.</li></ul></div>
     </div>
   </div>
@@ -1038,7 +1038,7 @@ html[data-mode="dark"] #backsc .scn .fade{background:radial-gradient(ellipse 60%
 
   <div class="card">
     <h3>Power meter: test the drop from both ends</h3>
-    <p>Same idea as testing at the tap and then at the house on coax. Read the light at the terminal port, then at the end of the drop at the house. The difference is what your drop is losing. Set the meter to the downstream wavelength both times.</p>
+    <p>Same idea as testing at the tap and then at the house on coax. Read the light at the MST port, then at the end of the drop at the house. The difference is what your drop is losing. Set the meter to the downstream wavelength both times.</p>
     <div class="ctl"><label for="pm-a">At the terminal</label><input type="range" id="pm-a" min="-26" max="-10" step="0.1" value="-17.4"><output id="pm-av">−17.4 dBm</output></div>
     <div class="ctl"><label for="pm-b">At the house</label><input type="range" id="pm-b" min="-30" max="-10" step="0.1" value="-18.2"><output id="pm-bv">−18.2 dBm</output></div>
     <div class="stats"><div class="stat"><small>Your drop is losing</small><b id="pm-d">—</b></div></div>
@@ -1074,7 +1074,7 @@ html[data-mode="dark"] #backsc .scn .fade{background:radial-gradient(ellipse 60%
     /* ---- power meter ---- */
     function pm(){ var a=+$('pm-a').value, b=+$('pm-b').value, d=a-b; $('pm-av').textContent=f1(a)+' dBm'; $('pm-bv').textContent=f1(b)+' dBm';
       $('pm-d').textContent=(d<0?'?':f1(d)+' dB'); var t=$('pm-t');
-      if(d<-0.2){ t.className='take bad'; t.innerHTML='More light at the house than at the terminal? That can’t happen on a passive drop. Check the meter wavelength, re-seat and clean your test jumper, and test again.'; }
+      if(d<-0.2){ t.className='take bad'; t.innerHTML='More light at the house than at the MST? That can’t happen on a passive drop. Check the meter wavelength, re-seat and clean your test jumper, and test again.'; }
       else if(d<=1.2){ t.className='take'; t.innerHTML='✅ Drop looks good: about what a couple of clean connectors cost. If the house level is still low, the problem is upstream of the terminal, not in your drop.'; }
       else if(d<=3){ t.className='take bad'; t.innerHTML='Too much loss for a short drop. Most likely a dirty connector or a tight bend. Scope and clean both ends first, then check the route with the red light.'; }
       else { t.className='take bad'; t.innerHTML='Big loss: a cracked connector, a crushed or kinked spot, or a break. Go to the VFL and walk the drop.'; } }
@@ -1101,7 +1101,7 @@ html[data-mode="dark"] #backsc .scn .fade{background:radial-gradient(ellipse 60%
       var hit=el(V,'path',{d:ROUTE,fill:'none',stroke:'transparent','stroke-width':34,'class':'hit'});
       if(found){ el(V,'circle',{cx:fault.x,cy:fault.y,r:22,fill:'none',stroke:'#34d399','stroke-width':3}); } }
     function newDrop(){ fault=FAULTS[Math.floor(Math.random()*FAULTS.length)]; on=false; found=false; $('vf-on').textContent='🔴 Turn on the red light'; $('vf-t').className='take'; $('vf-t').innerHTML='Customer has low light at the ONT and the drop tested lossy. Turn on the red light at the terminal end.'; vfl(); }
-    $('vf-on').addEventListener('click',function(){ on=!on; this.textContent=on?'⚫ Turn it off':'🔴 Turn on the red light'; if(on&&!found) $('vf-t').innerHTML='Light is on at the terminal. Where is it glowing? Tap that spot.'; vfl(); });
+    $('vf-on').addEventListener('click',function(){ on=!on; this.textContent=on?'⚫ Turn it off':'🔴 Turn on the red light'; if(on&&!found) $('vf-t').innerHTML='Light is on at the MST. Where is it glowing? Tap that spot.'; vfl(); });
     V.addEventListener('click',function(e){ if(!on||found) return; var pt=V.createSVGPoint(); pt.x=e.clientX; pt.y=e.clientY; var p=pt.matrixTransform(V.getScreenCTM().inverse());
       var d=Math.hypot(p.x-fault.x,p.y-fault.y), t=$('vf-t');
       if(d<34){ found=true; t.className='take'; t.innerHTML='✅ Found it: '+fault.what+'. Fix or replace that section, then re-test with the meter. Tap New drop for another.'; }
@@ -5539,6 +5539,10 @@ function grpLabel(g){ return (g.n>=1&&g.n<=5?g.n+' · ':'')+g.name; }
       {t:"Drop",a:"",c:"plant",m:"localize",d:"The coax from the tap to the house — the tech's work and responsibility.",tip:""},
       {t:"Ground block",a:"",c:"plant",m:"drop",d:"Where the drop enters the house. It bonds the cable shield to the home's electrical ground for safety — and it's another connection that can fail.",tip:"Swapping it is one of the first fixes for a high-end roll-off."},
       {t:"Splitter",a:"2-way, 3-way, 4-way",c:"plant",m:"decibel",d:"Divides one signal into several outputs, with loss on each leg: about 3.5 dB on a 2-way, 5.5 dB on a balanced 3-way and 7 dB on a 4-way. An unbalanced 3-way has one 3.5 dB port and two 7 dB ports.",tip:"Read the loss printed at each port. Put the modem on the lowest-loss port, and only split as much as the house needs."},
+      {t:"OLT",a:"optical line terminal",c:"plant",m:"ftth",d:"The fiber box in the hub, the fiber version of the CMTS. It sends the downstream light, tells every ONT when to talk, and collects the upstream. One OLT port feeds one PON.",tip:""},
+      {t:"ONT",a:"optical network terminal, ONU, optical network unit",c:"modem",m:"ftth",d:"The box at the home where the light ends. It turns light back into Ethernet for the gateway, the fiber version of the modem. The EPON standard calls it an ONU.",tip:""},
+      {t:"MST",a:"multiport service terminal, multiport, NAP, fiber terminal",c:"plant",m:"ftth",d:"Where the fiber drop plugs in: the fiber version of the tap. Hardened, pre-connectorized ports, so you plug in instead of splicing.",tip:"Read the light at the MST port first, then at the end of the drop."},
+      {t:"PON",a:"passive optical network",c:"plant",m:"ftth",d:"One OLT port, the splitter(s) and every home it feeds. Nothing in between needs power, and every home on it shares the same light.",tip:""},
       {t:"Attenuator",a:"pad",c:"plant",m:"windows",d:"A fitting that deliberately lowers the level by a set number of dB, to bring a hot signal back into window.",tip:"Some pads only work in one direction — check the label."},
       {t:"Terminator",a:"75-ohm terminator, cap",c:"plant",m:"impairments",d:"A cap for unused ports. Stops signal from bouncing back and outside signal from leaking in.",tip:"Every open port is a door for ingress."},
       {t:"Fitting",a:"F-connector, compression fitting, connector",c:"plant",m:"drop",d:"The connector on the end of the coax. Bad prep, loose or corroded fittings cause most RF problems.",tip:"Re-make the fittings before you blame anything else."},
