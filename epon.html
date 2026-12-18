@@ -463,7 +463,7 @@ html[data-mode="dark"] #backsc .scn .fade{background:radial-gradient(ellipse 60%
     <p style="font-size:13.5px;margin:0">Tap a rule to find it on the photo.</p>
     <div class="un-wrap">
       <div class="un-ph"><img src="training-img/uniform-tech.jpg?v=1" alt="A tech in full uniform next to his van: blue Xfinity polo, yellow hi-vis vest, badge on the front, full-length work pants and work boots" loading="lazy" width="700" height="960"><span class="un-pin" data-k="shirt" style="left:66%;top:35%">1</span><span class="un-pin" data-k="vest" style="left:56%;top:45%">2</span><span class="un-pin" data-k="badge" style="left:32%;top:64%">3</span><span class="un-pin" data-k="pants" style="left:56%;top:74%">4</span><span class="un-pin" data-k="boots" style="left:59%;top:90%">5</span></div>
-      <div class="un-rules" id="un-rules"><button type="button" class="un-r" data-k="shirt"><span class="un-n">1</span><span><b>Xfinity polo shirt</b><small>The Xfinity polo is the uniform top. It's how the customer knows you're the tech they're expecting.</small></span></button><button type="button" class="un-r" data-k="vest"><span class="un-n">2</span><span><b>Hi-vis vest</b><small>Wear it whenever you're on the job, so drivers and anyone around the job can see you.</small></span></button><button type="button" class="un-r" data-k="badge"><span class="un-n">3</span><span><b>Work badge, visible</b><small>Wear your badge where it can be seen <b>when you're wearing the vest</b>: on the outside, not hidden under it.</small></span></button><button type="button" class="un-r" data-k="pants"><span class="un-n">4</span><span><b>Full-length pants</b><small>No shorts. Full-length work pants protect your legs in attics, crawl spaces, yards and on ladders.</small></span></button><button type="button" class="un-r" data-k="boots"><span class="un-n">5</span><span><b>Steel-toe boots</b><small>Protects your feet from ladders, dropped tools and equipment.</small></span></button></div>
+      <div class="un-rules" id="un-rules"><button type="button" class="un-r" data-k="shirt"><span class="un-n">1</span><span><b>Xfinity polo shirt</b><small>The Xfinity polo is the uniform top. It's how the customer knows you're the tech they're expecting.</small></span></button><button type="button" class="un-r" data-k="vest"><span class="un-n">2</span><span><b>Hi-vis vest</b><small>Wear it whenever you're on the job, so drivers and anyone around the job can see you.</small></span></button><button type="button" class="un-r" data-k="badge"><span class="un-n">3</span><span><b>Work badge, visible</b><small>Wear your badge where it can be seen <b>when you're wearing the vest</b>: on the outside, not hidden under it.</small></span></button><button type="button" class="un-r" data-k="pants"><span class="un-n">4</span><span><b>Full-length pants</b><small>No shorts. Full-length work pants protect your legs in attics, crawl spaces, yards and on ladders.</small></span></button><button type="button" class="un-r" data-k="boots"><span class="un-n">5</span><span><b>Steel-toe, non-slip boots</b><small>Steel toe protects your feet from ladders, dropped tools and equipment. Non-slip soles keep you steady on ladders, wet grass and roofs.</small></span></button></div>
     </div>
     <script>(function(){var r=document.getElementById('un-rules');if(!r)return;var sec=document.getElementById('m-uniform');
       function on(k){sec.querySelectorAll('[data-k]').forEach(function(e){e.classList.toggle('on',e.dataset.k===k);});}
@@ -471,7 +471,7 @@ html[data-mode="dark"] #backsc .scn .fade{background:radial-gradient(ellipse 60%
       sec.querySelector('.un-ph').addEventListener('click',function(e){var p=e.target.closest('.un-pin');if(p)on(p.dataset.k);});})();</script>
   </div>
 
-  <div class="take">Full uniform on <span class="k">every job</span>: polo, vest, badge where it can be seen, full-length pants and steel-toe boots.</div>
+  <div class="take">Full uniform on <span class="k">every job</span>: polo, vest, badge where it can be seen, full-length pants and steel-toe, non-slip boots.</div>
 </section>
 
 <section class="mod" id="m-ftth" data-title="How fiber to the home works">
@@ -5671,7 +5671,7 @@ function grpLabel(g){ return (g.n>=1&&g.n<=5?g.n+' · ':'')+g.name; }
     drop:'Fittings, cable handling, grounding and in-home layout — so the job doesn\'t come back.',
     fdx:'DOCSIS 4.0: shared up/down band, the XB10, and the D4.0 OFDMA upstream table.',
     calls:'The calls you\'ll see most, with what to check first, the usual cause, the fix, and when to RTM.',
-    uniform:'What to wear on every job: Xfinity polo, hi-vis vest, visible badge, full-length pants and steel-toe boots.',
+    uniform:'What to wear on every job: Xfinity polo, hi-vis vest, visible badge, full-length pants and steel-toe, non-slip boots.',
     maps:'Set up the Comcast BP VPN on your phone and open the plant map in XM.',
     iscan:'Run it on every job: meter on the drop (port 1), not the tap. Flat at −50 is good, −30 fails.',
     bond:'Bond the drop to the home\'s existing ground: six spots, best to last.',
