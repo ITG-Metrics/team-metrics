@@ -1578,6 +1578,53 @@ html[data-mode="dark"] #backsc .scn .fade{background:radial-gradient(ellipse 60%
     <div class="tk-ctl"><button id="tk-prev">← Atrás</button><button id="tk-next">Siguiente paso →</button><button id="tk-play">▶ Ver todo</button></div>
   </div>
 
+  <div class="card" id="wcz-card">
+    <style>
+      .wcz-ls{display:flex;gap:8px 18px;flex-wrap:wrap;margin:10px 0}.wcz-l{display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--mut);cursor:default;padding:4px 8px;border-radius:8px;border:1px solid transparent}
+      .wcz-l.on{border-color:var(--line);background:var(--panel2);color:var(--ink)}.wcz-l .rsx-sw{width:20px;height:11px;border-radius:3px;flex:none}
+      #wcz-svg{display:block;width:100%;height:auto;touch-action:pan-y;cursor:crosshair}
+      .wcz-info{margin-top:10px;min-height:48px;padding:10px 14px;border-radius:10px;background:var(--panel2);border:1px solid var(--line);font-size:14.5px}
+      .wcz-info b{color:var(--ink)}.wcz-info span{color:var(--mut)}
+    </style>
+    <h3>Qué lleva cada canal</h3>
+    <p>No todos los canales de bajada hacen lo mismo. La lista está dividida en bloques, y el módem solo usa algunos. Esta es la lista real de un nodo típico de nuestra zona (de un PHT de diciembre 2026 en un XB8). <b class="k">Pasa el cursor o toca la gráfica</b> para ver qué lleva cada parte.</p>
+    <div class="wcz-ls"><div class="wcz-l" data-z="0"><span class="rsx-sw" style="background:var(--mut)"></span><span><b>Video</b> · 108–435 MHz</span></div><div class="wcz-l" data-z="1"><span class="rsx-sw" style="background:var(--acc)"></span><span><b>DOCSIS SC-QAM</b> · 441–627 MHz · 32 canales</span></div><div class="wcz-l" data-z="2"><span class="rsx-sw" style="background:var(--dot)"></span><span><b>OFDM 1</b> · 633–807 MHz</span></div><div class="wcz-l" data-z="3"><span class="rsx-sw" style="background:#7aa2ff"></span><span><b>OFDM 2</b> · 813–999 MHz</span></div></div>
+    <div class="svgwrap"><svg id="wcz-svg" viewBox="0 0 760 260" role="img" aria-label="Qué lleva cada canal"></svg></div>
+    <div class="wcz-info" id="wcz-info"><b>DOCSIS SC-QAM</b> · 441–627 MHz · 32 canales<br><span>Internet. El módem se engancha a un canal primario en este bloque y luego une los 32. La revisión rápida de DOCSIS del medidor (483, 489, 495) toma muestras de aquí.</span></div>
+    <p style="font-size:13.5px;margin:10px 0 0">Subida en este nodo: 4 canales SC-QAM en 16.4, 22.8, 29.2 y 35.6 MHz, más OFDMA de 39.4 a 85 MHz (mid-split).</p>
+    <h3 style="margin-top:18px">Úsalo en el campo</h3>
+    <div class="collist plain"><div><b>Internet lento, TV bien</b> — Mira el bloque DOCSIS, los bloques OFDM y la subida.</div><div><b>Un canal de TV se pixela, internet bien</b> — Es el QAM de video que lleva ese canal. Busca su portadora en la caja y prueba esa frecuencia en el tap.</div><div><b>Un canal malo dentro de 441–627</b> — El módem puede caer en servicio parcial: en línea pero lento o intermitente. El PHT muestra ese canal faltando o fallando.</div><div><b>El módem tarda muchísimo en conectarse</b> — Puede que no logre sostener su canal primario. Revisa el bloque DOCSIS por un punto débil o con ruido.</div><div><b>La revisión rápida de DOCSIS se ve bien pero el cliente está lento</b> — Solo toma muestras de 3 o 4 portadoras. Revisa los bloques OFDM y la subida antes de darlo por bueno.</div></div>
+    <p style="font-size:12.5px;margin:10px 0 0;color:var(--mut)">Las listas de canales pueden cambiar de un nodo a otro y con el tiempo. El PHT de cualquier casa muestra exactamente qué canales unió ese gateway.</p>
+    <script>
+    (function(){
+      var PTS=[[105.0,3.2],[111.0,6.2],[117.0,6.6],[123.0,6.5],[129.0,6.6],[135.0,6.5],[141.0,6.6],[147.0,7.3],[153.0,7.3],[159.0,7.3],[165.0,7.3],[171.0,7.0],[177.0,6.9],[183.0,7.1],[189.0,6.9],[195.0,6.9],[201.0,6.6],[207.0,6.5],[213.0,6.3],[219.0,6.3],[225.0,6.4],[231.0,6.3],[237.0,6.4],[243.0,6.3],[249.0,6.7],[255.0,6.9],[261.0,6.7],[267.0,6.8],[273.0,7.1],[279.0,7.0],[285.0,6.9],[291.0,6.8],[297.0,6.2],[303.0,6.3],[309.0,7.1],[315.0,6.8],[321.0,6.8],[327.0,6.5],[333.0,6.2],[339.0,6.4],[345.0,6.1],[351.0,6.3],[357.0,6.4],[363.0,6.4],[369.0,6.5],[375.0,6.3],[381.0,-18.1],[387.0,6.3],[393.0,6.6],[399.0,6.4],[405.0,6.4],[411.0,6.4],[417.0,6.4],[423.0,6.6],[429.0,7.0],[435.0,6.8],[441.0,7.2],[447.0,6.9],[453.0,6.9],[459.0,6.6],[465.0,6.6],[471.0,6.3],[477.0,6.4],[483.0,6.3],[489.0,6.5],[495.0,6.3],[501.0,-18.4],[507.0,7.1],[513.0,7.1],[519.0,7.3],[525.0,7.5],[531.0,7.7],[537.0,8.1],[543.0,8.1],[549.0,8.0],[555.0,7.9],[561.0,7.9],[567.0,7.6],[573.0,7.5],[579.0,7.3],[585.0,7.4],[591.0,7.2],[597.0,6.8],[603.0,6.6],[609.0,6.9],[615.0,6.7],[621.0,7.1],[627.0,7.0],[633.0,7.1],[639.0,7.4],[645.0,7.5],[651.0,7.4],[657.0,7.3],[663.0,7.6],[669.0,7.7],[675.0,7.9],[681.0,7.9],[687.0,8.1],[693.0,8.2],[699.0,7.6],[705.0,7.9],[711.0,8.0],[717.0,8.0],[723.0,8.1],[729.0,7.9],[735.0,7.7],[741.0,7.9],[747.0,7.9],[753.0,7.9],[759.0,-16.8],[765.0,8.4],[771.0,8.3],[777.0,8.4],[783.0,8.7],[789.0,9.0],[795.0,-15.9],[801.0,9.4],[807.0,9.4],[813.0,9.2],[819.0,9.3],[825.0,8.3],[831.0,9.0],[837.0,8.8],[843.0,9.0],[849.0,8.8],[855.0,8.8],[861.0,8.8],[867.0,9.1],[873.0,9.2],[879.0,9.3],[885.0,9.6],[891.0,9.9],[897.0,10.0],[903.0,10.1],[909.0,9.6],[915.0,9.4],[921.0,9.8],[927.0,9.6],[933.0,10.0],[939.0,10.1],[945.0,10.4],[951.0,10.8],[957.0,10.8],[963.0,10.4],[969.0,10.7],[975.0,10.9],[981.0,10.6],[987.0,10.4],[993.0,10.2],[999.0,10.1]], Z=[[108, 435, "var(--mut)", "Video", "108–435 MHz", "Los canales de TV para los cajas. Cada canal de TV va en un QAM aquí. El módem no los usa."], [441, 627, "var(--acc)", "DOCSIS SC-QAM", "441–627 MHz · 32 canales", "Internet. El módem se engancha a un canal primario en este bloque y luego une los 32. La revisión rápida de DOCSIS del medidor (483, 489, 495) toma muestras de aquí."], [633, 807, "var(--dot)", "OFDM 1", "633–807 MHz", "Internet DOCSIS 3.1: un bloque ancho, de donde sale casi toda la velocidad alta."], [813, 999, "#7aa2ff", "OFDM 2", "813–999 MHz", "El segundo bloque DOCSIS 3.1."]], NS='http://www.w3.org/2000/svg', svg=document.getElementById('wcz-svg'), info=document.getElementById('wcz-info');
+      var W=760,H=260,P={l:44,r:14,t:28,b:34}, FMIN=90,FMAX=1010,LMIN=-20,LMAX=25;
+      function el(n,a){ var e=document.createElementNS(NS,n); for(var k in a) e.setAttribute(k,a[k]); return e; }
+      function tx(x,y,s,an,f,sz,w){ var e=el('text',{x:x,y:y,'text-anchor':an,fill:f,'font-size':sz}); if(w) e.setAttribute('font-weight',w); e.textContent=s; return e; }
+      var xF=function(f){ return P.l+(f-FMIN)/(FMAX-FMIN)*(W-P.l-P.r); }, yL=function(v){ return H-P.b-(Math.max(LMIN,Math.min(LMAX,v))-LMIN)/(LMAX-LMIN)*(H-P.t-P.b); };
+      var bands=[], bars=[];
+      Z.forEach(function(z,i){ var r=el('rect',{x:xF(z[0]-3),y:P.t,width:xF(z[1]+3)-xF(z[0]-3),height:H-P.t-P.b,fill:z[2],opacity:.07,rx:6}); svg.appendChild(r); bands.push(r);
+        svg.appendChild(tx((xF(z[0])+xF(z[1]))/2,P.t-10,z[3],'middle',z[2],11,700)); });
+      for(var v=LMIN; v<=LMAX; v+=10){ svg.appendChild(el('line',{x1:P.l,y1:yL(v),x2:W-P.r,y2:yL(v),stroke:'var(--line)','stroke-width':v===0?1.2:.6,opacity:.5})); svg.appendChild(tx(P.l-7,yL(v)+3,v,'end','var(--mut)',11)); }
+      for(v=200; v<=1000; v+=200) svg.appendChild(tx(xF(v),H-P.b+16,v,'middle','var(--mut)',11));
+      svg.appendChild(tx(6,14,'dBmV','start','var(--mut)',10)); svg.appendChild(tx(W/2,H-4,'Frequency (MHz)','middle','var(--mut)',11));
+      function zoneOf(f){ for(var i=0;i<Z.length;i++) if(f>=Z[i][0]-3&&f<=Z[i][1]+3) return i; return -1; }
+      var bw=(W-P.l-P.r)/PTS.length*0.7;
+      PTS.forEach(function(p){ var zi=zoneOf(p[0]), y=yL(p[1]), y0=yL(LMIN); var r=el('rect',{x:xF(p[0])-bw/2,y:Math.min(y,y0),width:bw,height:Math.max(1,Math.abs(y0-y)),fill:zi<0?'var(--bar)':Z[zi][2],opacity:.85,rx:1}); svg.appendChild(r); bars.push([r,zi]); });
+      var gl=el('line',{y1:P.t,y2:H-P.b,stroke:'var(--ink)','stroke-width':1,opacity:0}); svg.appendChild(gl);
+      var hot=el('rect',{x:P.l,y:P.t,width:W-P.l-P.r,height:H-P.t-P.b,fill:'transparent'}); svg.appendChild(hot);
+      function pick(zi,f,lv){ bands.forEach(function(b,i){ b.setAttribute('opacity',i===zi?.2:.07); }); bars.forEach(function(b){ b[0].setAttribute('opacity',zi<0||b[1]===zi?.95:.3); });
+        document.querySelectorAll('#wcz-card .wcz-l').forEach(function(l,i){ l.classList.toggle('on',i===zi); });
+        var z=Z[zi]; info.innerHTML=(f!=null?'<b>'+f+' MHz</b> · '+(lv>0?'+':'')+lv.toFixed(1)+' dBmV — ':'')+(z?'<b>'+z[3]+'</b> · '+z[4]+'<br><span>'+z[5]+'</span>':'<span>—</span>'); }
+      function move(ev){ var r=svg.getBoundingClientRect(), x=(ev.clientX-r.left)/r.width*W, best=PTS[0], bd=1e9;
+        PTS.forEach(function(p){ var d=Math.abs(xF(p[0])-x); if(d<bd){ bd=d; best=p; } });
+        gl.setAttribute('x1',xF(best[0])); gl.setAttribute('x2',xF(best[0])); gl.setAttribute('opacity',.5); pick(zoneOf(best[0]),best[0],best[1]); }
+      hot.addEventListener('pointermove',move); hot.addEventListener('pointerdown',move); hot.addEventListener('pointerleave',function(){ gl.setAttribute('opacity',0); });
+      document.querySelectorAll('#wcz-card .wcz-l').forEach(function(l,i){ l.addEventListener('mouseenter',function(){ pick(i); }); l.addEventListener('click',function(){ pick(i); }); });
+      pick(1);
+    })();
+    </script>
+  </div>
   <div class="card">
     <h3>Un clic, ida y vuelta</h3>
     <p>Un cliente toca un enlace. Este es el viaje que hace esa petición, y por qué los problemas de subida se sienten como “el internet está lento” aunque la bajada esté perfecta.</p>
