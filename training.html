@@ -4490,6 +4490,24 @@ html[data-mode="dark"] #backsc .scn .fade{background:radial-gradient(ellipse 60%
     .bl-item small{display:block;color:var(--mut);font-size:12.5px;margin-top:2px} .bl-item em{display:block;margin-top:6px;padding:6px 9px;border-radius:8px;font-style:normal;font-size:13.5px;background:color-mix(in srgb,var(--h) 12%,var(--panel));border-left:3px solid var(--h);color:var(--ink)}
     .bl-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
     .bl-why{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px} @media(max-width:640px){.bl-why{grid-template-columns:1fr}} .bl-why>div{padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--h) 11%,var(--panel2));border:1px solid color-mix(in srgb,var(--h) 35%,var(--line));font-size:14px} .bl-why b{display:block}
+  
+    .bt{position:relative;border:2px dashed var(--line);border-radius:16px;padding:14px 16px;background:var(--panel)}
+    .bt-hd{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding-bottom:12px;border-bottom:2px dashed var(--line)}
+    .bt-hd h3{margin:0;font-size:19px} .bt-hd small{display:block;color:var(--mut);font-size:12.5px}
+    .bt .bt-ring{flex:0 0 auto;cursor:pointer;width:104px!important;height:104px!important;max-width:none!important;margin:0!important} .bt-ring circle{transition:stroke-dasharray .4s ease} .bt-ring text{font-weight:800;fill:var(--ink)}
+    .bt-leg{font-size:13.5px;line-height:1.8} .bt-leg b{font-variant-numeric:tabular-nums}
+    .bt-hd .bt-r{margin-left:auto}
+    .bt-g{border-bottom:1px dashed var(--line)} .bt-g:last-of-type{border-bottom:0}
+    .bt-row{display:flex;align-items:center;gap:10px;width:100%;padding:11px 4px;background:none;border:0;font:inherit;color:var(--ink);cursor:pointer;text-align:left}
+    .bt-dot{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:13px;background:color-mix(in srgb,var(--h) 18%,var(--panel2));color:var(--h);border:2px solid var(--h);flex:0 0 auto}
+    .bt-g.full .bt-dot{background:var(--h);color:#fff}
+    .bt-row .nm{font-weight:700;font-size:15.5px} .bt-row .ct{margin-left:auto;font-variant-numeric:tabular-nums;color:var(--mut);font-size:13.5px} .bt-row .cv{transition:transform .2s;color:var(--mut)} .bt-g.open .cv{transform:rotate(90deg)}
+    .bt-row .tg{font-size:10.5px;font-weight:800;letter-spacing:.06em;padding:2px 7px;border-radius:999px;background:var(--h);color:#fff}
+    .bt-items{display:none;padding:0 0 10px 36px} .bt-g.open .bt-items{display:block}
+    .bt-ft{margin-top:10px;padding-top:10px;border-top:2px dashed var(--line);font-size:12.5px;color:var(--mut);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+    .bt-stamp{position:absolute;right:150px;top:26px;transform:rotate(-12deg) scale(1.6);opacity:0;pointer-events:none;border:4px solid #10a86a;color:#10a86a;border-radius:10px;padding:6px 14px;font-weight:900;font-size:22px;letter-spacing:.12em;transition:opacity .25s,transform .35s cubic-bezier(.2,1.6,.4,1);background:color-mix(in srgb,#10a86a 10%,var(--panel))}
+    .bt.done .bt-stamp{opacity:.92;transform:rotate(-12deg) scale(1)}
+    @media (prefers-reduced-motion:reduce){.bt-stamp,.bt-ring circle{transition:none}} @media(max-width:640px){.bt-stamp{right:12px;top:auto;bottom:40px}}
   </style>
   <div class="mhead"><span class="tag">Every job</span><h2>✅ Before you leave</h2>
   <p>Five minutes, two parts: <span class="k">lock in the work</span>, then <span class="k">walk the customer through it</span>. If you can't tick it, you're not done.</p></div>
@@ -4498,8 +4516,16 @@ html[data-mode="dark"] #backsc .scn .fade{background:radial-gradient(ellipse 60%
     <div class="bl-why"><div style="--h:#7c3aed"><b>📈 tNPS</b>They watched every service work and know what you did.</div><div style="--h:#10a86a"><b>🔁 FTR</b>Most repeats are a reboot or a password they didn't know. Teach it now.</div></div>
   </div>
   <div class="card" style="grid-column:1/-1">
-    <div class="bl-top"><div class="fq-bar" style="flex:1 1 200px"><i id="bl-prog"></i></div><span class="fq-meta" id="bl-count"></span><button id="bl-reset">↺ New job</button></div>
-    <div id="bl-list"></div>
+    <div class="bt" id="bt">
+      <div class="bt-hd">
+        <svg class="bt-ring" id="bt-ring" width="104" height="104" viewBox="0 0 104 104" role="img" aria-label="Progress"><circle cx="52" cy="52" r="44" fill="none" stroke="var(--line)" stroke-width="9"/><circle id="bt-r1" data-ph="0" cx="52" cy="52" r="44" fill="none" stroke="#2f6fd6" stroke-width="9" stroke-linecap="round" stroke-dasharray="0 277" transform="rotate(-90 52 52)"/><circle cx="52" cy="52" r="31" fill="none" stroke="var(--line)" stroke-width="9"/><circle id="bt-r2" data-ph="1" cx="52" cy="52" r="31" fill="none" stroke="#7c3aed" stroke-width="9" stroke-linecap="round" stroke-dasharray="0 195" transform="rotate(-90 52 52)"/><text id="bt-n" x="52" y="58" text-anchor="middle" style="font-size:17px">0/13</text></svg>
+        <div><h3>🧾 Close-out ticket</h3><div class="bt-leg"><span style="color:#2f6fd6">● Lock it in</span> <b id="bt-l1">0 of 8</b><br><span style="color:#7c3aed">● Walk them</span> <b id="bt-l2">0 of 5</b></div><small>Tap a ring or a line to open it</small></div>
+        <button class="bt-r" id="bl-reset">↺ New job</button>
+      </div>
+      <div id="bl-list"></div>
+      <div class="bt-ft">✍️ Tech sign-off: the stamp lands at 13 of 13</div>
+      <div class="bt-stamp">✓ CLOSED OUT</div>
+    </div>
     <div class="take" id="bl-done" style="display:none;margin-top:14px">All done. Close it out with confidence. 👍</div>
   </div>
   <div class="take">Don't just fix it. <span class="k">Lock it in, show it, teach it, leave it clean.</span></div>
@@ -6618,16 +6644,22 @@ function grpLabel(g){ return (g.n>=1&&g.n<=5?g.n+' · ':'')+g.name; }
       ['🏠 Inside','#3f6be0','LOCK IN',[['Modem on the lowest-loss leg, extra splitters gone','',''],['Wired speed test, then Wi-Fi in the rooms they use','','']]],
       ['🤝 The customer','#7c3aed','WALK THROUGH',[['Every service working, shown to the customer','TV, internet and voice, whatever they have.','“Let’s check every TV together before I go.”'],['Wi-Fi name and password, and the Xfinity app','Help them sign in and connect their main devices.','“If the internet ever acts up, open the app and tap Restart.”'],['They know how to restart the gateway and boxes','App restart, or unplug for 30 seconds.','“If a TV freezes, unplug this box for 30 seconds.”'],['What you fixed, and what happens next','Plain words. Bury crew, maintenance ticket, equipment return, and how to get help.','“The temporary line gets buried in the next few weeks. You don’t need to be home.”'],['Asked “anything else?” and left it clean','Cables dressed, packaging gone, nothing left behind.','“Is there anything else you’d like me to look at while I’m here?”']]]];
     var KEY='rf-leave2', st={}; try{ st=JSON.parse(localStorage.getItem(KEY)||'{}')||{}; }catch(e){ st={}; }
-    var total=0, html='';
-    G.forEach(function(g,gi){ html+='<div class="bl-grp" style="--h:'+g[1]+'"><h3>'+g[0]+' <span class="bl-tag">'+g[2]+'</span></h3>'; g[3].forEach(function(it,ii){ var id=gi+'-'+ii; total++;
-      html+='<label class="bl-item" data-id="'+id+'"><input type="checkbox"><span><b>'+it[0]+'</b>'+(it[1]?'<small>'+it[1]+'</small>':'')+(it[2]?'<em>'+it[2]+'</em>':'')+'</span></label>'; }); html+='</div>'; });
+    var total=0, html='', OF='of';
+    G.forEach(function(g,gi){ html+='<div class="bt-g" data-g="'+gi+'" style="--h:'+g[1]+'"><button type="button" class="bt-row"><span class="bt-dot">'+(gi+1)+'</span><span class="nm">'+g[0]+'</span> <span class="tg">'+g[2]+'</span><span class="ct"></span><span class="cv">›</span></button><div class="bt-items">';
+      g[3].forEach(function(it,ii){ var id=gi+'-'+ii; total++; html+='<label class="bl-item" data-id="'+id+'" style="--h:'+g[1]+'"><input type="checkbox"><span><b>'+it[0]+'</b>'+(it[1]?'<small>'+it[1]+'</small>':'')+(it[2]?'<em>'+it[2]+'</em>':'')+'</span></label>'; }); html+='</div></div>'; });
     list.innerHTML=html;
-    function paint(){ var n=0; list.querySelectorAll('.bl-item').forEach(function(l){ var on=!!st[l.getAttribute('data-id')]; l.querySelector('input').checked=on; l.classList.toggle('on',on); if(on) n++; });
-      $('bl-count').textContent=n+' of '+total; $('bl-prog').style.width=(n/total*100)+'%'; $('bl-done').style.display=n===total?'block':'none';
+    var gs=list.querySelectorAll('.bt-g');
+    function openFirst(ph){ var tgt=null; gs.forEach(function(g){ var gi=+g.dataset.g, inPh=(gi===3)===(ph===1); if(ph!=null&&!inPh) return; if(!tgt&&!g.classList.contains('full')) tgt=g; }); if(!tgt&&ph!=null) tgt=[].filter.call(gs,function(g){return ((+g.dataset.g)===3)===(ph===1);})[0]; gs.forEach(function(g){ g.classList.toggle('open',g===tgt); }); }
+    function paint(){ var n=0,p1=0,p2=0; gs.forEach(function(g){ var gi=+g.dataset.g, its=g.querySelectorAll('.bl-item'), c=0; its.forEach(function(l){ var on=!!st[l.getAttribute('data-id')]; l.querySelector('input').checked=on; l.classList.toggle('on',on); if(on){c++;n++; if(gi===3)p2++; else p1++;} }); g.querySelector('.ct').textContent=c+' '+OF+' '+its.length; g.classList.toggle('full',c===its.length); g.querySelector('.bt-dot').textContent=c===its.length?'✓':(gi+1); });
+      $('bt-r1').setAttribute('stroke-dasharray',(p1/8*276.5).toFixed(1)+' 277'); $('bt-r2').setAttribute('stroke-dasharray',(p2/5*194.8).toFixed(1)+' 195');
+      $('bt-n').textContent=n+'/'+total; $('bt-l1').textContent=p1+' '+OF+' 8'; $('bt-l2').textContent=p2+' '+OF+' 5';
+      $('bt').classList.toggle('done',n===total); $('bl-done').style.display=n===total?'block':'none';
       try{ localStorage.setItem(KEY,JSON.stringify(st)); }catch(e){} }
-    list.addEventListener('change',function(e){ var l=e.target.closest('.bl-item'); if(!l) return; st[l.getAttribute('data-id')]=e.target.checked; paint(); });
-    $('bl-reset').addEventListener('click',function(){ st={}; paint(); });
-    paint();
+    list.addEventListener('click',function(e){ var r=e.target.closest('.bt-row'); if(!r) return; var g=r.parentNode, was=g.classList.contains('open'); gs.forEach(function(x){x.classList.remove('open');}); if(!was) g.classList.add('open'); });
+    list.addEventListener('change',function(e){ var l=e.target.closest('.bl-item'); if(!l) return; st[l.getAttribute('data-id')]=e.target.checked; var g=l.closest('.bt-g'); paint(); if(g.classList.contains('full')) setTimeout(function(){ openFirst(null); },350); });
+    $('bt-ring').addEventListener('click',function(e){ var c=e.target.closest('[data-ph]'); openFirst(c?+c.dataset.ph:null); });
+    $('bl-reset').addEventListener('click',function(){ st={}; paint(); openFirst(null); });
+    paint(); openFirst(null);
   })();
 
   /* ================= Cheat sheet print ================= */
