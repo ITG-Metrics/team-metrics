@@ -640,7 +640,8 @@ html[data-mode="dark"] #backsc .scn .fade{background:radial-gradient(ellipse 60%
         function bad(w){ if(!w.o) return false; var o=w.o;
           if(w.k==='uq') return o.icfr>3||o.port-o.cm>=5||o.tx<33||o.tx>=53;
           if(w.k==='qam') return o.mer<33||o.post>0||Math.abs(o.rx)>12;
-          if(w.k==='ofdm') return o.mer<33||Math.abs(o.rx)>15; return false; }
+          if(w.k==='ofdm') return o.mer<33||Math.abs(o.rx)>15;
+          if(w.k==='ofdma') return o.tx<25||o.tx>54; return false; }
         function quick(w){ var o=w.o; if(!o) return '';
           if(w.k==='uq'||w.k==='ofdma') return T.tx+' '+o.tx.toFixed(1)+' dBmV';
           if(w.k==='qam') return T.rx+' '+sgn(o.rx)+' dBmV · '+T.mer+' '+o.mer.toFixed(1);
@@ -650,7 +651,7 @@ html[data-mode="dark"] #backsc .scn .fade{background:radial-gradient(ellipse 60%
           if(w.k==='uq'){ var gp=o.port-o.cm;
             r+=row(T.tx,o.tx.toFixed(1)+' dBmV',o.tx>=33&&o.tx<53?'ok':'bad')+row(T.cm,o.cm.toFixed(1)+' dB',gp>=5?'bad':'ok')+row(T.port,o.port.toFixed(1)+' dB','')+row(T.icfr,o.icfr.toFixed(1)+' dB',o.icfr>3?'bad':'ok')+row(T.wid,'6.4 MHz · 64-QAM','');
             if(o.tx>=53||o.tx<33) notes.push(T.nTx); if(o.icfr>3) notes.push(T.nIcfr); if(gp>=5) notes.push(T.nSnr(gp.toFixed(1))); }
-          else if(w.k==='ofdma'){ r+=row(T.tx,o.tx.toFixed(1)+' dBmV',o.tx>=33&&o.tx<53?'ok':'bad')+row(T.cen,o.c+' MHz','')+row(T.wid,o.w+' MHz','')+row(T.merm,o.mer.toFixed(1)+' dB',''); }
+          else if(w.k==='ofdma'){ r+=row(T.tx,o.tx.toFixed(1)+' dBmV',o.tx>=25&&o.tx<=54?'ok':'bad')+row(T.cen,o.c+' MHz','')+row(T.wid,o.w+' MHz','')+row(T.merm,o.mer.toFixed(1)+' dB',''); }
           else if(w.k==='qam'){ r+=row(T.rx,sgn(o.rx)+' dBmV',Math.abs(o.rx)<=12?'ok':'bad')+row(T.mer,o.mer.toFixed(1)+' dB',o.mer>=33?'ok':'bad')+row(T.mod,'256-QAM','');
             if(Math.abs(o.rx)>12) notes.push(T.nRx); else if(o.why==='lte') notes.push(T.nLte); else if(o.why==='notch') notes.push(T.nNotch); }
           else if(w.k==='ofdm'){ r+=row(T.rx+' <small>('+T.avg+')</small>',sgn(o.rx)+' dBmV',Math.abs(o.rx)<=15?'ok':'bad')+row(T.merm,o.mer.toFixed(1)+' dB',o.mer>=33?'ok':'bad'); }
@@ -3811,6 +3812,7 @@ html[data-mode="dark"] #backsc .scn .fade{background:radial-gradient(ellipse 60%
     <h3>The readings that matter</h3>
     <div class="collist plain">
       <div><b>TX</b> — how loud the modem has to talk. Window 33–53. Judge it against the <b>tap value</b>: low-to-mid 40s is normal on a 23 tap, a warning sign on an 8.</div>
+      <div><b>OFDMA TX</b> — the wide upstream block (about 40–85 MHz) has its <b>own window: 25–54</b>. Under 25 fails. It usually reads a few dB under the four SC-QAM carriers, so don't judge it by the 33–53 window.</div>
       <div><b>T3</b> — the modem called out and the CMTS didn't answer. Usually noise or a TX problem on the way up.</div>
       <div><b>T4</b> — the modem missed its regular check-ins. Enough of those and it <b>resets</b> and starts over.</div>
       <div><b>Rx at the CMTS</b> — what the CMTS hears. It steers every modem to land near 0, so it's rarely the clue. TX is.</div>
