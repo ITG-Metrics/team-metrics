@@ -4439,6 +4439,51 @@ html[data-mode="dark"] #backsc .scn .fade{background:radial-gradient(ellipse 60%
 </section>
 
 <!-- ===================== FINAL QUIZ ===================== -->
+<section class="mod" id="m-walk" data-title="Explícale todo al cliente">
+  <style>
+    #m-walk .wk-why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px} @media(max-width:700px){#m-walk .wk-why{grid-template-columns:1fr}}
+    #m-walk .wk-why>div{padding:12px 14px;border-radius:12px;background:var(--panel2);border:1px solid var(--line);font-size:14px} #m-walk .wk-why b{display:block;font-size:16px;margin-bottom:3px}
+    #m-walk .wk-steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px} @media(max-width:760px){#m-walk .wk-steps{grid-template-columns:1fr}}
+    #m-walk .wk-s{display:flex;gap:12px;align-items:flex-start;text-align:left;padding:11px 13px;border-radius:12px;background:var(--panel2);border:1px solid var(--line);font:inherit;color:var(--ink);cursor:pointer}
+    #m-walk .wk-s b{display:block;font-size:15.5px;margin-bottom:2px} #m-walk .wk-s small{display:block;font-size:14px;color:var(--mut);line-height:1.45}
+    #m-walk .wk-n{flex:0 0 auto;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;background:#7c3aed}
+    #m-walk .wk-say{display:none;margin-top:8px;padding:8px 10px;border-radius:10px;font-style:normal;font-size:14px;background:color-mix(in srgb,#7c3aed 12%,var(--panel));border-left:4px solid #7c3aed;color:var(--ink)} #m-walk .wk-s.on .wk-say{display:block} #m-walk .wk-s.on{border-color:#7c3aed;box-shadow:inset 0 0 0 1px #7c3aed}
+    #m-walk .wk-chk{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px;margin-top:8px}
+    #m-walk .wk-chk label{display:flex;gap:9px;align-items:flex-start;padding:10px 12px;border-radius:10px;background:var(--panel2);border:1px solid var(--line);font-size:14px;cursor:pointer} #m-walk .wk-chk input{margin-top:2px;width:18px;height:18px;accent-color:#10a86a;flex:0 0 auto}
+    #m-walk .wk-chk label:has(input:checked){border-color:#10a86a;background:color-mix(in srgb,#10a86a 10%,var(--panel2))}
+    #m-walk .wk-bar{display:flex;align-items:center;gap:12px;margin-top:10px} #m-walk .wk-bar .pb{flex:1;height:8px;border-radius:4px;background:var(--line);overflow:hidden} #m-walk .wk-bar .pb i{display:block;height:100%;width:0;background:#10a86a;transition:width .25s}
+    #m-walk .wk-done{display:none;margin-top:10px;padding:10px 12px;border-radius:10px;background:color-mix(in srgb,#10a86a 14%,var(--panel2));border:1px solid #10a86a;font-weight:700} #m-walk .wk-done.on{display:block}
+  </style>
+  <div class="mhead"><span class="tag">Para cerrar</span><h2>🤝 Explícale todo al cliente</h2>
+  <p>Los últimos cinco minutos del trabajo. Muéstrale al cliente que todo funciona, cómo arreglar lo pequeño y qué pasa después. Un cliente que sabe reiniciar el gateway <span class="k">no vuelve a llamar</span>, y uno que vio todo funcionando <span class="k">te da mejor calificación</span>.</p></div>
+
+  <div class="card" style="grid-column:1/-1">
+    <div class="wk-why"><div><b>📈 tNPS</b>Vio cada servicio funcionando y sabe lo que hiciste. Así se ve un 9 o un 10.</div><div><b>🔁 FTR</b>La mayoría de los "repeats" son un reinicio o una contraseña que el cliente no sabía. Enséñaselo ahora y la llamada nunca llega.</div><div><b>🔍 Encuéntralo ahora</b>Si algo sigue mal, te enteras mientras todavía estás ahí, no en un repeat la semana que viene.</div></div>
+  </div>
+
+  <div class="card" style="grid-column:1/-1">
+    <h3>La explicación, paso a paso</h3>
+    <p style="font-size:13.5px;margin:0">Toca un paso para ver qué decir.</p>
+    <div class="wk-steps" id="wk-steps"><button type="button" class="wk-s" data-i="1"><span class="wk-n">1</span><span><b>Muestra cada servicio funcionando</b><small>Cada TV y caja sintoniza TV en vivo y On Demand. El gateway está en línea. Haz una prueba de velocidad en su teléfono o computadora, en el cuarto que más usan.</small><em class="wk-say">“Vamos a revisar cada TV juntos para que sepa que todo funciona antes de irme.”</em></span></button><button type="button" class="wk-s" data-i="2"><span class="wk-n">2</span><span><b>Wi-Fi: nombre y contraseña</b><small>Muéstrale el nombre y la contraseña de su Wi-Fi (en la etiqueta del gateway o en la app). Ayúdale a conectar sus equipos principales si te lo pide. Señala los puntos débiles y la solución (Pods o un Pro extender) si la necesita.</small><em class="wk-say">“Aquí está el nombre y la contraseña de su Wi-Fi. ¿Quiere que le conecte el teléfono y el TV ahora?”</em></span></button><button type="button" class="wk-s" data-i="3"><span class="wk-n">3</span><span><b>La app de Xfinity</b><small>Ayúdale a iniciar sesión. Muéstrale cómo ver sus equipos, hacer una prueba de velocidad y reiniciar el gateway desde la app.</small><em class="wk-say">“Si el internet falla, abra la app y toque Reiniciar. Eso arregla casi todo en dos minutos.”</em></span></button><button type="button" class="wk-s" data-i="4"><span class="wk-n">4</span><span><b>Cómo reiniciar las cosas</b><small>El gateway: reinícialo en la app, o desconéctalo 30 segundos. Una caja de TV: desconéctala, espera y vuelve a conectarla. Muéstrale dónde está cada uno.</small><em class="wk-say">“Si un TV se congela, desconecte esta caja 30 segundos. Casi siempre es todo lo que necesita.”</em></span></button><button type="button" class="wk-s" data-i="5"><span class="wk-n">5</span><span><b>Lo que hiciste, en palabras simples</b><small>Explica el problema y la solución sin palabras técnicas. Muestra la pieza vieja si le ayuda a entender.</small><em class="wk-say">“La señal estaba débil porque este splitter viejo estaba corroído. Lo cambié, y ahora todo llega limpio.”</em></span></button><button type="button" class="wk-s" data-i="6"><span class="wk-n">6</span><span><b>Qué pasa después</b><small>Lo que quede pendiente: la cuadrilla que entierra un drop temporal, un ticket de mantenimiento para la planta, una devolución de equipo. Y cómo pedir ayuda: la app de Xfinity o el 1-800-XFINITY.</small><em class="wk-say">“Una cuadrilla va a enterrar la línea temporal en las próximas semanas. No tiene que estar en casa.”</em></span></button><button type="button" class="wk-s" data-i="7"><span class="wk-n">7</span><span><b>Pregunta antes de irte</b><small>Pregunta si hay algo más que no funcione como quiere. Arréglalo ahora si te toca a ti.</small><em class="wk-say">“¿Hay algo más que quiera que revise mientras estoy aquí?”</em></span></button><button type="button" class="wk-s" data-i="8"><span class="wk-n">8</span><span><b>Déjalo como lo encontraste</b><small>Cables ordenados y sujetos, cajas y empaques fuera, muebles en su lugar, nada de basura adentro ni afuera.</small></span></button></div>
+  </div>
+
+  <div class="card" style="grid-column:1/-1">
+    <h3>Antes de salir por la puerta</h3>
+    <p style="font-size:13.5px;margin:0">Márcalos con el cliente.</p>
+    <div class="wk-chk" id="wk-chk"><label><input type="checkbox"> <span>Cada TV y caja funciona</span></label><label><input type="checkbox"> <span>Prueba de velocidad en el cuarto que más usan</span></label><label><input type="checkbox"> <span>Sabe el nombre y la contraseña de su Wi-Fi</span></label><label><input type="checkbox"> <span>Puede abrir la app de Xfinity</span></label><label><input type="checkbox"> <span>Sabe reiniciar el gateway y las cajas</span></label><label><input type="checkbox"> <span>Le explicaste lo que arreglaste</span></label><label><input type="checkbox"> <span>Sabe qué pasa después y cómo pedir ayuda</span></label><label><input type="checkbox"> <span>Le preguntaste "¿algo más?"</span></label><label><input type="checkbox"> <span>El área de trabajo quedó limpia</span></label></div>
+    <div class="wk-bar"><div class="pb"><i id="wk-pb"></i></div><b id="wk-ct">0/9</b><button type="button" id="wk-reset">↺ Nuevo trabajo</button></div>
+    <div class="wk-done" id="wk-done">Listo. Ese es un cliente que no va a tener que volver a llamar. 👍</div>
+    <script>(function(){var st=document.getElementById('wk-steps'),ck=document.getElementById('wk-chk');if(!st||!ck)return;
+      st.addEventListener('click',function(e){var b=e.target.closest('.wk-s');if(b)b.classList.toggle('on');});
+      var bx=ck.querySelectorAll('input'),K='rf-walk';
+      function upd(save){var n=0,a=[];bx.forEach(function(x,i){if(x.checked){n++;a.push(i);}});document.getElementById('wk-ct').textContent=n+'/'+bx.length;document.getElementById('wk-pb').style.width=(n/bx.length*100)+'%';document.getElementById('wk-done').classList.toggle('on',n===bx.length);if(save)try{localStorage.setItem(K,JSON.stringify(a));}catch(e){}}
+      try{(JSON.parse(localStorage.getItem(K)||'[]')).forEach(function(i){if(bx[i])bx[i].checked=true;});}catch(e){}
+      ck.addEventListener('change',function(){upd(true);});document.getElementById('wk-reset').addEventListener('click',function(){bx.forEach(function(x){x.checked=false;});upd(true);});upd(false);})();</script>
+  </div>
+
+  <div class="take">No solo lo arregles. <span class="k">Muéstralo, enséñalo y déjalo limpio.</span> La explicación es la parte del trabajo que el cliente recuerda.</div>
+</section>
+
 <section class="mod" id="m-quiz" data-title="Examen final">
   <style>
     .fq-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}
@@ -4469,7 +4514,7 @@ html[data-mode="dark"] #backsc .scn .fade{background:radial-gradient(ellipse 60%
     <div id="fq-body"></div>
   </div>
   <button class="scriptbtn" data-script="s-quiz" style="margin-top:14px">🎙 Guion de la narración</button>
-  <div class="script" id="s-quiz"><span class="lbl">Módulo 5.2 · ~0:15</span><p>Hora de ponerte a prueba. Cuarenta preguntas y escenarios de campo de todos los módulos. Este es el examen final, así que las respuestas se muestran al final, con lo que debes repasar. Apruebas con treinta y seis de cuarenta, y puedes repetirlo las veces que necesites.</p></div>
+  <div class="script" id="s-quiz"><span class="lbl">Módulo 5.3 · ~0:15</span><p>Hora de ponerte a prueba. Cuarenta preguntas y escenarios de campo de todos los módulos. Este es el examen final, así que las respuestas se muestran al final, con lo que debes repasar. Apruebas con treinta y seis de cuarenta, y puedes repetirlo las veces que necesites.</p></div>
 </section>
 
 <!-- ===================== CHEAT SHEET ===================== -->
@@ -4598,7 +4643,7 @@ var GROUPS=[{n:0,name:'Para empezar',ids:['start','uniform','maps','tools','stoc
   {n:2,name:'Hazlo bien',ids:['drop','bond','qcx','ug','mdu']},
   {n:3,name:'Lee el medidor',ids:['windows','tap','scan','split','iscan','pht']},
   {n:4,name:'Resuelve problemas',ids:['impairments','localize','pixel','upstream','fdx','calls','realscans']},
-  {n:5,name:'Para cerrar',ids:['leave','quiz']},
+  {n:5,name:'Para cerrar',ids:['leave','walk','quiz']},
   {n:6,name:'Referencia',ids:['cheat','glossary']}];
 var MODCODE={}, MODGRP={}, NOPROG={start:1,quiz:1,cheat:1,glossary:1};
 GROUPS.forEach(function(g){ g.ids.forEach(function(id,i){ MODCODE[id]=g.n+'.'+(i+1); MODGRP[id]=g; }); });
@@ -6019,6 +6064,7 @@ function grpLabel(g){ return (g.n>=1&&g.n<=5?g.n+' · ':'')+g.name; }
     fdx:'DOCSIS 4.0: banda compartida de subida y bajada, el XB10, y la tabla D4.0 OFDMA de subida.',
     calls:'Las llamadas que más vas a ver, con qué revisar primero, la causa común, el arreglo, y cuándo hacer el RTM.',
     uniform:'Qué ponerte en cada trabajo: polo de Xfinity, chaleco reflectivo, badge a la vista, pantalón largo y botas con punta de acero antideslizantes.',
+    walk:'Los últimos cinco minutos: muestra todo funcionando, enseña el Wi-Fi, la app y los reinicios, explica el arreglo y qué sigue.',
     maps:'Configura el Comcast BP VPN en tu teléfono y abre el mapa de planta en XM.',
     iscan:'Hazlo en cada trabajo: el medidor en el drop (puerto 1), no en el tap. Plana en −50 está bien, −30 falla.',
     bond:'Une el drop a la tierra que ya tiene la casa: seis lugares, del mejor al último.',
@@ -6034,7 +6080,7 @@ function grpLabel(g){ return (g.n>=1&&g.n<=5?g.n+' · ':'')+g.name; }
     cheat:'Cada límite y número en una sola página para imprimir.',
     quiz:'40 preguntas y escenarios de campo de todos los módulos, con tu puntuación.',
     glossary:'Definiciones sencillas de más de 60 palabras: búscalas o ponte a prueba.'};
-  var ICON={uniform:'👕 ',realscans:'🔬 ',basics:'🧭 ',talk:'🔁 ',calls:'📞 ',maps:'🗺️ ',iscan:'📡 ',bond:'⚡ ',equip:'📦 ',tools:'🧰 ',stock:'🚚 ',score:'🎯 ',sim:'🕹️ ',qcx:'📸 ',ug:'⛏️ ',mdu:'🏢 ',leave:'✅ ',quiz:'🏁 ',cheat:'📋 ',glossary:'📖 '}, KICK={uniform:'ANTES DE EMPEZAR',basics:'ANTES DE EMPEZAR',talk:'ANTES DE EMPEZAR · PARTE 2',calls:'JUNTÁNDOLO TODO',maps:'HERRAMIENTAS DE CAMPO',iscan:'CADA TRABAJO',bond:'CADA TRABAJO',qcx:'ASÍ SE VE BIEN',leave:'CADA TRABAJO',quiz:'PONTE A PRUEBA',cheat:'REFERENCE',glossary:'REFERENCE'}, cnt=0;
+  var ICON={walk:'🤝 ',uniform:'👕 ',realscans:'🔬 ',basics:'🧭 ',talk:'🔁 ',calls:'📞 ',maps:'🗺️ ',iscan:'📡 ',bond:'⚡ ',equip:'📦 ',tools:'🧰 ',stock:'🚚 ',score:'🎯 ',sim:'🕹️ ',qcx:'📸 ',ug:'⛏️ ',mdu:'🏢 ',leave:'✅ ',quiz:'🏁 ',cheat:'📋 ',glossary:'📖 '}, KICK={walk:'PARA CERRAR',uniform:'ANTES DE EMPEZAR',basics:'ANTES DE EMPEZAR',talk:'ANTES DE EMPEZAR · PARTE 2',calls:'JUNTÁNDOLO TODO',maps:'HERRAMIENTAS DE CAMPO',iscan:'CADA TRABAJO',bond:'CADA TRABAJO',qcx:'ASÍ SE VE BIEN',leave:'CADA TRABAJO',quiz:'PONTE A PRUEBA',cheat:'REFERENCE',glossary:'REFERENCE'}, cnt=0;
   MODS.forEach(function(m){ m.code=MODCODE[m.id]||''; m.grp=MODGRP[m.id]; m.num=NOPROG[m.id]?0:++cnt; });
   function num(m){ return m.num; }
   function label(i){ var m=MODS[i]; return (m.code?m.code+' ':'')+(ICON[m.id]||'')+m.title; }
@@ -6597,6 +6643,8 @@ function grpLabel(g){ return (g.n>=1&&g.n<=5?g.n+' · ':'')+g.name; }
         ['La velocidad por Wi-Fi está lenta, por cable en el gateway está rápida. ¿Qué es?',['Wi-Fi, no RF','El drop','La planta'],'Una prueba rápida por cable prueba que el RF está llegando bien. Trabaja el Wi-Fi.']],
       uniform:[['Hace 95° afuera. ¿Puedes hacer tu ruta en shorts de trabajo?',['No: pantalón largo en cada trabajo','Sí, si hace calor','Solo en instalaciones'],'El pantalón largo es parte del uniforme, en cada trabajo.'],
         ['Tu badge está en la camisa, debajo del chaleco reflectivo. ¿Está bien?',['No: el badge tiene que verse con el chaleco puesto','Sí, mientras lo tengas','Solo en MDUs'],'Lleva el badge donde se vea, por fuera del chaleco.']],
+      walk:[['El trabajo está arreglado y el PHT pasa. ¿Qué falta antes de irte?',['Explicarle todo al cliente: mostrar que funciona, enseñar reinicios y la app, decir qué sigue','Nada, cierra el trabajo','Solo dejar tu número'],'La explicación es lo que evita que el cliente llame por un reinicio o una contraseña.'],
+        ['Al cliente le falla el internet después de que te vas. ¿Qué debiste enseñarle primero?',['Cómo reiniciar el gateway, en la app o desconectándolo 30 segundos','Cómo leer un medidor de señal','Cómo cambiar el splitter'],'La mayoría de las llamadas se arreglan con un reinicio. Enséñalo y la llamada nunca llega.']],
       pht:[['El PHT dice DSSNR. ¿Qué falló?',['SNR/MER de bajada en uno o más canales','Niveles de subida','El módem está desconectado'],'DSSNR = señal a ruido de bajada muy bajo.'],
         ['Premise Health muestra un diamante naranja: Pass with overrides (Port SNR por debajo de 27). No falla nada más y corriste el ingress scan. ¿Falla tool usage?',['No: un trabajo solo PWO cerrado así cuenta como pase','Sí: cualquier falla del PHT cuenta','Solo si lo cierras como U31'],'El override cubre el problema conocido del nodo. Solo se vuelve un PHT fallando si algo más falla también, o si Premise Health muestra una falla al cerrar.'],
         ['Flux muestra ICFR > 3.0 en una caja, pero el gateway pasa. ¿Dónde buscas?',['La pata de ese equipo: sus conectores, cable y puerto del splitter','El tap','El nodo'],'Flux lee el camino de subida propio de cada equipo, así que revisa la pata que alimenta ese equipo.']],
