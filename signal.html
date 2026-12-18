@@ -94,7 +94,7 @@
     <b>Ground block</b>: a full scan tagged at the ground block.<br>
     <b>Inside</b>: a full scan tagged anywhere inside (a room, a media box, "Other").<br>
     <b>First → last scan</b>: minutes from the first meter scan to the last one on a job (jobs with 2+ scans). It's a floor for time on site, not the whole visit.<br>
-    <b>Levels</b> (when pulled): Rx is the lowest and highest SC-QAM channel on the channel scan (54–639 MHz), Tx the upstream channels, SNR the lowest upstream SNR, MER the lowest downstream carrier, tilt the high end minus the low end, and a suck-out a channel 6 dB or more under its neighbours.<br>
+    <b>Levels</b> (when pulled): Rx is the lowest and highest SC-QAM channel on the channel scan (108–627 MHz), Tx the upstream channels, SNR the lowest upstream SNR, MER the lowest downstream carrier, tilt the high end minus the low end, and a suck-out a channel 6 dB or more under its neighbours.<br>
     Pings, speed tests and howler checks are listed but don't count. Jobs with no scans at all are left out.
   </div>
 </div>
@@ -191,7 +191,7 @@
     for(var v=y0; v<=y1; v+=10){ g+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="var(--line)" stroke-width="1"/><text x="'+(L-6)+'" y="'+(Y(v)+4)+'" text-anchor="end" font-size="11" fill="var(--mut)">'+v+'</text>'; }
     (opt.lines||[]).forEach(function(l){ if(l.v<y0||l.v>y1) return; g+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(l.v)+'" y2="'+Y(l.v)+'" stroke="'+l.c+'" stroke-dasharray="5 4" stroke-width="1.5"/><text x="'+(W-R-4)+'" y="'+(Y(l.v)-4)+'" text-anchor="end" font-size="11" fill="'+l.c+'">'+esc(l.t)+'</text>'; });
     var step=(x1-x0)>300?100:(x1-x0)>60?10:5; for(var f=Math.ceil(x0/step)*step; f<=x1; f+=step){ g+='<text x="'+X(f)+'" y="'+(H-8)+'" text-anchor="middle" font-size="11" fill="var(--mut)">'+f+'</text>'; }
-    if(opt.bars){ var bw=Math.max(1.5,(W-L-R)/pts.length*0.7); pts.forEach(function(p){ var y=Y(Math.max(y0,Math.min(y1,p[1]))); g+='<rect x="'+(X(p[0])-bw/2)+'" y="'+y+'" width="'+bw+'" height="'+Math.max(0,Y(y0)-y)+'" fill="'+(opt.hl&&Math.abs(p[0]-opt.hl)<0.6?'var(--mid)':'var(--acc)')+'" opacity="'+(p[0]>=639?0.55:0.9)+'"/>'; }); }
+    if(opt.bars){ var bw=Math.max(1.5,(W-L-R)/pts.length*0.7); pts.forEach(function(p){ var y=Y(Math.max(y0,Math.min(y1,p[1]))); g+='<rect x="'+(X(p[0])-bw/2)+'" y="'+y+'" width="'+bw+'" height="'+Math.max(0,Y(y0)-y)+'" fill="'+(opt.hl&&Math.abs(p[0]-opt.hl)<0.6?'var(--mid)':'var(--acc)')+'" opacity="'+(p[0]>=630?0.55:0.9)+'"/>'; }); }
     else g+='<polyline fill="none" stroke="var(--acc)" stroke-width="1.6" points="'+pts.map(function(p){ return X(p[0]).toFixed(1)+','+Y(Math.max(y0,Math.min(y1,p[1]))).toFixed(1); }).join(' ')+'"/>';
     if(opt.mer&&opt.mer.length){ var M=function(v){ return T+(50-v)/(50-20)*(H-T-B); };
       [20,30,40,50].forEach(function(v){ g+='<text x="'+(W-R+2)+'" y="'+(M(v)+4)+'" font-size="10" fill="var(--mid)">'+v+'</text>'; });
@@ -227,7 +227,7 @@
         box.innerHTML='<div class="t">Channel scan · '+esc(p[5])+(lv.dip>=6?' · suck-out '+lv.dip.toFixed(0)+' dB at '+lv.dipF+' MHz (amber)':'')+(leg.length?' · '+leg.join(' · '):'')+'</div>'+
           chart(v.cs,{bars:true,label:'Channel scan',y0:-30,y1:30,hl:lv.dip>=6?lv.dipF:null,mer:mer,dots:(v.ds||[]).map(function(q){ return [q[0],q[1]]; }),lines:[{v:12,c:'var(--bad)',t:'+12'},{v:-12,c:'var(--bad)',t:'−12'}]})+
           (v.us?'<div class="t" style="margin-top:8px">Upstream · Tx (bars) and SNR (amber), your 33 and 53 Tx lines dashed</div>'+usChart(v.us):'')+
-          '<div class="t">Bars past 639 MHz (lighter) are the OFDM block.'+(v.us||v.ds?'':' MER and upstream are drawn on scans pulled with script 0.5.0 or newer.')+'</div>';
+          '<div class="t">Bars from 633 MHz up (lighter) are the OFDM blocks.'+(v.us||v.ds?'':' MER and upstream are drawn on scans pulled with script 0.5.0 or newer.')+'</div>';
       }
       else if(v.ig) box.innerHTML='<div class="t">Ingress max hold · '+esc(p[5])+(lv.n!=null?' · '+lv.n+' samples':'')+'</div>'+chart(v.ig,{label:'Ingress',x0:5,x1:42});
     }).catch(function(){ box.innerHTML='<div class="t">Couldn\'t load the curve.</div>'; });
