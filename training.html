@@ -1148,7 +1148,7 @@ html[data-mode="dark"] #backsc .scn .fade{background:radial-gradient(ellipse 60%
 
   <div class="take">Check your stock before you leave, not at the first job. <span class="k">Running out mid-route is how drops end up spliced, unsealed or unsecured.</span></div>
     <button class="scriptbtn" data-script="s-stock" style="margin-top:14px">🎙 Voiceover script</button>
-  <div class="script" id="s-stock"><span class="lbl">Module 0.4 · ~1:10</span><p>Before you run your route, stop at the warehouse and load your truck. Carry at least some of everything on this list, every day. A missing part means a return trip, a shortcut or a repeat. Start with cable: black aerial cable, orange underground cable, white RG6 for runs inside and along the outside wall, and an RG6 reel bag. For aerial drops, bring drop hangers, P-hooks, span clamps and drop tags. Then fittings: RG6 indoor and outdoor, RG11 outdoor, and barrels. Splitters: the two-way, the unbalanced three-way, with the gateway on the minus three and a half port, and the four-way. For grounding, the MoCA ground block, a MoCA filter, the meter box bonding clip, ground straps and green ground tags. The non-MoCA ground block is for FDX installs only. To finish the job: a house box, white and clear silicone, wall bushings, hammer clips, screw clips, and zip ties in black and white. Tap Loaded on each item as it goes on the truck. Your checks reset every morning.</p></div>
+  <div class="script" id="s-stock"><span class="lbl">Module 0.4 · ~1:10</span><p>Before you run your route, stop at the warehouse and load your truck. Carry at least some of everything on this list, every day. A missing part means a return trip, a shortcut or a repeat. Start with cable: black aerial cable, orange underground cable, white RG6 for runs inside and along the outside wall, and an RG6 reel bag. For aerial drops, bring drop hangers, P-hooks, span clamps and drop tags. Then fittings: RG6 indoor and outdoor, RG11 outdoor, and barrels. Splitters: the two-way, the balanced three-way, about minus five and a half on every port, and the four-way. For grounding, the MoCA ground block, a MoCA filter, the meter box bonding clip, ground straps and green ground tags. The non-MoCA ground block is for FDX installs only. To finish the job: a house box, white and clear silicone, wall bushings, hammer clips, screw clips, and zip ties in black and white. Tap Loaded on each item as it goes on the truck. Your checks reset every morning.</p></div>
   <script>
   (function(){
     var sec=document.getElementById('m-stock'); if(!sec) return;
@@ -1548,6 +1548,16 @@ html[data-mode="dark"] #backsc .scn .fade{background:radial-gradient(ellipse 60%
     $('lg-db').addEventListener('input',upd); upd();
   })();
   </script>
+  <div class="card" id="bal-card">
+    <h3>Balanced vs unbalanced splitters</h3>
+    <p>Every splitter divides the signal, but not always evenly. <span class="k">Read the loss printed next to each port</span>: that's what the signal loses on that leg, and it's the number you add up.</p>
+    <div class="collist plain">
+      <div><b>Balanced</b> — every port loses the same. A 2-way is about −3.5 on both, a 4-way about −7 on all four, and the 3-way we carry (CommScope SV3BG) is about <b>−5.5 on all three</b>. The gateway can go on any port.</div>
+      <div><b>Unbalanced 3-way</b> — still in plenty of houses: one port is about <b>−3.5</b> and the other two about <b>−7</b>. Put the gateway on the −3.5 port and the TV boxes on the −7 ports.</div>
+      <div><b>How to tell</b> — if every port shows the same number, it's balanced. If one port shows less loss, it's unbalanced, and that's the port for the modem.</div>
+      <div><b>Why it matters</b> — on an unbalanced 3-way, a modem on a −7 port loses 3.5 dB more than it has to; on a balanced one it's −5.5 wherever it goes.</div>
+    </div>
+  </div>
   <div class="card">
     <h3>Build a signal path</h3>
     <p>Set what's at the tap, then add parts between the tap and the modem. Watch the math — it's just adding.</p>
@@ -2070,7 +2080,7 @@ html[data-mode="dark"] #backsc .scn .fade{background:radial-gradient(ellipse 60%
     })();
     </script>
     <div class="collist plain">
-      <div><b>Modem first.</b> Put it on the first splitter, or the low-loss leg of an unbalanced 3-way, never at the end of a chain.</div>
+      <div><b>Modem first.</b> Put it on the first splitter (on an unbalanced 3-way, the −3.5 port), never at the end of a chain.</div>
       <div><b>Use rated splitters</b> that cover the full band (5 MHz to at least 1 GHz). MoCA homes need splitters rated for MoCA too.</div>
       <div><b>POE filter</b> at the ground block, before the first splitter, keeps the home's MoCA network inside the house.</div>
       <div><b>Remove what isn't used.</b> Take out dead legs and extra splitters, and terminate anything left open.</div>
@@ -2953,7 +2963,7 @@ html[data-mode="dark"] #backsc .scn .fade{background:radial-gradient(ellipse 60%
     </script>
   </div>
   <div class="take" style="margin-top:14px"><b class="k">Don't chase these: low MER the meter shows on good lines.</b> In 600 of our own scans, a single MER reading under 33 with good channels on both sides keeps landing on the same spots:<ul style="margin:8px 0 6px 18px"><li><b>741 and 765 MHz</b>: the edges of the exclusion band inside OFDM 1 (in about 13% of scans)</li><li><b>Video channels 153, 189 and 195</b> (about 7–8%)</li><li><b>The very top of the band</b>, from about 987 MHz up</li></ul>One or two low dots there, with good MER on both sides, is the meter, not the line. A <b>run</b> of low MER across several channels, or low MER on the DOCSIS carriers the PHT grades, is a real problem: chase that.</div>
-  <div class="card" id="pad-card"><h3>Too hot? Pads, splitters and other ways to add loss</h3><p>Most of what we fix is signal that's too <b>weak</b> or <b>unbalanced</b> (tilted), not too hot. But when the modem reads past the fail lines (+12 on SC-QAM, +15 on OFDM), or Tx is under 33, the fix is the same idea: <b class="k">add loss before the modem</b>. There's more than one way to do it.</p><div class="collist plain"><div><b>Pad (attenuator)</b> — a fitting that takes off a set amount, usually 3, 6, 10 or 20 dB. Some work both ways (down and up), some only forward or only return, so read the label. You'll mostly find them on older installs; we don't usually carry them anymore.</div><div><b>Splitter (the usual way now)</b> — every split takes signal away: about 3.5 dB on a 2-way leg, about 7 dB on a 3-way's 7 dB legs or a 4-way. Put a <b>terminator on every unused port</b>; an open port lets in ingress and causes reflections.</div><div><b>A slightly longer run of cable</b> — works in a pinch, but it isn't ideal: cable takes off more at the high end than the low end, so it tilts the signal.</div><div><b>Scan at the modem first</b> — a hot tap is often fine inside once the house splits it. Only add loss if it's still hot where the modem plugs in.</div><div><b>Never</b> pad a weak or tilted signal. It just pushes everything lower; find the loss instead.</div></div></div>
+  <div class="card" id="pad-card"><h3>Too hot? Pads, splitters and other ways to add loss</h3><p>Most of what we fix is signal that's too <b>weak</b> or <b>unbalanced</b> (tilted), not too hot. But when the modem reads past the fail lines (+12 on SC-QAM, +15 on OFDM), or Tx is under 33, the fix is the same idea: <b class="k">add loss before the modem</b>. There's more than one way to do it.</p><div class="collist plain"><div><b>Pad (attenuator)</b> — a fitting that takes off a set amount, usually 3, 6, 10 or 20 dB. Some work both ways (down and up), some only forward or only return, so read the label. You'll mostly find them on older installs; we don't usually carry them anymore.</div><div><b>Splitter (the usual way now)</b> — every split takes signal away: about 3.5 dB on a 2-way leg, about 5.5 dB on a balanced 3-way, about 7 dB on a 4-way. Put a <b>terminator on every unused port</b>; an open port lets in ingress and causes reflections.</div><div><b>A slightly longer run of cable</b> — works in a pinch, but it isn't ideal: cable takes off more at the high end than the low end, so it tilts the signal.</div><div><b>Scan at the modem first</b> — a hot tap is often fine inside once the house splits it. Only add loss if it's still hot where the modem plugs in.</div><div><b>Never</b> pad a weak or tilted signal. It just pushes everything lower; find the loss instead.</div></div></div>
   <p style="font-size:12px">Fail lines match the PHT. SC-QAM RX fails past ±12 dBmV (12.0 passes, 12.1 fails), and an SC-QAM channel fails if its SNR is under 33 dB. OFDM slices fail past ±15 dBmV (below −15 or above +15), and an OFDM block fails if its mean MER is under 33 dB. TX fails under 33 or at 53 and up.</p>
   <div class="take">In window isn't “as high as possible.” It's <span class="k">in the middle, with room either way.</span></div>
   <button class="scriptbtn" data-script="s-windows" style="margin-top:14px">🎙 Voiceover script</button>
@@ -4351,7 +4361,7 @@ html[data-mode="dark"] #backsc .scn .fade{background:radial-gradient(ellipse 60%
       <tr><td>+3 dB</td><td>about double the power</td></tr><tr><td>−3 dB</td><td>about half</td></tr><tr><td>+10 dB</td><td>10×</td></tr>
       <tr><td>Losses</td><td>just add them up</td></tr><tr><td>Hz → MHz</td><td>drop six zeros: 153000000 = 153 MHz</td></tr></table></div>
     <div class="cs-box" style="--cc:#d9731f;--ic:'📉'"><h3>Typical losses (about)</h3><table>
-      <tr><td>2-way</td><td>−3.5 dB</td></tr><tr><td>3-way</td><td>−3.5 high leg / −7 low legs</td></tr><tr><td>4-way</td><td>−7 dB</td></tr>
+      <tr><td>2-way</td><td>−3.5 dB</td></tr><tr><td>3-way</td><td>−5.5 dB balanced (unbalanced: −3.5 / −7)</td></tr><tr><td>4-way</td><td>−7 dB</td></tr>
       <tr><td>100 ft RG6</td><td>about −6 dB at 600 MHz, much less upstream</td></tr><tr><td>100 ft RG11</td><td>about −3.8 dB at 600 MHz</td></tr></table></div>
     <div class="cs-box" style="--cc:#b8449f;--ic:'🔩'"><h3>Tap values</h3><table>
       <tr><td>23 · 20</td><td>near the amp, hot hardline, takes the most off</td></tr><tr><td>17 · 14</td><td>mid-line</td></tr><tr><td>11 · 8</td><td>near the end of the line, least headroom</td></tr>
@@ -4717,7 +4727,7 @@ function grpLabel(g){ return (g.n>=1&&g.n<=5?g.n+' · ':'')+g.name; }
       {k:'r50', n:'50 ft RG11',        db:-1.9, cable:1},
       {k:'r100',n:'100 ft RG11',       db:-3.8, cable:1},
       {k:'s2',  n:'2-way splitter',    db:-3.5},
-      {k:'s3',  n:'3-way (low leg)',   db:-7.0},
+      {k:'s3',  n:'3-way splitter',   db:-5.5},
       {k:'s4',  n:'4-way splitter',    db:-7.0}
     ];
     var byK={}; parts.forEach(function(p){ byK[p.k]=p; });
@@ -5743,7 +5753,7 @@ function grpLabel(g){ return (g.n>=1&&g.n<=5?g.n+' · ':'')+g.name; }
       {t:"Tap",a:"",c:"plant",m:"localize",d:"The device on the hardline with ports that feed each home's drop. Its value (in dB) sets how much signal comes off.",tip:"Always test at the tap first — it tells you whether it's plant or drop."},
       {t:"Drop",a:"",c:"plant",m:"localize",d:"The coax from the tap to the house — the tech's work and responsibility.",tip:""},
       {t:"Ground block",a:"",c:"plant",m:"drop",d:"Where the drop enters the house. It bonds the cable shield to the home's electrical ground for safety — and it's another connection that can fail.",tip:"Swapping it is one of the first fixes for a high-end roll-off."},
-      {t:"Splitter",a:"2-way, 3-way, 4-way",c:"plant",m:"decibel",d:"Divides one signal into several outputs, with loss on each leg: about 3.5 dB on a 2-way and 7 dB on a 4-way. A 3-way usually has one 3.5 dB leg and two 7 dB legs.",tip:"Put the modem on the low-loss leg, and only split as much as the house needs."},
+      {t:"Splitter",a:"2-way, 3-way, 4-way",c:"plant",m:"decibel",d:"Divides one signal into several outputs, with loss on each leg: about 3.5 dB on a 2-way, 5.5 dB on a balanced 3-way and 7 dB on a 4-way. An unbalanced 3-way has one 3.5 dB port and two 7 dB ports.",tip:"Read the loss printed at each port. Put the modem on the lowest-loss port, and only split as much as the house needs."},
       {t:"Attenuator",a:"pad",c:"plant",m:"windows",d:"A fitting that deliberately lowers the level by a set number of dB, to bring a hot signal back into window.",tip:"Some pads only work in one direction — check the label."},
       {t:"Terminator",a:"75-ohm terminator, cap",c:"plant",m:"impairments",d:"A cap for unused ports. Stops signal from bouncing back and outside signal from leaking in.",tip:"Every open port is a door for ingress."},
       {t:"Fitting",a:"F-connector, compression fitting, connector",c:"plant",m:"drop",d:"The connector on the end of the coax. Bad prep, loose or corroded fittings cause most RF problems.",tip:"Re-make the fittings before you blame anything else."},
@@ -6075,7 +6085,7 @@ function grpLabel(g){ return (g.n>=1&&g.n<=5?g.n+' · ':'')+g.name; }
   (function(){
     var tapsEl=$('up-taps'), partsEl=$('up-parts'); if(!tapsEl) return;
     var TAPS=[23,20,17,14,11,8], tap=17, LO=25, HI=57;
-    var PARTS=[['s2','2-way splitter',3.5],['s3','3-way, low leg',7],['s4','4-way splitter',7],['s8','8-way splitter',11],['c1','+100 ft RG6 inside',1.2],['bf','Bad fitting',3]], on={};
+    var PARTS=[['s2','2-way splitter',3.5],['s3','3-way splitter',5.5],['s4','4-way splitter',7],['s8','8-way splitter',11],['c1','+100 ft RG6 inside',1.2],['bf','Bad fitting',3]], on={};
     TAPS.forEach(function(v){ var b=document.createElement('button'); b.textContent=v; b.setAttribute('data-v',v); b.addEventListener('click',function(){ tap=v; paint(); }); tapsEl.appendChild(b); });
     PARTS.forEach(function(p){ var b=document.createElement('button'); b.innerHTML=p[1]+' <small style="color:var(--mut)">−'+p[2]+'</small>'; b.setAttribute('data-p',p[0]);
       b.addEventListener('click',function(){ on[p[0]]=!on[p[0]]; paint(); }); partsEl.appendChild(b); });
@@ -6356,7 +6366,7 @@ function grpLabel(g){ return (g.n>=1&&g.n<=5?g.n+' · ':'')+g.name; }
     var list=$('bl-list'); if(!list) return;
     var G=[['📶 Signal',[['PHT passes, and you saved it','On a trouble call, save the before and after.'],['TX makes sense for the tap value','Mid 40s on a 23 tap is fine; on an 8 tap, find the loss.'],['No warnings you can’t explain','A WAN Score or Flux warning gets looked at, not ignored.'],['Ingress scan run on the drop','Meter port 1 on the drop, not the tap. Flat near −50; nothing at −30 or higher.']]],
       ['🔧 Drop',[['Every fitting made right and wrench-tight','Weather-sealed outside.'],['Every unused port terminated','On the tap, the ground block and every splitter.'],['Ground block bonded','Copper, 14 AWG or bigger, short and straight, 20 ft or less on a house. Green tag on both ends.'],['Cable secured, drip loop, no kinks or crushed spots',''],['Drop tagged with the house number','At the tap or pedestal, so the next tech knows which drop is this house.']]],
-      ['🏠 Inside',[['Modem on the lowest-loss leg','First splitter, or the high leg of a 3-way.'],['Extra splitters and dead legs removed','']]],
+      ['🏠 Inside',[['Modem on the lowest-loss leg','First splitter, or the −3.5 port if it\'s an unbalanced 3-way.'],['Extra splitters and dead legs removed','']]],
       ['🙋 Customer',[['Wired speed test done','Then check Wi-Fi in the rooms they actually use.'],['Every service tested with the customer','TV, internet and voice, whatever they have.'],['Work area cleaned up','']]]];
     var KEY='rf-leave', st={}; try{ st=JSON.parse(localStorage.getItem(KEY)||'{}')||{}; }catch(e){ st={}; }
     var total=0, html='';
@@ -6398,7 +6408,7 @@ function grpLabel(g){ return (g.n>=1&&g.n<=5?g.n+' · ':'')+g.name; }
         ['On an FDX node, what is different?',['108–684 MHz carries both directions at the same time','There is no upstream','The downstream starts at 1 GHz'],'FDX shares 108–684 MHz in both directions, using echo cancellation at the node.']],
       quality:[['Level +3 dBmV, MER 39 dB. How is this channel?',['Healthy: good level and clean','Too hot','Dirty'],'In the window and MER in the high 30s: strong and clean.'],
         ['Turning the signal up with an amp fixes low MER.',['False: the amp turns up the noise too','True','Only on OFDM'],'Noise that’s already mixed in gets amplified along with the signal. Find where it’s getting in.']],
-      windows:[["The modem reads +14 dBmV on SC-QAM and you have no pad in the truck. What works?", ["A splitter before the modem, with terminators on the unused ports", "Leave it, +14 passes", "Take out the ground block"], "Any split adds loss (about 3.5 dB on a 2-way leg, about 7 on a 3-way or 4-way). Terminate the ports you don't use, then scan again at the modem."], ["OFDM 2 fails on level and MER, but OFDM 1 and the SC-QAM channels pass. What's the most likely cause?", ["High-end loss, like a 900 MHz splitter or damaged cable", "Cell-phone ingress", "The modem"], "OFDM 2 is the highest frequency in the lineup, so it's the first to suffer from anything that loses the high end."], ["OFDM 1's mean MER passes, but there's a narrow MER dip around 700 MHz. What is it?", ["Narrow ingress in the cell bands", "Normal for OFDM", "A missing channel"], "A narrow problem can hide inside a passing average. Look for the cause the same way as any ingress: fittings, open ports, shield damage."],['An SC-QAM channel reads −12.0 dBmV. Pass or fail?',['Pass','Fail'],'The fail line is past ±12. Exactly −12.0 still passes.'],
+      windows:[["The modem reads +14 dBmV on SC-QAM and you have no pad in the truck. What works?", ["A splitter before the modem, with terminators on the unused ports", "Leave it, +14 passes", "Take out the ground block"], "Any split adds loss (about 3.5 dB on a 2-way, 5.5 on a balanced 3-way, 7 on a 4-way). Terminate the ports you don't use, then scan again at the modem."], ["OFDM 2 fails on level and MER, but OFDM 1 and the SC-QAM channels pass. What's the most likely cause?", ["High-end loss, like a 900 MHz splitter or damaged cable", "Cell-phone ingress", "The modem"], "OFDM 2 is the highest frequency in the lineup, so it's the first to suffer from anything that loses the high end."], ["OFDM 1's mean MER passes, but there's a narrow MER dip around 700 MHz. What is it?", ["Narrow ingress in the cell bands", "Normal for OFDM", "A missing channel"], "A narrow problem can hide inside a passing average. Look for the cause the same way as any ingress: fittings, open ports, shield damage."],['An SC-QAM channel reads −12.0 dBmV. Pass or fail?',['Pass','Fail'],'The fail line is past ±12. Exactly −12.0 still passes.'],
         ['TX reads 31 dBmV. What does that say?',['Fails low: the modem is barely talking, often too little loss or a hot plant','Perfect, lower is better','Nothing, TX doesn’t matter'],'TX fails under 33 as well as at 53 and up.']],
       scan:[['Normal downstream tilt at the modem looks like…',['Lows a little higher than highs, a gentle slope','Perfectly flat','Highs much higher than lows'],'Cable loses more at high frequencies, so a normal scan slopes gently downhill.'],
         ['A scan slopes uphill (highs hotter than lows) at the modem. What’s a likely cause?',['A short run right off a hot tap near the amp','A long run of RG6','A suck-out'],'Equalizers and plant tilt push the highs up. A short drop doesn’t take that tilt back out.']],
