@@ -926,6 +926,58 @@ html[data-mode="dark"] #backsc .scn .fade{background:radial-gradient(ellipse 60%
   <div class="take">Full uniform on <span class="k">every job</span>: polo, vest, badge where it can be seen, full-length pants and steel-toe, non-slip boots.</div>
 </section>
 
+<section class="mod" id="m-ladder" data-title="Ladder & line safety">
+  <style>
+    #m-ladder .lad-draft{padding:10px 12px;border-radius:10px;border:1px dashed #f08a24;background:color-mix(in srgb,#f08a24 10%,var(--panel2));font-size:13.5px;margin-bottom:6px}
+    #m-ladder .lad-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin-top:8px}
+    #m-ladder .lad-g>div{padding:12px 14px;border-radius:12px;background:var(--panel2);border:1px solid var(--line);font-size:14px;line-height:1.5} #m-ladder .lad-g b.lh{display:block;font-size:15.5px;margin-bottom:3px}
+    #m-ladder .lad-sim{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:18px;align-items:center;margin-top:10px} @media(max-width:700px){#m-ladder .lad-sim{grid-template-columns:1fr}}
+    #m-ladder #lad-svg{width:100%;height:auto;display:block;background:var(--panel2);border:1px solid var(--line);border-radius:12px}
+    #m-ladder .lad-out{display:grid;gap:8px} #m-ladder .lad-out>div{padding:10px 12px;border-radius:10px;background:var(--panel2);border:1px solid var(--line)} #m-ladder .lad-out small{display:block;color:var(--mut);font-size:12.5px} #m-ladder .lad-out b{font-size:24px;font-variant-numeric:tabular-nums}
+    #m-ladder .lad-src{font-size:12px;color:var(--mut);margin:10px 0 0}
+  </style>
+  <div class="mhead"><span class="tag">Safety first</span><h2>🪜 Ladder & line safety</h2>
+  <p>Ladders and overhead lines are where techs get hurt worst. Every climb: <span class="k">look up, set it at 4 to 1, keep three points of contact.</span></p></div>
+  <div class="lad-draft" style="grid-column:1/-1">🛠 Draft for supervisor review. Built from OSHA basics (29 CFR 1910.23, 1926.1053, OSHA extension ladder fact sheet). Check it against the ITG safety policy before it goes live to techs.</div>
+
+  <div class="card" style="grid-column:1/-1"><h3>1 · Look up first</h3><div class="lad-g"><div><b class="lh">⚡ Treat every overhead line as live</b>Power lines sit above ours on a shared pole. Stay at least <b>10 ft</b> away from overhead power lines, you and the ladder. <span class="ep-vf">⚠️ confirm the exact distance with ITG safety</span></div><div><b class="lh">🔍 Survey before you set up</b>Check for lines, branches, wasps, dogs, soft ground and doors. If the ladder is in front of a door, block or lock the door.</div><div><b class="lh">🧯 Use the right ladder</b>Fiberglass near electricity, never aluminum. Inspect it before every climb: cracked or bent rails, loose rungs, worn feet, locks that don't catch. A bad ladder comes off the truck, today.</div></div></div>
+
+  <div class="card" style="grid-column:1/-1">
+    <h3>2 · Set it at 4 to 1</h3>
+    <p style="margin:0">For every <b>4 ft</b> of height to where the ladder touches, the base goes <b>1 ft</b> out from the wall (about 75°). Drag to try it.</p>
+    <div class="lad-sim">
+      <svg id="lad-svg" viewBox="0 0 320 300" role="img" aria-label="Ladder angle"></svg>
+      <div class="lad-out">
+        <div class="ctl" style="margin:0"><label for="lad-h">Height where the ladder touches</label><input type="range" id="lad-h" min="8" max="28" step="1" value="16"><output id="lad-hv">16 ft</output></div>
+        <div><small>Base out from the wall</small><b id="lad-b">4 ft</b></div>
+        <div><small>Ladder you need (with 3 ft above the edge)</small><b id="lad-l">20 ft</b></div>
+      </div>
+    </div>
+    <div class="lad-g"><div><b class="lh">Going onto a roof?</b>Extend the ladder at least <b>3 ft above the roof edge</b>. If it can't, tie off the top and use a grab handle.</div><div><b class="lh">Firm and level footing</b>Feet on solid, level ground. Never on boxes, buckets or a truck bed. Secure the base or have someone foot it.</div><div><b class="lh">Quick check</b>Toes at the ladder feet, arms straight out: your palms should just reach a rung. (A field trick, not a measurement.)</div></div>
+    <script>(function(){var s=document.getElementById('lad-svg'),r=document.getElementById('lad-h');if(!s||!r)return;var FT='ft',NS='http://www.w3.org/2000/svg';
+      function mk(n,a,tx){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(tx!=null)e.textContent=tx;s.appendChild(e);return e;}
+      function fmt(v){return (Math.round(v*2)/2).toString().replace('.5','½');}
+      function draw(){var h=+r.value,b=h/4,L=Math.sqrt(h*h+b*b)+3,sc=240/31,gx=250,gy=270,ty=gy-h*sc,bx=gx-b*sc;s.innerHTML='';
+        mk('rect',{x:gx,y:ty,width:40,height:gy-ty,fill:'color-mix(in srgb,var(--ink) 10%,transparent)',stroke:'var(--mut)'});
+        mk('line',{x1:10,y1:gy,x2:310,y2:gy,stroke:'var(--mut)','stroke-width':2});
+        var ang=Math.atan2(h,b),ux=Math.cos(ang),uy=Math.sin(ang),ext=3*sc,ex=gx+ux*ext*0,ey=ty-uy*ext;
+        var tx=bx+ux*(Math.sqrt(h*h+b*b)+3)*sc,tyy=gy-uy*(Math.sqrt(h*h+b*b)+3)*sc;
+        [[-5,0],[5,0]].forEach(function(o){mk('line',{x1:bx+o[0],y1:gy,x2:tx+o[0],y2:tyy,stroke:'#f5b942','stroke-width':4,'stroke-linecap':'round'});});
+        for(var k=1;k<(L)/1;k++){var px=bx+ux*k*sc,py=gy-uy*k*sc;if(py<tyy+2)break;mk('line',{x1:px-5,y1:py,x2:px+5,y2:py,stroke:'#f5b942','stroke-width':2});}
+        mk('line',{x1:gx-6,y1:ty,x2:gx+46,y2:ty,stroke:'#10a86a','stroke-width':2,'stroke-dasharray':'4 3'});
+        mk('text',{x:gx+20,y:ty-6,'text-anchor':'middle',style:'font-size:11px;fill:#10a86a;font-weight:700'},'+3 '+FT);
+        mk('line',{x1:bx,y1:gy+12,x2:gx,y2:gy+12,stroke:'#7c3aed','stroke-width':2});mk('text',{x:(bx+gx)/2,y:gy+26,'text-anchor':'middle',style:'font-size:12px;fill:#7c3aed;font-weight:700'},fmt(b)+' '+FT);
+        mk('line',{x1:gx+20,y1:gy-2,x2:gx+20,y2:ty+2,stroke:'var(--mut)','stroke-width':1.5});mk('text',{x:gx+20,y:(gy+ty)/2,'text-anchor':'middle',transform:'rotate(-90 '+(gx+14)+' '+((gy+ty)/2)+')',style:'font-size:12px;fill:var(--ink);font-weight:700'},h+' '+FT);
+        mk('text',{x:bx-30,y:gy-8,style:'font-size:11px;fill:var(--mut)'},'≈75°');
+        document.getElementById('lad-hv').textContent=h+' '+FT;document.getElementById('lad-b').textContent=fmt(b)+' '+FT;document.getElementById('lad-l').textContent=Math.ceil(L)+' '+FT;}
+      r.addEventListener('input',draw);draw();})();</script>
+  </div>
+
+  <div class="card" style="grid-column:1/-1"><h3>3 · Climb it right</h3><div class="lad-g"><div><b class="lh">🤲 Three points of contact</b>Two hands and a foot, or two feet and a hand, at all times. Face the ladder going up and down.</div><div><b class="lh">🧰 Hands free</b>Tools on your belt or raised with a hand line. Never carry tools in your hands while you climb.</div><div><b class="lh">↔️ Stay centered</b>Belt buckle between the rails. If you have to lean, climb down and move the ladder.</div><div><b class="lh">🔝 Not too high</b>Follow the ladder's labels: on most extension ladders, don't stand above the 4th rung from the top.</div><div><b class="lh">🌧️ Bad weather, no climb</b>Wet rungs, high wind or lightning in the area: wait it out or reschedule. Florida storms roll in fast.</div></div><p class="lad-src">Sources: OSHA 29 CFR 1910.23 and 1926.1053 (portable ladders), OSHA extension ladder fact sheet, OSHA 1910.268 (telecommunications).</p></div>
+
+  <div class="take">No job is worth a fall. <span class="k">Look up, 4 to 1, three points of contact,</span> every single climb.</div>
+</section>
+
 <section class="mod" id="m-maps" data-title="VPN &amp; plant maps">
   <style>
     .vp-step{display:grid;grid-template-columns:200px 1fr;gap:16px;align-items:start;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--panel2);margin-top:12px}
@@ -4639,7 +4691,8 @@ html[data-mode="dark"] #backsc .scn .fade{background:radial-gradient(ellipse 60%
 
 <script>
 /* Training groups: order and numbering. Module code = group.position (e.g. 2.1). Voiceover files are keyed by id, not code. */
-var GROUPS=[{n:0,name:'Get started',ids:['start','uniform','maps','tools','stock','score']},
+if(!/[?&]review=1/.test(location.search)){var _lad=document.getElementById('m-ladder'); if(_lad) _lad.parentNode.removeChild(_lad);}
+var GROUPS=[{n:0,name:'Get started',ids:['start','uniform'].concat(/[?&]review=1/.test(location.search)?['ladder']:[]).concat(['maps','tools','stock','score'])},
   {n:1,name:'How cable works',ids:['basics','decibel','rx-tx','talk','quality','equip']},
   {n:2,name:'Build it right',ids:['drop','bond','qcx','ug','mdu']},
   {n:3,name:'Read the meter',ids:['windows','tap','scan','split','iscan','pht']},
@@ -6065,6 +6118,7 @@ function grpLabel(g){ return (g.n>=1&&g.n<=5?g.n+' · ':'')+g.name; }
     calls:'The calls you\'ll see most, with what to check first, the usual cause, the fix, and when to RTM.',
     uniform:'What to wear on every job: Xfinity polo, hi-vis vest, visible badge, full-length pants and steel-toe, non-slip boots.',
     walk:'The last five minutes: show it all working, teach Wi-Fi, the app and restarts, explain the fix and what happens next.',
+    ladder:'Look up for power lines, set the ladder at 4 to 1, 3 ft above the edge, three points of contact.',
     maps:'Set up the Comcast BP VPN on your phone and open the plant map in XM.',
     iscan:'Run it on every job: meter on the drop (port 1), not the tap. Flat at −50 is good, −30 fails.',
     bond:'Bond the drop to the home\'s existing ground: six spots, best to last.',
@@ -6080,7 +6134,7 @@ function grpLabel(g){ return (g.n>=1&&g.n<=5?g.n+' · ':'')+g.name; }
     cheat:'Every limit and number on one printable page.',
     quiz:'40 questions and field scenarios from every module, with your score.',
     glossary:'Plain-English definitions for 60+ terms — search it or quiz yourself.'};
-  var ICON={walk:'🤝 ',uniform:'👕 ',realscans:'🔬 ',basics:'🧭 ',talk:'🔁 ',calls:'📞 ',maps:'🗺️ ',iscan:'📡 ',bond:'⚡ ',equip:'📦 ',tools:'🧰 ',stock:'🚚 ',score:'🎯 ',sim:'🕹️ ',qcx:'📸 ',ug:'⛏️ ',mdu:'🏢 ',leave:'✅ ',quiz:'🏁 ',cheat:'📋 ',glossary:'📖 '}, KICK={walk:'CLOSE IT OUT',uniform:'BEFORE YOU START',basics:'BEFORE YOU START',talk:'BEFORE YOU START · PART 2',calls:'PUTTING IT TOGETHER',maps:'FIELD TOOLS',iscan:'EVERY JOB',bond:'EVERY JOB',qcx:'WHAT GOOD LOOKS LIKE',leave:'EVERY JOB',quiz:'CHECK YOURSELF',cheat:'REFERENCE',glossary:'REFERENCE'}, cnt=0;
+  var ICON={ladder:'🪜 ',walk:'🤝 ',uniform:'👕 ',realscans:'🔬 ',basics:'🧭 ',talk:'🔁 ',calls:'📞 ',maps:'🗺️ ',iscan:'📡 ',bond:'⚡ ',equip:'📦 ',tools:'🧰 ',stock:'🚚 ',score:'🎯 ',sim:'🕹️ ',qcx:'📸 ',ug:'⛏️ ',mdu:'🏢 ',leave:'✅ ',quiz:'🏁 ',cheat:'📋 ',glossary:'📖 '}, KICK={ladder:'SAFETY FIRST',walk:'CLOSE IT OUT',uniform:'BEFORE YOU START',basics:'BEFORE YOU START',talk:'BEFORE YOU START · PART 2',calls:'PUTTING IT TOGETHER',maps:'FIELD TOOLS',iscan:'EVERY JOB',bond:'EVERY JOB',qcx:'WHAT GOOD LOOKS LIKE',leave:'EVERY JOB',quiz:'CHECK YOURSELF',cheat:'REFERENCE',glossary:'REFERENCE'}, cnt=0;
   MODS.forEach(function(m){ m.code=MODCODE[m.id]||''; m.grp=MODGRP[m.id]; m.num=NOPROG[m.id]?0:++cnt; });
   function num(m){ return m.num; }
   function label(i){ var m=MODS[i]; return (m.code?m.code+' ':'')+(ICON[m.id]||'')+m.title; }
@@ -6645,6 +6699,9 @@ function grpLabel(g){ return (g.n>=1&&g.n<=5?g.n+' · ':'')+g.name; }
         ['Your badge is clipped to your shirt, under the hi-vis vest. Is that OK?',['No: the badge has to be visible when the vest is on','Yes, as long as you have it','Only at MDUs'],'Wear the badge where it can be seen, on the outside of the vest.']],
       walk:[['The job is fixed and the PHT passes. What\u2019s left before you leave?',['Walk the customer through it: show it working, teach restarts and the app, explain what\u2019s next','Nothing, close the job','Just leave your number'],'The walkthrough is what keeps the customer from calling back for a reboot or a password.'],
         ['A customer\u2019s internet acts up after you leave. What should you have taught them first?',['How to restart the gateway, in the app or by unplugging it for 30 seconds','How to read a signal meter','How to swap the splitter'],'Most callbacks are fixed by a restart. Teach it and the call never comes.']],
+      ladder:[['The ladder touches the wall 16 ft up. How far out should the base be?',['About 4 ft','About 8 ft','About 1 ft'],'4 to 1: 16 ft of height means the base goes about 4 ft out.'],
+        ['You\u2019re climbing onto a roof. How far above the roof edge should the ladder reach?',['At least 3 ft','Even with the edge','6 inches'],'At least 3 ft above the edge, or tie off the top and use a grab handle.'],
+        ['What do you need to have on the ladder at all times?',['Three points of contact','Both feet only','One hand for your tools'],'Two hands and a foot, or two feet and a hand. Tools go on your belt or a hand line.']],
       pht:[['PHT says DSSNR. What failed?',['Downstream SNR/MER on one or more channels','Upstream levels','The modem is offline'],'DSSNR = downstream signal-to-noise too low.'],
         ['Premise Health shows an orange diamond: Pass with overrides (Port SNR under 27). Nothing else is failing and you ran the ingress scan. Does it fail tool usage?',['No: a strictly PWO job closed as is counts as a pass','Yes: any PHT fail counts','Only if you close it as a U31'],'The override covers the known node problem. It only becomes a failing PHT if something else fails too, or Premise Health shows a fail at close.'],
         ['Flux shows ICFR > 3.0 on a set-top box, but the gateway passes. Where do you look?',['That device’s leg: its fittings, cable and splitter port','The tap','The node'],'Flux reads each device’s own upstream path, so look at the leg feeding that device.']],
