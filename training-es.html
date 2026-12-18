@@ -4009,6 +4009,10 @@ html[data-mode="dark"] #backsc .scn .fade{background:radial-gradient(ellipse 60%
     .fx-pipe .ar{animation:fxr 2.4s linear infinite} .fx-pipe .al{animation:fxl 2.4s linear infinite}
     @keyframes fxr{from{transform:translateX(-90px)}to{transform:translateX(90px)}} @keyframes fxl{from{transform:translateX(90px)}to{transform:translateX(-90px)}}
     @media (prefers-reduced-motion:reduce){.fx-pipe .ar,.fx-pipe .al{animation:none}}
+    .fx-vwrap{position:relative;max-width:900px;margin:12px auto 0} .fx-vid{display:block;width:100%;height:auto;aspect-ratio:848/480;border-radius:14px;background:#000;border:1px solid var(--line)}
+    .fx-vwrap .fx-vl{position:absolute;top:10px;font-weight:800;font-size:15px;color:#fff;text-shadow:0 1px 6px rgb(0 0 0/.9);letter-spacing:.02em} .fx-vwrap .fx-vl.l{left:7%;color:#d8b4fe} .fx-vwrap .fx-vl.r{right:9%}
+    .fx-vleg{text-align:center;margin:8px 0 0;font-size:14.5px;color:var(--mut)}
+    .fx-pipe.fx-fb{display:none} @media (prefers-reduced-motion:reduce){.fx-vwrap{display:none} .fx-pipe.fx-fb{display:block}}
     #fx-spec,#fx-scan{display:block;width:100%;max-width:none;height:auto;border-radius:10px;background:var(--panel2);border:1px solid var(--line);margin-top:8px}
     #fx-spec text,#fx-scan text,.fx-pipe text{font:12px -apple-system,Segoe UI,Roboto,sans-serif;fill:var(--mut)} #fx-spec .lb,#fx-scan .lb,.fx-pipe .lb{fill:var(--ink);font-weight:700}
     .fx-tbl{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px} .fx-tbl th,.fx-tbl td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:center;font-variant-numeric:tabular-nums}
@@ -4026,7 +4030,9 @@ html[data-mode="dark"] #backsc .scn .fade{background:radial-gradient(ellipse 60%
   <div class="card">
     <h3>Dos direcciones, un mismo grupo de frecuencias</h3>
     <p>En un nodo mid-split normal, cada frecuencia tiene un solo trabajo: subir <i>o</i> bajar. FDX usa <b>canales que se cruzan</b>: las mismas frecuencias llevan datos en las dos direcciones a la vez, y el nodo usa <b>cancelación de eco</b> para sacar su propia bajada de lo que oye, y así todavía distingue a los módems que le hablan de subida.</p>
-    <svg class="fx-pipe" viewBox="0 0 640 150" aria-hidden="true">
+    <div class="fx-vwrap"><video class="fx-vid" src="training-vid/fdx-pipe.mp4?v=1" poster="training-vid/fdx-pipe.jpg?v=1" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video><span class="fx-vl l">Nodo</span><span class="fx-vl r">Casa</span></div>
+    <p class="fx-vleg"><span style="color:#3b82f6;font-weight:700">→ bajada</span> y <span style="color:#ef4444;font-weight:700">← subida</span> en las mismas frecuencias</p>
+    <svg class="fx-pipe fx-fb" viewBox="0 0 640 150" aria-hidden="true">
       <rect x="40" y="40" width="560" height="70" rx="35" fill="color-mix(in srgb,#a855f7 10%,transparent)" stroke="var(--ink)" stroke-width="1.5"/>
       <ellipse cx="75" cy="75" rx="14" ry="35" fill="none" stroke="var(--ink)" stroke-width="1.5"/>
       <clipPath id="fx-clip"><rect x="62" y="42" width="530" height="66"/></clipPath>
