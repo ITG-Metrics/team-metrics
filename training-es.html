@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="icon" href="training-favicon-32.png?v=2" sizes="32x32" type="image/png">
-<link rel="icon" href="training-favicon-192.png?v=2" sizes="192x192" type="image/png">
-<link rel="apple-touch-icon" href="training-apple-touch-icon.png?v=2">
+<link rel="icon" href="training-favicon-32.png?v=3" sizes="32x32" type="image/png">
+<link rel="icon" href="training-favicon-192.png?v=3" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="training-apple-touch-icon.png?v=3">
 <title>Entrenamiento RF de campo — Conceptos básicos de cable y DOCSIS</title>
 <meta name="robots" content="noindex">
 <meta name="claude:search" content="An interactive training library for cable field technicians covering DOCSIS and RF basics in ten hands-on modules: decibels and signal-path math, downstream versus upstream, signal strength versus quality (MER) with a live constellation, level windows with gauges, cable loss and tilt on a channel scan, a catalog of impairment signatures, fault localization, and reading real PHT results from tap to modem. Dark RF-meter styling with animated charts, sliders and voiceover scripts.">
@@ -820,8 +820,7 @@ html[data-mode="dark"] #backsc .scn .fade{background:radial-gradient(ellipse 60%
       <script>
       /* Dec 17 (Dillon): the band-plan flyover outside the desktop start page. To undo, set FLY_MORE=false. */
       (function(){ var FLY_MORE=true; function go(){ if(!FLY_MORE||!window.__flyTour) return; var T={card:'Recorre el plan de bandas',sub:'10 segundos · con sonido · toca para ver',btn:'▶ Mira el recorrido primero'};
-        var ph=document.querySelector('#m-start>.hero.mhead'); if(ph){ var c=document.createElement('button'); c.type='button'; c.className='rf-flycard';
-          c.innerHTML='<span class="fc-play" aria-hidden="true">▶</span><span><b>'+T.card+'</b><small>'+T.sub+'</small></span>'; c.addEventListener('click',function(){ window.__flyTour(); }); ph.parentNode.insertBefore(c,ph.nextSibling);
+        var ph=document.querySelector('#m-start>.hero.mhead'); if(ph){ /* phone card removed Dec 17 (Dillon): the header loop replaces it */
           var v=document.createElement('video'); v.className='rf-bgvid'; v.muted=true; v.loop=true; v.playsInline=true; v.setAttribute('playsinline',''); v.setAttribute('muted',''); v.setAttribute('aria-hidden','true'); v.preload='none'; v.poster='training-vid/band-flyover.jpg'; ph.insertBefore(v,ph.firstChild);
           var narrow=matchMedia('(max-width:1099px)'), still=matchMedia('(prefers-reduced-motion: reduce)').matches, save=!!(navigator.connection&&navigator.connection.saveData), seen=false;
           function sync(){ var on=narrow.matches&&!still&&!save&&seen&&!document.hidden&&!window.__tourOn&&!(document.getElementById('m-start')||{}).hidden;
