@@ -620,7 +620,7 @@
     ],
     "a": "Un tap debería estar casi parejo o subir un poco, así que −6.5 en el tap es pérdida en la planta antes de esta casa: repórtalo. La casa le suma unos 5 dB más de caída, lo que empuja el tope de la banda más allá de la línea de −12 (−13.8). El MER también cae fuerte en el OFDM, hasta unos 20, y el OFDM lleva casi toda la velocidad: esa es la prueba de velocidad que falla. Arregla lo tuyo (cable, conectores, splitters), vuelve a escanear y mándale el escaneo del tap a mantenimiento."
    },
-   "status": "draft",
+   "status": "live",
    "added": "2026-12-18",
    "curve": "e03a",
    "cmp": "e03b",
@@ -658,7 +658,7 @@
     ],
     "a": "Un pad (o un splitter de más) quita casi los mismos dB en todos los canales. La parte baja tiene espacio, pero la alta ya está cerca de −6, así que agregar pérdida la arrastraría hacia la línea de −12, y el MER ya está bajando de 33 en el OFDM. El tap está parejo; la casa lo convierte en una caída de 18 dB, y una pérdida que crece con la frecuencia es el cable: un tramo largo o dañado, o el cable equivocado. Arregla el cable primero y vuelve a escanear."
    },
-   "status": "draft",
+   "status": "live",
    "added": "2026-12-18",
    "curve": "e04a",
    "cmp": "e04b",
@@ -694,7 +694,7 @@
     ],
     "a": "Unos 8 canales bajan de 8 a 10 dB, centrados cerca de 625, y el MER cae a unos 29 justo en la muesca. Un suck-out que aparece con el medidor en el tap está en la planta (un tap malo, una línea rajada, agua), así que nada en la casa lo arregla: mándale el escaneo a mantenimiento. El tap también baja unos 10 dB, que también es de la planta. El Tx bajo (31–32) es normal con el medidor directo en el tap; los splitters de la casa le devuelven pérdida."
    },
-   "status": "draft",
+   "status": "live",
    "added": "2026-12-18",
    "curve": "e05a"
   }
