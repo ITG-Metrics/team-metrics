@@ -4384,6 +4384,10 @@ html[data-mode="light"] #m-uniform{--hue:#2563eb} html[data-mode="light"] #m-lad
     #m-wifi .wf-ls .tk i{position:absolute;left:0;top:0;bottom:0;border-radius:6px;background:var(--c);transition:width .25s} #m-wifi .wf-ls .tk i.ok{background:#2fbf71} #m-wifi .wf-ls .tk i.bad{background:#f0b000}
     #m-wifi .wf-ls .tk em{position:absolute;top:-5px;bottom:-5px;width:3px;margin-left:-1px;border-radius:2px;background:var(--ink)}
     #m-wifi .wf-ls small{display:block;margin-top:5px;font-size:12.5px;color:var(--mut)}
+    #m-wifi .wf-ls .dv{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:-2px 0 8px} #m-wifi .wf-ls .dv label{font-size:13px;color:var(--mut)}
+    #m-wifi .wf-ls .dv select{flex:1 1 200px;min-width:0;padding:7px 8px;border-radius:8px;border:1px solid color-mix(in srgb,var(--c) 45%,var(--line));background:var(--panel);color:var(--ink);font-size:14px}
+    #m-wifi .wf-ls .nt{font-size:12.5px;color:var(--mut);margin-top:6px} #m-wifi .wf-ls .nt:empty{display:none}
+    #m-wifi .wf-top{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:560px} @media (max-width:520px){#m-wifi .wf-top{grid-template-columns:1fr}}
     #m-wifi .wf-lr{font-size:13px;color:var(--mut);text-align:center;margin:5px 0}
     #m-wifical .wf-dv>div.need{border-style:dashed} #m-wifical .wf-dv>div.need b{color:var(--mut)}
     @media (max-width:640px){#m-wifical .wf-kind{grid-template-columns:repeat(2,minmax(0,1fr))} #m-wifical .wf-cmp.two{grid-template-columns:1fr}}
@@ -4427,10 +4431,10 @@ html[data-mode="light"] #m-uniform{--hue:#2563eb} html[data-mode="light"] #m-lad
     <h3>Three speed tests, in this order</h3>
     <p>Each test rules out one piece. Run them with the <b>same device</b> where you can, and pause big downloads in the home first. Type in what you got from Speedtest:</p>
         <svg class="wf-steps" viewBox="0 0 760 104" role="img" aria-label="Test 1 wired at the gateway, test 2 Wi-Fi next to the gateway, test 3 Wi-Fi in the room behind walls"><g transform="translate(10,0)"><rect x="0" y="6" width="220" height="92" rx="14" fill="color-mix(in srgb,var(--hue,var(--acc)) 10%,var(--panel))" stroke="color-mix(in srgb,var(--hue,var(--acc)) 40%,var(--line))" stroke-width="2"/><circle cx="26" cy="30" r="14" fill="var(--hue,var(--acc))"/><text x="26" y="35" text-anchor="middle" class="sn">1</text><rect x="70" y="24" width="18" height="36" rx="5" fill="var(--panel)" stroke="var(--hue,var(--acc))" stroke-width="2.5"/><path d="M88 50 q22 0 30 6" fill="none" stroke="var(--ink)" stroke-width="3"/><path d="M118 40 h44 l8 22 h-60 z" fill="var(--panel)" stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round"/><text x="110" y="88" text-anchor="middle" class="rs">Wired at the gateway</text></g><g transform="translate(270,0)"><rect x="0" y="6" width="220" height="92" rx="14" fill="color-mix(in srgb,var(--hue,var(--acc)) 10%,var(--panel))" stroke="color-mix(in srgb,var(--hue,var(--acc)) 40%,var(--line))" stroke-width="2"/><circle cx="26" cy="30" r="14" fill="var(--hue,var(--acc))"/><text x="26" y="35" text-anchor="middle" class="sn">2</text><rect x="70" y="24" width="18" height="36" rx="5" fill="var(--panel)" stroke="var(--hue,var(--acc))" stroke-width="2.5"/><g fill="none" stroke="var(--hue,var(--acc))" stroke-width="3" stroke-linecap="round"><path d="M96 34 a16 16 0 0 1 0 22"/><path d="M104 28 a26 26 0 0 1 0 34"/></g><rect x="128" y="26" width="18" height="32" rx="4" fill="var(--panel)" stroke="var(--ink)" stroke-width="2.5"/><text x="110" y="88" text-anchor="middle" class="rs">Wi-Fi next to it</text></g><g transform="translate(530,0)"><rect x="0" y="6" width="220" height="92" rx="14" fill="color-mix(in srgb,var(--hue,var(--acc)) 10%,var(--panel))" stroke="color-mix(in srgb,var(--hue,var(--acc)) 40%,var(--line))" stroke-width="2"/><circle cx="26" cy="30" r="14" fill="var(--hue,var(--acc))"/><text x="26" y="35" text-anchor="middle" class="sn">3</text><rect x="70" y="24" width="18" height="36" rx="5" fill="var(--panel)" stroke="var(--hue,var(--acc))" stroke-width="2.5"/><line x1="112" y1="18" x2="112" y2="70" stroke="var(--ink)" stroke-width="4"/><line x1="140" y1="18" x2="140" y2="70" stroke="var(--ink)" stroke-width="4"/><g fill="none" stroke="var(--hue,var(--acc))" stroke-width="3" stroke-linecap="round" opacity=".5"><path d="M96 34 a16 16 0 0 1 0 22"/></g><rect x="160" y="26" width="18" height="32" rx="4" fill="var(--panel)" stroke="var(--ink)" stroke-width="2.5"/><text x="110" y="88" text-anchor="middle" class="rs">Wi-Fi in the room</text></g><path d="M237 52 l14 0 m-6 -6 l6 6 l-6 6" fill="none" stroke="var(--mut)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M497 52 l14 0 m-6 -6 l6 6 l-6 6" fill="none" stroke="var(--mut)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    <label class="wf-lbl" for="wf-plsel">Customer’s plan</label><select id="wf-plsel" class="wf-sel" style="max-width:320px"></select>
+    <div class="wf-top"><div><label class="wf-lbl" for="wf-plsel">Customer’s plan</label><select id="wf-plsel" class="wf-sel"></select></div><div><label class="wf-lbl" for="wf-tgw">Gateway</label><select id="wf-tgw" class="wf-sel"></select></div></div>
     <div class="wf-lad" id="wf-bars" data-w="① Wired at the gateway" data-n="② Wi-Fi next to the gateway" data-r="③ Wi-Fi in the room they use"></div>
     <div class="verdict wf-vd" id="wf-v" aria-live="polite"></div>
-    <p style="font-size:12.5px;margin:8px 0 0">The black tick is the least you’d want to see: wired close to the plan, Wi-Fi next to the gateway at least about 60% of the plan (Wi-Fi rarely hits the full plan), and the room at least half of what you got next to the gateway. A guide, not a PHT limit.</p>
+    <p style="font-size:12.5px;margin:8px 0 0">The black tick is the least you’d want to see: wired at least 80% of what the plan and the laptop’s port allow, Wi-Fi next to the gateway at least 70% of what the test device can get on that gateway (the same numbers as the calculator in 4.7), and the room at least half of what you got next to the gateway. A guide, not a PHT limit.</p>
   </div>
 
   <div class="card">
@@ -4622,6 +4626,7 @@ html[data-mode="light"] #m-uniform{--hue:#2563eb} html[data-mode="light"] #m-lad
     var S=document; if(!document.getElementById('m-wifi')) return;
     var ES=document.documentElement.lang==='es', NS='http://www.w3.org/2000/svg';
     var T=ES?{
+      dt:{gw:'Gateway',port:'Puerto de la laptop',p1:'Puerto de 1 Gbps',pmg:'Puerto multi-gig (2.5G o más)',with:'Probando con',withPh:'Escoge el teléfono o la laptop…',lap:'Laptops y adaptadores',type:'No sé: solo el tipo de Wi-Fi',same:'Usa el mismo equipo para ③.',can:'Este equipo saca hasta ~',port1:'Un puerto de 1 Gbps llega a unos 940.',noDev:'Escoge el equipo con el que pruebas para una meta justa.'},
       lad:{good:'✓ Bien',low:'⚠ Bajo',want:'quieres ≥ ',ph:'Mbps',r1:'↓ Si sale bien, descarta la línea y el plan',r2:'↓ Si sale bien, descarta el Wi-Fi del gateway',fill:'Escribe lo que sacó cada prueba en Speedtest, en orden.'},
       bw:'Por cable en el gateway',bn:'Wi-Fi junto al gateway',br:'Wi-Fi en el cuarto',
       vW:'<b>Por cable sale lento, así que no es el Wi-Fi.</b> Revisa el PHT, la velocidad del plan, el gateway y tu laptop, el puerto y el cable de prueba. Si el PHT falla, es RF: prueba en el tap y trabaja hacia adentro (4.2).',
@@ -4647,6 +4652,7 @@ html[data-mode="light"] #m-uniform{--hue:#2563eb} html[data-mode="light"] #m-lad
       x1x1:'Un adaptador “nano” 1x1 tiene una antena en vez de dos, así que saca más o menos la mitad que uno normal.',
       ck:function(n,t){ return n===t?'<b>Listo.</b> El cliente ya sabe manejar su Wi-Fi.':n+' de '+t+' enseñados.'; }
     }:{
+      dt:{gw:'Gateway',port:'Laptop port',p1:'1 Gbps port',pmg:'Multi-gig port (2.5G or more)',with:'Testing with',withPh:'Pick the phone or laptop…',lap:'Laptops and adapters',type:'Not sure: just the Wi-Fi type',same:'Use the same device for ③.',can:'This device tops out around ~',port1:'A 1 Gbps port tops out around 940.',noDev:'Pick the device you’re testing with for a fair target.'},
       lad:{good:'✓ Good',low:'⚠ Low',want:'want ≥ ',ph:'Mbps',r1:'↓ If it passes, the line and the plan are fine',r2:'↓ If it passes, the gateway’s Wi-Fi is fine',fill:'Type what each test got on Speedtest, in order.'},
       bw:'Wired at the gateway',bn:'Wi-Fi next to the gateway',br:'Wi-Fi in the room',
       vW:'<b>Wired is slow, so it isn’t the Wi-Fi.</b> Check the PHT, the plan speed, the gateway, and your test laptop, port and cable. If the PHT fails, it’s RF: test at the tap and work in (4.2).',
@@ -4682,27 +4688,64 @@ html[data-mode="light"] #m-uniform{--hue:#2563eb} html[data-mode="light"] #m-lad
       return function(k){ [].forEach.call(box.children,function(b){ b.classList.toggle('on',b._k===k); b.setAttribute('aria-pressed',b._k===k?'true':'false'); }); }; }
     var PLANS=[300,500,1000,1200,2000];
 
+    /* Dec 20: gateway and device tables shared by the three-test tool (1) and the calculator (3) */
+      var GW={XB3:[600,5],XB6:[1000,5],XB7:[2500,6],XB8:[2500,6.5],XB10:[10000,7]}, GEN={4:100,5:400,6:700,6.5:1100,7:1500};
+      var PH=[['Apple iPhone','iPhone 18 Pro / 18 Pro Max',7],['Apple iPhone','iPhone Duo (foldable)',7],['Apple iPhone','iPhone 18',7],['Apple iPhone','iPhone 17 Pro / 17 Pro Max',7],['Apple iPhone','iPhone Air',7],['Apple iPhone','iPhone 17',7],['Apple iPhone','iPhone 17e',6],
+        ['Apple iPhone','iPhone 16 Pro / 16 Pro Max',7],['Apple iPhone','iPhone 16 / 16 Plus',7],['Apple iPhone','iPhone 16e',6],['Apple iPhone','iPhone 15 Pro / 15 Pro Max',6.5],['Apple iPhone','iPhone 15 / 15 Plus',6],
+        ['Apple iPhone','iPhone 14 (all models)',6],['Apple iPhone','iPhone 13 (all models)',6],['Apple iPhone','iPhone 12 (all models)',6],['Apple iPhone','iPhone 11 (all models)',6],['Apple iPhone','iPhone SE (2020 / 2022)',6],['Apple iPhone','iPhone XR / XS',5],
+        ['Samsung Galaxy','Galaxy S26 / S26+ / S26 Ultra',7],['Samsung Galaxy','Galaxy S26 FE',6.5],['Samsung Galaxy','Galaxy S25 / S25+ / S25 Ultra',7],['Samsung Galaxy','Galaxy S24 Ultra',7],['Samsung Galaxy','Galaxy S24 / S24+',6.5],['Samsung Galaxy','Galaxy S23 / S23+ / S23 Ultra',6.5],
+        ['Samsung Galaxy','Galaxy S22 / S22+ / S22 Ultra',6.5],['Samsung Galaxy','Galaxy S21 / S21+',6],['Samsung Galaxy','Galaxy Z Fold7 / Z Flip7',7],['Samsung Galaxy','Galaxy Z Fold6',6.5],['Samsung Galaxy','Galaxy A56',6],['Samsung Galaxy','Galaxy A15 / A16 / A17',5],
+        ['Google Pixel','Pixel 10 Pro / 10 Pro XL',7],['Google Pixel','Pixel 10',6.5],['Google Pixel','Pixel 10a / 9a',6.5]], GK={5:'w5',6:'w6',6.5:'w6e',7:'w7'}, GN={5:'Wi-Fi 5',6:'Wi-Fi 6',6.5:'Wi-Fi 6E',7:'Wi-Fi 7'};
+      var LP=[['Wi-Fi 4 laptop (N150 / N300)','Laptop Wi-Fi 4 (N150 / N300)',4,0,''],['Wi-Fi 5 laptop (AC600–AC1300)','Laptop Wi-Fi 5 (AC600–AC1300)',5,0,''],
+        ['Budget USB dongle (Wi-Fi 5)','Adaptador USB económico (Wi-Fi 5)',5,0,''],['“Nano” USB adapter, 1x1 (Wi-Fi 5)','Adaptador USB “nano”, 1x1 (Wi-Fi 5)',5,0,'x1'],
+        ['Intel AX200 / AX201 (Wi-Fi 6)','Intel AX200 / AX201 (Wi-Fi 6)',6,0,''],['Other Wi-Fi 6 laptop (AX1800–AX3000)','Otra laptop Wi-Fi 6 (AX1800–AX3000)',6,0,''],
+        ['Wi-Fi 6 USB adapter in a USB 2.0 port','Adaptador USB Wi-Fi 6 en un puerto USB 2.0',6,0,'usb2'],
+        ['Intel AX210 / AX211 (Wi-Fi 6E)','Intel AX210 / AX211 (Wi-Fi 6E)',6.5,1300,''],['Other Wi-Fi 6E laptop (AXE3000–AXE5400)','Otra laptop Wi-Fi 6E (AXE3000–AXE5400)',6.5,1300,''],
+        ['Intel BE200 (Wi-Fi 7)','Intel BE200 (Wi-Fi 7)',7,2000,''],['Wi-Fi 7 USB 3.0 adapter','Adaptador USB 3.0 Wi-Fi 7',7,1800,'']];
+      var MAC=[['MacBook Pro M6 (2026)',7,1300],['MacBook Air M5 (13" / 15", 2026)',7,1300],['MacBook Pro 14" / 16" M5 Pro / M5 Max (2026)',7,1300],['MacBook Neo (2026)',6.5,1300],['MacBook Pro 14" M5 (2025)',6.5,1300],
+        ['MacBook Air M4 (13" / 15", 2025)',6.5,1300],['MacBook Pro M4 / M4 Pro / M4 Max (2024)',6.5,1300],['MacBook Air M3 (13" / 15", 2024)',6.5,1300],['MacBook Pro M3 / M3 Pro / M3 Max (2023)',6.5,1300],
+        ['MacBook Pro M2 Pro / M2 Max (2023)',6.5,1300],['MacBook Air M2 (13" 2022 / 15" 2023)',6,0],['MacBook Pro 13" M2 (2022)',6,0],['MacBook Pro 14" / 16" M1 Pro / M1 Max (2021)',6,0],
+        ['MacBook Air M1 (2020)',6,0],['MacBook Pro 13" M1 (2020)',6,0]];
     /* ---- 1. Three speed tests (Dec 20: plan dropdown, typed Speedtest results, tinted step ladder with pass chips) ---- */
     (function(){
       var bars=$('wf-bars'), ps=$('wf-plsel'); if(!bars||!ps) return;
-      var plan=500, v={w:null,n:null,r:null}, L=T.lad, NM={w:bars.getAttribute('data-w'),n:bars.getAttribute('data-n'),r:bars.getAttribute('data-r')}, el={};
+      var plan=500, gw='XB7', port='1g', devc='', D=T.dt, v={w:null,n:null,r:null}, L=T.lad, NM={w:bars.getAttribute('data-w'),n:bars.getAttribute('data-n'),r:bars.getAttribute('data-r')}, el={};
       PLANS.forEach(function(p){ var o=document.createElement('option'); o.value=p; o.textContent=fmt(p); ps.appendChild(o); }); ps.value=plan;
       ps.addEventListener('change',function(){ plan=+ps.value; paint(); });
+      var gs=$('wf-tgw'); Object.keys(GW).forEach(function(k){ var o=document.createElement('option'); o.value=k; o.textContent=k; gs.appendChild(o); }); gs.value=gw;
+      gs.addEventListener('change',function(){ gw=gs.value; paint(); });
+      function wcap(code){ if(!code) return 0; var t=code.charAt(0), i=+code.slice(2), d;
+        if(t==='p') d={g:PH[i][2],cap:0,note:''}; else if(t==='l') d={g:LP[i][2],cap:LP[i][3],note:LP[i][4]}; else if(t==='m') d={g:MAC[i][1],cap:MAC[i][2],note:''}; else d={g:+code.slice(2),cap:0,note:''};
+        var eff=Math.min(d.g,GW[gw][1]), c=GEN[eff]; if(d.cap) c=eff===d.g?d.cap:eff>=6.5?1300:GEN[eff]; if(d.note==='x1') c=c*0.5; if(d.note==='usb2') c=Math.min(c,325); return c; }
       ['w','n','r'].forEach(function(x,i){
         if(i){ var a=document.createElement('div'); a.className='wf-lr'; a.textContent=i===1?L.r1:L.r2; bars.appendChild(a); }
         var d=document.createElement('div'); d.className='wf-ls'; d.style.setProperty('--c',['#378ADD','#1D9E75','#7F77DD'][i]);
         d.innerHTML='<div class="h"><label for="wf-t'+x+'"></label><span class="chip"></span></div><div class="r"><input id="wf-t'+x+'" type="text" inputmode="decimal" autocomplete="off"><div><div class="tk"><i></i><em></em></div><small></small></div></div>';
+        if(x==='w'||x==='n'){ var dv=document.createElement('div'); dv.className='dv'; dv.innerHTML='<label for="wf-d'+x+'"></label><select id="wf-d'+x+'"></select>'; dv.querySelector('label').textContent=x==='w'?D.port:D.with;
+          var sl=dv.querySelector('select');
+          if(x==='w'){ [['1g',D.p1],['mg',D.pmg]].forEach(function(o){ var e=document.createElement('option'); e.value=o[0]; e.textContent=o[1]; sl.appendChild(e); }); sl.value=port; sl.addEventListener('change',function(){ port=sl.value; paint(); }); }
+          else { var e0=document.createElement('option'); e0.value=''; e0.textContent=D.withPh; sl.appendChild(e0); var g=null;
+            function add(lbl,val,txt){ if(!g||g.label!==lbl){ g=document.createElement('optgroup'); g.label=lbl; sl.appendChild(g); } var e=document.createElement('option'); e.value=val; e.textContent=txt; g.appendChild(e); }
+            PH.forEach(function(p,i){ add(p[0],'p:'+i,p[1]+' · '+GN[p[2]]); });
+            LP.forEach(function(p,i){ add(D.lap,'l:'+i,ES?p[1]:p[0]); });
+            MAC.forEach(function(p,i){ add('MacBook','m:'+i,p[0]+' · '+GN[p[1]]); });
+            [[4,'Wi-Fi 4'],[5,'Wi-Fi 5'],[6,'Wi-Fi 6'],[6.5,'Wi-Fi 6E'],[7,'Wi-Fi 7']].forEach(function(q){ add(D.type,'g:'+q[0],q[1]); });
+            sl.addEventListener('change',function(){ devc=sl.value; paint(); }); }
+          d.insertBefore(dv,d.querySelector('.r')); }
+        var nt=document.createElement('div'); nt.className='nt'; d.appendChild(nt);
         d.querySelector('label').textContent=NM[x]; d.querySelector('input').placeholder=L.ph; bars.appendChild(d);
-        el[x]={chip:d.querySelector('.chip'),inp:d.querySelector('input'),fill:d.querySelector('i'),tick:d.querySelector('em'),want:d.querySelector('small')};
+        el[x]={nt:nt,chip:d.querySelector('.chip'),inp:d.querySelector('input'),fill:d.querySelector('i'),tick:d.querySelector('em'),want:d.querySelector('small')};
         el[x].inp.addEventListener('input',function(){ var t=this.value.trim().replace(',','.'), n=parseFloat(t); v[x]=(t&&isFinite(n)&&n>=0)?n:null; paint(); }); });
       function paint(){
-        var mx=Math.round(plan*1.1), expW=plan>1000?plan:Math.min(plan,940), okW=expW*0.8, okN=Math.min(plan*0.6,600), okR=Math.max((v.n||0)*0.5,1), ok={w:okW,n:okN,r:okR};
+        var mx=Math.round(plan*1.1), expW=Math.min(plan,port==='1g'?940:Math.min(GW[gw][0],9400)), okW=expW*0.8, dc=wcap(devc), expN=dc?Math.min(plan,dc):0,
+          okN=dc?expN*0.7:Math.min(plan*0.6,600), okR=Math.max((v.n||0)*0.5,1), ok={w:okW,n:okN,r:okR};
+        el.w.nt.textContent=port==='1g'&&plan>940?D.port1:''; el.n.nt.textContent=dc?D.can+fmt(Math.round(expN))+'. '+D.same:D.noDev; el.r.nt.textContent='';
         ['w','n','r'].forEach(function(x){ var e=el[x], val=v[x], has=val!==null, pass=has&&val>=ok[x];
           e.fill.style.width=has?Math.min(100,val/mx*100).toFixed(1)+'%':'0'; e.fill.className=has?(pass?'ok':'bad'):'';
           var showT=!(x==='r'&&v.n===null); e.tick.style.display=showT?'':'none'; e.tick.style.left=Math.min(100,ok[x]/mx*100).toFixed(1)+'%';
           e.want.textContent=showT?L.want+fmt(Math.round(ok[x])):''; e.chip.textContent=has?(pass?L.good:L.low):''; e.chip.className='chip'+(has?(pass?' ok':' bad'):''); });
         var vd=$('wf-v'), t, c;
-        if(v.w!==null&&v.w<okW){ t=T.vW+(plan>1000?T.vW2:''); c='bad'; }
+        if(v.w!==null&&v.w<okW){ t=T.vW+(plan>1000&&port==='1g'?T.vW2:''); c='bad'; }
         else if(v.n!==null&&v.n<okN){ t=T.vN; c='warn'; }
         else if(v.r!==null&&v.n!==null&&v.r<okR){ t=T.vR; c='warn'; }
         else if(v.w===null||v.n===null||v.r===null){ t=L.fill; c=''; }
@@ -4746,36 +4789,19 @@ html[data-mode="light"] #m-uniform{--hue:#2563eb} html[data-mode="light"] #m-lad
     /* ---- 3. Bottleneck ---- */
     (function(){
       var svg=$('wf-pipe'); if(!svg) return;
-      var GW={XB3:[600,5],XB6:[1000,5],XB7:[2500,6],XB8:[2500,6.5],XB10:[10000,7]}, GEN={4:100,5:400,6:700,6.5:1100,7:1500};
       var CON=[['w4',4],['w5',5],['w6',6],['w6e',6.5],['w7',7],['e100',0],['e1',0],['emg',0]];
       var plan=1000, gw='XB7', con='w5';
       var mP=seg($('wf-bp'),PLANS.map(function(p){ return [p,fmt(p)]; }),plan,function(k){ plan=k; paint(); });
       var mG=seg($('wf-bg'),Object.keys(GW).map(function(k){ return [k,k]; }),gw,function(k){ gw=k; paint(); });
       var mC=seg($('wf-bc'),CON.map(function(c){ return [c[0],T.c[c[0]]]; }),con,function(k){ con=k; if(ph) ph.value=''; if(lp) lp.value=''; if(mc) mc.value=''; paint(); });
-      var PH=[['Apple iPhone','iPhone 18 Pro / 18 Pro Max',7],['Apple iPhone','iPhone Duo (foldable)',7],['Apple iPhone','iPhone 18',7],['Apple iPhone','iPhone 17 Pro / 17 Pro Max',7],['Apple iPhone','iPhone Air',7],['Apple iPhone','iPhone 17',7],['Apple iPhone','iPhone 17e',6],
-        ['Apple iPhone','iPhone 16 Pro / 16 Pro Max',7],['Apple iPhone','iPhone 16 / 16 Plus',7],['Apple iPhone','iPhone 16e',6],['Apple iPhone','iPhone 15 Pro / 15 Pro Max',6.5],['Apple iPhone','iPhone 15 / 15 Plus',6],
-        ['Apple iPhone','iPhone 14 (all models)',6],['Apple iPhone','iPhone 13 (all models)',6],['Apple iPhone','iPhone 12 (all models)',6],['Apple iPhone','iPhone 11 (all models)',6],['Apple iPhone','iPhone SE (2020 / 2022)',6],['Apple iPhone','iPhone XR / XS',5],
-        ['Samsung Galaxy','Galaxy S26 / S26+ / S26 Ultra',7],['Samsung Galaxy','Galaxy S26 FE',6.5],['Samsung Galaxy','Galaxy S25 / S25+ / S25 Ultra',7],['Samsung Galaxy','Galaxy S24 Ultra',7],['Samsung Galaxy','Galaxy S24 / S24+',6.5],['Samsung Galaxy','Galaxy S23 / S23+ / S23 Ultra',6.5],
-        ['Samsung Galaxy','Galaxy S22 / S22+ / S22 Ultra',6.5],['Samsung Galaxy','Galaxy S21 / S21+',6],['Samsung Galaxy','Galaxy Z Fold7 / Z Flip7',7],['Samsung Galaxy','Galaxy Z Fold6',6.5],['Samsung Galaxy','Galaxy A56',6],['Samsung Galaxy','Galaxy A15 / A16 / A17',5],
-        ['Google Pixel','Pixel 10 Pro / 10 Pro XL',7],['Google Pixel','Pixel 10',6.5],['Google Pixel','Pixel 10a / 9a',6.5]], GK={5:'w5',6:'w6',6.5:'w6e',7:'w7'}, GN={5:'Wi-Fi 5',6:'Wi-Fi 6',6.5:'Wi-Fi 6E',7:'Wi-Fi 7'};
       var ph=$('wf-phone'); if(ph){ var grp=null; ph.innerHTML='<option value="">'+ph.getAttribute('data-ph')+'</option>';
         PH.forEach(function(p,i){ if(!grp||grp.label!==p[0]){ grp=document.createElement('optgroup'); grp.label=p[0]; ph.appendChild(grp); } var o=document.createElement('option'); o.value=i; o.textContent=p[1]+' · '+GN[p[2]]; grp.appendChild(o); });
         ph.addEventListener('change',function(){ if(ph.value!==''){ con=GK[PH[+ph.value][2]]; if(lp) lp.value=''; if(mc) mc.value=''; } paint(); }); }
       /* Dec 19: laptops / Wi-Fi adapters (tiers from typical real-world adapter speeds). [EN, ES, Wi-Fi gen, speed cap when it runs at its own gen (0 = tier default), note] */
-      var LP=[['Wi-Fi 4 laptop (N150 / N300)','Laptop Wi-Fi 4 (N150 / N300)',4,0,''],['Wi-Fi 5 laptop (AC600–AC1300)','Laptop Wi-Fi 5 (AC600–AC1300)',5,0,''],
-        ['Budget USB dongle (Wi-Fi 5)','Adaptador USB económico (Wi-Fi 5)',5,0,''],['“Nano” USB adapter, 1x1 (Wi-Fi 5)','Adaptador USB “nano”, 1x1 (Wi-Fi 5)',5,0,'x1'],
-        ['Intel AX200 / AX201 (Wi-Fi 6)','Intel AX200 / AX201 (Wi-Fi 6)',6,0,''],['Other Wi-Fi 6 laptop (AX1800–AX3000)','Otra laptop Wi-Fi 6 (AX1800–AX3000)',6,0,''],
-        ['Wi-Fi 6 USB adapter in a USB 2.0 port','Adaptador USB Wi-Fi 6 en un puerto USB 2.0',6,0,'usb2'],
-        ['Intel AX210 / AX211 (Wi-Fi 6E)','Intel AX210 / AX211 (Wi-Fi 6E)',6.5,1300,''],['Other Wi-Fi 6E laptop (AXE3000–AXE5400)','Otra laptop Wi-Fi 6E (AXE3000–AXE5400)',6.5,1300,''],
-        ['Intel BE200 (Wi-Fi 7)','Intel BE200 (Wi-Fi 7)',7,2000,''],['Wi-Fi 7 USB 3.0 adapter','Adaptador USB 3.0 Wi-Fi 7',7,1800,'']];
       var lp=$('wf-lap'); if(lp){ lp.innerHTML='<option value="">'+lp.getAttribute('data-ph')+'</option>';
         LP.forEach(function(p,i){ var o=document.createElement('option'); o.value=i; o.textContent=(ES?p[1]:p[0]); lp.appendChild(o); });
         lp.addEventListener('change',function(){ if(lp.value!==''){ con=GK[LP[+lp.value][2]]; if(ph) ph.value=''; if(mc) mc.value=''; } paint(); }); }
       /* Dec 19: MacBooks, last ~5 years, Wi-Fi from Apple's tech specs. Apple's Wi-Fi 7 stops at 160 MHz channels, so a Wi-Fi 7 MacBook gets about what a 6E one does. [name, gen, cap] */
-      var MAC=[['MacBook Pro M6 (2026)',7,1300],['MacBook Air M5 (13" / 15", 2026)',7,1300],['MacBook Pro 14" / 16" M5 Pro / M5 Max (2026)',7,1300],['MacBook Neo (2026)',6.5,1300],['MacBook Pro 14" M5 (2025)',6.5,1300],
-        ['MacBook Air M4 (13" / 15", 2025)',6.5,1300],['MacBook Pro M4 / M4 Pro / M4 Max (2024)',6.5,1300],['MacBook Air M3 (13" / 15", 2024)',6.5,1300],['MacBook Pro M3 / M3 Pro / M3 Max (2023)',6.5,1300],
-        ['MacBook Pro M2 Pro / M2 Max (2023)',6.5,1300],['MacBook Air M2 (13" 2022 / 15" 2023)',6,0],['MacBook Pro 13" M2 (2022)',6,0],['MacBook Pro 14" / 16" M1 Pro / M1 Max (2021)',6,0],
-        ['MacBook Air M1 (2020)',6,0],['MacBook Pro 13" M1 (2020)',6,0]];
       var mc=$('wf-mac'); if(mc){ mc.innerHTML='<option value="">'+mc.getAttribute('data-ph')+'</option>';
         MAC.forEach(function(p,i){ var o=document.createElement('option'); o.value=i; o.textContent=p[0]+' · '+GN[p[1]]; mc.appendChild(o); });
         mc.addEventListener('change',function(){ if(mc.value!==''){ con=GK[MAC[+mc.value][1]]; if(ph) ph.value=''; if(lp) lp.value=''; } paint(); }); }
