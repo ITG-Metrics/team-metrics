@@ -2726,6 +2726,8 @@ html[data-mode="light"] #m-uniform{--hue:#2563eb} html[data-mode="light"] #m-lad
       #qx-cfg .qc-c>.qc-t{padding:12px 14px 8px} #qx-cfg .qc-c h4{margin:0 0 4px;font-size:17px} #qx-cfg .qc-c .qc-sub{font-size:13.5px;color:var(--mut);margin:0}
       #qx-cfg .qc-c button{padding:0;border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#fff;cursor:zoom-in;display:block;width:100%}
       #qx-cfg .qc-c img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover}
+      /* Dec 19: zoom each photo so the box fills ~80% of the frame width (the photos were shot from different distances). 8-way and MoCA stay as shot. Tap still opens the full photo. */
+      #qx-cfg .qc-c button{overflow:hidden} #qx-cfg .qc-c img{transform-origin:50% 50%} #qx-cfg img[src*="qc-cfg-direct"]{transform:translate(-1.8%,2.6%) scale(1.075)} #qx-cfg img[src*="qc-cfg-fdx"]{transform:translate(1%,-3.6%) scale(1.17)} #qx-cfg img[src*="qc-cfg-2way"]{transform:translate(-2%,2.5%) scale(1.05)} #qx-cfg img[src*="qc-cfg-3on4"]{transform:translate(9%,-1.8%) scale(1.18)}
       #qx-cfg .qc-c ul{margin:0;padding:10px 14px 12px 30px;font-size:14px} #qx-cfg .qc-c li{margin:3px 0}
       #qx-cfg .qc-tag{display:inline-block;font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:999px;background:color-mix(in srgb,var(--acc) 16%,transparent);color:var(--acc);margin-bottom:6px}
       #qc-cz{position:fixed;inset:0;background:rgba(0,0,0,.88);display:none;place-items:center;z-index:10000;padding:16px;cursor:zoom-out} #qc-cz.on{display:grid} #qc-cz img{max-width:94vw;max-height:86vh;border-radius:14px} #qc-cz p{color:#fff;font-weight:700;text-align:center;margin:10px 0 0}
