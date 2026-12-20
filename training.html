@@ -4350,6 +4350,13 @@ html[data-mode="light"] #m-uniform{--hue:#2563eb} html[data-mode="light"] #m-lad
     #m-wifical .wf-sm small{display:block;font-size:12px;color:var(--mut)} #m-wifical .wf-sm b{font-size:19px}
     #m-wifical .wf-vd{padding:8px 12px;border-radius:10px;border-left:4px solid var(--acc)} #m-wifical .wf-vd.ok{border-color:#2fbf71;background:color-mix(in srgb,#2fbf71 12%,var(--panel))}
     #m-wifical .wf-vd.warn{border-color:#f0b000;background:color-mix(in srgb,#f0b000 14%,var(--panel))} #m-wifical .wf-vd.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--panel))}
+    /* Dec 19: Windows version picker as three even tiles instead of one clumped segmented bar */
+    #wf-os.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;border:0;border-radius:0;overflow:visible;width:100%;margin-bottom:14px}
+    #wf-os.seg button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:72px;padding:10px 8px;border:1px solid var(--line)!important;border-radius:12px;background:var(--panel2);font-size:15px;font-weight:700;line-height:1.2;text-align:center}
+    #wf-os.seg button::before{font-size:22px;line-height:1} #wf-os.seg button:nth-child(1)::before,#wf-os.seg button:nth-child(2)::before{content:'🪟'} #wf-os.seg button:nth-child(3)::before{content:'⌨️'}
+    #wf-os.seg button+button{border-left:1px solid var(--line)!important}
+    #wf-os.seg button.on{border-color:var(--acc)!important;background:color-mix(in srgb,var(--acc) 18%,var(--panel2));box-shadow:inset 0 0 0 1px var(--acc)}
+    @media (max-width:420px){#wf-os.seg button{font-size:13.5px;min-height:66px}}
     #m-wifical .wf-dv>div.need{border-style:dashed} #m-wifical .wf-dv>div.need b{color:var(--mut)}
     @media (max-width:640px){#m-wifical .wf-kind{grid-template-columns:repeat(2,minmax(0,1fr))} #m-wifical .wf-cmp.two{grid-template-columns:1fr}}
     :is(#m-wifi,#m-wifical) .wf-svg{display:block;width:100%;height:auto;border-radius:10px;background:var(--panel2);border:1px solid var(--line)}
