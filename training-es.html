@@ -3028,7 +3028,7 @@ html[data-mode="light"] #m-uniform{--hue:#2563eb} html[data-mode="light"] #m-lad
     </div>
   </div>
 
-  <div class="card" style="grid-column:1/-1">
+  <div class="card" style="grid-column:1/-1" data-tool="mdu">
     <h3>Antes de cerrar el lockbox</h3>
     <p style="margin:0">La caja se comparte, así que <b>toca solo la línea de tu unidad</b>. Revisa esta lista antes de cerrarla con llave:</p>
     <div class="md-chk">
@@ -7146,7 +7146,7 @@ function grpLabel(g){ return (g.n>=1&&g.n<=5?g.n+' · ':'')+g.name; }
       var d=on&&audio.duration?audio.duration:0, t=on?audio.currentTime:0;
       o.tm.textContent=mm(t)+(d?' / '+mm(d):''); o.fill.style.width=(d?t/d*100:0)+'%'; if(play && !audio._fb) o.hint.style.display='none'; }); }
     ['play','pause','timeupdate','loadedmetadata','ended'].forEach(function(ev){ audio.addEventListener(ev,sync); });
-    function onOpen(){ var id=(location.hash||'').replace('#','')||'start'; if(!MODS.some(function(m){return m.id===id;})) id='start';
+    function onOpen(){ if(/[?&]tools\b/.test(location.search)){ audio.pause(); return; } var id=(location.hash||'').replace('#','')||'start'; if(!MODS.some(function(m){return m.id===id;})) id='start';
       audio.pause(); curId=null; sync();
       if(!ui[id]) return; load(id);
       ui[id].hint.textContent='Toca ▶ para oír este módulo: tu navegador necesita un toque antes de reproducir sonido.'; ui[id].hint.style.display='none'; showFb();
@@ -7767,6 +7767,65 @@ html.hdr2 .h2t,html.hdr2 .h2seg{display:none}
   function paint(){ var m=cur(); sg.querySelectorAll('[data-m]').forEach(function(b){ var on=b.getAttribute('data-m')===m; b.classList.toggle('on',on); b.setAttribute('aria-pressed',on?'true':'false'); }); }
   sg.querySelectorAll('[data-m]').forEach(function(b){ b.addEventListener('click',function(){ if(b.getAttribute('data-m')!==cur()) mb.click(); setTimeout(paint,30); }); });
   new MutationObserver(paint).observe(document.documentElement,{attributes:true,attributeFilter:['data-mode']}); paint();
+})();
+</script>
+<style>
+/* Dec 20 (Dillon): Field tools mode (tools.html -> training.html?tools). Same page, same tool code: no copies to drift. */
+body.toolmode #nav, body.toolmode .mbar, body.toolmode .pclay, body.toolmode .vo, body.toolmode .vo-note{display:none !important}
+body.toolmode{padding-bottom:24px !important}
+body.toolmode section.mod{display:none !important}
+body.toolmode section.mod.tm-on{display:block !important;animation:none}
+body.toolmode section.mod.tm-on > *:not(.tm-keep){display:none !important}
+body.toolmode section.mod.tm-on.tm-all > *{display:revert !important} body.toolmode section.mod.tm-on.tm-all > style, body.toolmode section.mod.tm-on.tm-all > script{display:none !important}
+body.toolmode section.mod.tm-on.tm-all > .mhead, body.toolmode section.mod.tm-on.tm-all > .scriptbtn, body.toolmode section.mod.tm-on.tm-all > .script, body.toolmode section.mod.tm-on.tm-all > .card.qc, body.toolmode section.mod.tm-on.tm-all > .vo, body.toolmode section.mod.tm-on.tm-all > .vo-note{display:none !important}
+#tm-pill .tm-pt{display:none}
+#tm-hub{display:none} body.toolmode #tm-hub{display:block;max-width:1100px;margin:14px auto 0}
+#tm-hub h1{font-size:26px;margin:6px 0 4px} #tm-hub .s{color:var(--mut);margin:0 0 14px;font-size:15px}
+#tm-hub .g{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+#tm-hub .g a{display:grid;grid-template-columns:48px 1fr;gap:12px;align-items:center;padding:14px;border-radius:14px;text-decoration:none;color:var(--ink);
+  background:color-mix(in srgb,var(--c) 10%,var(--panel2));border:1px solid color-mix(in srgb,var(--c) 32%,var(--line))}
+#tm-hub .g a:hover{filter:brightness(1.05)} #tm-hub .g i{font-style:normal;font-size:26px;display:grid;place-items:center;width:48px;height:48px;border-radius:12px;background:color-mix(in srgb,var(--c) 22%,var(--panel))}
+#tm-hub .g b{display:block;font-size:16px} #tm-hub .g small{display:block;color:var(--mut);font-size:13px;margin-top:2px;line-height:1.35}
+#tm-hub .ft{margin:16px 0 4px;font-size:14px} #tm-hub .ft a{color:var(--acc);font-weight:700}
+#tm-bar{display:none} body.toolmode.tm-in #tm-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;max-width:1100px;margin:14px auto 6px}
+#tm-bar a{font-weight:700;text-decoration:none;color:var(--ink);padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--panel2)} #tm-bar h2{margin:0;font-size:20px}
+body.toolmode.tm-in #tm-hub{display:none}
+</style>
+<script>
+/* ---- Field tools mode (Dec 20) ---- */
+(function(){
+  var on=/[?&]tools\b/.test(location.search); var ES=document.documentElement.lang==='es';
+  var L=[["calc", "🧮", "Calculadora de velocidad Wi-Fi", "Lo que el equipo del cliente de verdad puede sacar"], ["tests", "📶", "Tres pruebas de velocidad", "¿Es la línea, el gateway o la cobertura?"], ["adapter", "💻", "Adaptador Wi-Fi de la laptop", "Encuéntralo en Windows y lo que saca cada nivel"], ["close", "✅", "Ticket de cierre", "Asegura el trabajo y luego enséñale al cliente"], ["stock", "🚚", "Lista del camión", "Todo lo que agarras en el almacén"], ["cheat", "📋", "Hoja de límites", "Todos los límites y números del PHT en una página"], ["path", "➕", "Calculadora de la señal", "Suma ganancias y pérdidas en dB"], ["box", "🔀", "Configuraciones de caja", "Splitters que pasan QC"], ["mdu", "🏢", "Lista del lockbox (MDU)", "Antes de cerrar el lockbox"], ["ladder", "🪜", "Escalera 4 a 1", "Qué tan lejos poner la base"], ["gloss", "📖", "Glosario", "Definiciones en palabras simples"]], U={"title": "Herramientas de campo", "sub": "Las calculadoras y listas del curso, listas para usar en el trabajo.", "back": "← Todas las herramientas", "course": "Abrir el curso completo →", "pill": "🧰 Herramientas"}, W={calc:['wifical',['#wf-pipe','#wf-win']],tests:['wifi',['#wf-bars']],adapter:['wifical',['.wf-tb','#wf-win']],close:['leave',['#bt']],stock:['stock','all'],cheat:['cheat','all'],path:['decibel',['#db-chain']],box:['qcx',['#qx-cfg']],mdu:['mdu',['[data-tool=mdu]']],ladder:['ladder',['#lad-svg']],gloss:['glossary','all']}, HUE=['#3f6be0','#1D9E75','#7F77DD','#2fbf71','#d99a00','#e0446a','#138ea0','#c2410c','#5b6b82','#D4537E','#8a5cd6'];
+  var pill=document.createElement('a'); pill.href=(ES?'training-es.html':'training.html')+'?tools'; pill.innerHTML='🧰<span class="tm-pt"></span>'; pill.querySelector('.tm-pt').textContent=' '+U.pill.replace('🧰 ',''); pill.id='tm-pill'; pill.title=U.title;
+  pill.setAttribute('style','white-space:nowrap;font-size:13px;font-weight:600;color:var(--mut);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:5px 11px;background:var(--panel2);margin-right:6px');
+  var bs=document.getElementById('backsc'); if(bs&&bs.parentNode) bs.parentNode.insertBefore(pill,bs);
+  if(!on) return;
+  window.__toolMode=true; document.body.classList.add('toolmode'); document.title=U.title+' · RF Field Training';
+  var ls=document.getElementById('langsw'); if(ls) ls.setAttribute('href',(ES?'training.html':'training-es.html')+'?tools'+(ES?'&lang=en':''));
+  if(pill) pill.style.display='none';
+  var main=document.querySelector('main.wrap');
+  var hub=document.createElement('div'); hub.id='tm-hub';
+  hub.innerHTML='<h1></h1><p class="s"></p><div class="g"></div><p class="ft"><a></a></p>';
+  hub.querySelector('h1').textContent=U.title; hub.querySelector('.s').textContent=U.sub;
+  var g=hub.querySelector('.g'); L.forEach(function(t,i){ var a=document.createElement('a'); a.href='#t-'+t[0]; a.style.setProperty('--c',HUE[i%HUE.length]);
+    a.innerHTML='<i aria-hidden="true"></i><span><b></b><small></small></span>'; a.querySelector('i').textContent=t[1]; a.querySelector('b').textContent=t[2]; a.querySelector('small').textContent=t[3]; g.appendChild(a); });
+  var fa=hub.querySelector('.ft a'); fa.textContent=U.course; fa.href=ES?'training-es.html':'training.html?lang=en';
+  var bar=document.createElement('div'); bar.id='tm-bar'; bar.innerHTML='<a href="#t"></a><h2></h2>'; bar.querySelector('a').textContent=U.back;
+  main.insertBefore(bar,main.firstChild); main.insertBefore(hub,main.firstChild);
+  var cur=null;
+  function clear(){ [].forEach.call(document.querySelectorAll('.tm-on,.tm-keep,.tm-all'),function(e){ e.classList.remove('tm-on','tm-keep','tm-all'); }); }
+  function route(){ var h=(location.hash||'').replace('#',''), k=h.indexOf('t-')===0?h.slice(2):'';
+    if(!k&&h&&h!=='t'&&document.getElementById('m-'+h)){ location.href=(ES?'training-es.html':'training.html?lang=en')+'#'+h; return; }
+    clear(); var t=L.filter(function(x){ return x[0]===k; })[0], w=W[k];
+    if(!t||!w){ document.body.classList.remove('tm-in'); cur=null; window.scrollTo(0,0); return; }
+    var sec=document.getElementById('m-'+w[0]); if(!sec){ location.hash='t'; return; }
+    sec.classList.add('tm-on'); if(w[1]==='all') sec.classList.add('tm-all');
+    else w[1].forEach(function(sel){ var e=sec.querySelector(sel); var c=e&&(e.closest('.card')||e); if(c){ while(c.parentNode!==sec&&c.parentNode) c=c.parentNode; c.classList.add('tm-keep'); } });
+    bar.querySelector('h2').textContent=t[1]+' '+t[2]; document.body.classList.add('tm-in'); cur=k; window.scrollTo(0,0);
+    try{ window.dispatchEvent(new Event('resize')); }catch(e){} }
+  document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.closest('a[href^="#"]'); if(!a) return; var h=a.getAttribute('href');
+    if(h==='#wifical'){ e.preventDefault(); location.hash='t-calc'; } else if(h==='#wifi'){ e.preventDefault(); location.hash='t-tests'; } },true);
+  window.addEventListener('hashchange',route); route();
 })();
 </script>
 </body>
