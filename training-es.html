@@ -4319,6 +4319,30 @@ html[data-mode="light"] #m-uniform{--hue:#2563eb} html[data-mode="light"] #m-lad
     :is(#m-wifi,#m-wifical) .wf-trk i{position:absolute;left:0;top:0;bottom:0;border-radius:7px;transition:width .25s} :is(#m-wifi,#m-wifical) .wf-trk i.ok{background:var(--acc)} :is(#m-wifi,#m-wifical) .wf-trk i.bad{background:var(--bad)}
     :is(#m-wifi,#m-wifical) .wf-trk em{position:absolute;top:-5px;bottom:-5px;width:3px;margin-left:-1px;border-radius:2px;background:var(--ink);opacity:.75}
     :is(#m-wifi,#m-wifical) .wf-vd{border-left:4px solid var(--line);color:var(--ink)} :is(#m-wifi,#m-wifical) .wf-vd.ok{border-left-color:var(--acc)} :is(#m-wifi,#m-wifical) .wf-vd.warn{border-left-color:var(--warn)} :is(#m-wifi,#m-wifical) .wf-vd.bad{border-left-color:var(--bad)}
+    /* Dec 19: four layouts for the speed calculator (A pipeline, B steps, C dial, D ranked bars), switch at the top of the card */
+    #m-wifical .wf-lay{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 12px;font-size:12.5px;color:var(--mut)}
+    #m-wifical .wf-lay button{font-size:12.5px;padding:4px 11px;border-radius:999px}
+    #m-wifical .wf-lay button.on{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 18%,var(--panel2));color:var(--ink)}
+    #m-wifical .wf-cmp{display:none;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:6px}
+    #m-wifical [data-lay=a] .wf-cmp{display:grid}
+    #m-wifical [data-lay=a] .wf-st>.wf-lbl,#m-wifical [data-lay=a] .wf-st>.seg{display:none}
+    #m-wifical .wf-nav{display:none;align-items:center;gap:10px;margin:0 0 10px}
+    #m-wifical [data-lay=b] .wf-nav{display:flex} #m-wifical [data-lay=b] .wf-st:not(.cur){display:none}
+    #m-wifical .wf-nav .dots{display:flex;gap:5px;flex:1} #m-wifical .wf-nav .dots i{flex:1;height:5px;border-radius:3px;background:var(--line)} #m-wifical .wf-nav .dots i.on{background:var(--acc)}
+    #m-wifical .wf-nav b{font-size:14px;white-space:nowrap}
+    #m-wifical [data-lay=b] .wf-st .seg button{padding:12px 16px;font-size:15px}
+    #m-wifical [data-lay=b] #wf-pipe,#m-wifical [data-lay=d] #wf-pipe{display:none}
+    #m-wifical #wf-alt:empty,#m-wifical #wf-say:empty{display:none}
+    #m-wifical .wf-res{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 16px;border-radius:12px;background:var(--panel2);border:1px solid var(--line)}
+    #m-wifical .wf-res small{color:var(--mut);font-size:13px} #m-wifical .wf-res strong{font-size:30px;line-height:1.1}
+    #m-wifical .wf-rk{display:grid;grid-template-columns:minmax(110px,auto) minmax(0,1fr) auto;gap:10px 12px;align-items:center;padding:14px 16px;border-radius:12px;background:var(--panel2);border:1px solid var(--line);font-size:14px}
+    #m-wifical .wf-rk .bar{height:14px;border-radius:7px;background:var(--hue,var(--acc));opacity:.6} #m-wifical .wf-rk .bar.lo{background:var(--bad);opacity:.9}
+    #m-wifical .wf-rk .v{font-weight:700;white-space:nowrap} #m-wifical .wf-rk .v.lo{color:var(--bad)}
+    #m-wifical .wf-rk .tot{grid-column:1/-1;border-top:1px solid var(--line);padding-top:10px;display:flex;justify-content:space-between;align-items:baseline} #m-wifical .wf-rk .tot strong{font-size:24px}
+    #m-wifical .wf-say{margin-top:10px;padding:10px 14px;border-left:4px solid var(--acc);background:color-mix(in srgb,var(--acc) 8%,var(--panel2));font-size:15px;line-height:1.5}
+    #m-wifical .wf-say span{display:block;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--mut);margin-bottom:2px}
+    #m-wifical .wf-svg .dial{font-size:40px;font-weight:800;fill:var(--ink)}
+    @media (max-width:640px){#m-wifical .wf-cmp{grid-template-columns:1fr}}
     :is(#m-wifi,#m-wifical) .wf-svg{display:block;width:100%;height:auto;border-radius:10px;background:var(--panel2);border:1px solid var(--line)}
     :is(#m-wifi,#m-wifical) .wf-svg text{font:13px -apple-system,Segoe UI,Roboto,sans-serif} :is(#m-wifi,#m-wifical) .wf-svg .rn{fill:var(--ink);font-weight:700;paint-order:stroke;stroke:var(--panel2);stroke-width:4px}
     :is(#m-wifi,#m-wifical) .wf-svg .rs{fill:var(--ink);font-size:12px;paint-order:stroke;stroke:var(--panel2);stroke-width:4px} :is(#m-wifi,#m-wifical) .wf-svg .big{fill:var(--ink);font-size:24px;font-weight:800}
@@ -4468,11 +4492,22 @@ html[data-mode="light"] #m-uniform{--hue:#2563eb} html[data-mode="light"] #m-lad
   <div class="card">
     <h3>Lo que el equipo de verdad puede dar</h3>
     <p>La velocidad es tan rápida como el <b>tubo más angosto</b>: el plan, el gateway o la conexión del equipo. Escoge un caso:</p>
+    <div class="wf-lay" id="wf-lay"></div>
+    <div class="wf-cmp"><div><label class="wf-lbl" for="wf-cp">Plan</label><select id="wf-cp" class="wf-sel"></select></div><div><label class="wf-lbl" for="wf-cg">Gateway</label><select id="wf-cg" class="wf-sel"></select></div><div><label class="wf-lbl" for="wf-cc">Conexión del equipo</label><select id="wf-cc" class="wf-sel"></select></div></div>
+    <div class="wf-nav" id="wf-nav"></div>
+    <div class="wf-st">
     <span class="wf-lbl">Plan</span><div class="seg" id="wf-bp"></div>
+    </div>
+    <div class="wf-st">
     <span class="wf-lbl">Gateway</span><div class="seg" id="wf-bg"></div>
+    </div>
+    <div class="wf-st">
     <span class="wf-lbl">Conexión del equipo</span><div class="seg" id="wf-bc"></div>
     <div class="wf-pick"><div><label class="wf-lbl" for="wf-phone">Teléfono del cliente (opcional)</label><select id="wf-phone" class="wf-sel" data-ph="Escoge un teléfono…"></select></div><div><label class="wf-lbl" for="wf-lap">Laptop o adaptador Wi-Fi (opcional)</label><select id="wf-lap" class="wf-sel" data-ph="Escoge una laptop o adaptador…"></select></div><div><label class="wf-lbl" for="wf-mac">MacBook (opcional)</label><select id="wf-mac" class="wf-sel" data-ph="Escoge una MacBook…"></select></div></div>
+    </div>
     <svg class="wf-svg" id="wf-pipe" viewBox="0 0 780 140" role="img" aria-label="Velocidades del plan, del gateway y de la conexión: la más chica es el límite"></svg>
+    <div id="wf-alt" style="margin-top:12px"></div>
+    <div class="wf-say" id="wf-say" aria-live="polite"></div>
     <p id="wf-bx" style="margin-top:10px" aria-live="polite"></p>
     <p style="font-size:12.5px;margin:6px 0 0">Los números de Wi-Fi son velocidades reales aproximadas parado cerca del gateway, no el número de la caja. Muchas veces el límite es el teléfono o la TV: una TV que da 90 Mbps igual ve 4K sin problema. Wi-Fi de cada teléfono según las fichas de los fabricantes (dic. 2026). Al escoger un teléfono o una laptop se pone la conexión de arriba. Las velocidades de laptop son números reales típicos de cada nivel de adaptador. El Wi-Fi de las MacBook viene de las fichas de Apple. El Wi-Fi 7 de Apple llega hasta canales de 160 MHz, así que una MacBook Wi-Fi 7 saca más o menos lo mismo que una 6E. Un teléfono Wi-Fi 6E o 7 solo usa 6 GHz con un XB8 o XB10.</p>
   </div>
@@ -4568,6 +4603,12 @@ html[data-mode="light"] #m-uniform{--hue:#2563eb} html[data-mode="light"] #m-lad
       xEmg:'El cable multi-gig da para más que el gateway y el plan.',
       xUsb2:'Un puerto USB 2.0 limita el adaptador a unos 300–350 Mbps, no importa su Wi-Fi. Pásalo a un puerto USB 3.0 (azul).',
       x1x1:'Un adaptador “nano” 1x1 tiene una antena en vez de dos, así que saca más o menos la mitad que uno normal.',
+      lay:'Vista',lays:[['a','Tubos'],['b','Paso a paso'],['c','Velocímetro'],['d','Barras']],of:'de',next:'Siguiente',back:'Atrás',con3:'Conexión del equipo',say:'Dile al cliente',
+      sPlan:'Su plan es de {P}, y el gateway y este equipo dan para eso, así que {P} es lo que debe ver.',
+      sGw:'Su gateway llega hasta {G}, menos que su plan de {P}. Con un gateway más nuevo sacaría la velocidad completa.',
+      sWifi:'Su plan es de {P}, pero el Wi-Fi de este equipo saca más o menos {V}, aun pegado al gateway. Es el equipo, no el servicio.',
+      sE100:'El puerto de este equipo llega hasta unos 94 Mbps. Igual le alcanza para ver en 4K.',
+      sE1:'Su plan es de {P}, pero un puerto normal de 1 Gig llega a unos 940. Para ver más, el equipo necesita un puerto multi-gig.',
       ck:function(n,t){ return n===t?'<b>Listo.</b> El cliente ya sabe manejar su Wi-Fi.':n+' de '+t+' enseñados.'; }
     }:{
       bw:'Wired at the gateway',bn:'Wi-Fi next to the gateway',br:'Wi-Fi in the room',
@@ -4592,6 +4633,12 @@ html[data-mode="light"] #m-uniform{--hue:#2563eb} html[data-mode="light"] #m-lad
       xEmg:'The multi-gig cable can carry more than the gateway and the plan.',
       xUsb2:'A USB 2.0 port caps the adapter around 300–350 Mbps, whatever its Wi-Fi rating. Move it to a USB 3.0 (blue) port.',
       x1x1:'A 1x1 “nano” adapter has one antenna instead of two, so it gets about half the speed of a normal adapter.',
+      lay:'Layout',lays:[['a','Pipeline'],['b','Step by step'],['c','Speed dial'],['d','Ranked bars']],of:'of',next:'Next',back:'Back',con3:'Device connection',say:'Say this to the customer',
+      sPlan:'Your plan is {P}, and your gateway and this device can both keep up, so {P} is what you should see.',
+      sGw:'Your gateway tops out at {G}, below your {P} plan. A newer gateway would get you the full speed.',
+      sWifi:'Your plan is {P}, but this device’s Wi-Fi only gets about {V}, even right next to the gateway. That’s the device, not your service.',
+      sE100:'This device’s port only goes up to about 94 Mbps. That’s still plenty for streaming in 4K.',
+      sE1:'Your plan is {P}, but a regular 1 gig port tops out around 940. To see more, the device needs a multi-gig port.',
       ck:function(n,t){ return n===t?'<b>Done.</b> The customer can run their own Wi-Fi now.':n+' of '+t+' shown.'; }
     };
     function $(id){ return document.getElementById(id); }
@@ -4695,17 +4742,69 @@ html[data-mode="light"] #m-uniform{--hue:#2563eb} html[data-mode="light"] #m-lad
           if(d&&d.cap) v=eff===c[1]?d.cap:eff>=6.5?1300:GEN[eff]; if(d&&d.note==='x1') v=v*0.5; if(d&&d.note==='usb2') v=Math.min(v,325);
           return {v:v,down:c[1]>G[1],wifi:true,note:d?d.note:''}; }
         return {v:con==='e100'?94:con==='e1'?940:Math.min(G[0],9400),wifi:false}; }
-      function paint(){ mP(plan); mG(gw); mC(con); while(svg.firstChild) svg.removeChild(svg.firstChild);
+      /* Dec 19: layout switch. A pipeline (compact dropdowns + pipes), B one question at a time, C speed dial, D ranked bars + what to say */
+      var card=svg.closest('.card'), lay='a', step=1;
+      try{ lay=localStorage.getItem('wf-lay')||'a'; }catch(e){}
+      var layBox=$('wf-lay'); layBox.innerHTML='<span></span><div style="display:flex;flex-wrap:wrap;gap:6px"></div>'; layBox.firstChild.textContent=T.lay+':';
+      var mL=seg(layBox.lastChild,T.lays,lay,function(k){ lay=k; try{ localStorage.setItem('wf-lay',k); }catch(e){} paint(); });
+      function sel(id,items,get,set){ var s=$(id); items.forEach(function(it){ var o=document.createElement('option'); o.value=it[0]; o.textContent=it[1]; s.appendChild(o); });
+        s.addEventListener('change',function(){ set(s.value); paint(); }); return function(){ s.value=String(get()); }; }
+      var sP=sel('wf-cp',PLANS.map(function(p){ return [p,fmt(p)]; }),function(){ return plan; },function(v){ plan=+v; });
+      var sG=sel('wf-cg',Object.keys(GW).map(function(k){ return [k,k]; }),function(){ return gw; },function(v){ gw=v; });
+      var sC=sel('wf-cc',CON.map(function(c){ return [c[0],T.c[c[0]]]; }),function(){ return con; },function(v){ con=v; if(ph) ph.value=''; if(lp) lp.value=''; if(mc) mc.value=''; });
+      var STS=[].slice.call(card.querySelectorAll('.wf-st')), nav=$('wf-nav');
+      nav.innerHTML='<div class="dots"><i></i><i></i><i></i></div><b></b><button type="button" class="bk">'+T.back+'</button><button type="button" class="nx">'+T.next+'</button>';
+      nav.querySelector('.bk').addEventListener('click',function(){ if(step>1){ step--; paint(); } });
+      nav.querySelector('.nx').addEventListener('click',function(){ if(step<3){ step++; paint(); } });
+      [$('wf-bp'),$('wf-bg')].forEach(function(b,i){ b.addEventListener('click',function(e){ if(lay==='b'&&e.target.tagName==='BUTTON'&&step===i+1){ step=i+2; paint(); } }); });
+      function lf(v){ return Math.max(0,Math.min(1,Math.log10(v/50)/Math.log10(10000/50))); }
+      function esc(s){ return String(s).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+      function paint(){ mP(plan); mG(gw); mC(con); mL(lay); sP(); sG(); sC(); card.setAttribute('data-lay',lay);
+        while(svg.firstChild) svg.removeChild(svg.firstChild);
         var L=link(), st=[[T.plan,fmt(plan),plan],[T.gwy,gw+' · '+fmt(GW[gw][0]),GW[gw][0]],[T.con,(dev()?dev().n:T.c[con])+' · ~'+fmt(L.v),L.v]];
         var res=Math.min(plan,GW[gw][0],L.v), lo=0; st.forEach(function(s,i){ if(s[2]<st[lo][2]) lo=i; });
-        function th(v){ return 8+Math.max(0,Math.log10(v/50))*22; }
-        st.forEach(function(s,i){ var x=20+i*190, h=th(s[2]), bad=i===lo;
-          svg.appendChild(mk('rect',{x:x,y:70-h/2,width:180,height:h,rx:Math.min(10,h/2),fill:bad?'var(--bad)':'var(--hue,var(--acc))',opacity:bad?.9:.55}));
-          svg.appendChild(mk('text',{x:x+90,y:20,'class':'rn','text-anchor':'middle'},s[0]+(bad?' ('+T.lim+')':'')));
-          svg.appendChild(mk('text',{x:x+90,y:128,'class':'rs','text-anchor':'middle'},s[1])); });
-        svg.appendChild(mk('text',{x:690,y:56,'class':'rs','text-anchor':'middle'},T.res));
-        svg.appendChild(mk('text',{x:690,y:84,'class':'big','text-anchor':'middle'},'~'+fmt(res)));
         var x=lo===0?T.xPlan:lo===1?T.xGw:L.wifi?(L.note==='usb2'?T.xUsb2:L.note==='x1'?T.x1x1:(L.down?T.xGwGen+' ':'')+T.xWifi):con==='e100'?T.xE100:con==='e1'?T.xE1:T.xEmg;
+        var say=(lo===0||(lo===2&&!L.wifi&&con==='emg'))?T.sPlan:lo===1?T.sGw:L.wifi?T.sWifi:con==='e100'?T.sE100:con==='e1'?T.sE1:T.sPlan;
+        say=say.replace(/\{P\}/g,fmt(plan)).replace(/\{G\}/g,fmt(GW[gw][0])).replace(/\{V\}/g,fmt(L.v));
+        var alt=$('wf-alt'), sy=$('wf-say'); alt.innerHTML=''; sy.innerHTML='';
+        STS.forEach(function(s,i){ s.classList.toggle('cur',i+1===step); });
+        [].forEach.call(nav.querySelectorAll('.dots i'),function(d,i){ d.classList.toggle('on',i<step); });
+        nav.querySelector('b').textContent=step+' '+T.of+' 3 · '+[T.plan,T.gwy,T.con3][step-1];
+        nav.querySelector('.bk').hidden=step===1; nav.querySelector('.nx').hidden=step===3;
+        if(lay==='a'){ svg.setAttribute('viewBox','0 0 780 140');
+          function th(v){ return 8+Math.max(0,Math.log10(v/50))*22; }
+          st.forEach(function(s,i){ var X=20+i*190, h=th(s[2]), bad=i===lo;
+            svg.appendChild(mk('rect',{x:X,y:70-h/2,width:180,height:h,rx:Math.min(10,h/2),fill:bad?'var(--bad)':'var(--hue,var(--acc))',opacity:bad?.9:.55}));
+            svg.appendChild(mk('text',{x:X+90,y:20,'class':'rn','text-anchor':'middle'},s[0]+(bad?' ('+T.lim+')':'')));
+            svg.appendChild(mk('text',{x:X+90,y:128,'class':'rs','text-anchor':'middle'},s[1])); });
+          svg.appendChild(mk('text',{x:690,y:56,'class':'rs','text-anchor':'middle'},T.res));
+          svg.appendChild(mk('text',{x:690,y:84,'class':'big','text-anchor':'middle'},'~'+fmt(res)));
+        } else if(lay==='c'){ svg.setAttribute('viewBox','0 0 780 330');
+          var cx=230,cy=228,R=165; function pt(f,r){ var a=Math.PI*(1-f); return [cx+r*Math.cos(a),cy-r*Math.sin(a)]; }
+          function arc(f,r){ var p=pt(f,r); return 'M'+(cx-r)+' '+cy+' A'+r+' '+r+' 0 0 1 '+p[0].toFixed(1)+' '+p[1].toFixed(1); }
+          svg.appendChild(mk('path',{d:arc(1,R),fill:'none',stroke:'var(--line)','stroke-width':22,'stroke-linecap':'round'}));
+          svg.appendChild(mk('path',{d:arc(Math.max(.01,lf(res)),R),fill:'none',stroke:lo===2||lo===1?'var(--bad)':'var(--hue,var(--acc))','stroke-width':22,'stroke-linecap':'round'}));
+          svg.appendChild(mk('text',{x:cx-R,y:cy+34,'class':'rs','text-anchor':'middle'},'50M')); svg.appendChild(mk('text',{x:cx+R,y:cy+34,'class':'rs','text-anchor':'middle'},'10G'));
+          st.forEach(function(s,i){ var f=lf(s[2]), a=pt(f,R+14), b=pt(f,R+30);
+            svg.appendChild(mk('line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:i===lo?'var(--bad)':'var(--ink)','stroke-width':4,'stroke-linecap':'round'}));
+            var q=pt(f,R+44); svg.appendChild(mk('text',{x:q[0],y:q[1]+4,'class':'rs','text-anchor':q[0]<cx-20?'end':q[0]>cx+20?'start':'middle'},s[0])); });
+          var n=pt(lf(res),R-12); svg.appendChild(mk('line',{x1:cx,y1:cy,x2:n[0],y2:n[1],stroke:'var(--ink)','stroke-width':5,'stroke-linecap':'round'}));
+          svg.appendChild(mk('circle',{cx:cx,cy:cy,r:9,fill:'var(--ink)'}));
+          svg.appendChild(mk('text',{x:cx,y:cy+62,'class':'dial','text-anchor':'middle'},'~'+fmt(res)));
+          svg.appendChild(mk('text',{x:cx,y:cy+88,'class':'rs','text-anchor':'middle'},T.res));
+          st.forEach(function(s,i){ var y=110+i*56, bad=i===lo;
+            svg.appendChild(mk('text',{x:500,y:y,'class':'rs'},s[0]+(bad?' ('+T.lim+')':'')));
+            svg.appendChild(mk('text',{x:500,y:y+22,'class':'rn',style:bad?'fill:var(--bad)':''},s[1])); });
+        } else if(lay==='b'){
+          alt.innerHTML='<div class="wf-res"><small>'+esc(fmt(plan)+' · '+gw+' · '+(dev()?dev().n:T.c[con]))+'</small><div style="text-align:right"><small>'+esc(T.res)+'</small><br><strong>~'+fmt(res)+'</strong></div></div>';
+          sy.innerHTML='<span>'+esc(T.say)+'</span>'+esc(say);
+        } else {
+          var ord=st.map(function(s,i){ return [s,i]; }).sort(function(a,b){ return a[0][2]-b[0][2]; });
+          alt.innerHTML='<div class="wf-rk">'+ord.map(function(o){ var bad=o[1]===lo;
+            return '<span>'+esc(o[0][0])+(bad?' <b style="color:var(--bad)">· '+esc(T.lim)+'</b>':'')+'</span><div class="bar'+(bad?' lo':'')+'" style="width:'+(8+92*lf(o[0][2])).toFixed(1)+'%"></div><span class="v'+(bad?' lo':'')+'">'+esc(o[0][1])+'</span>'; }).join('')+
+            '<div class="tot"><span>'+esc(T.res)+'</span><strong>~'+fmt(res)+'</strong></div></div>';
+          sy.innerHTML='<span>'+esc(T.say)+'</span>'+esc(say);
+        }
         $('wf-bx').textContent=x; }
       paint();
     })();
