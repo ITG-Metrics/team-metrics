@@ -4650,7 +4650,7 @@ html[data-mode="light"] #m-uniform{--hue:#2563eb} html[data-mode="light"] #m-lad
       c:{w4:'Wi-Fi 4 (teléfono o laptop vieja)',w5:'Wi-Fi 5',w6:'Wi-Fi 6',w6e:'Wi-Fi 6E (6 GHz)',w7:'Wi-Fi 7',e100:'Cable, puerto de 100 Mbps',e1:'Cable, puerto de 1 Gbps',emg:'Cable, puerto multi-gig'},
       xPlan:'El plan es el límite. Todo lo demás da para más: esta es la velocidad que paga el cliente.',
       xGw:'El gateway es el límite: no da para este plan. Cámbialo por uno que sí (mira 1.6).',
-      xGwWifi:'El Wi-Fi del gateway es el límite: es de una generación más vieja que el equipo, así que el equipo baja al Wi-Fi del gateway. Con un gateway más nuevo (como el XB10) llegaría a unos {D}.',xGwGen:'El gateway es más viejo que el equipo, así que el equipo baja a la generación de Wi-Fi del gateway.',
+      sw:'<b>XB7 en un plan de 2 Gig:</b> si la prueba de velocidad al gateway en la app de Xfinity falla, la app le ofrece al cliente un cambio de gateway sin costo.',xGwWifi:'El Wi-Fi del gateway es el límite: es de una generación más vieja que el equipo, así que el equipo baja al Wi-Fi del gateway. Con un gateway más nuevo (como el XB10) llegaría a unos {D}.',xGwGen:'El gateway es más viejo que el equipo, así que el equipo baja a la generación de Wi-Fi del gateway.',
       xWifi:'El Wi-Fi del equipo es el límite, aun parado junto al gateway. Con paredes y distancia baja más.',
       xE100:'Un puerto de 100 Mbps (muchas TV viejas, o cable Cat5 viejo) llega a unos 94 Mbps. Para 4K basta con unos 25.',
       xE1:'Un puerto de 1 Gbps llega a unos 940. No es una falla: para ver más hace falta un puerto multi-gig de los dos lados.',
@@ -4678,7 +4678,7 @@ html[data-mode="light"] #m-uniform{--hue:#2563eb} html[data-mode="light"] #m-lad
       c:{w4:'Wi-Fi 4 (old phone or laptop)',w5:'Wi-Fi 5',w6:'Wi-Fi 6',w6e:'Wi-Fi 6E (6 GHz)',w7:'Wi-Fi 7',e100:'Wired, 100 Mbps port',e1:'Wired, 1 Gbps port',emg:'Wired, multi-gig port'},
       xPlan:'The plan is the limit. Everything else can go faster: this is the speed the customer pays for.',
       xGw:'The gateway is the limit: it can’t carry this plan. Swap it for one that can (see 1.6).',
-      xGwWifi:'The gateway’s Wi-Fi is the limit: it’s an older Wi-Fi generation than the device, so the device drops to the gateway’s Wi-Fi. A newer gateway (like the XB10) would let it reach about {D}.',xGwGen:'The gateway is older than the device, so the device drops to the gateway’s Wi-Fi generation.',
+      sw:'<b>XB7 on a 2 Gig plan:</b> if the speed-to-gateway test in the Xfinity app fails, the app offers the customer a gateway swap at no cost.',xGwWifi:'The gateway’s Wi-Fi is the limit: it’s an older Wi-Fi generation than the device, so the device drops to the gateway’s Wi-Fi. A newer gateway (like the XB10) would let it reach about {D}.',xGwGen:'The gateway is older than the device, so the device drops to the gateway’s Wi-Fi generation.',
       xWifi:'The device’s Wi-Fi is the limit, even standing next to the gateway. Walls and distance take it lower.',
       xE100:'A 100 Mbps port (lots of older TVs, or old Cat5 cable) tops out around 94 Mbps. 4K streaming only needs about 25.',
       xE1:'A 1 Gbps port tops out around 940. That isn’t a fault: to see more, both ends need a multi-gig port.',
@@ -4696,7 +4696,7 @@ html[data-mode="light"] #m-uniform{--hue:#2563eb} html[data-mode="light"] #m-lad
     var PLANS=[300,500,1000,1200,2000];
 
     /* Dec 20: gateway and device tables shared by the three-test tool (1) and the calculator (3) */
-      var GW={XB3:[600,5],XB6:[1000,5],XB7:[2500,6],XB8:[2500,6.5],XB10:[10000,7]}, GEN={4:100,5:400,6:700,6.5:1100,7:1500};
+      var GW={XB3:[600,5],XB6:[1000,5],XB7:[2500,6],XB8:[2500,6.5],XB10:[10000,7]}, GEN={4:100,5:400,6:750,6.5:1100,7:1500};
       var PH=[['Apple iPhone','iPhone 18 Pro / 18 Pro Max',7],['Apple iPhone','iPhone Duo (foldable)',7],['Apple iPhone','iPhone 18',7],['Apple iPhone','iPhone 17 Pro / 17 Pro Max',7],['Apple iPhone','iPhone Air',7],['Apple iPhone','iPhone 17',7],['Apple iPhone','iPhone 17e',6],
         ['Apple iPhone','iPhone 16 Pro / 16 Pro Max',7],['Apple iPhone','iPhone 16 / 16 Plus',7],['Apple iPhone','iPhone 16e',6],['Apple iPhone','iPhone 15 Pro / 15 Pro Max',6.5],['Apple iPhone','iPhone 15 / 15 Plus',6],
         ['Apple iPhone','iPhone 14 (all models)',6],['Apple iPhone','iPhone 13 (all models)',6],['Apple iPhone','iPhone 12 (all models)',6],['Apple iPhone','iPhone 11 (all models)',6],['Apple iPhone','iPhone SE (2020 / 2022)',6],['Apple iPhone','iPhone XR / XS',5],
@@ -4892,7 +4892,7 @@ html[data-mode="light"] #m-uniform{--hue:#2563eb} html[data-mode="light"] #m-lad
         svg.appendChild(mk('text',{x:cx,y:cy+168,'class':'dial','text-anchor':'middle'},'~'+fmt(res)));
         svg.appendChild(mk('text',{x:cx,y:cy+204,'class':'ds','text-anchor':'middle'},T.res));
         svg.setAttribute('aria-label',T.res+': ~'+fmt(res));
-        $('wf-alt').innerHTML='<div class="wf-dv">'+st.map(function(s,i){ return '<div'+(!isFinite(s[2])?' class="need"':i===lo?(lo?' class="lo"':' class="ok"'):'')+'><small><i class="pb">'+esc(s[0].charAt(0))+'</i>'+esc(s[0]+(i===lo?' ('+T.lim+')':''))+'</small><b>'+esc(s[1])+'</b></div>'; }).join('')+'</div>';
+        $('wf-alt').innerHTML='<div class="wf-dv">'+st.map(function(s,i){ return '<div'+(!isFinite(s[2])?' class="need"':i===lo?(lo?' class="lo"':' class="ok"'):'')+'><small><i class="pb">'+esc(s[0].charAt(0))+'</i>'+esc(s[0]+(i===lo?' ('+T.lim+')':''))+'</small><b>'+esc(s[1])+'</b></div>'; }).join('')+'</div>'+((gw==='XB7'&&plan>=2000)?'<div class="wf-tip" style="margin-top:10px">💡 <span>'+T.sw+'</span></div>':'');
         spr.innerHTML=''; if(meas&&meas.d){ var E=res, M=meas.d, q=M/E, cls=q>=0.8?'ok':q>=0.5?'warn':'bad';
           spr.innerHTML='<div class="wf-vd '+(need?'':cls)+'">'+esc(need?T.spNeed:(q>=0.8?T.spGood:q>=0.5?T.spFair:T.spLow).replace('{M}',fmt(M)).replace('{E}',fmt(E)))+'</div>'; }
         $('wf-bx').textContent=x; }
