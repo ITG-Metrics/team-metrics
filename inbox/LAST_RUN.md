@@ -1,7 +1,7 @@
-# Last inbox run: Dec 19, 2026 07:36 PM (Eastern)
+# Last inbox run: Dec 19, 2026 07:44 PM (Eastern)
 
-## ✅ qc_progress_2026-12-19.csv
-- Dillon: 38 QCs this fiscal month (Nov 22, 2026 – Dec 21, 2026), +4.
-- Jim: 49 QCs this fiscal month (Nov 22, 2026 – Dec 21, 2026), -4.
+## ✅ repeats_locked_2026-12-19.json
+- Dillon: 56 repeats through Dec 16, 2026 (4 new, 0 no longer in the report).
+- Jim: 70 repeats through Dec 16, 2026 (9 new, 0 no longer in the report).
 
 Changed: data/dillon.js, data/jim.js
