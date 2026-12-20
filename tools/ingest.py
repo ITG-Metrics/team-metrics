@@ -353,7 +353,8 @@ def do_medallia(path, pages, log):
                        'comment': r['comment'] if r['comment'] else keep_c}
         newest = max(r['date'] for r in by.values())
         frm = fiscal_start(newest)   # the Feedback tab is this fiscal month
-        out = sorted((r for r in by.values() if r['date'] >= frm), key=lambda r: (r['date'], int(re.sub(r'\D', '', r['survey_id']) or 0)), reverse=True)
+        off = NOT_ON.get(who, set()) | EXCLUDE   # Dec 19: drop surveys for a tech who isn't on this page (7044 on Jim's)
+        out = sorted((r for r in by.values() if r['date'] >= frm and r['tech_id'] not in off), key=lambda r: (r['date'], int(re.sub(r'\D', '', r['survey_id']) or 0)), reverse=True)
         pg.sets['feedback'] = (['date', 'tech_id', 'survey_id', 'score', 'comment'], out)
         log.append(f'- {team}: surveys through {nice(newest)} — {added} new, {len(out)} this fiscal month.')
 
