@@ -4339,6 +4339,9 @@ html[data-mode="light"] #m-uniform{--hue:#2563eb} html[data-mode="light"] #m-lad
     #m-wifical .wf-kind button{padding:12px 8px;font-size:15px;border-radius:10px}
     #m-wifical .wf-kind button.on{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 18%,var(--panel2));color:var(--ink);box-shadow:inset 0 0 0 1px var(--acc)}
     #m-wifical .wf-dk{margin-bottom:10px} #m-wifical .wf-dk .wf-hint{font-size:13px;color:var(--mut);margin:6px 0 0} #m-wifical .wf-hint a{all:unset;color:var(--acc);text-decoration:underline;font-weight:700;cursor:pointer}
+    #m-wifical .wf-tip{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:10px 0 2px;padding:12px 14px;border-radius:12px;border:1px solid color-mix(in srgb,#f0b000 55%,var(--line));border-left:5px solid #f0b000;background:color-mix(in srgb,#f0b000 14%,var(--panel2));font-size:14.5px;line-height:1.45}
+    #m-wifical .wf-tip>span{flex:1 1 220px} #m-wifical .wf-tip a.wf-go{all:unset;cursor:pointer;font-weight:800;padding:8px 14px;border-radius:999px;background:#f0b000;color:#1c1400;white-space:nowrap}
+    #m-wifical .wf-tip a.wf-go:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
     #m-wifical .wf-dv>div.need{border-style:dashed} #m-wifical .wf-dv>div.need b{color:var(--mut)}
     @media (max-width:640px){#m-wifical .wf-kind{grid-template-columns:repeat(2,minmax(0,1fr))} #m-wifical .wf-cmp.two{grid-template-columns:1fr}}
     :is(#m-wifi,#m-wifical) .wf-svg{display:block;width:100%;height:auto;border-radius:10px;background:var(--panel2);border:1px solid var(--line)}
@@ -4495,9 +4498,9 @@ html[data-mode="light"] #m-uniform{--hue:#2563eb} html[data-mode="light"] #m-lad
     <div class="wf-step"><span class="n">2</span><b>The customer’s device</b><small>Pick what it is, then the model</small></div>
     <div class="wf-kind" id="wf-kind" role="group"></div>
     <div class="wf-dk" data-k="phone"><label class="wf-lbl" for="wf-phone">Which phone?</label><select id="wf-phone" class="wf-sel" data-ph="Pick a phone…"></select></div>
-    <div class="wf-dk" data-k="lap" hidden><label class="wf-lbl" for="wf-lap">Which Wi-Fi adapter does the laptop have?</label><select id="wf-lap" class="wf-sel" data-ph="Pick a laptop or adapter…"></select><p class="wf-hint">Don’t know the adapter? Windows shows it in about 30 seconds: <a href="#" class="wf-go">find the Wi-Fi adapter in Windows</a> (below). Can’t check it? Pick <b>Other / wired</b> and choose its Wi-Fi type.</p></div>
+    <div class="wf-dk" data-k="lap" hidden><label class="wf-lbl" for="wf-lap">Which Wi-Fi adapter does the laptop have?</label><select id="wf-lap" class="wf-sel" data-ph="Pick a laptop or adapter…"></select><div class="wf-tip">💡 <span><b>Not sure what it has?</b> On a Windows laptop or PC, the network properties show the Wi-Fi adapter, the Wi-Fi type and the link speed in about 30 seconds.</span><a href="#" class="wf-go">Show me how ↓</a></div><p class="wf-hint">Can’t check it? Pick <b>Other / wired</b> and choose its Wi-Fi type.</p></div>
     <div class="wf-dk" data-k="mac" hidden><label class="wf-lbl" for="wf-mac">Which MacBook?</label><select id="wf-mac" class="wf-sel" data-ph="Pick a MacBook…"></select></div>
-    <div class="wf-dk" data-k="other" hidden><label class="wf-lbl" for="wf-cc">Wi-Fi type or wired port</label><select id="wf-cc" class="wf-sel"></select><p class="wf-hint">For TVs, game consoles, desktop PCs, or anything that isn’t in the lists.</p></div>
+    <div class="wf-dk" data-k="other" hidden><label class="wf-lbl" for="wf-cc">Wi-Fi type or wired port</label><select id="wf-cc" class="wf-sel"></select><div class="wf-tip">💡 <span><b>Not sure what it has?</b> On a Windows laptop or PC, the network properties show the Wi-Fi adapter, the Wi-Fi type and the link speed in about 30 seconds.</span><a href="#" class="wf-go">Show me how ↓</a></div><p class="wf-hint">For TVs, game consoles, desktop PCs, or anything that isn’t in the lists.</p></div>
     <div class="wf-st" hidden>
     <span class="wf-lbl">Plan</span><div class="seg" id="wf-bp"></div>
     <span class="wf-lbl">Gateway</span><div class="seg" id="wf-bg"></div>
@@ -4733,7 +4736,7 @@ html[data-mode="light"] #m-uniform{--hue:#2563eb} html[data-mode="light"] #m-lad
       var kind='phone', DK=[].slice.call(card.querySelectorAll('.wf-dk'));
       var mK=seg($('wf-kind'),Object.keys(T.kinds).map(function(k){ return [k,T.kinds[k]]; }),kind,function(k){ if(k===kind) return; kind=k;
         if(k!=='phone'&&ph) ph.value=''; if(k!=='lap'&&lp) lp.value=''; if(k!=='mac'&&mc) mc.value=''; paint(); });
-      [].forEach.call(card.querySelectorAll('.wf-go'),function(a){ a.addEventListener('click',function(e){ e.preventDefault(); var w=$('wf-win'); if(w) w.scrollIntoView({behavior:'smooth',block:'start'}); }); });
+      [].forEach.call(card.querySelectorAll('.wf-go'),function(a){ a.addEventListener('click',function(e){ e.preventDefault(); var w=$('wf-win'); if(w){ var h=document.querySelector('header,.top,.topbar'), off=(h&&getComputedStyle(h).position.match(/sticky|fixed/))?h.offsetHeight+12:96; window.scrollTo({top:w.getBoundingClientRect().top+window.pageYOffset-off,behavior:'smooth'}); } }); });
       function sel(id,items,get,set){ var s=$(id); items.forEach(function(it){ var o=document.createElement('option'); o.value=it[0]; o.textContent=it[1]; s.appendChild(o); });
         s.addEventListener('change',function(){ set(s.value); paint(); }); return function(){ s.value=String(get()); }; }
       var sP=sel('wf-cp',PLANS.map(function(p){ return [p,fmt(p)]; }),function(){ return plan; },function(v){ plan=+v; });
