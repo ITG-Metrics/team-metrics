@@ -2763,7 +2763,7 @@ html[data-mode="light"] #m-uniform{--hue:#2563eb} html[data-mode="light"] #m-lad
       dt.innerHTML=Array.prototype.map.call(cs,function(){return '<i></i>';}).join('');
       function st(){var m=sc.scrollWidth-sc.clientWidth;pv.disabled=sc.scrollLeft<4;nx.disabled=sc.scrollLeft>m-4;var w0=cs[0].getBoundingClientRect().width+14,a=Math.round(sc.scrollLeft/w0),n=Math.max(1,Math.round(sc.clientWidth/w0));dt.querySelectorAll('i').forEach(function(d,i){d.classList.toggle('on',i>=a&&i<a+n);});dt.style.display=m<4?'none':'flex';}
       function go(d){sc.scrollBy({left:d*(cs[0].getBoundingClientRect().width+14),behavior:'smooth'});}
-      pv.addEventListener('click',function(){go(-1);});nx.addEventListener('click',function(){go(1);});sc.addEventListener('scroll',st,{passive:true});window.addEventListener('resize',st);setTimeout(st,50);document.addEventListener('keydown',function(e){if(e.key==='Escape')z.classList.remove('on');});})();</script>
+      pv.addEventListener('click',function(){go(-1);});nx.addEventListener('click',function(){go(1);});sc.addEventListener('scroll',st,{passive:true});window.addEventListener('resize',st);setTimeout(st,50);if(window.ResizeObserver)new ResizeObserver(st).observe(sc);window.addEventListener('load',st);document.addEventListener('keydown',function(e){if(e.key==='Escape')z.classList.remove('on');});})();</script>
   </div>
 
   <div class="card" style="grid-column:1/-1">
