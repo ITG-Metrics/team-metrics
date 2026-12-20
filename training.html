@@ -4434,7 +4434,7 @@ html[data-mode="light"] #m-uniform{--hue:#2563eb} html[data-mode="light"] #m-lad
     <div class="wf-top"><div><label class="wf-lbl" for="wf-plsel">Customer’s plan</label><select id="wf-plsel" class="wf-sel"></select></div><div><label class="wf-lbl" for="wf-tgw">Gateway</label><select id="wf-tgw" class="wf-sel"></select></div></div>
     <div class="wf-lad" id="wf-bars" data-w="① Wired at the gateway" data-n="② Wi-Fi next to the gateway" data-r="③ Wi-Fi in the room they use"></div>
     <div class="verdict wf-vd" id="wf-v" aria-live="polite"></div>
-    <p style="font-size:12.5px;margin:8px 0 0">The black tick is the least you’d want to see: wired at least 80% of what the plan and the laptop’s port allow, Wi-Fi next to the gateway at least 70% of what the test device can get on that gateway (the same numbers as the calculator in 4.7), and the room at least half of what you got next to the gateway. A guide, not a PHT limit.</p>
+    <p style="font-size:12.5px;margin:8px 0 0">The black tick is the least you’d want to see: wired at least 80% of what the plan and the test device’s port allow (the XM2-M meter has a 2.5G port), Wi-Fi next to the gateway at least 70% of what the test device can get on that gateway (the same numbers as the calculator in 4.7), and the room at least half of what you got next to the gateway. A guide, not a PHT limit.</p>
   </div>
 
   <div class="card">
@@ -4626,7 +4626,7 @@ html[data-mode="light"] #m-uniform{--hue:#2563eb} html[data-mode="light"] #m-lad
     var S=document; if(!document.getElementById('m-wifi')) return;
     var ES=document.documentElement.lang==='es', NS='http://www.w3.org/2000/svg';
     var T=ES?{
-      dt:{gw:'Gateway',port:'Puerto de la laptop',p1:'Puerto de 1 Gbps',pmg:'Puerto multi-gig (2.5G o más)',with:'Probando con',withPh:'Escoge el teléfono o la laptop…',lap:'Laptops y adaptadores',type:'No sé: solo el tipo de Wi-Fi',same:'Usa el mismo equipo para ③.',can:'Este equipo saca hasta ~',port1:'Un puerto de 1 Gbps llega a unos 940.',noDev:'Escoge el equipo con el que pruebas para una meta justa.'},
+      dt:{gw:'Gateway',port:'Equipo de prueba',pxm:'Medidor XM2-M (puerto de 2.5G)',p1:'Laptop, puerto de 1 Gbps',pmg:'Laptop, puerto multi-gig (2.5G o más)',with:'Probando con',withPh:'Escoge el teléfono o la laptop…',lap:'Laptops y adaptadores',type:'No sé: solo el tipo de Wi-Fi',same:'Usa el mismo equipo para ③.',can:'Este equipo saca hasta ~',port1:'Un puerto de 1 Gbps llega a unos 940.',noDev:'Escoge el equipo con el que pruebas para una meta justa.'},
       lad:{good:'✓ Bien',low:'⚠ Bajo',want:'quieres ≥ ',ph:'Mbps',r1:'↓ Si sale bien, descarta la línea y el plan',r2:'↓ Si sale bien, descarta el Wi-Fi del gateway',fill:'Escribe lo que sacó cada prueba en Speedtest, en orden.'},
       bw:'Por cable en el gateway',bn:'Wi-Fi junto al gateway',br:'Wi-Fi en el cuarto',
       vW:'<b>Por cable sale lento, así que no es el Wi-Fi.</b> Revisa el PHT, la velocidad del plan, el gateway y tu laptop, el puerto y el cable de prueba. Si el PHT falla, es RF: prueba en el tap y trabaja hacia adentro (4.2).',
@@ -4652,7 +4652,7 @@ html[data-mode="light"] #m-uniform{--hue:#2563eb} html[data-mode="light"] #m-lad
       x1x1:'Un adaptador “nano” 1x1 tiene una antena en vez de dos, así que saca más o menos la mitad que uno normal.',
       ck:function(n,t){ return n===t?'<b>Listo.</b> El cliente ya sabe manejar su Wi-Fi.':n+' de '+t+' enseñados.'; }
     }:{
-      dt:{gw:'Gateway',port:'Laptop port',p1:'1 Gbps port',pmg:'Multi-gig port (2.5G or more)',with:'Testing with',withPh:'Pick the phone or laptop…',lap:'Laptops and adapters',type:'Not sure: just the Wi-Fi type',same:'Use the same device for ③.',can:'This device tops out around ~',port1:'A 1 Gbps port tops out around 940.',noDev:'Pick the device you’re testing with for a fair target.'},
+      dt:{gw:'Gateway',port:'Test device',pxm:'XM2-M meter (2.5G port)',p1:'Laptop, 1 Gbps port',pmg:'Laptop, multi-gig port (2.5G or more)',with:'Testing with',withPh:'Pick the phone or laptop…',lap:'Laptops and adapters',type:'Not sure: just the Wi-Fi type',same:'Use the same device for ③.',can:'This device tops out around ~',port1:'A 1 Gbps port tops out around 940.',noDev:'Pick the device you’re testing with for a fair target.'},
       lad:{good:'✓ Good',low:'⚠ Low',want:'want ≥ ',ph:'Mbps',r1:'↓ If it passes, the line and the plan are fine',r2:'↓ If it passes, the gateway’s Wi-Fi is fine',fill:'Type what each test got on Speedtest, in order.'},
       bw:'Wired at the gateway',bn:'Wi-Fi next to the gateway',br:'Wi-Fi in the room',
       vW:'<b>Wired is slow, so it isn’t the Wi-Fi.</b> Check the PHT, the plan speed, the gateway, and your test laptop, port and cable. If the PHT fails, it’s RF: test at the tap and work in (4.2).',
@@ -4709,7 +4709,7 @@ html[data-mode="light"] #m-uniform{--hue:#2563eb} html[data-mode="light"] #m-lad
     /* ---- 1. Three speed tests (Dec 20: plan dropdown, typed Speedtest results, tinted step ladder with pass chips) ---- */
     (function(){
       var bars=$('wf-bars'), ps=$('wf-plsel'); if(!bars||!ps) return;
-      var plan=500, gw='XB7', port='1g', devc='', D=T.dt, v={w:null,n:null,r:null}, L=T.lad, NM={w:bars.getAttribute('data-w'),n:bars.getAttribute('data-n'),r:bars.getAttribute('data-r')}, el={};
+      var plan=500, gw='XB7', port='xm', devc='', D=T.dt, v={w:null,n:null,r:null}, L=T.lad, NM={w:bars.getAttribute('data-w'),n:bars.getAttribute('data-n'),r:bars.getAttribute('data-r')}, el={};
       PLANS.forEach(function(p){ var o=document.createElement('option'); o.value=p; o.textContent=fmt(p); ps.appendChild(o); }); ps.value=plan;
       ps.addEventListener('change',function(){ plan=+ps.value; paint(); });
       var gs=$('wf-tgw'); Object.keys(GW).forEach(function(k){ var o=document.createElement('option'); o.value=k; o.textContent=k; gs.appendChild(o); }); gs.value=gw;
@@ -4723,7 +4723,7 @@ html[data-mode="light"] #m-uniform{--hue:#2563eb} html[data-mode="light"] #m-lad
         d.innerHTML='<div class="h"><label for="wf-t'+x+'"></label><span class="chip"></span></div><div class="r"><input id="wf-t'+x+'" type="text" inputmode="decimal" autocomplete="off"><div><div class="tk"><i></i><em></em></div><small></small></div></div>';
         if(x==='w'||x==='n'){ var dv=document.createElement('div'); dv.className='dv'; dv.innerHTML='<label for="wf-d'+x+'"></label><select id="wf-d'+x+'"></select>'; dv.querySelector('label').textContent=x==='w'?D.port:D.with;
           var sl=dv.querySelector('select');
-          if(x==='w'){ [['1g',D.p1],['mg',D.pmg]].forEach(function(o){ var e=document.createElement('option'); e.value=o[0]; e.textContent=o[1]; sl.appendChild(e); }); sl.value=port; sl.addEventListener('change',function(){ port=sl.value; paint(); }); }
+          if(x==='w'){ [['xm',D.pxm],['1g',D.p1],['mg',D.pmg]].forEach(function(o){ var e=document.createElement('option'); e.value=o[0]; e.textContent=o[1]; sl.appendChild(e); }); sl.value=port; sl.addEventListener('change',function(){ port=sl.value; paint(); }); }
           else { var e0=document.createElement('option'); e0.value=''; e0.textContent=D.withPh; sl.appendChild(e0); var g=null;
             function add(lbl,val,txt){ if(!g||g.label!==lbl){ g=document.createElement('optgroup'); g.label=lbl; sl.appendChild(g); } var e=document.createElement('option'); e.value=val; e.textContent=txt; g.appendChild(e); }
             PH.forEach(function(p,i){ add(p[0],'p:'+i,p[1]+' · '+GN[p[2]]); });
@@ -4737,7 +4737,7 @@ html[data-mode="light"] #m-uniform{--hue:#2563eb} html[data-mode="light"] #m-lad
         el[x]={nt:nt,chip:d.querySelector('.chip'),inp:d.querySelector('input'),fill:d.querySelector('i'),tick:d.querySelector('em'),want:d.querySelector('small')};
         el[x].inp.addEventListener('input',function(){ var t=this.value.trim().replace(',','.'), n=parseFloat(t); v[x]=(t&&isFinite(n)&&n>=0)?n:null; paint(); }); });
       function paint(){
-        var mx=Math.round(plan*1.1), expW=Math.min(plan,port==='1g'?940:Math.min(GW[gw][0],9400)), okW=expW*0.8, dc=wcap(devc), expN=dc?Math.min(plan,dc):0,
+        var mx=Math.round(plan*1.1), expW=Math.min(plan,port==='1g'?940:port==='xm'?Math.min(GW[gw][0],2350):Math.min(GW[gw][0],9400)), okW=expW*0.8, dc=wcap(devc), expN=dc?Math.min(plan,dc):0,
           okN=dc?expN*0.7:Math.min(plan*0.6,600), okR=Math.max((v.n||0)*0.5,1), ok={w:okW,n:okN,r:okR};
         el.w.nt.textContent=port==='1g'&&plan>940?D.port1:''; el.n.nt.textContent=dc?D.can+fmt(Math.round(expN))+'. '+D.same:D.noDev; el.r.nt.textContent='';
         ['w','n','r'].forEach(function(x){ var e=el[x], val=v[x], has=val!==null, pass=has&&val>=ok[x];
