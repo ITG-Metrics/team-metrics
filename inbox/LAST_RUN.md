@@ -1,7 +1,6 @@
 # Last inbox run: Dec 19, 2026 07:44 PM (Eastern)
 
-## ✅ repeats_locked_2026-12-19.json
-- Dillon: 56 repeats through Dec 16, 2026 (4 new, 0 no longer in the report).
-- Jim: 70 repeats through Dec 16, 2026 (9 new, 0 no longer in the report).
+## ✅ medallia_surveys_2026-12-19.csv
+- Jim: surveys through Dec 17, 2026 — 0 new, 214 this fiscal month.
 
-Changed: data/dillon.js, data/jim.js
+Changed: data/jim.js
