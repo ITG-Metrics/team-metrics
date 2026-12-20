@@ -4651,7 +4651,7 @@ html[data-mode="light"] #m-uniform{--hue:#2563eb} html[data-mode="light"] #m-lad
       c:{w4:'Wi-Fi 4 (teléfono o laptop vieja)',w5:'Wi-Fi 5',w6:'Wi-Fi 6',w6e:'Wi-Fi 6E (6 GHz)',w7:'Wi-Fi 7',e100:'Cable, puerto de 100 Mbps',e1:'Cable, puerto de 1 Gbps',emg:'Cable, puerto multi-gig'},
       xPlan:'El plan es el límite. Todo lo demás da para más: esta es la velocidad que paga el cliente.',
       xGw:'El gateway es el límite: no da para este plan. Cámbialo por uno que sí (mira 1.6).',
-      xGwGen:'El gateway es más viejo que el equipo, así que el equipo baja a la generación de Wi-Fi del gateway.',
+      xGwWifi:'El Wi-Fi del gateway es el límite: es de una generación más vieja que el equipo, así que el equipo baja al Wi-Fi del gateway. Con un gateway más nuevo (como el XB10) llegaría a unos {D}.',xGwGen:'El gateway es más viejo que el equipo, así que el equipo baja a la generación de Wi-Fi del gateway.',
       xWifi:'El Wi-Fi del equipo es el límite, aun parado junto al gateway. Con paredes y distancia baja más.',
       xE100:'Un puerto de 100 Mbps (muchas TV viejas, o cable Cat5 viejo) llega a unos 94 Mbps. Para 4K basta con unos 25.',
       xE1:'Un puerto de 1 Gbps llega a unos 940. No es una falla: para ver más hace falta un puerto multi-gig de los dos lados.',
@@ -4677,7 +4677,7 @@ html[data-mode="light"] #m-uniform{--hue:#2563eb} html[data-mode="light"] #m-lad
       c:{w4:'Wi-Fi 4 (old phone or laptop)',w5:'Wi-Fi 5',w6:'Wi-Fi 6',w6e:'Wi-Fi 6E (6 GHz)',w7:'Wi-Fi 7',e100:'Wired, 100 Mbps port',e1:'Wired, 1 Gbps port',emg:'Wired, multi-gig port'},
       xPlan:'The plan is the limit. Everything else can go faster: this is the speed the customer pays for.',
       xGw:'The gateway is the limit: it can’t carry this plan. Swap it for one that can (see 1.6).',
-      xGwGen:'The gateway is older than the device, so the device drops to the gateway’s Wi-Fi generation.',
+      xGwWifi:'The gateway’s Wi-Fi is the limit: it’s an older Wi-Fi generation than the device, so the device drops to the gateway’s Wi-Fi. A newer gateway (like the XB10) would let it reach about {D}.',xGwGen:'The gateway is older than the device, so the device drops to the gateway’s Wi-Fi generation.',
       xWifi:'The device’s Wi-Fi is the limit, even standing next to the gateway. Walls and distance take it lower.',
       xE100:'A 100 Mbps port (lots of older TVs, or old Cat5 cable) tops out around 94 Mbps. 4K streaming only needs about 25.',
       xE1:'A 1 Gbps port tops out around 940. That isn’t a fault: to see more, both ends need a multi-gig port.',
@@ -4857,8 +4857,11 @@ html[data-mode="light"] #m-uniform{--hue:#2563eb} html[data-mode="light"] #m-lad
         while(svg.firstChild) svg.removeChild(svg.firstChild);
         var need=kind!=='other'&&!dev(), L=link(), st=[[T.plan,fmt(plan),plan],[T.gwy,gw+' · '+fmt(GW[gw][0]),GW[gw][0]],[T.con,(dev()?dev().n:T.c[con])+' · ~'+fmt(L.v),L.v]];
         if(need){ st[2]=[T.con,T.kinds[kind]+' · '+T.pick,Infinity]; L={v:Infinity,wifi:false}; }
+        var gwW=0; if(!need&&L.wifi&&L.down){ var cc=CON.filter(function(q){ return q[0]===con; })[0], dd=dev(), own=GEN[cc[1]]; if(dd&&dd.cap) own=dd.cap; if(dd&&dd.note==='x1') own=own*0.5; if(dd&&dd.note==='usb2') own=Math.min(own,325);
+          if(own>L.v){ gwW=own; st[1]=[T.gwy,gw+' · '+GN[GW[gw][1]]+' · ~'+fmt(L.v),Math.min(GW[gw][0],L.v)]; st[2]=[T.con,(dd?dd.n+' · '+GN[cc[1]]:T.c[con])+' · ~'+fmt(own),own]; } }
         var res=Math.min(plan,GW[gw][0],L.v), lo=0; st.forEach(function(s,i){ if(s[2]<st[lo][2]) lo=i; });
                 var x=lo===0?T.xPlan:lo===1?T.xGw:L.wifi?(L.note==='usb2'?T.xUsb2:L.note==='x1'?T.x1x1:(L.down?T.xGwGen+' ':'')+T.xWifi):con==='e100'?T.xE100:con==='e1'?T.xE1:T.xEmg;
+        if(gwW&&lo===1) x=T.xGwWifi.replace('{D}',fmt(Math.min(gwW,plan)));
         if(need) x=T.need[kind];
         if(need) lo=-1;
         svg.setAttribute('viewBox','40 -44 520 506');
