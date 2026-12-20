@@ -3923,7 +3923,7 @@ html[data-mode="light"] #m-uniform{--hue:#2563eb} html[data-mode="light"] #m-lad
       <div><b>Wired is slow, PHT fails</b> — now it's RF. Test at the tap and work in, the way this module shows.</div>
       <div><b>Only one device is slow</b> — it's that device: old Wi-Fi, too far away, or busy with something else.</div>
     </div>
-    <p style="font-size:12.5px;margin:8px 0 0">Wi-Fi fixes count too: moving a gateway out of a cabinet or off the floor can solve a “slow internet” call that no amount of RF work would. Full walkthrough: <a href="#wifi">4.6 Wi-Fi &amp; slow internet</a>.</p>
+    <p style="font-size:12.5px;margin:8px 0 0">Wi-Fi fixes count too: moving a gateway out of a cabinet or off the floor can solve a “slow internet” call that no amount of RF work would. Full walkthrough: <a href="#wifi">4.6 Slow Wi-Fi: is it the network?</a>.</p>
   </div>
   <div class="card">
     <div class="pts">
@@ -4312,7 +4312,7 @@ html[data-mode="light"] #m-uniform{--hue:#2563eb} html[data-mode="light"] #m-lad
 </section>
 
 <!-- ===================== WI-FI & SLOW INTERNET (Dec 19: most "slow internet" calls are Wi-Fi or the device, not RF) ===================== -->
-<section class="mod" id="m-wifi" data-title="Wi-Fi &amp; slow internet">
+<section class="mod" id="m-wifi" data-title="Slow Wi-Fi: is it the network?">
   <style>
     :is(#m-wifi,#m-wifical) .wf-bar{display:grid;grid-template-columns:190px 1fr 92px;gap:12px;align-items:center;margin:8px 0;font-size:14px}
     :is(#m-wifi,#m-wifical) .wf-bar b{text-align:right;font-variant-numeric:tabular-nums}
@@ -4342,9 +4342,9 @@ html[data-mode="light"] #m-uniform{--hue:#2563eb} html[data-mode="light"] #m-lad
     #m-wifical .wf-tip{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:10px 0 2px;padding:12px 14px;border-radius:12px;border:1px solid color-mix(in srgb,#f0b000 55%,var(--line));border-left:5px solid #f0b000;background:color-mix(in srgb,#f0b000 14%,var(--panel2));font-size:14.5px;line-height:1.45}
     #m-wifical .wf-tip>span{flex:1 1 220px} #m-wifical .wf-tip a.wf-go{all:unset;cursor:pointer;font-weight:800;padding:8px 14px;border-radius:999px;background:#f0b000;color:#1c1400;white-space:nowrap}
     #m-wifical .wf-tip a.wf-go:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
-    #m-wifical .wf-spd{margin-top:12px;padding:14px;border-radius:12px;background:var(--panel2);border:1px solid var(--line)}
-    #m-wifical a.wf-run{display:block;box-sizing:border-box;text-align:center;text-decoration:none}
-    #m-wifical .wf-run{width:100%;padding:14px;font-size:16px;font-weight:800;border-radius:10px;border:0;background:var(--acc);color:#fff;cursor:pointer}
+    :is(#m-wifi,#m-wifical) .wf-spd{margin-top:12px;padding:14px;border-radius:12px;background:var(--panel2);border:1px solid var(--line)}
+    :is(#m-wifi,#m-wifical) a.wf-run{display:block;box-sizing:border-box;text-align:center;text-decoration:none}
+    :is(#m-wifi,#m-wifical) .wf-run{width:100%;padding:14px;font-size:16px;font-weight:800;border-radius:10px;border:0;background:var(--acc);color:#fff;cursor:pointer}
     /* Dec 19: Windows version picker as three even tiles instead of one clumped segmented bar */
     #wf-os.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;border:0;border-radius:0;overflow:visible;width:100%;margin-bottom:14px}
     #wf-os.seg button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:72px;padding:10px 8px;border:1px solid var(--line)!important;border-radius:12px;background:var(--panel2);font-size:15px;font-weight:700;line-height:1.2;text-align:center}
@@ -4352,7 +4352,7 @@ html[data-mode="light"] #m-uniform{--hue:#2563eb} html[data-mode="light"] #m-lad
     #wf-os.seg button+button{border-left:1px solid var(--line)!important}
     #wf-os.seg button.on{border-color:var(--acc)!important;background:color-mix(in srgb,var(--acc) 18%,var(--panel2));box-shadow:inset 0 0 0 1px var(--acc)}
     @media (max-width:420px){#wf-os.seg button{font-size:13.5px;min-height:66px}}
-    #m-wifical .wf-spd .wf-hint{font-size:12.5px;color:var(--mut);margin:8px 0 0} #m-wifical .wf-mi input:focus{border-color:#f0b000;outline:2px solid color-mix(in srgb,#f0b000 40%,transparent)}
+    :is(#m-wifi,#m-wifical) .wf-spd .wf-hint{font-size:12.5px;color:var(--mut);margin:8px 0 0} #m-wifical .wf-mi input:focus{border-color:#f0b000;outline:2px solid color-mix(in srgb,#f0b000 40%,transparent)}
     #m-wifical .wf-mi{display:flex;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap} #m-wifical .wf-mi label{font-weight:700;font-size:14.5px;flex:1 1 180px}
     #m-wifical .wf-mi span.u{display:flex;align-items:center;gap:6px} #m-wifical .wf-mi input{width:120px;padding:10px 12px;font-size:18px;font-weight:700;border-radius:10px;border:2px solid #f0b000;background:var(--panel);color:var(--ink)}
     #m-wifical #wf-spr:empty{display:none} #m-wifical #wf-spr{margin-top:10px;font-size:15px;line-height:1.5}
@@ -4405,7 +4405,7 @@ html[data-mode="light"] #m-uniform{--hue:#2563eb} html[data-mode="light"] #m-lad
   
     :is(#m-wifi,#m-wifical) .wf-go{display:inline-block;margin-top:6px;padding:10px 16px;border-radius:10px;background:var(--hue,var(--acc));color:#fff;font-weight:700;text-decoration:none} :is(#m-wifi,#m-wifical) .wf-go:hover{filter:brightness(1.08)}
   </style>
-  <div class="mhead"><span class="tag">It’s not always RF</span><h2>Wi-Fi &amp; slow internet</h2>
+  <div class="mhead"><span class="tag">It’s not always RF</span><h2>Slow Wi-Fi: is it the network?</h2>
   <p>Most “slow internet” calls are <span class="k">Wi-Fi or the device, not the line.</span> Fix the RF and leave the Wi-Fi bad, and the customer calls back: a repeat and a bad survey. Prove where the slowdown is, then fix it before you leave.</p>
   <svg class="wf-hero" viewBox="0 0 760 170" role="img" aria-label="A home with the gateway up on a shelf, Wi-Fi reaching the couch, the TV and a phone, and a pod plugged in">
     <defs><linearGradient id="wf-hg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="var(--hue,var(--acc))" stop-opacity=".16"/><stop offset="1" stop-color="var(--hue,var(--acc))" stop-opacity="0"/></linearGradient></defs>
@@ -4432,6 +4432,7 @@ html[data-mode="light"] #m-uniform{--hue:#2563eb} html[data-mode="light"] #m-lad
     <p>Each test rules out one piece. Run them with the <b>same device</b> where you can, and pause big downloads in the home first. Type in what you got from Speedtest:</p>
         <svg class="wf-steps" viewBox="0 0 760 104" role="img" aria-label="Test 1 wired at the gateway, test 2 Wi-Fi next to the gateway, test 3 Wi-Fi in the room behind walls"><g transform="translate(10,0)"><rect x="0" y="6" width="220" height="92" rx="14" fill="color-mix(in srgb,var(--hue,var(--acc)) 10%,var(--panel))" stroke="color-mix(in srgb,var(--hue,var(--acc)) 40%,var(--line))" stroke-width="2"/><circle cx="26" cy="30" r="14" fill="var(--hue,var(--acc))"/><text x="26" y="35" text-anchor="middle" class="sn">1</text><rect x="70" y="24" width="18" height="36" rx="5" fill="var(--panel)" stroke="var(--hue,var(--acc))" stroke-width="2.5"/><path d="M88 50 q22 0 30 6" fill="none" stroke="var(--ink)" stroke-width="3"/><path d="M118 40 h44 l8 22 h-60 z" fill="var(--panel)" stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round"/><text x="110" y="88" text-anchor="middle" class="rs">Wired at the gateway</text></g><g transform="translate(270,0)"><rect x="0" y="6" width="220" height="92" rx="14" fill="color-mix(in srgb,var(--hue,var(--acc)) 10%,var(--panel))" stroke="color-mix(in srgb,var(--hue,var(--acc)) 40%,var(--line))" stroke-width="2"/><circle cx="26" cy="30" r="14" fill="var(--hue,var(--acc))"/><text x="26" y="35" text-anchor="middle" class="sn">2</text><rect x="70" y="24" width="18" height="36" rx="5" fill="var(--panel)" stroke="var(--hue,var(--acc))" stroke-width="2.5"/><g fill="none" stroke="var(--hue,var(--acc))" stroke-width="3" stroke-linecap="round"><path d="M96 34 a16 16 0 0 1 0 22"/><path d="M104 28 a26 26 0 0 1 0 34"/></g><rect x="128" y="26" width="18" height="32" rx="4" fill="var(--panel)" stroke="var(--ink)" stroke-width="2.5"/><text x="110" y="88" text-anchor="middle" class="rs">Wi-Fi next to it</text></g><g transform="translate(530,0)"><rect x="0" y="6" width="220" height="92" rx="14" fill="color-mix(in srgb,var(--hue,var(--acc)) 10%,var(--panel))" stroke="color-mix(in srgb,var(--hue,var(--acc)) 40%,var(--line))" stroke-width="2"/><circle cx="26" cy="30" r="14" fill="var(--hue,var(--acc))"/><text x="26" y="35" text-anchor="middle" class="sn">3</text><rect x="70" y="24" width="18" height="36" rx="5" fill="var(--panel)" stroke="var(--hue,var(--acc))" stroke-width="2.5"/><line x1="112" y1="18" x2="112" y2="70" stroke="var(--ink)" stroke-width="4"/><line x1="140" y1="18" x2="140" y2="70" stroke="var(--ink)" stroke-width="4"/><g fill="none" stroke="var(--hue,var(--acc))" stroke-width="3" stroke-linecap="round" opacity=".5"><path d="M96 34 a16 16 0 0 1 0 22"/></g><rect x="160" y="26" width="18" height="32" rx="4" fill="var(--panel)" stroke="var(--ink)" stroke-width="2.5"/><text x="110" y="88" text-anchor="middle" class="rs">Wi-Fi in the room</text></g><path d="M237 52 l14 0 m-6 -6 l6 6 l-6 6" fill="none" stroke="var(--mut)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M497 52 l14 0 m-6 -6 l6 6 l-6 6" fill="none" stroke="var(--mut)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
     <div class="wf-top"><div><label class="wf-lbl" for="wf-plsel">Customer’s plan</label><select id="wf-plsel" class="wf-sel"></select></div><div><label class="wf-lbl" for="wf-tgw">Gateway</label><select id="wf-tgw" class="wf-sel"></select></div></div>
+    <div class="wf-spd" style="margin-top:12px"><a class="wf-run" href="https://www.speedtest.net/" target="_blank" rel="noopener">▶ Run the tests on Speedtest.net ↗</a><p class="wf-hint">Opens in a new tab. Run each test, then switch back and type the download number into its box below.</p></div>
     <div class="wf-lad" id="wf-bars" data-w="① Wired at the gateway" data-n="② Wi-Fi next to the gateway" data-r="③ Wi-Fi in the room they use"></div>
     <div class="verdict wf-vd" id="wf-v" aria-live="polite"></div>
     <p style="font-size:12.5px;margin:8px 0 0">The black tick is the least you’d want to see: wired at least 80% of what the plan and the test device’s port allow (the XM2-M meter, orange Ethernet port, is 2.5G; the standard XM2, yellow port, is 1 Gbps), Wi-Fi next to the gateway at least 70% of what the test device can get on that gateway (the same numbers as the calculator in 4.7), and the room at least half of what you got next to the gateway. A guide, not a PHT limit.</p>
@@ -4507,7 +4508,7 @@ html[data-mode="light"] #m-uniform{--hue:#2563eb} html[data-mode="light"] #m-lad
   <div class="card wf-next">
     <h3>What can their device actually get?</h3>
     <p>Phones, laptops and MacBooks all top out somewhere. Use the calculator to check a customer’s device against their plan and gateway, and the Windows guide to find a laptop’s Wi-Fi adapter.</p>
-    <a class="wf-go" href="#wifical">Open 4.7 Wi-Fi speed calculator →</a>
+    <a class="wf-go" href="#wifical">Open 4.7 · Is it the device? →</a>
   </div>
 
   <div class="card">
@@ -4530,9 +4531,9 @@ html[data-mode="light"] #m-uniform{--hue:#2563eb} html[data-mode="light"] #m-lad
 </section>
 
 <!-- ===================== WI-FI SPEED CALCULATOR (Dec 19: split out of 4.6 as its own module) ===================== -->
-<section class="mod" id="m-wifical" data-title="Wi-Fi speed calculator">
-  <div class="mhead"><span class="tag">Wi-Fi, part 2</span><h2>Wi-Fi speed calculator</h2>
-  <p>Before you promise a speed, check what the customer’s <span class="k">phone, laptop or MacBook can actually get</span>. Pick the plan, the gateway and the device: the narrowest pipe is the limit. Not sure what’s in their laptop? The Windows guide below shows you how to find out. Back to <a href="#wifi">4.6 Wi-Fi &amp; slow internet</a>.</p></div>
+<section class="mod" id="m-wifical" data-title="Slow Wi-Fi: is it the device?">
+  <div class="mhead"><span class="tag">Wi-Fi, part 2</span><h2>Slow Wi-Fi: is it the device?</h2>
+  <p>Before you promise a speed, check what the customer’s <span class="k">phone, laptop or MacBook can actually get</span>. Pick the plan, the gateway and the device: the narrowest pipe is the limit. Not sure what’s in their laptop? The Windows guide below shows you how to find out. Back to <a href="#wifi">4.6 Slow Wi-Fi: is it the network?</a>.</p></div>
 
   <div class="card">
     <h3>What the device can actually do</h3>
@@ -4618,7 +4619,7 @@ html[data-mode="light"] #m-uniform{--hue:#2563eb} html[data-mode="light"] #m-lad
   <button class="scriptbtn" data-script="s-wifical" style="margin-top:14px">🎙 Voiceover script</button>
   <div class="script" id="s-wifical"><span class="lbl">Module 4.7 · ~1:00</span><p>Sometimes every test passes and the customer still isn’t happy, because their phone or laptop simply can’t go as fast as their plan. This calculator proves it in about ten seconds.</p><p>Pick the plan, the gateway, then the device: phone, laptop, MacBook, or just the Wi-Fi type. The dial shows the most that device will ever get, and the red card shows what’s holding it back. If the limit is the device, that’s not a service problem, and now you can show them why.</p><p>For a laptop, don’t guess. Use the Windows guide on this page to find the adapter and the link speed. A real speed test usually lands at about half to two-thirds of that link speed. And the big number on the box, like AX3000, is a lab number nobody ever sees.</p><p>Then tap Speedtest, run it on their device, and type the result back in. The yellow needle tells you right away whether it’s getting what it can. Show them the dial. It’s the clearest way to explain a slow device and keep that call from coming back.</p></div>
   <script>
-  /* Dec 19 (Dillon): 4.6 Wi-Fi & slow internet. Three tools, all simulated teaching numbers (labelled on the page):
+  /* Dec 19 (Dillon): 4.6 Slow Wi-Fi: is it the network?. Three tools, all simulated teaching numbers (labelled on the page):
      1. three speed tests in order (wired at the gateway, Wi-Fi next to it, Wi-Fi in the room) -> where the slowdown is;
      2. floor plan: move the gateway, switch 2.4/5/6 GHz, see coverage and a rough speed per room (simple path-loss + wall-loss model);
      3. bottleneck: plan -> gateway -> connection, the narrowest pipe wins. Gateway Wi-Fi generations and max speeds match 1.6. */
@@ -4626,7 +4627,7 @@ html[data-mode="light"] #m-uniform{--hue:#2563eb} html[data-mode="light"] #m-lad
     var S=document; if(!document.getElementById('m-wifi')) return;
     var ES=document.documentElement.lang==='es', NS='http://www.w3.org/2000/svg';
     var T=ES?{
-      dt:{gw:'Gateway',port:'Equipo de prueba',pxm:'Medidor XM2-M (puerto naranja, 2.5G)',px1:'Medidor XM2 (puerto amarillo, 1 Gbps)',pxt:'¿Qué medidor? Mira el puerto Ethernet: naranja es el XM2-M (2.5G), amarillo es el XM2 normal (1 Gbps). La etiqueta de atrás también lo dice: CGN-DP3M o CGN-DP3.',p1:'Laptop, puerto de 1 Gbps',pmg:'Laptop, puerto multi-gig (2.5G o más)',with:'Probando con',withPh:'Escoge el teléfono o la laptop…',lap:'Laptops y adaptadores',type:'No sé: solo el tipo de Wi-Fi',same:'Usa el mismo equipo para ③.',can:'Este equipo saca hasta ~',port1:'Un puerto de 1 Gbps llega a unos 940.',noDev:'Escoge el equipo con el que pruebas para una meta justa.'},
+      dt:{ho:'Revisa el equipo en 4.7 →',hoDev:'Este equipo no llega al plan completo: revisa qué tanto puede sacar.',gw:'Gateway',port:'Equipo de prueba',pxm:'Medidor XM2-M (puerto naranja, 2.5G)',px1:'Medidor XM2 (puerto amarillo, 1 Gbps)',pxt:'¿Qué medidor? Mira el puerto Ethernet: naranja es el XM2-M (2.5G), amarillo es el XM2 normal (1 Gbps). La etiqueta de atrás también lo dice: CGN-DP3M o CGN-DP3.',p1:'Laptop, puerto de 1 Gbps',pmg:'Laptop, puerto multi-gig (2.5G o más)',with:'Probando con',withPh:'Escoge el teléfono o la laptop…',lap:'Laptops y adaptadores',type:'No sé: solo el tipo de Wi-Fi',same:'Usa el mismo equipo para ③.',can:'Este equipo saca hasta ~',port1:'Un puerto de 1 Gbps llega a unos 940.',noDev:'Escoge el equipo con el que pruebas para una meta justa.'},
       lad:{good:'✓ Bien',low:'⚠ Bajo',want:'quieres ≥ ',ph:'Mbps',r1:'↓ Si sale bien, descarta la línea y el plan',r2:'↓ Si sale bien, descarta el Wi-Fi del gateway',fill:'Escribe lo que sacó cada prueba en Speedtest, en orden.'},
       bw:'Por cable en el gateway',bn:'Wi-Fi junto al gateway',br:'Wi-Fi en el cuarto',
       vW:'<b>Por cable sale lento, así que no es el Wi-Fi.</b> Revisa el PHT, la velocidad del plan, el gateway y tu laptop, el puerto y el cable de prueba. Si el PHT falla, es RF: prueba en el tap y trabaja hacia adentro (4.2).',
@@ -4652,7 +4653,7 @@ html[data-mode="light"] #m-uniform{--hue:#2563eb} html[data-mode="light"] #m-lad
       x1x1:'Un adaptador “nano” 1x1 tiene una antena en vez de dos, así que saca más o menos la mitad que uno normal.',
       ck:function(n,t){ return n===t?'<b>Listo.</b> El cliente ya sabe manejar su Wi-Fi.':n+' de '+t+' enseñados.'; }
     }:{
-      dt:{gw:'Gateway',port:'Test device',pxm:'XM2-M meter (orange port, 2.5G)',px1:'XM2 meter (yellow port, 1 Gbps)',pxt:'Which meter? Look at the Ethernet port: orange is the XM2-M (2.5G), yellow is the standard XM2 (1 Gbps). The label on the back says it too: CGN-DP3M or CGN-DP3.',p1:'Laptop, 1 Gbps port',pmg:'Laptop, multi-gig port (2.5G or more)',with:'Testing with',withPh:'Pick the phone or laptop…',lap:'Laptops and adapters',type:'Not sure: just the Wi-Fi type',same:'Use the same device for ③.',can:'This device tops out around ~',port1:'A 1 Gbps port tops out around 940.',noDev:'Pick the device you’re testing with for a fair target.'},
+      dt:{ho:'Check the device in 4.7 →',hoDev:'This device can’t reach the full plan: check how much it can get.',gw:'Gateway',port:'Test device',pxm:'XM2-M meter (orange port, 2.5G)',px1:'XM2 meter (yellow port, 1 Gbps)',pxt:'Which meter? Look at the Ethernet port: orange is the XM2-M (2.5G), yellow is the standard XM2 (1 Gbps). The label on the back says it too: CGN-DP3M or CGN-DP3.',p1:'Laptop, 1 Gbps port',pmg:'Laptop, multi-gig port (2.5G or more)',with:'Testing with',withPh:'Pick the phone or laptop…',lap:'Laptops and adapters',type:'Not sure: just the Wi-Fi type',same:'Use the same device for ③.',can:'This device tops out around ~',port1:'A 1 Gbps port tops out around 940.',noDev:'Pick the device you’re testing with for a fair target.'},
       lad:{good:'✓ Good',low:'⚠ Low',want:'want ≥ ',ph:'Mbps',r1:'↓ If it passes, the line and the plan are fine',r2:'↓ If it passes, the gateway’s Wi-Fi is fine',fill:'Type what each test got on Speedtest, in order.'},
       bw:'Wired at the gateway',bn:'Wi-Fi next to the gateway',br:'Wi-Fi in the room',
       vW:'<b>Wired is slow, so it isn’t the Wi-Fi.</b> Check the PHT, the plan speed, the gateway, and your test laptop, port and cable. If the PHT fails, it’s RF: test at the tap and work in (4.2).',
@@ -4706,14 +4707,18 @@ html[data-mode="light"] #m-uniform{--hue:#2563eb} html[data-mode="light"] #m-lad
         ['MacBook Air M4 (13" / 15", 2025)',6.5,1300],['MacBook Pro M4 / M4 Pro / M4 Max (2024)',6.5,1300],['MacBook Air M3 (13" / 15", 2024)',6.5,1300],['MacBook Pro M3 / M3 Pro / M3 Max (2023)',6.5,1300],
         ['MacBook Pro M2 Pro / M2 Max (2023)',6.5,1300],['MacBook Air M2 (13" 2022 / 15" 2023)',6,0],['MacBook Pro 13" M2 (2022)',6,0],['MacBook Pro 14" / 16" M1 Pro / M1 Max (2021)',6,0],
         ['MacBook Air M1 (2020)',6,0],['MacBook Pro 13" M1 (2020)',6,0]];
+    /* Dec 20 (Dillon): 4.6 and 4.7 share the plan, gateway and Wi-Fi test device, so a tech enters them once (kept on this device) */
+    var WFS=(function(){ try{ return JSON.parse(localStorage.getItem('rf-wfshare')||'null')||{}; }catch(e){ return {}; } })();
+    function wfShare(from,st){ Object.keys(st).forEach(function(k){ WFS[k]=st[k]; }); try{ localStorage.setItem('rf-wfshare',JSON.stringify(WFS)); }catch(e){}
+      if(from!=='46'&&window.__wf46set) window.__wf46set(WFS); if(from!=='47'&&window.__wf47set) window.__wf47set(WFS); }
     /* ---- 1. Three speed tests (Dec 20: plan dropdown, typed Speedtest results, tinted step ladder with pass chips) ---- */
     (function(){
       var bars=$('wf-bars'), ps=$('wf-plsel'); if(!bars||!ps) return;
       var plan=500, gw='XB7', port='xm', devc='', D=T.dt, v={w:null,n:null,r:null}, L=T.lad, NM={w:bars.getAttribute('data-w'),n:bars.getAttribute('data-n'),r:bars.getAttribute('data-r')}, el={};
       PLANS.forEach(function(p){ var o=document.createElement('option'); o.value=p; o.textContent=fmt(p); ps.appendChild(o); }); ps.value=plan;
-      ps.addEventListener('change',function(){ plan=+ps.value; paint(); });
+      ps.addEventListener('change',function(){ plan=+ps.value; paint(); wfShare('46',{plan:plan}); });
       var gs=$('wf-tgw'); Object.keys(GW).forEach(function(k){ var o=document.createElement('option'); o.value=k; o.textContent=k; gs.appendChild(o); }); gs.value=gw;
-      gs.addEventListener('change',function(){ gw=gs.value; paint(); });
+      gs.addEventListener('change',function(){ gw=gs.value; paint(); wfShare('46',{gw:gw}); });
       function wcap(code){ if(!code) return 0; var t=code.charAt(0), i=+code.slice(2), d;
         if(t==='p') d={g:PH[i][2],cap:0,note:''}; else if(t==='l') d={g:LP[i][2],cap:LP[i][3],note:LP[i][4]}; else if(t==='m') d={g:MAC[i][1],cap:MAC[i][2],note:''}; else d={g:+code.slice(2),cap:0,note:''};
         var eff=Math.min(d.g,GW[gw][1]), c=GEN[eff]; if(d.cap) c=eff===d.g?d.cap:eff>=6.5?1300:GEN[eff]; if(d.note==='x1') c=c*0.5; if(d.note==='usb2') c=Math.min(c,325); return c; }
@@ -4730,7 +4735,7 @@ html[data-mode="light"] #m-uniform{--hue:#2563eb} html[data-mode="light"] #m-lad
             LP.forEach(function(p,i){ add(D.lap,'l:'+i,ES?p[1]:p[0]); });
             MAC.forEach(function(p,i){ add('MacBook','m:'+i,p[0]+' · '+GN[p[1]]); });
             [[4,'Wi-Fi 4'],[5,'Wi-Fi 5'],[6,'Wi-Fi 6'],[6.5,'Wi-Fi 6E'],[7,'Wi-Fi 7']].forEach(function(q){ add(D.type,'g:'+q[0],q[1]); });
-            sl.addEventListener('change',function(){ devc=sl.value; paint(); }); }
+            sl.addEventListener('change',function(){ devc=sl.value; paint(); wfShare('46',{dev:devc}); }); }
           d.insertBefore(dv,d.querySelector('.r')); }
         var nt=document.createElement('div'); nt.className='nt'; d.appendChild(nt);
         d.querySelector('label').textContent=NM[x]; d.querySelector('input').placeholder=L.ph; bars.appendChild(d);
@@ -4750,8 +4755,11 @@ html[data-mode="light"] #m-uniform{--hue:#2563eb} html[data-mode="light"] #m-lad
         else if(v.r!==null&&v.n!==null&&v.r<okR){ t=T.vR; c='warn'; }
         else if(v.w===null||v.n===null||v.r===null){ t=L.fill; c=''; }
         else { t=T.vOK; c='ok'; }
-        vd.innerHTML=t; vd.className='verdict wf-vd '+c; }
-      paint();
+        var ho=c==='ok'||(dc&&v.n!==null&&dc<plan*0.95);
+        vd.innerHTML=t+(ho?'<div style="margin-top:10px">'+(c!=='ok'?'<div style="margin-bottom:6px">'+D.hoDev+'</div>':'')+'<a class="wf-go" href="#wifical">'+D.ho+'</a></div>':''); vd.className='verdict wf-vd '+c; }
+      window.__wf46set=function(st){ if(st.plan&&PLANS.indexOf(+st.plan)>=0) plan=+st.plan; if(st.gw&&GW[st.gw]) gw=st.gw; if(st.dev!==undefined&&st.dev!==null) devc=st.dev;
+        ps.value=plan; gs.value=gw; var dn=$('wf-dn'); if(dn){ dn.value=devc; if(dn.value!==devc){ devc=''; dn.value=''; } } paint(); };
+      window.__wf46set(WFS);
     })();
 
     /* ---- 2. Floor plan: placement and band ---- */
@@ -4829,7 +4837,16 @@ html[data-mode="light"] #m-uniform{--hue:#2563eb} html[data-mode="light"] #m-lad
       var meas=null, mIn=$('wf-min'), spr=$('wf-spr');
       if(mIn) mIn.addEventListener('input',function(){ var v=mIn.value.trim().replace(',','.'), n=parseFloat(v); meas=(v&&isFinite(n)&&n>0)?{d:n}:null; paint(); if(v&&!meas) spr.innerHTML='<div class="wf-err">'+T.spBad+'</div>'; });
       function esc(s){ return String(s).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
-      function paint(){ mP(plan); mG(gw); mC(con); sP(); sG(); sC(); mK(kind); DK.forEach(function(d){ d.hidden=d.getAttribute('data-k')!==kind; });
+      var quiet=false;
+      function sync47(){ var st={plan:plan,gw:gw}, c=CON.filter(function(q){ return q[0]===con; })[0];
+        if(kind==='phone') st.dev=(ph&&ph.value!=='')?'p:'+ph.value:''; else if(kind==='lap') st.dev=(lp&&lp.value!=='')?'l:'+lp.value:''; else if(kind==='mac') st.dev=(mc&&mc.value!=='')?'m:'+mc.value:''; else if(c&&c[1]) st.dev='g:'+c[1];
+        wfShare('47',st); }
+      window.__wf47set=function(st){ quiet=true; if(st.plan&&PLANS.indexOf(+st.plan)>=0) plan=+st.plan; if(st.gw&&GW[st.gw]) gw=st.gw;
+        if(st.dev){ var t=st.dev.charAt(0), i=st.dev.slice(2); if(ph) ph.value=''; if(lp) lp.value=''; if(mc) mc.value='';
+          if(t==='p'&&ph&&PH[+i]){ kind='phone'; ph.value=i; con=GK[PH[+i][2]]; } else if(t==='l'&&lp&&LP[+i]){ kind='lap'; lp.value=i; con=GK[LP[+i][2]]; }
+          else if(t==='m'&&mc&&MAC[+i]){ kind='mac'; mc.value=i; con=GK[MAC[+i][1]]; } else if(t==='g'){ kind='other'; con=(+i===4)?'w4':GK[+i]; } }
+        paint(); quiet=false; };
+      function paint(){ mP(plan); mG(gw); mC(con); sP(); sG(); sC(); mK(kind); if(!quiet) sync47(); DK.forEach(function(d){ d.hidden=d.getAttribute('data-k')!==kind; });
         while(svg.firstChild) svg.removeChild(svg.firstChild);
         var need=kind!=='other'&&!dev(), L=link(), st=[[T.plan,fmt(plan),plan],[T.gwy,gw+' · '+fmt(GW[gw][0]),GW[gw][0]],[T.con,(dev()?dev().n:T.c[con])+' · ~'+fmt(L.v),L.v]];
         if(need){ st[2]=[T.con,T.kinds[kind]+' · '+T.pick,Infinity]; L={v:Infinity,wifi:false}; }
@@ -4859,7 +4876,7 @@ html[data-mode="light"] #m-uniform{--hue:#2563eb} html[data-mode="light"] #m-lad
         spr.innerHTML=''; if(meas&&meas.d){ var E=res, M=meas.d, q=M/E, cls=q>=0.8?'ok':q>=0.5?'warn':'bad';
           spr.innerHTML='<div class="wf-vd '+(need?'':cls)+'">'+esc(need?T.spNeed:(q>=0.8?T.spGood:q>=0.5?T.spFair:T.spLow).replace('{M}',fmt(M)).replace('{E}',fmt(E)))+'</div>'; }
         $('wf-bx').textContent=x; }
-      paint();
+      window.__wf47set(WFS);
     })();
 
     /* ---- 4. App checklist ---- */
@@ -7273,7 +7290,7 @@ function grpLabel(g){ return (g.n>=1&&g.n<=5?g.n+' · ':'')+g.name; }
         ['Wired speed test at the gateway with a known-good laptop (10 Gbps port on plans over 1 Gbps)','PHT'],
         ['Wi-Fi: gateway in a cabinet or on the floor, too far away, an old device','Customer’s plan or the test device, not the line','Less often: RF problems that also fail the PHT'],
         ['Wired fast, Wi-Fi slow → move the gateway, add an extender or pods, check the device','Wired slow and PHT fails → it’s RF, work it like any other RF problem'],
-        'PHT fails at the tap, or WAN Score keeps showing trouble with a clean drop.',[['wifi','Wi-Fi & slow internet'],['localize','Is it even RF?'],['pht','Reading a PHT']]],
+        'PHT fails at the tap, or WAN Score keeps showing trouble with a clean drop.',[['wifi','Slow Wi-Fi: is it the network?'],['localize','Is it even RF?'],['pht','Reading a PHT']]],
       ['net','🔌','Internet drops / modem keeps rebooting','“It cuts out for a minute and comes back.”',
         ['PHT: T3/T4 timeouts, TX, resets, partial upstream (USREG)','WAN Score for the last week'],
         ['TX too high (over 54) from too much loss in the house','Noise getting into the upstream through a bad fitting or open port','A failing modem or power supply'],
