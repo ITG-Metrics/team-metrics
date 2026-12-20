@@ -4371,6 +4371,19 @@ html[data-mode="light"] #m-uniform{--hue:#2563eb} html[data-mode="light"] #m-lad
     .wf-tb dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0;padding:0 14px 12px 104px;font-size:13.5px} .wf-tb dt{color:var(--mut)} .wf-tb dd{margin:0;font-weight:600}
     .wf-tb .ft{font-size:13.5px;line-height:1.5;margin:10px 0 0;padding:10px 12px;border-left:4px solid var(--acc);background:color-mix(in srgb,var(--acc) 8%,var(--panel2));border-radius:0 10px 10px 0}
     @media (max-width:520px){.wf-tb summary{grid-template-columns:66px minmax(0,1fr) 14px;gap:10px} .wf-tb .ax{grid-template-columns:66px minmax(0,1fr) 14px;gap:10px} .wf-tb dl{padding-left:14px}}
+    /* Dec 20 (Dillon): three tests as a tinted step ladder with typed results (like the adapter tier cards) */
+    #m-wifi .wf-lad{margin-top:10px} #m-wifi .wf-ls{--c:#378ADD;border-radius:12px;padding:10px 12px;background:color-mix(in srgb,var(--c) 9%,var(--panel2));border:1px solid color-mix(in srgb,var(--c) 30%,var(--line))}
+    #m-wifi .wf-ls .h{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px} #m-wifi .wf-ls .h label{font-weight:700;font-size:15px}
+    #m-wifi .wf-ls .chip{font-size:12.5px;font-weight:700;padding:3px 10px;border-radius:999px;white-space:nowrap} #m-wifi .wf-ls .chip:empty{display:none}
+    #m-wifi .wf-ls .chip.ok{background:color-mix(in srgb,#2fbf71 20%,var(--panel));color:#2fbf71} #m-wifi .wf-ls .chip.bad{background:color-mix(in srgb,#f0b000 22%,var(--panel));color:#d99a00}
+    #m-wifi .wf-ls .r{display:grid;grid-template-columns:112px minmax(0,1fr);gap:12px;align-items:center}
+    #m-wifi .wf-ls input{width:100%;box-sizing:border-box;padding:9px 10px;font-size:18px;font-weight:700;border-radius:10px;border:2px solid color-mix(in srgb,var(--c) 55%,var(--line));background:var(--panel);color:var(--ink)}
+    #m-wifi .wf-ls input:focus{outline:2px solid color-mix(in srgb,var(--c) 45%,transparent);border-color:var(--c)}
+    #m-wifi .wf-ls .tk{position:relative;height:12px;border-radius:6px;background:color-mix(in srgb,var(--ink) 9%,transparent)}
+    #m-wifi .wf-ls .tk i{position:absolute;left:0;top:0;bottom:0;border-radius:6px;background:var(--c);transition:width .25s} #m-wifi .wf-ls .tk i.ok{background:#2fbf71} #m-wifi .wf-ls .tk i.bad{background:#f0b000}
+    #m-wifi .wf-ls .tk em{position:absolute;top:-5px;bottom:-5px;width:3px;margin-left:-1px;border-radius:2px;background:var(--ink)}
+    #m-wifi .wf-ls small{display:block;margin-top:5px;font-size:12.5px;color:var(--mut)}
+    #m-wifi .wf-lr{font-size:13px;color:var(--mut);text-align:center;margin:5px 0}
     #m-wifical .wf-dv>div.need{border-style:dashed} #m-wifical .wf-dv>div.need b{color:var(--mut)}
     @media (max-width:640px){#m-wifical .wf-kind{grid-template-columns:repeat(2,minmax(0,1fr))} #m-wifical .wf-cmp.two{grid-template-columns:1fr}}
     :is(#m-wifi,#m-wifical) .wf-svg{display:block;width:100%;height:auto;border-radius:10px;background:var(--panel2);border:1px solid var(--line)}
@@ -4411,13 +4424,10 @@ html[data-mode="light"] #m-uniform{--hue:#2563eb} html[data-mode="light"] #m-lad
 
   <div class="card">
     <h3>Tres pruebas de velocidad, en este orden</h3>
-    <p>Cada prueba descarta una pieza. Hazlas con el <b>mismo equipo</b> cuando puedas, y pausa primero las descargas grandes en la casa. Mueve los controles a lo que te salió:</p>
+    <p>Cada prueba descarta una pieza. Hazlas con el <b>mismo equipo</b> cuando puedas, y pausa primero las descargas grandes en la casa. Escribe lo que te salió en Speedtest:</p>
         <svg class="wf-steps" viewBox="0 0 760 104" role="img" aria-label="Prueba 1 por cable en el gateway, prueba 2 Wi-Fi junto al gateway, prueba 3 Wi-Fi en el cuarto detrás de paredes"><g transform="translate(10,0)"><rect x="0" y="6" width="220" height="92" rx="14" fill="color-mix(in srgb,var(--hue,var(--acc)) 10%,var(--panel))" stroke="color-mix(in srgb,var(--hue,var(--acc)) 40%,var(--line))" stroke-width="2"/><circle cx="26" cy="30" r="14" fill="var(--hue,var(--acc))"/><text x="26" y="35" text-anchor="middle" class="sn">1</text><rect x="70" y="24" width="18" height="36" rx="5" fill="var(--panel)" stroke="var(--hue,var(--acc))" stroke-width="2.5"/><path d="M88 50 q22 0 30 6" fill="none" stroke="var(--ink)" stroke-width="3"/><path d="M118 40 h44 l8 22 h-60 z" fill="var(--panel)" stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round"/><text x="110" y="88" text-anchor="middle" class="rs">Por cable en el gateway</text></g><g transform="translate(270,0)"><rect x="0" y="6" width="220" height="92" rx="14" fill="color-mix(in srgb,var(--hue,var(--acc)) 10%,var(--panel))" stroke="color-mix(in srgb,var(--hue,var(--acc)) 40%,var(--line))" stroke-width="2"/><circle cx="26" cy="30" r="14" fill="var(--hue,var(--acc))"/><text x="26" y="35" text-anchor="middle" class="sn">2</text><rect x="70" y="24" width="18" height="36" rx="5" fill="var(--panel)" stroke="var(--hue,var(--acc))" stroke-width="2.5"/><g fill="none" stroke="var(--hue,var(--acc))" stroke-width="3" stroke-linecap="round"><path d="M96 34 a16 16 0 0 1 0 22"/><path d="M104 28 a26 26 0 0 1 0 34"/></g><rect x="128" y="26" width="18" height="32" rx="4" fill="var(--panel)" stroke="var(--ink)" stroke-width="2.5"/><text x="110" y="88" text-anchor="middle" class="rs">Wi-Fi junto al gateway</text></g><g transform="translate(530,0)"><rect x="0" y="6" width="220" height="92" rx="14" fill="color-mix(in srgb,var(--hue,var(--acc)) 10%,var(--panel))" stroke="color-mix(in srgb,var(--hue,var(--acc)) 40%,var(--line))" stroke-width="2"/><circle cx="26" cy="30" r="14" fill="var(--hue,var(--acc))"/><text x="26" y="35" text-anchor="middle" class="sn">3</text><rect x="70" y="24" width="18" height="36" rx="5" fill="var(--panel)" stroke="var(--hue,var(--acc))" stroke-width="2.5"/><line x1="112" y1="18" x2="112" y2="70" stroke="var(--ink)" stroke-width="4"/><line x1="140" y1="18" x2="140" y2="70" stroke="var(--ink)" stroke-width="4"/><g fill="none" stroke="var(--hue,var(--acc))" stroke-width="3" stroke-linecap="round" opacity=".5"><path d="M96 34 a16 16 0 0 1 0 22"/></g><rect x="160" y="26" width="18" height="32" rx="4" fill="var(--panel)" stroke="var(--ink)" stroke-width="2.5"/><text x="110" y="88" text-anchor="middle" class="rs">Wi-Fi en el cuarto</text></g><path d="M237 52 l14 0 m-6 -6 l6 6 l-6 6" fill="none" stroke="var(--mut)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M497 52 l14 0 m-6 -6 l6 6 l-6 6" fill="none" stroke="var(--mut)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    <span class="wf-lbl">Plan del cliente</span><div class="seg" id="wf-plan"></div>
-    <div class="ctl"><label for="wf-w">① Por cable en el gateway</label><input type="range" id="wf-w" min="0" max="550" value="520"><output id="wf-wv"></output></div>
-    <div class="ctl"><label for="wf-n">② Wi-Fi junto al gateway</label><input type="range" id="wf-n" min="0" max="550" value="380"><output id="wf-nv"></output></div>
-    <div class="ctl"><label for="wf-r">③ Wi-Fi en el cuarto que usan</label><input type="range" id="wf-r" min="0" max="550" value="45"><output id="wf-rv"></output></div>
-    <div id="wf-bars"></div>
+    <label class="wf-lbl" for="wf-plsel">Plan del cliente</label><select id="wf-plsel" class="wf-sel" style="max-width:320px"></select>
+    <div class="wf-lad" id="wf-bars" data-w="① Por cable en el gateway" data-n="② Wi-Fi junto al gateway" data-r="③ Wi-Fi en el cuarto que usan"></div>
     <div class="verdict wf-vd" id="wf-v" aria-live="polite"></div>
     <p style="font-size:12.5px;margin:8px 0 0">La marca negra es lo mínimo que quieres ver: por cable cerca del plan, Wi-Fi junto al gateway por lo menos un 60% del plan (el Wi-Fi casi nunca llega al plan completo), y en el cuarto por lo menos la mitad de lo que sacaste junto al gateway. Es una guía, no un límite del PHT.</p>
   </div>
@@ -4611,6 +4621,7 @@ html[data-mode="light"] #m-uniform{--hue:#2563eb} html[data-mode="light"] #m-lad
     var S=document; if(!document.getElementById('m-wifi')) return;
     var ES=document.documentElement.lang==='es', NS='http://www.w3.org/2000/svg';
     var T=ES?{
+      lad:{good:'✓ Bien',low:'⚠ Bajo',want:'quieres ≥ ',ph:'Mbps',r1:'↓ Si sale bien, descarta la línea y el plan',r2:'↓ Si sale bien, descarta el Wi-Fi del gateway',fill:'Escribe lo que sacó cada prueba en Speedtest, en orden.'},
       bw:'Por cable en el gateway',bn:'Wi-Fi junto al gateway',br:'Wi-Fi en el cuarto',
       vW:'<b>Por cable sale lento, así que no es el Wi-Fi.</b> Revisa el PHT, la velocidad del plan, el gateway y tu laptop, el puerto y el cable de prueba. Si el PHT falla, es RF: prueba en el tap y trabaja hacia adentro (4.2).',
       vW2:' En planes de más de 1 Gig, conecta al puerto multi-gig con una laptop o adaptador que lo soporte. Un puerto de 1 Gbps llega a unos 940.',
@@ -4637,6 +4648,7 @@ html[data-mode="light"] #m-uniform{--hue:#2563eb} html[data-mode="light"] #m-lad
       kinds:{phone:'Teléfono',lap:'Laptop / PC',mac:'MacBook',other:'Otro / por cable'},need:{phone:'Escoge el teléfono para ver lo que puede sacar.',lap:'Escoge el adaptador Wi-Fi de la laptop para ver lo que puede sacar.',mac:'Escoge la MacBook para ver lo que puede sacar.'},pick:'escógelo arriba',
       ck:function(n,t){ return n===t?'<b>Listo.</b> El cliente ya sabe manejar su Wi-Fi.':n+' de '+t+' enseñados.'; }
     }:{
+      lad:{good:'✓ Good',low:'⚠ Low',want:'want ≥ ',ph:'Mbps',r1:'↓ If it passes, the line and the plan are fine',r2:'↓ If it passes, the gateway’s Wi-Fi is fine',fill:'Type what each test got on Speedtest, in order.'},
       bw:'Wired at the gateway',bn:'Wi-Fi next to the gateway',br:'Wi-Fi in the room',
       vW:'<b>Wired is slow, so it isn’t the Wi-Fi.</b> Check the PHT, the plan speed, the gateway, and your test laptop, port and cable. If the PHT fails, it’s RF: test at the tap and work in (4.2).',
       vW2:' On plans over 1 Gig, plug into the multi-gig port with a laptop or adapter that supports it. A 1 Gbps port tops out around 940.',
@@ -4669,19 +4681,31 @@ html[data-mode="light"] #m-uniform{--hue:#2563eb} html[data-mode="light"] #m-lad
       return function(k){ [].forEach.call(box.children,function(b){ b.classList.toggle('on',b._k===k); b.setAttribute('aria-pressed',b._k===k?'true':'false'); }); }; }
     var PLANS=[300,500,1000,1200,2000];
 
-    /* ---- 1. Three speed tests ---- */
+    /* ---- 1. Three speed tests (Dec 20: plan dropdown, typed Speedtest results, tinted step ladder with pass chips) ---- */
     (function(){
-      var bars=$('wf-bars'); if(!bars) return;
-      var plan=500, v={w:520,n:380,r:45}, sl={w:$('wf-w'),n:$('wf-n'),r:$('wf-r')}, out={w:$('wf-wv'),n:$('wf-nv'),r:$('wf-rv')};
-      var mark=seg($('wf-plan'),PLANS.map(function(p){ return [p,fmt(p)]; }),plan,function(p){ var k=p/plan; plan=p; ['w','n','r'].forEach(function(x){ v[x]=Math.round(v[x]*k); }); paint(); });
-      ['w','n','r'].forEach(function(x){ sl[x].addEventListener('input',function(){ v[x]=+this.value; paint(); }); });
-      function paint(){ mark(plan);
-        var mx=Math.round(plan*1.1), expW=plan>1000?plan:Math.min(plan,940), okW=expW*0.8, okN=Math.min(plan*0.6,600), okR=Math.max(v.n*0.5,1);
-        ['w','n','r'].forEach(function(x){ sl[x].max=mx; sl[x].step=plan>=1000?10:5; if(v[x]>mx) v[x]=mx; sl[x].value=v[x]; out[x].textContent=fmt(v[x]); });
-        bars.innerHTML=[['w',T.bw,okW],['n',T.bn,okN],['r',T.br,okR]].map(function(r){ var val=v[r[0]], ok=val>=r[2];
-          return '<div class="wf-bar"><span>'+r[1]+'</span><div class="wf-trk"><i class="'+(ok?'ok':'bad')+'" style="width:'+Math.min(100,val/mx*100).toFixed(1)+'%"></i><em style="left:'+Math.min(100,r[2]/mx*100).toFixed(1)+'%"></em></div><b>'+fmt(val)+'</b></div>'; }).join('');
+      var bars=$('wf-bars'), ps=$('wf-plsel'); if(!bars||!ps) return;
+      var plan=500, v={w:null,n:null,r:null}, L=T.lad, NM={w:bars.getAttribute('data-w'),n:bars.getAttribute('data-n'),r:bars.getAttribute('data-r')}, el={};
+      PLANS.forEach(function(p){ var o=document.createElement('option'); o.value=p; o.textContent=fmt(p); ps.appendChild(o); }); ps.value=plan;
+      ps.addEventListener('change',function(){ plan=+ps.value; paint(); });
+      ['w','n','r'].forEach(function(x,i){
+        if(i){ var a=document.createElement('div'); a.className='wf-lr'; a.textContent=i===1?L.r1:L.r2; bars.appendChild(a); }
+        var d=document.createElement('div'); d.className='wf-ls'; d.style.setProperty('--c',['#378ADD','#1D9E75','#7F77DD'][i]);
+        d.innerHTML='<div class="h"><label for="wf-t'+x+'"></label><span class="chip"></span></div><div class="r"><input id="wf-t'+x+'" type="text" inputmode="decimal" autocomplete="off"><div><div class="tk"><i></i><em></em></div><small></small></div></div>';
+        d.querySelector('label').textContent=NM[x]; d.querySelector('input').placeholder=L.ph; bars.appendChild(d);
+        el[x]={chip:d.querySelector('.chip'),inp:d.querySelector('input'),fill:d.querySelector('i'),tick:d.querySelector('em'),want:d.querySelector('small')};
+        el[x].inp.addEventListener('input',function(){ var t=this.value.trim().replace(',','.'), n=parseFloat(t); v[x]=(t&&isFinite(n)&&n>=0)?n:null; paint(); }); });
+      function paint(){
+        var mx=Math.round(plan*1.1), expW=plan>1000?plan:Math.min(plan,940), okW=expW*0.8, okN=Math.min(plan*0.6,600), okR=Math.max((v.n||0)*0.5,1), ok={w:okW,n:okN,r:okR};
+        ['w','n','r'].forEach(function(x){ var e=el[x], val=v[x], has=val!==null, pass=has&&val>=ok[x];
+          e.fill.style.width=has?Math.min(100,val/mx*100).toFixed(1)+'%':'0'; e.fill.className=has?(pass?'ok':'bad'):'';
+          var showT=!(x==='r'&&v.n===null); e.tick.style.display=showT?'':'none'; e.tick.style.left=Math.min(100,ok[x]/mx*100).toFixed(1)+'%';
+          e.want.textContent=showT?L.want+fmt(Math.round(ok[x])):''; e.chip.textContent=has?(pass?L.good:L.low):''; e.chip.className='chip'+(has?(pass?' ok':' bad'):''); });
         var vd=$('wf-v'), t, c;
-        if(v.w<okW){ t=T.vW+(plan>1000?T.vW2:''); c='bad'; } else if(v.n<okN){ t=T.vN; c='warn'; } else if(v.r<okR){ t=T.vR; c='warn'; } else { t=T.vOK; c='ok'; }
+        if(v.w!==null&&v.w<okW){ t=T.vW+(plan>1000?T.vW2:''); c='bad'; }
+        else if(v.n!==null&&v.n<okN){ t=T.vN; c='warn'; }
+        else if(v.r!==null&&v.n!==null&&v.r<okR){ t=T.vR; c='warn'; }
+        else if(v.w===null||v.n===null||v.r===null){ t=L.fill; c=''; }
+        else { t=T.vOK; c='ok'; }
         vd.innerHTML=t; vd.className='verdict wf-vd '+c; }
       paint();
     })();
