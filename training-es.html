@@ -472,6 +472,12 @@ html.nl .dk-n{font-size:11px;font-weight:600;letter-spacing:.06em}
 html.nl .dk-t{font-size:15.5px;font-weight:600;letter-spacing:-.012em}
 html.nl .dk-tile.next{box-shadow:none;border:0;background:color-mix(in srgb,var(--acc) 9%,transparent)}
 html.nl .dk-st{border-radius:999px!important;font-weight:700}
+html.nl .dk-board{align-items:stretch}
+html.nl .dk-grp.wide{grid-column:span 2}
+html.nl .dk-cols{columns:2;column-gap:16px} html.nl .dk-cols .dk-tile{break-inside:avoid;display:flex}
+html.nl .dk-cols .dk-tile.c2top::before{opacity:0}
+html.nl .dk-gh .dk-e{width:44px;height:44px}
+html.nl .dk-more{display:inline-flex;margin:8px 12px 4px;align-self:flex-start;text-decoration:none;font-size:13.5px;font-weight:650;color:var(--acc)!important;background:color-mix(in srgb,var(--acc) 10%,transparent);border-radius:999px;padding:7px 14px}
 /* landing: module cards (phones) */
 html.nl #mgrid .mcard{background:var(--panel);color:var(--ink);box-shadow:var(--nl-sh);border-radius:22px;min-height:200px}
 html.nl #mgrid .mcard::after{display:none}
@@ -574,7 +580,7 @@ html.nl :is(#m-split,#m-start) .scriptbtn{border:0;background:var(--nl-fill);bor
   .co{display:none;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:10px;background:var(--panel2);border:1px solid var(--line);margin-top:8px}
   .co.show{display:flex;animation:coIn .4s ease both} @keyframes coIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
   .co i{font-style:normal;color:var(--bad);font-weight:700}
-  .two{display:grid;grid-template-columns:1fr 1fr;gap:12px} @media (max-width:600px){.two{grid-template-columns:1fr}}
+  .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px} @media (max-width:600px){.two{grid-template-columns:1fr}} .card.half .two{grid-template-columns:minmax(0,1fr)}
   .box{padding:14px;border-radius:10px;border:1px solid var(--line);background:var(--panel2)} .box p{margin:0;font-size:14px}
 </style>
 
@@ -8097,6 +8103,22 @@ body.toolmode.tm-in #tm-hub{display:none}
     [].forEach.call(document.querySelectorAll('#mgrid .mcard'),function(c){ var p=I[c.getAttribute('data-id')]; var e=c.querySelector('.e'); if(p&&e&&!e.firstElementChild) e.innerHTML=svg(p); });
     [].forEach.call(document.querySelectorAll('.nav a'),strip);
     var h=document.querySelector('#m-split .mhead h2'); if(h) strip(h);
+    var bd=document.getElementById('dk-board');
+    if(bd&&!bd.dataset.nl){ var gs=[].slice.call(bd.querySelectorAll('.dk-grp'));
+      if(gs.length===7){ bd.dataset.nl=1; var big=gs[4], ts=[].slice.call(big.querySelectorAll('.dk-tile')), cw=document.createElement('div'); cw.className='dk-cols';
+        ts.forEach(function(t){ cw.appendChild(t); }); big.appendChild(cw); big.classList.add('wide');
+        var half=Math.ceil(ts.length/2); if(ts[half]) ts[half].classList.add('c2top');
+        var es=document.documentElement.lang==='es', base=es?'training-es.html':'training.html';
+        var L=es?{t:'Herramientas de campo',s:'Las calculadoras y listas del curso, listas para el trabajo',k:'HERRAMIENTA',a:['Calculadora de la señal','Calculadora de velocidad Wi-Fi'],m:'Ver todas las herramientas →'}
+                :{t:'Field tools',s:'The course calculators and checklists, ready on the job',k:'TOOL',a:['Signal path calculator','Wi-Fi speed calculator'],m:'See all the tools →'};
+        var tc=document.createElement('div'); tc.className='dk-grp dk-tools';
+        tc.innerHTML='<div class="dk-gh"><span class="dk-e" style="--h:#c2410c">'+svg(I.tools)+'</span><div><h3></h3><small></small></div></div>';
+        tc.querySelector('h3').textContent=L.t; tc.querySelector('small').textContent=L.s;
+        [['path',I.decibel,'#d49400'],['calc',I.wifical,'#3f6be0']].forEach(function(x,i){ var a=document.createElement('a'); a.className='dk-tile'; a.href=base+'?tools#t-'+x[0]; a.style.setProperty('--h',x[2]);
+          a.innerHTML='<span class="dk-e">'+svg(x[1])+'</span><span class="dk-tx"><span class="dk-n"></span><span class="dk-t"></span></span><span class="dk-st"></span>';
+          a.querySelector('.dk-n').textContent=L.k; a.querySelector('.dk-t').textContent=L.a[i]; tc.appendChild(a); });
+        var mo=document.createElement('a'); mo.className='dk-more'; mo.href=base+'?tools#t'; mo.textContent=L.m; tc.appendChild(mo);
+        bd.appendChild(tc); } }
     if(!document.querySelector('.nl-pill')){ var es=document.documentElement.lang==='es', d=document.createElement('div'); d.className='nl-pill';
       d.innerHTML=(es?'Vista previa: diseño nuevo':'Preview: new look')+' <a href="?look=old'+location.hash+'">'+(es?'Volver al actual':'Back to current')+'</a>'; document.body.appendChild(d); }
   }
