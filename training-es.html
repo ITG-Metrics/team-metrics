@@ -4351,6 +4351,13 @@ html[data-mode="light"] #m-uniform{--hue:#2563eb} html[data-mode="light"] #m-lad
     #wf-os.seg button+button{border-left:1px solid var(--line)!important}
     #wf-os.seg button.on{border-color:var(--acc)!important;background:color-mix(in srgb,var(--acc) 18%,var(--panel2));box-shadow:inset 0 0 0 1px var(--acc)}
     @media (max-width:420px){#wf-os.seg button{font-size:13.5px;min-height:66px}}
+    #m-wifical .wf-spd .wf-hint{font-size:12.5px;color:var(--mut);margin:8px 0 0} #m-wifical .wf-mi input:focus{border-color:#f0b000;outline:2px solid color-mix(in srgb,#f0b000 40%,transparent)}
+    #m-wifical .wf-mi{display:flex;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap} #m-wifical .wf-mi label{font-weight:700;font-size:14.5px;flex:1 1 180px}
+    #m-wifical .wf-mi span.u{display:flex;align-items:center;gap:6px} #m-wifical .wf-mi input{width:120px;padding:10px 12px;font-size:18px;font-weight:700;border-radius:10px;border:2px solid #f0b000;background:var(--panel);color:var(--ink)}
+    #m-wifical #wf-spr:empty{display:none} #m-wifical #wf-spr{margin-top:10px;font-size:15px;line-height:1.5}
+    #m-wifical .wf-vd{padding:10px 12px;border-radius:10px;border-left:4px solid var(--acc)} #m-wifical .wf-vd.ok{border-color:#2fbf71;background:color-mix(in srgb,#2fbf71 12%,var(--panel))}
+    #m-wifical .wf-vd.warn{border-color:#f0b000;background:color-mix(in srgb,#f0b000 14%,var(--panel))} #m-wifical .wf-vd.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--panel))}
+    #m-wifical .wf-err{color:var(--bad);font-size:13px;margin-top:6px}
     #m-wifical .wf-dv>div.need{border-style:dashed} #m-wifical .wf-dv>div.need b{color:var(--mut)}
     @media (max-width:640px){#m-wifical .wf-kind{grid-template-columns:repeat(2,minmax(0,1fr))} #m-wifical .wf-cmp.two{grid-template-columns:1fr}}
     :is(#m-wifi,#m-wifical) .wf-svg{display:block;width:100%;height:auto;border-radius:10px;background:var(--panel2);border:1px solid var(--line)}
@@ -4517,7 +4524,7 @@ html[data-mode="light"] #m-uniform{--hue:#2563eb} html[data-mode="light"] #m-lad
     </div>
     <svg class="wf-svg" id="wf-pipe" viewBox="0 0 780 140" role="img" aria-label="Velocidades del plan, del gateway y de la conexión: la más chica es el límite"></svg>
     <div id="wf-alt" style="margin-top:12px"></div>
-    <div class="wf-spd"><a class="wf-run" href="https://www.speedtest.net/" target="_blank" rel="noopener">▶ Corre una prueba de velocidad (Speedtest.net) ↗</a><p class="wf-hint">Abre Speedtest.net en otra pestaña. Córrela en el equipo que estás revisando, luego vuelve aquí y compara la bajada con el velocímetro. En una línea rápida usa unos cientos de MB: usa el Wi-Fi del cliente, no tus datos del celular.</p></div>
+    <div class="wf-spd"><a class="wf-run" href="https://www.speedtest.net/" target="_blank" rel="noopener">▶ Corre una prueba de velocidad (Speedtest.net) ↗</a><p class="wf-hint">Abre Speedtest.net en otra pestaña. Córrela en el equipo que estás revisando, luego vuelve aquí y compara la bajada con el velocímetro. En una línea rápida usa unos cientos de MB: usa el Wi-Fi del cliente, no tus datos del celular.</p><div class="wf-mi"><label for="wf-min">Resultado de bajada en Speedtest</label><span class="u"><input id="wf-min" type="text" inputmode="decimal" autocomplete="off" placeholder="ej. 640"> Mbps</span></div><div id="wf-spr" aria-live="polite"></div></div>
     <p id="wf-bx" style="margin-top:10px" aria-live="polite"></p>
     <p style="font-size:12.5px;margin:6px 0 0">Los números de Wi-Fi son velocidades reales aproximadas parado cerca del gateway, no el número de la caja. Muchas veces el límite es el teléfono o la TV: una TV que da 90 Mbps igual ve 4K sin problema. Wi-Fi de cada teléfono según las fichas de los fabricantes (dic. 2026). Las velocidades de laptop son números reales típicos de cada nivel de adaptador. El Wi-Fi de las MacBook viene de las fichas de Apple. El Wi-Fi 7 de Apple llega hasta canales de 160 MHz, así que una MacBook Wi-Fi 7 saca más o menos lo mismo que una 6E. Un teléfono Wi-Fi 6E o 7 solo usa 6 GHz con un XB8 o XB10.</p>
   </div>
@@ -4613,6 +4620,7 @@ html[data-mode="light"] #m-uniform{--hue:#2563eb} html[data-mode="light"] #m-lad
       xEmg:'El cable multi-gig da para más que el gateway y el plan.',
       xUsb2:'Un puerto USB 2.0 limita el adaptador a unos 300–350 Mbps, no importa su Wi-Fi. Pásalo a un puerto USB 3.0 (azul).',
       x1x1:'Un adaptador “nano” 1x1 tiene una antena en vez de dos, así que saca más o menos la mitad que uno normal.',
+      spGood:'Sacó {M} de unos ~{E} esperados: este equipo está sacando lo que puede.',spFair:'Sacó {M} de unos ~{E} esperados: un poco bajo. Acércate al gateway o córrela otra vez.',spLow:'Sacó {M} de unos ~{E} esperados: muy por debajo. Revisa la banda (5 o 6 GHz), la distancia y las paredes, y haz las tres pruebas de 4.6.',spNeed:'Escoge el equipo arriba para compararlo con lo que puede sacar.',spBad:'Escribe el número de bajada de Speedtest, como 640.',
       kinds:{phone:'Teléfono',lap:'Laptop / PC',mac:'MacBook',other:'Otro / por cable'},need:{phone:'Escoge el teléfono para ver lo que puede sacar.',lap:'Escoge el adaptador Wi-Fi de la laptop para ver lo que puede sacar.',mac:'Escoge la MacBook para ver lo que puede sacar.'},pick:'escógelo arriba',
       ck:function(n,t){ return n===t?'<b>Listo.</b> El cliente ya sabe manejar su Wi-Fi.':n+' de '+t+' enseñados.'; }
     }:{
@@ -4753,6 +4761,9 @@ html[data-mode="light"] #m-uniform{--hue:#2563eb} html[data-mode="light"] #m-lad
       var sG=sel('wf-cg',Object.keys(GW).map(function(k){ return [k,k]; }),function(){ return gw; },function(v){ gw=v; });
       var sC=sel('wf-cc',CON.map(function(c){ return [c[0],T.c[c[0]]]; }),function(){ return con; },function(v){ con=v; if(ph) ph.value=''; if(lp) lp.value=''; if(mc) mc.value=''; });
       function lf(v){ return Math.max(0,Math.min(1,Math.log10(v/50)/Math.log10(10000/50))); }
+      /* Dec 19 (Dillon): the tech types the Speedtest.net download result; it shows as a dashed yellow needle and a verdict against the expected speed */
+      var meas=null, mIn=$('wf-min'), spr=$('wf-spr');
+      if(mIn) mIn.addEventListener('input',function(){ var v=mIn.value.trim().replace(',','.'), n=parseFloat(v); meas=(v&&isFinite(n)&&n>0)?{d:n}:null; paint(); if(v&&!meas) spr.innerHTML='<div class="wf-err">'+T.spBad+'</div>'; });
       function esc(s){ return String(s).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
       function paint(){ mP(plan); mG(gw); mC(con); sP(); sG(); sC(); mK(kind); DK.forEach(function(d){ d.hidden=d.getAttribute('data-k')!==kind; });
         while(svg.firstChild) svg.removeChild(svg.firstChild);
@@ -4773,11 +4784,16 @@ html[data-mode="light"] #m-uniform{--hue:#2563eb} html[data-mode="light"] #m-lad
           var q=pt(f,R+56), dy=0; used.forEach(function(u){ if(Math.abs(u[0]-q[0])<120&&Math.abs(u[1]-(q[1]+dy))<28) dy-=28; }); used.push([q[0],q[1]+dy]);
           svg.appendChild(mk('text',{x:q[0],y:q[1]+6+dy,'class':i===lo?'dl':'ds',style:i===lo?(lo?'fill:var(--bad)':'fill:var(--hue,var(--acc))'):'','text-anchor':q[0]<cx-30?'end':q[0]>cx+30?'start':'middle'},s[0])); });
         var n=pt(lf(res),R-14); svg.appendChild(mk('line',{x1:cx,y1:cy,x2:n[0],y2:n[1],stroke:'var(--ink)','stroke-width':6,'stroke-linecap':'round'}));
+        if(meas&&meas.d){ var mp=pt(lf(meas.d),R-8);
+          svg.appendChild(mk('line',{x1:cx,y1:cy,x2:mp[0],y2:mp[1],stroke:'#f0b000','stroke-width':6,'stroke-linecap':'round','stroke-dasharray':'10 7'}));
+          svg.appendChild(mk('circle',{cx:mp[0],cy:mp[1],r:9,fill:'#f0b000'})); }
         svg.appendChild(mk('circle',{cx:cx,cy:cy,r:11,fill:'var(--ink)'}));
         svg.appendChild(mk('text',{x:cx,y:cy+92,'class':'dial','text-anchor':'middle'},'~'+fmt(res)));
         svg.appendChild(mk('text',{x:cx,y:cy+128,'class':'ds','text-anchor':'middle'},T.res));
         svg.setAttribute('aria-label',T.res+': ~'+fmt(res));
         $('wf-alt').innerHTML='<div class="wf-dv">'+st.map(function(s,i){ return '<div'+(!isFinite(s[2])?' class="need"':i===lo?(lo?' class="lo"':' class="ok"'):'')+'><small>'+esc(s[0]+(i===lo?' ('+T.lim+')':''))+'</small><b>'+esc(s[1])+'</b></div>'; }).join('')+'</div>';
+        spr.innerHTML=''; if(meas&&meas.d){ var E=res, M=meas.d, q=M/E, cls=q>=0.8?'ok':q>=0.5?'warn':'bad';
+          spr.innerHTML='<div class="wf-vd '+(need?'':cls)+'">'+esc(need?T.spNeed:(q>=0.8?T.spGood:q>=0.5?T.spFair:T.spLow).replace('{M}',fmt(M)).replace('{E}',fmt(E)))+'</div>'; }
         $('wf-bx').textContent=x; }
       paint();
     })();

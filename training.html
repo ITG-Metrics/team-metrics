@@ -4352,6 +4352,13 @@ html[data-mode="light"] #m-uniform{--hue:#2563eb} html[data-mode="light"] #m-lad
     #wf-os.seg button+button{border-left:1px solid var(--line)!important}
     #wf-os.seg button.on{border-color:var(--acc)!important;background:color-mix(in srgb,var(--acc) 18%,var(--panel2));box-shadow:inset 0 0 0 1px var(--acc)}
     @media (max-width:420px){#wf-os.seg button{font-size:13.5px;min-height:66px}}
+    #m-wifical .wf-spd .wf-hint{font-size:12.5px;color:var(--mut);margin:8px 0 0} #m-wifical .wf-mi input:focus{border-color:#f0b000;outline:2px solid color-mix(in srgb,#f0b000 40%,transparent)}
+    #m-wifical .wf-mi{display:flex;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap} #m-wifical .wf-mi label{font-weight:700;font-size:14.5px;flex:1 1 180px}
+    #m-wifical .wf-mi span.u{display:flex;align-items:center;gap:6px} #m-wifical .wf-mi input{width:120px;padding:10px 12px;font-size:18px;font-weight:700;border-radius:10px;border:2px solid #f0b000;background:var(--panel);color:var(--ink)}
+    #m-wifical #wf-spr:empty{display:none} #m-wifical #wf-spr{margin-top:10px;font-size:15px;line-height:1.5}
+    #m-wifical .wf-vd{padding:10px 12px;border-radius:10px;border-left:4px solid var(--acc)} #m-wifical .wf-vd.ok{border-color:#2fbf71;background:color-mix(in srgb,#2fbf71 12%,var(--panel))}
+    #m-wifical .wf-vd.warn{border-color:#f0b000;background:color-mix(in srgb,#f0b000 14%,var(--panel))} #m-wifical .wf-vd.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--panel))}
+    #m-wifical .wf-err{color:var(--bad);font-size:13px;margin-top:6px}
     #m-wifical .wf-dv>div.need{border-style:dashed} #m-wifical .wf-dv>div.need b{color:var(--mut)}
     @media (max-width:640px){#m-wifical .wf-kind{grid-template-columns:repeat(2,minmax(0,1fr))} #m-wifical .wf-cmp.two{grid-template-columns:1fr}}
     :is(#m-wifi,#m-wifical) .wf-svg{display:block;width:100%;height:auto;border-radius:10px;background:var(--panel2);border:1px solid var(--line)}
@@ -4518,7 +4525,7 @@ html[data-mode="light"] #m-uniform{--hue:#2563eb} html[data-mode="light"] #m-lad
     </div>
     <svg class="wf-svg" id="wf-pipe" viewBox="0 0 780 140" role="img" aria-label="Plan, gateway and connection speeds: the smallest one is the limit"></svg>
     <div id="wf-alt" style="margin-top:12px"></div>
-    <div class="wf-spd"><a class="wf-run" href="https://www.speedtest.net/" target="_blank" rel="noopener">▶ Run a speed test (Speedtest.net) ↗</a><p class="wf-hint">Opens Speedtest.net in a new tab. Run it on the device you’re checking, then switch back here and compare the download to the dial. On a fast line it uses a few hundred MB: use the customer’s Wi-Fi, not your cellular data.</p></div>
+    <div class="wf-spd"><a class="wf-run" href="https://www.speedtest.net/" target="_blank" rel="noopener">▶ Run a speed test (Speedtest.net) ↗</a><p class="wf-hint">Opens Speedtest.net in a new tab. Run it on the device you’re checking, then switch back here and compare the download to the dial. On a fast line it uses a few hundred MB: use the customer’s Wi-Fi, not your cellular data.</p><div class="wf-mi"><label for="wf-min">Speedtest download result</label><span class="u"><input id="wf-min" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 640"> Mbps</span></div><div id="wf-spr" aria-live="polite"></div></div>
     <p id="wf-bx" style="margin-top:10px" aria-live="polite"></p>
     <p style="font-size:12.5px;margin:6px 0 0">Wi-Fi numbers are rough real-world speeds standing near the gateway, not the number on the box. Phones and TVs are often the limit: a TV that tests 90 Mbps still streams 4K fine. Phone Wi-Fi from the makers’ spec sheets (Dec 2026). Laptop speeds are typical real-world numbers for each adapter tier. MacBook Wi-Fi from Apple’s tech specs. Apple’s Wi-Fi 7 stops at 160 MHz channels, so a Wi-Fi 7 MacBook gets about what a 6E one does. A Wi-Fi 6E or 7 phone only gets 6 GHz on an XB8 or XB10.</p>
   </div>
@@ -4638,6 +4645,7 @@ html[data-mode="light"] #m-uniform{--hue:#2563eb} html[data-mode="light"] #m-lad
       xEmg:'The multi-gig cable can carry more than the gateway and the plan.',
       xUsb2:'A USB 2.0 port caps the adapter around 300–350 Mbps, whatever its Wi-Fi rating. Move it to a USB 3.0 (blue) port.',
       x1x1:'A 1x1 “nano” adapter has one antenna instead of two, so it gets about half the speed of a normal adapter.',
+      spGood:'Got {M} of an expected ~{E}: this device is getting what it can.',spFair:'Got {M} of an expected ~{E}: a little low. Move closer to the gateway or run it again.',spLow:'Got {M} of an expected ~{E}: well below. Check the band (5 or 6 GHz), the distance and walls, and run the three tests in 4.6.',spNeed:'Pick the device above to compare this to what it can get.',spBad:'Type the download number from Speedtest, like 640.',
       kinds:{phone:'Phone',lap:'Laptop / PC',mac:'MacBook',other:'Other / wired'},need:{phone:'Pick the phone to see what it can get.',lap:'Pick the laptop’s Wi-Fi adapter to see what it can get.',mac:'Pick the MacBook to see what it can get.'},pick:'pick it above',
       ck:function(n,t){ return n===t?'<b>Done.</b> The customer can run their own Wi-Fi now.':n+' of '+t+' shown.'; }
     };
@@ -4754,6 +4762,9 @@ html[data-mode="light"] #m-uniform{--hue:#2563eb} html[data-mode="light"] #m-lad
       var sG=sel('wf-cg',Object.keys(GW).map(function(k){ return [k,k]; }),function(){ return gw; },function(v){ gw=v; });
       var sC=sel('wf-cc',CON.map(function(c){ return [c[0],T.c[c[0]]]; }),function(){ return con; },function(v){ con=v; if(ph) ph.value=''; if(lp) lp.value=''; if(mc) mc.value=''; });
       function lf(v){ return Math.max(0,Math.min(1,Math.log10(v/50)/Math.log10(10000/50))); }
+      /* Dec 19 (Dillon): the tech types the Speedtest.net download result; it shows as a dashed yellow needle and a verdict against the expected speed */
+      var meas=null, mIn=$('wf-min'), spr=$('wf-spr');
+      if(mIn) mIn.addEventListener('input',function(){ var v=mIn.value.trim().replace(',','.'), n=parseFloat(v); meas=(v&&isFinite(n)&&n>0)?{d:n}:null; paint(); if(v&&!meas) spr.innerHTML='<div class="wf-err">'+T.spBad+'</div>'; });
       function esc(s){ return String(s).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
       function paint(){ mP(plan); mG(gw); mC(con); sP(); sG(); sC(); mK(kind); DK.forEach(function(d){ d.hidden=d.getAttribute('data-k')!==kind; });
         while(svg.firstChild) svg.removeChild(svg.firstChild);
@@ -4774,11 +4785,16 @@ html[data-mode="light"] #m-uniform{--hue:#2563eb} html[data-mode="light"] #m-lad
           var q=pt(f,R+56), dy=0; used.forEach(function(u){ if(Math.abs(u[0]-q[0])<120&&Math.abs(u[1]-(q[1]+dy))<28) dy-=28; }); used.push([q[0],q[1]+dy]);
           svg.appendChild(mk('text',{x:q[0],y:q[1]+6+dy,'class':i===lo?'dl':'ds',style:i===lo?(lo?'fill:var(--bad)':'fill:var(--hue,var(--acc))'):'','text-anchor':q[0]<cx-30?'end':q[0]>cx+30?'start':'middle'},s[0])); });
         var n=pt(lf(res),R-14); svg.appendChild(mk('line',{x1:cx,y1:cy,x2:n[0],y2:n[1],stroke:'var(--ink)','stroke-width':6,'stroke-linecap':'round'}));
+        if(meas&&meas.d){ var mp=pt(lf(meas.d),R-8);
+          svg.appendChild(mk('line',{x1:cx,y1:cy,x2:mp[0],y2:mp[1],stroke:'#f0b000','stroke-width':6,'stroke-linecap':'round','stroke-dasharray':'10 7'}));
+          svg.appendChild(mk('circle',{cx:mp[0],cy:mp[1],r:9,fill:'#f0b000'})); }
         svg.appendChild(mk('circle',{cx:cx,cy:cy,r:11,fill:'var(--ink)'}));
         svg.appendChild(mk('text',{x:cx,y:cy+92,'class':'dial','text-anchor':'middle'},'~'+fmt(res)));
         svg.appendChild(mk('text',{x:cx,y:cy+128,'class':'ds','text-anchor':'middle'},T.res));
         svg.setAttribute('aria-label',T.res+': ~'+fmt(res));
         $('wf-alt').innerHTML='<div class="wf-dv">'+st.map(function(s,i){ return '<div'+(!isFinite(s[2])?' class="need"':i===lo?(lo?' class="lo"':' class="ok"'):'')+'><small>'+esc(s[0]+(i===lo?' ('+T.lim+')':''))+'</small><b>'+esc(s[1])+'</b></div>'; }).join('')+'</div>';
+        spr.innerHTML=''; if(meas&&meas.d){ var E=res, M=meas.d, q=M/E, cls=q>=0.8?'ok':q>=0.5?'warn':'bad';
+          spr.innerHTML='<div class="wf-vd '+(need?'':cls)+'">'+esc(need?T.spNeed:(q>=0.8?T.spGood:q>=0.5?T.spFair:T.spLow).replace('{M}',fmt(M)).replace('{E}',fmt(E)))+'</div>'; }
         $('wf-bx').textContent=x; }
       paint();
     })();
