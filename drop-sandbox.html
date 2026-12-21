@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Break-the-drop sandbox · RF Field Training</title><meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="training-favicon-32.png?v=3" sizes="32x32" type="image/png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="rf-sim.css?v=1"><script src="rf-sim.js?v=1"></script>
+<style>
+.parts{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px}
+.on-list{display:flex;flex-wrap:wrap;gap:8px;min-height:44px;align-items:center}
+label.sl{display:grid;grid-template-columns:1fr auto;font-weight:600;gap:0 10px}input[type=range]{grid-column:1/-1;width:100%;height:40px;margin:0;accent-color:var(--acc)}
+.pts{align-items:stretch}@media(max-width:760px){.parts{grid-template-columns:1fr 1fr}.parts button{font-size:15px;line-height:1.25;padding:8px 10px}}.see{display:grid;gap:10px;margin-top:14px}.see p{margin:0}
+.place{background:color-mix(in srgb,#6aa7ff 18%,var(--panel));border-radius:12px;padding:12px;margin-top:12px}
+</style></head><body>
+<nav class="top"><a href="training.html#lab-drop">← Back to the course</a></nav>
+<main>
+<div class="ttl"><h1>Break-the-drop sandbox</h1><p>Pick something to break, put it anywhere on the line, then move the meter and see which readings notice.</p></div>
+<div class="two">
+ <div class="card"><div id="house"></div><h3 style="margin-top:14px">Meter is at</h3><div class="row pts" id="pts" role="group" aria-label="Meter location"></div><h3 id="mt" style="margin-top:16px"></h3><div class="scr"><svg id="sc" role="img" aria-label="Channel scan"></svg></div>
+ <p class="key"><span>Bars: level, dBmV (left)</span><span>Dots: MER, dB (right)</span><span>Dashed white: same house with nothing broken</span><span>Red lines: PHT fail lines</span></p></div>
+ <div class="card"><h2>Break something</h2><div class="parts" id="parts"></div><div id="place"></div>
+  <h3 style="margin-top:16px">On the line now</h3><div class="on-list" id="now"></div>
+  <div style="margin-top:14px"><label class="sl" for="len">Drop length <output id="lo"></output><input id="len" type="range" min="50" max="350" step="10"></label></div>
+  <h3 style="margin-top:8px">Splitter</h3><div class="row" id="ways" role="group" aria-label="Splitter size"></div></div>
+</div>
+<div class="card"><h2>What it means</h2> <div class="tiles" id="tl"></div><div class="see" id="see"></div></div>
+<div class="card" id="ic"><h2>Ingress, looking toward the house from here</h2><div class="scr"><svg id="in" role="img" aria-label="Ingress scan"></svg></div><p id="inn" style="margin:10px 0 0"></p></div>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i),SPOT={1:'Drop',2:'Ground block to splitter',3:'Splitter',4:'Splitter to outlet'};
+const PARTS={loose:[1,2,4],water:[1,2,4],kink:[1,2,4],extra:[1,2,4],rg59:[2,4],oldsplit:[3],deadleg:[3],open:[3]};
+const c=RF.base(3);c.faults=[{t:'water',at:1}];let k=4,pick=null;
+function draw(){
+ $('house').innerHTML=RF.house({at:k,faults:c.faults});
+ if(pick){const s=document.querySelector('.house');PARTS[pick].forEach(a=>{const p=[[60,70],[205,122],[372,150],[461,120],[572,172]][a];s.insertAdjacentHTML('beforeend',`<circle class="hot" data-put="${a}" cx="${p[0]}" cy="${p[1]}" r="24"/>`)})}
+ $('pts').innerHTML=RF.PT.map((n,i)=>`<button data-k="${i}" aria-pressed="${k===i}">${i+1}. ${n}</button>`).join('');
+ $('parts').innerHTML=Object.keys(PARTS).map(t=>`<button data-t="${t}" aria-pressed="${pick===t}">${RF.F[t].n}</button>`).join('');
+ $('place').innerHTML=pick?`<div class="place"><h3>Where should it go?</h3><div class="row">${PARTS[pick].map(a=>`<button data-put="${a}">${SPOT[a]}</button>`).join('')}</div></div>`:'';
+ $('now').innerHTML=c.faults.length?c.faults.map((x,i)=>`<button data-rm="${i}" aria-label="Remove ${RF.F[x.t].n}">${RF.F[x.t].n}: ${SPOT[x.at].toLowerCase()} ✕</button>`).join('')+'<button data-clear>Fix everything</button>':'<span class="sm">Nothing. This house is healthy.</span>';
+ $('ways').innerHTML=[[1,'None'],[2,'2-way'],[3,'3-way'],[4,'4-way']].map(x=>`<button data-ways="${x[0]}" aria-pressed="${c.ways===x[0]}">${x[1]}</button>`).join('');
+ $('len').value=c.drop;$('lo').textContent=c.drop+' ft';meter()}
+function meter(){
+ const m=RF.meas(c,k),g=RF.meas(Object.assign({},c,{faults:[]}),k),b=RF.chk(m);
+ $('mt').textContent='What the meter sees at the '+RF.PT[k].toLowerCase();RF.scan($('sc'),m,{ghost:g});
+ $('tl').innerHTML=b.map(x=>`<div class="tile${x.ok?'':' no'}"><span class="st">${x.ok?'Pass':'Fail'}</span><span>${x.n}</span><b>${x.v}</b><small>${x.id==='icfr'&&m.echo?`echo about ${m.echo} ft apart`:x.s}</small></div>`).join('');
+ const a=c.faults.filter(x=>x.at<=k),z=c.faults.filter(x=>x.at>k);
+ $('see').innerHTML=(a.map(x=>`<p><b>${RF.F[x.t].n}:</b> ${RF.F[x.t].why}</p>`).join('')+(z.length?`<p><b>Not in this scan:</b> ${z.map(x=>RF.F[x.t].n.toLowerCase()).join(', ')}. ${z.length>1?'They sit':'It sits'} past this test point, so the signal arriving here is still good. That’s how you corner a fault: good here, bad at the next spot.</p>`:''))||'<p>A healthy line: a gentle downhill tilt, MER dots in a steady row, nothing in the red.</p>';
+ $('ic').hidden=k===4;if(k<4){const mx=RF.ingress($('in'),c,k);$('inn').innerHTML=mx>=-30?`<b class="err">Peak ${mx.toFixed(0)} dBmV: fails.</b> Something between here and the modem is letting noise in.`:mx>-40?`<b>Peak ${mx.toFixed(0)} dBmV: look closer.</b> Past −40 means the shield isn’t doing its job.`:`<b class="good">Peak ${mx.toFixed(0)} dBmV: clean.</b> Nothing is getting in between here and the modem.`}}
+function put(t,a){if(!c.faults.some(x=>x.t===t&&x.at===a))c.faults.push({t,at:a});if(a===3&&c.ways===1)c.ways=2;pick=null;draw()}
+document.addEventListener('click',e=>{const q=s=>e.target.closest(s);let b;
+ if(b=q('[data-put]'))put(pick,+b.dataset.put);else if(b=q('[data-tp]')){k=+b.dataset.tp;draw()}else if(b=q('[data-k]')){k=+b.dataset.k;draw()}
+ else if(b=q('[data-t]')){const t=b.dataset.t;if(PARTS[t].length===1)put(t,PARTS[t][0]);else{pick=pick===t?null:t;draw()}}
+ else if(b=q('[data-rm]')){c.faults.splice(+b.dataset.rm,1);draw()}else if(q('[data-clear]')){c.faults=[];draw()}
+ else if(b=q('[data-ways]')){c.ways=+b.dataset.ways;if(c.ways===1)c.faults=c.faults.filter(x=>x.at!==3);draw()}});
+$('len').addEventListener('input',e=>{c.drop=+e.target.value;$('lo').textContent=c.drop+' ft';meter()});
+let w0=innerWidth;addEventListener('resize',()=>{if(innerWidth!==w0){w0=innerWidth;draw()}});draw();
+}
+</script></body></html>

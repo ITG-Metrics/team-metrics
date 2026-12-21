@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>XM2 practice meter · RF Field Training</title><meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="training-favicon-32.png?v=3" sizes="32x32" type="image/png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="rf-sim.css?v=1"><script src="rf-sim.js?v=1"></script>
+<style>
+.lay{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:20px;align-items:start}
+.side{display:grid;gap:16px}
+.ph{background:#05070b;border:9px solid #262b35;border-radius:40px;color:#eef3f8;height:760px;display:flex;flex-direction:column;overflow:hidden;position:sticky;top:8px}
+.ph button{background:#1c212b;border-color:#1c212b;color:#eef3f8}.ph button:hover{border-color:#5a677d}.ph button[aria-pressed=true]{background:#e6edf3;color:#10151f}
+.hd{display:grid;grid-template-columns:88px 1fr 88px;align-items:center;padding:12px 10px 6px;background:#141922}.hd b{text-align:center;font-size:17px}.hd button{background:none;border:0;color:#6db3ff;padding:6px 8px;font-weight:600}.hd button:last-child{text-align:right}
+.stt{display:flex;justify-content:space-between;gap:8px;padding:5px 18px 8px;background:#141922;font-size:13px;color:#b5c1d0}
+.vw{flex:1;overflow-y:auto;padding:12px}
+.app{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 10px}.app button{background:none;border:0;padding:0;display:grid;gap:5px;justify-items:center;font-size:13px;line-height:1.2;text-align:center}.app i{display:grid;place-items:center;width:100%;aspect-ratio:1.12;border-radius:14px;background:#1c212b}.app svg{width:42px;height:42px;fill:none;stroke:#eef3f8;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.app .no i{opacity:.4}.app .no{color:#93a0b2}
+.ph h3{font-size:14px;color:#b5c1d0;margin:12px 0 6px}.ph .vw>h3:first-child{margin-top:0}.ph svg.g{display:block;width:100%}
+.big{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.big div{background:#141922;border-radius:10px;padding:8px 11px;font-size:13px;color:#b5c1d0}.big b{display:block;font-size:19px;color:#5fe0a0;font-variant-numeric:tabular-nums;line-height:1.3}.big .r b{color:#ff8a8e}
+.bt{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.bt button{font-size:15px;padding:6px 12px}.bt select{min-height:44px;flex:1;background:#1c212b;border:1px solid #333c4c;border-radius:11px;padding:0 8px;font-size:16px;color:#eef3f8}
+.msg{padding:28px 14px;text-align:center;color:#c3ccd8}
+.ck{list-style:none;padding:0;margin:0;display:grid;gap:12px}.ck li{display:grid;grid-template-columns:22px 1fr}.ck b{font-size:18px;line-height:1.3}.ck small{display:block;color:#b5c1d0}
+.steps{list-style:none;margin:10px 0 14px;padding:0;display:grid;gap:7px}.steps li{display:grid;grid-template-columns:28px 1fr;align-items:start}.steps li::before{content:"";width:18px;height:18px;border:2px solid var(--mut);border-radius:50%;margin-top:3px}.steps .y::before{background:var(--acc);border-color:var(--acc);box-shadow:inset 0 0 0 3px var(--panel)}.steps .y{color:var(--mut)}
+.con button{flex:1 1 200px}.con small{display:block;font-weight:400}.con button[aria-pressed=true] small{color:inherit}
+.ans{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.ans input{width:120px;min-height:44px;border:1px solid var(--mut);border-radius:11px;padding:0 12px;background:var(--panel);font-size:18px}
+.fb{margin:12px 0 0;font-weight:600}.dots{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}.dots button{min-width:44px;text-align:center;padding:8px}.dots .y:not([aria-pressed=true]){background:color-mix(in srgb,var(--acc) 22%,var(--panel))}
+@media(max-width:900px){.con button{flex:1 1 130px;font-size:15px}.con small{display:none}.lay{grid-template-columns:minmax(0,1fr)}.ph{position:static;height:680px;width:100%;max-width:400px;margin-inline:auto}}
+</style></head><body>
+<nav class="top"><a href="training.html#lab-xm2">← Back to the course</a></nav>
+<main>
+<div class="ttl"><h1>XM2 practice meter</h1><p>Run the tests and read the results here before you do it at a customer’s house.</p></div>
+<div class="lay">
+ <div class="side"><div class="card" id="task"></div>
+  <div class="card"><h2>Where is the meter connected?</h2><div class="row con" id="con" role="group" aria-label="Meter connection"></div></div>
+  <p class="sm">This is a practice version drawn for training, with simulated readings. The real app looks a little different and has more in it.</p></div>
+ <div class="ph" id="ph" aria-label="Practice meter"><div class="hd" id="hd"></div><div class="stt" id="stt"></div><div class="vw" id="vw" tabindex="-1"></div></div>
+</div>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i),R1=v=>Math.round(v*10)/10,sg=v=>(R1(v)>0?'+':'')+R1(v).toFixed(1);
+const CON=[['tap','Tap port','Signal from the plant',0],['drop','Drop, at the tap','Looking toward the house',0],['gb','Ground block','After the drop',1],['out','Customer’s outlet','Where the modem plugs in',4]];
+const ic={docsis:'<rect x="9" y="3" width="7" height="16" rx="2"/><path d="M6 21h13M12.5 7v.01M12.5 11v.01"/>',flux:'<path d="M3 9c3-6 5 4 9 0s6 4 9 0M5 20v-6M9 20v-8M13 20v-4M17 20v-2"/>',spec:'<path d="M4 20V11M8 20V8M12 20v-9M16 20V6M20 20V9"/>',ing:'<path d="M12 12v9M8 15a6 6 0 010-7M16 15a6 6 0 000-7M5 18a10 10 0 010-13M19 18a10 10 0 000-13"/>',ofdm:'<path d="M2 19c2 0 2-13 4-13s2 13 4 13 2-13 4-13 2 13 4 13 2-6 4-6"/>',qam:'<path d="M12 3v18M3 12h18M7 7v.01M17 7v.01M7 17v.01M17 17v.01M5 5v.01M19 5v.01M5 19v.01M19 19v.01"/>',out:'<circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/>',spd:'<path d="M4 17a8.5 8.5 0 1116 0M12 16l4-5"/>',ping:'<path d="M8 20V5l-3 3M16 4v15l3-3"/>',job:'<rect x="5" y="5" width="14" height="16" rx="2"/><path d="M9 3h6v4H9zM9 12h6M9 16h4"/>',calc:'<path d="M3 6c5 0 6 12 18 12M3 20h18"/>',drop:'<path d="M4 4c0 9 16 7 16 16M10 10l4 4M14 10l-4 4"/>'};
+const APPS=[['docsis','DOCSIS'],['flux','Flux'],['spec','DS Spectrum'],['ing','Ingress'],['ofdm','OFDM'],['qam','QAM Analysis'],['out','Outlet Check'],['drop','Drop Validation',1],['calc','Loss Calculator',1],['spd','Speed Test',1],['ping','Ping',1],['job','Job',1]];
+const mk=(seed,t,at)=>{const c=RF.base(seed);if(t)c.faults=[{t,at}];return c};
+const lim=(k,c)=>RF.meas(c,k);
+// each task: start house, checklist against what the tech really did, then a question
+const T=[
+ {n:'Zero the meter, then read the tap',c:mk(11),tp:20,say:'The last person left test point compensation on. Fix that first, then get the level at the tap.',
+  s:[['TP set to 0',x=>x.tp===0],['Meter on the tap port',x=>x.con==='tap'],['Channel scan done in DS Spectrum',x=>x.f.scan_tap]],q:'What is the level at 603 MHz, in dBmV?',num:c=>R1(lim(0,c).ch.find(q=>q.f===603).lvl),hint:'Tap “TP” at the top right of the meter. After the scan, pick 603 MHz from the list under the graph.',ok:'With 20 dB left on, that tap would have looked 20 dB hot. Always check TP before you read a tap port.'},
+ {n:'Run the ingress scan the right way',c:mk(12,'loose',4),say:'Every job gets one. Hook up in the right place, collect enough samples, then upload it.',
+  s:[['Meter on the drop, not the tap port',x=>x.con==='drop'],['At least 20 samples',x=>x.f.s20],['Uploaded with the cloud button',x=>x.f.up_drop]],q:'How did this house do?',opt:['Clean: flat at the floor','Look closer: past −40','Fails: −30 or higher'],a:2,hint:'The tap port tests the plant. You want the drop, so you’re looking into the house. Compare the max reading to −30.',ok:'Over −30 fails. Next you’d disconnect the house side at the ground block and scan again, to see whether it’s the drop or inside.'},
+ {n:'Test one bad channel',c:mk(13,'loose',1),say:'A channel is pixelating. You looked it up on the TV box: 627000000 Hz.',
+  s:[['Meter at the customer’s outlet',x=>x.con==='out'],['QAM Analysis open on that frequency',x=>x.f.qam627]],q:'What is the MER on that channel, in dB?',num:c=>R1(lim(4,c).ch.find(q=>q.f===627).mer),hint:'Drop six zeros: 627000000 Hz is 627 MHz. Pick it in QAM Analysis.',ok:'The level looks fine, but the MER is under 33 and there are post errors. That’s the pixelation.'},
+ {n:'Read the upstream',c:mk(14,'loose',2),say:'The customer’s uploads are slow. Check how hard the modem has to work.',
+  s:[['Meter at the customer’s outlet',x=>x.con==='out'],['DOCSIS open',x=>x.f.docsis_out]],q:'What is the highest upstream TX, in dBmV?',num:c=>R1(Math.max(...lim(4,c).tx)),hint:'In DOCSIS, the green upstream bars are TX. Find the tallest one.',ok:'The line is 54. Something between here and the tap is eating the upstream.'},
+ {n:'House or plant?',c:mk(15,'noise',0),say:'The neighbors are complaining too. Use the upstream MER to see who owns this one.',
+  s:[['Meter on the tap port',x=>x.con==='tap'],['DOCSIS open',x=>x.f.docsis_tap]],q:'Whose problem is it?',opt:['The house: only the modem MER is bad','The plant: modem and port MER are both bad','Neither: both are clean'],a:1,hint:'Compare the two blue numbers in DOCSIS. Port MER is what the CMTS hears from everyone on the node.',ok:'Port MER is shared by the whole node, and it’s bad right at the tap. Save it and open an RTM.'},
+ {n:'Find the echo',c:mk(16,'kink',1),say:'The scan has waves in it. Use Flux to see how far apart the two bad spots are.',
+  s:[['Meter at the ground block',x=>x.con==='gb'],['Flux open',x=>x.f.flux_gb]],q:'About how many feet apart are they?',num:()=>14,tol:1,hint:'ICFR in red means an echo. The distance is under the ICFR graphs.',ok:'So walk about 14 ft of that drop from the fitting and look for a kink, a staple or a crushed spot.'},
+ {n:'Check the OFDM blocks',c:mk(17,'water',1),say:'The customer pays for the top tier but gets half of it. The modem is online. Check both OFDM blocks.',
+  s:[['Meter at the customer’s outlet',x=>x.con==='out'],['OFDM 1 checked',x=>x.f.of1],['OFDM 2 checked',x=>x.f.of2]],q:'What did you find?',opt:['Both blocks pass','OFDM 1 fails: a dip from cell ingress','OFDM 2 fails: the high end rolls off'],a:2,hint:'Switch between the two blocks at the top of the OFDM screen. Compare each mean MER to 33.',ok:'High-end loss kills OFDM 2 first. The modem stays online on the rest, just slower. Look for water or an old splitter.'},
+ {n:'Outlet Check before you leave',c:mk(18,'deadleg',3),say:'You’re about to pack up. Run one last test where the modem plugs in.',
+  s:[['Meter at the customer’s outlet',x=>x.con==='out'],['Outlet Check run',x=>x.f.outlet]],q:'Can you leave?',opt:['Yes, it’s good enough','No: levels are far too low here, so work back toward the splitter','No: open an RTM'],a:1,hint:'Look at the red lines. Then scan the ground block: is the signal still good there?',ok:'It’s good at the ground block and about 19 dB lower here. That points at the splitter leg, and it’s yours to fix.'}];
+let done={};try{done=JSON.parse(localStorage.getItem('rf-lab-xm2'))||{}}catch(e){}
+let cur=0,X,fb='',win=false,hint=false,tm=null;
+function load(i){cur=i;const t=T[i];X={con:null,tp:t?t.tp||0:0,view:'home',f:{},sel:603,n:0,blk:1,scan:0,out:0,fm:0,c:t?t.c:free()};fb='';win=false;hint=false;all()}
+function free(){const o=[['loose',1],['loose',4],['water',1],['kink',1],['kink',2],['oldsplit',3],['deadleg',3],['rg59',4],['suck',0],['low',0],['noise',0],[null,0]][Math.floor(Math.random()*12)];return mk(1+Math.floor(Math.random()*1e6),o[0],o[1])}
+const k=()=>{const c=CON.find(x=>x[0]===X.con);return c?c[3]:0},live=()=>X.con&&X.con!=='drop';
+const M=()=>{const m=RF.meas(X.c,k());m.ch.forEach(q=>q.lvl+=X.tp);return m};
+const reg=m=>Math.max(...m.tx)<=61&&Math.abs(m.ch.find(q=>q.f===603).lvl)<40;
+function task(){
+ const t=T[cur];
+ let h=`<div class="dots" role="group" aria-label="Tasks">${T.map((x,i)=>`<button data-task="${i}" class="${done[i]?'y':''}" aria-pressed="${cur===i}" aria-label="Task ${i+1}: ${x.n}${done[i]?', done':''}">${i+1}</button>`).join('')}<button data-task="${T.length}" aria-pressed="${cur===T.length}">Free practice</button></div>`;
+ if(!t){$('task').innerHTML=h+'<h2>Free practice</h2><p>A random house. It may have a fault anywhere, or nothing wrong at all. Run whatever you want.</p><button data-free>New house</button> <button data-show>Show me the answer</button><p class="fb" id="fr"></p>';return}
+ const all=t.s.every(s=>s[1](X));
+ h+=`<h2>${t.n}</h2><p>${t.say}</p><ul class="steps">${t.s.map(s=>`<li class="${s[1](X)||win?'y':''}">${s[0]}</li>`).join('')}</ul>`;
+ if(win)h+=`<p class="fb good">Correct. ${t.ok}</p><p></p><button class="go" data-task="${cur+1}">${cur+1<T.length?'Next task':'Free practice'}</button>`;
+ else{h+=`<h3>${t.q}</h3><div class="ans">${t.opt?t.opt.map((o,i)=>`<button data-a="${i}" ${all?'':'disabled'}>${o}</button>`).join(''):`<input id="num" inputmode="text" autocomplete="off" aria-label="Your reading" ${all?'':'disabled'}><button class="go" data-num ${all?'':'disabled'}>Check</button>`}</div>${all?'':'<p class="sm" style="margin:10px 0 0">Finish the steps on the meter to unlock this.</p>'}<p class="fb err" role="status">${fb}</p>${hint?`<p style="margin:8px 0 0">${t.hint}</p>`:'<button data-hint>Show a hint</button>'}`}
+ $('task').innerHTML=h}
+function answer(ok){if(ok){win=true;done[cur]=1;try{localStorage.setItem('rf-lab-xm2',JSON.stringify(done))}catch(e){}}else fb='Not quite. Check the meter again.';task()}
+function con(){$('con').innerHTML=CON.map(c=>`<button data-con="${c[0]}" aria-pressed="${X.con===c[0]}">${c[1]}<small>${c[2]}</small></button>`).join('')}
+const none=()=>`<div class="msg">${X.con?'No signal from the plant. The meter is on the drop, looking toward the house.':'Nothing connected. Choose where the meter is hooked up.'}</div>`;
+const chSel=()=>`<select id="chs" aria-label="Channel">${RF.CH.filter(q=>X.view==='spec'||!q.b).map(q=>`<option value="${q.f}" ${q.f===X.sel?'selected':''}>${q.f} MHz${q.b?' (OFDM '+q.b+')':''}</option>`).join('')}</select>`;
+const box=(n,v,bad)=>`<div class="${bad?'r':''}">${n}<b>${v}</b></div>`;
+function phone(){
+ clearInterval(tm);const v=X.view,ti={home:'XM practice',docsis:'DOCSIS',flux:'Flux',spec:'DS Spectrum',ing:'Ingress',ofdm:'OFDM',qam:'QAM Analysis',out:'Outlet Check',tp:'Test Point Compensation'};
+ $('hd').innerHTML=`${v==='home'?'<span></span>':'<button data-v="home">‹ XM</button>'}<b>${ti[v]}</b><button data-v="tp" aria-label="Test point compensation, now ${X.tp} dB">TP: ${X.tp}</button>`;
+ const m=live()?M():null;$('stt').innerHTML=`<span>${X.con?CON.find(c=>c[0]===X.con)[1]:'Not connected'}</span><span>${m&&reg(m)?'● Online':'○ Offline'}</span>`;
+ const w=$('vw');w.scrollTop=0;
+ if(v==='home'){w.innerHTML='<div class="app">'+APPS.map(a=>`<button data-v="${a[0]}" class="${a[2]?'no':''}" ${a[2]?'disabled':''}><i><svg viewBox="0 0 24 24" aria-hidden="true">${ic[a[0]]}</svg></i>${a[1]}</button>`).join('')+'</div><p class="msg" style="padding:16px 4px 0;font-size:14px">Dimmed tests aren’t in this practice version.</p>';return}
+ if(v==='tp'){w.innerHTML='<h3>Adds back test point loss. Leave it at 0 at the tap port.</h3><div style="display:grid;gap:8px">'+[0,20,25,30].map(x=>`<button data-tp="${x}" aria-pressed="${X.tp===x}">${x}.0 dB</button>`).join('')+'</div>';return}
+ if(v==='ing'){if(!X.con){w.innerHTML=none();return}
+  w.innerHTML=`<div class="scr"><svg class="g" id="g1" role="img" aria-label="Ingress graph"></svg></div><div class="big"><div>Max<b id="mx"></b></div><div>Samples<b id="ns"></b></div></div><div class="bt"><button data-re>↻ Reset</button><button data-up id="upb">☁ Upload</button></div><p id="im" style="font-size:14px;color:#b5c1d0"></p>`;
+  const kk=X.con==='tap'?4:X.con==='out'?4:k();const tick=()=>{X.n++;const mx=RF.ingress($('g1'),X.c,kk,X.n,{h:250});$('mx').textContent=mx.toFixed(1)+' dBmV';$('mx').parentNode.className=mx>=-30?'r':'';$('ns').textContent=X.n;$('upb').disabled=X.n<20;if(X.n===20&&!X.f.s20){X.f.s20=X.con==='drop';task()}
+   $('im').textContent=X.up===X.con?'Uploaded to the job.':X.con==='tap'?'You’re on the tap port, so this is testing the plant, not the house.':X.n<20?'Collect at least 20 samples before you upload.':'Ready to upload. The small hump at the far left is the meter itself. Ignore it.'};
+  tick();tm=setInterval(tick,250);return}
+ if(!m){w.innerHTML=none();return}
+ if(v==='docsis'){X.f['docsis_'+X.con]=1;const bar=(x,h,c,t)=>`<rect x="${x}" y="${150-h}" width="20" height="${h}" fill="${c}"/><text x="${x+10}" y="${145-h}" text-anchor="middle" fill="#eef3f8">${t}</text>`;
+  const up=RF.UP.map((f,i)=>{const x=6+i*88;return bar(x,m.tx[i]*2,'#2fbf7a',R1(m.tx[i]).toFixed(1))+bar(x+27,m.up*2,'#7fd6f5',Math.round(m.up))+bar(x+51,m.port*2,'#2b8fd0',Math.round(m.port))+`<text x="${x+38}" y="168" text-anchor="middle">${f}</text>`}).join('');
+  const ds=[603,609,615,621].map((f,i)=>{const q=m.ch.find(z=>z.f===f),h=Math.max(4,(q.lvl+40)*2);return`<rect x="${8+i*88}" y="${130-h}" width="70" height="${h}" fill="#249a62"/><text x="${43+i*88}" y="${124-h}" text-anchor="middle" fill="#eef3f8">${sg(q.lvl)}</text><text x="${43+i*88}" y="148" text-anchor="middle">${f}</text>`}).join('');
+  w.innerHTML=`<h3>Upstream, MHz</h3><div class="scr"><svg class="g" viewBox="0 0 356 174" font-size="12.5" fill="#b5c1d0">${up}</svg></div><p class="key" style="color:#b5c1d0"><span style="color:#5fe0a0">TX, dBmV</span><span style="color:#7fd6f5">Modem MER</span><span style="color:#5fb6ee">Port MER</span></p><h3>Downstream, 4 channels, dBmV</h3><div class="scr"><svg class="g" viewBox="0 -8 356 160" font-size="12.5" fill="#b5c1d0">${ds}</svg></div><div class="big">${box('Registration',reg(m)?'Online':'Not online',!reg(m))}${box('OFDMA TX',R1(m.ofdma).toFixed(1),m.ofdma>54)}</div>`}
+ if(v==='flux'){X.f['flux_'+X.con]=1;w.innerHTML=RF.UP.map((f,i)=>{let d=[];for(let j=0;j<=60;j++){const x=f-2.8+j*5.6/60;d.push(j*5.6+' '+(38-(RF.loss(X.c,k(),f)-RF.loss(X.c,k(),x))*6).toFixed(1))}const bad=m.icfr[i]>3;return`<h3>${f} MHz</h3><div class="scr"><svg class="g" viewBox="0 0 336 76"><path d="M0 38H336" stroke="#2b3547"/><path d="M${d.join('L')}" fill="none" stroke="${bad?'#ff8a8e':'#5fe0a0'}" stroke-width="2"/></svg></div><p style="margin:4px 0 0;color:${bad?'#ff8a8e':'#5fe0a0'}">ICFR ${m.icfr[i].toFixed(1)} dB</p>`}).join('')+`<div class="big">${box('Echo distance',m.echo&&Math.max(...m.icfr)>3?'about '+m.echo+' ft':'None found',m.echo&&Math.max(...m.icfr)>3)}</div>`}
+ if(v==='spec'){w.innerHTML=`<div class="scr"><svg class="g" id="g0" role="img" aria-label="Live spectrum"></svg></div><div class="bt"><button data-scan>▶ Channel scan</button><button data-fm aria-pressed="${!!X.fm}">FM</button></div><div id="sr">${X.scan===1?'<div class="msg">Scanning…</div>':X.scan===2?`<div class="scr"><svg class="g" id="g1" role="img" aria-label="Channel scan"></svg></div><div class="bt">${chSel()}</div><div class="big" id="rd"></div><p id="sid" style="margin:10px 0 0"></p>`:'<div class="msg">The spectrum shows small slices of power. Run a channel scan for real channel levels.</div>'}</div>`;
+  spectrum(m);if(X.scan===2){RF.scan($('g1'),m,{h:210,sel:m.ch.findIndex(q=>q.f===X.sel)});read(m);
+   const r=[];if(X.c.faults.some(x=>x.at<=k()&&x.t==='suck'))r.push('suck-out near 447 MHz');if(X.c.faults.some(x=>x.at<=k()&&x.t==='kink'))r.push('wave');if(m.ch.filter(q=>q.lvl<-30+X.tp).length>4)r.push('missing channels at the high end');$('sid').innerHTML=r.length?`<b class="err" style="color:#ff8a8e">SID flagged: ${r.join(', ')}</b>`:'<b style="color:#5fe0a0">✓ SID passed</b>'}}
+ if(v==='qam'){if(X.sel>627)X.sel=603;const q=m.ch.find(z=>z.f===X.sel);if(q.f===627&&X.con==='out')X.f.qam627=1;const r=RF.rng(X.sel),sd=6.52*Math.pow(10,-q.mer/20)*2*11.5/15*1.35;let d='';for(let i=0;i<700;i++){const a=()=>Math.sqrt(-2*Math.log(1-r()))*Math.cos(6.283*r()),x=Math.floor(r()*16),y=Math.floor(r()*16);d+=`<circle cx="${(20+x*20+a()*sd*4).toFixed(1)}" cy="${(20+y*20+a()*sd*4).toFixed(1)}" r="1.3"/>`}
+  let gl='';for(let i=0;i<=16;i++)gl+=`M${10+i*20} 10V330M10 ${10+i*20}H330`;const bad=q.mer<33;
+  w.innerHTML=`<div class="scr"><svg class="g" viewBox="0 0 340 340" role="img" aria-label="256-QAM constellation"><path d="${gl}" stroke="#2b3547" fill="none"/><g fill="${bad?'#ff9a8a':'#5ff0c0'}">${d}</g></svg></div><div class="bt">${chSel()}</div><div class="big">${box('Power',sg(q.lvl)+' dBmV',Math.abs(q.lvl)>12)}${box('MER',R1(q.mer).toFixed(1)+' dB',R1(q.mer)<33)}${box('Pre errors',q.mer<30?'Climbing':q.mer<35?'A few':'None',q.mer<30)}${box('Post errors',q.mer<30?'Yes':'None',q.mer<30)}</div>`}
+ if(v==='ofdm'){if(X.con==='out')X.f['of'+X.blk]=1;const a=m.ch.filter(q=>q.b===X.blk),mean=X.blk===1?m.m1:m.m2,mn=Math.min(...a.map(q=>q.mer)),lo=Math.min(...a.map(q=>q.lvl)),hi=Math.max(...a.map(q=>q.lvl));
+  w.innerHTML=`<div class="bt"><button data-blk="1" aria-pressed="${X.blk===1}">OFDM 1</button><button data-blk="2" aria-pressed="${X.blk===2}">OFDM 2</button></div><div class="scr"><svg class="g" viewBox="0 0 340 220" font-size="12" fill="#b5c1d0" role="img" aria-label="OFDM block in 6 MHz slices">${a.map((q,i)=>{const s=(q.f-a[0].f)/186*318+12,h=Math.max(2,(Math.max(-40,q.lvl)+40)*2.4);return`<rect x="${s}" y="${190-h}" width="8.5" height="${h}" fill="${Math.abs(q.lvl)>15?'#ff5f66':'#2fbf7a'}"/><circle cx="${s+4}" cy="${190-Math.max(0,q.mer)*4}" r="2.5" fill="${q.mer<33?'#ffb020':'#c58cff'}"/>`}).join('')}<path d="M8 ${190-33*4}H334" stroke="#c58cff" stroke-dasharray="3 4"/><text x="10" y="209">${a[0].f} MHz</text><text x="332" y="209" text-anchor="end">${a[a.length-1].f} MHz</text></svg></div><p class="key" style="color:#b5c1d0"><span>Bars: level of each 6 MHz slice</span><span>Dots: MER</span><span>Dashed: 33 dB</span></p><div class="big">${box('Mean MER',R1(mean).toFixed(1)+' dB',R1(mean)<33)}${box('Lowest MER',R1(mn).toFixed(1)+' dB',false)}${box('Slice levels',sg(lo)+' to '+sg(hi),Math.max(-lo,hi)>15)}${box('Tilt',sg(a[a.length-1].lvl-a[0].lvl)+' dB',false)}</div>`}
+ if(v==='out'){if(X.out===2){X.f.outlet=X.f.outlet||X.con==='out';const b=RF.chk(m),g=i=>b.find(x=>x.id===i),L=[['Registration',reg(m),reg(m)?'Success':'Not online'],['Spectrum',!m.ch.some(q=>q.lvl<-30)&&g('icfr').ok&&!X.c.faults.some(x=>x.t==='suck'),''],['Downstream level',g('rx').ok&&g('ofl').ok,g('rx').ok?'OFDM '+g('ofl').v:g('rx').v+' '+g('rx').s],['Downstream MER',g('snr').ok&&g('ofm').ok,g('snr').ok?'OFDM mean '+g('ofm').v:g('snr').v+' '+g('snr').s],['Upstream TX',g('tx').ok,g('tx').v]];L[1][2]=L[1][1]?'No impairments detected':'Impairment detected';
+   w.innerHTML='<ul class="ck">'+L.map(x=>`<li><span style="color:${x[1]?'#5fe0a0':'#ff8a8e'}">${x[1]?'✓':'✕'}</span><span><b>${x[0]}</b><small>${x[2]}</small></span></li>`).join('')+'</ul><div class="bt" style="margin-top:18px"><button data-out>↻ Run again</button></div>'}
+  else w.innerHTML=X.out===1?'<div class="msg">Testing spectrum, channels and DOCSIS…</div>':'<div class="msg">Runs the spectrum, channel scan, DOCSIS and Flux in one test. Only use it at a customer’s outlet.</div><div class="bt" style="justify-content:center"><button data-out>▶ Run Outlet Check</button></div>'}
+}
+function read(m){const q=m.ch.find(z=>z.f===X.sel);$('rd').innerHTML=box('Level at '+q.f+' MHz',sg(q.lvl)+' dBmV',Math.abs(q.lvl)>(q.b?15:12))+box('MER',R1(q.mer).toFixed(1)+' dB',R1(q.mer)<33)}
+function spectrum(m){const r=RF.rng(5),a=X.fm?86:54,b=X.fm?112:1002,L=30,d=[],fl=X.c.faults.some(x=>x.t==='loose'&&x.at<=k()&&x.at>0),y=v=>10+(10-v)/70*150;for(let i=0;i<=330;i++){const f=a+(b-a)*i/330,q=f>=108?m.ch.reduce((s,z)=>Math.abs(z.f-f)<Math.abs(s.f-f)?z:s):null,on=q&&Math.abs(q.f-f)<3.3;let v=on?Math.max(-50,q.lvl-17):-50;if(fl&&f>=88&&f<=108)v=Math.max(v,-50+30*Math.abs(Math.sin(f*2.1)));d.push((L+i).toFixed(0)+' '+y(v+(r()-.5)*4).toFixed(1))}
+ $('g0').setAttribute('viewBox','0 0 364 184');$('g0').innerHTML=`<g font-size="12" fill="#b5c1d0">${[0,-20,-40,-60].map(v=>`<path d="M${L} ${y(v)}H360" stroke="#2b3547"/><text x="${L-4}" y="${y(v)+4}" text-anchor="end">${v}</text>`).join('')}<path d="M${d.join('L')}" fill="none" stroke="#dce9f5" stroke-width="1.2"/><text x="${L}" y="179">${a} MHz</text><text x="360" y="179" text-anchor="end">${b} MHz</text></g>`}
+function all(){phone();task();con()}
+document.addEventListener('click',e=>{const q=s=>e.target.closest(s);let b;
+ if(b=q('[data-task]')){load(+b.dataset.task);$('task').scrollIntoView({block:'nearest'})}
+ else if(b=q('[data-con]')){X.con=b.dataset.con;X.scan=0;X.out=0;X.n=0;X.up=null;all()}
+ else if(b=q('[data-v]')){X.view=b.dataset.v;X.n=0;phone();task()}
+ else if(b=q('[data-tp]')){X.tp=+b.dataset.tp;phone();task()}
+ else if(q('[data-scan]')){X.scan=1;phone();const x=X;setTimeout(()=>{if(X!==x||X.scan!==1)return;X.scan=2;X.f['scan_'+X.con]=X.tp===0||X.con!=='tap';if(X.view==='spec')phone();task()},900)}
+ else if(q('[data-fm]')){X.fm=!X.fm;phone()}else if(b=q('[data-blk]')){X.blk=+b.dataset.blk;phone();task()}
+ else if(q('[data-out]')){X.out=1;phone();const x=X;setTimeout(()=>{if(X!==x||X.out!==1)return;X.out=2;if(X.view==='out')phone();task()},1100)}
+ else if(q('[data-re]')){X.n=0}else if(q('[data-up]')){X.up=X.con;X.f['up_'+X.con]=1;task()}
+ else if(q('[data-hint]')){hint=true;task()}else if(b=q('[data-a]'))answer(+b.dataset.a===T[cur].a)
+ else if(q('[data-num]'))num();else if(q('[data-free]'))load(T.length)
+ else if(q('[data-show]')){const x=X.c.faults[0];$('fr').textContent=x?`${RF.F[x.t].n}: ${RF.LOCN[x.at].toLowerCase()}. ${RF.F[x.t].why}`:'Nothing is wrong with this house. The RF is clean.'}});
+function num(){const v=parseFloat($('num').value.replace(/[−–]/g,'-').replace(',','.')),t=T[cur];answer(Math.abs(v-t.num(t.c))<=(t.tol||.25)+1e-6)}
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='num')num()});
+document.addEventListener('change',e=>{if(e.target.id==='chs'){X.sel=+e.target.value;const t=$('vw').scrollTop;phone();$('vw').scrollTop=t;task();$('chs').focus()}});
+window.__T=T;load(0);
+}
+</script></body></html>

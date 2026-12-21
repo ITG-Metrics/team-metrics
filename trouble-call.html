@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Virtual trouble call · RF Field Training</title><meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="training-favicon-32.png?v=3" sizes="32x32" type="image/png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="rf-sim.css?v=1"><script src="rf-sim.js?v=1"></script>
+<style>
+.wo{display:grid;gap:2px}.wo q{font-size:20px;font-weight:600;line-height:1.35;quotes:"“" "”"}
+.pts{margin-top:12px;align-items:stretch}
+.log{list-style:none;margin:0;padding:0;display:grid;gap:6px}.log li{background:var(--panel2);border-radius:10px;padding:9px 12px;font-size:15px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px;margin-bottom:14px}
+.empty{padding:34px 18px;text-align:center;color:#c3ccd8}
+.score{display:flex;gap:18px;align-items:center;flex-wrap:wrap}.score>b{font-size:60px;line-height:1;font-variant-numeric:tabular-nums}
+.pt{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;margin:0 0 12px;max-width:520px}.pt b{text-align:right;font-variant-numeric:tabular-nums}
+</style></head><body>
+<nav class="top"><a href="training.html#lab-call">← Back to the course</a></nav>
+<main>
+<div class="ttl"><h1>Virtual trouble call</h1><p>One hidden fault. Find it, name it, and make the right call with as few hook-ups as you can.</p></div>
+<div class="two">
+ <div class="card"><div id="wo" class="wo"></div><div id="house" style="margin-top:12px"></div><div class="row pts" id="pts" role="group" aria-label="Hook up the meter at"></div></div>
+ <div class="card"><h2>Your tests</h2><ul class="log" id="log"></ul><p class="sm" id="stat" style="margin:12px 0 0"></p></div>
+</div>
+<div class="card" id="meter"><h2 id="mt">Your meter</h2><div id="mb"></div></div>
+<div class="card" id="call"></div>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i);
+const DECK=[['loose',1],['loose',1],['loose',2],['loose',4],['water',1],['water',2],['kink',1],['kink',2],['kink',4],['oldsplit',3],['deadleg',3],['rg59',4],['suck',0],['low',0],['noise',0],['clean',-1],['clean',-1]];
+const SAY={
+ loose:['My picture breaks up and the internet drops a few times a day.','It works, then it doesn’t. Nobody touched anything.','The TV freezes on some channels and my calls cut out.'],
+ water:['Speeds have been way down since that big storm.','I pay for the fast plan and I’m getting half of it.','It got slow last week and never came back.'],
+ kink:['It’s been acting up since they did work on the house.','Some things load fine, others just hang.','My video calls keep freezing.'],
+ oldsplit:['I upgraded my plan and it’s not any faster.','I’m not getting the speed I’m paying for.'],
+ deadleg:['The internet is barely hanging on. It keeps going offline.','That modem hasn’t stayed online for more than an hour.'],
+ rg59:['We moved the modem to the back room and now it’s terrible.','It’s slow and it drops in this room.'],
+ suck:['A bunch of my channels went out all at once.','Some channels just tile and freeze. Others are perfect.'],
+ low:['Everything is slow, and half the channels are gone.','It was fine for years. Now nothing stays connected.'],
+ noise:['Uploads are awful and people can’t hear me on calls.','Everyone on my street says their internet is bad too.'],
+ clean:['The Wi-Fi is slow in my bedroom.','My son’s laptop is slow. My phone is fine, though.','It buffers on the TV in the back room.']};
+const WHERE=[[0,'Plant: open an RTM'],[1,'Drop or its fittings'],[2,'Ground block to splitter'],[3,'The splitter'],[4,'Splitter to outlet'],[-1,'Not RF: check Wi-Fi or the device']];
+const CAUSE={0:['suck','low','noise'],3:['oldsplit','deadleg'],x:['loose','water','kink','rg59']};
+const FIX={loose:'Cut back and make new fittings at both ends, then tighten them.',water:'Replace the cable. Water doesn’t dry out, and new ends won’t save it.',kink:'Replace the damaged cable. A crushed spot can’t be straightened.',oldsplit:'Swap in a splitter rated past 1 GHz.',deadleg:'Replace the splitter and terminate any unused port.',rg59:'Replace the run with RG6 and take the shortest path.',
+ suck:'Rule out your own fitting and jumper at the tap, save the scans, then open an RTM.',low:'Rule out your own fitting and jumper at the tap, save the scans, then open an RTM.',noise:'Save the port MER from the tap, then open an RTM. It affects the whole node.'};
+let S={},deck=[],rec={n:0,sum:0,best:0};try{rec=JSON.parse(localStorage.getItem('rf-lab-call'))||rec}catch(e){}
+function next(){
+ if(!deck.length)deck=DECK.slice().sort(()=>Math.random()-.5);
+ const [t,at]=deck.pop(),seed=1+Math.floor(Math.random()*1e6),c=RF.base(seed);if(at>=0)c.faults=[{t,at}];
+ S={t,at,c,cur:-1,seen:[],where:null,cause:null,done:false,say:SAY[t][Math.floor(Math.random()*SAY[t].length)],num:rec.n+1};draw()}
+function hook(k){if(!S.seen.includes(k)&&!S.done)S.seen.push(k);S.cur=k;draw();if(innerWidth<761&&!S.done)$('meter').scrollIntoView({block:'start'})}
+const mark=(c,k)=>{const m=RF.meas(c,k),b=RF.chk(m),bad=b.filter(x=>!x.ok);return{m,b,bad}};
+function tiles(b){return'<div class="tiles">'+b.map(x=>`<div class="tile${x.ok?'':' no'}"><span class="st">${x.ok?'Pass':'Fail'}</span><span>${x.n}</span><b>${x.v}</b><small>${x.s}</small></div>`).join('')+'</div>'}
+function draw(){
+ const d={};S.seen.forEach(k=>d[k]=1);
+ $('wo').innerHTML=`<span class="sm">Trouble call ${S.num} · ${S.c.drop} ft drop · ${S.c.ways}-way splitter</span><q>${S.say}</q>`;
+ $('house').innerHTML=RF.house({at:S.cur,done:d,faults:S.done?S.c.faults:[]});
+ $('pts').innerHTML=RF.PT.map((n,k)=>`<button data-k="${k}" aria-pressed="${S.cur===k}">${k+1}. ${n}</button>`).join('');
+ $('log').innerHTML=S.seen.length?S.seen.map(k=>{const r=mark(S.c,k);return`<li><b>${RF.PT[k]}</b><br>${r.bad.length?`<span class="err">Fails: ${r.bad.map(x=>x.n).join(', ')}</span>`:'<span class="good">Everything passes</span>'}${k<4&&r.m.ing>-40?`<br><span class="err">Ingress coming back from the house</span>`:''}</li>`}).join(''):'<li>No tests yet. Pick a numbered spot on the picture to hook up your meter.</li>';
+ $('stat').textContent=rec.n?`Calls closed: ${rec.n}. Average score: ${Math.round(rec.sum/rec.n)}. Best: ${rec.best}.`:'3 hook-ups or fewer earns full marks for speed.';
+ if(S.cur<0){$('mt').textContent='Your meter';$('mb').innerHTML='<div class="scr empty">Not connected. Hook up at the spot you’d test first.</div>'}
+ else{const k=S.cur,r=mark(S.c,k);$('mt').textContent='Meter at the '+RF.PT[k].toLowerCase();
+  $('mb').innerHTML=`<div class="two"><div><h3>Signal arriving here</h3><div class="scr"><svg id="sc" role="img" aria-label="Channel scan at the ${RF.PT[k].toLowerCase()}"></svg></div><p class="key"><span>Bars: level, dBmV (left)</span><span>Dots: MER, dB (right)</span><span>Red lines: PHT fail lines</span></p></div><div>${k<4?'<h3>Ingress, looking toward the house</h3><div class="scr"><svg id="in" role="img" aria-label="Ingress scan"></svg></div><p class="sm" id="inn" style="margin:8px 0 0"></p>':'<h3>Ingress</h3><p>Nothing past the outlet but the modem, so there’s nothing to scan from here.</p>'}</div></div>${tiles(r.b)}`;
+  RF.scan($('sc'),r.m);if(k<4){const mx=RF.ingress($('in'),S.c,k);$('inn').textContent=mx>=-30?`Peak ${mx.toFixed(0)} dBmV. Fails: something past this point is letting noise in.`:mx>-40?`Peak ${mx.toFixed(0)} dBmV. Past −40, so look closer.`:'Flat at the floor. Clean from here to the modem.'}}
+ S.done?result():ask()}
+function ask(){
+ const w=S.where,list=w===null||w<0?[]:CAUSE[w]||CAUSE.x,ready=w!==null&&(w<0||S.cause);
+ $('call').innerHTML=`<h2>Make the call</h2><h3>Where is the problem?</h3><div class="opts">${WHERE.map(x=>`<button data-w="${x[0]}" aria-pressed="${w===x[0]}">${x[1]}</button>`).join('')}</div>${list.length?`<h3>What is it?</h3><div class="opts">${list.map(t=>`<button data-c="${t}" aria-pressed="${S.cause===t}">${RF.F[t].n}</button>`).join('')}</div>`:''}<button class="go" id="sub" ${ready&&S.seen.length?'':'disabled'}>Close the job</button>${S.seen.length?'':' <span class="sm">Test at least one spot first.</span>'}`}
+function grade(){
+ const n=S.seen.length,h=k=>S.seen.includes(k),place=S.where===S.at,cause=place&&(S.at<0||S.cause===S.t);
+ const proof=S.at<0?h(4):S.at===0?h(0):h(S.at)&&h(S.at-1);
+ return{place,cause,proof,p:[place?50:0,cause?20:0,proof?15:0,place?(n<=3?15:n===4?8:0):0],n}}
+function submit(){S.done=true;S.g=grade();S.total=S.g.p.reduce((a,b)=>a+b,0);rec={n:rec.n+1,sum:rec.sum+S.total,best:Math.max(rec.best,S.total)};try{localStorage.setItem('rf-lab-call',JSON.stringify(rec))}catch(e){}draw();$('call').scrollIntoView({block:'start'})}
+function result(){
+ const g=S.g,at=S.at,real=at<0?'There was no RF problem':RF.F[S.t].n,L=WHERE.find(x=>x[0]===at)[1];
+ const need=at<0?'Prove the RF is good at the outlet':at===0?'Test straight off the tap port':`Test both sides: ${RF.PT[at-1].toLowerCase()} and ${RF.PT[at].toLowerCase()}`;
+ $('call').innerHTML=`<div class="score"><b class="${g.place?'good':'err'}">${S.total}</b><div><h2 style="margin:0">${g.place?(g.cause?'Right call, first time.':'Right spot, wrong cause.'):'Wrong spot. This one comes back.'}</h2><p style="margin:0"><b>${real}.</b> ${at<0?'Every reading passes all the way to the outlet.':L+'.'}</p></div></div>
+ <div class="two" style="margin-top:14px"><div><h3>Why it looked like that</h3><p>${at<0?'The signal is clean, so new fittings won’t help. Run a wired speed test at the gateway, then look at Wi-Fi: gateway placement, distance, bands and the device itself.':RF.F[S.t].why}</p>${at<0?'':`<h3>The fix</h3><p>${FIX[S.t]}</p>`}<button class="go" id="nx">Next call</button></div>
+ <div><h3>How you scored</h3><div class="pt"><span>Right spot</span><b>${g.p[0]} / 50</b><span>Right cause</span><b>${g.p[1]} / 20</b><span>Proof. ${need}</span><b>${g.p[2]} / 15</b><span>Speed. You used ${g.n} hook-up${g.n>1?'s':''}, target 3</span><b>${g.p[3]} / 15</b></div><p class="sm">You can keep testing any spot on the picture to see what you missed. It won’t change your score.</p></div></div>`}
+document.addEventListener('click',e=>{const q=s=>e.target.closest(s);let b;
+ if(b=q('[data-tp]'))hook(+b.dataset.tp);else if(b=q('[data-k]')){const k=+b.dataset.k;hook(k);const n=document.querySelector(`[data-k="${k}"]`);if(n)n.focus({preventScroll:true})}
+ else if(b=q('[data-w]')){S.where=+b.dataset.w;S.cause=null;ask()}else if(b=q('[data-c]')){S.cause=b.dataset.c;ask()}
+ else if(q('#sub'))submit();else if(q('#nx')){next();document.querySelector('main').scrollIntoView({block:'start'})}});
+let w0=innerWidth;addEventListener('resize',()=>{if(innerWidth!==w0){w0=innerWidth;draw()}});
+window.__S=()=>S;window.__grade=grade;next();
+}
+</script></body></html>
