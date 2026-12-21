@@ -552,6 +552,41 @@ html.nl[data-theme="color"][data-mode="dark"] section.mod .card :is(p,li,small,d
 html.nl[data-theme="color"] section.mod .nl-box{background:color-mix(in srgb,var(--hue) 6%,var(--panel2))!important;border-color:color-mix(in srgb,var(--hue) 26%,var(--line))!important}
 html.nl[data-theme="color"][data-mode="dark"] section.mod .nl-box{background:color-mix(in srgb,var(--hue) 11%,var(--panel2))!important;border-color:color-mix(in srgb,var(--hue) 38%,var(--line))!important}
 </style>
+<style id="adv-css">
+#m-adv-fec,.mcard[data-id="adv-fec"]{--hue:#5eb3ff}
+#m-adv-reflect,.mcard[data-id="adv-reflect"]{--hue:#2fd4a7}
+#m-adv-cause,.mcard[data-id="adv-cause"]{--hue:#ff9f43}
+#m-adv-intermit,.mcard[data-id="adv-intermit"]{--hue:#f7c948}
+#m-adv-leak,.mcard[data-id="adv-leak"]{--hue:#ff6b8a}
+#m-adv-node,.mcard[data-id="adv-node"]{--hue:#a78bfa}
+#m-adv-ip,.mcard[data-id="adv-ip"]{--hue:#4dd4ff}
+#m-adv-latency,.mcard[data-id="adv-latency"]{--hue:#ffb86b}
+#m-adv-wifi,.mcard[data-id="adv-wifi"]{--hue:#5cdb95}
+#m-adv-plant,.mcard[data-id="adv-plant"]{--hue:#ffd166}
+#m-adv-fdx,.mcard[data-id="adv-fdx"]{--hue:#ff7ad9}
+#m-adv-cases,.mcard[data-id="adv-cases"]{--hue:#e0a106}
+.adv-t{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0 4px}
+.adv-t th,.adv-t td{padding:8px 10px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+.adv-t th{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);font-weight:700}
+@media(max-width:600px){.adv-t{font-size:13px}.adv-t th,.adv-t td{padding:7px 6px}}
+.adv-sm{font-size:13.5px;color:var(--mut)}
+.adv-calc{border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0;background:var(--panel2)}
+.adv-calc .adv-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-bottom:10px}
+.adv-calc label{font-weight:700;font-size:14px;min-width:200px} .adv-calc label output{color:var(--hue);margin-left:6px}
+.adv-calc input[type=range]{flex:1;min-width:180px;accent-color:var(--hue)}
+.adv-calc select{font-size:14px;padding:6px 10px;border-radius:9px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
+.adv-calc svg{display:block;width:100%;height:auto;border-radius:10px;background:#0f1622}
+.adv-out{font-size:17px;font-weight:800;margin:10px 0 0}
+details.adv-case{margin-top:10px} details.adv-case summary{cursor:pointer;display:inline-block;font-weight:700;font-size:14px;padding:7px 14px;border-radius:999px;background:color-mix(in srgb,var(--hue) 16%,transparent);color:var(--ink);list-style:none}
+details.adv-case summary::-webkit-details-marker{display:none}
+details.adv-case[open] summary{margin-bottom:8px}
+details.adv-case p{margin:0;padding:10px 12px;border-radius:10px;border-left:4px solid var(--hue);background:color-mix(in srgb,var(--hue) 8%,var(--panel2))}
+.adv-clue{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);font-weight:700;margin:0 0 4px}
+html.nl[data-theme="color"] .dk-grp.wide3{grid-column:1/-1}
+html.nl[data-theme="color"] .dk-cols3{columns:3;column-gap:16px} html.nl[data-theme="color"] .dk-cols3 .dk-tile{break-inside:avoid;display:flex}
+@media(max-width:1300px){html.nl[data-theme="color"] .dk-cols3{columns:2}}
+html.nl[data-theme="color"] .dk-cols3 .dk-tile::before{display:none}
+</style>
 </head>
 <body>
 
@@ -5551,6 +5586,119 @@ html.nl[data-theme="color"][data-mode="dark"] section.mod .nl-box{background:col
   </div>
   <p style="font-size:12px">Level targets are common field values — your company spec wins where they differ.</p>
 </section>
+<section class="mod adv" id="m-adv-fec" data-title="Errors with good levels">
+  <div class="mhead"><span class="tag">Advanced</span><h2>🧾 Errors with good levels</h2>
+  <p>Levels and MER can look fine while the modem is still repairing, or losing, data. Learn to read the error counters and OFDM profiles, and you catch the jobs that pass the PHT but come back anyway.</p></div>
+  <div class="card"><h3>Codewords: corrected vs uncorrected</h3><p>Data travels in small blocks called <b>codewords</b>. Each one carries extra check bits (<b>FEC</b>, forward error correction) so the modem can repair a few damaged bits on its own.</p><ul><li><b>Corrected</b>: damaged, but repaired. The customer sees nothing.</li><li><b>Uncorrected</b>: too damaged to repair. That data is lost: pixelation, buffering, retries.</li></ul><table class="adv-t"><tr><th>What you see</th><th>What it means</th><th>What to do</th></tr><tr><td>A few corrected, rising slowly, no uncorrected</td><td>Normal background on any line</td><td>Leave it</td></tr><tr><td>Corrected climbing fast</td><td>Noise is hitting, FEC is keeping up for now</td><td>Find it before it wins: fittings, ingress</td></tr><tr><td>Uncorrected climbing</td><td>Data is being lost</td><td>A real problem, even if every level passes</td></tr></table></div>
+  <div class="card"><h3>Why levels can lie</h3><p>RX and MER are averages over a moment. <b>Impulse noise</b> (a motor, a dimmer switch, a loose fitting moving in the wind) lasts microseconds. It barely moves the average, but it wrecks codewords.</p><p>So: <b>clean levels plus climbing errors means noise, not loss.</b> Note the counters, wait a few minutes and compare. Flex each fitting and the drop while you watch them: the count jumps when you touch the bad spot.</p></div>
+  <div class="card"><h3>OFDM profiles: the modem quietly slows down</h3><p>On DOCSIS 3.1, the OFDM blocks carry data on different <b>profiles</b>: dense ones that move the most data but need high MER, and sturdier ones that move less but survive lower MER.</p><p>When a modem's MER sinks, the CMTS moves it to a sturdier profile. <b>Nothing fails.</b> The customer just gets less speed out of OFDM, most of all at busy times. If your tools show the profile, compare it with other modems on the node. A modem stuck lower than its neighbors gets treated like low MER: find the noise or the bad fitting.</p></div>
+  <div class="take"><b>Passing levels aren't the finish line.</b> On a pixelation or slow-speed call where everything passes, check the error counters before you leave.</div>
+</section>
+<section class="mod adv" id="m-adv-reflect" data-title="Micro-reflections &amp; distance to fault">
+  <div class="mhead"><span class="tag">Advanced</span><h2>🪞 Micro-reflections & distance to fault</h2>
+  <p>When signal hits something that doesn't match the cable (a kinked run, a bad fitting, an open port), part of it bounces back. That echo shows up on the scan as a ripple, and the spacing of the ripple tells you how far away the problem is.</p></div>
+  <div class="card"><h3>What causes a reflection</h3><p>RG6 is built to a steady <b>75 ohms</b>. Anything that breaks that bounces part of the signal back: a crushed or kinked cable, a staple through the jacket, a loose or bad fitting, water in the cable, an <b>open splitter port with no terminator</b>, a damaged tap port.</p><p>The signal and its echo arrive a hair apart, so they add up at some frequencies and cancel at others. On the scan that looks like a regular wave across the bars: <b>standing waves</b>.</p></div>
+  <div class="card"><h3>Measure the ripple</h3><p>Count the MHz from one peak of the ripple to the next. The bigger the spacing, the closer together the two spots that are reflecting.</p><div class="adv-calc" data-adv-calc><div class="adv-row"><label>Peak-to-peak spacing <output>8.4 MHz</output></label><input type="range" min="1" max="25" step="0.1" value="8.4"></div><div class="adv-row"><label>Cable</label><select><option value="0.85">RG6</option><option value="0.87">RG11</option><option value="0.82">Old RG59</option></select></div><svg viewBox="0 0 600 150" role="img" aria-label="Rippled scan"></svg><p class="adv-out"></p></div><p class="adv-sm">Distance in feet ≈ 492 × the cable's velocity (0.85 for RG6) ÷ spacing in MHz. On RG6 that's about <b>418 ÷ spacing</b>. It's the distance between the two spots reflecting: often one of them is where you're testing, a splitter or the modem.</p></div>
+  <div class="card"><h3>Use it on a job</h3><ol><li>See a ripple? Measure across several peaks and divide, it's more accurate than one gap.</li><li>Work out the distance.</li><li>Ask what's about that far away: a splitter, a fitting, a wall plate, an amp in the attic, an open port.</li><li>Fix or bypass that part and scan again. <b>Ripple gone means you found it.</b></li></ol></div>
+  <div class="card"><h3>ICFR and group delay</h3><p><b>ICFR</b> (in-channel frequency response) is how flat the signal is inside one channel. A ripple inside a channel fails ICFR even when the channel's average level is fine. <b>Group delay</b> means parts of the channel arrive at slightly different times, and reflections cause it too. Both point to the same fix: find the mismatch.</p></div>
+  <div class="take"><b>A ripple is a ruler.</b> Measure it before you start swapping parts.</div>
+</section>
+<section class="mod adv" id="m-adv-cause" data-title="Fingerprint the cause">
+  <div class="mhead"><span class="tag">Advanced</span><h2>🧬 Fingerprint the cause</h2>
+  <p>Different problems leave different marks on the scan. Learn the fingerprints and you'll know what to look for before you open a single fitting.</p></div>
+  <div class="card"><h3>Scan fingerprints</h3><table class="adv-t"><tr><th>Pattern</th><th>Usually</th><th>Check</th></tr><tr><td>Even drop at every frequency</td><td>Flat loss: splitters or a pad</td><td>Count the splitters. Is the modem on the right leg?</td></tr><tr><td>High end lower than the low end, more with distance</td><td>Long cable run (tilt)</td><td>Run length, cable type, old RG59</td></tr><tr><td>High end a little worse every day, changes with weather</td><td>Water in the cable or a fitting</td><td>Moisture, green corrosion, a cracked jacket</td></tr><tr><td>Ragged scan, levels jump between scans</td><td>Loose or corroded fitting, bad splitter</td><td>Flex test while you scan</td></tr><tr><td>Regular ripple</td><td>A reflection (7.2)</td><td>Measure the spacing, work out the distance</td></tr><tr><td>Deep notch in one spot</td><td>Suck-out, often on the plant side</td><td>Check at the tap. If it's there, it's the plant</td></tr></table></div>
+  <div class="card"><h3>Water and corrosion</h3><p>Water raises loss at the high frequencies first and gets worse over days. It can come and go with rain and heat. Corrosion turns copper green, and a corroded joint can start acting like a crude diode (see CPD below).</p><p>Cut back to clean, shiny copper and use new fittings. <b>Never just re-tighten a wet or green fitting.</b></p></div>
+  <div class="card"><h3>CPD: the noise corrosion makes</h3><p><b>Common path distortion.</b> A corroded connection can mix downstream channels together and create new noise that lands in the upstream, often as an evenly spaced <b>comb</b> of small spikes (commonly 6 MHz apart). Upstream SNR drops for the whole node, and it's often worse in the heat.</p><p>CPD usually lives in plant fittings and taps, but a corroded drop fitting or ground block can do it too. See a comb in the upstream? Look for corrosion before you blame ingress.</p></div>
+  <div class="take"><b>Match the pattern to the cause</b> before you pick up a tool.</div>
+</section>
+<section class="mod adv" id="m-adv-intermit" data-title="Intermittents &amp; modem logs">
+  <div class="mhead"><span class="tag">Advanced</span><h2>⏱️ Intermittents & modem logs</h2>
+  <p>The hardest calls are the ones that work fine while you're standing there. Here's how to catch a problem that comes and goes.</p></div>
+  <div class="card"><h3>Ask the right questions</h3><ul><li><b>When does it happen?</b> Hot afternoons point to a bad fitting or cable that opens up as it heats. Rain points to water. Only in the evening can point to the node being busy.</li><li><b>Every device or one?</b> One device is usually the device or its Wi-Fi, not the line.</li><li><b>Does the gateway reboot</b> (lights go out) or does it just get slow? A reboot with nothing in the log often means power: the outlet, a power strip, the cord.</li></ul></div>
+  <div class="card"><h3>Read the modem's event log</h3><table class="adv-t"><tr><th>Message</th><th>Plain English</th><th>Points to</th></tr><tr><td>T3 timeout</td><td>The modem asked the CMTS for an upstream check-in and got no answer</td><td>The upstream path: noise, TX too high, a bad fitting, ingress</td></tr><tr><td>T4 timeout</td><td>The CMTS stopped checking in with the modem, so it reset</td><td>Serious upstream trouble, or the modem lost the downstream</td></tr><tr><td>Lost sync / no downstream lock</td><td>The modem lost the downstream channels</td><td>Low RX, water, a loose fitting, a cut-out</td></tr><tr><td>Reboots with no RF errors</td><td>It lost power or crashed</td><td>Power first, then the gateway itself</td></tr></table></div>
+  <div class="card"><h3>Make it show itself</h3><ul><li><b>Flex test</b> every fitting and the drop while a scan or the error counters run.</li><li>If it fails in the heat, <b>test in the afternoon</b> or warm the suspect fitting.</li><li>Look at the <b>history</b> of the modem's levels in your tools, not just one snapshot.</li><li>Replace suspect parts in the path and <b>write down what you changed</b>, so the next tech knows.</li></ul></div>
+  <div class="take"><b>One clean snapshot doesn't prove it's fixed.</b> Check the history and the log, and test the way the problem happens.</div>
+</section>
+<section class="mod adv" id="m-adv-leak" data-title="Leakage vs ingress">
+  <div class="mhead"><span class="tag">Advanced</span><h2>🛰️ Leakage vs ingress</h2>
+  <p>Every hole in the cable works both ways: our signal leaks out, and outside noise leaks in. Fix the hole and you fix both.</p></div>
+  <div class="card"><h3>Two sides of one hole</h3><p><b>Leakage</b> is our signal escaping the cable into the air. <b>Ingress</b> is outside signal (radio, cell phones, appliances) getting into the cable. Same causes: loose or missing fittings, cracked cable, open ports, cheap splitters, a damaged jacket, bad wall plates.</p></div>
+  <div class="card"><h3>Why leakage matters</h3><p>Cable uses some of the same frequencies as aircraft radio and other services, so the FCC requires cable companies to find and fix leaks, and the plant is monitored for it. A leaking home can also hurt the neighbors' service.</p><p>And every leak is an ingress point. <b>Fix the leak and the ingress goes with it.</b></p></div>
+  <div class="card"><h3>Finding it in the home</h3><ul><li>Walk the path: drop, ground block, every splitter, every outlet.</li><li>Open splitter ports and unused outlets with nothing on them: <b>terminate them</b>.</li><li>Old RG59 jumpers, cheap splitters, devices with a loose coax port: replace them.</li><li>Leakage detectors pick up a tag signal the plant carries. Follow your market's leakage process and tools.</li></ul></div>
+  <div class="take"><b>Terminate every unused port and every open end.</b> It stops leakage and ingress at the same time.</div>
+</section>
+<section class="mod adv" id="m-adv-node" data-title="Is it me or the node?">
+  <div class="mhead"><span class="tag">Advanced</span><h2>🏘️ Is it me or the node?</h2>
+  <p>Some problems live in one house, some in the whole node. Knowing which saves a repeat and gets the right people working on it.</p></div>
+  <div class="card"><h3>Clues it's the node</h3><ul><li><b>Upstream SNR</b> is low at the tap and at the modem alike. It's shared by every modem on the node, so a low reading isn't one house's fault.</li><li>Neighbors on the same tap or node have the same complaint.</li><li>The problem is already there <b>at the tap</b> with your drop disconnected.</li><li>A suck-out or roll-off shows at the tap.</li><li>It lines up with an outage or a maintenance ticket.</li></ul></div>
+  <div class="card"><h3>Clues it's the house</h3><ul><li>Clean at the tap, bad at the ground block or inside.</li><li>Only this modem has high TX or T3 timeouts.</li><li>The problem moves or clears when you swap a fitting or splitter.</li><li>It's one device or one room.</li></ul></div>
+  <div class="card"><h3>Hand off with evidence</h3><p>When it's the plant, give maintenance what they need to act: a <b>saved tap scan</b>, RX, MER, TX and upstream SNR, photos, what you ruled out in the house and when it happens. That's what gets an RTM worked instead of bounced back.</p><p>And remember: a U31 is only for a real, service-affecting plant problem (module 0.7).</p></div>
+  <div class="take"><b>Test at the tap first.</b> It splits every problem into "mine" or "the plant's" in one step.</div>
+</section>
+<section class="mod adv" id="m-adv-ip" data-title="IP basics for techs">
+  <div class="mhead"><span class="tag">Advanced</span><h2>🌐 IP basics for techs</h2>
+  <p>A lot of "internet problems" aren't RF at all. A little networking goes a long way on slow-internet and can't-connect calls.</p></div>
+  <div class="card"><h3>Public vs private, and DHCP</h3><p>The gateway gets one <b>public IP</b> from Comcast and hands out <b>private addresses</b> (192.168.x.x or 10.x.x.x) to every device in the home. That handing out is <b>DHCP</b>.</p><p>A device showing <b>169.254.x.x</b> never got an address from the gateway. That's a Wi-Fi, cable or device problem inside the home, not the line.</p></div>
+  <div class="card"><h3>Bridge mode and customer routers</h3><p>In <b>bridge mode</b> the gateway passes the public IP straight to the customer's own router, and the gateway's Wi-Fi turns off. If the customer's router and the gateway are both routing, that's <b>double NAT</b>, and games and some apps struggle with it.</p><p>Fix it one of two ways: bridge the gateway, or use the gateway's Wi-Fi alone. When the customer has their own router, <b>test speed wired at the gateway first</b>. That's the line. Everything after it is their equipment.</p></div>
+  <div class="card"><h3>Quick reads</h3><table class="adv-t"><tr><th>You see</th><th>It means</th></tr><tr><td>169.254.x.x on a device</td><td>No address from the gateway</td></tr><tr><td>192.168.x.x or 10.x.x.x</td><td>A normal private address</td></tr><tr><td>Fast wired, slow on Wi-Fi</td><td>The Wi-Fi or the device (4.6, 4.7)</td></tr><tr><td>Slow or down wired at the gateway</td><td>The line or the gateway</td></tr><tr><td>Games say "strict NAT"</td><td>Double NAT, or ports not forwarded</td></tr></table></div>
+  <div class="take"><b>Wired at the gateway is the dividing line.</b> If it's good there, the problem is past the gateway.</div>
+</section>
+<section class="mod adv" id="m-adv-latency" data-title="Speed, latency &amp; jitter">
+  <div class="mhead"><span class="tag">Advanced</span><h2>⏲️ Speed, latency & jitter</h2>
+  <p>Fast internet isn't only about Mbps. Calls freeze and games lag on lines that test fast. Here's what's really going on.</p></div>
+  <div class="card"><h3>Three different things</h3><ul><li><b>Speed</b> (Mbps): how much data at once.</li><li><b>Latency</b> or ping (ms): how long one round trip takes.</li><li><b>Jitter</b>: how much the latency jumps around.</li></ul><p>Video calls and games care about <b>latency and jitter</b> far more than raw speed.</p></div>
+  <div class="card"><h3>Bufferbloat: fast but laggy</h3><p>When the line is busy (a cloud backup, a big upload, a game download), data queues up and latency shoots up. Speedtest.net shows latency at rest and during the download and upload. A big jump under load is <b>bufferbloat</b>.</p><p>It's usually the upload that fills up, because it's the smaller pipe. Ideas for the customer: schedule backups for overnight, a plan with more upload, or a router with QoS. It's not an RF problem, so don't chase it with the meter.</p></div>
+  <div class="card"><h3>Why two speed tests disagree</h3><p>Different servers, how far away they are, how busy they are, Wi-Fi vs wired, the device itself (4.7) and other people using the home internet at the same moment. Compare like with like: <b>same device, wired, same server</b>. The course uses Speedtest.net.</p></div>
+  <div class="take"><b>On "my calls freeze" calls,</b> look at latency under load, not just the Mbps.</div>
+</section>
+<section class="mod adv" id="m-adv-wifi" data-title="Wi-Fi and MoCA, deeper">
+  <div class="mhead"><span class="tag">Advanced</span><h2>🏠 Wi-Fi and MoCA, deeper</h2>
+  <p>Going past "move the gateway out of the cabinet": how the bands behave, why some channels drop, where pods belong and how MoCA uses the coax.</p></div>
+  <div class="card"><h3>2.4, 5 and 6 GHz</h3><ul><li><b>2.4 GHz</b> reaches farther and through walls, but it's slower and crowded (neighbors, microwaves, baby monitors).</li><li><b>5 GHz</b> is faster with a shorter range.</li><li><b>6 GHz</b> (Wi-Fi 6E and 7) is the fastest and cleanest, with the shortest range, and only newer devices use it.</li></ul><p>Wider channels are faster but pick up more interference.</p></div>
+  <div class="card"><h3>DFS channels</h3><p>Some 5 GHz channels are shared with weather and airport radar. A router on one of these <b>DFS</b> channels has to move off it when it hears radar, and devices can drop for a moment. It happens more near airports. The gateway normally picks channels on its own.</p></div>
+  <div class="card"><h3>Pods and placement</h3><p>Pods talk to the gateway over Wi-Fi (the <b>backhaul</b>). A pod too far away gets a weak link and passes that weakness on. One too close adds almost nothing. Rule of thumb: <b>about halfway</b> between the gateway and the weak area, in the open, not in a cabinet or on the floor. A wired backhaul over Ethernet beats wireless when you can run one.</p></div>
+  <div class="card"><h3>MoCA in the home</h3><p><b>MoCA</b> lets TV boxes and extenders talk to each other over the home's coax, using frequencies above the cable channels (roughly 1125 to 1675 MHz). The MoCA filter at the ground block keeps that traffic inside the house and the neighbors' out. FDX homes don't use MoCA, which is why they get the non-MoCA ground block (0.6).</p></div>
+  <div class="take"><b>Placement beats power.</b> Most Wi-Fi fixes are where the gateway and pods sit, not settings.</div>
+</section>
+<section class="mod adv" id="m-adv-plant" data-title="How the plant is designed">
+  <div class="mhead"><span class="tag">Advanced</span><h2>🏗️ How the plant is designed</h2>
+  <p>Knowing why the levels are what they are makes every scan easier to read, and makes your RTMs better.</p></div>
+  <div class="card"><h3>Amps and tilt</h3><p>Hardline loses more at high frequencies, so amps send the high end out <b>hotter</b> than the low end (output tilt). By the next amp, the cable has evened it out. That's why a tap right after an amp can show a scan that slopes up, and one at the end of the run looks flatter.</p></div>
+  <div class="card"><h3>Why tap values step down the street</h3><p>Right after an amp the hardline is hot, so the taps there have high values (23, 20) to knock it down to a good port level. Farther down the street the hardline is weaker, so the taps get smaller values (14, 11, 8). The goal: <b>about the same port level on every tap</b>.</p><p>If one tap's ports read far off from the rest of the street, something's wrong with that tap or the hardline near it. More in module 3.2.</p></div>
+  <div class="card"><h3>What maintenance does</h3><p>Maintenance techs balance amps (set levels and tilt), sweep the plant, chase ingress and CPD, and fix hardline and power supplies. A good RTM with tap scans (7.6) shows them where along the street the problem starts.</p></div>
+  <div class="take"><b>The plant is designed to look a certain way.</b> Knowing that shape is how you spot what doesn't fit.</div>
+</section>
+<section class="mod adv" id="m-adv-fdx" data-title="FDX &amp; DOCSIS 4.0, deeper">
+  <div class="mhead"><span class="tag">Advanced</span><h2>🔀 FDX & DOCSIS 4.0, deeper</h2>
+  <p>FDX sends upstream and downstream on the same frequencies at the same time. Here's how that works, and why the house has to be clean.</p></div>
+  <div class="card"><h3>Same band, both ways</h3><p>Normally the upstream and downstream use different frequencies, split apart. <b>FDX</b> lets them share a band. The node knows what it sent, so it subtracts its own echo to hear the modems: <b>echo cancellation</b>.</p><p>Echoes it doesn't expect, like reflections from bad fittings, are harder to cancel. That's why FDX is so sensitive to reflections (7.2).</p></div>
+  <div class="card"><h3>Neighbors can interfere</h3><p>On FDX, one home's upstream can land on a neighbor's downstream in the same band. The system groups the modems that can hear each other and schedules them so they don't talk over each other. A home with poor isolation (cheap splitters, open ports, leakage) can still hurt a neighbor's service.</p></div>
+  <div class="card"><h3>What changes for you</h3><ul><li>FDX gear: the XB10 gateway and the non-MoCA ground block, no MoCA (0.6).</li><li>Keep reflections low: good fittings, no kinks, every unused port terminated.</li><li>Don't add splitters you don't need.</li><li>Follow your market's FDX standards for levels and TX.</li></ul></div>
+  <div class="take"><b>FDX rewards a clean install</b> more than any other plant. The small stuff matters here.</div>
+</section>
+<section class="mod adv" id="m-adv-cases" data-title="Case files">
+  <div class="mhead"><span class="tag">Advanced</span><h2>🗂️ Case files</h2>
+  <p>Six jobs from the field. Read the clues, decide what's wrong and your first move, then tap to check yourself.</p></div>
+  <div class="card"><h3>Pixelation on a few channels</h3><p class="adv-clue">The clues</p><p>RX +2, MER 38 on average, PHT passes. Uncorrected codewords climb on two channels. The outdoor fitting at the ground block is weathered.</p><details class="adv-case"><summary>Show the answer</summary><p>Noise bursts getting in through the bad outdoor fitting. Replace it, then watch the counters: they should stop climbing. (7.1, 7.5)</p></details></div>
+  <div class="card"><h3>A ripple you can measure</h3><p class="adv-clue">The clues</p><p>Clean at the tap. Inside, the scan has a regular ripple with peaks about 8.4 MHz apart on RG6. There's a 2-way splitter in the attic with one port open.</p><details class="adv-case"><summary>Show the answer</summary><p>418 ÷ 8.4 ≈ 50 ft, about where the attic splitter is. Terminate the open port (or replace the splitter) and re-scan: the ripple should be gone. (7.2)</p></details></div>
+  <div class="card"><h3>Drops every afternoon</h3><p class="adv-clue">The clues</p><p>The modem log is full of T3 timeouts. TX reads 52 in the morning and climbs toward 55 by 3 pm. The ground block is green with corrosion.</p><details class="adv-case"><summary>Show the answer</summary><p>A corroded connection opening up in the heat on the upstream path. Cut back, new fittings and a new ground block, bond it correctly, then check TX again. (7.3, 7.4)</p></details></div>
+  <div class="card"><h3>Slow in the evenings, and the neighbors too</h3><p class="adv-clue">The clues</p><p>PHT passes and the levels are good. Upstream SNR is low at the tap. Two neighbors on the same tap report the same thing.</p><details class="adv-case"><summary>Show the answer</summary><p>Node or plant, not the house. Save the tap scan, note the readings and the times, and hand it off with that evidence. (7.6)</p></details></div>
+  <div class="card"><h3>"Strict NAT" on the game console</h3><p class="adv-clue">The clues</p><p>Speeds are fine. The customer has their own router plugged into the gateway, and both are handing out addresses.</p><details class="adv-case"><summary>Show the answer</summary><p>Double NAT. Put the gateway in bridge mode or take the extra router out of the path. (7.7)</p></details></div>
+  <div class="card"><h3>Video calls freeze during uploads</h3><p class="adv-clue">The clues</p><p>900 down / 35 up. Latency sits at 15 ms, then jumps to 400 ms during the upload part of the test. A cloud backup runs all day.</p><details class="adv-case"><summary>Show the answer</summary><p>Bufferbloat on the upload. Schedule the backup for overnight, or look at a plan with more upload. Not an RF problem. (7.8)</p></details></div>
+</section>
+<script>/* 7.2 distance to fault */
+(function(){ var es=document.documentElement.lang==='es';
+  [].forEach.call(document.querySelectorAll('[data-adv-calc]'),function(w){ var r=w.querySelector('input'),s=w.querySelector('select'),o=w.querySelector('output'),sv=w.querySelector('svg'),out=w.querySelector('.adv-out'),NS='http://www.w3.org/2000/svg';
+    function mk(n,a,t){ var e=document.createElementNS(NS,n); for(var k in a) e.setAttribute(k,a[k]); if(t!=null) e.textContent=t; return e; }
+    function draw(){ var sp=+r.value,v=+s.value,d=Math.round(492*v/sp); o.textContent=sp.toFixed(1)+' MHz';
+      out.textContent=(es?'≈ '+d+' pies entre los dos puntos que reflejan':'≈ '+d+' ft between the two spots that are reflecting');
+      while(sv.firstChild) sv.removeChild(sv.firstChild); var f0=400,span=100,W=600,H=150,base=128,ph=Math.PI/2;
+      for(var i=0;i<100;i++){ var f=f0+i,lv=60+22*Math.sin(2*Math.PI*(f-f0)/sp+ph),x=6+i*(W-12)/100; sv.appendChild(mk('rect',{x:x,y:base-lv,width:(W-12)/100-1.2,height:lv,fill:'#c8d3e0',opacity:.9})); }
+      var p1=f0+(2*sp<=span?sp:0), p2=p1+sp; if(p2<=f0+span){ var x1=6+(p1-f0)*(W-12)/100+2,x2=6+(p2-f0)*(W-12)/100+2; ['#ffd84a'].forEach(function(c){ sv.appendChild(mk('line',{x1:x1,y1:22,x2:x1,y2:base,stroke:c,'stroke-width':2,'stroke-dasharray':'4 3'})); sv.appendChild(mk('line',{x1:x2,y1:22,x2:x2,y2:base,stroke:c,'stroke-width':2,'stroke-dasharray':'4 3'})); sv.appendChild(mk('line',{x1:x1,y1:18,x2:x2,y2:18,stroke:c,'stroke-width':2})); sv.appendChild(mk('text',{x:Math.max(36,Math.min(W-36,(x1+x2)/2)),y:13,'text-anchor':'middle',fill:c,'font-size':12,'font-weight':700,'font-family':'Inter,system-ui,sans-serif'},sp.toFixed(1)+' MHz')); }); }
+      sv.appendChild(mk('text',{x:8,y:146,fill:'#8b97a8','font-size':10.5,'font-family':'Inter,system-ui,sans-serif'},'400 MHz')); sv.appendChild(mk('text',{x:W-8,y:146,'text-anchor':'end',fill:'#8b97a8','font-size':10.5,'font-family':'Inter,system-ui,sans-serif'},'500 MHz')); }
+    r.addEventListener('input',draw); s.addEventListener('change',draw); draw(); }); })();
+</script>
+
 
 <div class="pnav" id="pnav"><button id="prev">← Previous</button><button id="next">Next →</button></div>
 <p style="text-align:center;color:var(--mut);font-size:12px;margin-top:28px">RF Field Training · built for ITG field techs · scans and values are illustrative teaching data</p>
@@ -5564,10 +5712,11 @@ var GROUPS=[{n:0,name:'Get started',ids:['start','uniform','ladder','maps','tool
   {n:3,name:'Read the meter',ids:['windows','tap','scan','split','iscan','pht']},
   {n:4,name:'Troubleshoot',ids:['impairments','localize','pixel','upstream','fdx','wifi','wifical','calls','realscans']},
   {n:5,name:'Close it out',ids:['leave','quiz']},
-  {n:6,name:'Reference',ids:['cheat','glossary']}];
-var MODCODE={}, MODGRP={}, NOPROG={start:1,quiz:1,cheat:1,glossary:1};
+  {n:6,name:'Reference',ids:['cheat','glossary']},
+  {n:7,name:'Advanced',ids:['adv-fec', 'adv-reflect', 'adv-cause', 'adv-intermit', 'adv-leak', 'adv-node', 'adv-ip', 'adv-latency', 'adv-wifi', 'adv-plant', 'adv-fdx', 'adv-cases']}];
+var MODCODE={}, MODGRP={}, NOPROG={start:1,quiz:1,cheat:1,glossary:1,'adv-fec':1,'adv-reflect':1,'adv-cause':1,'adv-intermit':1,'adv-leak':1,'adv-node':1,'adv-ip':1,'adv-latency':1,'adv-wifi':1,'adv-plant':1,'adv-fdx':1,'adv-cases':1};
 GROUPS.forEach(function(g){ g.ids.forEach(function(id,i){ MODCODE[id]=g.n+'.'+(i+1); MODGRP[id]=g; }); });
-function grpLabel(g){ return (g.n>=1&&g.n<=5?g.n+' · ':'')+g.name; }
+function grpLabel(g){ return ((g.n>=1&&g.n<=5)||g.n===7?g.n+' · ':'')+g.name; }
 (function(){
   "use strict";
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -7148,7 +7297,7 @@ function grpLabel(g){ return (g.n>=1&&g.n<=5?g.n+' · ':'')+g.name; }
   /* ================= Router ================= */
   var MODS=[].slice.call(document.querySelectorAll('section.mod')).map(function(s){ return {id:s.id.replace(/^m-/,''), el:s, title:s.getAttribute('data-title')}; });
   var nav=$('nav'), mgridEl=$('mgrid');
-  var blurbs={basics:'How cable works, end to end — headend to modem. Start here.',
+  var blurbs={'adv-fec':"Corrected vs uncorrected codewords, and OFDM profiles: why a line can pass and still fail the customer.",'adv-reflect':"A ripple on the scan is a ruler: measure its spacing and you know how far away the bad spot is.",'adv-cause':"Each problem leaves its own mark on the scan. Read the pattern before you pick up a tool.",'adv-intermit':"The problem that works fine while you're there: how to make it show itself, and what the modem log is telling you.",'adv-leak':"Every hole in the cable works both ways: our signal leaks out, outside noise leaks in.",'adv-node':"Some problems live in one house, some in the whole node. Tell them apart and hand off with evidence.",'adv-ip':"DHCP, public vs private IPs, bridge mode and double NAT: the networking behind a lot of \"internet\" calls.",'adv-latency':"Why calls freeze and games lag on lines that test fast: latency, jitter and bufferbloat.",'adv-wifi':"Bands, DFS channels, pod placement and how MoCA uses the home's coax.",'adv-plant':"Amps, tilt and why tap values step down the street: why the levels are what they are.",'adv-fdx':"How upstream and downstream share one band, and why FDX homes have to be cleaner.",'adv-cases':"Real-world puzzles that pull the whole advanced section together. Read the clues, make the call, then check.",basics:'How cable works, end to end — headend to modem. Start here.',
     talk:'What the CMTS does, how a modem gets online, and why one bad house hurts the node.',
     decibel:'dB vs dBmV, and why signal math is just adding.',
     'rx-tx':'Two directions on one cable, split by frequency.',
@@ -7186,11 +7335,11 @@ function grpLabel(g){ return (g.n>=1&&g.n<=5?g.n+' · ':'')+g.name; }
     cheat:'Every limit and number on one printable page.',
     quiz:'40 questions and field scenarios from every module, with your score.',
     glossary:'Plain-English definitions for 60+ terms — search it or quiz yourself.'};
-  var ICON={ladder:'🪜 ',walk:'🤝 ',uniform:'👕 ',realscans:'🔬 ',basics:'🧭 ',talk:'🔁 ',calls:'📞 ',wifi:'📶 ',wifical:'🧮 ',maps:'🗺️ ',iscan:'📡 ',bond:'⚡ ',equip:'📦 ',tools:'🧰 ',stock:'🚚 ',score:'🎯 ',sim:'🕹️ ',qcx:'📸 ',ug:'⛏️ ',mdu:'🏢 ',leave:'✅ ',quiz:'🏁 ',cheat:'📋 ',glossary:'📖 '}, KICK={ladder:'SAFETY FIRST',walk:'CLOSE IT OUT',uniform:'BEFORE YOU START',basics:'BEFORE YOU START',talk:'BEFORE YOU START · PART 2',calls:'PUTTING IT TOGETHER',maps:'FIELD TOOLS',iscan:'EVERY JOB',bond:'EVERY JOB',qcx:'WHAT GOOD LOOKS LIKE',leave:'EVERY JOB',quiz:'CHECK YOURSELF',cheat:'REFERENCE',glossary:'REFERENCE'}, cnt=0;
+  var ICON={'adv-fec':'🧾 ','adv-reflect':'🪞 ','adv-cause':'🧬 ','adv-intermit':'⏱️ ','adv-leak':'🛰️ ','adv-node':'🏘️ ','adv-ip':'🌐 ','adv-latency':'⏲️ ','adv-wifi':'🏠 ','adv-plant':'🏗️ ','adv-fdx':'🔀 ','adv-cases':'🗂️ ',ladder:'🪜 ',walk:'🤝 ',uniform:'👕 ',realscans:'🔬 ',basics:'🧭 ',talk:'🔁 ',calls:'📞 ',wifi:'📶 ',wifical:'🧮 ',maps:'🗺️ ',iscan:'📡 ',bond:'⚡ ',equip:'📦 ',tools:'🧰 ',stock:'🚚 ',score:'🎯 ',sim:'🕹️ ',qcx:'📸 ',ug:'⛏️ ',mdu:'🏢 ',leave:'✅ ',quiz:'🏁 ',cheat:'📋 ',glossary:'📖 '}, KICK={ladder:'SAFETY FIRST',walk:'CLOSE IT OUT',uniform:'BEFORE YOU START',basics:'BEFORE YOU START',talk:'BEFORE YOU START · PART 2',calls:'PUTTING IT TOGETHER',maps:'FIELD TOOLS',iscan:'EVERY JOB',bond:'EVERY JOB',qcx:'WHAT GOOD LOOKS LIKE',leave:'EVERY JOB',quiz:'CHECK YOURSELF',cheat:'REFERENCE',glossary:'REFERENCE'}, cnt=0;
   MODS.forEach(function(m){ m.code=MODCODE[m.id]||''; m.grp=MODGRP[m.id]; m.num=NOPROG[m.id]?0:++cnt; });
   function num(m){ return m.num; }
   function label(i){ var m=MODS[i]; return (m.code?m.code+' ':'')+(ICON[m.id]||'')+m.title; }
-  var lastG=null, lastCG=null, curTrack=null, GCOL=['#10a86a','#138ea0','#c27a10','#3f6be0','#e0446a','#7c3aed','#6b7a90'], CICON={decibel:'🔊','rx-tx':'↕️',quality:'🎯',drop:'🔌',windows:'📏',tap:'🔩',scan:'📈',pht:'🧪',impairments:'⚠️',localize:'🔍',pixel:'📺',upstream:'⬆️',fdx:'🚀',split:'🧩'};
+  var lastG=null, lastCG=null, curTrack=null, GCOL=['#10a86a','#138ea0','#c27a10','#3f6be0','#e0446a','#7c3aed','#6b7a90','#e0a106'], CICON={decibel:'🔊','rx-tx':'↕️',quality:'🎯',drop:'🔌',windows:'📏',tap:'🔩',scan:'📈',pht:'🧪',impairments:'⚠️',localize:'🔍',pixel:'📺',upstream:'⬆️',fdx:'🚀',split:'🧩'};
   MODS.forEach(function(m,i){
     if(m.grp && m.grp!==lastG){ lastG=m.grp; var h=document.createElement('div'); h.className='ngrp'; h.textContent=grpLabel(m.grp); nav.appendChild(h); }
     var a=document.createElement('a'); a.href='#'+m.id; a.innerHTML=(m.code?'<span>'+m.code+'</span>':'')+(ICON[m.id]||'')+m.title; a.setAttribute('data-id',m.id); nav.appendChild(a);
@@ -7725,6 +7874,17 @@ function grpLabel(g){ return (g.n>=1&&g.n<=5?g.n+' · ':'')+g.name; }
   (function(){
     // [question, options (first one is right), why]
     var QC={
+      "adv-fec":[["RX and MER pass, but uncorrected codewords keep climbing. What's most likely?", ["Noise is hitting the line in short bursts", "The signal is too weak", "Nothing: the PHT passed"], "Short noise bursts barely move the averages but destroy codewords. Look for loose or weathered fittings and ingress."], ["A rising corrected count with zero uncorrected usually means…", ["FEC is fixing small hits: watch it, no data is lost yet", "The modem is broken", "The line is too hot"], "Corrected means repaired. It becomes a problem when it climbs fast or uncorrected starts to rise."]],
+      "adv-reflect":[["Ripple peaks are about 4.2 MHz apart on RG6. About how far apart are the two reflecting spots?", ["About 100 ft", "About 10 ft", "About 1,000 ft"], "418 ÷ 4.2 ≈ 100 ft."], ["Which of these does NOT usually cause a reflection?", ["An unused splitter port with a terminator on it", "A kinked cable", "A loose fitting"], "A terminator gives the port the 75 ohms it expects, so nothing bounces back. Open ports, kinks and loose fittings do."]],
+      "adv-cause":[["The high end is lower than last week and the jacket is cracked near the ground block. Most likely?", ["Water in the cable", "A 4-way splitter", "Normal tilt"], "Water hits the high end first and gets worse over time. A cracked jacket is how it gets in."], ["Evenly spaced small spikes across the upstream often point to…", ["CPD from corrosion", "A long drop", "An open wall plate"], "A comb of evenly spaced products is the classic CPD look. Corroded connections create it."]],
+      "adv-intermit":[["The modem log shows repeated T3 timeouts. Where do you look first?", ["The upstream path: noise, TX, fittings", "The Wi-Fi settings", "The TV box"], "T3 means the upstream check-ins aren't getting through. That's the return path."], ["Internet drops every hot afternoon and is fine at night. Most likely?", ["A loose or bad fitting that opens up as it heats", "Too many devices at night", "The wrong Wi-Fi channel"], "Heat makes metal and cable expand. A marginal fitting can open up in the afternoon and close again at night."]],
+      "adv-leak":[["Why does fixing a leak often fix ingress too?", ["They come through the same holes in the cable", "Leakage boosts the signal", "They're unrelated"], "A hole that lets signal out lets noise in."], ["An unused splitter port in the attic is open. What do you do?", ["Put a terminator on it", "Leave it for next time", "Tape over it"], "A terminator closes the port properly: no leakage, no ingress, no reflection."]],
+      "adv-node":[["Upstream SNR is low at the tap and at the modem, and two neighbors complain. Whose problem is it?", ["Most likely the node or plant", "The customer's splitter", "The Wi-Fi"], "Upstream SNR is shared node-wide, and neighbors seeing it too points to the plant."], ["What makes an RTM most likely to get fixed?", ["A saved tap scan, readings, photos and what you ruled out", "Just the account number", "A note that says \"bad signal\""], "Evidence lets maintenance go straight to the problem."]],
+      "adv-ip":[["A laptop shows an IP of 169.254.12.7. What does that tell you?", ["It never got an address from the gateway", "It's on the public internet", "The line is too hot"], "169.254 is what a device gives itself when DHCP fails."], ["The customer has their own router plugged into the gateway, and their games say \"strict NAT\". Likely cause?", ["Double NAT: two routers routing", "Low RX", "A missing terminator"], "Bridge the gateway or drop one router so only one is doing the routing."]],
+      "adv-latency":[["The test shows 900 Mbps, but latency jumps from 15 ms to 300 ms during the upload part. What's going on?", ["Bufferbloat: the line is queuing under load", "The line is perfect", "Low RX"], "Latency that balloons only under load is bufferbloat, usually on the upload."], ["What matters most for a smooth video call?", ["Low, steady latency and jitter", "The highest download speed", "How close the gateway is to the TV"], "Calls need data on time more than lots of data."]],
+      "adv-wifi":[["Devices drop off Wi-Fi for a few seconds now and then, in a home near the airport. A possible cause?", ["DFS: the router moving off a radar channel", "Low RX", "A bad ground block"], "DFS channels have to clear out when radar is heard."], ["Where does a pod usually work best?", ["About halfway to the weak area, in the open", "Right next to the gateway", "Inside a cabinet at the far end"], "Halfway keeps a strong link to the gateway and still covers the weak area."]],
+      "adv-plant":[["Why do taps far down the street have lower values?", ["The hardline is weaker there, so they take less off", "They're older taps", "They feed bigger houses"], "Tap values step down to keep the port levels about the same."], ["The tap right after an amp shows a scan sloping up toward the high end. A problem?", ["Usually not: amps send the high end out hotter", "Yes, RTM it right away", "It means water in the cable"], "That's the amp's output tilt. It evens out along the cable."]],
+      "adv-fdx":[["Why are reflections a bigger deal on FDX?", ["The node has to cancel echoes to hear the upstream in the same band", "FDX uses thinner cable", "They aren't"], "Unexpected echoes from bad fittings are hard to cancel, so they hurt the shared band."], ["On FDX, why do terminators and good splitters matter more?", ["Poor isolation lets one home's upstream bother a neighbor's downstream", "They boost the speed", "The uniform policy requires them"], "Good isolation keeps each home's signal where it belongs."]],
       "tools":[["You're about to work near power, the electric meter or a ground. What do you grab first?", ["The non-contact voltage tester", "Your meter, to read RX", "The terminator tool"], "Check for live AC voltage with the voltage tester before you touch anything near power."], ["How tight does an F-connector fitting go?", ["Wrench-tight, with the 7/16\" wrench", "Finger-tight", "As tight as the drill will drive it"], "Fittings get wrench-tight, not finger-tight. The 7/16\" wrench fits F-connectors."]],
       "stock":[["Which cable has the orange jacket?", ["Underground cable", "Aerial cable", "White RG6"], "Orange is the underground cable, made to hold up buried. Aerial is the black one."], ["What goes on the drop at the tap or pedestal?", ["A drop tag with the house number", "A green bonding tag", "Nothing, the map shows it"], "The house-number tag tells the next tech which drop feeds which home."]],
       "score":[["You run the ingress scan in the driveway, then go on the job. Does it pass tool usage?", ["No: the scan has to come after your on-job time", "Yes, any clean scan counts", "Only if the customer is home"], "The scan is timestamped. One from before you went on the job doesn't count, even if it was clean."], ["When does a U31 service-affecting RTM take a job out of tool usage?", ["When you proved the problem is in the plant at the tap and it's hurting the customer's service", "Any time the PHT fails", "When the job runs long"], "It has to be real and service affecting. If it's clean at the tap, it's yours to fix, not an RTM."]],
@@ -7812,7 +7972,7 @@ function grpLabel(g){ return (g.n>=1&&g.n<=5?g.n+' · ':'')+g.name; }
     var cards=[].slice.call(mgridEl.querySelectorAll('.mcard'));
 
     // Desktop home board (design C1): one card per group, one tile per module; repainted with the progress below.
-    var DKL={done:'Done',next:'Up next',mod:'MODULE',of:' of ',dn:' done',ref:'Reference',mods:' modules done',locked:'LOCKED',start:'▶ Start: ',cont:'▶ Continue: ',all:'All modules done. Take the final quiz →',sub:function(g,m){return g+' groups · '+m+' modules · easiest to hardest';}}, dkTiles=[], dkGroups=[];
+    var DKL={adv:"After the final quiz",done:'Done',next:'Up next',mod:'MODULE',of:' of ',dn:' done',ref:'Reference',mods:' modules done',locked:'LOCKED',start:'▶ Start: ',cont:'▶ Continue: ',all:'All modules done. Take the final quiz →',sub:function(g,m){return g+' groups · '+m+' modules · easiest to hardest';}}, dkTiles=[], dkGroups=[];
     (function(){
       var board=document.getElementById('dk-board'); if(!board) return;
       var cardOf={}; cards.forEach(function(c){ cardOf[c.getAttribute('data-id')]=c; });
@@ -7836,7 +7996,7 @@ function grpLabel(g){ return (g.n>=1&&g.n<=5?g.n+' · ':'')+g.name; }
       if(!dkTiles.length) return;
       dkTiles.forEach(function(a){ var id=a.getAttribute('data-id'), d=!!P.done[id], nx=!d&&id===resume&&n<tot; a.classList.toggle('done',d); a.classList.toggle('next',nx); a.querySelector('.dk-st').textContent=d?DKL.done:(nx?DKL.next:''); });
       dkGroups.forEach(function(o){ var d=o.ids.filter(function(id){ return P.done[id]; }).length, t=o.ids.length;
-        o.el.querySelector('small').textContent=t?d+DKL.of+t+DKL.dn:DKL.ref; o.el.querySelector('.dk-ring').setAttribute('stroke-dasharray',(t?d/t*113.1:0).toFixed(1)+' 113.1'); });
+        o.el.querySelector('small').textContent=t?d+DKL.of+t+DKL.dn:(o.g.n===7?DKL.adv:DKL.ref); o.el.querySelector('.dk-ring').setAttribute('stroke-dasharray',(t?d/t*113.1:0).toFixed(1)+' 113.1'); });
       var pct=Math.round(n/tot*100), el=function(i){ return document.getElementById(i); };
       el('dk-pct').textContent=pct; el('dk-bar').style.width=pct+'%'; el('dk-meta').textContent=n+DKL.of+tot+DKL.mods; el('dk-lock').textContent=DKL.locked;
       var go=el('dk-go'); if(rm&&n<tot){ go.textContent=(n||P.last?DKL.cont:DKL.start)+(rm.code?rm.code+' · ':'')+rm.title; go.href='#'+rm.id; } else { go.textContent=DKL.all; go.href='#quiz'; }
@@ -8284,7 +8444,7 @@ body.toolmode.tm-in #tm-hub{display:none}
 </script>
 <script>/* new-look preview: icons + emoji cleanup */
 (function(){ if(!document.documentElement.classList.contains('nl')||document.documentElement.getAttribute('data-theme')!=='color') return;
-  var I={start:'<circle cx="12" cy="12" r="9"/><path d="M10 8.5l5.5 3.5-5.5 3.5z"/>',
+  var I={'adv-fec':'<path d="M5 4h14v16H5z"/><path d="M8 8h8M8 12h5M8 16h3"/><path d="M15 15l1.5 1.5L19 14"/>','adv-reflect':'<path d="M3 12c2-4 4-4 6 0s4 4 6 0 4-4 6 0"/><path d="M3 18h18" stroke-dasharray="2 2"/>','adv-cause':'<circle cx="10" cy="10" r="6"/><path d="M20 20l-5.6-5.6M7.5 10h5M10 7.5v5"/>','adv-intermit':'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/>','adv-leak':'<path d="M4 12h9"/><path d="M15 8a6 6 0 010 8M18 5a10 10 0 010 14"/>','adv-node':'<path d="M3 12l5-4 5 4v8H3zM13 12l4-3 4 3v8h-8"/>','adv-ip':'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>','adv-latency':'<path d="M4 16a8 8 0 1116 0"/><path d="M12 16l4-5"/><path d="M3 20h18"/>','adv-wifi':'<path d="M3 11l9-7 9 7v9H3z"/><path d="M8.5 15a5 5 0 017 0M12 18h.01"/>','adv-plant':'<path d="M3 20h18M6 20V9l6-5 6 5v11M10 20v-5h4v5"/>','adv-fdx':'<path d="M4 9h13M13 5l4 4-4 4M20 15H7M11 11l-4 4 4 4"/>','adv-cases':'<path d="M3 7h6l2 2h10v10H3z"/><path d="M8 14h8"/>',start:'<circle cx="12" cy="12" r="9"/><path d="M10 8.5l5.5 3.5-5.5 3.5z"/>',
     uniform:'<path d="M8 3L4 6l2 3.5 1.5-1V21h9V8.5l1.5 1L20 6l-4-3c-1 1.5-2.4 2-4 2s-3-.5-4-2z"/>',
     ladder:'<path d="M8 3v18M16 3v18M8 7h8M8 11h8M8 15h8M8 19h8"/>',
     maps:'<path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/>',
@@ -8322,7 +8482,7 @@ body.toolmode.tm-in #tm-hub{display:none}
     cheat:'<path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/>',
     glossary:'<path d="M4 5a2 2 0 012-2h14v16H6a2 2 0 00-2 2zM4 5v16M8 7h8"/>'};
   function svg(p){ return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>'; }
-  var EMO=/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{1F1E6}-\u{1F1FF}]\uFE0F?\u200D?\s?/gu;
+  var EMO=/[\u{1F000}-\u{1FAFF}\u{2300}-\u{23FF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{1F1E6}-\u{1F1FF}]\uFE0F?\u200D?\s?/gu;
   function strip(root){ var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null), n; while((n=w.nextNode())){ if(EMO.test(n.nodeValue)){ EMO.lastIndex=0; n.nodeValue=n.nodeValue.replace(EMO,''); } EMO.lastIndex=0; } }
   function run(){
     [].forEach.call(document.querySelectorAll('.dk-tile'),function(a){ var p=I[a.getAttribute('data-id')]; var e=a.querySelector('.dk-e'); if(p&&e&&!e.firstElementChild) e.innerHTML=svg(p); });
@@ -8339,7 +8499,7 @@ body.toolmode.tm-in #tm-hub{display:none}
     [].forEach.call(document.querySelectorAll('.pnav, .mbar'),strip);
     var bd=document.getElementById('dk-board');
     if(bd&&!bd.dataset.nl){ var gs=[].slice.call(bd.querySelectorAll('.dk-grp'));
-      if(gs.length===7){ bd.dataset.nl=1; var big=gs[4], ts=[].slice.call(big.querySelectorAll('.dk-tile')), cw=document.createElement('div'); cw.className='dk-cols';
+      if(gs.length>=7){ bd.dataset.nl=1; var big=gs[4], ts=[].slice.call(big.querySelectorAll('.dk-tile')), cw=document.createElement('div'); cw.className='dk-cols';
         ts.forEach(function(t){ cw.appendChild(t); }); big.appendChild(cw); big.classList.add('wide');
         var half=Math.ceil(ts.length/2); if(ts[half]) ts[half].classList.add('c2top');
         var es=document.documentElement.lang==='es', base=es?'training-es.html':'training.html';
@@ -8352,7 +8512,8 @@ body.toolmode.tm-in #tm-hub{display:none}
           a.innerHTML='<span class="dk-e">'+svg(x[1])+'</span><span class="dk-tx"><span class="dk-n"></span><span class="dk-t"></span></span><span class="dk-st"></span>';
           a.querySelector('.dk-n').textContent=L.k; a.querySelector('.dk-t').textContent=L.a[i]; tc.appendChild(a); });
         var mo=document.createElement('a'); mo.className='dk-more'; mo.href=base+'?tools#t'; mo.textContent=L.m; tc.appendChild(mo);
-        bd.appendChild(tc); } }
+        bd.insertBefore(tc,gs[7]||null);
+        if(gs[7]){ var ag=gs[7], at=[].slice.call(ag.querySelectorAll('.dk-tile')), c3=document.createElement('div'); c3.className='dk-cols3'; at.forEach(function(t){ c3.appendChild(t); }); ag.appendChild(c3); ag.classList.add('wide3'); } } }
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',run); else run();
   addEventListener('load',function(){ run(); setTimeout(run,600); }); addEventListener('hashchange',function(){ setTimeout(run,50); });
