@@ -1963,7 +1963,7 @@ html.nl[data-theme="color"] .dk-cols3 .dk-tile::before{display:none}
     #db-build .dbtip{font-size:13px;margin-top:10px;padding:8px 11px;border-radius:9px;background:color-mix(in srgb,var(--warn) 14%,var(--panel2));border:1px solid color-mix(in srgb,var(--warn) 45%,var(--line))}
     #db-build .dbtip:empty{display:none}
     </style>
-      <div class="ctl"><label for="db-start">Signal at the tap</label><input type="range" id="db-start" min="0" max="25" step="0.5" value="15"><output id="db-startv">15.0 dBmV</output></div>
+      <div class="ctl"><label for="db-start">Signal at the tap</label><input type="range" id="db-start" min="0" max="25" step="0.5" value="9"><output id="db-startv">9.0 dBmV</output></div>
       <div id="db-view"></div>
       <div class="dbtip" id="db-tip"></div>
     </div>
@@ -3502,7 +3502,7 @@ html.nl[data-theme="color"] .dk-cols3 .dk-tile::before{display:none}
     <div class="tp-read" id="tp-read"></div>
     <div class="svgwrap"><svg id="tp-scan" viewBox="0 0 760 300" role="img" aria-label="Downstream scan at the selected tap port"></svg></div>
     <div class="take" id="tp-take"></div>
-    <p style="font-size:12px;margin:10px 0 0">Amp output, cable loss and through losses are example design numbers to show the pattern — real lines vary. The tap values and spacing match our local maps.</p>
+    <p style="font-size:12px;margin:10px 0 0">Port levels are tuned to our team’s real tap scans (186 XM tap scans, Dec 2026: the middle tap reads about +8 at the low end, +11 at the high end, +3 of tilt). Amp output and losses are example numbers to show the pattern — real lines vary. The tap values and spacing match our local maps.</p>
   </div>
 
   <div class="card">
@@ -3568,7 +3568,7 @@ html.nl[data-theme="color"] .dk-cols3 .dk-tile::before{display:none}
     <h3>Build a drop: length &amp; tilt</h3>
     <p>Coax eats more signal as frequency goes up, so a long run tilts <span class="k">downhill</span>. The tap itself can also arrive tilted. Build a drop and see what the run length and the tap's tilt do to it.</p>
     <div class="ctl"><label for="sc-len">RG6 run length</label><input type="range" id="sc-len" min="20" max="200" step="5" value="100"><output id="sc-lenv"></output></div>
-    <div class="ctl"><label for="sc-tt">Tilt at the tap</label><input type="range" id="sc-tt" min="-10" max="10" step="1" value="0"><output id="sc-ttv"></output></div>
+    <div class="ctl"><label for="sc-tt">Tilt at the tap</label><input type="range" id="sc-tt" min="-10" max="10" step="1" value="3"><output id="sc-ttv"></output></div>
     <div class="crow"><span class="clab">Add a fault</span><div class="flts" id="sc-flt">
       <button data-f="roll">📉 Roll-off</button><button data-f="suck">🕳 Suck-out</button><button data-f="ripple">〰 Standing waves</button><button data-f="ingress">📡 Ingress</button>
     </div></div>
@@ -6728,13 +6728,13 @@ function grpLabel(g){ return ((g.n>=1&&g.n<=5)||g.n===7?g.n+' · ':'')+g.name; }
   /* ================= The tap ================= */
   (function(){
     var svg=$('tp-street'); if(!svg) return;
-    var VALS=[23,20,17,14,11,8], THRU={23:0.6,20:0.8,17:1.0,14:1.4,11:2.0,8:0}, SPAN=150, CAB=1.3, AMPH=42, AMPL=32, sel=0, fault='none';
+    var VALS=[23,20,17,14,11,8], THRU={23:0.6,20:0.8,17:1.0,14:1.4,11:2.0,8:0}, SPAN=150, CAB=1.3, AMPH=36, AMPL=29, sel=0, fault='none';
     function cab(f){ return CAB*Math.sqrt(f/1002); }
     function line(){ var hi=AMPH, lo=AMPL, out=[];
       VALS.forEach(function(v,i){ hi-=cab(1002)*SPAN/100; lo-=cab(108)*SPAN/100;
         if(fault==='plant' && i===2){ hi-=9; lo-=2.5; }
         var ph=hi-v, pl=lo-v; if(fault==='port' && i===3){ ph-=10; pl-=10; }
-        out.push({v:v,inH:hi,inL:lo,pH:ph,pL:pl,tx:Math.round(36+(v-8)*0.47)});
+        out.push({v:v,inH:hi,inL:lo,pH:ph,pL:pl,tx:Math.round(39+(v-8)*0.4)});
         hi-=THRU[v]; lo-=THRU[v]; });
       return out; }
     function fmt1(x){ return (x>0?'+':'')+x.toFixed(1); }
@@ -6744,7 +6744,7 @@ function grpLabel(g){ return ((g.n>=1&&g.n<=5)||g.n===7?g.n+' · ':'')+g.name; }
       svg.appendChild(el('path',{d:'M34 48 L84 70 L34 92 Z',fill:'color-mix(in srgb,var(--dot) 22%,var(--panel2))',stroke:'var(--dot)','stroke-width':2}));
       svg.appendChild(txt(52,112,'AMP','middle','var(--dot)',12));
       L.forEach(function(t,i){ var cx=x0+dx*i+dx/2, g=el('g',{style:'cursor:pointer'}), on=i===sel;
-        var expected=Math.abs(t.pH-17.2)<2.5, bad=!expected;
+        var expected=Math.abs(t.pH-11.3)<2.5, bad=!expected;
         g.appendChild(el('rect',{x:cx-24,y:52,width:48,height:36,rx:7,fill:on?'color-mix(in srgb,var(--acc) 22%,var(--panel2))':'var(--panel2)',stroke:on?'var(--acc)':'var(--line)','stroke-width':on?2.5:1.5}));
         g.appendChild(txt(cx,76,String(t.v),'middle','var(--ink)',16));
         g.appendChild(el('line',{x1:cx,y1:88,x2:cx,y2:142,stroke:bad?'#ff5c61':'var(--warn)','stroke-width':2,'stroke-dasharray':'4 3'}));
@@ -6760,13 +6760,13 @@ function grpLabel(g){ return ((g.n>=1&&g.n<=5)||g.n===7?g.n+' · ':'')+g.name; }
         '<div class="stat"><small>Tap value</small><b>'+t.v+'</b><small>'+(sel<2?'near the amp':sel>3?'near the end of the line':'mid-line')+'</small></div>'+
         '<div class="stat"><small>Port at ~1 GHz</small><b>'+fmt1(t.pH)+' dBmV</b></div>'+
         '<div class="stat"><small>Port at 108 MHz</small><b>'+fmt1(t.pL)+' dBmV</b></div>'+
-        '<div class="stat"><small>Port tilt</small><b>'+fmt1(t.pH-t.pL)+' dB</b><small>'+(t.pH-t.pL>6?'clearly uphill':'flatter')+'</small></div>'+
+        '<div class="stat"><small>Port tilt</small><b>'+fmt1(t.pH-t.pL)+' dB</b><small>'+(t.pH-t.pL>4?'clearly uphill':'flatter')+'</small></div>'+
         '<div class="stat"><small>Typical modem TX here</small><b>~'+t.tx+' dBmV</b><small>bigger tap number = modem talks louder</small></div>';
       var data=FREQS.map(function(f){ var u=(Math.sqrt(f)-Math.sqrt(108))/(Math.sqrt(1002)-Math.sqrt(108)); return {f:f,level:t.pL+(t.pH-t.pL)*u,mer:null}; });
       draw($('tp-scan'),data,{dots:false,range:[-5,30]});
-      var tk=$('tp-take'), ok=Math.abs(t.pH-17.2)<2.5;
+      var tk=$('tp-take'), ok=Math.abs(t.pH-11.3)<2.5;
       tk.className='take'+(ok?'':' bad');
-      if(fault==='none') tk.innerHTML='Every port lands around <span class="k">+17 at the high end</span> even though the hardline drops from about +40 to +24. That’s the tap values doing their job. Notice the tilt: uphill near the amp, flatter near the end.';
+      if(fault==='none') tk.innerHTML='Every port lands around <span class="k">+11 at the high end</span> even though the hardline drops from about +34 to +18. That’s the tap values doing their job. Notice the tilt: uphill near the amp, flatter near the end.';
       else if(fault==='plant') tk.innerHTML= sel<2 ? 'Taps 1 and 2 still read normal — they’re before the problem. Now tap 3, 4, 5 or 6.' : 'Every tap from 3 on reads low at the high end and flatter than its spot should be. <span class="k">The problem is on the hardline between tap 2 and tap 3</span> — not in any house. Note the readings and RTM.';
       else tk.innerHTML= sel===3 ? 'Tap 4’s port reads 10 dB under where a 14 tap on this line should be — but the taps on both sides are fine, so the hardline is healthy. <span class="k">It’s this tap or its port.</span> Try another port; if they all read low, the tap gets replaced.' : 'This tap reads normal. Tap 4 to compare.';
     }
@@ -6851,7 +6851,7 @@ function grpLabel(g){ return ((g.n>=1&&g.n<=5)||g.n===7?g.n+' · ':'')+g.name; }
       info.innerHTML='Tap any symbol on the map.';
     })();
     var Q=[
-      ['You’re on a 23 tap, two spans from the amp. The port reads clearly uphill, about +11 dB of tilt. What does that tell you?',['Normal for a tap near the amp','The amp is bad','The drop is bad'],0,'Near the amp the hardline still carries the amp’s uphill tilt. That’s expected there.'],
+      ['You’re on a 23 tap, two spans from the amp. The port reads clearly uphill, about +6 dB of tilt. What does that tell you?',['Normal for a tap near the amp','The amp is bad','The drop is bad'],0,'Near the amp the hardline still carries the amp’s uphill tilt. That’s expected there.'],
       ['Every port on an 8 tap reads about 8 dB lower than the 11 tap before it. Where’s the problem?',['In the house','On the hardline between the two taps','In the modem'],1,'All ports low means the signal arriving at the tap is low — the hardline before it. Prove it with both readings and RTM.'],
       ['Same house drop, same TX: 45 dBmV. On which tap is that more worrying?',['A 23 tap','An 8 tap'],1,'A 23 tap adds a lot of upstream loss, so high TX is normal there. On an 8 tap that TX means extra loss somewhere else — usually in the house.']];
     var qw=$('tp-quiz');
@@ -7071,7 +7071,7 @@ function grpLabel(g){ return ((g.n>=1&&g.n<=5)||g.n===7?g.n+' · ':'')+g.name; }
     function sl(f){ return (f-108)/894; }
     function build(){ var ft=+$('sc-len').value, T=+$('sc-tt').value;
       return FREQS.map(function(f){
-        var lv=10 + T*sl(f) - lossPer100(f)*ft/100;
+        var lv=8 + T*sl(f) - lossPer100(f)*ft/100;
         if(comp>0) lv -= comp*(1-sl(f))+0.8; else if(comp<0) lv -= (-comp)*sl(f)+0.8;
         var mer=merAt(f);
         if(F.ripple){ var w=Math.sin((f-108)/16); lv+=3.2*w; mer-=1.6*(0.5-0.5*w); }

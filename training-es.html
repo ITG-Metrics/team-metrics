@@ -1961,7 +1961,7 @@ html.nl[data-theme="color"] .dk-cols3 .dk-tile::before{display:none}
     #db-build .dbtip{font-size:13px;margin-top:10px;padding:8px 11px;border-radius:9px;background:color-mix(in srgb,var(--warn) 14%,var(--panel2));border:1px solid color-mix(in srgb,var(--warn) 45%,var(--line))}
     #db-build .dbtip:empty{display:none}
     </style>
-      <div class="ctl"><label for="db-start">Señal en el tap</label><input type="range" id="db-start" min="0" max="25" step="0.5" value="15"><output id="db-startv">15.0 dBmV</output></div>
+      <div class="ctl"><label for="db-start">Señal en el tap</label><input type="range" id="db-start" min="0" max="25" step="0.5" value="9"><output id="db-startv">9.0 dBmV</output></div>
       <div id="db-view"></div>
       <div class="dbtip" id="db-tip"></div>
     </div>
@@ -3500,7 +3500,7 @@ html.nl[data-theme="color"] .dk-cols3 .dk-tile::before{display:none}
     <div class="tp-read" id="tp-read"></div>
     <div class="svgwrap"><svg id="tp-scan" viewBox="0 0 760 300" role="img" aria-label="Escaneo de bajada en el puerto del tap escogido"></svg></div>
     <div class="take" id="tp-take"></div>
-    <p style="font-size:12px;margin:10px 0 0">La salida del amplificador, la pérdida del cable y las pérdidas de paso son números de diseño de ejemplo para mostrar el patrón; las líneas reales varían. Los valores de los taps y la distancia entre ellos son como en nuestros mapas locales.</p>
+    <p style="font-size:12px;margin:10px 0 0">Los niveles de los puertos están ajustados a los escaneos reales de taps de nuestro equipo (186 escaneos XM en taps, dic. 2026: el tap típico lee unos +8 en la parte baja, +11 en la alta y +3 de tilt). La salida del amplificador y las pérdidas son números de ejemplo para mostrar el patrón; las líneas reales varían. Los valores de los taps y la distancia entre ellos son como en nuestros mapas locales.</p>
   </div>
 
   <div class="card">
@@ -3566,7 +3566,7 @@ html.nl[data-theme="color"] .dk-cols3 .dk-tile::before{display:none}
     <h3>Arma un drop: largo y tilt</h3>
     <p>El coaxial se come más señal mientras más sube la frecuencia, así que un tramo largo se inclina <span class="k">hacia abajo</span>. El tap mismo también puede llegar inclinado. Arma un drop y mira lo que le hacen el largo del tramo y el tilt del tap.</p>
     <div class="ctl"><label for="sc-len">Largo del tramo de RG6</label><input type="range" id="sc-len" min="20" max="200" step="5" value="100"><output id="sc-lenv"></output></div>
-    <div class="ctl"><label for="sc-tt">Tilt en el tap</label><input type="range" id="sc-tt" min="-10" max="10" step="1" value="0"><output id="sc-ttv"></output></div>
+    <div class="ctl"><label for="sc-tt">Tilt en el tap</label><input type="range" id="sc-tt" min="-10" max="10" step="1" value="3"><output id="sc-ttv"></output></div>
     <div class="crow"><span class="clab">Agrega una falla</span><div class="flts" id="sc-flt">
       <button data-f="roll">📉 Roll-off</button><button data-f="suck">🕳 Suck-out</button><button data-f="ripple">〰 Ondas estacionarias</button><button data-f="ingress">📡 Ingress</button>
     </div></div>
@@ -6728,13 +6728,13 @@ function grpLabel(g){ return ((g.n>=1&&g.n<=5)||g.n===7?g.n+' · ':'')+g.name; }
   /* ================= The tap ================= */
   (function(){
     var svg=$('tp-street'); if(!svg) return;
-    var VALS=[23,20,17,14,11,8], THRU={23:0.6,20:0.8,17:1.0,14:1.4,11:2.0,8:0}, SPAN=150, CAB=1.3, AMPH=42, AMPL=32, sel=0, fault='none';
+    var VALS=[23,20,17,14,11,8], THRU={23:0.6,20:0.8,17:1.0,14:1.4,11:2.0,8:0}, SPAN=150, CAB=1.3, AMPH=36, AMPL=29, sel=0, fault='none';
     function cab(f){ return CAB*Math.sqrt(f/1002); }
     function line(){ var hi=AMPH, lo=AMPL, out=[];
       VALS.forEach(function(v,i){ hi-=cab(1002)*SPAN/100; lo-=cab(108)*SPAN/100;
         if(fault==='plant' && i===2){ hi-=9; lo-=2.5; }
         var ph=hi-v, pl=lo-v; if(fault==='port' && i===3){ ph-=10; pl-=10; }
-        out.push({v:v,inH:hi,inL:lo,pH:ph,pL:pl,tx:Math.round(36+(v-8)*0.47)});
+        out.push({v:v,inH:hi,inL:lo,pH:ph,pL:pl,tx:Math.round(39+(v-8)*0.4)});
         hi-=THRU[v]; lo-=THRU[v]; });
       return out; }
     function fmt1(x){ return (x>0?'+':'')+x.toFixed(1); }
@@ -6744,7 +6744,7 @@ function grpLabel(g){ return ((g.n>=1&&g.n<=5)||g.n===7?g.n+' · ':'')+g.name; }
       svg.appendChild(el('path',{d:'M34 48 L84 70 L34 92 Z',fill:'color-mix(in srgb,var(--dot) 22%,var(--panel2))',stroke:'var(--dot)','stroke-width':2}));
       svg.appendChild(txt(52,112,'AMP','middle','var(--dot)',12));
       L.forEach(function(t,i){ var cx=x0+dx*i+dx/2, g=el('g',{style:'cursor:pointer'}), on=i===sel;
-        var expected=Math.abs(t.pH-17.2)<2.5, bad=!expected;
+        var expected=Math.abs(t.pH-11.3)<2.5, bad=!expected;
         g.appendChild(el('rect',{x:cx-24,y:52,width:48,height:36,rx:7,fill:on?'color-mix(in srgb,var(--acc) 22%,var(--panel2))':'var(--panel2)',stroke:on?'var(--acc)':'var(--line)','stroke-width':on?2.5:1.5}));
         g.appendChild(txt(cx,76,String(t.v),'middle','var(--ink)',16));
         g.appendChild(el('line',{x1:cx,y1:88,x2:cx,y2:142,stroke:bad?'#ff5c61':'var(--warn)','stroke-width':2,'stroke-dasharray':'4 3'}));
@@ -6760,13 +6760,13 @@ function grpLabel(g){ return ((g.n>=1&&g.n<=5)||g.n===7?g.n+' · ':'')+g.name; }
         '<div class="stat"><small>Valor del tap</small><b>'+t.v+'</b><small>'+(sel<2?'cerca del amplificador':sel>3?'cerca del final de la línea':'a mitad de la línea')+'</small></div>'+
         '<div class="stat"><small>Puerto a ~1 GHz</small><b>'+fmt1(t.pH)+' dBmV</b></div>'+
         '<div class="stat"><small>Puerto a 108 MHz</small><b>'+fmt1(t.pL)+' dBmV</b></div>'+
-        '<div class="stat"><small>Tilt del puerto</small><b>'+fmt1(t.pH-t.pL)+' dB</b><small>'+(t.pH-t.pL>6?'claramente cuesta arriba':'más plano')+'</small></div>'+
+        '<div class="stat"><small>Tilt del puerto</small><b>'+fmt1(t.pH-t.pL)+' dB</b><small>'+(t.pH-t.pL>4?'claramente cuesta arriba':'más plano')+'</small></div>'+
         '<div class="stat"><small>TX típico del módem aquí</small><b>~'+t.tx+' dBmV</b><small>número de tap más grande = el módem habla más fuerte</small></div>';
       var data=FREQS.map(function(f){ var u=(Math.sqrt(f)-Math.sqrt(108))/(Math.sqrt(1002)-Math.sqrt(108)); return {f:f,level:t.pL+(t.pH-t.pL)*u,mer:null}; });
       draw($('tp-scan'),data,{dots:false,range:[-5,30]});
-      var tk=$('tp-take'), ok=Math.abs(t.pH-17.2)<2.5;
+      var tk=$('tp-take'), ok=Math.abs(t.pH-11.3)<2.5;
       tk.className='take'+(ok?'':' bad');
-      if(fault==='none') tk.innerHTML='Cada puerto cae alrededor de <span class="k">+17 en la parte alta</span> aunque el hardline baja de unos +40 a +24. Eso es lo que hacen los valores de los taps. Fíjate en el tilt: inclinado hacia arriba cerca del amplificador, más plano cerca del final.';
+      if(fault==='none') tk.innerHTML='Cada puerto cae alrededor de <span class="k">+11 en la parte alta</span> aunque el hardline baja de unos +34 a +18. Eso es lo que hacen los valores de los taps. Fíjate en el tilt: inclinado hacia arriba cerca del amplificador, más plano cerca del final.';
       else if(fault==='plant') tk.innerHTML= sel<2 ? 'Los taps 1 y 2 todavía leen normal: están antes del problema. Ahora toca el tap 3, 4, 5 o 6.' : 'Todos los taps del 3 en adelante leen bajo en la parte alta y más planos de lo que deberían para su lugar. <span class="k">El problema está en el hardline entre el tap 2 y el tap 3</span>, no en ninguna casa. Anota las lecturas y haz el RTM.';
       else tk.innerHTML= sel===3 ? 'El puerto del tap 4 lee 10 dB por debajo de lo que debería dar un tap de 14 en esta línea, pero los taps de los dos lados están bien, así que el hardline está sano. <span class="k">Es este tap o su puerto.</span> Prueba otro puerto; si todos leen bajo, hay que cambiar el tap.' : 'Este tap lee normal. Toca el tap 4 para comparar.';
     }
@@ -6851,7 +6851,7 @@ function grpLabel(g){ return ((g.n>=1&&g.n<=5)||g.n===7?g.n+' · ':'')+g.name; }
       info.innerHTML='Toca cualquier símbolo del mapa.';
     })();
     var Q=[
-      ['Estás en un tap de 23, a dos tramos del amplificador. El puerto lee claramente inclinado hacia arriba, unos +11 dB de tilt. ¿Qué te dice eso?',['Normal para un tap cerca del amplificador','El amplificador está malo','El drop está malo'],0,'Cerca del amplificador, el hardline todavía lleva la inclinación hacia arriba del amplificador. Ahí es lo esperado.'],
+      ['Estás en un tap de 23, a dos tramos del amplificador. El puerto lee claramente inclinado hacia arriba, unos +6 dB de tilt. ¿Qué te dice eso?',['Normal para un tap cerca del amplificador','El amplificador está malo','El drop está malo'],0,'Cerca del amplificador, el hardline todavía lleva la inclinación hacia arriba del amplificador. Ahí es lo esperado.'],
       ['Todos los puertos de un tap de 8 leen unos 8 dB más bajo que el tap de 11 de antes. ¿Dónde está el problema?',['En la casa','En el hardline entre los dos taps','En el módem'],1,'Todos los puertos bajos significa que la señal que llega al tap está baja: el hardline antes de él. Demuéstralo con las dos lecturas y haz el RTM.'],
       ['El mismo drop de casa, el mismo TX: 45 dBmV. ¿En qué tap preocupa más?',['Un tap de 23','Un tap de 8'],1,'Un tap de 23 agrega mucha pérdida de subida, así que un TX alto es normal ahí. En un tap de 8 ese TX significa pérdida de más en otro lado, normalmente en la casa.']];
     var qw=$('tp-quiz');
@@ -7071,7 +7071,7 @@ function grpLabel(g){ return ((g.n>=1&&g.n<=5)||g.n===7?g.n+' · ':'')+g.name; }
     function sl(f){ return (f-108)/894; }
     function build(){ var ft=+$('sc-len').value, T=+$('sc-tt').value;
       return FREQS.map(function(f){
-        var lv=10 + T*sl(f) - lossPer100(f)*ft/100;
+        var lv=8 + T*sl(f) - lossPer100(f)*ft/100;
         if(comp>0) lv -= comp*(1-sl(f))+0.8; else if(comp<0) lv -= (-comp)*sl(f)+0.8;
         var mer=merAt(f);
         if(F.ripple){ var w=Math.sin((f-108)/16); lv+=3.2*w; mer-=1.6*(0.5-0.5*w); }
