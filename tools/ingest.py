@@ -336,6 +336,16 @@ def do_medallia(path, pages, log):
             raise Bad(f'survey {r["survey_id"]} has a score that isn\'t a number ({r["score"]!r}).')
         if not 0 <= sc <= 10:
             raise Bad(f'survey {r["survey_id"]} has a score of {sc}.')
+    # Dec 21: the team comes from the site's own roster (data/signal-roster.json), not the file's label, so an older
+    # copy of the Tampermonkey script that still files 7044 under Jim can't drop his surveys from Dillon's page.
+    try:
+        _ros = {str(t['id']).strip().upper(): t['team'] for t in json.load(open(os.path.join(ROOT, 'data', 'signal-roster.json'), encoding='utf-8')).get('techs', [])}
+    except Exception:
+        _ros = {}
+    for r in rows:
+        t = _ros.get(r['tech_id'].strip().upper())
+        if t in ('Dillon', 'Jim'):
+            r['team'] = t
     for team, who in (('Dillon', 'dillon'), ('Jim', 'jim')):
         nn = [r for r in rows if r['team'] == team]
         if not nn:
