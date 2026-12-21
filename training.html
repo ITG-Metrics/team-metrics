@@ -8139,14 +8139,17 @@ function vidSoundOn(v){ try{ if(window.__voAudio && !window.__voAudio.paused) wi
 document.addEventListener('play',function(e){ var v=e.target; if(!v||v.tagName!=='VIDEO'||v.muted) return; vidSoundOn(v); },true);
 (function(){ var vids=[].slice.call(document.querySelectorAll('video.vid-auto')); if(!vids.length) return;
   var io='IntersectionObserver' in window ? new IntersectionObserver(function(es){ es.forEach(function(e){ var v=e.target; if(e.isIntersecting){ if(v.preload==='none') v.preload='auto'; var p=v.play(); if(p&&p.catch) p.catch(function(){}); } else if(!v.paused) v.pause(); }); },{threshold:.5}) : null;
+  function ico(el){ var t=el.textContent, i=t.indexOf(' '); if(i<0) return; el.innerHTML='<i></i><span></span>'; el.firstChild.textContent=t.slice(0,i); el.lastChild.textContent=t.slice(i+1); el.setAttribute('aria-label',t.slice(i+1)); el.title=t.slice(i+1); }
   vids.forEach(function(v){ if(io) io.observe(v); var w=v.parentNode, b=w.querySelector('.vid-snd'), r=w.querySelector('.vid-rep');
-    function lbl(){ b.textContent=v.muted?'\ud83d\udd07 Tap for sound':'\ud83d\udd0a Sound on'; }
+    function lbl(){ b.textContent=v.muted?'\ud83d\udd07 Tap for sound':'\ud83d\udd0a Sound on';  ico(b); }
     b.addEventListener('click',function(){ v.muted=!v.muted; if(!v.muted){ v.currentTime=0; v.loop=false; vidSoundOn(v); } else v.loop=true; lbl(); v.play(); });
-    r.addEventListener('click',function(){ v.currentTime=0; v.play(); });
+    r.addEventListener('click',function(){ v.currentTime=0; v.play(); }); ico(r); lbl(); var tm; function wake(){ w.classList.remove('vc-idle'); clearTimeout(tm); tm=setTimeout(function(){ if(!v.paused) w.classList.add('vc-idle'); },2800); } ['pointerdown','pointermove','touchstart'].forEach(function(ev){ w.addEventListener(ev,wake,{passive:true}); }); v.addEventListener('play',wake); v.addEventListener('pause',function(){ w.classList.remove('vc-idle'); clearTimeout(tm); });
     v.addEventListener('ended',function(){ v.muted=true; v.loop=true; lbl(); v.play(); });
     v.addEventListener('volumechange',lbl); }); })();
 </script>
 <script>(function(){var n=0,t=0,e=document.getElementById("rfico");if(!e)return;e.addEventListener("click",function(){var k=Date.now();n=(k-t<700)?n+1:1;t=k;if(n>=3){n=0;location.href="epon.html";}});})();</script>
+
+<style id="vidbtn-css">.vid-ap button{transition:opacity .35s} .vid-ap.vc-idle button{opacity:0;pointer-events:none} .vid-ap button i{font-style:normal} @media(max-width:700px){ .vid-ap button{bottom:8px!important;width:36px;height:36px;padding:0!important;display:grid;place-items:center;font-size:16px!important;line-height:1} .vid-ap button span{display:none} .vid-ap .vid-rep{left:auto!important;right:52px} .vid-ap .vid-snd{right:8px!important;background:rgba(15,26,43,.62)!important} .vid-ap .vid-rep{background:rgba(255,255,255,.72)!important} }</style>
 <style id="hdr2-css">/* Dec 17 (Dillon): header P3 (phone) + D2 (desktop). Off switch: HDR2=false in the script below. */
 html.hdr2 .top .brand #backsc{font-size:0 !important;background:none !important;border:0 !important;box-shadow:none !important;padding:0 !important;height:auto !important;min-width:0 !important;order:-1 !important;flex:0 0 100% !important;justify-content:flex-start !important;margin:0 !important;overflow:visible}
 html.hdr2 .top .brand #backsc>*{display:none !important}
