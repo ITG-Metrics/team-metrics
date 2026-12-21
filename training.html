@@ -2302,12 +2302,87 @@ section.mod.xmt .card{grid-column:1/-1 !important}
     <div class="vid-ap"><video class="vid-auto" muted loop playsinline preload="none" poster="training-vid/archer-intro.jpg"><source src="training-vid/archer-intro.mp4" type="video/mp4"></video><button type="button" class="vid-rep">↺ From the start</button><button type="button" class="vid-snd">🔇 Tap for sound</button></div>
   </div>
 
-  <div class="card vid-card" style="grid-column:1/-1">
-    <div class="vh"><h3 style="margin:0">🎬 Loud isn't clean</h3><small>Watch a constellation get noisy, then compare a strong but dirty signal to a weak but clean one.</small></div>
-    <div class="vid-ap"><video class="vid-auto" muted loop playsinline preload="none" poster="training-vid/loud-clean.jpg?v=ca060a95"><source src="training-vid/loud-clean.mp4?v=0cda298a" type="video/mp4"></video><button type="button" class="vid-rep">↺ From the start</button><button type="button" class="vid-snd">🔇 Tap for sound</button></div>
-  </div>
+  
 
-  <div class="card">
+  <div id="ql" style="display:contents"><style>
+#ql{--qa:#f08a24;--qp:#56c8d6;--qf:#a78bfa;--qbad:#e0446a;--qok:#2fbf71}
+#ql .qlt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:16px;align-items:start}
+@media(max-width:760px){#ql .qlt,#ql .ql3{grid-template-columns:minmax(0,1fr)!important}}
+#ql .qlp{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:14px}
+#ql svg,#ql canvas{display:block;width:100%}
+#ql .qlr{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:10px}
+#ql .qlr button{font-size:13px;padding:6px 11px;border-radius:999px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);font-weight:600;cursor:pointer}
+#ql .qlr button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+#ql label{display:grid;grid-template-columns:1fr auto;font-weight:600;font-size:13.5px;margin:8px 0 0}
+#ql output{font-variant-numeric:tabular-nums;color:var(--mut)}
+#ql input[type=range]{grid-column:1/-1;width:100%;margin:4px 0 0;accent-color:var(--c,var(--acc))}
+#ql .qa{--c:var(--qa)} #ql .qp{--c:var(--qp)} #ql .qf{--c:var(--qf)}
+#ql .qa>span,#ql h4.qa{color:var(--qa)} #ql .qp>span,#ql h4.qp{color:var(--qp)} #ql .qf>span,#ql h4.qf{color:var(--qf)}
+#ql small,#ql .qlc{font-size:12.5px;color:var(--mut);line-height:1.45}
+#ql .say{font-size:15px;font-weight:700;min-height:2.8em;margin:10px 0 4px} #ql .say.bad{color:var(--qbad)}
+#ql .qbtn{font-size:13px;padding:7px 12px;border-radius:9px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);font-weight:600;cursor:pointer}
+#ql .ql3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:6px}
+#ql .ql3>div{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+#ql h4{margin:0 0 4px;font-size:15px} #ql .ql3 p{font-size:13.5px;margin:0 0 10px}
+#ql .qbig{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0 4px}
+#ql .qbig{font-size:13px;color:var(--mut)} #ql .qbig b{color:var(--ink);display:block;font-size:30px;line-height:1.1;font-variant-numeric:tabular-nums}
+#ql .verd{display:inline-block;margin-top:6px;padding:4px 10px;border-radius:999px;font-size:12.5px;font-weight:700}
+#ql .verd.g{background:color-mix(in srgb,var(--qok) 20%,transparent);color:var(--qok)}
+#ql .verd.a{background:color-mix(in srgb,#d99a00 22%,transparent);color:#d99a00}
+#ql .verd.r{background:color-mix(in srgb,var(--qbad) 20%,transparent);color:var(--qbad)}
+#ql .bar{display:grid;grid-template-columns:150px 1fr 56px;gap:8px;align-items:center;margin-top:6px;font-size:13px}
+#ql .bar i{display:block;height:14px;border-radius:7px;background:var(--qbad);min-width:2px}
+#ql .bar span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+#ql .bar small{display:block;font-size:11px}
+#ql #ql-con{touch-action:none;cursor:grab} #ql #ql-con text{font:600 9px -apple-system,Segoe UI,Roboto,sans-serif;fill:var(--mut);text-anchor:middle}
+#ql #ql-wave{height:160px}
+#ql .why{font-size:14px;font-weight:600;margin:0 0 6px;min-height:4.2em}
+</style>
+  <div class="card" style="grid-column:1/-1">
+    <h3>🎛️ QAM wave lab: one symbol, three knobs</h3>
+    <p>Every QAM symbol is just a carrier wave with a set <b>amplitude</b> (how tall) and <b>phase</b> (where it starts). Together they pick one dot, and the dot is the bits. The <b>frequency</b> has to hold still. Tap a dot to send it, then drag it or move the sliders and watch the wave change underneath.</p>
+    <div class="qlt">
+      <div class="qlp"><div class="qlr" id="ql-m1" role="group" aria-label="QAM"></div>
+        <svg id="ql-con" viewBox="-125 -125 250 250" role="img" aria-label="Constellation"></svg>
+        <div class="qlc">Distance from the center is amplitude. The angle is phase. The ring marks the dot you sent; the grid lines are where the receiver changes its mind.</div></div>
+      <div class="qlp"><svg id="ql-wave" role="img" aria-label="Carrier wave"></svg>
+        <div class="qlc">Solid: your wave. Dashed: a plain carrier at 100% and 0°.</div>
+        <label class="qa"><span>Amplitude</span><output id="ql-oA"></output><input id="ql-sA" type="range" min="0" max="1.2" step="0.005"></label>
+        <label class="qp"><span>Phase</span><output id="ql-oP"></output><input id="ql-sP" type="range" min="0" max="360" step="0.5"></label>
+        <label class="qf"><span>Frequency</span><output id="ql-oF"></output><input id="ql-sF" type="range" min="3.5" max="4.5" step="0.01"></label>
+        <label><span>Time through the symbol</span><output id="ql-oT"></output><input id="ql-sT" type="range" min="0" max="100" step="1"></label>
+        <div class="qlr" style="margin-top:10px"><button type="button" class="qbtn" id="ql-snap">Back to the sent dot</button><button type="button" class="qbtn" id="ql-rand">Random symbol</button></div>
+        <p class="say" id="ql-say" aria-live="polite"></p><small id="ql-iq"></small></div>
+    </div>
+    <p class="qlc" style="margin:10px 0 0">Our plant: upstream SC-QAM usually runs 64-QAM, downstream SC-QAM channels run 256-QAM, and the OFDM blocks go up to 4096-QAM.</p>
+    <h3 style="margin:16px 0 4px;font-size:16px">See each relationship on its own</h3>
+    <div class="ql3">
+      <div><h4 class="qa">Amplitude moves in and out</h4><p>Same angle, different height. The peaks of the wave stay at the same moments and only get shorter or taller.</p><button type="button" class="qbtn" data-qlt="a">Set it up</button></div>
+      <div><h4 class="qp">Phase moves around the circle</h4><p>Same height, different angle. The wave keeps its size and spacing but slides earlier or later.</p><button type="button" class="qbtn" data-qlt="p">Set it up</button></div>
+      <div><h4 class="qf">Frequency error becomes phase error</h4><p>If the frequency is off, the dot won't sit still. Move the time slider and watch it rotate: phase drift = 360° × extra cycles.</p><button type="button" class="qbtn" data-qlt="f">Set it up</button></div>
+    </div>
+  </div>
+  <div class="card" style="grid-column:1/-1">
+    <h3>🧪 Break a whole constellation</h3>
+    <p>4,000 simulated symbols on one channel. Each problem leaves its own shape, because each one disturbs amplitude, phase or both. The MER line uses our PHT standard: <b>under 33 dB fails</b>, and a healthy line sits steady in the <b>mid to high 30s</b> or better.</p>
+    <div class="qlr" id="ql-pre" role="group" aria-label="Presets"></div>
+    <div class="qlt">
+      <div class="qlp"><div class="qlr" id="ql-m2" role="group" aria-label="QAM"></div>
+        <canvas id="ql-cv" role="img" aria-label="Received symbols"></canvas>
+        <div class="qbig"><div><b id="ql-mer"></b>MER<br><span class="verd" id="ql-verd"></span></div><div><b id="ql-ser"></b>symbols misread</div></div></div>
+      <div class="qlp"><p class="why" id="ql-why" aria-live="polite"></p>
+        <label><span>Signal to noise</span><output id="ql-on"></output><input id="ql-sn" type="range" min="20" max="45" step="0.5"></label>
+        <label class="qp"><span>Phase noise</span><output id="ql-oj"></output><input id="ql-sj" type="range" min="0" max="5" step="0.1"></label>
+        <label class="qf"><span>Frequency offset (total drift)</span><output id="ql-oo"></output><input id="ql-so" type="range" min="0" max="20" step="0.5"></label>
+        <label class="qa"><span>Compression at the peak</span><output id="ql-oc"></output><input id="ql-sc" type="range" min="0" max="20" step="0.5"></label>
+        <label><span>Ingress carrier level</span><output id="ql-og"></output><input id="ql-sg" type="range" min="0" max="10" step="0.25"></label>
+        <h4 style="margin:14px 0 2px">Same damage, other QAM orders</h4><div id="ql-bars"></div></div>
+    </div>
+    <p class="qlc" style="margin:12px 0 0">Simplified teaching model. A real modem tracks out steady frequency and phase error and equalizes the channel before it plots the constellation, so you rarely see the slow drift. The bit labels show a common Gray-code pattern, not the exact DOCSIS map.</p>
+  </div>
+</div>
+  <!-- QAM wave lab link (Dec 21): opens the standalone interactive page -->
+  <div class="card" style="grid-column:1/-1"><h3 style="margin:0 0 8px;font-size:15px;color:var(--mut)">Original dot-cloud tool (kept for now)</h3>
     <div class="qgrid">
       <div>
         <div class="seg q-view" id="q-view"><button type="button" data-v="2d" class="on" aria-pressed="true">Dots</button><button type="button" data-v="3d" aria-pressed="false">3D view</button></div>
@@ -2331,12 +2406,103 @@ section.mod.xmt .card{grid-column:1/-1 !important}
       </div>
     </div>
   </div>
-  <!-- QAM wave lab link (Dec 21): opens the standalone interactive page -->
-  <div class="card" style="grid-column:1/-1"><h3 style="margin:0 0 6px">🎛️ QAM wave lab</h3><p style="margin:0 0 12px">Move amplitude, phase and frequency yourself and watch the wave and the dots react. Then add noise, phase noise, compression or ingress and learn the shape each one leaves.</p><button type="button" onclick="location.href='qam-lab.html'">Open the QAM wave lab →</button></div>
   <div class="take bad">Turning the level up <span class="k">doesn't fix a noisy signal</span> — “Strong but dirty” stays broken. And pushing it too far the other way <span class="k">creates</span> a quality problem: too hot and distortion drags the MER down; too weak and the noise floor does. <span class="k">Aim for the middle of the bathtub.</span></div>
   <button class="scriptbtn" data-script="s-quality" style="margin-top:14px">🎙 Voiceover script</button>
   <div class="script" id="s-quality"><span class="lbl">Module 1.5 · ~1:00</span><p>Level is how loud. MER is how clear. Each of these dot clouds is a symbol the modem has to recognize. Clean signal, tight dots. Drop the line MER and they smear together — that's uncorrectables and pixelation. Now crank the level up with bad MER: still bad. Turning it up doesn't fix noise. But watch the bathtub. Push the level too hot and distortion drags the MER down, and the corners of the grid squash in. Drop it too low and the noise floor drags it down. Strength and quality are different things — but get the level wrong and it turns into a quality problem. Aim for the middle.</p></div>
 </section>
+<script>/* QAM wave lab, in-course (Dec 21) */
+(function(){
+const TT={"h1": "🎛️ QAM wave lab: one symbol, three knobs", "p1": "Every QAM symbol is just a carrier wave with a set <b>amplitude</b> (how tall) and <b>phase</b> (where it starts). Together they pick one dot, and the dot is the bits. The <b>frequency</b> has to hold still. Tap a dot to send it, then drag it or move the sliders and watch the wave change underneath.", "cap1": "Distance from the center is amplitude. The angle is phase. The ring marks the dot you sent; the grid lines are where the receiver changes its mind.", "cap2": "Solid: your wave. Dashed: a plain carrier at 100% and 0°.", "sA": "Amplitude", "sP": "Phase", "sF": "Frequency", "sT": "Time through the symbol", "snap": "Back to the sent dot", "rand": "Random symbol", "cps": " cycles per symbol", "onT": "On target. The receiver reads {g}.", "offT": "Off target, but still in the right box. The receiver reads {g}.", "errT": "Symbol error. You sent {s}, the receiver reads {g}.", "drift": " The frequency error has turned it {d}° so far.", "iq": "I = amplitude × cos(phase) = {x}.  Q = amplitude × sin(phase) = {y}.  {b} bits per symbol.", "ords": "Our plant: upstream SC-QAM usually runs 64-QAM, downstream SC-QAM channels run 256-QAM, and the OFDM blocks go up to 4096-QAM.", "h2": "See each relationship on its own", "ra": "Amplitude moves in and out", "rat": "Same angle, different height. The peaks of the wave stay at the same moments and only get shorter or taller.", "rp": "Phase moves around the circle", "rpt": "Same height, different angle. The wave keeps its size and spacing but slides earlier or later.", "rf": "Frequency error becomes phase error", "rft": "If the frequency is off, the dot won't sit still. Move the time slider and watch it rotate: phase drift = 360° × extra cycles.", "setup": "Set it up", "h3": "🧪 Break a whole constellation", "p3": "4,000 simulated symbols on one channel. Each problem leaves its own shape, because each one disturbs amplitude, phase or both. The MER line uses our PHT standard: <b>under 33 dB fails</b>, and a healthy line sits steady in the <b>mid to high 30s</b> or better.", "mer": "MER", "ser": "symbols misread", "sn": "Signal to noise", "sj": "Phase noise", "so": "Frequency offset (total drift)", "sc": "Compression at the peak", "sg": "Ingress carrier level", "ofpk": "% of peak", "bars": "Same damage, other QAM orders", "mine": "Your own mix. Red marks are symbols that landed in the wrong box.", "vG": "Healthy: mid-to-high 30s or better", "vA": "Passes, but close to the 33 line", "vR": "Fails PHT: MER under 33", "tag": {"64": "upstream SC-QAM", "256": "downstream SC-QAM", "1024": "OFDM", "4096": "OFDM, top profile"}, "note": "Simplified teaching model. A real modem tracks out steady frequency and phase error and equalizes the channel before it plots the constellation, so you rarely see the slow drift. The bit labels show a common Gray-code pattern, not the exact DOCSIS map.", "pre": {"clean": ["Clean", "Tight dots, MER 40. Amplitude and phase land where they were sent. This is what a good line looks like on the meter."], "noise": ["Noise", "Round fuzzy clouds, the same size everywhere, MER 29: fails PHT. Noise pushes amplitude and phase at random. Think signal too low, near the −12 line, or a noisy line."], "phase": ["Phase noise", "Arcs around the center, worst at the corners, MER 31. Only the angle wobbles, and the same angle covers more distance farther out. Comes from an unstable oscillator in the plant or the gateway: report it, you can't fix it at the drop."], "freq": ["Frequency offset", "The whole square rotates as time passes and leaves arc trails. A steady frequency error is a phase error that keeps growing. Real modems track this out, so treat it as how it works, not something you'll see on the XM."], "comp": ["Compression", "Corners pulled in while the middle stays put, MER 29. Only amplitude is hurt, and only at the peaks. Think too hot: an overdriven amp, or levels past the +12 line."], "ing": ["Ingress", "Little donuts, MER 26: fails PHT, even though most symbols still land in the right box. An outside carrier adds its own spinning arrow to every symbol. Think loose fitting, damaged shield, or a strong outside signal like LTE or an aircraft radio."]}, "old": "Original dot-cloud tool (kept for now)"}, PS={"clean": {"n": 40, "j": 0, "o": 0, "c": 0, "g": 0}, "noise": {"n": 29, "j": 0, "o": 0, "c": 0, "g": 0}, "phase": {"n": 40, "j": 1.5, "o": 0, "c": 0, "g": 0}, "freq": {"n": 40, "j": 0, "o": 4, "c": 0, "g": 0}, "comp": {"n": 40, "j": 0, "o": 0, "c": 6, "g": 0}, "ing": {"n": 40, "j": 0, "o": 0, "c": 0, "g": 3}};
+const $=i=>document.getElementById('ql-'+i),TAU=2*Math.PI,rad=d=>d*Math.PI/180,fm=(s,o)=>s.replace(/\{(\w)\}/g,(m,k)=>o[k]);
+if(!$('con')) return;
+const S={A:1,P:0,F:4,T:0,M:16,t:[2,3],M2:256,n:40,j:0,o:0,c:0,g:0,k:'clean'};
+const pos=(i,M)=>{const L=Math.sqrt(M);return(2*i-L+1)/(L-1)/Math.SQRT2};
+const near=(v,M)=>{const L=Math.sqrt(M);return Math.max(0,Math.min(L-1,Math.round((v*Math.SQRT2*(L-1)+L-1)/2)))};
+const bits=(i,q,M)=>{const n=Math.log2(M)/2,g=x=>(x^(x>>1)).toString(2).padStart(n,'0');return g(i)+g(q)};
+const now=()=>{const p=rad(S.P+360*(S.F-4)*S.T/100);return[S.A*Math.cos(p),S.A*Math.sin(p)]};
+const polar=(x,y)=>{S.A=Math.min(1.2,Math.hypot(x,y));S.P=(Math.atan2(y,x)*180/Math.PI+360)%360};
+function snap(){S.F=4;S.T=0;polar(pos(S.t[0],S.M),pos(S.t[1],S.M))}
+function order(M){S.M=M;const L=Math.sqrt(M);S.t=[Math.floor(L*.7),L-1];snap()}
+function draw1(){
+  const L=Math.sqrt(S.M),[x,y]=now(),ti=pos(S.t[0],S.M),tq=pos(S.t[1],S.M);let h='';
+  for(let i=1;i<L;i++){const b=(pos(i-1,S.M)+pos(i,S.M))*50;h+=`<path d="M${b} -88V88M-88 ${b}H88" stroke="var(--line)" stroke-width=".6"/>`}
+  h+='<path d="M-120 0H120M0 -120V120" stroke="var(--mut)" stroke-width=".8"/><text x="116" y="-4">I</text><text x="7" y="-114">Q</text>';
+  h+=`<circle r="${S.A*100}" fill="none" stroke="var(--qa)" stroke-width=".8" stroke-dasharray="3 3"/>`;
+  for(let i=0;i<L;i++)for(let q=0;q<L;q++){const a=pos(i,S.M)*100,b=-pos(q,S.M)*100;
+    h+=`<circle cx="${a}" cy="${b}" r="${S.M>64?1.6:2.6}" fill="var(--ink)"/>`;if(S.M<=16)h+=`<text x="${a}" y="${b+14}">${bits(i,q,S.M)}</text>`}
+  h+=`<circle cx="${ti*100}" cy="${-tq*100}" r="${S.M>64?4:7}" fill="none" stroke="var(--ink)" stroke-width="1.5"/>`;
+  let d='';for(let k=0;k<=40;k++){const p=rad(S.P+360*(S.F-4)*S.T/100*k/40);d+=(k?'L':'M')+(S.A*100*Math.cos(p)).toFixed(2)+' '+(-S.A*100*Math.sin(p)).toFixed(2)}
+  h+=`<path d="${d}" fill="none" stroke="var(--qf)" stroke-width="3"/>`;
+  const e=(Math.atan2(y,x)+TAU)%TAU,r=24;
+  h+=`<path d="M${r} 0A${r} ${r} 0 ${e>Math.PI?1:0} 0 ${r*Math.cos(e)} ${-r*Math.sin(e)}" fill="none" stroke="var(--qp)" stroke-width="2.5"/>`;
+  h+=`<path d="M0 0L${x*100} ${-y*100}" stroke="var(--qa)" stroke-width="2.5"/><circle cx="${x*100}" cy="${-y*100}" r="5" fill="var(--qa)" stroke="var(--panel2)" stroke-width="1.5"/>`;
+  $('con').innerHTML=h;
+  const W=$('wave').clientWidth||400,H=160,m=H/2,s=60;
+  const path=(A,f,p)=>{let d='';for(let k=0;k<=400;k++){const u=k/400;d+=(k?'L':'M')+(u*W).toFixed(1)+' '+(m-A*s*Math.cos(TAU*f*u+rad(p))).toFixed(1)}return d};
+  const tx=Math.max(1,Math.min(W-1,S.T/100*W)),ty=m-S.A*s*Math.cos(TAU*S.F*S.T/100+rad(S.P));
+  $('wave').setAttribute('viewBox',`0 0 ${W} ${H}`);
+  $('wave').innerHTML=`<path d="M0 ${m}H${W}" stroke="var(--line)"/><path d="${path(1,4,0)}" fill="none" stroke="var(--mut)" stroke-width="1.5" stroke-dasharray="4 5"/><path d="${path(S.A,S.F,S.P)}" fill="none" stroke="var(--ink)" stroke-width="3"/><path d="M${tx} 4V${H-4}" stroke="var(--qf)" stroke-width="2"/><circle cx="${tx}" cy="${ty}" r="5" fill="var(--qf)"/>`;
+  $('sA').value=S.A;$('sP').value=S.P;$('sF').value=S.F;$('sT').value=S.T;
+  $('oA').textContent=Math.round(S.A*100)+'%';$('oP').textContent=Math.round(S.P)+'°';$('oF').textContent=S.F.toFixed(2)+TT.cps;$('oT').textContent=S.T+'%';
+  const i=near(x,S.M),q=near(y,S.M),sent=bits(...S.t,S.M),got=bits(i,q,S.M),err=Math.hypot(x-ti,y-tq),half=1/(L-1)/Math.SQRT2,drift=360*(S.F-4)*S.T/100,ok=sent===got;
+  $('say').className='say'+(ok?'':' bad');
+  $('say').textContent=fm(err<half*.08?TT.onT:ok?TT.offT:TT.errT,{g:got,s:sent})+(Math.abs(drift)>.5?fm(TT.drift,{d:Math.abs(drift).toFixed(0)}):'');
+  $('iq').textContent=fm(TT.iq,{x:x.toFixed(2),y:y.toFixed(2),b:Math.log2(S.M)});
+  press('m1',S.M);
+}
+const press=(id,v)=>$(id).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===String(v)));
+let seed=7;const rnd=()=>{seed=(seed+0x6D2B79F5)|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const gs=()=>Math.sqrt(-2*Math.log(1-rnd()))*Math.cos(TAU*rnd());
+const N=4000,R=Array.from({length:N},()=>[rnd(),rnd(),gs(),gs(),gs(),rnd()*TAU]);
+function sim(M){
+  const L=Math.sqrt(M),pw=(L+1)/(3*(L-1)),sd=Math.sqrt(pw/2/10**(S.n/10)),pts=[];let e=0,p=0,bad=0;
+  R.forEach((r,k)=>{const i=Math.floor(r[0]*L),q=Math.floor(r[1]*L),x=pos(i,M),y=pos(q,M);
+    const g=1-S.c/100*(x*x+y*y),a=rad(S.j*r[4]+S.o*k/N),c=Math.cos(a),s=Math.sin(a);
+    const X=g*(x*c-y*s)+sd*r[2]+S.g/100*Math.cos(r[5]),Y=g*(x*s+y*c)+sd*r[3]+S.g/100*Math.sin(r[5]);
+    const b=near(X,M)!==i||near(Y,M)!==q;bad+=b;e+=(X-x)**2+(Y-y)**2;p+=x*x+y*y;pts.push([X,Y,b])});
+  return{pts,mer:10*Math.log10(p/e),ser:bad/N*100};
+}
+const pct=v=>v===0?'0%':v<1?v.toFixed(2)+'%':v.toFixed(1)+'%';
+function cvar(el,v){el.style.color=`var(${v})`;return getComputedStyle(el).color}
+function draw2(){
+  const cv=$('cv'),w=cv.clientWidth||320,dpr=Math.min(2,devicePixelRatio||1);cv.width=w*dpr;cv.height=w*dpr;cv.style.height=w+'px';
+  const g=cv.getContext('2d'),ln=cvar(cv,'--line'),good=cvar(cv,'--qp'),bad=cvar(cv,'--qbad'),ink=cvar(cv,'--ink');
+  g.scale(dpr,dpr);const z=v=>w/2+v*w*.6,L=Math.sqrt(S.M2),r=sim(S.M2);
+  g.strokeStyle=ln;g.beginPath();for(let i=0;i<=L;i++){const b=(2*i-L)/(L-1)/Math.SQRT2;g.moveTo(z(b),z(-.8));g.lineTo(z(b),z(.8));g.moveTo(z(-.8),z(b));g.lineTo(z(.8),z(b))}g.stroke();
+  const ps=S.M2>=1024?1.4:2;g.globalAlpha=.65;for(const[x,y,b]of r.pts){g.fillStyle=b?bad:good;g.fillRect(z(x)-ps/2,z(-y)-ps/2,ps,ps)}g.globalAlpha=1;
+  if(S.M2<=256){g.fillStyle=ink;for(let i=0;i<L;i++)for(let q=0;q<L;q++)g.fillRect(z(pos(i,S.M2))-1,z(pos(q,S.M2))-1,2,2)}
+  $('mer').textContent=r.mer.toFixed(1)+' dB';$('ser').textContent=pct(r.ser);
+  const vd=$('verd'),mr=Math.round(r.mer*10)/10;vd.className='verd '+(mr<33?'r':mr<36?'a':'g');vd.textContent=mr<33?TT.vR:mr<36?TT.vA:TT.vG;
+  for(const k of'njocg')$('s'+k).value=S[k];
+  $('on').textContent=S.n+' dB';$('oj').textContent=S.j+'° RMS';$('oo').textContent=S.o+'°';$('oc').textContent=S.c+'%';$('og').textContent=S.g+TT.ofpk;
+  $('bars').innerHTML=[64,256,1024,4096].map(M=>{const v=sim(M).ser;return`<div class="bar"><span>${M}-QAM<small>${TT.tag[M]}</small></span><div><i style="width:${Math.min(100,v)}%"></i></div><span>${pct(v)}</span></div>`}).join('');
+  $('why').textContent=S.k?TT.pre[S.k][1]:TT.mine;
+  press('m2',S.M2);press('pre',S.k);
+}
+const mk=(id,a)=>$(id).innerHTML=a.map(([v,t])=>`<button type="button" data-v="${v}">${t}</button>`).join('');
+mk('m1',[4,16,64,256].map(m=>[m,m+'-QAM']));mk('m2',[64,256,1024,4096].map(m=>[m,m+'-QAM']));mk('pre',Object.keys(PS).map(k=>[k,TT.pre[k][0]]));
+$('m1').onclick=e=>{const v=e.target.dataset.v;if(v){order(+v);draw1()}};
+$('m2').onclick=e=>{const v=e.target.dataset.v;if(v){S.M2=+v;draw2()}};
+$('pre').onclick=e=>{const v=e.target.dataset.v;if(v){Object.assign(S,PS[v],{k:v});draw2()}};
+for(const k of'APFT')$('s'+k).oninput=e=>{S[k]=+e.target.value;draw1()};
+for(const k of'njocg')$('s'+k).oninput=e=>{S[k]=+e.target.value;S.k='';draw2()};
+$('snap').onclick=()=>{snap();draw1()};
+$('rand').onclick=()=>{const L=Math.sqrt(S.M);S.t=[Math.floor(Math.random()*L),Math.floor(Math.random()*L)];snap();draw1()};
+document.querySelectorAll('#ql [data-qlt]').forEach(b=>b.onclick=()=>{
+  S.M=16;S.t=[3,3];snap();const t=b.dataset.qlt;
+  if(t==='a')S.A=1/3; if(t==='p')S.P=135; if(t==='f'){S.F=4.1;S.T=60}
+  draw1();$('con').scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});});
+let dn=null;const at=e=>{const r=$('con').getBoundingClientRect();return[((e.clientX-r.left)/r.width*250-125)/100,-((e.clientY-r.top)/r.height*250-125)/100]};
+$('con').onpointerdown=e=>{dn=[e.clientX,e.clientY,false];$('con').setPointerCapture(e.pointerId)};
+$('con').onpointermove=e=>{if(!dn)return;if(!dn[2]&&Math.hypot(e.clientX-dn[0],e.clientY-dn[1])<6)return;dn[2]=true;S.F=4;S.T=0;polar(...at(e));draw1()};
+$('con').onpointerup=e=>{if(dn&&!dn[2]){const[x,y]=at(e);S.t=[near(x,S.M),near(y,S.M)];snap();draw1()}dn=null};
+$('con').onpointercancel=()=>{dn=null};
+order(16);Object.assign(S,PS.clean);draw1();draw2();
+let lw=0,lc=0;const ro=new ResizeObserver(()=>{const a=$('wave').clientWidth,b=$('cv').clientWidth;if(a!==lw){lw=a;draw1()}if(b!==lc){lc=b;draw2()}});
+ro.observe($('wave'));ro.observe($('cv'));
+new MutationObserver(draw2).observe(document.documentElement,{attributes:true,attributeFilter:['data-mode']});
+})();
+</script>
 
 <!-- ===================== EQUIPMENT ===================== -->
 <section class="mod" id="m-equip" data-title="Know the equipment">
