@@ -600,6 +600,16 @@ html.nl[data-theme="color"] .dk-cols3 .dk-tile::before{display:none}
 body:not(.pcok) .nav .navtool,.nav:not(.ncl) .ngrp .ngc,.nav:not(.ncl) .ngrp .nga{display:none}
 @media (max-width:1099px){.nav .navtool,.nav .ngrp .ngc,.nav .ngrp .nga{display:none}}
 </style>
+<style id="navtint-css">
+html[data-theme="color"] .nav .ngrp{--g:var(--mut)}
+html[data-theme="color"] body.pcok .nav .ngrp{color:color-mix(in srgb,var(--g) 70%,var(--ink));background:linear-gradient(90deg,color-mix(in srgb,var(--g) 16%,transparent),color-mix(in srgb,var(--g) 5%,transparent) 70%,transparent);border-radius:12px;border-top:0!important;margin:5px 0 0!important;padding:11px 12px!important;box-shadow:inset 3px 0 0 color-mix(in srgb,var(--g) 70%,transparent)}
+html[data-theme="color"] body.pcok .nav .ngrp:hover{background:linear-gradient(90deg,color-mix(in srgb,var(--g) 24%,transparent),color-mix(in srgb,var(--g) 8%,transparent) 70%,transparent)}
+html[data-theme="color"] body.pcok .nav .ngrp.open{background:linear-gradient(90deg,color-mix(in srgb,var(--g) 26%,transparent),color-mix(in srgb,var(--g) 9%,transparent) 75%,transparent)}
+html[data-theme="color"] body.pcok .nav .ngrp .ngc{color:var(--g);background:color-mix(in srgb,var(--g) 14%,transparent);padding:1px 7px;border-radius:999px;opacity:1}
+html[data-theme="color"][data-mode="dark"] body.pcok .nav .ngrp{color:color-mix(in srgb,var(--g) 55%,#fff)}
+html[data-theme="color"][data-mode="dark"] body.pcok .nav .ngrp .ngc{color:color-mix(in srgb,var(--g) 55%,#fff);background:color-mix(in srgb,var(--g) 22%,transparent)}
+html[data-theme="color"] body.pcok .nav a.ing{box-shadow:inset 2px 0 0 color-mix(in srgb,var(--g) 35%,transparent);margin-left:6px}
+</style>
 </head>
 <body>
 
@@ -8827,6 +8837,7 @@ body.toolmode.tm-in #tm-hub{display:none}
   tb.addEventListener('click',function(){ mode=mode==='one'?'all':'one'; try{ localStorage.setItem('rf-nav',mode); }catch(e){} if(mode==='one'){ openSet={}; var a=activeG(); if(a>=0) openSet[a]=1; } apply(); });
   function sync(){ var a=activeG(), on=nav.querySelector('a.on'), id=on&&on.getAttribute('data-id'); if(id!==lastActive){ lastActive=id; if(mode==='one' && a>=0 && !openSet[a]){ openSet={}; openSet[a]=1; } apply(); if(on && getComputedStyle(nav).flexDirection==='column' && on.scrollIntoView) on.scrollIntoView({block:'nearest'}); } else apply(); }
   var pend=false; new MutationObserver(function(){ if(pend) return; pend=true; requestAnimationFrame(function(){ pend=false; sync(); }); }).observe(nav,{subtree:true,attributes:true,attributeFilter:['class']});
+  var GC=['#10a86a','#138ea0','#c27a10','#3f6be0','#e0446a','#7c3aed','#6b7a90','#e0a106']; groups.forEach(function(g,i){ var c=GC[i%GC.length]; if(g.h) g.h.style.setProperty('--g',c); g.items.forEach(function(x){ x.style.setProperty('--g',c); x.classList.add('ing'); }); });
   sync(); })();</script>
 </body>
 </html>
