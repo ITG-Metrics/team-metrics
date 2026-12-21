@@ -8116,7 +8116,7 @@ body.toolmode.tm-in #tm-hub{display:none}
   pill.setAttribute('style','white-space:nowrap;font-size:13px;font-weight:600;color:var(--mut);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:5px 11px;background:var(--panel2);margin-right:6px');
   var bs=document.getElementById('backsc'); if(bs&&bs.parentNode) bs.parentNode.insertBefore(pill,bs);
   if(!on) return;
-  window.__toolMode=true; document.body.classList.add('toolmode'); document.title=U.title+' · RF Field Training';
+  window.__toolMode=true; document.body.classList.add('toolmode'); document.title=U.title+' · RF Field Training'; (function(){ var m={'training-favicon-32.png':'tools-favicon-32.png','training-favicon-192.png':'tools-favicon-192.png','training-apple-touch-icon.png':'tools-apple-touch-icon.png'}; [].forEach.call(document.querySelectorAll('link[rel="icon"],link[rel="apple-touch-icon"]'),function(l){ var h=l.getAttribute('href')||'', b=h.split('?')[0]; if(m[b]) l.setAttribute('href',m[b]+'?v=1'); }); var t=document.querySelector('meta[name="apple-mobile-web-app-title"]'); if(!t){ t=document.createElement('meta'); t.name='apple-mobile-web-app-title'; document.head.appendChild(t); } t.content=U.title; })();
   var ls=document.getElementById('langsw'); if(ls) ls.setAttribute('href',(ES?'training.html':'training-es.html')+'?tools'+(ES?'&lang=en':''));
   if(pill) pill.style.display='none';
   var main=document.querySelector('main.wrap');
