@@ -529,6 +529,26 @@ html.nl[data-theme="color"] section.mod .take::before{content:'';left:0;top:18px
 html.nl[data-theme="color"] section.mod .scriptbtn{border:0;background:var(--nl-fill);border-radius:999px}
 html.nl[data-theme="color"] body.pcok section.mod.on > .card.half{height:calc(100% - 48px)}
 @media(max-width:640px){html.nl[data-theme="color"] section.mod:not(#m-start) .mhead{padding:30px 22px 26px;border-radius:24px} html.nl[data-theme="color"] section.mod .card:not(.rf-prog):not(.hero .card){padding:22px 18px 24px;border-radius:22px}}
+
+/* ---- body accents (Dec 21): carry the module color into the cards ---- */
+html.nl[data-theme="color"] section.mod .card:not(.rf-prog):not(.hero .card){background:linear-gradient(90deg,color-mix(in srgb,var(--hue) 85%,transparent),transparent 42%) top left/100% 3px no-repeat,linear-gradient(180deg,color-mix(in srgb,var(--hue) 8%,var(--panel)) 0,color-mix(in srgb,var(--hue) 2%,var(--panel)) 320px)!important}
+html.nl[data-theme="color"][data-mode="dark"] section.mod .card:not(.rf-prog):not(.hero .card){background:linear-gradient(90deg,color-mix(in srgb,var(--hue) 90%,transparent),transparent 42%) top left/100% 3px no-repeat,linear-gradient(180deg,color-mix(in srgb,var(--hue) 17%,var(--panel)) 0,color-mix(in srgb,var(--hue) 4%,var(--panel)) 340px)!important}
+html.nl[data-theme="color"][data-mode="dark"] section.mod .card p,html.nl[data-theme="color"][data-mode="dark"] section.mod .card li{color:color-mix(in srgb,var(--ink) 84%,var(--mut))}
+html.nl[data-theme="color"] section.mod .card>h3+p,html.nl[data-theme="color"] section.mod .card>.vh+p{color:var(--ink)!important}
+html.nl[data-theme="color"] section.mod .card :is(p,li) :is(b,strong,.k){color:var(--ink);background:linear-gradient(transparent 56%,color-mix(in srgb,var(--hue) 26%,transparent) 0);padding:0 1px;border-radius:2px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+html.nl[data-theme="color"][data-mode="dark"] section.mod .card :is(p,li) :is(b,strong,.k){color:#fff;background:linear-gradient(transparent 54%,color-mix(in srgb,var(--hue) 55%,transparent) 0)}
+html.nl[data-theme="color"] section.mod .card h4{color:color-mix(in srgb,var(--hue) 78%,var(--ink))}
+html.nl[data-theme="color"] section.mod .card ul:not([class]) li::marker,html.nl[data-theme="color"] section.mod .card ol:not([class]) li::marker{color:var(--hue);font-weight:800}
+html.nl[data-theme="color"] section.mod .take{background:color-mix(in srgb,var(--hue) 9%,var(--panel))}
+html.nl[data-theme="color"][data-mode="dark"] section.mod .take{background:color-mix(in srgb,var(--hue) 16%,var(--panel))}
+html.nl[data-theme="color"] section.mod .take::before{background:var(--hue)}
+html.nl[data-theme="color"] section.mod .card table th{background:color-mix(in srgb,var(--hue) 13%,transparent)}
+html.nl[data-theme="color"][data-mode="dark"] section.mod .card table th{background:color-mix(in srgb,var(--hue) 24%,transparent);color:#fff}
+html.nl[data-theme="color"] section.mod .card table tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--hue) 4%,transparent)}
+html.nl[data-theme="color"] section.mod .card :is(p,li,small,div)>a:not([class]){color:color-mix(in srgb,var(--hue) 80%,var(--ink));font-weight:650;text-decoration-color:color-mix(in srgb,var(--hue) 45%,transparent);text-underline-offset:3px}
+html.nl[data-theme="color"][data-mode="dark"] section.mod .card :is(p,li,small,div)>a:not([class]){color:color-mix(in srgb,var(--hue) 55%,#fff)}
+html.nl[data-theme="color"] section.mod .nl-box{background:color-mix(in srgb,var(--hue) 6%,var(--panel2))!important;border-color:color-mix(in srgb,var(--hue) 26%,var(--line))!important}
+html.nl[data-theme="color"][data-mode="dark"] section.mod .nl-box{background:color-mix(in srgb,var(--hue) 11%,var(--panel2))!important;border-color:color-mix(in srgb,var(--hue) 38%,var(--line))!important}
 </style>
 </head>
 <body>
@@ -8313,6 +8333,9 @@ body.toolmode.tm-in #tm-hub{display:none}
     I.laptop='<rect x="5" y="5" width="14" height="10" rx="1.5"/><path d="M3 19h18l-2-4H5z"/>';
     [].forEach.call(document.querySelectorAll('#tm-hub .g a'),function(a){ var k=(a.getAttribute('href')||'').replace('#t-',''), e=a.querySelector('i'); if(TK[k]&&I[TK[k]]&&e&&!e.firstElementChild) e.innerHTML=svg(I[TK[k]]); });
     var tb=document.querySelector('#tm-bar h2'); if(tb) strip(tb);
+    var secOn=document.querySelector('section.mod.on:not(#m-start)'); if(secOn&&!secOn.dataset.nlb){ secOn.dataset.nlb=1; try{ var pr=document.createElement('div'); pr.style.cssText='position:absolute;visibility:hidden;background:var(--panel2)'; document.body.appendChild(pr); var P2=getComputedStyle(pr).backgroundColor; pr.style.background='var(--panel)'; var P1=getComputedStyle(pr).backgroundColor; pr.remove();
+      [].forEach.call(secOn.querySelectorAll('.card div, .card li, .card a, .card details'),function(e){ if(e.closest('svg,button,.vid-ap,.dbcol,.mbar')) return; var cs=getComputedStyle(e), bg=cs.backgroundColor;
+        if((bg===P2||bg===P1)&&parseFloat(cs.borderTopWidth)>0&&e.offsetWidth>120) e.classList.add('nl-box'); }); }catch(err){} }
     [].forEach.call(document.querySelectorAll('.pnav, .mbar'),strip);
     var bd=document.getElementById('dk-board');
     if(bd&&!bd.dataset.nl){ var gs=[].slice.call(bd.querySelectorAll('.dk-grp'));
