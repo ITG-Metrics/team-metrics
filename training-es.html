@@ -3445,7 +3445,13 @@ html.nl[data-theme="color"] .dk-cols3 .dk-tile::before{display:none}
     .tp-read .stat b{font-size:20px;font-variant-numeric:tabular-nums} .tp-read .stat small{color:var(--mut);display:block;font-size:12.5px}
     .tp-faults{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 10px}
     .tp-swipe{display:none;font-size:12.5px;margin:0 0 6px;text-align:center}
-    @media (max-width:640px){.tp-mapwrap{overflow-x:auto !important;-webkit-overflow-scrolling:touch} .tp-mapwrap svg{min-width:700px} .tp-swipe{display:block}}
+    .tp-fs{display:none;margin:8px 0 0;font-size:13.5px;font-weight:700;border-radius:999px;padding:7px 14px}
+    @media (max-width:640px){.tp-fs{display:inline-flex}}
+    .tp-ov{position:fixed;inset:0;z-index:200;background:#0c1118;display:none} .tp-ov.on{display:block}
+    .tp-ov .tp-rot{position:absolute;left:50%;top:50%;display:flex;flex-direction:column;gap:6px;padding:10px;box-sizing:border-box}
+    .tp-ov .tp-rot>.tp-mapwrap{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;border-radius:12px} .tp-ov svg{width:100%;height:100%}
+    .tp-ov #tp-map-info{margin:0!important;max-height:64px;overflow:auto;font-size:13px}
+    .tp-ov .tp-x{position:absolute;top:12px;right:12px;z-index:2;border-radius:999px;padding:8px 14px;font-weight:700}
     .tp-key{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:6px 14px;margin-top:12px;font-size:13.5px;color:var(--mut)} .tp-key b{color:var(--ink)} .tp-key .kk{display:inline-block;width:26px;height:26px;vertical-align:middle;margin-right:8px;background:#f4f1ea;border-radius:5px} .tp-key .kk svg{width:100%;height:100%}
     .tp-q{margin:12px 0;padding:12px 14px;border-radius:10px;background:var(--panel2);border:1px solid var(--line)}
     .tp-q .opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px} .tp-q .ans{margin-top:8px;font-size:14.5px;display:none} .tp-q .ans.show{display:block}
@@ -3468,7 +3474,7 @@ html.nl[data-theme="color"] .dk-cols3 .dk-tile::before{display:none}
     <h3>Cómo leer el mapa de la planta</h3>
     <p>Así se ven los taps en el mapa de la planta que usas para encontrarlos (redibujado en calles inventadas). <span class="k">Sigue la punta del triángulo azul</span>: los valores empiezan altos justo después de un amplificador y van bajando hasta el ~ al final de la línea. Toca cualquier símbolo.</p>
     <p class="tp-swipe">← Desliza el mapa para verlo completo →</p><div class="svgwrap tp-mapwrap" style="background:#f4f1ea"><svg id="tp-map" viewBox="0 0 760 440" role="img" aria-label="Mapa de planta redibujado con un nodo, amplificadores, taps, un acoplador, un splitter y terminadores de línea"></svg></div>
-    <div class="codebox" id="tp-map-info" style="margin-top:10px"></div>
+    <div class="codebox" id="tp-map-info" style="margin-top:10px"></div><button type="button" class="tp-fs" id="tp-fs">⤢ Pantalla completa</button>
     <div class="tp-key">
       <div><span class="kk"><svg viewBox="0 0 28 28"><rect x="3" y="3" width="22" height="22" fill="#fff" stroke="#a33bd0" stroke-width="2"/><text x="14" y="18.5" text-anchor="middle" font-size="11" fill="#a33bd0">20</text></svg></span><b>Tap</b> · number = tap value. ◯ 2-port · ▢ 4-port · ⬡ 8-port</div>
       <div><span class="kk"><svg viewBox="0 0 28 28"><path d="M4 4 L26 14 L4 24 Z" fill="rgba(47,111,214,.15)" stroke="#2f6fd6" stroke-width="2"/></svg></span><b>Amplificador</b> · points the way the signal flows</div>
@@ -3528,6 +3534,8 @@ html.nl[data-theme="color"] .dk-cols3 .dk-tile::before{display:none}
   <div class="take">Lee el valor, lee el puerto y compáralo con lo que debería dar ese lugar de la calle. <span class="k">Normal para su lugar = la planta está bien, revisa el drop. Mal para su lugar = demuéstralo y haz el RTM.</span></div>
   <button class="scriptbtn" data-script="s-tap" style="margin-top:14px">🎙 Guion de la narración</button>
   <div class="script" id="s-tap"><span class="lbl">Módulo 3.2 · ~1:00</span><p>El tap es donde la planta le entrega la señal a tu drop. El número que tiene (23, 20, 17, 14, 11 u 8) es cuántos dB le quita al hardline para la casa. Justo después de un amplificador el hardline está caliente, así que el primer tap necesita un número grande, y acuérdate: un número más grande quita más, no da más señal. Cada tramo y cada tap debilitan la línea, así que cada tap después necesita un número más chico que quite menos, bajando de tres en tres hasta que se acaba la línea. La meta es que cada casa reciba más o menos el mismo nivel. Los amplificadores también mandan la señal inclinada hacia arriba, y el hardline la aplana a lo largo de la calle, así que un tap cerca del amplificador se lee inclinado hacia arriba, y uno cerca del final se lee más plano. La subida funciona al revés: un módem en un tap de 23 tiene que transmitir más fuerte que uno en un tap de 8. Júntalo todo y un tap te dice mucho. Si el puerto da lo que debería dar ese lugar de la calle, la planta está bien: revisa tu drop. Si todos los puertos están bajos o inclinados mal para su lugar, el problema está antes del tap: demuéstralo y haz el R-T-M.</p></div>
+
+<script>/* 3.2 plant map: full-screen view on phones */(function(){ var b=document.getElementById('tp-fs'); if(!b) return; var wrap=document.querySelector('.tp-mapwrap'), info=document.getElementById('tp-map-info'), home=wrap.parentNode, ref=b; var ov=document.createElement('div'); ov.className='tp-ov'; ov.innerHTML='<button type="button" class="tp-x">\u2715 Cerrar</button><div class="tp-rot"></div>'; document.body.appendChild(ov); var rot=ov.querySelector('.tp-rot'); function fit(){ var w=innerWidth,h=innerHeight,por=h>w; rot.style.width=(por?h:w)+'px'; rot.style.height=(por?w:h)+'px'; rot.style.transform='translate(-50%,-50%)'+(por?' rotate(90deg)':''); } function open(){ rot.appendChild(wrap); rot.appendChild(info); fit(); ov.classList.add('on'); document.documentElement.style.overflow='hidden'; } function close(){ ov.classList.remove('on'); home.insertBefore(wrap,info.parentNode===rot?ref.previousSibling:ref); home.insertBefore(info,ref); document.documentElement.style.overflow=''; } b.addEventListener('click',open); ov.querySelector('.tp-x').addEventListener('click',close); addEventListener('resize',function(){ if(ov.classList.contains('on')) fit(); }); addEventListener('hashchange',function(){ if(ov.classList.contains('on')) close(); }); })();</script>
 </section>
 
 <!-- ===================== 5. SCAN / TILT ===================== -->
