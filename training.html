@@ -8341,5 +8341,35 @@ body.toolmode.tm-in #tm-hub{display:none}
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',run); else run();
   addEventListener('load',function(){ run(); setTimeout(run,600); }); addEventListener('hashchange',function(){ setTimeout(run,50); });
 })();</script>
+<style id="fnav-css">
+.fnav{position:fixed;top:50%;z-index:40;width:44px;height:44px;margin-top:-22px;border-radius:999px;border:0;padding:0;display:none;place-items:center;cursor:pointer;color:var(--ink);background:color-mix(in srgb,var(--panel) 78%,transparent);-webkit-backdrop-filter:saturate(1.6) blur(14px);backdrop-filter:saturate(1.6) blur(14px);box-shadow:0 2px 6px rgba(16,24,40,.08),0 10px 26px rgba(16,24,40,.14);transition:transform .15s,background .15s,opacity .2s}
+.fnav svg{width:20px;height:20px}
+.fnav:hover{background:var(--panel);transform:scale(1.06)}
+.fnav:active{transform:scale(.96)}
+.fnav .fl{position:absolute;top:50%;transform:translateY(-50%);white-space:nowrap;font-size:12.5px;font-weight:650;padding:6px 11px;border-radius:999px;background:var(--panel);color:var(--ink);box-shadow:0 6px 18px rgba(16,24,40,.14);opacity:0;pointer-events:none;transition:opacity .15s}
+.fnav.pv .fl{left:52px} .fnav.nx .fl{right:52px}
+.fnav:hover .fl,.fnav:focus-visible .fl{opacity:1}
+@media (min-width:1100px){ body.pcok:not(.toolmode) .fnav.show{display:grid} }
+@media print{.fnav{display:none!important}}
+</style>
+<script>/* floating back / next arrows (PC) */
+(function(){
+  var es=document.documentElement.lang==='es', P=document.getElementById('prev'), N=document.getElementById('next'); if(!P||!N) return;
+  var ic={pv:'<path d="M15 5l-7 7 7 7"/>',nx:'<path d="M9 5l7 7-7 7"/>'};
+  function mk(cls,lbl,src){ var b=document.createElement('button'); b.type='button'; b.className='fnav '+cls; b.setAttribute('aria-label',lbl);
+    b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ic[cls]+'</svg><span class="fl"></span>';
+    b.addEventListener('click',function(){ src.click(); }); document.body.appendChild(b); return b; }
+  var bp=mk('pv',es?'Módulo anterior':'Previous module',P), bn=mk('nx',es?'Siguiente módulo':'Next module',N);
+  function place(){
+    var nav=document.querySelector('.nav'), m=document.querySelector('section.mod.on'); if(!m) return;
+    var c=m.getBoundingClientRect(), nr=nav&&nav.offsetParent?nav.getBoundingClientRect().right:0;
+    var lx=nr? (nr+c.left)/2 : Math.max(26,c.left/2), rx=(c.right+innerWidth)/2;
+    bp.style.left=Math.round(lx-22)+'px'; bn.style.left=Math.round(Math.min(innerWidth-50,rx-22))+'px'; }
+  function sync(){
+    [[bp,P],[bn,N]].forEach(function(x){ var t=(x[1].textContent||'').replace(/[←→]/g,'').trim(), on=x[1].style.visibility!=='hidden'&&!!t;
+      x[0].classList.toggle('show',on); x[0].querySelector('.fl').textContent=t; x[0].title=t; });
+    place(); }
+  addEventListener('hashchange',function(){ setTimeout(sync,30); }); addEventListener('resize',place); addEventListener('load',function(){ setTimeout(sync,300); }); sync();
+})();</script>
 </body>
 </html>
