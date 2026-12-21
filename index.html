@@ -467,6 +467,27 @@ html[lang="es"] .sc-l-es, html[lang="ht"] .sc-l-ht { display: inline; }
   @media (max-width: 40rem) { .sc-fb-sum { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   .sc-fb-sum .sc-tile .v { font-size: calc(var(--cds-font-size-title) * .8); }
   .sc-fb-ctl { display: flex; flex-wrap: wrap; gap: var(--cds-gap-sm); align-items: center; }
+  /* tNPS calculator (Dillon, Dec 21) */
+  .sc-calc { display: grid; gap: 14px; }
+  .sc-calc .who { font-weight: var(--cds-font-weight-medium); }
+  .sc-calc .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 8px; }
+  .sc-calc .goal { padding: 10px 12px; border-radius: 10px; border: 1px solid var(--color-border-line); background: var(--color-panel); line-height: 1.45; }
+  .sc-calc .goal.ok { border-color: color-mix(in srgb, var(--color-ok) 55%, var(--color-border-line)); }
+  .sc-calc .goal.bad { border-color: color-mix(in srgb, var(--color-bad) 55%, var(--color-border-line)); }
+  .sc-calc .goal b.big { font-size: 1.25em; }
+  .sc-calc .meter { position: relative; height: 14px; border-radius: 999px; background: var(--color-panel); border: 1px solid var(--color-border-line); overflow: hidden; }
+  .sc-calc .meter i { position: absolute; top: 0; bottom: 0; left: 0; border-radius: 999px; transition: width .25s; }
+  .sc-calc .meter u { position: absolute; top: -3px; bottom: -3px; width: 2px; background: var(--color-fg); text-decoration: none; }
+  .sc-calc .scale { display: flex; justify-content: space-between; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin-top: 3px; }
+  .sc-calc .scale { position: relative; } .sc-calc .scale .tl { position: absolute; top: 0; transform: translateX(-50%); color: var(--color-fg); white-space: nowrap; }
+  .sc-calc .try { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .sc-calc .try .sc-chip.p { border-color: color-mix(in srgb, var(--color-ok) 60%, var(--color-border-line)); }
+  .sc-calc .try .sc-chip.a { border-color: color-mix(in srgb, var(--color-warn) 60%, var(--color-border-line)); }
+  .sc-calc .try .sc-chip.d { border-color: color-mix(in srgb, var(--color-bad) 60%, var(--color-border-line)); }
+  .sc-calc .sim { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+  .sc-calc .rules { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px; }
+  .sc-calc .rules div { padding: 9px 11px; border-radius: 10px; background: var(--color-panel); border: 1px solid var(--color-border-line); font-size: var(--cds-font-size-caption); line-height: 1.45; }
+  .sc-calc .rules b { display: block; font-size: 1.35em; margin-bottom: 2px; }
   .sc-chips { display: flex; flex-wrap: wrap; gap: 6px; }
   .sc-chip { font: inherit; font-size: var(--cds-font-size-caption); padding: 4px 10px; border-radius: 999px; border: 1px solid var(--color-border-line); background: var(--color-panel); color: var(--color-fg); cursor: pointer; display: inline-flex; gap: 6px; align-items: center; }
   .sc-chip b { font-weight: var(--cds-font-weight-medium); color: var(--color-fg-muted); font-variant-numeric: tabular-nums; }
@@ -1323,10 +1344,10 @@ html[lang="es"] .sc-l-es, html[lang="ht"] .sc-l-ht { display: inline; }
         <div class="sc-fb-legend"><span><i style="background:var(--color-ok)"></i>Promoters</span><span><i style="background:var(--color-warn)"></i>Passives</span><span><i style="background:var(--color-bad)"></i>Detractors</span></div>
         <div class="sc-fb-bars" data-draw="fbbars" data-source="feedback"></div>
       </article>
-      <article class="sc-card" style="grid-column: span 2">
-        <h3 class="small">What customers mention</h3>
-        <p class="sc-note">How many comments bring up each theme. Select one to filter; matching words are highlighted.</p>
-        <div class="sc-chips" data-draw="fbthemes" data-source="feedback"></div>
+      <article class="sc-card sc-calc-card" style="grid-column: span 2">
+        <h3 class="small">tNPS calculator</h3>
+        <p class="sc-note">See how each survey moves tNPS. Select a tech in Surveys by tech to load their numbers, then add surveys to try it out.</p>
+        <div class="sc-calc" data-draw="fbcalc" data-source="feedback"></div>
       </article>
     </div>
     <div class="sc-card">
@@ -2916,7 +2937,7 @@ html[lang="es"] .sc-l-es, html[lang="ht"] .sc-l-ht { display: inline; }
     return { from: new Date(Date.UTC(y, m - 1, d - (SC.fb.days - 1))).toISOString().slice(0, 10), to }; };
   const fbRecent = (rs) => { const g = fbRange(); return g ? rs.filter((r) => r.date >= g.from && r.date <= g.to) : rs; };
   const tnpsOf = (rs) => rs.length ? Math.round(1000 * (rs.filter((r) => r.kind === 'pro').length - rs.filter((r) => r.kind === 'det').length) / rs.length) / 10 : null;
-  const fbRedraw = () => ['fbsum', 'fbbars', 'fbthemes', 'fbscore', 'fbtitle', 'fblist'].forEach((n) => dash.draw(n));
+  const fbRedraw = () => ['fbsum', 'fbbars', 'fbcalc', 'fbscore', 'fbtitle', 'fblist'].forEach((n) => dash.draw(n));
   const fbmd = (iso) => { const [y, m, d] = iso.split('-').map(Number); return new Date(y, m - 1, d).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }); };
   const fbEl = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
   dash.draw('fbnote', (el) => { const rs = fbRows(); if (!rs || !rs.length) { el.textContent = 'No surveys yet.'; return; }
@@ -2955,6 +2976,60 @@ html[lang="es"] .sc-l-es, html[lang="ht"] .sc-l-ht { display: inline; }
       c.onclick = () => { SC.fb.theme = SC.fb.theme === t.id ? null : t.id; fbRedraw(); };
       el.appendChild(c);
     });
+  });
+  /* tNPS calculator (Dillon, Dec 21): replaces "What customers mention". Uses this fiscal month's surveys for the tech
+     picked in Surveys by tech (or the whole team), shows how many promoters in a row reach the target, and lets a tech
+     add made-up surveys to see what each one does. tNPS = (promoters - detractors) / surveys. */
+  SC.fbsim = { key: null, adds: [] };
+  dash.draw('fbcalc', (el) => {
+    el.replaceChildren(); const all = fbRows(); if (!all) return;
+    const key = SC.fb.tech || '_team'; if (SC.fbsim.key !== key) SC.fbsim = { key, adds: [] };
+    const rs = all.filter((r) => !SC.fb.tech || r.tech === SC.fb.tech);
+    const P0 = rs.filter((r) => r.kind === 'pro').length, A0 = rs.filter((r) => r.kind === 'pas').length, D0 = rs.filter((r) => r.kind === 'det').length;
+    const ad = SC.fbsim.adds, P = P0 + ad.filter((k) => k === 'pro').length, A = A0 + ad.filter((k) => k === 'pas').length, D = D0 + ad.filter((k) => k === 'det').length, N = P + A + D;
+    const g = SC.T.tnps / 100, pct = (p, a, d) => (p + a + d) ? 100 * (p - d) / (p + a + d) : null, f1 = (v) => v == null ? '—' : v.toFixed(1) + '%';
+    const t0 = pct(P0, A0, D0), t = pct(P, A, D);
+    el.appendChild(fbEl('div', 'who', (SC.fb.tech ? 'Tech ' + SC.fb.tech : 'Whole team') + ' · ' + (P0 + A0 + D0) + ' surveys this month'));
+    const tiles = fbEl('div', 'tiles');
+    [['Promoters (9–10)', P, 'var(--color-ok)'], ['Passives (7–8)', A, 'var(--color-warn)'], ['Detractors (0–6)', D, 'var(--color-bad)'], ['tNPS', f1(t), t != null && t < SC.T.tnps ? 'var(--color-bad)' : 'var(--color-ok)']]
+      .forEach(([k, v, c]) => { const d = fbEl('div', 'sc-tile'); d.appendChild(fbEl('span', 'k', k)); const row = fbEl('div', 'row'); const vv = fbEl('span', 'v', String(v)); vv.style.color = c; row.appendChild(vv); d.appendChild(row); tiles.appendChild(d); });
+    el.appendChild(tiles);
+    // meter 50..100 with the target line
+    const m = fbEl('div', 'meter'), bar = fbEl('i'), lo = 50, w = (v) => Math.max(0, Math.min(100, (v - lo) / (100 - lo) * 100));
+    bar.style.width = (t == null ? 0 : w(t)) + '%'; bar.style.background = t != null && t < SC.T.tnps ? 'var(--color-bad)' : 'var(--color-ok)';
+    const u = fbEl('u'); u.style.left = w(SC.T.tnps) + '%'; m.append(bar, u); el.appendChild(m);
+    const sc = fbEl('div', 'scale'); ['50%', '100%'].forEach((x) => sc.appendChild(fbEl('span', null, x))); const tl = fbEl('span', 'tl', 'Target ' + SC.T.tnps + '%'); tl.style.left = w(SC.T.tnps) + '%'; sc.appendChild(tl); el.appendChild(sc);
+    // what it takes
+    const goal = fbEl('div', 'goal');
+    if (!N) { goal.textContent = 'No surveys yet this month. The first promoter puts it at 100%.'; }
+    else if (t < SC.T.tnps - 1e-9) {
+      const need = Math.max(1, Math.ceil((g * N - P + D) / (1 - g) - 1e-9));
+      goal.classList.add('bad'); goal.append(fbEl('b', 'big', String(need)), document.createTextNode(' '), fbEl('span', null, need === 1 ? 'more promoter in a row reaches the target' : 'more promoters in a row reach the target'));
+    } else {
+      const room = Math.floor((P - D - g * N) / (1 + g) + 1e-9), drop = pct(P, A, D + 1);
+      goal.classList.add('ok'); goal.append(fbEl('span', null, 'At the target. One detractor now would drop it to ' + f1(drop) + '.'));
+      if (room > 0) goal.append(document.createTextNode(' '), fbEl('span', null, 'There is room for ' + room + (room === 1 ? ' detractor' : ' detractors') + ' before going under.'));
+    }
+    el.appendChild(goal);
+    // try it
+    const tr = fbEl('div', 'try'); tr.appendChild(fbEl('span', 'sim', 'Try it:'));
+    [['pro', '+ Promoter', 'p'], ['pas', '+ Passive', 'a'], ['det', '+ Detractor', 'd']].forEach(([k, l, c]) => {
+      const b = fbEl('button', 'sc-chip ' + c, l); b.type = 'button'; b.onclick = () => { SC.fbsim.adds.push(k); dash.draw('fbcalc'); }; tr.appendChild(b); });
+    if (ad.length) {
+      const un = fbEl('button', 'sc-chip', 'Undo'); un.type = 'button'; un.onclick = () => { SC.fbsim.adds.pop(); dash.draw('fbcalc'); };
+      const rs2 = fbEl('button', 'sc-chip', 'Reset'); rs2.type = 'button'; rs2.onclick = () => { SC.fbsim.adds = []; dash.draw('fbcalc'); };
+      tr.append(un, rs2);
+      const dv = t != null && t0 != null ? t - t0 : null;
+      tr.appendChild(fbEl('span', 'sim', ad.length + (ad.length === 1 ? ' made-up survey' : ' made-up surveys') + ': ' + f1(t0) + ' → ' + f1(t) + (dv == null ? '' : ' (' + (dv >= 0 ? '+' : '') + dv.toFixed(1) + ')')));
+    }
+    el.appendChild(tr);
+    // why one bad survey hurts
+    const rl = fbEl('div', 'rules'), pas = Math.round(g / (1 - g)), det = Math.round((1 + g) / (1 - g));
+    [[String(pas), 'promoters to make up for 1 passive at a ' + SC.T.tnps + '% target. A 7 or 8 counts as a survey but adds nothing.'],
+     [String(det), 'promoters to make up for 1 detractor at a ' + SC.T.tnps + '% target. A 0 to 6 takes a promoter away and still counts as a survey.'],
+     ['P − D', 'tNPS = (promoters − detractors) ÷ all surveys. Only 9s and 10s help.']]
+      .forEach(([b, x]) => { const d = fbEl('div'); d.appendChild(fbEl('b', null, b)); d.appendChild(fbEl('span', null, x)); rl.appendChild(d); });
+    el.appendChild(rl);
   });
   dash.draw('fbscore', (el) => {
     el.replaceChildren(); const rs = fbRecent(fbFiltered('kind')); if (!fbRows()) return;
@@ -4042,6 +4117,12 @@ html[lang="es"] .sc-l-es, html[lang="ht"] .sc-l-ht { display: inline; }
   const M = { Jan: 'ene', Feb: 'feb', Mar: 'mar', Apr: 'abr', May: 'may', Jun: 'jun', Jul: 'jul', Aug: 'ago', Sep: 'sep', Oct: 'oct', Nov: 'nov', Dec: 'dic' };
   const mo = (m) => M[m] || m;
   const ES = {
+    /* tNPS calculator (Dec 21) */
+    'tNPS calculator': 'Calculadora de tNPS', 'See how each survey moves tNPS. Select a tech in Surveys by tech to load their numbers, then add surveys to try it out.': 'Mira cómo cada encuesta mueve el tNPS. Selecciona un técnico en Encuestas por técnico para cargar sus números y luego agrega encuestas para probar.',
+    'Try it:': 'Pruébalo:', '+ Promoter': '+ Promotor', '+ Passive': '+ Pasivo', '+ Detractor': '+ Detractor', 'Undo': 'Deshacer', 'Reset': 'Reiniciar',
+    'more promoters in a row reach the target': 'promotores seguidos más para llegar a la meta', 'more promoter in a row reaches the target': 'promotor más para llegar a la meta',
+    'No surveys yet this month. The first promoter puts it at 100%.': 'Todavía no hay encuestas este mes. El primer promotor lo pone en 100%.',
+    'tNPS = (promoters − detractors) ÷ all surveys. Only 9s and 10s help.': 'tNPS = (promotores − detractores) ÷ todas las encuestas. Solo los 9 y 10 ayudan.',
     /* Repeat jobs (Nov 10) */
     'Repeats': 'Repeticiones', 'Repeat jobs': 'Trabajos repetidos', 'Training': 'Capacitación', 'Uploads': 'Cargas',
     'Jobs of ours that failed FTR: the customer needed another visit within 30 days. From BP-Ontrac’s NSR FTR Detail report.': 'Trabajos nuestros que fallaron el FTR: el cliente necesitó otra visita en menos de 30 días. Del reporte NSR FTR Detail de BP-Ontrac.',
@@ -4474,6 +4555,12 @@ html[lang="es"] .sc-l-es, html[lang="ht"] .sc-l-ht { display: inline; }
     return null;
   };
   const RULES = [
+    [/^(Tech (\w+)|Whole team) · (\d+) surveys this month$/, (m) => (m[2] ? `Técnico ${m[2]}` : 'Todo el equipo') + ` · ${m[3]} encuestas este mes`],
+    [/^At the target\. One detractor now would drop it to ([\d.]+%)\.$/, (m) => `En la meta. Un detractor ahora lo bajaría a ${m[1]}.`],
+    [/^There is room for (\d+) detractors? before going under\.$/, (m) => `Hay espacio para ${m[1]} detractor${m[1] === '1' ? '' : 'es'} antes de quedar por debajo.`],
+    [/^(\d+) made-up surveys?: (.+)$/, (m) => `${m[1]} encuesta${m[1] === '1' ? '' : 's'} de prueba: ${m[2]}`],
+    [/^promoters to make up for 1 passive at a (\d+)% target\. A 7 or 8 counts as a survey but adds nothing\.$/, (m) => `promotores para compensar 1 pasivo con una meta de ${m[1]}%. Un 7 u 8 cuenta como encuesta pero no suma nada.`],
+    [/^promoters to make up for 1 detractor at a (\d+)% target\. A 0 to 6 takes a promoter away and still counts as a survey\.$/, (m) => `promotores para compensar 1 detractor con una meta de ${m[1]}%. Un 0 a 6 quita un promotor y además cuenta como encuesta.`],
     [/^Showing last month's final results \((.+)\)\. This month starts with the next BP-Ontrac pull\.$/, (m) => `Se muestran los resultados finales del mes pasado (${m[1]}). Este mes empieza con la próxima descarga de BP-Ontrac.`],
     [/^Team average ([\d.]+)% \((\d+) repeats on ([\d,]+) jobs\)$/, (m) => `Promedio del equipo ${m[1]}% (${m[2]} repeticiones en ${m[3]} trabajos)`],
     [/^(\d+) repeats? of (\d+) jobs$/, (m) => `${m[1]} de ${m[2]} trabajos`],
