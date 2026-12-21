@@ -587,6 +587,21 @@ html.nl[data-theme="color"] .dk-cols3{columns:3;column-gap:16px} html.nl[data-th
 @media(max-width:1300px){html.nl[data-theme="color"] .dk-cols3{columns:2}}
 html.nl[data-theme="color"] .dk-cols3 .dk-tile::before{display:none}
 </style>
+<style id="navcol-css">
+@media (min-width:1100px){
+  body.pcok .nav .navtool{display:flex;gap:6px;justify-content:center;padding:0 8px 8px}
+  body.pcok .nav .navtool button{font-size:12px;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--panel2);color:var(--mut);cursor:pointer}
+  body.pcok .nav .navtool button:hover{color:var(--ink);border-color:color-mix(in srgb,var(--acc) 50%,var(--line))}
+  body.pcok .nav.ncl .ngrp{cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;user-select:none;white-space:normal;text-align:center;align-self:stretch}
+  body.pcok .nav.ncl .ngrp:hover{color:var(--ink)}
+  body.pcok .nav.ncl .ngrp .ngc{font-weight:600;letter-spacing:0;text-transform:none;font-size:11px;opacity:.8}
+  body.pcok .nav.ncl .ngrp .nga{display:inline-block;transition:transform .2s;font-size:10px}
+  body.pcok .nav.ncl .ngrp.open .nga{transform:rotate(90deg)}
+  body.pcok .nav.ncl a.nhide{display:none}
+}
+body:not(.pcok) .nav .navtool,.nav:not(.ncl) .ngrp .ngc,.nav:not(.ncl) .ngrp .nga{display:none}
+@media (max-width:1099px){.nav .navtool,.nav .ngrp .ngc,.nav .ngrp .nga{display:none}}
+</style>
 </head>
 <body>
 
@@ -8708,5 +8723,19 @@ body.toolmode.tm-in #tm-hub{display:none}
     place(); }
   addEventListener('hashchange',function(){ setTimeout(sync,30); }); addEventListener('resize',place); addEventListener('load',function(){ setTimeout(sync,300); }); sync();
 })();</script>
+<script>/* desktop module list: collapsible sections */(function(){ var nav=document.getElementById('nav'); if(!nav) return; var T=['Expand all', 'Collapse sections'], mode='one';
+  try{ mode=localStorage.getItem('rf-nav')||'one'; }catch(e){}
+  var tool=document.createElement('div'); tool.className='navtool'; tool.innerHTML='<button type="button"></button>'; nav.insertBefore(tool,nav.firstChild); var tb=tool.firstChild;
+  var groups=[], cur=null; [].slice.call(nav.children).forEach(function(n){ if(n.classList.contains('ngrp')){ cur={h:n,items:[]}; groups.push(cur); n.innerHTML='<span class="nga">\u25B8</span><span>'+n.textContent+'</span><span class="ngc"></span>'; } else if(n.tagName==='A'){ if(!cur){ cur={h:null,items:[]}; groups.push(cur); } cur.items.push(n); } });
+  var openSet={}, lastActive=null;
+  function activeG(){ for(var i=0;i<groups.length;i++){ if(groups[i].items.some(function(a){ return a.classList.contains('on'); })) return i; } return -1; }
+  function apply(){ nav.classList.toggle('ncl',mode==='one'); tb.textContent=mode==='one'?T[0]:T[1];
+    groups.forEach(function(g,i){ var op=mode!=='one'||!g.h||openSet[i]; if(g.h){ g.h.classList.toggle('open',!!op); var d=g.items.filter(function(a){ return a.classList.contains('done'); }).length, c=g.h.querySelector('.ngc'); if(c) c.textContent=d+'/'+g.items.length+(d===g.items.length?' \u2713':''); }
+      g.items.forEach(function(a){ a.classList.toggle('nhide',!op); }); }); }
+  groups.forEach(function(g,i){ if(g.h) g.h.addEventListener('click',function(){ if(mode!=='one') return; var was=openSet[i]; openSet={}; if(!was) openSet[i]=1; apply(); }); });
+  tb.addEventListener('click',function(){ mode=mode==='one'?'all':'one'; try{ localStorage.setItem('rf-nav',mode); }catch(e){} if(mode==='one'){ openSet={}; var a=activeG(); if(a>=0) openSet[a]=1; } apply(); });
+  function sync(){ var a=activeG(), on=nav.querySelector('a.on'), id=on&&on.getAttribute('data-id'); if(id!==lastActive){ lastActive=id; if(mode==='one' && a>=0 && !openSet[a]){ openSet={}; openSet[a]=1; } apply(); if(on && getComputedStyle(nav).flexDirection==='column' && on.scrollIntoView) on.scrollIntoView({block:'nearest'}); } else apply(); }
+  var pend=false; new MutationObserver(function(){ if(pend) return; pend=true; requestAnimationFrame(function(){ pend=false; sync(); }); }).observe(nav,{subtree:true,attributes:true,attributeFilter:['class']});
+  sync(); })();</script>
 </body>
 </html>
