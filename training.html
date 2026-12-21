@@ -7986,7 +7986,7 @@ function grpLabel(g){ return ((g.n>=1&&g.n<=5)||g.n>=7?g.n+' · ':'')+g.name; }
     var b=document.createElement('button'); b.className='pclay';
     function lab(){ b.textContent=document.body.classList.contains('pcok')?'📱 Switch to phone layout':'🖥 Switch to PC layout'; }
     b.addEventListener('click',function(){ var on=document.body.classList.toggle('pcok'); try{ localStorage.setItem('rf-layout',on?'pc':'phone'); }catch(e){} lab(); });
-    lab(); var nav=document.querySelector('.top .in'); (nav||document.body).appendChild(b);
+    var nav=document.querySelector('.top .in'); function place(){ var t=document.body.classList.contains('pcok')&&nav?nav:document.body; if(b.parentNode!==t) t.appendChild(b); } lab(); place(); b.addEventListener('click',place);
   })();
 
   /* ---- voiceovers: play when a module opens ---- */
