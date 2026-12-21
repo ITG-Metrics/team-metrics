@@ -6244,7 +6244,7 @@ var GROUPS=[{n:0,name:'Para empezar',ids:['start','uniform','ladder','maps','too
   {n:9,name:'Entrenamiento del medidor',ids:['xm-setup', 'xm-home', 'xm-spectrum', 'xm-docsis', 'xm-ofdm', 'xm-ingress', 'xm-speed', 'xm-jobs', 'xm-drop', 'xm-maint', 'xm-settings']}];
 var MODCODE={}, MODGRP={}, NOPROG={start:1,quiz:1,cheat:1,glossary:1,'adv-fec':1,'adv-reflect':1,'adv-cause':1,'adv-intermit':1,'adv-leak':1,'adv-node':1,'adv-ip':1,'adv-latency':1,'adv-wifi':1,'adv-plant':1,'adv-fdx':1,'adv-air':1,'adv-cases':1,'exp-math':1,'exp-ofdm':1,'exp-upstream':1,'exp-preeq':1,'exp-funnel':1,'exp-match':1,'exp-amps':1,'exp-temp':1,'exp-pnm':1,'exp-drills':1,'xm-setup':1,'xm-home':1,'xm-spectrum':1,'xm-docsis':1,'xm-ofdm':1,'xm-ingress':1,'xm-speed':1,'xm-jobs':1,'xm-drop':1,'xm-maint':1,'xm-settings':1};
 GROUPS.forEach(function(g){ g.ids.forEach(function(id,i){ MODCODE[id]=g.n+'.'+(i+1); MODGRP[id]=g; }); });
-function grpLabel(g){ return ((g.n>=1&&g.n<=5)||g.n>=7?g.n+' · ':'')+g.name; }
+function grpLabel(g){ return g.n+' · '+g.name; }
 (function(){
   "use strict";
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion:reduce)').matches;
