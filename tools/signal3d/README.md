@@ -1,5 +1,9 @@
-# 3D signal ride (course 1.5)
-`src.js` = scene and film keys, `ui.js` = captions (EN/ES), player and controls, `card.py` = the card placed in training.html and training-es.html (before `.qladv`).
-Build: in a scratch folder with these files, `npm i three@0.180.0 esbuild`, then `bash go.sh` (paths inside assume /home/claude/s3d). It writes `signal3d.js` to the repo root.
-Bump `signal3d.js?v=` in card.py after a change. Test hooks: `__s3.at(seconds)`, `__s3.free(view, MHz, noise, locked)`.
-Numbers: velocity factor 0.85, so one wavelength = 10,030 / MHz inches; symbol rate 5.360537 Msym/s = about 156 ft of cable per symbol.
+# 3D scenes in the course
+Two scenes share one built file, `signal3d.js` (repo root). Each loads only when a tech scrolls near it.
+- `ride.js` + `ride-ui.js`: 1.5 Ride the signal in 3D (`#s3d`)
+- `bounce.js` + `bounce-ui.js`: 4.1 Standing waves in 3D (`#s3b`)
+- `kit.js`: cable, corkscrew tubes, arrows, dots, labels, camera. `player.js`: play, chapters, captions (EN/ES text is in the *-ui files), try-it mode.
+- `card.py`: the cards, styles and loader placed in training.html and training-es.html. Bump `VER` after any change.
+Build: put these files in a scratch folder, `npm i three@0.180.0 esbuild`, then `bash go.sh` (paths assume /home/claude/s3d).
+Test hooks: `document.getElementById('s3b').s3.at(seconds)` and `.s3.free(view, {ds:50, fb:100, kk:true})`; for s3d `{fq, nz, sy}`.
+Numbers: RG6 velocity factor 0.85. Wavelength = 10,030 / MHz inches. One downstream symbol = about 156 ft. Ripple spacing in MHz = 418 / feet (same as 7.2).
