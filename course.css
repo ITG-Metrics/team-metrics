@@ -1,4 +1,50 @@
-/* "Polished" look for the course (Dec 2026). Every rule is scoped to html.v3, so 'new' and 'classic' never see it.
+/* The RF course's own styles, on top of the CSS inside each lesson. First the lesson parts (html.v2), then the look (html.v3). */
+html.v2{--dot:#a77bf0}html.v2[data-mode=dark]{--dot:#c58cff}
+html.v2[data-theme="color"] :is(#sc-tilt,#sc-cmp,#sc-real,#tp-scan,#imp-chart,#loc-chart,#fq-scan,#o12-svg,#ph-lte,#ph-ofdm,.rs-scan){--dot:#c58cff}
+html.v2 .v2-off{display:none!important}
+/* one highlight per card: the first key phrase keeps the color, the rest are just bold */
+html.v2.nl[data-theme="color"] section.mod .card .k{background:none!important;text-decoration:none!important;border:0!important;box-shadow:none!important;color:var(--ink)}
+html.v2 .v2-hook{font-size:clamp(18px,2.2vw,22px)!important;font-weight:600;line-height:1.35!important;margin:14px 0 0!important;max-width:34em!important;color:var(--hue2,var(--hue))!important}
+html.v2 .v2-hook+h2{margin-top:10px!important}
+html.v2 .v2-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+html.v2 :is(.v2-again,.v2-s,.v2-paths,.v2-parts) button,html.v2 .v2-find{font:inherit;font-weight:650;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;padding:8px 14px}
+html.v2 :is(button,a,input):focus-visible{outline:3px solid #6aa7ff;outline-offset:2px}
+html.v2 .v2-again{margin-top:16px;padding:14px 16px;border-radius:14px;background:color-mix(in srgb,var(--warn) 14%,var(--panel));color:var(--ink)}
+html.v2 .v2-again.ok{background:color-mix(in srgb,var(--acc) 14%,var(--panel));font-weight:650}
+html.v2 .v2-meter{display:flex;gap:12px;align-items:center;grid-column:1/-1;margin:16px 0;padding:12px 18px;border-radius:16px;background:var(--panel);color:var(--mut)!important;text-decoration:none!important;box-shadow:var(--nl-sh);font-size:14px}
+html.v2 .v2-meter b{display:block;color:var(--ink);font-size:16px}html.v2 .v2-meter>span:first-child{font-size:24px}
+html.v2 .v2-parts{display:flex;gap:8px;flex-wrap:wrap;grid-column:1/-1;margin:20px 0 0}html.v2 .v2-parts button.on{background:var(--ink)!important;color:var(--bg)!important;border-color:var(--ink)!important}
+html.v2 .v2f{display:block;width:100%;border:0;min-height:700px;grid-column:1/-1}html.v2 .labl{grid-column:1/-1;margin:0 0 4px}html.v2 .labl a{color:var(--ink);font-weight:600}
+html.v2 .card.qc[hidden]{display:none!important}
+@keyframes v2f{0%,60%{box-shadow:0 0 0 4px var(--hue)}100%{box-shadow:none}}html.v2 .v2-flash{animation:v2f 2.2s}
+/* search */
+html.v2 .v2-find{display:flex;align-items:center;gap:9px;width:100%;margin:0 0 10px;color:var(--mut);background:var(--panel2);text-align:left;font-size:14px}html.v2 .v2-find svg{width:18px!important;height:18px!important;flex:none}
+html.v2 .v2-s{position:fixed;inset:0;z-index:200;background:rgba(8,12,20,.6);padding:max(16px,6vh) 16px 16px;display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;align-items:start}html.v2 .v2-s[hidden]{display:none}
+html.v2 .v2-sb{width:min(680px,100%);max-height:84vh;display:flex;flex-direction:column;background:var(--panel);color:var(--ink);border-radius:20px;padding:16px;box-shadow:0 24px 70px rgba(0,0,0,.4)}
+html.v2 .v2-sb .v2-row{margin:0;flex-wrap:nowrap}html.v2 .v2-sb input{flex:1;min-width:0;min-height:48px;font:inherit;font-size:17px;padding:0 14px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+html.v2 #v2-r{overflow-y:auto;margin-top:10px;display:grid;grid-template-columns:minmax(0,1fr);grid-auto-rows:max-content;gap:4px}html.v2 #v2-r p{margin:12px 4px}
+html.v2 .v2-s .v2-hit{display:grid;gap:1px;text-align:left;width:100%;border-color:transparent;font-weight:400;padding:10px 12px}html.v2 .v2-hit:hover{background:var(--panel2)}html.v2 .v2-hit small,html.v2 .v2-hit span{color:var(--mut);font-size:13.5px;line-height:1.4}html.v2 .v2-hit b{font-size:16px}
+/* paths */
+html.v2 .v2-paths{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0 18px}html.v2 .v2-paths button{text-align:left;padding:14px 18px;border-radius:18px;font-weight:400}html.v2 .v2-paths b{display:block;font-size:19px;font-weight:750;letter-spacing:-.01em}html.v2 .v2-paths span{font-size:14px;color:var(--mut);line-height:1.35;display:block}
+html.v2 .v2-paths [aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}html.v2 .v2-paths [aria-pressed=true] span{color:inherit;opacity:.8}
+html.v2 .v2-x h3{margin:4px 0 10px;font-size:20px}html.v2 .v2-x>div{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin-bottom:18px}
+html.v2 .v2-tile{display:flex;gap:12px;align-items:center;padding:13px 16px;min-height:62px;border-radius:16px;background:var(--panel);color:var(--ink)!important;text-decoration:none!important;font-weight:650;font-size:16px;line-height:1.25;box-shadow:var(--nl-sh)}html.v2 .v2-tile small{display:block;color:var(--mut);font-weight:500;font-size:13px}html.v2 .v2-tile>span:first-child{font-size:24px;display:grid;place-items:center;width:30px}html.v2 .v2-tile svg{width:24px;height:24px}
+html.v2 .m.v2-paths,html.v2 .m.v2-x{display:none}
+@media(max-width:1099px){html.v2 .m.v2-paths{display:grid}html.v2 .m.v2-x{display:block}html.v2 .d.v2-paths,html.v2 .d.v2-x{display:none}}
+@media(max-width:620px){
+html.v2 .v2-paths{gap:6px}html.v2 .v2-paths button{padding:10px;border-radius:14px;text-align:center}html.v2 .v2-paths b{font-size:15.5px;line-height:1.2}html.v2 .v2-paths span{display:none}html.v2 .v2-x>div{grid-template-columns:1fr;gap:8px}
+html.v2 .v2-parts button{flex:1 1 40%;font-size:14.5px;line-height:1.25}
+/* truck stock and tools: a compact list instead of one big photo card per item */
+html.v2 :is(#m-stock,#m-tools) .tl-grid{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:8px!important}
+html.v2 :is(#m-stock,#m-tools) .tl-grid>.tl-card{display:grid!important;grid-template-columns:84px minmax(0,1fr)!important;align-items:start;min-height:0!important}
+html.v2 :is(#m-stock,#m-tools) .tl-grid>.tl-card .tl-ph{height:84px!important;aspect-ratio:auto!important;min-height:0!important}html.v2 :is(#m-stock,#m-tools) .tl-grid>.tl-card .tl-ph img{height:84px!important;width:84px!important;object-fit:contain!important}
+html.v2 :is(#m-stock,#m-tools) .tl-grid>.tl-card .tl-tx{padding:8px 12px 10px!important}html.v2 :is(#m-stock,#m-tools) .tl-grid>.tl-card .tl-tx>p{font-size:14px;line-height:1.4;margin:3px 0 0}html.v2 #m-stock .st-chk{margin-top:6px;min-height:40px}
+html.v2 .v2-more:not(.open){display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+html.v2 .top .in{position:relative}html.v2 .v2-find{position:absolute;right:16px;top:3px;width:auto;min-height:34px;padding:4px 13px;margin:0;border-radius:999px;font-size:13px}}
+@media(prefers-reduced-motion:reduce){html.v2 .v2-flash{animation:none;outline:4px solid var(--hue)}}
+html.v2 :is(#m-ck-1,#m-ck-2,#m-ck-3,#m-ck-4,#m-lab-call,.mcard[data-id^="ck-"],.mcard[data-id="lab-call"]){--hue:#ef4444}html.v2 :is(#m-skills,.mcard[data-id="skills"]){--hue:#f0b000}html.v2 :is(#m-lab-drop,.mcard[data-id="lab-drop"]){--hue:#3b82f6}html.v2 :is(#m-lab-xm2,.mcard[data-id="lab-xm2"]){--hue:#0ea5e9}
+
+/* ---- the look ----
    Color comes from the band plan: orange for upstream, then green, teal and blue as frequency climbs. */
 @font-face{font-family:"Inter V3";font-style:normal;font-weight:100 900;font-display:swap;src:url(vendor/inter/inter-latin-opsz-normal.woff2) format("woff2")}
 html.v3[data-theme]{--bg:#fff;--panel:#fff;--panel2:#f4f7f8;--ink:#0c2230;--mut:#566874;--line:#e1e8eb;--acc:#0b7a4e;--warn:#9a5b00;--bad:#c2390a;--deep:#0c2230;--soft:#6b7c87;
@@ -239,3 +285,9 @@ html.v3[data-theme] body.pcok .nav .npart.two{border-top:1px solid var(--line);m
 html.v3[data-mode=dark]{color-scheme:dark}html.v3[data-mode=light]{color-scheme:light}
 html.v3[data-theme] body.pcok .top{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--mut) 45%,transparent) transparent}
 html.v3 iframe{color-scheme:auto}
+
+/* straight answers at the top of the search */
+html.v3 .v2-s #v2-r .v2-ans{display:grid;gap:3px;text-align:left;width:100%;margin:0 0 8px;padding:16px 18px;border:1px solid color-mix(in srgb,var(--acc) 34%,var(--line));border-radius:8px;background:color-mix(in srgb,var(--acc) 8%,var(--panel));font-weight:400}
+html.v3 .v2-s #v2-r .v2-ans:hover{border-color:var(--acc)}
+html.v3 .v2-ans small{font-size:13px;color:var(--mut)}html.v3 .v2-ans b{font-size:25px;line-height:1.25;font-weight:600;letter-spacing:-.02em;color:var(--ink)}html.v3 .v2-ans span{font-size:15px;line-height:1.45;color:var(--ink)}html.v3 .v2-ans i{font-style:normal;font-size:13px;font-weight:600;color:var(--acc);margin-top:3px}
+@media(max-width:620px){html.v3 .v2-ans b{font-size:21px}}

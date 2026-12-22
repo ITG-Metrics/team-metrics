@@ -1,5 +1,5 @@
 /* Team, language, dark mode and field tools for the team scorecards, in the same flat style as the training course (Dec 21, Dillon).
-   Polished look only (loaded by scorecard-version.js). They press the original switches, which scorecard-polish.css hides, so saved choices work as before. */
+   They press the original switches, which scorecard-polish.css hides, so saved choices work as before. */
 (function(){
 var D=document;
 function mk(tag,cls,html){var e=D.createElement(tag);e.className=cls;e.innerHTML=html;if(tag==='button')e.type='button';return e}

@@ -1,4 +1,4 @@
-/* "Polished" look for the team scorecards. Every rule is scoped to html.pol, so 'classic' never sees it. Switch: scorecard-version.js */
+/* The look of the team scorecards, on top of the CSS inside index.html and jim.html. The only look since Dec 22, 2026. */
 @font-face{font-family:"Inter V3";font-style:normal;font-weight:100 900;font-display:swap;src:url(vendor/inter/inter-latin-opsz-normal.woff2) format("woff2")}
 html.pol{--color-bg:#fff;--color-panel:#fff;--color-fg:#0c2230;--color-fg-muted:#566874;--color-border-line:#e1e8eb;--color-ok:#0b7a4e;--color-warn:#9a5f00;--color-bad:#c8202f;
  --cds-chart-grid:#e6ecef;--cds-chart-axis:#566874;--cds-chart-reference:#566874;--cds-chart-muted:#8fa0ab;--cds-chart-status-critical:#c8202f;--cds-surface-popover:#fff;--cds-border:#e1e8eb;--cds-shadow-popover:0 1px 2px rgba(12,34,48,.08),0 14px 32px -10px rgba(12,34,48,.28);--cds-text-secondary:#566874;
@@ -104,7 +104,7 @@ html.pol .sc-head-top{min-width:0}
 html.pol .sc-hero-row{flex-direction:column;align-items:flex-start;gap:4px}
 @media(max-width:44rem){html.pol .sc-hero-row{align-items:center}html.pol .sc-mk-table td.kpi{font-size:12.5px;letter-spacing:-.03em}html.pol .sc-mk-table :is(td,th button,th span.h){padding-left:2px;padding-right:2px}}
 /* CONTROLS: team, field tools, language and dark mode (scorecard-controls.js), same as the training course */
-html.pol .snap-bar :is(.scsw,.toggles>.theme-toggle,.team-toggle){display:none!important}
+html.pol .snap-bar :is(.toggles>.theme-toggle,.team-toggle){display:none!important}
 html.pol .snap-bar .toggles{align-items:center;gap:14px}
 html.pol .sx-seg{position:relative;display:grid;grid-template-columns:1fr 1fr;flex:none;height:32px;padding:3px;box-sizing:border-box;border-radius:8px;background:color-mix(in srgb,var(--color-fg) 8%,var(--color-bg))}
 html.pol .sx-lang{width:84px}html.pol .sx-team{height:36px}

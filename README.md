@@ -16,10 +16,10 @@ Code changes go straight into index.html and jim.html (they are the current code
 If the pages are ever rebuilt whole with the old builder, run
 `python3 tools/split_page.py index.html:dillon jim.html:jim` afterwards to split them again.
 
-## Scorecard look (Dec 21, 2026)
-`scorecard-version.js` is the switch, one word per page: `dillon` and `jim`, each `'polished'` or `'classic'`. The new look is
-`scorecard-polish.css`, scoped to `html.pol`; it only changes styling, never data or page code. One device only: add
-`?version=polished`, `?version=classic` or `?version=auto` to the address.
+## Scorecard look
+One look since Dec 22, 2026; the older one and its switch are gone (in git before the commit "One look"). Files: `scorecard-polish.css` (on top
+of the CSS inside the pages), `scorecard-controls.js` (team, language, dark mode, Field tools) and `ribbon.js` (moving lines behind the title).
+Bump their `?v=` in `index.html` and `jim.html` after a change.
 
 ## Inbox (automatic updates, Nov 17, 2026)
 Drop the Tampermonkey CSVs in `inbox/` on github.com and `.github/workflows/inbox.yml` runs `tools/ingest.py`:
@@ -30,18 +30,15 @@ Repeats (account numbers) and roster files are refused.
 `data/market.json` here is the Tech Metrics page's data (market-metrics fetches `/team-metrics/data/market.json`
 and falls back to its own copy). A roster refresh must write this file too.
 
-## Training course: three looks (Dec 21, 2026)
-`course-version.js` is the switch, for the English and Spanish course: `'polished'` (new styling), `'new'` (December update, earlier
-styling) or `'classic'` (before the update). Change the word and commit; the site follows within about 10 minutes. Lessons, progress and
-exam results are shared by all three. One device only: `training.html?version=polished`, `?version=new`, `?version=classic`, or
-`?version=auto` to stop.
-- Lessons in parts (`PARTS` in `course-v2.js`): Next/Previous, the side arrows and the phone's bottom bar go through every part before leaving the lesson.
-- Phone version of the polished look: `course-phone.css`, `course-phone.js` (below 1100px only). Switch: `RF_PHONE='new'` or `'old'` in `course-version.js`; one device: `?phone=new`, `?phone=old`, `?phone=auto`.
-- Desktop course pictures are links (`pics()` in `course-v3.js`): they open the earliest lesson in that course that isn't done, or the first one when all are done.
-- Language, dark mode and field tools controls (polished): `ctl()` in `course-v3.js`. They press the original controls, which are hidden.
-- Landing video (polished only): `training-vid/landing.mp4`, `landing-phone.mp4`, `landing.jpg`. Plays once per visit, then rests on the whole band plan. Off: `RF_LANDING_VIDEO=false` in `course-version.js`.
-- `course-v3.css`, `course-v3.js`: the polished layer. It sits on top of `new` (html has both `v2` and `v3`). Font: `vendor/inter`.
-- `course-v2.js`, `course-v2.css`: everything the new version adds (groups, paths, search, page parts, quick-check retries, phone charts).
+## Training course
+One look since Dec 22, 2026; the older looks, the phone trial and `?version=` / `?look=` / `?phone=` are gone (in git before the commit "One look").
+- `course.css` and `course.js`: everything on top of the lessons in `training.html` / `training-es.html` (groups, paths, search, page parts, controls, pictures, landing video). `ribbon.js`: moving lines behind the title.
+- CSS inside the pages stays on one small scale (8 px corners, weight 600, 13/15 px type). After adding or generating CSS there, run `python3 tools/bakecss.py`.
+- Search answers: `ANS` in `course.js`, English and Spanish side by side. They repeat the cheat sheet (6.1), so change both together.
+- Lessons in parts (`PARTS` in `course.js`): Next/Previous, the side arrows and the phone's bottom bar go through every part before leaving the lesson.
+- Desktop course pictures are links (`pics()`): they open the earliest lesson in that course that isn't done, or the first one when all are done.
+- Language, dark mode and field tools controls: `ctl()`. They press the original controls, which are hidden.
+- Landing video: `training-vid/landing.mp4`, `landing-phone.mp4`, `landing.jpg`. Plays once per visit, then rests on the whole band plan.
 - `trouble-call.html` + `trouble-cases.js` + `rf-sim.js`: trouble calls, checkpoints (`?set=ck-1`..`ck-4`) and skills test (`?set=skills`).
   After changing `trouble-call.html`, run `python3 tools/build_trouble_es.py`. Spanish case text is in `trouble-es.js`.
-- Bump the `?v=` numbers in `training.html`, `training-es.html` and `course-v2.js` when these files change.
+- Bump the `?v=` numbers in `training.html` and `training-es.html` when these files change.
