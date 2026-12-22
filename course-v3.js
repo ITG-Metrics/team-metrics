@@ -62,7 +62,11 @@ function ctl(){var br=D.querySelector('.top .brand'),ls=D.getElementById('langsw
 function scan(){var S=[[0,255,122,60],[.1,250,150,60],[.101,38,196,120],[.45,20,190,140],[.72,16,160,190],[1,74,128,245]];
  $$('.dk-svg rect').forEach(function(r){var f=+r.getAttribute('fill-opacity');if(!r.getAttribute('height')||r.hasAttribute('data-bad'))return;var t=((+r.getAttribute('x')+ +r.getAttribute('width')/2)-40)/1360,i=1;if(+r.getAttribute('width')>120)return;while(i<S.length-1&&t>S[i][0])i++;var a=S[i-1],b=S[i],k=(t-a[0])/(b[0]-a[0]);r.style.fill='rgb('+[1,2,3].map(function(j){return Math.round(a[j]+(b[j]-a[j])*k)}).join(',')+')'})}
 function titles(){$$('.nav a,.nav .ngrp,.mhead h2,section.mod .card>h3,section.mod .card h4,.pnav button,.mbar .mb-mid b,.vo .vot b,.dk-fly,.dk-go,.pclay').forEach(plain)}
-function ready(){try{localStorage.removeItem('rf-left')}catch(e){}even();groups();titles();ctl();scan();board();pics();var b=D.getElementById('dk-board');if(b)new MutationObserver(function(){board();pics()}).observe(b,{childList:true,subtree:true});addEventListener('hashchange',pics);addEventListener('rf-synced',pics);
+/* Sidebar in two parts: the main course (0 to 5), then a divider and the reference and advanced sections (6 on) (Dillon, Dec 22) */
+function split(){var nav=D.getElementById('nav');if(!nav||nav.querySelector('.npart'))return;var tool=nav.querySelector('.navtool'),g=$$('.ngrp',nav).filter(function(e){return/^\D*6\b/.test(e.textContent)})[0];if(!tool||!g)return;
+ var mk=function(t){var e=D.createElement('div');e.className='npart';e.textContent=t;return e},two=mk(L('Reference and advanced','Referencia y avanzado'));two.classList.add('two');
+ tool.insertBefore(mk(L('Main course','Curso principal')),tool.firstChild);nav.insertBefore(two,g)}
+function ready(){try{localStorage.removeItem('rf-left')}catch(e){}even();groups();titles();split();ctl();scan();board();pics();var b=D.getElementById('dk-board');if(b)new MutationObserver(function(){board();pics()}).observe(b,{childList:true,subtree:true});addEventListener('hashchange',pics);addEventListener('rf-synced',pics);
  addEventListener('hashchange',function(){setTimeout(function(){even();titles()},40)});setTimeout(function(){even();titles()},700);window.RFV3.video()}
 window.RFV3={ready:ready,groupOf:OF};
 })();

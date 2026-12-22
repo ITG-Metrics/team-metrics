@@ -230,3 +230,9 @@ html.v3 :is(.v3-lang button,.v3-mode,.v3-tools):focus-visible{outline:2px solid 
  html.v3.v3 .top .brand .v2-find{order:4}}
 @media(max-width:1099px){html.v3 .v3-tools{order:1}html.v3 .v3-lang{order:2}html.v3 .v3-mode{order:3}html.v3:not(.ph) .v3-tools span{display:none}html.v3:not(.ph) .v3-tools{width:36px;justify-content:center;color:var(--ink)!important}}
 @media(prefers-reduced-motion:reduce){html.v3 :is(.v3-lang i,.v3-mode *,.v3-tools .lid){transition:none!important}}
+
+/* sidebar: main course / reference and advanced */
+html.v3 .nav .npart{display:none}
+html.v3[data-theme] body.pcok .nav .npart{display:block;font-size:13px;line-height:1.4;color:var(--mut)}
+html.v3[data-theme] body.pcok .nav .navtool{justify-content:space-between;align-items:center;gap:10px}
+html.v3[data-theme] body.pcok .nav .npart.two{border-top:1px solid var(--line);margin-top:14px;padding:16px 0 6px}
