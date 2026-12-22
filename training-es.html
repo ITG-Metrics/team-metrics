@@ -4573,10 +4573,10 @@ new MutationObserver(draw2).observe(document.documentElement,{attributes:true,at
   <div class="card">
     <h3>Paso 2 · Corre la herramienta QAM en esa frecuencia en el tap</h3>
     <div class="px-how">
-      <button class="px-shot" type="button" aria-label="Ver la pantalla de XM en grande"><img src="training-img/qam-wheel-qot.jpg?v=576a17a0" alt="Pantalla Channel Detail de XM: la rueda de canales y el botón Quality Over Time" loading="lazy"></button>
+      <div class="px-shots"><figure><button class="px-shot" type="button" aria-label="Dónde está QAM Analysis en la pantalla principal del XM"><img src="training-img/xm-home-qam.jpg?v=1" alt="Pantalla principal del XM con el widget QAM Analysis marcado" loading="lazy"></button><figcaption>1 · QAM Analysis en la pantalla principal</figcaption></figure><figure><button class="px-shot" type="button" aria-label="Ver la pantalla de XM en grande"><img src="training-img/qam-wheel-qot.jpg?v=576a17a0" alt="Pantalla Channel Detail de XM: la rueda de canales y el botón Quality Over Time" loading="lazy"></button><figcaption>2 · Quality Over Time y la rueda</figcaption></figure></div>
       <ol class="px-ol">
-        <li>En el tap, abre la herramienta de <b>análisis QAM</b> en XM.</li>
-        <li>Toca <b>Quality Over Time</b>.</li>
+        <li>En el tap, abre el widget <b>QAM Analysis</b> en la pantalla principal del XM (imagen 1).</li>
+        <li>Toca <b>Quality Over Time</b> (imagen 2).</li>
         <li>Gira la <b>rueda</b> hasta tu frecuencia. Cada línea muestra un número de canal a la izquierda y la frecuencia en MHz a la derecha, como <b>Channel 95 (93.00 MHz)</b>. <span class="k">Guíate por los MHz, no por el número de canal:</span> busca el número que sacaste de la caja.</li>
         <li>Asegúrate de que <b>Quality Over Time</b> siga seleccionado, y déjalo correr unos minutos. Dibuja lo mismo que la gráfica de abajo.</li>
       </ol>
@@ -4586,14 +4586,15 @@ new MutationObserver(draw2).observe(document.documentElement,{attributes:true,at
       .px-how{display:grid;grid-template-columns:200px 1fr;gap:16px;align-items:start;margin:6px 0 12px}
       .px-shot{padding:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;cursor:zoom-in;background:#000}
       .px-shot img{display:block;width:100%;height:auto}
+      .px-shots{display:flex;flex-direction:column;gap:12px} .px-shots figure{margin:0} .px-shots figcaption{font-size:12px;color:var(--mut);text-align:center;margin-top:4px}
       .px-ol{margin:0;padding-left:20px} .px-ol li{margin:0 0 8px}
       .px-zoom{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;place-items:center;z-index:10000;cursor:zoom-out;padding:20px} .px-zoom.on{display:grid}
       .px-zoom img{max-width:92vw;max-height:88vh;border-radius:14px}
       @media(max-width:600px){.px-how{grid-template-columns:1fr} .px-shot{max-width:240px;margin:0 auto}}
     </style>
     <script>
-    (function(){ var b=document.querySelector('#m-pixel .px-shot'), z=document.getElementById('px-zoom'); if(!b||!z) return;
-      b.addEventListener('click',function(){ var i=b.querySelector('img'); z.querySelector('img').src=i.src; z.querySelector('img').alt=i.alt; z.classList.add('on'); });
+    (function(){ var bs=document.querySelectorAll('#m-pixel .px-shot'), z=document.getElementById('px-zoom'); if(!bs.length||!z) return;
+      bs.forEach(function(b){ b.addEventListener('click',function(){ var i=b.querySelector('img'); z.querySelector('img').src=i.src; z.querySelector('img').alt=i.alt; z.classList.add('on'); }); });
       z.addEventListener('click',function(){ z.classList.remove('on'); }); })();
     </script>
     <p>Tres cosas que vigilar:</p>
