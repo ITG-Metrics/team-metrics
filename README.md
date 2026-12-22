@@ -35,6 +35,7 @@ and falls back to its own copy). A roster refresh must write this file too.
 styling) or `'classic'` (before the update). Change the word and commit; the site follows within about 10 minutes. Lessons, progress and
 exam results are shared by all three. One device only: `training.html?version=polished`, `?version=new`, `?version=classic`, or
 `?version=auto` to stop.
+- Landing video (polished only): `training-vid/landing.mp4`, `landing-phone.mp4`, `landing.jpg`. Plays once per visit, then rests on the whole band plan. Off: `RF_LANDING_VIDEO=false` in `course-version.js`.
 - `course-v3.css`, `course-v3.js`: the polished layer. It sits on top of `new` (html has both `v2` and `v3`). Font: `vendor/inter`.
 - `course-v2.js`, `course-v2.css`: everything the new version adds (groups, paths, search, page parts, quick-check retries, phone charts).
 - `trouble-call.html` + `trouble-cases.js` + `rf-sim.js`: trouble calls, checkpoints (`?set=ck-1`..`ck-4`) and skills test (`?set=skills`).

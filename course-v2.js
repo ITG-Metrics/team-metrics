@@ -6,7 +6,7 @@ try{var q=/[?&]version=(polished|new|classic|auto)\b/.exec(location.search);if(q
 if(v!=='new'&&v!=='polished')return;
 document.documentElement.classList.add('v2');
 /* 'polished' = everything in 'new' plus one more layer of styling */
-if(v==='polished'){document.documentElement.classList.add('v3');document.write('<link rel="stylesheet" href="course-v3.css?v=1"><script src="course-v3.js?v=1"><\/script>')}
+if(v==='polished'){document.documentElement.classList.add('v3');document.write('<link rel="stylesheet" href="course-v3.css?v=2"><script src="course-v3.js?v=2"><\/script>')}
 var ES=(document.documentElement.lang||'').slice(0,2)==='es',PHONE=innerWidth<620,L=function(en,es){return ES?es:en};
 if(PHONE)window.RFW=430;
 var $=function(i){return document.getElementById(i)},$$=function(s,r){return[].slice.call((r||document).querySelectorAll(s))};

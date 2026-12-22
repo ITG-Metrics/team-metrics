@@ -171,3 +171,20 @@ html.v3[data-theme][data-mode] #m-quality.mod.mod.mod.mod .card.qladv{background
 html.v3 #m-start .rf-go{background:var(--ink)!important;color:var(--bg)!important;box-shadow:none!important;border:0!important;border-radius:8px!important;font-weight:500}
 @media(max-width:620px){html.v3[data-theme] .v2-find{min-height:32px;padding:3px 12px;border-radius:8px}}
 @media(max-width:620px){html.v3 .vo label{white-space:normal;line-height:1.2;min-width:0}}
+
+/* Landing video for the polished look. Only the area behind the opening text changes. */
+html.v3.hv{overflow-x:clip}
+html.v3.hv .dk-hero,html.v3.hv #m-start>.hero.mhead{--ink:#f4f8f9;--mut:#c9d5da;--line:rgba(255,255,255,.28);--bg:#0c2230;--acc:#37e29a;position:relative;isolation:isolate;overflow:visible!important}
+html.v3.hv :is(.hv-stage,#z#z){position:absolute!important;z-index:-1;left:var(--hl,0);width:var(--hw,100%);top:var(--ht,0);bottom:0;overflow:hidden;background:#050b10;pointer-events:none}
+/* desktop: one panel, video on top and the chart as its lower half, both the same width */
+html.v3.hv .dk-hero>:is(.hv-stage,#z#z){left:0;width:100%;top:0;bottom:var(--hb,0);border-radius:8px 8px 0 0}
+html.v3.hv .dk-hero .dk-top{padding:40px 40px 36px}
+html.v3.hv .dk-hero .dk-scan{margin-top:0;border-radius:0 0 8px 8px}
+html.v3.hv :is(.hv-stage video,#z#z){display:block!important;width:100%;height:100%;object-fit:cover;object-position:50% 60%;opacity:1;filter:none;mix-blend-mode:normal;border-radius:0}
+html.v3.hv .hv-stage::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,11,16,.84) 0,rgba(4,11,16,.74) 40%,rgba(4,11,16,.08) 62%,rgba(4,11,16,.12) 68%,rgba(4,11,16,.74) 78%,rgba(4,11,16,.78))}
+html.v3.hv[data-mode=dark] .mhead>.hv-stage{-webkit-mask-image:linear-gradient(#000 72%,transparent);mask-image:linear-gradient(#000 72%,transparent)}
+html.v3.hv .dk-hero .dk-chips span{color:#dfe8eb!important}
+html.v3.hv .dk-hero .dk-fly{background:rgba(4,11,16,.35)!important}
+html.v3.hv .dk-bar{background:rgba(255,255,255,.25)}
+html.v3.hv #m-start>.hero.mhead{padding-bottom:26px!important;margin-bottom:24px}
+html.v3.hv #m-start>.hero.mhead>.hv-stage::after{display:block!important;background:linear-gradient(rgba(4,11,16,.6),rgba(4,11,16,.68) 60%,rgba(4,11,16,.78))}
