@@ -11,5 +11,5 @@ if(v!=='polished')return;
 document.documentElement.classList.add('pol');
 /* full address on purpose: the Index site pastes this script inside its own copy of the page */
 var base='https://itg-metrics.github.io/team-metrics/';
-document.write('<link rel="stylesheet" href="'+base+'scorecard-polish.css?v=1">');
+document.write('<link rel="stylesheet" href="'+base+'scorecard-polish.css?v=2"><script defer src="'+base+'scorecard-controls.js?v=1"><\/script>');
 })();

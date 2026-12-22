@@ -103,3 +103,22 @@ html.pol .sc-head-top{min-width:0}
 @media(max-width:44rem){html.pol .sc-mk-table{font-size:13px}html.pol .sc-mk-table :is(td,th button,th span.h){padding-left:3px;padding-right:3px}html.pol .sc-card:has(.sc-mk-table){padding-inline:12px}html.pol .sc-tile{padding:12px}}
 html.pol .sc-hero-row{flex-direction:column;align-items:flex-start;gap:4px}
 @media(max-width:44rem){html.pol .sc-hero-row{align-items:center}html.pol .sc-mk-table td.kpi{font-size:12.5px;letter-spacing:-.03em}html.pol .sc-mk-table :is(td,th button,th span.h){padding-left:2px;padding-right:2px}}
+/* CONTROLS: team, field tools, language and dark mode (scorecard-controls.js), same as the training course */
+html.pol .snap-bar :is(.scsw,.toggles>.theme-toggle,.team-toggle){display:none!important}
+html.pol .snap-bar .toggles{align-items:center;gap:14px}
+html.pol .sx-seg{position:relative;display:grid;grid-template-columns:1fr 1fr;flex:none;height:32px;padding:3px;box-sizing:border-box;border-radius:8px;background:color-mix(in srgb,var(--color-fg) 8%,var(--color-bg))}
+html.pol .sx-lang{width:84px}html.pol .sx-team{height:36px}
+html.pol .sx-seg>i{position:absolute;left:3px;top:3px;bottom:3px;width:calc(50% - 3px);border-radius:6px;background:var(--color-bg);box-shadow:0 1px 3px rgba(8,24,34,.18);transition:transform .32s cubic-bezier(.34,1.45,.6,1)}
+html.pol.scdk .sx-seg>i{background:color-mix(in srgb,var(--color-fg) 20%,var(--color-bg));box-shadow:none}html.pol .sx-seg.r>i{transform:translateX(100%)}
+html.pol .sx-seg button{position:relative;display:flex;align-items:center;justify-content:center;gap:7px;border:0;padding:0;margin:0;background:none;font-size:13px;font-weight:500;line-height:1;color:var(--color-fg-muted);cursor:pointer;border-radius:6px;transition:color .2s}
+html.pol .sx-seg:not(.r) button:first-of-type,html.pol .sx-seg.r button:last-of-type,html.pol .sx-seg button:hover{color:var(--color-fg)}
+html.pol .sx-team button{padding:0 14px 0 6px;font-size:14px}html.pol .sx-team img{width:22px;height:22px;border-radius:50%;object-fit:cover;filter:grayscale(1);opacity:.6;transition:opacity .2s,filter .2s}html.pol .sx-team:not(.r) button:first-of-type img,html.pol .sx-team.r button:last-of-type img{filter:none;opacity:1}
+html.pol .sx-mode{flex:none;display:grid;place-items:center;width:36px;height:36px;margin:0 -7px 0 -4px;padding:0;border:0;border-radius:8px;background:none;color:var(--color-fg);cursor:pointer}html.pol .sx-mode:hover{background:color-mix(in srgb,var(--color-fg) 7%,transparent)}
+html.pol .sx-mode svg{width:22px;height:22px;overflow:visible}html.pol .sx-mode :is(.rays,.orb,.bite){transition:transform .5s cubic-bezier(.34,1.35,.6,1),opacity .25s}
+html.pol .sx-mode .rays{stroke:currentColor;stroke-width:1.8;stroke-linecap:round;transform-origin:12px 12px}html.pol .sx-mode .orb{fill:currentColor;transform-origin:12px 12px;transform:scale(.56)}html.pol .sx-mode .bite{transform:translate(16px,-14px)}
+html.pol .sx-mode.dk .rays{transform:rotate(-70deg) scale(.4);opacity:0}html.pol .sx-mode.dk :is(.orb,.bite){transform:none}html.pol .sx-mode:not(.dk):hover .rays{transform:rotate(45deg)}html.pol .sx-mode.dk:hover .orb{transform:rotate(-16deg)}
+html.pol .sx-tools{flex:none;display:inline-flex;align-items:center;gap:8px;height:36px;color:var(--color-fg-muted);text-decoration:none;font-size:15px;letter-spacing:-.011em;white-space:nowrap}html.pol .sx-tools:hover{color:var(--color-fg)}
+html.pol .sx-tools svg{width:21px;height:21px;overflow:visible}html.pol .sx-tools .lid{transform-origin:3.5px 12.2px;transition:transform .35s cubic-bezier(.34,1.6,.6,1)}html.pol .sx-tools:is(:hover,:focus-visible) .lid{transform:rotate(-13deg)}
+html.pol :is(.sx-seg button,.sx-mode,.sx-tools):focus-visible{outline:2px solid var(--color-ok);outline-offset:2px}
+@media(max-width:44rem){html.pol .sx-tools span{display:none}html.pol .sx-tools{color:var(--color-fg)}html.pol .snap-bar .toggles{gap:12px}}
+@media(prefers-reduced-motion:reduce){html.pol :is(.sx-seg>i,.sx-mode *,.sx-tools .lid){transition:none!important}}
