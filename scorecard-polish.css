@@ -1,0 +1,105 @@
+/* "Polished" look for the team scorecards. Every rule is scoped to html.pol, so 'classic' never sees it. Switch: scorecard-version.js */
+@font-face{font-family:"Inter V3";font-style:normal;font-weight:100 900;font-display:swap;src:url(vendor/inter/inter-latin-opsz-normal.woff2) format("woff2")}
+html.pol{--color-bg:#fff;--color-panel:#fff;--color-fg:#0c2230;--color-fg-muted:#566874;--color-border-line:#e1e8eb;--color-ok:#0b7a4e;--color-warn:#9a5f00;--color-bad:#c8202f;
+ --cds-chart-grid:#e6ecef;--cds-chart-axis:#566874;--cds-chart-reference:#566874;--cds-chart-muted:#8fa0ab;--cds-chart-status-critical:#c8202f;--cds-surface-popover:#fff;--cds-border:#e1e8eb;--cds-shadow-popover:0 1px 2px rgba(12,34,48,.08),0 14px 32px -10px rgba(12,34,48,.28);--cds-text-secondary:#566874;
+ --sc-c1:#2b57d0;--sc-c2:#f08a3c;--sc-c3:#7a5bd0;--sc-c4:#0b8296;--sc-c5:#c8202f;--sc-c6:#6b7c87;--soft:#f4f7f8;
+ --font-anthropic-sans:"Inter V3",Inter,"Segoe UI",system-ui,sans-serif;--font-anthropic-serif:var(--font-anthropic-sans);
+ --cds-font-size-caption:13px;--cds-font-size-body:15px;--cds-font-size-heading:20px;--cds-font-size-title:30px;--cds-font-weight-medium:500;--cds-pad-lg:24px;--cds-gap-xl:36px}
+html.pol[data-theme=dark],html.pol.scdk{--color-bg:#0a1922;--color-panel:#0a1922;--color-fg:#eef4f6;--color-fg-muted:#a3b5bf;--color-border-line:#223a47;--color-ok:#3ddc97;--color-warn:#f3b34c;--color-bad:#ff7b7b;
+ --cds-chart-grid:#1d3340;--cds-chart-axis:#a3b5bf;--cds-chart-reference:#a3b5bf;--cds-chart-muted:#6d828d;--cds-chart-status-critical:#ff7b7b;--cds-surface-popover:#152b38;--cds-border:#223a47;--cds-shadow-popover:0 14px 32px rgba(0,0,0,.5);--cds-text-secondary:#a3b5bf;
+ --sc-c1:#86a8ff;--sc-c2:#ff9a5c;--sc-c3:#b09bff;--sc-c4:#45c4d6;--sc-c5:#ff8a5c;--sc-c6:#8fa3ae;--soft:#112632}
+html.pol body{letter-spacing:-.011em;line-height:1.5}
+html.pol :is(button,input,select){font-family:inherit;letter-spacing:inherit}
+html.pol #dash-root{padding-top:24px;padding-bottom:72px}
+html.pol .sc :is(b,strong){font-weight:600}
+
+/* top: title, then plain tabs on one line */
+html.pol .snap-bar{margin-bottom:34px}html.pol .snap-stamp{font-size:13px}
+html.pol .team-toggle{box-shadow:none!important}
+html.pol .sc-head-top{flex-direction:column;align-items:stretch;gap:26px}
+html.pol .sc-head-text{flex:none}
+html.pol .sc-title{font-size:clamp(32px,3.7vw,52px)!important;line-height:1.06;font-weight:500;letter-spacing:-.045em;white-space:normal}
+html.pol .sc-tabs{display:flex;gap:0 30px;padding:0;border:0;border-bottom:1px solid var(--color-border-line);border-radius:0;background:none;box-shadow:none;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+html.pol .sc-tabs::-webkit-scrollbar{display:none}
+html.pol :is(.sc-tab,.sc-tablink){flex:none;padding:10px 0 13px;border-radius:0;border-bottom:2px solid transparent;background:none!important;color:var(--color-fg-muted);font-size:16px;font-weight:500;letter-spacing:-.015em;white-space:nowrap}
+html.pol .sc-tab[aria-selected=true]{color:var(--color-fg);border-bottom-color:var(--color-fg)}
+html.pol .sc-tablink{margin-left:auto;font-size:0;gap:0}html.pol .sc-tablink span{font-size:16px}
+
+/* the three numbers that matter, in white cards on one field of color */
+html.pol .sc-hero{gap:14px;padding:clamp(14px,2.4vw,30px);border-radius:8px;background:linear-gradient(115deg,#d6f0ea 0%,#4cb6c0 42%,#2b62d6 100%)}
+html.pol[data-theme=dark] .sc-hero,html.pol.scdk .sc-hero{background:linear-gradient(115deg,#0f4a4c 0%,#125d78 45%,#1d3f94 100%)}
+html.pol .sc-hero-card{border:0;border-radius:8px;padding:20px 22px 14px;box-shadow:0 1px 2px rgba(8,30,60,.1),0 18px 34px -14px rgba(8,30,60,.42)}
+html.pol .sc-hero-k{font-size:15px}
+html.pol .sc-hero-v{font-size:52px;font-weight:500;letter-spacing:-.055em}
+html.pol .sc-hero-tags{font-size:13px}
+html.pol .sc-hero-card.near{--hc:var(--color-warn)!important}
+
+/* cards become sections */
+html.pol .sc-card{border-radius:8px;gap:10px}
+html.pol :is(.sc-card h2,.sc-card h3,.sc-h2,.sc-race-title){font-size:20px;font-weight:500;letter-spacing:-.028em;line-height:1.25}
+html.pol .sc-card h3.small{font-size:16px}
+html.pol :is(.sc-big,.sc-tile .v,.sc-champ-name,.sc-champ-stat .v,.sc-lane .pts,.sc-rep-day .v,.sc-qm-team .big b,.sc-fast-card .d b,.sc-tc-kpi b){font-weight:500!important;letter-spacing:-.045em}
+html.pol .sc-note{max-width:110ch}
+html.pol :is(.sc-champ-eyebrow,.sc-race-eyebrow,.sc-rep-step .n){text-transform:none;letter-spacing:0;font-weight:500}
+html.pol .sc-pill{border:0;background:var(--soft);padding:3px 10px}
+html.pol :is(.sc-search,.dash-select,.sc-page select){background-color:var(--color-bg);border:1px solid var(--color-border-line);border-radius:8px;min-height:38px;padding:6px 12px;font-size:14px;color:var(--color-fg)}
+/* tables: air, hairlines, sentence-size headings */
+html.pol .sc-table th{font-weight:400;font-size:13px}
+html.pol .sc-table :is(th button,th span.h){padding:10px 10px}
+html.pol .sc-table td{padding:9px 10px}
+html.pol .sc-table .grp{border-left-color:transparent}
+html.pol .sc-table .tech{font-weight:500}
+html.pol .sc-mix{height:6px;border-radius:6px}
+html.pol .sc-table tbody tr.click:hover td,html.pol .sc-table tbody tr.is-picked td{background:var(--soft)}
+html.pol #sc-techtable tbody tr.total.total td{background:var(--soft);font-weight:600;border-bottom:0}
+html.pol #sc-techtable tbody tr.total::after{display:none}
+html.pol :is(.sc-mk-table td.kpi,.sc-mk-table th.kpi){background:none;font-weight:500}
+html.pol .sc-mk-table tr.ours td{background:color-mix(in srgb,var(--sc-c4) 10%,var(--color-bg))}
+html.pol .sc-mk-table tr.ours td:first-child{box-shadow:inset 3px 0 0 var(--sc-c4)}
+html.pol .sc-mk-table .chip{background:var(--sc-c4);color:var(--color-bg)}
+/* small tiles sit on a quiet fill instead of in boxes */
+html.pol :is(.sc-tile,.sc-rep-day,.sc-champ-stat,.sc-span,.sc-calc .rules div,.sc-calc .goal){border:0;background:var(--soft);border-radius:8px;padding:14px 16px}
+html.pol .sc-tcard{border:0;border-radius:8px;background:var(--soft);padding:24px;gap:20px}
+html.pol :is(.sc-tc-kpi,.sc-tc-item,.sc-quote,.sc-qm-card,.sc-fast-card,.sc-rep-step){border:0;border-radius:8px;padding:16px 18px;background:var(--color-panel)}
+html.pol .sc-quote,html.pol .sc-qm-card,html.pol .sc-fast-card,html.pol .sc-rep-step{background:var(--soft)}
+html.pol .sc-quote q{font-size:16px;line-height:1.45}
+html.pol .sc-qm-team{border:0;background:var(--soft);padding:18px 20px}
+html.pol .sc-ex{border:0;background:var(--soft)}html.pol .sc-ex-play{background:var(--color-fg)}html.pol .sc-ex-play::after{border-left-color:var(--color-bg)}
+/* one kind of picker */
+html.pol .sc-pills{padding:3px;gap:0;border:0;background:var(--soft);border-radius:8px}
+html.pol .sc-pills button{border-radius:6px!important;font-weight:500!important}
+html.pol .sc-pills button:is([aria-pressed=true],[aria-selected=true],.on){background:var(--color-bg)!important;color:var(--color-fg)!important;box-shadow:0 1px 3px rgba(12,34,48,.16)!important}
+html.pol .sc-chip{min-height:34px;padding:4px 14px;border-radius:8px}
+html.pol .sc-chip[aria-pressed=true]{background:var(--color-fg);color:var(--color-bg)}
+html.pol .sc-qc-pbtn{border-radius:8px;background:none;font-weight:500}
+/* heat map */
+html.pol .sc-heat td{border-radius:6px;height:2.3rem;min-width:3.8rem;font-size:14px}
+html.pol .sc-heat td.ok{background:color-mix(in srgb,var(--color-ok) 13%,var(--color-bg))}html.pol .sc-heat td.warn{background:color-mix(in srgb,#f3a93c 24%,var(--color-bg))}html.pol .sc-heat td.bad{background:color-mix(in srgb,#f04c55 24%,var(--color-bg))}
+html.pol .sc-heat th.t{font-weight:500}
+html.pol .sc-show-frame{border-radius:8px}
+@media(max-width:44rem){html.pol #dash-root{padding-top:14px}html.pol .snap-bar{margin-bottom:18px}html.pol .sc-tabs{display:flex;gap:0 22px;margin-inline:-16px;padding-inline:16px;width:auto}html.pol :is(.sc-tab,.sc-tablink){flex:none;font-size:15px}html.pol .sc-tablink{margin-left:0}html.pol .sc-tablink span{font-size:15px}html.pol .sc-card{padding:20px 16px}html.pol .sc-tcard{padding:16px}}
+html.pol :is(#sc-techtable,.sc-mk-table){font-size:14px}
+html.pol :is(#sc-techtable,.sc-mk-table) :is(td,th button,th span.h){padding-left:6px;padding-right:6px}
+html.pol :is(#sc-techtable,.sc-mk-table) .sc-mix{width:70px}
+html.pol #sc-techtable th:not(.l){white-space:normal}html.pol #sc-techtable th button{line-height:1.25}
+/* top tech */
+html.pol .sc-head{gap:20px}
+html.pol .sc-spot-bar{border:0!important;background:var(--soft)!important;border-radius:8px!important;box-shadow:none!important;min-height:48px;padding:8px 18px!important}
+html.pol .sc-spot-bar .k{text-transform:none!important;letter-spacing:-.011em!important;font-size:14px;font-weight:400!important;color:var(--color-fg-muted)!important}
+html.pol .sc-spot-bar b{font-weight:600}
+html.pol :is(.sc-champ,.sc-race){border:0!important;border-radius:8px!important;background:var(--soft)!important;box-shadow:none!important;padding:26px}
+html.pol .sc-champ::before{display:none}
+html.pol :is(.sc-champ,.sc-race) :is(.sc-champ-stat,.sc-lane){background:var(--color-bg)!important;border:0}
+html.pol .sc-av.ini,html.pol .sc-pod .who .sc-av.ini{background:#0c2230;border-color:#0c2230;color:#bfe6ea;font-weight:500}
+html.pol.scdk .sc-av.ini{background:#1d3f52}
+html.pol .sc-pod .blk{border-radius:8px 8px 0 0;border:0!important}
+html.pol :is(.sc,.sc-head,.sc-page){grid-template-columns:minmax(0,1fr)}
+html.pol .sc-head-top{min-width:0}
+@media(max-width:44rem){
+ html.pol .sc-tabs{flex-wrap:wrap;overflow:visible;gap:0 20px;margin-inline:0;padding:0 0 4px}
+ html.pol .sc-tab{padding:9px 0 7px;min-height:40px}html.pol .sc-tablink{font-size:0;padding:9px 0 7px}
+ html.pol .sc-hero{padding:8px;gap:6px}html.pol .sc-hero-card{padding:12px 8px 8px}html.pol .sc-hero-v{font-size:clamp(24px,7.4vw,34px)}
+}
+@media(max-width:44rem){html.pol .sc-mk-table{font-size:13px}html.pol .sc-mk-table :is(td,th button,th span.h){padding-left:3px;padding-right:3px}html.pol .sc-card:has(.sc-mk-table){padding-inline:12px}html.pol .sc-tile{padding:12px}}
+html.pol .sc-hero-row{flex-direction:column;align-items:flex-start;gap:4px}
+@media(max-width:44rem){html.pol .sc-hero-row{align-items:center}html.pol .sc-mk-table td.kpi{font-size:12.5px;letter-spacing:-.03em}html.pol .sc-mk-table :is(td,th button,th span.h){padding-left:2px;padding-right:2px}}

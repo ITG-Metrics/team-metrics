@@ -16,6 +16,11 @@ Code changes go straight into index.html and jim.html (they are the current code
 If the pages are ever rebuilt whole with the old builder, run
 `python3 tools/split_page.py index.html:dillon jim.html:jim` afterwards to split them again.
 
+## Scorecard look (Dec 21, 2026)
+`scorecard-version.js` is the switch, one word per page: `dillon` and `jim`, each `'polished'` or `'classic'`. The new look is
+`scorecard-polish.css`, scoped to `html.pol`; it only changes styling, never data or page code. One device only: add
+`?version=polished`, `?version=classic` or `?version=auto` to the address.
+
 ## Inbox (automatic updates, Nov 17, 2026)
 Drop the Tampermonkey CSVs in `inbox/` on github.com and `.github/workflows/inbox.yml` runs `tools/ingest.py`:
 BP-Ontrac pull → both team pages + market leaders + `data/market.json`; Medallia surveys → Feedback; QC progress → Monthly QCs.

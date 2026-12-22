@@ -1,0 +1,14 @@
+/* THE SWITCH for the team scorecards. One word per page:
+     'polished' = the new styling (same look as the training course)
+     'classic'  = the scorecard as it looked before
+   To change a page for everyone: change its word below, commit, and refresh. Live within about 10 minutes. The data is the same either way.
+   To look at one on this device only: add ?version=polished (or ?version=classic, or ?version=auto to stop) to the page address. */
+window.SC_VERSION={dillon:'polished',jim:'classic'};
+(function(){
+var page=/jim/i.test(location.pathname)?'jim':'dillon',v=window.SC_VERSION[page];
+try{var q=/[?&]version=(polished|classic|auto)\b/.exec(location.search);if(q)q[1]==='auto'?localStorage.removeItem('sc-version'):localStorage.setItem('sc-version',q[1]);v=localStorage.getItem('sc-version')||v}catch(e){}
+if(v!=='polished')return;
+document.documentElement.classList.add('pol');
+var base=document.currentScript.src.replace(/scorecard-version\.js.*/,'');
+document.write('<link rel="stylesheet" href="'+base+'scorecard-polish.css?v=1">');
+})();
