@@ -9,6 +9,7 @@ var page=/jim/i.test(location.pathname)?'jim':'dillon',v=window.SC_VERSION[page]
 try{var q=/[?&]version=(polished|classic|auto)\b/.exec(location.search);if(q)q[1]==='auto'?localStorage.removeItem('sc-version'):localStorage.setItem('sc-version',q[1]);v=localStorage.getItem('sc-version')||v}catch(e){}
 if(v!=='polished')return;
 document.documentElement.classList.add('pol');
-var base=document.currentScript.src.replace(/scorecard-version\.js.*/,'');
+/* full address on purpose: the Index site pastes this script inside its own copy of the page */
+var base='https://itg-metrics.github.io/team-metrics/';
 document.write('<link rel="stylesheet" href="'+base+'scorecard-polish.css?v=1">');
 })();
