@@ -438,10 +438,14 @@ html[data-mode="dark"] #backsc .scn .fade{background:radial-gradient(ellipse 60%
   var dots=document.createElement('div'); dots.className='laydots';
   lanes.forEach(function(l){ var b=document.createElement('button'); b.type='button'; b.setAttribute('aria-label',l.querySelector('.mgrp b').textContent); b.style.setProperty('--c',l.style.getPropertyValue('--gcol')); b.onclick=function(){ g.scrollTo({left:l.offsetLeft-g.offsetLeft,behavior:'smooth'}); }; dots.appendChild(b); });
   g.parentNode.insertBefore(dots,g.nextSibling);
-  function cur(){ var best=0,bd=1e9,gl=g.getBoundingClientRect().left; lanes.forEach(function(l,i){ var d=Math.abs(l.getBoundingClientRect().left-gl); if(d<bd){bd=d;best=i;} }); return best; }
-  function upd(){ var on=g.classList.contains('lay2'), c=cur(); [].forEach.call(dots.children,function(d,i){ d.classList.toggle('on',i===c); }); g.style.height=on?lanes[c].offsetHeight+16+'px':''; }
+  var end=0, moving=false;
+  function cur(){ var best=0,bd=1e9,gl=g.getBoundingClientRect().left; lanes.forEach(function(l,i){ if(!l.offsetHeight) return; /* sections hidden by the path tabs */ var d=Math.abs(l.getBoundingClientRect().left-gl); if(d<bd){bd=d;best=i;} }); return best; }
+  function upd(){ var on=g.classList.contains('lay2'), c=cur(); [].forEach.call(dots.children,function(d,i){ d.classList.toggle('on',i===c); }); if(!on){ g.style.height=''; return; } if(!lanes[c].offsetHeight) return;
+    /* mid-swipe: never shorter than what is on screen, so nothing below jumps. Settle to the section's own height when the swipe ends. */
+    var now=lanes[c].offsetHeight+16, r=g.getBoundingClientRect(), tall=now; lanes.forEach(function(l){ var q=l.getBoundingClientRect(); if(q.width&&q.right>r.left+2&&q.left<r.right-2) tall=Math.max(tall,l.offsetHeight+16); });
+    g.style.height=Math.max(tall,Math.min(g.offsetHeight||0,1e4)>tall&&moving?g.offsetHeight:0)+'px'; clearTimeout(end); end=setTimeout(function(){ moving=false; g.style.height=lanes[cur()].offsetHeight+16+'px'; },160); }
   function apply(){ var on=mq.matches; g.classList.toggle('lay2',on); dots.classList.toggle('on',on); hint.classList.toggle('on',on); if(!on) g.scrollLeft=0; upd(); }
-  g.addEventListener('scroll',function(){ requestAnimationFrame(upd); });
+  g.addEventListener('scroll',function(){ moving=true; requestAnimationFrame(upd); },{passive:true});
   if(mq.addEventListener) mq.addEventListener('change',apply); else mq.addListener(apply);
   addEventListener('resize',function(){ requestAnimationFrame(upd); });
   apply();
