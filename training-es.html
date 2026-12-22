@@ -2302,6 +2302,31 @@ section.mod.xmt .card{grid-column:1/-1 !important}
 
   
 
+  <div class="card" style="grid-column:1/-1">
+    <div class="qgrid">
+      <div>
+        <div class="seg q-view" id="q-view"><button type="button" data-v="2d" class="on" aria-pressed="true">Puntos</button><button type="button" data-v="3d" aria-pressed="false">Vista 3D</button></div>
+        <div id="q-2dwrap"><div class="svgwrap const"><svg id="q-const" viewBox="0 0 300 300"></svg></div>
+        <p style="font-size:12px;margin:8px 0 14px;text-align:center">16 puntos para que lo puedas ver, ajustados para comportarse como un canal real de 256 puntos.</p></div>
+        <div id="q-3dwrap" hidden><div class="svgwrap q3d"><canvas id="q-3d" tabindex="0" role="img" aria-label="Vista 3D de la constelación. Arrastra para girarla."></canvas></div><p class="tubcap" style="margin:8px 0 14px">Cada pico es un símbolo. <b>Alto y fino</b> = el módem está seguro de lo que recibió. <b>Lomas bajas que se juntan</b> = está adivinando, y lo <span style="color:#ff8a8e">rojo</span> es donde los golpes caen en la casilla equivocada y se leen mal. Arrastra para girarla.</p></div>
+        <div class="svgwrap const"><svg id="q-tub" viewBox="0 0 320 190"></svg></div>
+        <p class="tubcap">La “bañera”: el MER que ve el módem vs. el nivel. Muy débil y el <span style="color:var(--warn)">piso de ruido</span> se lo come; muy caliente y la <span style="color:#ff8a8e">distorsión</span> se lo come. Sombreado = ventana del PHT (±12).</p>
+      </div>
+      <div>
+        <div class="ctl"><label for="q-level">Nivel de señal (RX)</label><input type="range" id="q-level" min="-20" max="20" step="0.5" value="0"><output id="q-levelv"></output></div>
+        <div class="ctl"><label for="q-mer">MER en la línea</label><input type="range" id="q-mer" min="14" max="44" step="0.5" value="38"><output id="q-merv"></output></div>
+        <p style="font-size:12px;margin:-4px 0 12px">“En la línea” = qué tan limpio lo entrega el cable (ruido, ingress, conectores). El módem solo puede hacerlo peor que eso, nunca mejor.</p>
+        <div class="qeff"><div><span class="lbl">MER que de verdad ve el módem</span><b id="q-eff">–</b></div><span class="qdrop none" id="q-drop"></span></div>
+        <div class="qstat"><div class="lbl">Estado del módem</div><span class="pill" id="q-status"></span><div style="margin-top:8px;font-size:14px;color:var(--ink)" id="q-why"></div></div>
+        <div class="stats"><div class="stat"><b id="q-err">–</b><span>símbolos leídos mal</span></div></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+          <button data-qp="0,38">Limpia y sólida</button><button data-qp="10,26">Fuerte pero sucia</button><button data-qp="-10,38">Limpia pero débil</button><button data-qp="19,40">Demasiado caliente</button>
+        </div>
+        <figure class="q-cause" id="q-cause" hidden><video muted loop playsinline preload="none"></video><figcaption></figcaption></figure>
+      </div>
+    </div>
+  </div>
+  <div class="card" style="grid-column:1/-1;border:1.5px dashed color-mix(in srgb,#d99a00 60%,var(--line));background:color-mix(in srgb,#d99a00 9%,var(--panel2))"><p style="margin:0"><b>🎓 Ojo: el laboratorio de abajo va un paso más allá.</b> Muestra cómo funciona la modulación por debajo: cómo la amplitud y la fase arman cada símbolo, y qué le hace cada tipo de daño. Es un concepto un poco avanzado. Míralo ahora para tener contexto, o vuelve a él cuando hayas avanzado en el curso.</p></div>
   <div id="ql" style="display:contents"><style>
 #ql{--qa:#f08a24;--qp:#56c8d6;--qf:#a78bfa;--qbad:#e0446a;--qok:#2fbf71}
 #ql .qlt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:16px;align-items:start}
@@ -2380,30 +2405,7 @@ section.mod.xmt .card{grid-column:1/-1 !important}
   </div>
 </div>
   <!-- QAM wave lab link (Dec 21): opens the standalone interactive page -->
-  <div class="card" style="grid-column:1/-1"><h3 style="margin:0 0 8px;font-size:15px;color:var(--mut)">Herramienta original de nubes de puntos (se queda por ahora)</h3>
-    <div class="qgrid">
-      <div>
-        <div class="seg q-view" id="q-view"><button type="button" data-v="2d" class="on" aria-pressed="true">Puntos</button><button type="button" data-v="3d" aria-pressed="false">Vista 3D</button></div>
-        <div id="q-2dwrap"><div class="svgwrap const"><svg id="q-const" viewBox="0 0 300 300"></svg></div>
-        <p style="font-size:12px;margin:8px 0 14px;text-align:center">16 puntos para que lo puedas ver, ajustados para comportarse como un canal real de 256 puntos.</p></div>
-        <div id="q-3dwrap" hidden><div class="svgwrap q3d"><canvas id="q-3d" tabindex="0" role="img" aria-label="Vista 3D de la constelación. Arrastra para girarla."></canvas></div><p class="tubcap" style="margin:8px 0 14px">Cada pico es un símbolo. <b>Alto y fino</b> = el módem está seguro de lo que recibió. <b>Lomas bajas que se juntan</b> = está adivinando, y lo <span style="color:#ff8a8e">rojo</span> es donde los golpes caen en la casilla equivocada y se leen mal. Arrastra para girarla.</p></div>
-        <div class="svgwrap const"><svg id="q-tub" viewBox="0 0 320 190"></svg></div>
-        <p class="tubcap">La “bañera”: el MER que ve el módem vs. el nivel. Muy débil y el <span style="color:var(--warn)">piso de ruido</span> se lo come; muy caliente y la <span style="color:#ff8a8e">distorsión</span> se lo come. Sombreado = ventana del PHT (±12).</p>
-      </div>
-      <div>
-        <div class="ctl"><label for="q-level">Nivel de señal (RX)</label><input type="range" id="q-level" min="-20" max="20" step="0.5" value="0"><output id="q-levelv"></output></div>
-        <div class="ctl"><label for="q-mer">MER en la línea</label><input type="range" id="q-mer" min="14" max="44" step="0.5" value="38"><output id="q-merv"></output></div>
-        <p style="font-size:12px;margin:-4px 0 12px">“En la línea” = qué tan limpio lo entrega el cable (ruido, ingress, conectores). El módem solo puede hacerlo peor que eso, nunca mejor.</p>
-        <div class="qeff"><div><span class="lbl">MER que de verdad ve el módem</span><b id="q-eff">–</b></div><span class="qdrop none" id="q-drop"></span></div>
-        <div class="qstat"><div class="lbl">Estado del módem</div><span class="pill" id="q-status"></span><div style="margin-top:8px;font-size:14px;color:var(--ink)" id="q-why"></div></div>
-        <div class="stats"><div class="stat"><b id="q-err">–</b><span>símbolos leídos mal</span></div></div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
-          <button data-qp="0,38">Limpia y sólida</button><button data-qp="10,26">Fuerte pero sucia</button><button data-qp="-10,38">Limpia pero débil</button><button data-qp="19,40">Demasiado caliente</button>
-        </div>
-        <figure class="q-cause" id="q-cause" hidden><video muted loop playsinline preload="none"></video><figcaption></figcaption></figure>
-      </div>
-    </div>
-  </div>
+  
   <div class="take bad">Subir el nivel <span class="k">no arregla una señal con ruido</span>: “Fuerte pero sucia” sigue mal. Y pasarse para el otro lado <span class="k">crea</span> un problema de calidad: muy caliente y la distorsión baja el MER; muy débil y lo baja el piso de ruido. <span class="k">Apunta al centro de la bañera.</span></div>
   <button class="scriptbtn" data-script="s-quality" style="margin-top:14px">🎙 Guion de la narración</button>
   <div class="script" id="s-quality"><span class="lbl">Módulo 1.5 · ~1:00</span><p>El nivel es qué tan fuerte. El MER es qué tan claro. Cada una de estas nubes de puntos es un símbolo que el módem tiene que reconocer. Señal limpia, puntos apretados. Baja el MER de la línea y se embarran: eso son errores no corregibles y pixelación. Ahora sube el nivel con MER malo: sigue mal. Subirlo no arregla el ruido. Pero mira la bañera. Pon el nivel muy caliente y la distorsión baja el MER, y las esquinas de la cuadrícula se aplastan. Bájalo demasiado y el piso de ruido lo baja. Fuerza y calidad son cosas distintas, pero si el nivel está mal se convierte en un problema de calidad. Apunta al centro.</p></div>
