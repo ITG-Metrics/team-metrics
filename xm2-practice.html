@@ -11,7 +11,7 @@
 .ph button{background:#1c212b;border-color:#1c212b;color:#eef3f8}.ph button:hover{border-color:#5a677d}.ph button[aria-pressed=true]{background:#e6edf3;color:#10151f}
 .hd{display:grid;grid-template-columns:88px 1fr 88px;align-items:center;padding:12px 10px 6px;background:#141922}.hd b{text-align:center;font-size:17px}.hd button{background:none;border:0;color:#6db3ff;padding:6px 8px;font-weight:600}.hd button:last-child{text-align:right}
 .stt{display:flex;justify-content:space-between;gap:8px;padding:5px 18px 8px;background:#141922;font-size:13px;color:#b5c1d0}
-.vw{flex:1;overflow-y:auto;padding:12px}
+.vw{flex:1;overflow-y:auto;padding:12px;scrollbar-width:none}.vw::-webkit-scrollbar{display:none}
 .app{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 10px}.app button{background:none;border:0;padding:0;display:grid;gap:5px;justify-items:center;font-size:13px;line-height:1.2;text-align:center}.app i{display:grid;place-items:center;width:100%;aspect-ratio:1.12;border-radius:14px;background:#1c212b}.app svg{width:42px;height:42px;fill:none;stroke:#eef3f8;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.app .no i{opacity:.4}.app .no{color:#93a0b2}
 .ph h3{font-size:14px;color:#b5c1d0;margin:12px 0 6px}.ph .vw>h3:first-child{margin-top:0}.ph svg.g{display:block;width:100%}
 .big{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.big div{background:#141922;border-radius:10px;padding:8px 11px;font-size:13px;color:#b5c1d0}.big b{display:block;font-size:19px;color:#5fe0a0;font-variant-numeric:tabular-nums;line-height:1.3}.big .r b{color:#ff8a8e}
@@ -116,28 +116,35 @@ function phone(){
   else w.innerHTML=X.out===1?'<div class="msg">Testing spectrum, channels and DOCSIS…</div>':'<div class="msg">Runs the spectrum, channel scan, DOCSIS and Flux in one test. Only use it at a customer’s outlet.</div><div class="bt" style="justify-content:center"><button data-out>▶ Run Outlet Check</button></div>'}
 }
 // Quality Over Time: MER, power and errors on one channel. One second here is about a minute on the job.
-const ber=(m,a,b)=>m>=a?0:Math.pow(10,Math.max(-9,Math.min(-1.3,-9+(a-m)*b))),sci=v=>v?v.toExponential(1).replace('e-','e-0').replace(/e-0(\d\d)/,'e-$1'):'0';
+// errors in one sample: pre starts under 36.5 dB, post (what the customer sees) under 30.5 dB
+const errs=(m,a,p,g)=>m>=a?0:Math.max(1,Math.round(Math.pow(a-m,p)*g*(.7+.6*Math.random())));
 function sample(m){
  const q=m.ch.find(z=>z.f===X.sel),bad=X.c.faults.some(x=>x.at<=k()&&(x.t==='inter'||x.t==='loose')),wet=X.c.faults.some(x=>x.at<=k()&&x.t==='water'),n=X.q.length+(X.qn||0);
  if(bad&&!X.dip&&n-(X.last||0)>24&&(Math.random()<.035||n-(X.last||0)>64))X.dip=3+Math.floor(Math.random()*6);
  let mer=q.mer+(Math.random()-.5)*(q.mer<33?1.8:.7)+(wet?1.1*Math.sin(n/14):0),lvl=q.lvl+(Math.random()-.5)*.3,d=0;
  if(X.dip){X.dip--;X.last=n;d=1;mer-=11+Math.random()*6;lvl-=2.5+Math.random()*3}
- mer=Math.max(8,mer);X.q.push({mer,lvl,d,pre:ber(mer,36.5,.75),post:Math.min(ber(mer,30.5,.9),ber(mer,36.5,.75)*.4)});if(X.q.length>120){X.q.shift();X.qn=(X.qn||0)+1}
- X.lo=Math.min(X.lo,mer);X.hits+=X.q[X.q.length-1].post>0;X.preN+=X.q[X.q.length-1].pre>0;
+ mer=Math.max(8,mer);const pe=errs(mer,36.5,1.3,5),po=errs(mer,30.5,1.2,2);X.pre+=pe;X.post+=po;
+ X.q.push({mer,lvl,d,pe,pre:X.pre,post:X.post});if(X.q.length>120){X.q.shift();X.qn=(X.qn||0)+1}
+ X.lo=Math.min(X.lo,mer);
  if(d&&X.con&&!X.f['drop_'+X.con]){X.f['drop_'+X.con]=1;task()}
  if(n+1===40){X.f['q40_'+X.con]=1;task()}}
-function qreset(){X.q=[];X.qn=0;X.lo=99;X.hits=0;X.preN=0;X.dip=0;X.last=0;X.wig='';X.qup=0}
+function qreset(){X.q=[];X.qn=0;X.lo=99;X.pre=0;X.post=0;X.dip=0;X.last=0;X.wig='';X.qup=0}
 function qot(m){
  if(!X.q)qreset();
- $('vw').innerHTML=`<div class="scr"><svg class="g" id="qg" viewBox="0 0 344 236" role="img" aria-label="MER and errors over time"></svg></div><p class="key" style="color:#b5c1d0;margin-top:6px"><span style="color:#c58cff">MER, dB</span><span>Dashed: 33 dB fail line</span></p><div class="big qt" id="qt"></div><div class="bt"><button data-qp></button><button data-qr>↻ Reset</button><button data-qu id="qub">☁ Upload</button></div><button data-qw style="width:100%;text-align:center">Wiggle the fittings</button><p id="qm" role="status" style="font-size:14px;color:#b5c1d0;margin:8px 0 0"></p><div class="bt">${chSel()}</div>`;
+ $('vw').innerHTML=`<div class="scr"><svg class="g" id="qg" viewBox="0 0 344 276" role="img" aria-label="MER and errors over time"></svg></div><div class="big qt" id="qt"></div><div class="bt"><button data-qp></button><button data-qr>↻ Reset</button><button data-qu id="qub">☁ Upload</button></div><button data-qw style="width:100%;text-align:center">Wiggle the fittings</button><p id="qm" role="status" style="font-size:14px;color:#b5c1d0;margin:8px 0 0"></p><div class="bt">${chSel()}</div>`;
  const paint=()=>{
-  const Q=X.q,L=30,W=306,x=i=>L+i*W/119,yM=v=>12+(45-Math.max(8,Math.min(45,v)))/37*112,eH=v=>(Math.log10(v)+9.5)/8.2*34;
-  let h=[45,33,20,10].map(v=>`<path d="M${L} ${yM(v)}H${L+W}" stroke="${v===33?'#c58cff':'#2b3547'}" ${v===33?'stroke-dasharray="3 4"':''}/><text x="${L-5}" y="${yM(v)+4}" text-anchor="end">${v}</text>`).join('')+`<path d="M${L} 184H${L+W}M${L} 232H${L+W}" stroke="#2b3547"/><text x="${L}" y="146" fill="#6db3ff">Pre errors</text><text x="${L}" y="197" fill="#ff8a8e">Post errors</text><text x="${L+W}" y="146" text-anchor="end">last ${Math.max(1,Math.round(Q.length/4))} min</text>`;
-  Q.forEach((s,i)=>{if(s.pre)h+=`<rect x="${x(i)-1}" y="${184-eH(s.pre)}" width="2.6" height="${eH(s.pre)}" fill="#6db3ff"/>`;if(s.post)h+=`<rect x="${x(i)-1}" y="${232-eH(s.post)}" width="2.6" height="${eH(s.post)}" fill="#ff5f66"/>`});
-  if(Q.length)h+=`<path d="M${Q.map((s,i)=>x(i).toFixed(1)+' '+yM(s.mer).toFixed(1)).join('L')}" fill="none" stroke="#c58cff" stroke-width="2"/><circle cx="${x(Q.length-1)}" cy="${yM(Q[Q.length-1].mer)}" r="3.5" fill="#fff"/>`;
+  const Q=X.q,L=34,W=276,R=L+W,x=i=>L+i*W/119,yM=v=>20+(45-Math.max(15,Math.min(45,v)))/30*112,n0=Q.length?Q[Q.length-1]:{pre:0,post:0};
+  // each total has its own scale; post gets extra headroom so the two lines don't sit on top of each other
+  const top=Math.max(10,n0.pre),ptop=Math.max(5,Math.ceil(n0.post*1.4)),y=(v,m)=>252-v/m*82;
+  let h=`<text x="2" y="11">MER dB</text>`+[45,40,35,30,25,20].map(v=>`<path d="M${L} ${yM(v)}H${R}" stroke="#2b3547"/><text x="${L-6}" y="${yM(v)+4}" text-anchor="end">${v}</text>`).join('')+`<path d="M${L} ${yM(33)}H${R}" stroke="#ff9d3c" stroke-width="2" stroke-dasharray="7 5"/>`
+   +`<text x="2" y="160">Error totals</text><text x="${R}" y="160" text-anchor="end"><tspan fill="#7cc4ff">— pre</tspan><tspan dx="8" fill="#ff5f66">— post</tspan></text><path d="M${L} 170H${R}V252H${L}Z" fill="none" stroke="#2b3547"/><text x="${L-6}" y="179" text-anchor="end" fill="#7cc4ff">${top>9999?Math.round(top/1000)+'k':top}</text><text x="${R+5}" y="179" fill="#ff5f66">${ptop}</text><text x="${L-6}" y="256" text-anchor="end">0</text><text x="${L+W/2}" y="270" text-anchor="middle">time → (last ${Math.max(1,Math.round(Q.length/4))} min)</text>`;
+  const step=(key,m)=>Q.map((s,i)=>i?`H${x(i).toFixed(1)}V${y(s[key],m).toFixed(1)}`:`M${x(0)} ${y(s[key],m).toFixed(1)}`).join('');
+  if(Q.length)h+=`<path d="${step('pre',top)}" fill="none" stroke="#7cc4ff" stroke-width="2.4"/><path d="${step('post',ptop)}" fill="none" stroke="#ff5f66" stroke-width="2.4"/><path d="M${Q.map((s,i)=>x(i).toFixed(1)+' '+yM(s.mer).toFixed(1)).join('L')}" fill="none" stroke="#b98cff" stroke-width="2.2"/><circle cx="${x(Q.length-1)}" cy="${yM(n0.mer)}" r="3.5" fill="#fff"/>`;
+  h+=`<text x="${R}" y="${yM(33)+15}" text-anchor="end" fill="#ff9d3c" stroke="#0f1520" stroke-width="5" paint-order="stroke">33 dB fail line</text>`;
   $('qg').innerHTML='<g font-size="12" fill="#b5c1d0">'+h+'</g>';
   const s=Q[Q.length-1],n=Q.length+(X.qn||0);if(!s)return;
-  $('qt').innerHTML=box('MER now',s.mer.toFixed(1)+' dB',s.mer<33)+box('Lowest MER',X.lo.toFixed(1)+' dB',X.lo<33)+box('Pre BER now',sci(s.pre),s.pre>1e-6)+box('Post BER now',sci(s.post),s.post>0)+box('Power',sg(s.lvl)+' dBmV',Math.abs(s.lvl)>12)+box('Post error hits',X.hits+' of '+n,X.hits>0);
+  const up=Q.slice(-16).some(z=>z.pe),bx=(a,b,c,bad,col)=>`<div class="${bad?'r':''}">${a}<b${col?` style="color:${col}"`:''}>${b}</b>${c}</div>`;
+  $('qt').innerHTML=bx('MER now',s.mer.toFixed(1)+' dB','',s.mer<33)+bx('Lowest MER',X.lo.toFixed(1)+' dB','',X.lo<33)+bx('Pre-errors',X.pre.toLocaleString(),up?'climbing':'steady',0,X.pre?'#7cc4ff':'')+bx('Post-errors',X.post.toLocaleString(),X.post?'customer sees this':'none, good',X.post>0)+bx('Power',sg(s.lvl)+' dBmV','',Math.abs(s.lvl)>12)+bx('Samples',n,'',0);
   $('qub').disabled=n<20;$('qm').textContent=X.qup?'Uploaded to the job.':X.wig||'Sped up for practice: one second here is about a minute on the job.'};
  const btn=()=>{document.querySelector('[data-qp]').textContent=X.hold?'▶ Resume':'❚❚ Pause'};X.paint=()=>{btn();paint()};X.paint();
  const go=()=>{if(X.hold)return;sample(M());paint()};if(!X.q.length)go();tm=setInterval(go,250)}
