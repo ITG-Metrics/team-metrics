@@ -7,3 +7,5 @@
 window.RF_VERSION='polished';
 /* The video at the top of the landing page (polished look only): true or false. */
 window.RF_LANDING_VIDEO=true;
+/* The phone version (polished look only): 'new' or 'old'. One device: training.html?phone=new, ?phone=old or ?phone=auto. */
+window.RF_PHONE='old';

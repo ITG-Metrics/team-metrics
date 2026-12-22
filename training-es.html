@@ -668,7 +668,7 @@ section.mod.xmt .card{grid-column:1/-1 !important}
 </style>
 <style id="wonder-css">.wonder{grid-column:1/-1;display:flex;gap:12px;align-items:flex-start;padding:12px 16px;border-radius:12px;border:1px solid color-mix(in srgb,#56c8d6 45%,var(--line));background:color-mix(in srgb,#56c8d6 9%,var(--panel2));font-size:14px;line-height:1.5}.wonder .wq{font-size:20px;line-height:1.2}.wonder b{display:block;margin-bottom:2px}.wonder .wl{font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);font-weight:700}</style>
 <!-- course version switch: see course-version.js -->
-<link rel="stylesheet" href="course-v2.css?v=1"><script src="course-version.js"></script><script src="course-v2.js?v=4"></script>
+<link rel="stylesheet" href="course-v2.css?v=1"><script src="course-version.js"></script><script src="course-v2.js?v=5"></script>
 </head>
 <body>
 
@@ -8947,7 +8947,7 @@ function grpLabel(g){ return g.n+' · '+g.name; }
     if(window.ResizeObserver) new ResizeObserver(function(){ sz(it); if(reduce) one(it,0); }).observe(cv); });
   function sz(it){ var r=it.cv.getBoundingClientRect(), d=window.devicePixelRatio||1; it.W=r.width; it.H=r.height; it.cv.width=Math.max(1,it.W*d); it.cv.height=Math.max(1,it.H*d); it.cx.setTransform(d,0,0,d,0,0); }
   function colors(it){ var cs=getComputedStyle(it.cv.parentNode||it.sec); return {c:cs.getPropertyValue('--hue')||'#13955f',ink:cs.getPropertyValue('--ink')||'#0f1a2b'}; }
-  function one(it,t){ if(!it.W) sz(it); it.cx.clearRect(0,0,it.W,it.H); it.fn(it,t,colors(it)); }
+  function one(it,t){ if(!it.W) sz(it); it.cx.clearRect(0,0,it.W,it.H); it.cx.save(); if(window.RFPH) RFPH.frame(it.cx,it.sec.id.slice(2),it.W,it.H); it.fn(it,t,colors(it)); it.cx.restore(); }
   function loop(it){ return function(ts){ if(!it.sec.classList.contains('on')||document.hidden){ it.run=false; return; } if(!it.t0) it.t0=ts; one(it,(ts-it.t0)/1000); requestAnimationFrame(loop(it)); }; }
   function start(){ items.forEach(function(it){ if(!it.sec.classList.contains('on')) return; if(reduce){ sz(it); one(it,2); return; } if(it.run||document.hidden) return; it.run=true; requestAnimationFrame(loop(it)); }); }
   window.addEventListener('hashchange',function(){ setTimeout(start,60); }); document.addEventListener('visibilitychange',start); setTimeout(start,120);

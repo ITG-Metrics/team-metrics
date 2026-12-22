@@ -36,6 +36,7 @@ styling) or `'classic'` (before the update). Change the word and commit; the sit
 exam results are shared by all three. One device only: `training.html?version=polished`, `?version=new`, `?version=classic`, or
 `?version=auto` to stop.
 - Lessons in parts (`PARTS` in `course-v2.js`): Next/Previous, the side arrows and the phone's bottom bar go through every part before leaving the lesson.
+- Phone version of the polished look: `course-phone.css`, `course-phone.js` (below 1100px only). Switch: `RF_PHONE='new'` or `'old'` in `course-version.js`; one device: `?phone=new`, `?phone=old`, `?phone=auto`.
 - Landing video (polished only): `training-vid/landing.mp4`, `landing-phone.mp4`, `landing.jpg`. Plays once per visit, then rests on the whole band plan. Off: `RF_LANDING_VIDEO=false` in `course-version.js`.
 - `course-v3.css`, `course-v3.js`: the polished layer. It sits on top of `new` (html has both `v2` and `v3`). Font: `vendor/inter`.
 - `course-v2.js`, `course-v2.css`: everything the new version adds (groups, paths, search, page parts, quick-check retries, phone charts).
