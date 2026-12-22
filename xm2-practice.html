@@ -3,7 +3,7 @@
 <title>XM2 practice meter · RF Field Training</title><meta name="robots" content="noindex,nofollow">
 <link rel="icon" href="training-favicon-32.png?v=3" sizes="32x32" type="image/png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap">
-<link rel="stylesheet" href="rf-sim.css?v=2"><script src="rf-sim.js?v=3"></script>
+<link rel="stylesheet" href="rf-sim.css?v=2"><script src="rf-sim.js?v=4"></script>
 <style>
 .lay{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:20px;align-items:start}
 .side{display:grid;gap:16px}
@@ -16,6 +16,7 @@
 .ph h3{font-size:14px;color:#b5c1d0;margin:12px 0 6px}.ph .vw>h3:first-child{margin-top:0}.ph svg.g{display:block;width:100%}
 .big{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.big div{background:#141922;border-radius:10px;padding:8px 11px;font-size:13px;color:#b5c1d0}.big b{display:block;font-size:19px;color:#5fe0a0;font-variant-numeric:tabular-nums;line-height:1.3}.big .r b{color:#ff8a8e}
 .bt{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.bt button{font-size:15px;padding:6px 12px}.bt select{min-height:44px;flex:1;background:#1c212b;border:1px solid #333c4c;border-radius:11px;padding:0 8px;font-size:16px;color:#eef3f8}
+.qt div{padding:5px 11px}.qt b{font-size:17px}
 .msg{padding:28px 14px;text-align:center;color:#c3ccd8}
 .ck{list-style:none;padding:0;margin:0;display:grid;gap:12px}.ck li{display:grid;grid-template-columns:22px 1fr}.ck b{font-size:18px;line-height:1.3}.ck small{display:block;color:#b5c1d0}
 .steps{list-style:none;margin:10px 0 14px;padding:0;display:grid;gap:7px}.steps li{display:grid;grid-template-columns:28px 1fr;align-items:start}.steps li::before{content:"";width:18px;height:18px;border:2px solid var(--mut);border-radius:50%;margin-top:3px}.steps .y::before{background:var(--acc);border-color:var(--acc);box-shadow:inset 0 0 0 3px var(--panel)}.steps .y{color:var(--mut)}
@@ -59,11 +60,13 @@ const T=[
  {n:'Check the OFDM blocks',c:mk(17,'water',1),say:'The customer pays for the top tier but gets half of it. The modem is online. Check both OFDM blocks.',
   s:[['Meter at the customer’s outlet',x=>x.con==='out'],['OFDM 1 checked',x=>x.f.of1],['OFDM 2 checked',x=>x.f.of2]],q:'What did you find?',opt:['Both blocks pass','OFDM 1 fails: a dip from cell ingress','OFDM 2 fails: the high end rolls off'],a:2,hint:'Switch between the two blocks at the top of the OFDM screen. Compare each mean MER to 33.',ok:'High-end loss kills OFDM 2 first. The modem stays online on the rest, just slower. Look for water or an old splitter.'},
  {n:'Outlet Check before you leave',c:mk(18,'deadleg',3),say:'You’re about to pack up. Run one last test where the modem plugs in.',
-  s:[['Meter at the customer’s outlet',x=>x.con==='out'],['Outlet Check run',x=>x.f.outlet]],q:'Can you leave?',opt:['Yes, it’s good enough','No: levels are far too low here, so work back toward the splitter','No: open an RTM'],a:1,hint:'Look at the red lines. Then scan the ground block: is the signal still good there?',ok:'It’s good at the ground block and about 19 dB lower here. That points at the splitter leg, and it’s yours to fix.'}];
+  s:[['Meter at the customer’s outlet',x=>x.con==='out'],['Outlet Check run',x=>x.f.outlet]],q:'Can you leave?',opt:['Yes, it’s good enough','No: levels are far too low here, so work back toward the splitter','No: open an RTM'],a:1,hint:'Look at the red lines. Then scan the ground block: is the signal still good there?',ok:'It’s good at the ground block and about 19 dB lower here. That points at the splitter leg, and it’s yours to fix.'},
+ {n:'Catch the intermittent',c:mk(19,'inter',2),say:'It drops a few times a day, and every scan so far has passed. Watch one channel over time, then find which side the drops are coming from.',
+  s:[['Quality Over Time caught a drop at the customer’s outlet',x=>x.f.drop_out],['At least 40 samples at the ground block',x=>x.f.q40_gb]],q:'Where is the bad connection?',opt:['In the drop, before the ground block','Inside, past the ground block','In the plant'],a:1,hint:'Open QAM Analysis, then Quality Over Time. Let it run, or wiggle the fittings to make it show itself. Then do the same at the ground block.',ok:'Steady at the ground block, dropping at the outlet: it’s inside. Check every fitting between the two, and leave Quality Over Time running while you do.'}];
 let done={};try{done=JSON.parse(localStorage.getItem('rf-lab-xm2'))||{}}catch(e){}
 let cur=0,X,fb='',win=false,hint=false,tm=null;
 function load(i){cur=i;const t=T[i];X={con:null,tp:t?t.tp||0:0,view:'home',f:{},sel:603,n:0,blk:1,scan:0,out:0,fm:0,c:t?t.c:free()};fb='';win=false;hint=false;all()}
-function free(){const o=[['loose',1],['loose',4],['water',1],['kink',1],['kink',2],['oldsplit',3],['deadleg',3],['rg59',4],['suck',0],['low',0],['noise',0],[null,0]][Math.floor(Math.random()*12)];return mk(1+Math.floor(Math.random()*1e6),o[0],o[1])}
+function free(){const o=[['loose',1],['loose',4],['water',1],['kink',1],['kink',2],['oldsplit',3],['deadleg',3],['rg59',4],['suck',0],['low',0],['noise',0],['inter',1],['inter',4],[null,0]][Math.floor(Math.random()*14)];return mk(1+Math.floor(Math.random()*1e6),o[0],o[1])}
 const k=()=>{const c=CON.find(x=>x[0]===X.con);return c?c[3]:0},live=()=>X.con&&X.con!=='drop';
 const M=()=>{const m=RF.meas(X.c,k());m.ch.forEach(q=>q.lvl+=X.tp);return m};
 const reg=m=>Math.max(...m.tx)<=61&&Math.abs(m.ch.find(q=>q.f===603).lvl)<40;
@@ -82,8 +85,8 @@ const none=()=>`<div class="msg">${X.con?'No signal from the plant. The meter is
 const chSel=()=>`<select id="chs" aria-label="Channel">${RF.CH.filter(q=>X.view==='spec'||!q.b).map(q=>`<option value="${q.f}" ${q.f===X.sel?'selected':''}>${q.f} MHz${q.b?' (OFDM '+q.b+')':''}</option>`).join('')}</select>`;
 const box=(n,v,bad)=>`<div class="${bad?'r':''}">${n}<b>${v}</b></div>`;
 function phone(){
- clearInterval(tm);const v=X.view,ti={home:'XM practice',docsis:'DOCSIS',flux:'Flux',spec:'DS Spectrum',ing:'Ingress',ofdm:'OFDM',qam:'QAM Analysis',out:'Outlet Check',tp:'Test Point Compensation'};
- $('hd').innerHTML=`${v==='home'?'<span></span>':'<button data-v="home">‹ XM</button>'}<b>${ti[v]}</b><button data-v="tp" aria-label="Test point compensation, now ${X.tp} dB">TP: ${X.tp}</button>`;
+ clearInterval(tm);const v=X.view,ti={home:'XM practice',docsis:'DOCSIS',flux:'Flux',spec:'DS Spectrum',ing:'Ingress',ofdm:'OFDM',qam:'QAM Analysis',out:'Outlet Check',qot:'Quality Over Time',tp:'Test Point Compensation'};
+ $('hd').innerHTML=`${v==='home'?'<span></span>':v==='qot'?'<button data-v="qam">‹ QAM</button>':'<button data-v="home">‹ XM</button>'}<b>${ti[v]}</b><button data-v="tp" aria-label="Test point compensation, now ${X.tp} dB">TP: ${X.tp}</button>`;
  const m=live()?M():null;$('stt').innerHTML=`<span>${X.con?CON.find(c=>c[0]===X.con)[1]:'Not connected'}</span><span>${m&&reg(m)?'● Online':'○ Offline'}</span>`;
  const w=$('vw');w.scrollTop=0;
  if(v==='home'){w.innerHTML='<div class="app">'+APPS.map(a=>`<button data-v="${a[0]}" class="${a[2]?'no':''}" ${a[2]?'disabled':''}><i><svg viewBox="0 0 24 24" aria-hidden="true">${ic[a[0]]}</svg></i>${a[1]}</button>`).join('')+'</div><p class="msg" style="padding:16px 4px 0;font-size:14px">Dimmed tests aren’t in this practice version.</p>';return}
@@ -104,32 +107,61 @@ function phone(){
    const r=[];if(X.c.faults.some(x=>x.at<=k()&&x.t==='suck'))r.push('suck-out near 447 MHz');if(X.c.faults.some(x=>x.at<=k()&&x.t==='kink'))r.push('wave');if(m.ch.filter(q=>q.lvl<-30+X.tp).length>4)r.push('missing channels at the high end');$('sid').innerHTML=r.length?`<b class="err" style="color:#ff8a8e">SID flagged: ${r.join(', ')}</b>`:'<b style="color:#5fe0a0">✓ SID passed</b>'}}
  if(v==='qam'){if(X.sel>627)X.sel=603;const q=m.ch.find(z=>z.f===X.sel);if(q.f===627&&X.con==='out')X.f.qam627=1;const r=RF.rng(X.sel),sd=6.52*Math.pow(10,-q.mer/20)*2*11.5/15*1.35;let d='';for(let i=0;i<700;i++){const a=()=>Math.sqrt(-2*Math.log(1-r()))*Math.cos(6.283*r()),x=Math.floor(r()*16),y=Math.floor(r()*16);d+=`<circle cx="${(20+x*20+a()*sd*4).toFixed(1)}" cy="${(20+y*20+a()*sd*4).toFixed(1)}" r="1.3"/>`}
   let gl='';for(let i=0;i<=16;i++)gl+=`M${10+i*20} 10V330M10 ${10+i*20}H330`;const bad=q.mer<33;
-  w.innerHTML=`<div class="scr"><svg class="g" viewBox="0 0 340 340" role="img" aria-label="256-QAM constellation"><path d="${gl}" stroke="#2b3547" fill="none"/><g fill="${bad?'#ff9a8a':'#5ff0c0'}">${d}</g></svg></div><div class="bt">${chSel()}</div><div class="big">${box('Power',sg(q.lvl)+' dBmV',Math.abs(q.lvl)>12)}${box('MER',R1(q.mer).toFixed(1)+' dB',R1(q.mer)<33)}${box('Pre errors',q.mer<30?'Climbing':q.mer<35?'A few':'None',q.mer<30)}${box('Post errors',q.mer<30?'Yes':'None',q.mer<30)}</div>`}
+  w.innerHTML=`<div class="scr"><svg class="g" viewBox="0 0 340 340" role="img" aria-label="256-QAM constellation"><path d="${gl}" stroke="#2b3547" fill="none"/><g fill="${bad?'#ff9a8a':'#5ff0c0'}">${d}</g></svg></div><div class="bt">${chSel()}</div><div class="big">${box('Power',sg(q.lvl)+' dBmV',Math.abs(q.lvl)>12)}${box('MER',R1(q.mer).toFixed(1)+' dB',R1(q.mer)<33)}${box('Pre errors',q.mer<30?'Climbing':q.mer<35?'A few':'None',q.mer<30)}${box('Post errors',q.mer<30?'Yes':'None',q.mer<30)}</div><button data-v="qot" style="width:100%;margin-top:12px;text-align:center">Quality Over Time</button>`}
+ if(v==='qot')qot(m);
  if(v==='ofdm'){if(X.con==='out')X.f['of'+X.blk]=1;const a=m.ch.filter(q=>q.b===X.blk),mean=X.blk===1?m.m1:m.m2,mn=Math.min(...a.map(q=>q.mer)),lo=Math.min(...a.map(q=>q.lvl)),hi=Math.max(...a.map(q=>q.lvl));
   w.innerHTML=`<div class="bt"><button data-blk="1" aria-pressed="${X.blk===1}">OFDM 1</button><button data-blk="2" aria-pressed="${X.blk===2}">OFDM 2</button></div><div class="scr"><svg class="g" viewBox="0 0 340 220" font-size="12" fill="#b5c1d0" role="img" aria-label="OFDM block in 6 MHz slices">${a.map((q,i)=>{const s=(q.f-a[0].f)/186*318+12,h=Math.max(2,(Math.max(-40,q.lvl)+40)*2.4);return`<rect x="${s}" y="${190-h}" width="8.5" height="${h}" fill="${Math.abs(q.lvl)>15?'#ff5f66':'#2fbf7a'}"/><circle cx="${s+4}" cy="${190-Math.max(0,q.mer)*4}" r="2.5" fill="${q.mer<33?'#ffb020':'#c58cff'}"/>`}).join('')}<path d="M8 ${190-33*4}H334" stroke="#c58cff" stroke-dasharray="3 4"/><text x="10" y="209">${a[0].f} MHz</text><text x="332" y="209" text-anchor="end">${a[a.length-1].f} MHz</text></svg></div><p class="key" style="color:#b5c1d0"><span>Bars: level of each 6 MHz slice</span><span>Dots: MER</span><span>Dashed: 33 dB</span></p><div class="big">${box('Mean MER',R1(mean).toFixed(1)+' dB',R1(mean)<33)}${box('Lowest MER',R1(mn).toFixed(1)+' dB',false)}${box('Slice levels',sg(lo)+' to '+sg(hi),Math.max(-lo,hi)>15)}${box('Tilt',sg(a[a.length-1].lvl-a[0].lvl)+' dB',false)}</div>`}
  if(v==='out'){if(X.out===2){X.f.outlet=X.f.outlet||X.con==='out';const b=RF.chk(m),g=i=>b.find(x=>x.id===i),L=[['Registration',reg(m),reg(m)?'Success':'Not online'],['Spectrum',!m.ch.some(q=>q.lvl<-30)&&g('icfr').ok&&!X.c.faults.some(x=>x.t==='suck'),''],['Downstream level',g('rx').ok&&g('ofl').ok,g('rx').ok?'OFDM '+g('ofl').v:g('rx').v+' '+g('rx').s],['Downstream MER',g('snr').ok&&g('ofm').ok,g('snr').ok?'OFDM mean '+g('ofm').v:g('snr').v+' '+g('snr').s],['Upstream TX',g('tx').ok,g('tx').v]];L[1][2]=L[1][1]?'No impairments detected':'Impairment detected';
    w.innerHTML='<ul class="ck">'+L.map(x=>`<li><span style="color:${x[1]?'#5fe0a0':'#ff8a8e'}">${x[1]?'✓':'✕'}</span><span><b>${x[0]}</b><small>${x[2]}</small></span></li>`).join('')+'</ul><div class="bt" style="margin-top:18px"><button data-out>↻ Run again</button></div>'}
   else w.innerHTML=X.out===1?'<div class="msg">Testing spectrum, channels and DOCSIS…</div>':'<div class="msg">Runs the spectrum, channel scan, DOCSIS and Flux in one test. Only use it at a customer’s outlet.</div><div class="bt" style="justify-content:center"><button data-out>▶ Run Outlet Check</button></div>'}
 }
+// Quality Over Time: MER, power and errors on one channel. One second here is about a minute on the job.
+const ber=(m,a,b)=>m>=a?0:Math.pow(10,Math.max(-9,Math.min(-1.3,-9+(a-m)*b))),sci=v=>v?v.toExponential(1).replace('e-','e-0').replace(/e-0(\d\d)/,'e-$1'):'0';
+function sample(m){
+ const q=m.ch.find(z=>z.f===X.sel),bad=X.c.faults.some(x=>x.at<=k()&&(x.t==='inter'||x.t==='loose')),wet=X.c.faults.some(x=>x.at<=k()&&x.t==='water'),n=X.q.length+(X.qn||0);
+ if(bad&&!X.dip&&n-(X.last||0)>24&&(Math.random()<.035||n-(X.last||0)>64))X.dip=3+Math.floor(Math.random()*6);
+ let mer=q.mer+(Math.random()-.5)*(q.mer<33?1.8:.7)+(wet?1.1*Math.sin(n/14):0),lvl=q.lvl+(Math.random()-.5)*.3,d=0;
+ if(X.dip){X.dip--;X.last=n;d=1;mer-=11+Math.random()*6;lvl-=2.5+Math.random()*3}
+ mer=Math.max(8,mer);X.q.push({mer,lvl,d,pre:ber(mer,36.5,.75),post:Math.min(ber(mer,30.5,.9),ber(mer,36.5,.75)*.4)});if(X.q.length>120){X.q.shift();X.qn=(X.qn||0)+1}
+ X.lo=Math.min(X.lo,mer);X.hits+=X.q[X.q.length-1].post>0;X.preN+=X.q[X.q.length-1].pre>0;
+ if(d&&X.con&&!X.f['drop_'+X.con]){X.f['drop_'+X.con]=1;task()}
+ if(n+1===40){X.f['q40_'+X.con]=1;task()}}
+function qreset(){X.q=[];X.qn=0;X.lo=99;X.hits=0;X.preN=0;X.dip=0;X.last=0;X.wig='';X.qup=0}
+function qot(m){
+ if(!X.q)qreset();
+ $('vw').innerHTML=`<div class="scr"><svg class="g" id="qg" viewBox="0 0 344 236" role="img" aria-label="MER and errors over time"></svg></div><p class="key" style="color:#b5c1d0;margin-top:6px"><span style="color:#c58cff">MER, dB</span><span>Dashed: 33 dB fail line</span></p><div class="big qt" id="qt"></div><div class="bt"><button data-qp></button><button data-qr>↻ Reset</button><button data-qu id="qub">☁ Upload</button></div><button data-qw style="width:100%;text-align:center">Wiggle the fittings</button><p id="qm" role="status" style="font-size:14px;color:#b5c1d0;margin:8px 0 0"></p><div class="bt">${chSel()}</div>`;
+ const paint=()=>{
+  const Q=X.q,L=30,W=306,x=i=>L+i*W/119,yM=v=>12+(45-Math.max(8,Math.min(45,v)))/37*112,eH=v=>(Math.log10(v)+9.5)/8.2*34;
+  let h=[45,33,20,10].map(v=>`<path d="M${L} ${yM(v)}H${L+W}" stroke="${v===33?'#c58cff':'#2b3547'}" ${v===33?'stroke-dasharray="3 4"':''}/><text x="${L-5}" y="${yM(v)+4}" text-anchor="end">${v}</text>`).join('')+`<path d="M${L} 184H${L+W}M${L} 232H${L+W}" stroke="#2b3547"/><text x="${L}" y="146" fill="#6db3ff">Pre errors</text><text x="${L}" y="197" fill="#ff8a8e">Post errors</text><text x="${L+W}" y="146" text-anchor="end">last ${Math.max(1,Math.round(Q.length/4))} min</text>`;
+  Q.forEach((s,i)=>{if(s.pre)h+=`<rect x="${x(i)-1}" y="${184-eH(s.pre)}" width="2.6" height="${eH(s.pre)}" fill="#6db3ff"/>`;if(s.post)h+=`<rect x="${x(i)-1}" y="${232-eH(s.post)}" width="2.6" height="${eH(s.post)}" fill="#ff5f66"/>`});
+  if(Q.length)h+=`<path d="M${Q.map((s,i)=>x(i).toFixed(1)+' '+yM(s.mer).toFixed(1)).join('L')}" fill="none" stroke="#c58cff" stroke-width="2"/><circle cx="${x(Q.length-1)}" cy="${yM(Q[Q.length-1].mer)}" r="3.5" fill="#fff"/>`;
+  $('qg').innerHTML='<g font-size="12" fill="#b5c1d0">'+h+'</g>';
+  const s=Q[Q.length-1],n=Q.length+(X.qn||0);if(!s)return;
+  $('qt').innerHTML=box('MER now',s.mer.toFixed(1)+' dB',s.mer<33)+box('Lowest MER',X.lo.toFixed(1)+' dB',X.lo<33)+box('Pre BER now',sci(s.pre),s.pre>1e-6)+box('Post BER now',sci(s.post),s.post>0)+box('Power',sg(s.lvl)+' dBmV',Math.abs(s.lvl)>12)+box('Post error hits',X.hits+' of '+n,X.hits>0);
+  $('qub').disabled=n<20;$('qm').textContent=X.qup?'Uploaded to the job.':X.wig||'Sped up for practice: one second here is about a minute on the job.'};
+ const btn=()=>{document.querySelector('[data-qp]').textContent=X.hold?'▶ Resume':'❚❚ Pause'};X.paint=()=>{btn();paint()};X.paint();
+ const go=()=>{if(X.hold)return;sample(M());paint()};if(!X.q.length)go();tm=setInterval(go,250)}
 function read(m){const q=m.ch.find(z=>z.f===X.sel);$('rd').innerHTML=box('Level at '+q.f+' MHz',sg(q.lvl)+' dBmV',Math.abs(q.lvl)>(q.b?15:12))+box('MER',R1(q.mer).toFixed(1)+' dB',R1(q.mer)<33)}
 function spectrum(m){const r=RF.rng(5),a=X.fm?86:54,b=X.fm?112:1002,L=30,d=[],fl=X.c.faults.some(x=>x.t==='loose'&&x.at<=k()&&x.at>0),y=v=>10+(10-v)/70*150;for(let i=0;i<=330;i++){const f=a+(b-a)*i/330,q=f>=108?m.ch.reduce((s,z)=>Math.abs(z.f-f)<Math.abs(s.f-f)?z:s):null,on=q&&Math.abs(q.f-f)<3.3;let v=on?Math.max(-50,q.lvl-17):-50;if(fl&&f>=88&&f<=108)v=Math.max(v,-50+30*Math.abs(Math.sin(f*2.1)));d.push((L+i).toFixed(0)+' '+y(v+(r()-.5)*4).toFixed(1))}
  $('g0').setAttribute('viewBox','0 0 364 184');$('g0').innerHTML=`<g font-size="12" fill="#b5c1d0">${[0,-20,-40,-60].map(v=>`<path d="M${L} ${y(v)}H360" stroke="#2b3547"/><text x="${L-4}" y="${y(v)+4}" text-anchor="end">${v}</text>`).join('')}<path d="M${d.join('L')}" fill="none" stroke="#dce9f5" stroke-width="1.2"/><text x="${L}" y="179">${a} MHz</text><text x="360" y="179" text-anchor="end">${b} MHz</text></g>`}
 function all(){phone();task();con()}
 document.addEventListener('click',e=>{const q=s=>e.target.closest(s);let b;
  if(b=q('[data-task]')){load(+b.dataset.task);$('task').scrollIntoView({block:'nearest'})}
- else if(b=q('[data-con]')){X.con=b.dataset.con;X.scan=0;X.out=0;X.n=0;X.up=null;all()}
+ else if(b=q('[data-con]')){X.con=b.dataset.con;X.q=null;X.hold=0;X.scan=0;X.out=0;X.n=0;X.up=null;all()}
  else if(b=q('[data-v]')){X.view=b.dataset.v;X.n=0;phone();task()}
  else if(b=q('[data-tp]')){X.tp=+b.dataset.tp;phone();task()}
  else if(q('[data-scan]')){X.scan=1;phone();const x=X;setTimeout(()=>{if(X!==x||X.scan!==1)return;X.scan=2;X.f['scan_'+X.con]=X.tp===0||X.con!=='tap';if(X.view==='spec')phone();task()},900)}
  else if(q('[data-fm]')){X.fm=!X.fm;phone()}else if(b=q('[data-blk]')){X.blk=+b.dataset.blk;phone();task()}
  else if(q('[data-out]')){X.out=1;phone();const x=X;setTimeout(()=>{if(X!==x||X.out!==1)return;X.out=2;if(X.view==='out')phone();task()},1100)}
+ else if(q('[data-qp]')){X.hold=!X.hold;X.paint()}else if(q('[data-qr]')){qreset();X.hold=0;X.paint()}else if(q('[data-qu]')){X.qup=1;X.paint()}
+ else if(q('[data-qw]')){const z=X.c.faults.some(x=>x.at<=k()&&(x.t==='inter'||x.t==='loose'));X.hold=0;if(z)X.dip=6;X.wig=z?'It moved when you touched it. Something between here and the tap is loose.':'You checked every fitting back to the tap. Nothing changed.';X.paint()}
  else if(q('[data-re]')){X.n=0}else if(q('[data-up]')){X.up=X.con;X.f['up_'+X.con]=1;task()}
  else if(q('[data-hint]')){hint=true;task()}else if(b=q('[data-a]'))answer(+b.dataset.a===T[cur].a)
  else if(q('[data-num]'))num();else if(q('[data-free]'))load(T.length)
  else if(q('[data-show]')){const x=X.c.faults[0];$('fr').textContent=x?`${RF.F[x.t].n}: ${RF.LOCN[x.at].toLowerCase()}. ${RF.F[x.t].why}`:'Nothing is wrong with this house. The RF is clean.'}});
 function num(){const v=parseFloat($('num').value.replace(/[−–]/g,'-').replace(',','.')),t=T[cur];answer(Math.abs(v-t.num(t.c))<=(t.tol||.25)+1e-6)}
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='num')num()});
-document.addEventListener('change',e=>{if(e.target.id==='chs'){X.sel=+e.target.value;const t=$('vw').scrollTop;phone();$('vw').scrollTop=t;task();$('chs').focus()}});
+document.addEventListener('change',e=>{if(e.target.id==='chs'){X.sel=+e.target.value;X.q=null;const t=$('vw').scrollTop;phone();$('vw').scrollTop=t;task();$('chs').focus()}});
 window.__T=T;load(0);
 }
 </script></body></html>

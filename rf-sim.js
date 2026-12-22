@@ -44,6 +44,8 @@ var RF=(function(){
       why:'An 8-way splitter takes about 12 dB before the signal even leaves the lockbox. It still passes there, but nothing is left for the drop, the plate and the jump. TX runs too high for the same reason.'},
     wrongline:{n:'Wrong unit’s line hooked up',loss:function(){return 60},rip:[0,40],ing:-50,only:1,
       why:'The tap port is good and the line it feeds is good. It just goes to somebody else’s apartment, so there is nothing at this unit’s plate.'},
+    inter:{n:'Intermittent connection',loss:function(){return 0},rip:[0,40],ing:-50,
+      why:'The connection opens up for a moment and then comes back. Any single scan can look perfect, so you have to watch it over time.'},
     cut:{n:'Broken or cut line',loss:function(){return 60},rip:[0,40],ing:-50,src:-27,
       why:'No signal gets past the break. The open end also works like an antenna, so there is some noise on it from the lockbox side.'},
     suck:{n:'Plant suck-out',loss:function(f){return 24*g(f,447,26)},rip:[0,40],ing:-50,only:0,
