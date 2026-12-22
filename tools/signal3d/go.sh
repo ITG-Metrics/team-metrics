@@ -1,0 +1,1 @@
+cd /home/claude/s3d && npx esbuild ui.js --bundle --minify --format=iife --target=es2020 --legal-comments=none --banner:js='/* Source: tools/signal3d. Includes three.js, Copyright 2010-2025 three.js authors, MIT License */' --outfile=signal3d.js 2>&1 | grep -i "error\|kb" ; python3 card.py; cp signal3d.js /home/claude/fresh/team-metrics/
