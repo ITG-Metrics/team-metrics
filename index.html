@@ -2296,7 +2296,8 @@ html[lang="es"] .sc-l-es, html[lang="ht"] .sc-l-ht { display: inline; }
   const pickTech = (id) => { SC.picked = id; dash.draw('techrows'); dash.draw('techpick'); dash.draw('pickav'); dash.draw('detail'); dash.draw('facts'); dash.draw('needs'); dash.draw('needsnps'); dash.draw('techcard'); dash.draw('techrep'); dash.draw('notes'); window.SC.notesEmpty();
     const t = dash.data('tech_table'), r = t.status === 'ok' ? t.data.find((x) => x.tech_id === id) : null;
     if (r && !r.away && r.misses === 0) { const f = document.querySelector('[data-draw="facts"]'); SC.pop(f && f.parentElement); } };
-  const defaultPick = (rows) => rows.filter((r) => !r.away).sort((a, b) => b.misses - a.misses || a.ftr - b.ftr)[0]?.tech_id || null;
+  /* Tech detail opens on the team's #1 ranked tech (Dillon, Dec 21; was the tech missing the most targets). Before anyone is ranked: the first working tech. */
+  const defaultPick = (rows) => (SC.rankTechs(rows).find((r) => r.rank === 1) || rows.find((r) => !r.away))?.tech_id || null;
 
   /* The tech table over the last K fiscal months: each tech's counts added up, rates and target misses worked out from the totals. */
   const tableRows = (base, K) => {
