@@ -15,19 +15,19 @@ var RF=(function(){
   function rng(s){return function(){s=(s+0x6D2B79F5)|0;var t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
   function jit(c,k,i){return rng(c.seed*977+k*131+i*7919)()-.5}
 
-  // each fault: n name, loss(f) dB, rip [dB, feet between the two bad spots], ing noise picked up (dBmV)
+  // each fault: n name, loss(f) dB, rip [dB, feet between the two bad spots], ing noise added to the downstream (dBmV), src upstream noise at the leak itself
   var F={
-    loose:{n:'Loose or bad fitting',loss:function(f){return 1+8.5*Math.exp(-f/110)},rip:[.7,18],ing:-21,
+    loose:{n:'Loose or bad fitting',loss:function(f){return 1+8.5*Math.exp(-f/110)},rip:[.7,18],ing:-21,src:-19,
       why:'The low end drops most, so TX climbs. The gap in the shield lets cell signals in, which knocks MER down around 627 and 738 MHz even though the level looks fine.'},
     water:{n:'Water in the cable',loss:function(f){return 2+cliff(f,800)},rip:[.4,40],ing:-42,
       why:'Water hits the highest frequencies hardest. The low channels barely move, then the top falls off a cliff and takes OFDM 2 with it.'},
-    kink:{n:'Kinked or crushed cable',loss:function(){return 4},rip:[4.5,14],ing:-40,
+    kink:{n:'Kinked or crushed cable',loss:function(){return 4},rip:[4.5,14],ing:-43,
       why:'The crushed spot is no longer 75 ohms, so signal bounces between it and the next fitting. That echo draws waves across the scan and puts Flux (ICFR) in the red.'},
     oldsplit:{n:'Old 900 MHz splitter',loss:function(f){return 1+cliff(f,860)},rip:[.3,20],ing:-50,only:3,
       why:'It passes everything below 900 MHz and cuts off above it. Most of the scan looks fine, but OFDM 2 fails.'},
     deadleg:{n:'Failed splitter leg',loss:function(){return 19},rip:[.3,20],ing:-50,only:3,
       why:'A failed leg takes the same big bite out of every channel. The scan keeps its shape but sits far too low, and TX climbs to make up for it.'},
-    open:{n:'Open splitter port',loss:function(){return 0},rip:[1.3,12],ing:-29,only:3,
+    open:{n:'Open splitter port',loss:function(){return 0},rip:[1.3,12],ing:-29,src:-22,only:3,
       why:'A port with no terminator is an antenna and an echo point. It adds small waves and lets noise into the upstream. Cap it.'},
     rg59:{n:'Too much loss: long RG59 run',loss:function(f){return .33*Math.sqrt(f)*1.6},rip:[.2,40],ing:-46,
       why:'Loss grows smoothly with frequency, so the scan tilts downhill with no cliff. Swap it for RG6 or shorten the run.'},
@@ -46,6 +46,9 @@ var RF=(function(){
   function loss(c,k,f){var l=0;
     if(k>=1)l+=rg6(f,c.drop); if(k>=2)l+=rg6(f,c.in1); if(k>=3)l+=SPL[c.ways][0]+SPL[c.ways][1]*f/1000; if(k>=4)l+=rg6(f,c.in2);
     seen(c,k).forEach(function(x){var d=F[x.t];l+=d.loss(f)+d.rip[0]*Math.sin(2*Math.PI*f*d.rip[1]/418+x.at)}); return l}
+  // noise from a leak at x loses everything between x and the meter, so loss can hide ingress
+  function behind(c,k,x,f){return Math.max(0,loss({drop:c.drop,in1:c.in1,ways:c.ways,in2:c.in2,faults:c.faults.filter(function(y){return y!==x&&y.at<=x.at})},x.at,f)-loss(c,k,f))}
+  function src(x){return F[x.t].src||F[x.t].ing}
   function meas(c,k){
     var ch=CH.map(function(q,i){var f=q.f,lv=c.tap[0]+(c.tap[1]-c.tap[0])*(f-108)/891-loss(c,k,f)+.6*jit(c,k,i), n=p10(-(41+1.2*jit(c,k,i+500)))+p10(-(lv+49));
       seen(c,k).forEach(function(x){var a=F[x.t].ing;if(a>-30)n+=p10(a-lv)*(g(f,630,15)+.8*g(f,738,9))});
@@ -54,13 +57,13 @@ var RF=(function(){
     var noise=c.faults.some(function(x){return x.t==='noise'}), leak=c.faults.some(function(x){return F[x.t].ing>-30&&x.at>0&&x.at<=k});
     var port=(noise?21:37)+jit(c,k,71), up=Math.min(port-.8,leak?26+jit(c,k,72):99);
     // toward the house: only faults past this point
-    var ing=-50; c.faults.forEach(function(x){if(x.at>k)ing=Math.max(ing,F[x.t].ing)});
+    var ing=-50; c.faults.forEach(function(x){if(x.at>k)ing=Math.max(ing,src(x)-behind(c,k,x,98))});
     var avg=function(b){var a=ch.filter(function(q){return q.b===b});return a.reduce(function(s,q){return s+q.mer},0)/a.length};
     var echo=0,big=0;seen(c,k).forEach(function(x){if(F[x.t].rip[0]>big){big=F[x.t].rip[0];echo=F[x.t].rip[1]}});
     return{ch:ch,tx:tx,ofdma:c.t0+1.5+loss(c,k,62),icfr:icfr,port:port,up:up,ing:ing,m1:avg(1),m2:avg(2),echo:big>1?echo:0,k:k}}
   // ingress trace across 5-125 MHz, looking toward the house from point k
   function ingAt(c,k,f,r){var v=-50+2*(r-.5)+9*Math.exp(-(f-5)/5);
-    c.faults.forEach(function(x){if(x.at<=k)return;var a=F[x.t].ing;if(a<=-50)return;var h=a+50;v=Math.max(v,-50+h*(.55*g(f,17,9)+(f>=88&&f<=108?.82+.18*Math.sin(f*2.7):0)+.4*g(f,54,8))+3*(r-.5))});return Math.min(v,-8)}
+    c.faults.forEach(function(x){if(x.at<=k)return;var a=src(x)-behind(c,k,x,f);if(a<=-50)return;var h=a+50;v=Math.max(v,-50+h*(.55*g(f,17,9)+(f>=88&&f<=108?.82+.18*Math.sin(f*2.7):0)+.4*g(f,54,8))+3*(r-.5))});return Math.min(v,-8)}
   function chk(m){var sc=m.ch.filter(function(q){return!q.b}),of=m.ch.filter(function(q){return q.b}),ext=function(a,h){return a.reduce(function(x,q){return Math.abs(q[h])>Math.abs(x[h])?q:x})},min=function(a){return a.reduce(function(x,q){return q.mer<x.mer?q:x})};
     var r=ext(sc,'lvl'),o=ext(of,'lvl'),s=min(sc),mx=m.tx.reduce(function(a,b){return b>a?b:a}),mn=Math.min.apply(0,m.tx),t=mn<25?mn:mx,ic=Math.max.apply(0,m.icfr),mm=Math.min(m.m1,m.m2),R=function(v){return Math.round(v*10)/10},S=function(v){v=R(v);return(v>0?'+':'')+v.toFixed(1)};
     return[

@@ -3,7 +3,7 @@
 <title>Break-the-drop sandbox · RF Field Training</title><meta name="robots" content="noindex,nofollow">
 <link rel="icon" href="training-favicon-32.png?v=3" sizes="32x32" type="image/png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap">
-<link rel="stylesheet" href="rf-sim.css?v=2"><script src="rf-sim.js?v=1"></script>
+<link rel="stylesheet" href="rf-sim.css?v=2"><script src="rf-sim.js?v=2"></script>
 <style>
 .parts{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px}
 .on-list{display:flex;flex-wrap:wrap;gap:8px;min-height:44px;align-items:center}
@@ -45,7 +45,7 @@ function meter(){
  $('tl').innerHTML=b.map(x=>`<div class="tile${x.ok?'':' no'}"><span class="st">${x.ok?'Pass':'Fail'}</span><span>${x.n}</span><b>${x.v}</b><small>${x.id==='icfr'&&m.echo?`echo about ${m.echo} ft apart`:x.s}</small></div>`).join('');
  const a=c.faults.filter(x=>x.at<=k),z=c.faults.filter(x=>x.at>k);
  $('see').innerHTML=(a.map(x=>`<p><b>${RF.F[x.t].n}:</b> ${RF.F[x.t].why}</p>`).join('')+(z.length?`<p><b>Not in this scan:</b> ${z.map(x=>RF.F[x.t].n.toLowerCase()).join(', ')}. ${z.length>1?'They sit':'It sits'} past this test point, so the signal arriving here is still good. That’s how you corner a fault: good here, bad at the next spot.</p>`:''))||'<p>A healthy line: a gentle downhill tilt, MER dots in a steady row, nothing in the red.</p>';
- $('ic').hidden=k===4;if(k<4){const mx=RF.ingress($('in'),c,k);$('inn').innerHTML=mx>=-30?`<b class="err">Peak ${mx.toFixed(0)} dBmV: fails.</b> Something between here and the modem is letting noise in.`:mx>-40?`<b>Peak ${mx.toFixed(0)} dBmV: look closer.</b> Past −40 means the shield isn’t doing its job.`:`<b class="good">Peak ${mx.toFixed(0)} dBmV: clean.</b> Nothing is getting in between here and the modem.`}}
+ $('ic').hidden=k===4;if(k<4){const mx=RF.ingress($('in'),c,k);$('inn').innerHTML=mx>=-30?`<b class="err">Peak ${mx.toFixed(0)} dBmV: fails.</b> Something between here and the modem is letting noise in.`:mx>-40?`<b>Peak ${mx.toFixed(0)} dBmV: look closer.</b> Past −40 means the shield isn’t doing its job.`:z.some(x=>RF.F[x.t].src)?`<b>Peak ${mx.toFixed(0)} dBmV: looks clean, but it isn’t.</b> There’s a leak past this point. The loss in front of it is knocking the noise down before it reaches the meter. Move the meter closer, or fix the loss and scan again.`:`<b class="good">Peak ${mx.toFixed(0)} dBmV: clean.</b> No ingress is reaching the meter from the house side.`}}
 function put(t,a){if(!c.faults.some(x=>x.t===t&&x.at===a))c.faults.push({t,at:a});if(a===3&&c.ways===1)c.ways=2;pick=null;draw()}
 document.addEventListener('click',e=>{const q=s=>e.target.closest(s);let b;
  if(b=q('[data-put]'))put(pick,+b.dataset.put);else if(b=q('[data-tp]')){k=+b.dataset.tp;draw()}else if(b=q('[data-k]')){k=+b.dataset.k;draw()}
