@@ -35,9 +35,9 @@ function board(){var b=D.getElementById('dk-board');if(!b)return;$$('.dk-grp',b)
  if(ART[n]&&t&&!g.querySelector('.v3-art')){var a=ART[n]();g.classList.add('v3-a','v3-n'+n);g.insertAdjacentHTML('afterbegin','<svg class="v3-art" viewBox="'+a[0]+'" aria-hidden="true">'+a[1]+'</svg>')}
  $$('.dk-n',g).forEach(function(e){var v=e.textContent.replace(/^\s*M[OÓ]DULO?E?\s*/i,'');if(v!==e.textContent)e.textContent=v})})}
 /* 4b. Desktop: a course picture opens the earliest lesson in that course that isn't done yet. All done: the first one, to review.
-   The start page itself and the practice tools (lab-) can't be finished, so they are left out. */
+   The start page itself and the practice meter (lab-xm2) can't be finished, so they are left out. */
 function store(k){try{return JSON.parse(localStorage.getItem(k))||{}}catch(e){return{}}}
-function resume(g){var done=store('rf-progress').done||{},ids=g.ids.filter(function(i){return i!=='start'&&!/^lab-/.test(i)&&D.getElementById('m-'+i)}),open=ids.filter(function(i){return!done[i]});
+function resume(g){var done=store('rf-progress').done||{},ids=g.ids.filter(function(i){return i!=='start'&&!/^lab-(?!call)/.test(i)&&D.getElementById('m-'+i)}),open=ids.filter(function(i){return!done[i]});
  return{id:open[0]||ids[0],began:open.length<ids.length,all:!open.length}}
 var RO=window.ResizeObserver&&new ResizeObserver(function(es){es.forEach(function(e){fitGo(e.target)})});
 function fitGo(v){var a=v.parentNode&&v.parentNode.querySelector(':scope>.v3-go');if(!a)return;var r=v.getBoundingClientRect(),q=v.parentNode.getBoundingClientRect();if(!r.width)return;a.style.left=r.left-q.left-v.parentNode.clientLeft+'px';a.style.top=r.top-q.top-v.parentNode.clientTop+'px';a.style.width=r.width+'px';a.style.height=r.height+'px'}

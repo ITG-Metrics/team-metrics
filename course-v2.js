@@ -6,7 +6,7 @@ try{var q=/[?&]version=(polished|new|classic|auto)\b/.exec(location.search);if(q
 if(v!=='new'&&v!=='polished')return;
 document.documentElement.classList.add('v2');
 /* 'polished' = everything in 'new' plus one more layer of styling */
-if(v==='polished'){document.documentElement.classList.add('v3');document.write('<link rel="stylesheet" href="course-v3.css?v=5"><script src="course-v3.js?v=7"><\/script>');
+if(v==='polished'){document.documentElement.classList.add('v3');document.write('<link rel="stylesheet" href="course-v3.css?v=6"><script src="course-v3.js?v=8"><\/script>');
 /* the new phone version: RF_PHONE in course-version.js, or ?phone=new / old / auto on one device */
 var ph=window.RF_PHONE||'old';try{var q2=/[?&]phone=(new|old|auto)\b/.exec(location.search);if(q2)q2[1]==='auto'?localStorage.removeItem('rf-phone'):localStorage.setItem('rf-phone',q2[1]);ph=localStorage.getItem('rf-phone')||ph}catch(e){}
 if(ph==='new')document.write('<link rel="stylesheet" href="course-phone.css?v=2"><script src="course-phone.js?v=2"><\/script>')}
@@ -21,20 +21,20 @@ var calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 function to(e){if(e)window.scrollTo({top:e.getBoundingClientRect().top+scrollY-(PHONE||innerWidth<1000?110:90),behavior:calm?'auto':'smooth'})}
 
 /* ---------- structure: meter lessons join the group they belong to; existing numbers don't change ---------- */
-var ADD={0:['xm-setup','xm-home'],1:['xm-docsis','ck-1'],2:['xm-drop','ck-2'],3:['xm-spectrum','xm-ofdm','xm-ingress','xm-settings','lab-xm2','ck-3'],4:['xm-speed','lab-drop','lab-call','ck-4'],7:['xm-maint']};
+var ADD={0:['xm-setup','xm-home'],1:['xm-docsis','ck-1'],2:['xm-drop','ck-2'],3:['xm-spectrum','xm-ofdm','xm-ingress','xm-settings','lab-xm2','ck-3'],4:['xm-speed','lab-call'],7:['xm-maint']};
 var LAST=['leave','xm-jobs','skills','quiz'];
 var COUNT=['xm-setup','xm-home','xm-docsis','xm-drop','xm-spectrum','xm-ofdm','xm-ingress','xm-settings','xm-speed','xm-jobs'];
-var CK=['ck-1','ck-2','ck-3','ck-4'];
+/* Dec 22 (Dillon): section 4's checkpoint and the break-the-drop sandbox are out to cut repetition; the virtual trouble call now has the checkpoint's goal.
+   drop-sandbox.html is still in the folder, so it can come back later under Field tools. */
+var CK=['ck-1','ck-2','ck-3'];
 var NEW={
  'ck-1':['🚐',L('Checkpoint: how cable works','Prueba práctica: cómo funciona el cable'),L('Two trouble calls using only what you’ve learned so far: levels, loss, and which way the signal goes. Score 80 or better on two calls.','Dos llamadas usando solo lo que ya aprendiste: niveles, pérdida y hacia dónde va la señal. Saca 80 o más en dos llamadas.')],
  'ck-2':['🚐',L('Checkpoint: build it right','Prueba práctica: hazlo bien'),L('Drops, fittings, ground blocks and lockboxes. Score 80 or better on two calls.','Drops, conectores, ground blocks y lockboxes. Saca 80 o más en dos llamadas.')],
  'ck-3':['🚐',L('Checkpoint: read the meter','Prueba práctica: lee el medidor'),L('Let the scan tell you where to look. Score 80 or better on two calls.','Deja que el escaneo te diga dónde buscar. Saca 80 o más en dos llamadas.')],
- 'ck-4':['🚐',L('Checkpoint: troubleshoot','Prueba práctica: diagnóstico'),L('Harder calls. Some have two problems, and some aren’t RF at all. Score 80 or better on three calls.','Llamadas más difíciles. Algunas tienen dos problemas y otras ni siquiera son de RF. Saca 80 o más en tres llamadas.')],
  skills:['🏅',L('Skills test','Examen práctico'),L('Five trouble calls from anywhere in the course. You need an average of 80. Then take the final quiz.','Cinco llamadas de cualquier parte del curso. Necesitas un promedio de 80. Después haz el examen final.')],
- 'lab-call':['🚐',L('Virtual trouble call','Llamada virtual'),L('32 cases: 18 houses and 14 apartments. Practice as much as you want.','32 casos: 18 casas y 14 apartamentos. Practica todo lo que quieras.')],
- 'lab-drop':['🔧',L('Break-the-drop sandbox','Laboratorio: daña el drop'),L('Put a loose fitting, water, a kink or a bad splitter anywhere on the line. Move the meter and watch the readings react.','Pon un conector flojo, agua, un doblez o un splitter malo en cualquier parte. Mueve el medidor y mira cómo cambian las lecturas. Esta herramienta está en inglés por ahora.')],
+ 'lab-call':['🚐',L('Virtual trouble call','Llamada virtual'),L('Put the whole section to work. Score 80 or better on three different calls to finish it, then practice as much as you want: 32 cases, 18 houses and 14 apartments.','Pon en práctica toda la sección. Saca 80 o más en tres llamadas distintas para completarla y luego practica todo lo que quieras: 32 casos, 18 casas y 14 apartamentos.')],
  'lab-xm2':['📱',L('XM2 practice meter','Medidor XM2 de práctica'),L('Nine tasks on a simulated meter, then free practice on random houses.','Nueve tareas en un medidor simulado y práctica libre con casas al azar. Esta herramienta está en inglés por ahora.')]};
-var SRC=function(id){return id==='lab-drop'?'drop-sandbox.html?in=1&v=6':id==='lab-xm2'?'xm2-practice.html?in=1&v=6':(ES?'trouble-call-es.html':'trouble-call.html')+'?in=1&v=6'+(id==='lab-call'?'':'&set='+id)};
+var SRC=function(id){return id==='lab-xm2'?'xm2-practice.html?in=1&v=7':(ES?'trouble-call-es.html':'trouble-call.html')+'?in=1&v=7'+(id==='lab-call'?'':'&set='+id)};
 
 /* ---------- the customer problem that opens each module ---------- */
 var HOOK={
@@ -92,10 +92,11 @@ V.setup=function(G,NOPROG){
  var by={};G.forEach(function(g){by[g.n]=g});
  Object.keys(ADD).forEach(function(n){if(by[n])by[n].ids=by[n].ids.concat(ADD[n])});by[5].ids=LAST.slice();
  for(var i=G.length-1;i>=0;i--)if(G[i].n>8)G.splice(i,1);
- COUNT.concat(CK,['skills']).forEach(function(id){delete NOPROG[id]});['lab-call','lab-drop','lab-xm2'].forEach(function(id){NOPROG[id]=1});
+ COUNT.concat(CK,['skills','lab-call']).forEach(function(id){delete NOPROG[id]});['lab-drop','lab-xm2'].forEach(function(id){NOPROG[id]=1});
  // someone who was already partway through keeps the exam rules they started with
  var p=get('rf-progress',{});if(!localStorage.getItem('rf-v2')){put('rf-v2',{legacy:Object.keys(p.done||{}).length>0?1:0})}
- V.legacy=!!get('rf-v2',{}).legacy;V.isNew=function(id){return COUNT.concat(CK,['skills']).indexOf(id)>=0};
+ V.legacy=!!get('rf-v2',{}).legacy;V.isNew=function(id){return COUNT.concat(CK,['skills','lab-call']).indexOf(id)>=0};
+ ['lab-drop','ck-4'].forEach(function(id){var s=$('m-'+id);if(s)s.remove()});
  // create what's missing, then put the sections in course order
  var pn=$('pnav');
  Object.keys(NEW).forEach(function(id){var s=$('m-'+id),n=NEW[id];if(!s){s=h('section','mod adv xmt');s.id='m-'+id;pn.parentNode.insertBefore(s,pn)}
@@ -185,7 +186,7 @@ function searchUI(){
  var b=h('button','v2-find','<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg><span>'+L('Search','Buscar')+'</span>');b.type='button';b.onclick=open;var br=document.querySelector('.top .brand');if(br)br.after(b)}
 
 /* ---------- three paths on the start page ---------- */
-var JOB=['calls','localize','windows','iscan','pixel','pht','cheat','glossary','lab-xm2'],LAB=['lab-call','lab-drop','lab-xm2'];
+var JOB=['calls','localize','windows','iscan','pixel','pht','cheat','glossary','lab-xm2'],LAB=['lab-call','lab-xm2'];
 var PATHS=[['new',L('New tech','Técnico nuevo'),L('Start here. Everything up to the final exam, in order.','Empieza aquí. Todo hasta el examen final, en orden.')],['job',L('On the job','En el trabajo'),L('Limits, calls and tools, one tap away.','Límites, llamadas y herramientas a un toque.')],['up',L('Level up','Sube de nivel'),L('Advanced, Expert and practice.','Avanzado, Experto y práctica.')]];
 function paths(){
  var cur='new';try{cur=localStorage.getItem('rf-path')||'new'}catch(e){}
@@ -220,6 +221,8 @@ function fit(svg){if(!PHONE||svg.closest('.mhead,.modebtn,button,a'))return;var 
 function fitAll(){var s=document.querySelector('section.mod.on');if(s)$$('svg[viewBox]',s).forEach(fit)}
 
 V.ready=function(){
+ // whoever passed the old section 4 checkpoint keeps the credit, now on the virtual trouble call (checked again after the saved progress loads). Calls done full screen count too
+ [600,4000,12000].forEach(function(t){setTimeout(function(){var d=get('rf-progress',{}).done||{};if((d['ck-4']||Object.keys(get('rf-lab-80',{})).length>=3)&&!d['lab-call'])V.pass('lab-call')},t)});
  parts();stepping();searchUI();
  if(PHONE)$$('#m-stock .tl-tx>p,#m-tools .tl-tx>p').forEach(function(p){p.classList.add('v2-more');p.addEventListener('click',function(){p.classList.toggle('open')})});
  setTimeout(function(){paths();if(!location.hash||location.hash==='#start')scrollTo(0,0)},450);

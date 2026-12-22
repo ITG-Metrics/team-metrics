@@ -236,3 +236,6 @@ html.v3 .nav .npart{display:none}
 html.v3[data-theme] body.pcok .nav .npart{display:block;font-size:13px;line-height:1.4;color:var(--mut)}
 html.v3[data-theme] body.pcok .nav .navtool{justify-content:space-between;align-items:center;gap:10px}
 html.v3[data-theme] body.pcok .nav .npart.two{border-top:1px solid var(--line);margin-top:14px;padding:16px 0 6px}
+html.v3[data-mode=dark]{color-scheme:dark}html.v3[data-mode=light]{color-scheme:light}
+html.v3[data-theme] body.pcok .top{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--mut) 45%,transparent) transparent}
+html.v3 iframe{color-scheme:auto}
