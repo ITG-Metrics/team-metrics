@@ -6,7 +6,7 @@ try{var q=/[?&]version=(polished|new|classic|auto)\b/.exec(location.search);if(q
 if(v!=='new'&&v!=='polished')return;
 document.documentElement.classList.add('v2');
 /* 'polished' = everything in 'new' plus one more layer of styling */
-if(v==='polished'){document.documentElement.classList.add('v3');document.write('<link rel="stylesheet" href="course-v3.css?v=2"><script src="course-v3.js?v=3"><\/script>');
+if(v==='polished'){document.documentElement.classList.add('v3');document.write('<link rel="stylesheet" href="course-v3.css?v=3"><script src="course-v3.js?v=4"><\/script>');
 /* the new phone version: RF_PHONE in course-version.js, or ?phone=new / old / auto on one device */
 var ph=window.RF_PHONE||'old';try{var q2=/[?&]phone=(new|old|auto)\b/.exec(location.search);if(q2)q2[1]==='auto'?localStorage.removeItem('rf-phone'):localStorage.setItem('rf-phone',q2[1]);ph=localStorage.getItem('rf-phone')||ph}catch(e){}
 if(ph==='new')document.write('<link rel="stylesheet" href="course-phone.css?v=1"><script src="course-phone.js?v=1"><\/script>')}
