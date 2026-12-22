@@ -6426,7 +6426,7 @@ new MutationObserver(draw2).observe(document.documentElement,{attributes:true,at
 
 <script>/* trial tools: load each one when its module opens, and size the frame to its content */
 (function(){function go(){var s=document.getElementById('m-'+location.hash.slice(1)),f=s&&s.querySelector('.labf');if(!f||f.src)return;
-  f.addEventListener('load',function(){try{var b=f.contentDocument.body,fit=function(){f.style.height=Math.ceil(b.getBoundingClientRect().height)+'px';f.style.minHeight=0};new ResizeObserver(fit).observe(b);fit()}catch(e){f.style.height='2200px'}});f.src=f.getAttribute('data-src')}
+  f.addEventListener('load',function(){try{var b=f.contentDocument.body,fit=function(){f.style.height=Math.ceil(b.getBoundingClientRect().height)+2+'px';f.style.minHeight=0};new ResizeObserver(fit).observe(b);fit()}catch(e){f.style.height='2200px'}});f.src=f.getAttribute('data-src')}
  window.addEventListener('hashchange',go);go()})();</script>
 <script>/* Meter training: tap a screenshot to zoom */
 (function(){ var z=document.createElement('div'); z.id='xm-zoom'; z.innerHTML='<figure><img alt=""><figcaption></figcaption></figure>'; document.body.appendChild(z);
