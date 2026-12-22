@@ -45,11 +45,24 @@ function pics(){((window.RFV2||{}).groups||[]).forEach(function(g){var c=D.query
   if(!a){a=D.createElement('a');a.className='v3-go';a.innerHTML='<span></span>';c.appendChild(a);if(RO)RO.observe(v);fitGo(v)}
   var x=resume(g);if(!x.id)return;var code=(RFV2.code||{})[x.id]||'',s=(x.all?L('Review','Repasar'):x.began?L('Continue','Continuar'):L('Start','Empezar'))+': '+code+' '+D.getElementById('m-'+x.id).getAttribute('data-title');
   if(a.getAttribute('href')!=='#'+x.id)a.setAttribute('href','#'+x.id);if(a.firstChild.textContent!==s+' →')a.firstChild.textContent=s+' →';a.setAttribute('aria-label',c.querySelector('h3').textContent+'. '+s)})}
+/* 4c. Language, dark mode and field tools: flat shapes that move a little. They press the original controls (hidden by course-v3.css),
+   so saving the choice, keeping your place and the tools page all work as before. */
+function ctl(){var br=D.querySelector('.top .brand'),ls=D.getElementById('langsw'),mb=br&&br.querySelector('.modebtn'),tp=D.getElementById('tm-pill');if(!br||!ls||!mb||br.querySelector('.v3-lang'))return;
+ var mk=function(tag,cls,html){var e=D.createElement(tag);e.className=cls;e.innerHTML=html;if(tag==='button')e.type='button';return e};
+ var lang=mk('div','v3-lang'+(ES?' es':''),'<i></i><button type="button" lang="en" aria-label="English">EN</button><button type="button" lang="es" aria-label="Español">ES</button>');lang.setAttribute('role','group');lang.setAttribute('aria-label',L('Language','Idioma'));
+ $$('button',lang).forEach(function(b,i){var cur=!!i===ES;b.setAttribute('aria-pressed',cur);b.onclick=function(){if(cur||lang.busy)return;lang.busy=1;lang.classList.toggle('es',!!i);setTimeout(function(){ls.click()},matchMedia('(prefers-reduced-motion:reduce)').matches?0:230)}});
+ addEventListener('pageshow',function(){lang.busy=0;lang.classList.toggle('es',ES)});
+ var mode=mk('button','v3-mode','<svg viewBox="0 0 24 24" aria-hidden="true"><defs><mask id="v3moon"><rect width="24" height="24" fill="#fff"/><circle class="bite" cx="17" cy="7.5" r="7" fill="#000"/></mask></defs><g class="rays">'+[0,45,90,135,180,225,270,315].map(function(a){return'<path d="M12 2.2V4.4" transform="rotate('+a+' 12 12)"/>'}).join('')+'</g><g class="orb" mask="url(#v3moon)"><circle cx="12" cy="12" r="8.2"/></g></svg>');
+ function say(){var dark=D.documentElement.getAttribute('data-mode')==='dark',s=dark?L('Light mode','Modo claro'):L('Dark mode','Modo oscuro');mode.setAttribute('aria-label',s);mode.title=s}
+ mode.onclick=function(){mb.click();say()};say();new MutationObserver(say).observe(D.documentElement,{attributes:true,attributeFilter:['data-mode']});
+ var tools=mk('a','v3-tools','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12.2h17V19a1 1 0 0 1-1 1h-15a1 1 0 0 1-1-1z"/><path d="M10.2 12.2v2.4h3.6v-2.4"/><g class="lid"><path d="M3.5 12.2V9.4a1.4 1.4 0 0 1 1.4-1.4h14.2a1.4 1.4 0 0 1 1.4 1.4v2.8"/><path d="M8.6 8V6a1.4 1.4 0 0 1 1.4-1.4h4A1.4 1.4 0 0 1 15.4 6v2"/></g></svg><span>'+L('Field tools','Herramientas')+'</span>');
+ tools.href=tp&&tp.getAttribute('href')||(ES?'training-es.html':'training.html')+'?tools';tools.setAttribute('aria-label',L('Field tools','Herramientas'));
+ br.appendChild(mode);br.appendChild(tools);br.appendChild(lang)}
 /* 5. The scan on the home page: color by frequency */
 function scan(){var S=[[0,255,122,60],[.1,250,150,60],[.101,38,196,120],[.45,20,190,140],[.72,16,160,190],[1,74,128,245]];
  $$('.dk-svg rect').forEach(function(r){var f=+r.getAttribute('fill-opacity');if(!r.getAttribute('height')||r.hasAttribute('data-bad'))return;var t=((+r.getAttribute('x')+ +r.getAttribute('width')/2)-40)/1360,i=1;if(+r.getAttribute('width')>120)return;while(i<S.length-1&&t>S[i][0])i++;var a=S[i-1],b=S[i],k=(t-a[0])/(b[0]-a[0]);r.style.fill='rgb('+[1,2,3].map(function(j){return Math.round(a[j]+(b[j]-a[j])*k)}).join(',')+')'})}
 function titles(){$$('.nav a,.nav .ngrp,.mhead h2,section.mod .card>h3,section.mod .card h4,.pnav button,.mbar .mb-mid b,.vo .vot b,.dk-fly,.dk-go,.pclay').forEach(plain)}
-function ready(){try{localStorage.removeItem('rf-left')}catch(e){}even();groups();titles();scan();board();pics();var b=D.getElementById('dk-board');if(b)new MutationObserver(function(){board();pics()}).observe(b,{childList:true,subtree:true});addEventListener('hashchange',pics);addEventListener('rf-synced',pics);
+function ready(){try{localStorage.removeItem('rf-left')}catch(e){}even();groups();titles();ctl();scan();board();pics();var b=D.getElementById('dk-board');if(b)new MutationObserver(function(){board();pics()}).observe(b,{childList:true,subtree:true});addEventListener('hashchange',pics);addEventListener('rf-synced',pics);
  addEventListener('hashchange',function(){setTimeout(function(){even();titles()},40)});setTimeout(function(){even();titles()},700);window.RFV3.video()}
 window.RFV3={ready:ready,groupOf:OF};
 })();

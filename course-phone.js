@@ -16,10 +16,9 @@ function header(){var br=D.querySelector('.top .brand');if(!br)return;
  btn=h('button','ph-more','<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>');btn.type='button';btn.setAttribute('aria-label',L('Menu','Menú'));btn.setAttribute('aria-expanded','false');
  menu=h('div','ph-menu');menu.hidden=true;move(D.querySelector('.top .v2-find'),br);br.appendChild(btn);br.appendChild(menu);
  function row(label,els){var r=h('div','ph-row');if(label)r.appendChild(h('span','ph-l',label));menu.appendChild(r);els.forEach(function(e){move(e,r)})}
- var ls=$('langsw');row(L('Language','Idioma'),$$('.h2t',br).slice(0,1).concat([ls],$$('.h2t',br).slice(1)));
- row(L('Dark mode','Modo oscuro'),[br.querySelector('.modebtn')]);
- var last=null;function pill(){var tp=$('tm-pill');if(!tp||!menu.isConnected||menu.contains(tp))return;tp.setAttribute('data-l',L('Field tools','Herramientas'));var q=h('div','ph-row');menu.insertBefore(q,last);move(tp,q)}
- row('',[$('backsc')]);last=menu.lastChild;pill();setTimeout(pill,400);setTimeout(pill,1500);
+ row(L('Language','Idioma'),[br.querySelector('.v3-lang')]);
+ row(L('Dark mode','Modo oscuro'),[br.querySelector('.v3-mode')]);
+ row('',[br.querySelector('.v3-tools')]);row('',[$('backsc')]);
  function set(o){menu.hidden=!o;btn.setAttribute('aria-expanded',o)}
  btn.onclick=function(e){e.stopPropagation();set(menu.hidden)};
  D.addEventListener('click',function(e){if(!menu.hidden&&!menu.contains(e.target))set(false)});addEventListener('keydown',function(e){if(e.key==='Escape')set(false)});addEventListener('hashchange',function(){set(false)})}

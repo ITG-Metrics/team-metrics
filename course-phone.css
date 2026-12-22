@@ -14,12 +14,9 @@ html.ph .ph-row{display:flex;align-items:center;gap:8px;min-height:54px}html.ph 
 html.ph .ph-more svg{width:22px!important;height:22px!important}
 html.ph.ph .rf-foot{display:none!important}
 html.ph.ph .top .brand .ph-l{flex:1!important;font-weight:400!important;font-size:16px;color:var(--ink)}
-html.ph.ph .top .brand .ph-row :is(#langsw,.modebtn){margin:0!important}
-html.ph.ph .top .brand .ph-row #tm-pill{flex:1 1 auto!important;width:auto!important;height:54px!important;justify-content:flex-start!important;background:none!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0!important;border-radius:0!important;color:var(--ink)!important;font-size:0!important;display:flex!important;align-items:center!important}
-html.ph.ph .top .brand .ph-row #tm-pill>*{display:none!important}
-html.ph.ph .top .brand .ph-row #tm-pill::after{content:attr(data-l);font-size:16px;font-weight:400}
 html.ph.ph .top .brand .ph-row #backsc{flex:1 1 auto!important;min-height:54px!important;align-items:center!important;padding:0!important}
 html.ph.ph .top .brand .ph-row #backsc .h2l{margin:0 0 0 -9px!important;padding:0!important;font-size:16px;font-weight:400;color:var(--ink)}
+html.ph.ph .ph-row .v3-tools{flex:1;height:54px;gap:12px;font-size:16px;color:var(--ink)!important}html.ph.ph .ph-row .v3-lang{width:104px;height:40px}html.ph.ph.v3.v3 .top .brand .ph-row .v3-lang button{font-size:14.5px!important}html.ph.ph .ph-row .v3-mode{width:44px;height:44px;margin-right:-9px}
 /* bottom bar */
 html.ph.ph .mbar{gap:4px;align-items:center;padding:6px 10px calc(6px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);box-shadow:none}
 html.ph.ph .mbar button{border:0;background:none;border-radius:8px}

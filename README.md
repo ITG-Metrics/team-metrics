@@ -38,6 +38,7 @@ exam results are shared by all three. One device only: `training.html?version=po
 - Lessons in parts (`PARTS` in `course-v2.js`): Next/Previous, the side arrows and the phone's bottom bar go through every part before leaving the lesson.
 - Phone version of the polished look: `course-phone.css`, `course-phone.js` (below 1100px only). Switch: `RF_PHONE='new'` or `'old'` in `course-version.js`; one device: `?phone=new`, `?phone=old`, `?phone=auto`.
 - Desktop course pictures are links (`pics()` in `course-v3.js`): they open the earliest lesson in that course that isn't done, or the first one when all are done.
+- Language, dark mode and field tools controls (polished): `ctl()` in `course-v3.js`. They press the original controls, which are hidden.
 - Landing video (polished only): `training-vid/landing.mp4`, `landing-phone.mp4`, `landing.jpg`. Plays once per visit, then rests on the whole band plan. Off: `RF_LANDING_VIDEO=false` in `course-version.js`.
 - `course-v3.css`, `course-v3.js`: the polished layer. It sits on top of `new` (html has both `v2` and `v3`). Font: `vendor/inter`.
 - `course-v2.js`, `course-v2.css`: everything the new version adds (groups, paths, search, page parts, quick-check retries, phone charts).
