@@ -41,6 +41,36 @@ def stage(es,label,dur,extra):
       <div class="s3-chs"></div>
       <div class="s3-try"><h4>{t("Try it yourself","Pruébalo tú")}</h4>{extra}</div>
     </div>"""
+def manych(es):
+    t=(lambda a,b:b if es else a)
+    row=lambda k,h,sub:f'<div class="mc-r" data-r="{k}"><div class="mc-l"><b>{h}</b><span>{sub}</span></div><svg class="mc-g" viewBox="0 0 72 72" aria-hidden="true"></svg><svg class="mc-w" viewBox="0 0 470 70" preserveAspectRatio="none" aria-hidden="true"><path fill="none"/></svg></div>'
+    ch=t("Channel","Canal")
+    js="""<script>(function(){var R=document.getElementById('mchan'),C=['var(--mc0)','var(--mc1)','var(--mc2)'],F=[3,7,15],L=[-3,-1,1,3],d=[[3,1],[-1,3],[1,-3]],k=1,tm=0,P=6.28318530718,W=470,q=function(s){return R.querySelector(s)};
+    function wv(i,u,p){var a=P*F[i]*u;p=p||d[i];return p[0]*Math.cos(a)-p[1]*Math.sin(a)}function sum(u){return wv(0,u)+wv(1,u)+wv(2,u)}
+    function line(r,f,s,c){var o='';for(var j=0;j<=W;j++)o+=(j?'L':'M')+j+' '+(35-f(j/W)*s).toFixed(1);var e=q('[data-r="'+r+'"] path');e.setAttribute('d',o);e.style.stroke=c}
+    function grid(r,c,p){var o='<rect x="1" y="1" width="70" height="70" rx="6"/>';L.forEach(function(a){L.forEach(function(b){o+='<circle class="s" cx="'+(36+a*9)+'" cy="'+(36-b*9)+'" r="2"/>'})});q('[data-r="'+r+'"] .mc-g').innerHTML=o+'<circle cx="'+(36+p[0]*9)+'" cy="'+(36-p[1]*9)+'" r="6.5" style="fill:'+c+'"/>'}
+    function pull(i){var a=0,b=0,N=940;for(var j=0;j<N;j++){var u=j/N,s=sum(u),w=P*F[i]*u;a+=s*Math.cos(w);b-=s*Math.sin(w)}return[Math.round(2*a/N),Math.round(2*b/N)]}
+    function draw(){[0,1,2].forEach(function(i){grid(i,C[i],d[i]);line(i,function(u){return wv(i,u)},7,C[i])});line('s',sum,3.4,'var(--ink)');var r=pull(k);grid('m',C[k],r);line('m',function(u){return wv(k,u,r)},7,C[k]);q('.mc-n').textContent='ABC'[k];R.querySelectorAll('[data-k]').forEach(function(b){b.setAttribute('aria-pressed',+b.dataset.k===k)})}
+    function next(){d=d.map(function(p){var n;do{n=[L[Math.random()*4|0],L[Math.random()*4|0]]}while(n[0]===p[0]&&n[1]===p[1]);return n});draw()}
+    R.querySelectorAll('[data-k]').forEach(function(b){b.onclick=function(){k=+b.dataset.k;draw()}});q('.mc-nx').onclick=next;q('.mc-pl').onclick=function(){if(tm){clearInterval(tm);tm=0}else tm=setInterval(function(){if(R.offsetParent&&!document.hidden)next()},1100);this.textContent=this.dataset[tm?'b':'a']};draw()})()</script>"""
+    return f"""<div class="card" id="mchan" style="grid-column:1/-1"><style>
+#mchan{{--mc0:#0b7a4e;--mc1:#6a58c9;--mc2:#c2500f}} html[data-mode=dark] #mchan{{--mc0:#3ddc97;--mc1:#b39dff;--mc2:#ff9a5c}}
+#mchan .mc-r{{display:grid;grid-template-columns:150px 72px minmax(0,1fr);gap:18px;align-items:center;padding:8px 0}} #mchan .mc-l b{{display:block;font-size:15px}} #mchan .mc-l span{{font-size:13px;color:var(--mut)}}
+#mchan .mc-g{{width:72px;height:72px}} #mchan .mc-g rect{{fill:none;stroke:var(--line);stroke-width:1.5}} #mchan .mc-g .s{{fill:var(--mut);opacity:.6}} #mchan .mc-w{{width:100%;height:70px;overflow:visible}} #mchan .mc-w path{{stroke-width:2;vector-effect:non-scaling-stroke}}
+#mchan [data-r=s]{{border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:6px 0}} #mchan [data-r=s] .mc-g{{visibility:hidden}}
+#mchan .mc-b{{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 16px}} #mchan .mc-b span{{font-size:14px;color:var(--mut)}} #mchan .mc-b button{{font-size:14px;font-weight:500;min-height:40px;padding:8px 14px;border-radius:8px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);cursor:pointer}} #mchan .mc-b button[aria-pressed=true]{{background:var(--ink);border-color:var(--ink);color:var(--bg)}} #mchan .mc-b i{{flex:1}}
+@media(max-width:700px){{#mchan .mc-r{{grid-template-columns:72px minmax(0,1fr);gap:4px 12px}} #mchan .mc-l{{grid-column:1/-1}} #mchan .mc-l :is(b,span){{display:inline;margin-right:8px}} #mchan [data-r=s] .mc-g{{display:none}} #mchan [data-r=s] .mc-w{{grid-column:1/-1}} #mchan .mc-b i{{display:none}}}}</style>
+    <h3>{t("🎹 Many channels, one wire","🎹 Muchos canales, un solo cable")}</h3>
+    <p>{t("The scene above follows one channel. A real cable carries many at the same instant. Each channel lands <b>one dot at a time</b>, and they all land theirs <b>at the same time</b>.","La escena de arriba sigue un solo canal. Un cable real lleva muchos en el mismo instante. En cada canal cae <b>un punto a la vez</b>, y los de todos los canales caen <b>al mismo tiempo</b>.")}</p>
+    <p>{t("Think of a piano chord. Your eardrum only feels one combined vibration, but you hear each note, because every note has its own pitch. On the coax, <b>frequency is the pitch</b>: it stays put and says which channel it is. <b>Amplitude and phase</b> change with every dot and carry the bits.","Piensa en un acorde de piano. Tu tímpano solo siente una vibración combinada, pero oyes cada nota, porque cada una tiene su propio tono. En el coaxial, <b>la frecuencia es el tono</b>: no cambia y dice qué canal es. <b>La amplitud y la fase</b> cambian con cada punto y llevan los bits.")}</p>
+    {row(0,ch+" A",t("low frequency","frecuencia baja"))}{row(1,ch+" B",t("middle frequency","frecuencia media"))}{row(2,ch+" C",t("high frequency","frecuencia alta"))}
+    {row("s",t("On the wire","En el cable"),t("all three added up","los tres sumados"))}
+    {row("m",t("Modem on ","Módem en ")+'<span class="mc-n" style="font:inherit;color:inherit;margin:0">B</span>',t("the others cancel out","los otros se cancelan"))}
+    <div class="mc-b"><span>{t("Tune the modem to","Sintoniza el módem en")}</span><button type="button" data-k="0">{ch} A</button><button type="button" data-k="1">{ch} B</button><button type="button" data-k="2">{ch} C</button><i></i><button type="button" class="mc-nx">{t("Next dots","Otros puntos")}</button><button type="button" class="mc-pl" data-a="{t("Play","Reproducir")}" data-b="{t("Pause","Pausa")}">{t("Play","Reproducir")}</button></div>
+    <p>{t("Switch channels: the wire doesn't change, but a different dot comes out. A bonded modem does this for all its channels at once. On your meter, <b>the spectrum scan</b> shows the channels side by side, and <b>the QAM screen</b> zooms in on one of them.","Cambia de canal: el cable no cambia, pero sale otro punto. Un módem con canales unidos (bonding) hace esto con todos a la vez. En tu medidor, <b>el escaneo de espectro</b> muestra los canales uno al lado del otro, y <b>la pantalla de QAM</b> se acerca a uno solo.")}</p>
+    {js}
+  </div>
+  """
 def card2(es):
     t=(lambda a,b:b if es else a)
     x=f"""
@@ -103,7 +133,7 @@ R='/home/claude/fresh/team-metrics/'
 for fn,es in(('training.html',0),('training-es.html',1)):
     s=open(R+fn).read()
     s=re.sub(r'<!-- 3D signal ride.*?\n  </div>\n  (?=<div class="card qladv")','',s,flags=re.S); s=re.sub(r'<!-- 3D bounce.*?\n  </div>\n  (?=<div class="card")','',s,flags=re.S); s=re.sub(r'<!-- 3D noise.*?\n  </div>\n  (?=<div class="take")','',s,flags=re.S); s=re.sub(r'<p class="s3-link".*?</p>','',s)
-    k='<div class="card qladv"'; assert s.count(k)==1; s=s.replace(k,card(es)+k)
+    k='<div class="card qladv"'; assert s.count(k)==1; s=s.replace(k,card(es)+manych(es)+k)
     i=s.index('id="m-impairments"'); i=s.index('<div class="card"',s.index('<div class="card">',i)+10); s=s[:i]+card2(es)+s[i:]
     i=s.index('id="m-adv-reflect"'); i=s.index('</p></div>' if '</p></div>' in s[i:i+1400] else '</div>',s.index('<div class="card">',i)); i+=4 if s[i:i+4]=='</p>' else 0; s=s[:i]+LINK[es]+s[i:]
     i=s.index('id="m-iscan"'); i=s.index('<div class="take"',i); s=s[:i]+card3(es)+s[i:]
