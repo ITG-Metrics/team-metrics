@@ -24,3 +24,12 @@ Repeats (account numbers) and roster files are refused.
 
 `data/market.json` here is the Tech Metrics page's data (market-metrics fetches `/team-metrics/data/market.json`
 and falls back to its own copy). A roster refresh must write this file too.
+
+## Training course: new and classic versions (Dec 21, 2026)
+`course-version.js` is the switch. Change `'new'` to `'classic'` and commit: the English and Spanish course go back to how
+they worked before the update, within about 10 minutes. Change it back the same way. Lessons, progress and exam results are shared
+by both versions. To see one version on a single device: `training.html?version=classic`, `?version=new`, or `?version=auto` to stop.
+- `course-v2.js`, `course-v2.css`: everything the new version adds (groups, paths, search, page parts, quick-check retries, phone charts).
+- `trouble-call.html` + `trouble-cases.js` + `rf-sim.js`: trouble calls, checkpoints (`?set=ck-1`..`ck-4`) and skills test (`?set=skills`).
+  After changing `trouble-call.html`, run `python3 tools/build_trouble_es.py`. Spanish case text is in `trouble-es.js`.
+- Bump the `?v=` numbers in `training.html`, `training-es.html` and `course-v2.js` when these files change.

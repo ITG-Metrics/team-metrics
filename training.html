@@ -665,6 +665,8 @@ section.mod.xmt .card{grid-column:1/-1 !important}
 @container (max-width:480px){#m-ladder .lad-g.park-g{grid-template-columns:1fr}#m-ladder .lad-g.park-g>div:nth-child(5){grid-column:span 1}}
 </style>
 <style id="wonder-css">.wonder{grid-column:1/-1;display:flex;gap:12px;align-items:flex-start;padding:12px 16px;border-radius:12px;border:1px solid color-mix(in srgb,#56c8d6 45%,var(--line));background:color-mix(in srgb,#56c8d6 9%,var(--panel2));font-size:14px;line-height:1.5}.wonder .wq{font-size:20px;line-height:1.2}.wonder b{display:block;margin-bottom:2px}.wonder .wl{font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);font-weight:700}</style>
+<!-- course version switch: see course-version.js -->
+<link rel="stylesheet" href="course-v2.css?v=1"><script src="course-version.js"></script><script src="course-v2.js?v=1"></script>
 </head>
 <body>
 
@@ -3752,7 +3754,8 @@ new MutationObserver(draw2).observe(document.documentElement,{attributes:true,at
     <script>
     (function(){
       var T={"sc": [["🔻 OFDM 2 fails, OFDM 1 passes", "OFDM 2 slices fall away above ~870 MHz and its mean MER drops toward 33. OFDM 1 and the SC-QAM channels look fine.", "High-end loss between the tap and the modem.", "Look for a 900 MHz splitter or amp, damaged or wet cable, RG59 or a long run. Compare the tap scan with the inside scan: clean at the tap means it's in the house."], ["📶 OFDM 1 passes but the customer is slow", "Levels are fine and the mean MER passes, but there's a narrow MER dip around 700–740 MHz. The customer sees slowdowns or errors.", "Narrow ingress in the cell bands, hiding inside a passing average.", "Look at the MER dots on the scan, not just the mean. Tighten and re-make fittings, terminate open ports, check the drop for shield damage, then scan again."], ["🐢 Online, but way under plan on a gig tier", "The SC-QAM channels pass, but the PHT's D3.1 section shows an OFDM block missing or not locked.", "The modem has fallen back to SC-QAM only, so it's capped far below the plan speed.", "Check the D3.1 Downstreams on the PHT. Fix whatever is hurting that block (high-end loss for OFDM 2, ingress for OFDM 1), then reboot the gateway and confirm both blocks lock."], ["📐 Slices inside one block vary a lot", "Inside OFDM 2 the low slices read about +10 and the top slices about −8. The block tilts across its own width.", "Tilt or roll-off inside the block, the same physics as a tilted scan.", "Treat it like any tilt problem: check cable length and type, splitters and fittings. If the tap itself is tilted wrong, that's plant."], ["🏘 Every home on the node fails the same block", "Neighbors' PHTs show the same OFDM block failing, with clean fittings and a clean drop at the tap port.", "It's coming from the plant, before the tap.", "Don't chase it in the house. Save the tap scan and the neighbor PHTs and open an RTM with them as proof."]], "neigh": ["Neighbor", "OFDM 1", "OFDM 2"], "pass_": "Pass", "fail": "Fail", "notlk": "not locked", "lab": {"sc": "SC-QAM", "o1": "OFDM 1", "o2": "OFDM 2", "mer": "MER dB", "lvl": "dBmV", "freq": "Frequency (MHz)", "ex": "exclusion band", "mean": "mean MER"}, "see": "What you see", "means": "What it means", "do": "What to do"}, NS='http://www.w3.org/2000/svg', svg=document.getElementById('o12-svg'), out=document.getElementById('o12-out'), tip=document.getElementById('o12-tip');
-      var W=760,H=280,P={l:44,r:44,t:26,b:34}, FMIN=600,FMAX=1010, LMIN=-25,LMAX=25, MMIN=20,MMAX=50, cur=0;
+      var W=window.RFW||760,H=280,P={l:44,r:44,t:26,b:34}, FMIN=600,FMAX=1010, LMIN=-25,LMAX=25, MMIN=20,MMAX=50, cur=0;
+      if(W!==760) document.getElementById('o12-svg').setAttribute('viewBox','0 0 '+W+' '+H);
       function el(n,a){ var e=document.createElementNS(NS,n); for(var k in a) e.setAttribute(k,a[k]); return e; }
       function tx(x,y,s,an,f,sz,w){ var e=el('text',{x:x,y:y,'text-anchor':an,fill:f,'font-size':sz}); if(w) e.setAttribute('font-weight',w); e.textContent=s; return e; }
       var xF=function(f){ return P.l+(f-FMIN)/(FMAX-FMIN)*(W-P.l-P.r); }, yL=function(v){ return H-P.b-(Math.max(LMIN,Math.min(LMAX,v))-LMIN)/(LMAX-LMIN)*(H-P.t-P.b); }, yM=function(v){ return H-P.b-(Math.max(MMIN,Math.min(MMAX,v))-MMIN)/(MMAX-MMIN)*(H-P.t-P.b); };
@@ -5636,12 +5639,12 @@ new MutationObserver(draw2).observe(document.documentElement,{attributes:true,at
     function tx(x,y,s,an,fill,size,w){ var e=el('text',{x:x,y:y,'text-anchor':an,fill:fill,'font-size':size}); if(w) e.setAttribute('font-weight',w); e.textContent=s; return e; }
     function f1(v){ return (v>0?'+':'')+v.toFixed(1); }
     function avg(a){ return a.length? a.reduce(function(s,x){return s+x;},0)/a.length : null; }
-    var W=760,H=300,P={l:44,r:44,t:20,b:34};
+    var W=window.RFW||760,H=300,P={l:44,r:44,t:20,b:34};
     // ---- channel scan: same look as the course's scan graphs, plus a hover readout ----
     function scan(svg,pts,ds){
       var LMIN=-40,LMAX=30,MMIN=10,MMAX=55,FMIN=50,FMAX=1010;
       var xF=function(f){ return P.l+(f-FMIN)/(FMAX-FMIN)*(W-P.l-P.r); }, yL=function(v){ return H-P.b-(Math.max(LMIN,Math.min(LMAX,v))-LMIN)/(LMAX-LMIN)*(H-P.t-P.b); }, yM=function(v){ return H-P.b-(Math.max(MMIN,Math.min(MMAX,v))-MMIN)/(MMAX-MMIN)*(H-P.t-P.b); };
-      svg.innerHTML=''; var g=el('g',{}), v;
+      if(W!==760) svg.setAttribute('viewBox','0 0 '+W+' '+H); svg.innerHTML=''; var g=el('g',{}), v;
       g.appendChild(el('rect',{x:xF(630),y:P.t,width:xF(FMAX)-xF(630),height:H-P.t-P.b,fill:'var(--dot)',opacity:.05}));
       g.appendChild(tx(xF(345),P.t-6,'SC-QAM','middle','var(--mut)',10,600)); g.appendChild(tx(xF(825),P.t-6,'OFDM','middle','var(--mut)',10,600));
       for(v=LMIN; v<=LMAX; v+=10){ g.appendChild(el('line',{x1:P.l,y1:yL(v),x2:W-P.r,y2:yL(v),stroke:'var(--line)','stroke-width':v===0?1.3:.7,opacity:v===0?.9:.5})); g.appendChild(tx(P.l-7,yL(v)+3,v,'end','var(--mut)',11)); }
@@ -5794,7 +5797,7 @@ new MutationObserver(draw2).observe(document.documentElement,{attributes:true,at
     .bt-ft{margin-top:10px;padding-top:10px;border-top:2px dashed var(--line);font-size:12.5px;color:var(--mut);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
     .bt-stamp{position:absolute;right:150px;top:26px;transform:rotate(-12deg) scale(1.6);opacity:0;pointer-events:none;border:4px solid #10a86a;color:#10a86a;border-radius:10px;padding:6px 14px;font-weight:900;font-size:22px;letter-spacing:.12em;transition:opacity .25s,transform .35s cubic-bezier(.2,1.6,.4,1);background:color-mix(in srgb,#10a86a 10%,var(--panel))}
     .bt.done .bt-stamp{opacity:.92;transform:rotate(-12deg) scale(1)}
-    @media (prefers-reduced-motion:reduce){.bt-stamp,.bt-ring circle{transition:none}} @media(max-width:640px){.bt-stamp{right:12px;top:auto;bottom:40px}}
+    @media (prefers-reduced-motion:reduce){.bt-stamp,.bt-ring circle{transition:none}} @media(max-width:640px){.bt-stamp{right:12px;top:auto;bottom:40px;transform:rotate(-12deg) scale(1)}}
   </style>
   <div class="mhead"><span class="tag">Every job</span><h2>✅ Before you leave</h2>
   <p>Five minutes, two parts: <span class="k">lock in the work</span>, then <span class="k">walk the customer through it</span>. If you can't tick it, you're not done.</p></div>
@@ -5897,7 +5900,7 @@ new MutationObserver(draw2).observe(document.documentElement,{attributes:true,at
       <tr><td>Upstream</td><td>SC-QAM 16.4 · 22.8 · 29.2 · 35.6 MHz + OFDMA to ~85 MHz</td></tr>
       <tr><td>Downstream</td><td>starts at 108 MHz</td></tr>
       <tr><td>SC-QAM</td><td>108–627 MHz</td></tr>
-      <tr><td>OFDM 1</td><td>630–807 MHz</td></tr>
+      <tr><td>OFDM 1</td><td>633–807 MHz</td></tr>
       <tr><td>OFDM 2</td><td>813–999 MHz</td></tr>
       <tr><td>FDX nodes</td><td>108–684 MHz is shared by both directions</td></tr></table></div>
     <div class="cs-box" style="--cc:#d49400;--ic:'🧮'"><h3>dB in your head</h3><table>
@@ -6506,6 +6509,7 @@ var GROUPS=[{n:0,name:'Get started',ids:['start','uniform','ladder','maps','tool
   {n:9,name:'Meter training',ids:['xm-setup', 'xm-home', 'xm-spectrum', 'xm-docsis', 'xm-ofdm', 'xm-ingress', 'xm-speed', 'xm-jobs', 'xm-drop', 'xm-maint', 'xm-settings']},
   {n:10,name:'Trial tools',ids:['lab-call', 'lab-drop', 'lab-xm2']}];
 var MODCODE={}, MODGRP={}, NOPROG={start:1,'lab-call':1,'lab-drop':1,'lab-xm2':1,quiz:1,cheat:1,glossary:1,'adv-fec':1,'adv-reflect':1,'adv-cause':1,'adv-intermit':1,'adv-leak':1,'adv-node':1,'adv-ip':1,'adv-latency':1,'adv-wifi':1,'adv-plant':1,'adv-fdx':1,'adv-air':1,'adv-cases':1,'exp-math':1,'exp-ofdm':1,'exp-upstream':1,'exp-preeq':1,'exp-funnel':1,'exp-match':1,'exp-amps':1,'exp-temp':1,'exp-pnm':1,'exp-drills':1,'xm-setup':1,'xm-home':1,'xm-spectrum':1,'xm-docsis':1,'xm-ofdm':1,'xm-ingress':1,'xm-speed':1,'xm-jobs':1,'xm-drop':1,'xm-maint':1,'xm-settings':1};
+if(window.RFV2) RFV2.setup(GROUPS,NOPROG);
 GROUPS.forEach(function(g){ g.ids.forEach(function(id,i){ MODCODE[id]=g.n+'.'+(i+1); MODGRP[id]=g; }); });
 function grpLabel(g){ return g.n+' · '+g.name; }
 (function(){
@@ -6519,7 +6523,7 @@ function grpLabel(g){ return g.n+' · '+g.name; }
   function fmt(v){ return (v>0?'+':'')+v.toFixed(1); }
 
   /* ================= Scan engine ================= */
-  var FMIN=0,FMAX=1050,LMIN=-40,LMAX=60,MMIN=10,MMAX=55, P={l:44,r:44,t:18,b:34}, W=760, H=300;
+  var FMIN=0,FMAX=1050,LMIN=-40,LMAX=60,MMIN=10,MMAX=55, P={l:44,r:44,t:18,b:34}, W=window.RFW||760, H=300;
   function xF(f){ return P.l+(f-FMIN)/(FMAX-FMIN)*(W-P.l-P.r); }
   function yL(v){ return H-P.b-(v-LMIN)/(LMAX-LMIN)*(H-P.t-P.b); }
   function yM(v){ return H-P.b-(v-MMIN)/(MMAX-MMIN)*(H-P.t-P.b); }
@@ -6560,7 +6564,7 @@ function grpLabel(g){ return g.n+' · '+g.name; }
     svg.appendChild(g);
   }
   function withRange(o,fn){ var a=LMIN,b=LMAX; if(o&&o.range){ LMIN=o.range[0]; LMAX=o.range[1]; } try{ return fn(); } finally{ LMIN=a; LMAX=b; } }
-  function draw(svg,data,opts){ opts=opts||{}; withRange(opts,function(){ draw0(svg,data,opts); }); }
+  function draw(svg,data,opts){ if(W!==760) svg.setAttribute('viewBox','0 0 '+W+' '+H); opts=opts||{}; withRange(opts,function(){ draw0(svg,data,opts); }); }
   function draw0(svg,data,opts){
     svg.innerHTML=''; grid(svg,opts);
     if(opts.band){ var b=opts.band; svg.appendChild(el('rect',{x:xF(b[0]),y:P.t,width:xF(b[1])-xF(b[0]),height:H-P.t-P.b,fill:b[2],opacity:0.13})); }
@@ -7031,13 +7035,13 @@ function grpLabel(g){ return g.n+' · '+g.name; }
     CODES.forEach(function(c,i){ var b=document.createElement('button'); b.textContent=c[0]; b.addEventListener('click',function(){ pick(i); }); wrap.appendChild(b); });
     pick(0);
 
-    function axes(svg,W,H,P,x0,x1,y0,y1,xt,yt,xl,yl){ var X=function(f){ return P.l+(f-x0)/(x1-x0)*(W-P.l-P.r); }, Y=function(v){ return H-P.b-(v-y0)/(y1-y0)*(H-P.t-P.b); };
+    function axes(svg,W,H,P,x0,x1,y0,y1,xt,yt,xl,yl){ if(W!==760) svg.setAttribute('viewBox','0 0 '+W+' '+H); var X=function(f){ return P.l+(f-x0)/(x1-x0)*(W-P.l-P.r); }, Y=function(v){ return H-P.b-(v-y0)/(y1-y0)*(H-P.t-P.b); };
       yt.forEach(function(v){ svg.appendChild(el('line',{x1:P.l,y1:Y(v),x2:W-P.r,y2:Y(v),stroke:'var(--line)','stroke-width':0.7,opacity:0.6})); svg.appendChild(txt(P.l-7,Y(v)+4,String(v).replace('-','−'),'end','var(--mut)',11)); });
       xt.forEach(function(f){ svg.appendChild(txt(X(f),H-P.b+16,f,'middle','var(--mut)',11)); });
       svg.appendChild(txt(6,P.t-6,yl,'start','var(--mut)',10)); svg.appendChild(txt((W)/2,H-3,xl,'middle','var(--mut)',11)); return {X:X,Y:Y}; }
 
     // LTE ingress: SNR per SC-QAM channel
-    (function(){ var svg=$('ph-lte'), W=760,H=230,P={l:44,r:20,t:20,b:34}, a=axes(svg,W,H,P,100,640,0,50,[108,200,300,400,500,600],[0,10,20,30,40,50],'Frequency (MHz)','SNR dB');
+    (function(){ var svg=$('ph-lte'), W=window.RFW||760,H=230,P={l:44,r:20,t:20,b:34}, a=axes(svg,W,H,P,100,640,0,50,[108,200,300,400,500,600],[0,10,20,30,40,50],'Frequency (MHz)','SNR dB');
       svg.appendChild(el('rect',{x:a.X(617),y:P.t,width:a.X(640)-a.X(617),height:H-P.t-P.b,fill:'var(--warn)',opacity:0.14}));
       svg.appendChild(txt(a.X(617)-4,P.t+12,'600 MHz cell band →','end','var(--warn)',11));
       var pts=[]; for(var f=111;f<=633;f+=6){ var v=f===627?27.5:(f===633?0:41+0.8*Math.sin(f/37)); pts.push([f,v]); }
@@ -7050,7 +7054,7 @@ function grpLabel(g){ return g.n+' · '+g.name; }
 
     // OFDM 2 slice levels (real)
     (function(){ var R=[[813,-15.6],[825,-15.1],[831,-15.3],[837,-15.2],[843,-15.3],[849,-16.2],[861,-16.8],[867,-16.0],[873,-16.3],[879,-16.7],[885,-16.7],[891,-16.8],[897,-16.9],[903,-16.9],[909,-17.4],[915,-17.6],[921,-18.0],[927,-18.2],[933,-18.5],[939,-18.7],[945,-18.8],[951,-19.2],[957,-19.3],[963,-19.5],[969,-19.4],[975,-19.6],[981,-20.3],[987,-20.0],[993,-20.3],[999,-21.2]];
-      var svg=$('ph-ofdm'), W=760,H=250,P={l:44,r:20,t:20,b:34}, a=axes(svg,W,H,P,806,1006,-25,0,[820,860,900,940,980],[0,-5,-10,-15,-20,-25],'Frequency (MHz)','dBmV');
+      var svg=$('ph-ofdm'), W=window.RFW||760,H=250,P={l:44,r:20,t:20,b:34}, a=axes(svg,W,H,P,806,1006,-25,0,[820,860,900,940,980],[0,-5,-10,-15,-20,-25],'Frequency (MHz)','dBmV');
       var bw=(W-P.l-P.r)/R.length*0.62, tip=document.createElement('div'); tip.className='ctip'; svg.parentNode.appendChild(tip);
       R.forEach(function(d){ var y=a.Y(d[1]), y0=a.Y(-25); var r=el('rect',{x:a.X(d[0])-bw/2,y:y,width:bw,height:y0-y,fill:'#ff8a8e',opacity:0.85,rx:1,style:'cursor:pointer'});
         function sh(e){ var b=svg.getBoundingClientRect(); tip.innerHTML='<b>'+d[0]+' MHz</b> <span class="m">· OFDM 2</span><br>Level <b>'+d[1].toFixed(1)+' dBmV</b><br>PHT: <span class="no">FAIL</span> <span class="m">(below −15)</span>'; tip.style.display='block';
@@ -7085,7 +7089,7 @@ function grpLabel(g){ return g.n+' · '+g.name; }
         var d=R[sel]; box.innerHTML='<p><b>Home '+(sel+1)+'</b> \u2014 now <b>'+d.n.toFixed(2)+'</b>, 7-day low <b>'+d.m.toFixed(2)+'</b>, status <b>'+d.s+'</b>, message: '+d.msg+'</p><p>'+d.r+'</p>'; }
       paint(); window.addEventListener('resize',function(){ if((window.innerWidth<560)!==NAR) paint(); }); })();
     // ICFR ripple across one 6.4 MHz channel
-    (function(){ var svg=$('ph-icfr'), W=760,H=210,P={l:44,r:20,t:20,b:34}, a=axes(svg,W,H,P,32.4,38.8,-3,3,[33,34,35,36,37,38],[-3,-2,-1,0,1,2,3],'Frequency (MHz) — one 6.4 MHz upstream channel at 35.6','dB');
+    (function(){ var svg=$('ph-icfr'), W=window.RFW||760,H=210,P={l:44,r:20,t:20,b:34}, a=axes(svg,W,H,P,32.4,38.8,-3,3,[33,34,35,36,37,38],[-3,-2,-1,0,1,2,3],'Frequency (MHz) — one 6.4 MHz upstream channel at 35.6','dB');
       svg.appendChild(el('rect',{x:P.l,y:a.Y(1.5),width:W-P.l-P.r,height:a.Y(-1.5)-a.Y(1.5),fill:'var(--acc)',opacity:0.08}));
       var pts=[]; for(var f=32.4;f<=38.8001;f+=0.05){ var t=(f-32.4)/6.4; pts.push([f,1.86*Math.sin(t*Math.PI*2*2.6+0.6)*(0.85+0.15*Math.cos(t*5))]); }
       var hi=-9,lo=9; pts.forEach(function(q){ hi=Math.max(hi,q[1]); lo=Math.min(lo,q[1]); });
@@ -7826,7 +7830,7 @@ function grpLabel(g){ return g.n+' · '+g.name; }
     // Dec 17 (Dillon): onboarding candidates (who came from their hiring link: rf-cand) must finish every module's quick check before the final exam.
     function gateLeft(){ var c=''; try{ c=localStorage.getItem('rf-cand')||''; }catch(e){} if(!c) return null;
       var d={}; try{ d=(JSON.parse(localStorage.getItem('rf-progress')||'{}').done)||{}; }catch(e){}
-      var ids=[]; GROUPS.forEach(function(g){ g.ids.forEach(function(id){ if(!NOPROG[id]) ids.push(id); }); });
+      var ids=[]; GROUPS.forEach(function(g){ g.ids.forEach(function(id){ if(!NOPROG[id] && !(window.RFV2&&RFV2.legacy&&RFV2.isNew(id))) ids.push(id); }); });
       var left=ids.filter(function(id){ return !d[id]; }); return {left:left,total:ids.length}; }
     function gate(){ var g=gateLeft(); if(!g||!g.left.length) return false;
       head(); $('fq-pos').textContent='Locked'; $('fq-pts').textContent='';
@@ -8206,6 +8210,7 @@ function grpLabel(g){ return g.n+' · '+g.name; }
     quiz:'40 questions and field scenarios from every module, with your score.',
     glossary:'Plain-English definitions for 60+ terms — search it or quiz yourself.'};
   var ICON={'lab-call':'🚐 ','lab-drop':'🔧 ','lab-xm2':'📱 ','xm-setup':'📲 ','xm-home':'🧭 ','xm-spectrum':'📊 ','xm-docsis':'📶 ','xm-ofdm':'🎛️ ','xm-ingress':'📡 ','xm-speed':'🚀 ','xm-jobs':'🗂️ ','xm-drop':'🔍 ','xm-maint':'🛠️ ','xm-settings':'⚙️ ','exp-math':'🧮 ','exp-ofdm':'🎛️ ','exp-upstream':'📤 ','exp-preeq':'📐 ','exp-funnel':'🌪️ ','exp-match':'🔁 ','exp-amps':'🔊 ','exp-temp':'🌡️ ','exp-pnm':'📡 ','exp-drills':'🏆 ','adv-air':'✈️ ','adv-fec':'🧾 ','adv-reflect':'🪞 ','adv-cause':'🧬 ','adv-intermit':'⏱️ ','adv-leak':'🛰️ ','adv-node':'🏘️ ','adv-ip':'🌐 ','adv-latency':'⏲️ ','adv-wifi':'🏠 ','adv-plant':'🏗️ ','adv-fdx':'🔀 ','adv-cases':'🗂️ ',ladder:'🪜 ',walk:'🤝 ',uniform:'👕 ',realscans:'🔬 ',basics:'🧭 ',talk:'🔁 ',calls:'📞 ',wifi:'📶 ',wifical:'🧮 ',maps:'🗺️ ',iscan:'📡 ',bond:'⚡ ',equip:'📦 ',tools:'🧰 ',stock:'🚚 ',score:'🎯 ',sim:'🕹️ ',qcx:'📸 ',ug:'⛏️ ',mdu:'🏢 ',moca:'🔗 ',leave:'✅ ',quiz:'🏁 ',cheat:'📋 ',glossary:'📖 '}, KICK={ladder:'SAFETY FIRST',walk:'CLOSE IT OUT',uniform:'BEFORE YOU START',basics:'BEFORE YOU START',talk:'BEFORE YOU START · PART 2',calls:'PUTTING IT TOGETHER',maps:'FIELD TOOLS',iscan:'EVERY JOB',bond:'EVERY JOB',qcx:'WHAT GOOD LOOKS LIKE',leave:'EVERY JOB',quiz:'CHECK YOURSELF',cheat:'REFERENCE',glossary:'REFERENCE'}, cnt=0;
+  if(window.RFV2){ Object.assign(ICON,RFV2.icons); Object.assign(blurbs,RFV2.blurbs); }
   MODS.forEach(function(m){ m.code=MODCODE[m.id]||''; m.grp=MODGRP[m.id]; m.num=NOPROG[m.id]?0:++cnt; });
   function num(m){ return m.num; }
   function label(i){ var m=MODS[i]; return (m.code?m.code+' ':'')+(ICON[m.id]||'')+m.title; }
@@ -8851,7 +8856,7 @@ function grpLabel(g){ return g.n+' · '+g.name; }
           b.addEventListener('click',function(){ if(w.classList.contains('ans')) return; w.classList.add('ans');
             o.querySelectorAll('button').forEach(function(x,n){ if(ord[n]===0) x.classList.add('right'); }); if(k) b.classList.add('wrong');
             why.innerHTML=(k?'<b>Not quite.</b> ':'<b>Right.</b> ')+esc(q[2]); why.style.display='block';
-            if(card.querySelectorAll('.qc-q.ans').length===qs.length && window.__rfDone) window.__rfDone(m.id); }); o.appendChild(b); });
+            if(window.RFV2) RFV2.answered(m.id,card,w,k); else if(card.querySelectorAll('.qc-q.ans').length===qs.length && window.__rfDone) window.__rfDone(m.id); }); o.appendChild(b); });
         card.appendChild(w); });
       var sb=m.el.querySelector(':scope > .scriptbtn'); if(sb) m.el.insertBefore(card,sb); else m.el.appendChild(card); });
   })();
@@ -8916,6 +8921,7 @@ function grpLabel(g){ return g.n+' · '+g.name; }
     var SY={tok:'',kind:'',t:0,url:''};
     try{ SY.tok=localStorage.getItem('rf-cand')||''; SY.kind=SY.tok?'cand':''; if(!SY.tok){ SY.tok=localStorage.getItem('rf-tech')||''; SY.kind=SY.tok?'tech':''; } }catch(e){}
     if(SY.tok) SY.url='https://firestore.googleapis.com/v1/projects/tech-info-d/databases/(default)/documents/trainingProgress/'+encodeURIComponent(SY.tok)+'?key=AIzaSyDf490H0uuzxJ4GOyxT8HGhG0vqmvx6VoM';
+    if(window.RFV2) RFV2.sy=SY;
     function push(){ if(!SY.url) return; clearTimeout(SY.t); SY.t=setTimeout(function(){
       var f={}; Object.keys(P.done).forEach(function(k){ if(P.done[k]) f[k]={integerValue:'1'}; });
       var mask=['done','at','lang','kind','tot','n'].map(function(k){ return 'updateMask.fieldPaths='+k; }).join('&');
@@ -9566,5 +9572,6 @@ body.toolmode.tm-in #tm-hub{display:none}
   var pend=false; new MutationObserver(function(){ if(pend) return; pend=true; requestAnimationFrame(function(){ pend=false; sync(); }); }).observe(nav,{subtree:true,attributes:true,attributeFilter:['class']});
   var GC=['#10a86a','#138ea0','#c27a10','#3f6be0','#e0446a','#7c3aed','#6b7a90','#e0a106','#ef4444','#0ea5e9']; groups.forEach(function(g,i){ var c=GC[i%GC.length]; if(g.h) g.h.style.setProperty('--g',c); g.items.forEach(function(x){ x.style.setProperty('--g',c); x.classList.add('ing'); }); });
   sync(); })();</script>
+<script>if(window.RFV2) RFV2.ready();</script>
 </body>
 </html>

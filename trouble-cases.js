@@ -38,4 +38,11 @@ var CASES=[
 {id:'mdu-building',kind:'m',name:'The whole building',say:['My neighbors are out too. The office said to call you guys.'],f:[{t:'low',at:0,look:{0:'Every port on this tap reads the same.'}}],tip:'Low on every port in the lockbox means the feed is low. Save the scans and open an RTM.'},
 {id:'mdu-wifi',kind:'m',name:'Forty networks',say:['It’s fine in the morning and terrible at night.'],f:[],tip:'In a building, everyone’s Wi-Fi competes, and evenings are the worst. Prove the line is good, then move them to 5 or 6 GHz and check where the gateway sits.'}
 ];
+// checkpoints at the end of each course group (only faults covered so far), and the skills test before the final exam
+var SETS={
+ 'ck-1':{need:2,ids:['dead-leg','low-tap','split-chain','far-bedroom','back-room']},
+ 'ck-2':{need:2,ids:['gb-loose','wet-drop','chewed','bent-drop','mdu-wrongline','mdu-knocked','mdu-boxsplit','mdu-open']},
+ 'ck-3':{need:2,ids:['old-split','suckout','open-port','back-room','drywall','mdu-jump59','mdu-baddrop','mdu-building']},
+ 'ck-4':{need:3,ids:['dead-leg-2','tv-leg','node-noise','half-speed','old-laptop','mdu-two','mdu-tvnoise','mdu-plate','mdu-jumploose','mdu-wifi']},
+ skills:{exam:5}};
 if(typeof module!=='undefined')module.exports=CASES;
