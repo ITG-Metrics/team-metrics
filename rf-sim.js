@@ -5,6 +5,7 @@ var RF=(function(){
   var LOC=['plant','drop','in1','split','in2'];
   var LOCN=['The plant (tap port or before)','The drop and its fittings','Cable from ground block to splitter','The splitter','The outlet run'];
   var PT=['Tap port','Ground block','Splitter input','Splitter output','Outlet'];
+  var PTM=['Tap port','Your drop in the lockbox','Central wall plate','Start of the jump','Outlet in the room'];
   var UP=[16.4,22.8,29.2,35.6];
   var g=function(f,c,w){return Math.exp(-Math.pow((f-c)/w,2))}, p10=function(x){return Math.pow(10,x/10)}, l10=function(x){return 10*Math.log10(x)};
   function cliff(f,s){return f<=s?0:Math.min(45,Math.pow((f-s)/160,1.6)*47)}
@@ -33,6 +34,18 @@ var RF=(function(){
       why:'Loss grows smoothly with frequency, so the scan tilts downhill with no cliff. Swap it for RG6 or shorten the run.'},
     extra:{n:'Extra 100 ft of RG6',loss:function(f){return rg6(f,100)},rip:[0,40],ing:-50,
       why:'Nothing is broken. 100 ft of RG6 takes about 6 dB at 600 MHz and much less on the upstream, so the scan tilts a little more.'},
+    chew:{n:'Chewed or torn cable',loss:function(f){return 3+3*Math.exp(-f/110)},rip:[1.1,24],ing:-24,src:-17,
+      why:'The shield is open, so cell signals and noise get straight in. MER drops around 627 and 738 MHz and ingress fails, while the levels only sag a little.'},
+    cascade:{n:'Too many splitters in line',loss:function(f){return 11+2.5*f/1000},rip:[.3,20],ing:-50,only:3,
+      why:'Every splitter takes its share, and it adds up. The whole scan drops evenly, and TX climbs by the same amount because the upstream pays for every split too.'},
+    branch:{n:'Noise from another device’s line',loss:function(){return 0},rip:[0,40],ing:-50,src:-17,upn:1,only:3,
+      why:'Noise getting in on one leg goes back up through the splitter and lands on everyone’s upstream. The modem’s own run scans clean, its downstream looks great, and its upstream MER is still bad.'},
+    boxsplit:{n:'Fed from a splitter at the tap',loss:function(f){return 11+2*f/1000},rip:[.3,12],ing:-50,only:1,
+      why:'An 8-way splitter takes about 12 dB before the signal even leaves the lockbox. It still passes there, but nothing is left for the drop, the plate and the jump. TX runs too high for the same reason.'},
+    wrongline:{n:'Wrong unit’s line hooked up',loss:function(){return 60},rip:[0,40],ing:-50,only:1,
+      why:'The tap port is good and the line it feeds is good. It just goes to somebody else’s apartment, so there is nothing at this unit’s plate.'},
+    cut:{n:'Broken or cut line',loss:function(){return 60},rip:[0,40],ing:-50,src:-27,
+      why:'No signal gets past the break. The open end also works like an antenna, so there is some noise on it from the lockbox side.'},
     suck:{n:'Plant suck-out',loss:function(f){return 24*g(f,447,26)},rip:[0,40],ing:-50,only:0,
       why:'A deep notch that is already there at the tap port. Nothing in the house can put those channels back.'},
     low:{n:'Low tap',loss:function(f){return f<100?0:24},rip:[0,40],ing:-50,only:0,
@@ -40,7 +53,7 @@ var RF=(function(){
     noise:{n:'Upstream noise on the node',loss:function(){return 0},rip:[0,40],ing:-50,only:0,
       why:'Port MER is bad as well as modem MER, and it is just as bad at the tap. The noise is shared by the whole node.'}
   };
-  function base(seed){var r=rng(seed||1);return{seed:seed||1,tap:[7.5+1.5*r(),11.5+1.5*r()],t0:40.5+2*r(),drop:90+Math.round(6*r())*10,in1:20+Math.round(3*r())*5,ways:2,in2:25+Math.round(4*r())*5,faults:[]}}
+  function base(seed,kind){var r=rng(seed||1);if(kind==='m')return{kind:'m',seed:seed||1,tap:[8+1.2*r(),12+1*r()],t0:40.5+1.5*r(),drop:3,in1:60+Math.round(6*r())*10,ways:2,in2:25+Math.round(3*r())*5,faults:[]};return{seed:seed||1,tap:[7.5+1.5*r(),11.5+1.5*r()],t0:40.5+2*r(),drop:90+Math.round(6*r())*10,in1:20+Math.round(3*r())*5,ways:2,in2:25+Math.round(4*r())*5,faults:[]}}
   var SPL={1:[0,0],2:[3.5,.9],3:[5.5,1.2],4:[7,1.5]};
   function seen(c,k){return c.faults.filter(function(x){return x.at<=k})}
   function loss(c,k,f){var l=0;
@@ -55,7 +68,7 @@ var RF=(function(){
       return{f:f,b:q.b,lvl:Math.max(-42,lv),mer:Math.max(8,-l10(n))}});
     var tx=UP.map(function(f){return Math.min(61,c.t0+loss(c,k,f))}), icfr=UP.map(function(f){var a=99,b=-99,i,v;for(i=-2.8;i<=2.8;i+=.2){v=loss(c,k,f+i);a=Math.min(a,v);b=Math.max(b,v)}return b-a+.2+.2*Math.abs(jit(c,k,f))});
     var noise=c.faults.some(function(x){return x.t==='noise'}), leak=c.faults.some(function(x){return F[x.t].ing>-30&&x.at>0&&x.at<=k});
-    var port=(noise?21:37)+jit(c,k,71), up=Math.min(port-.8,leak?26+jit(c,k,72):99);
+    var port=(noise?21:37)+jit(c,k,71), leak=leak||c.faults.some(function(x){return F[x.t].upn&&x.at<=k}),up=Math.min(port-.8,leak?26+jit(c,k,72):99);
     // toward the house: only faults past this point
     var ing=-50; c.faults.forEach(function(x){if(x.at>k)ing=Math.max(ing,src(x)-behind(c,k,x,98))});
     var avg=function(b){var a=ch.filter(function(q){return q.b===b});return a.reduce(function(s,q){return s+q.mer},0)/a.length};
@@ -94,7 +107,17 @@ var RF=(function(){
     el.setAttribute('viewBox','0 0 '+W+' '+H);el.style.height=H+'px';el.innerHTML='<g font-size="12" fill="#9fb0c3" font-family="Inter,system-ui,sans-serif">'+h+'</g>';return mx}
   // the house picture: numbered test points 1-5, optional fault markers
   var PX=[[118,96],[318,182],[430,120],[492,120],[640,226]], SEG=[[60,70],[205,122],[372,150],[461,120],[572,172]];
-  function house(o){o=o||{};var cur=o.at, done=o.done||{},h='<svg class="house" viewBox="0 0 760 310" role="img" aria-label="Signal path from the tap on the pole, along the drop, to the ground block, splitter and outlet">';
+  // apartment: lockbox, drop to the central plate, jump to the bedroom
+  var PXM=[[92,122],[92,214],[318,190],[392,190],[640,226]], SEGM=[[44,60],[92,168],[225,70],[355,190],[578,70]];
+  function mduArt(){return '<rect width="760" height="310" rx="14" fill="var(--wall2)"/><path d="M0 268H760V296a14 14 0 0 1-14 14H14a14 14 0 0 1-14-14Z" fill="#8a7a66"/>'+
+    '<rect x="258" y="30" width="482" height="238" fill="var(--wall)"/><path d="M258 30V268M740 30V268M258 30H740" stroke="#6d5f4d" stroke-width="7" fill="none"/><path d="M505 30V120M505 215V268" stroke="#6d5f4d" stroke-width="6"/>'+
+    '<rect x="172" y="118" width="58" height="150" fill="#7c5a3e"/><circle cx="220" cy="196" r="3.5" fill="#e6c65c"/><rect x="186" y="134" width="30" height="17" rx="2" fill="#f4f6f9"/><text x="201" y="147" text-anchor="middle" font-size="12" font-weight="700" fill="#172033">204</text>'+
+    '<path d="M0 60H60V92" stroke="#3a4252" stroke-width="5" fill="none"/><rect x="34" y="84" width="112" height="152" rx="5" fill="#8c97a8" stroke="#5c6676" stroke-width="3"/><rect x="44" y="94" width="92" height="132" fill="#3d4656"/><rect x="54" y="100" width="72" height="26" rx="3" fill="#aeb6c2"/>'+
+    '<path d="M62 126V220M122 126V220M108 126V220" stroke="#1c212b" stroke-width="3"/><path d="M92 122V214" stroke="#20242e" stroke-width="4"/><path d="M92 214V250H158V70H290V190H318M392 190H470V70H600V226H640" fill="none" stroke="#20242e" stroke-width="4"/><path d="M355 200V244H398" fill="none" stroke="#20242e" stroke-width="3"/>'+
+    '<rect x="334" y="172" width="42" height="36" rx="4" fill="#c9a34a" stroke="#8a6c27"/><rect x="398" y="218" width="58" height="36" rx="3" fill="#1c212b"/><path d="M418 254H436V264H418Z" fill="#1c212b"/><rect x="584" y="248" width="128" height="8" rx="2" fill="#94684a"/><path d="M594 256V268M702 256V268" stroke="#94684a" stroke-width="7"/><rect x="668" y="202" width="22" height="46" rx="6" fill="#f4f6f9" stroke="#b8c0cc"/><circle cx="679" cy="212" r="2.5" fill="#6aa7ff"/>'+
+    '<g font-size="15" font-weight="700" fill="var(--ink)" class="hl"><text x="72" y="78">Lockbox</text><text x="175" y="60">Drop</text><text x="308" y="160">Central plate</text><text x="520" y="60">Jump</text><text x="616" y="196">Modem</text><text x="640" y="56">Bedroom</text><text x="462" y="240">TV</text></g>'}
+  function house(o){o=o||{};var mdu=o.kind==='m',SG=mdu?SEGM:SEG,PP=mdu?PXM:PX;var cur=o.at, done=o.done||{},h='<svg class="house" viewBox="0 0 760 310" role="img" aria-label="'+(mdu?'Signal path from the tap in the lockbox, along the drop, to the central wall plate, then the jump to the bedroom outlet':'Signal path from the tap on the pole, along the drop, to the ground block, splitter and outlet')+'">';
+    if(mdu)h+=mduArt();else{
     h+='<rect width="760" height="310" rx="14" fill="var(--sky)"/><path d="M0 268H760V296a14 14 0 0 1-14 14H14a14 14 0 0 1-14-14Z" fill="var(--grass)"/>';
     h+='<rect x="66" y="36" width="12" height="234" fill="#7d5b40"/><rect x="74" y="36" width="4" height="234" fill="#5f432e"/><rect x="36" y="52" width="72" height="8" fill="#6d4e36"/><path d="M0 74H60M106 74C300 66 520 40 760 30" stroke="#3a4252" stroke-width="5" fill="none"/>';
     h+='<rect x="54" y="64" width="54" height="22" rx="4" fill="#aeb6c2"/><rect x="54" y="78" width="54" height="8" rx="3" fill="#8791a1"/>';
@@ -102,14 +125,15 @@ var RF=(function(){
     h+='<rect x="652" y="198" width="22" height="48" rx="6" fill="#f4f6f9" stroke="#b8c0cc"/><circle cx="663" cy="208" r="2.5" fill="#6aa7ff"/>';
     h+='<path d="M104 84C150 130 250 128 300 122V168" fill="none" stroke="#20242e" stroke-width="4"/><path d="M318 182H372V120H444M480 120H572V226H650" fill="none" stroke="#20242e" stroke-width="4"/><path d="M480 112H520M480 128H520" stroke="#20242e" stroke-width="3"/><rect x="286" y="162" width="34" height="42" rx="4" fill="#aeb6c2" stroke="#7d8797"/><rect x="444" y="104" width="36" height="32" rx="4" fill="#c9a34a" stroke="#8a6c27"/>';
     h+='<g font-size="15" font-weight="700" fill="var(--ink)" class="hl"><text x="150" y="156">Drop</text><text x="308" y="232">Ground block</text><text x="430" y="96">Splitter</text><text x="600" y="190">Modem</text><text x="16" y="34">Tap</text></g>';
-    if(o.hot)SEG.forEach(function(p,i){h+='<circle class="hot" data-seg="'+i+'" cx="'+p[0]+'" cy="'+p[1]+'" r="24"/>'});
-    (o.faults||[]).forEach(function(x){var p=SEG[x.at],n=o.faults.filter(function(y){return y.at===x.at}).indexOf(x);h+='<g transform="translate('+(p[0]+n*12)+' '+(p[1]-n*8)+')"><path d="M0 -20L18 12H-18Z" fill="#ffcf33" stroke="#20242e" stroke-width="2.5" stroke-linejoin="round"/><path d="M0 -9V2" stroke="#20242e" stroke-width="4"/><circle cy="7.5" r="2.2" fill="#20242e"/></g>'});
-    PX.forEach(function(p,i){h+='<g class="tp'+(cur===i?' on':'')+(done[i]?' done':'')+'" data-tp="'+i+'"><circle cx="'+p[0]+'" cy="'+p[1]+'" r="17"/><text x="'+p[0]+'" y="'+(p[1]+6.5)+'" text-anchor="middle">'+(i+1)+'</text></g>'});
+    h+='<path d="M520 112H590" stroke="#20242e" stroke-width="3"/><rect x="590" y="96" width="54" height="32" rx="3" fill="#1c212b"/><path d="M608 128H626V136H608Z" fill="#1c212b"/>';}
+    if(o.hot)SG.forEach(function(p,i){h+='<circle class="hot" data-seg="'+i+'" cx="'+p[0]+'" cy="'+p[1]+'" r="24"/>'});
+    (o.faults||[]).forEach(function(x){var p=x.t==='branch'?(mdu?[398,244]:[590,112]):SG[x.ans==null?x.at:x.ans],n=o.faults.filter(function(y){return y.at===x.at}).indexOf(x);h+='<g transform="translate('+(p[0]+n*12)+' '+(p[1]-n*8)+')"><path d="M0 -20L18 12H-18Z" fill="#ffcf33" stroke="#20242e" stroke-width="2.5" stroke-linejoin="round"/><path d="M0 -9V2" stroke="#20242e" stroke-width="4"/><circle cy="7.5" r="2.2" fill="#20242e"/></g>'});
+    PP.forEach(function(p,i){h+='<g class="tp'+(cur===i?' on':'')+(done[i]?' done':'')+'" data-tp="'+i+'"><circle cx="'+p[0]+'" cy="'+p[1]+'" r="17"/><text x="'+p[0]+'" y="'+(p[1]+6.5)+'" text-anchor="middle">'+(i+1)+'</text></g>'});
     return h+'</svg>'}
   function boot(){ // follow the course's light/dark switch, and drop the page header inside the course
     var d=document.documentElement;function m(){try{d.dataset.mode=localStorage.getItem('rf-mode')==='dark'?'dark':'light'}catch(e){d.dataset.mode='light'}}m();addEventListener('storage',m);
     if(/[?&]in=1/.test(location.search)){d.classList.add('in')}}
   boot();
-  return{LOC:LOC,LOCN:LOCN,PT:PT,UP:UP,F:F,CH:CH,rng:rng,base:base,meas:meas,ingAt:ingAt,chk:chk,scan:scan,ingress:ingress,house:house,esc:esc,loss:loss}
+  return{PTM:PTM,LOC:LOC,LOCN:LOCN,PT:PT,UP:UP,F:F,CH:CH,rng:rng,base:base,meas:meas,ingAt:ingAt,chk:chk,scan:scan,ingress:ingress,house:house,esc:esc,loss:loss}
 })();
 if(typeof module!=='undefined')module.exports=RF;
