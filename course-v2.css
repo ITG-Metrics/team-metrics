@@ -7,14 +7,13 @@ html.v2.nl[data-theme="color"] section.mod .card .k{background:none!important;te
 html.v2 .v2-hook{font-size:clamp(18px,2.2vw,22px)!important;font-weight:600;line-height:1.35!important;margin:14px 0 0!important;max-width:34em!important;color:var(--hue2,var(--hue))!important}
 html.v2 .v2-hook+h2{margin-top:10px!important}
 html.v2 .v2-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-html.v2 :is(.v2-again,.v2-s,.v2-paths,.v2-parts) button,html.v2 .v2-next,html.v2 .v2-find{font:inherit;font-weight:650;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;padding:8px 14px}
+html.v2 :is(.v2-again,.v2-s,.v2-paths,.v2-parts) button,html.v2 .v2-find{font:inherit;font-weight:650;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;padding:8px 14px}
 html.v2 :is(button,a,input):focus-visible{outline:3px solid #6aa7ff;outline-offset:2px}
 html.v2 .v2-again{margin-top:16px;padding:14px 16px;border-radius:14px;background:color-mix(in srgb,var(--warn) 14%,var(--panel));color:var(--ink)}
 html.v2 .v2-again.ok{background:color-mix(in srgb,var(--acc) 14%,var(--panel));font-weight:650}
 html.v2 .v2-meter{display:flex;gap:12px;align-items:center;grid-column:1/-1;margin:16px 0;padding:12px 18px;border-radius:16px;background:var(--panel);color:var(--mut)!important;text-decoration:none!important;box-shadow:var(--nl-sh);font-size:14px}
 html.v2 .v2-meter b{display:block;color:var(--ink);font-size:16px}html.v2 .v2-meter>span:first-child{font-size:24px}
 html.v2 .v2-parts{display:flex;gap:8px;flex-wrap:wrap;grid-column:1/-1;margin:20px 0 0}html.v2 .v2-parts button.on{background:var(--ink)!important;color:var(--bg)!important;border-color:var(--ink)!important}
-html.v2 .v2-next{grid-column:1/-1;display:block;width:100%;margin:18px 0;background:var(--ink)!important;color:var(--bg)!important;text-align:center}html.v2 .v2-next[hidden]{display:none}
 html.v2 .v2f{display:block;width:100%;border:0;min-height:700px;grid-column:1/-1}html.v2 .labl{grid-column:1/-1;margin:0 0 4px}html.v2 .labl a{color:var(--ink);font-weight:600}
 html.v2 .card.qc[hidden]{display:none!important}
 @keyframes v2f{0%,60%{box-shadow:0 0 0 4px var(--hue)}100%{box-shadow:none}}html.v2 .v2-flash{animation:v2f 2.2s}
