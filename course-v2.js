@@ -2,9 +2,11 @@
    It only does something when course-version.js says 'new', so the classic course is always one word away. */
 (function(){
 var v=window.RF_VERSION||'classic';
-try{var q=/[?&]version=(new|classic|auto)\b/.exec(location.search);if(q)q[1]==='auto'?localStorage.removeItem('rf-version'):localStorage.setItem('rf-version',q[1]);v=localStorage.getItem('rf-version')||v}catch(e){}
-if(v!=='new')return;
+try{var q=/[?&]version=(polished|new|classic|auto)\b/.exec(location.search);if(q)q[1]==='auto'?localStorage.removeItem('rf-version'):localStorage.setItem('rf-version',q[1]);v=localStorage.getItem('rf-version')||v}catch(e){}
+if(v!=='new'&&v!=='polished')return;
 document.documentElement.classList.add('v2');
+/* 'polished' = everything in 'new' plus one more layer of styling */
+if(v==='polished'){document.documentElement.classList.add('v3');document.write('<link rel="stylesheet" href="course-v3.css?v=1"><script src="course-v3.js?v=1"><\/script>')}
 var ES=(document.documentElement.lang||'').slice(0,2)==='es',PHONE=innerWidth<620,L=function(en,es){return ES?es:en};
 if(PHONE)window.RFW=430;
 var $=function(i){return document.getElementById(i)},$$=function(s,r){return[].slice.call((r||document).querySelectorAll(s))};
@@ -201,7 +203,7 @@ V.ready=function(){
  if(PHONE)$$('#m-stock .tl-tx>p,#m-tools .tl-tx>p').forEach(function(p){p.classList.add('v2-more');p.addEventListener('click',function(){p.classList.toggle('open')})});
  setTimeout(function(){paths();if(!location.hash||location.hash==='#start')scrollTo(0,0)},450);
  function frame(){var s=document.querySelector('section.mod.on'),f=s&&s.querySelector('.v2f');if(!f||f.getAttribute('src'))return;f.addEventListener('load',function(){try{var b=f.contentDocument.body,g=function(){f.style.height=Math.ceil(b.getBoundingClientRect().height)+2+'px'};new ResizeObserver(g).observe(b);g()}catch(e){f.style.height='2200px'}});f.src=SRC(s.id.slice(2))}
- addEventListener('hashchange',function(){setTimeout(function(){frame();fitAll()},30)});frame();
+ addEventListener('hashchange',function(){setTimeout(function(){frame();fitAll()},30)});frame();if(window.RFV3)RFV3.ready();
  if(PHONE){var busy=false;new MutationObserver(function(ms){if(busy)return;busy=true;var d=[];ms.forEach(function(m){var s=m.target.closest&&m.target.closest('svg[viewBox]');if(s&&d.indexOf(s)<0&&s.closest('section.mod.on'))d.push(s)});d.forEach(fit);busy=false}).observe(document.body,{subtree:true,childList:true});setTimeout(fitAll,300);setTimeout(fitAll,1500)}
 };
 })();

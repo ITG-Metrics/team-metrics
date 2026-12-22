@@ -1,6 +1,7 @@
-/* THE SWITCH for the training course (English and Spanish).
-     'new'     = the December 2026 update
-     'classic' = the course exactly as it worked before the update
-   To go back: change the word below, commit, and refresh. The live site picks it up within about 10 minutes.
-   To look at the other version on one device only, open training.html?version=classic (or ?version=new, or ?version=auto to stop). */
-window.RF_VERSION='new';
+/* THE SWITCH for the training course (English and Spanish). Three looks, same lessons and progress in all of them:
+     'polished' = the December 2026 update with the new styling
+     'new'      = the December 2026 update with the earlier styling
+     'classic'  = the course exactly as it worked before the update
+   To change it for everyone: put one of those words below, commit, and refresh. The live site picks it up within about 10 minutes.
+   To look at one on this device only: training.html?version=polished (or ?version=new, ?version=classic, or ?version=auto to stop). */
+window.RF_VERSION='polished';

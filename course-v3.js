@@ -1,0 +1,44 @@
+/* "Polished" look: the parts CSS can't do alone. Loaded by course-v2.js only when course-version.js says 'polished'. */
+(function(){
+var D=document,ES=(D.documentElement.lang||'').slice(0,2)==='es',L=function(e,s){return ES?s:e},$$=function(s,r){return[].slice.call((r||D).querySelectorAll(s))};
+/* 1. The page grew one block at a time, so it carries a dozen corner sizes and very heavy type. Bring every rule onto one small scale. */
+function rules(list){for(var i=0;i<list.length;i++){var r=list[i];if(r.cssRules&&r.cssRules.length&&!r.style)rules(r.cssRules);if(!r.style)continue;var s=r.style,sel=r.selectorText||'';
+ if(/data-theme="(manual|meter)"/.test(sel))continue;
+ if(s.borderRadius&&/px/.test(s.borderRadius)){var n=s.borderRadius.replace(/([\d.]+)px/g,function(m,x){return x>=9&&x<=30?'8px':m});if(n!==s.borderRadius)s.setProperty('border-radius',n,s.getPropertyPriority('border-radius'))}
+ if(/svg|text|tspan/.test(sel))continue;
+ if(+s.fontWeight>=650)s.setProperty('font-weight','600',s.getPropertyPriority('font-weight'));
+ var f=/^([\d.]+)px$/.exec(s.fontSize);if(f){var z=+f[1],to=z>=11&&z<14?13:z>=14&&z<16?15:0;if(to&&to!==z)s.setProperty('font-size',to+'px',s.getPropertyPriority('font-size'))}
+ if(s.textTransform==='uppercase'){s.textTransform='none';s.letterSpacing='normal'}}}
+function even(){$$('style').forEach(function(e){if(e.closest('svg')||e.v3)return;e.v3=1;try{rules(e.sheet.cssRules)}catch(x){}})}
+/* 2. Emoji in front of titles */
+var EM=/^\s*(?:(?![✓✔✗✘⚠❌✅▶])\p{Extended_Pictographic}[\uFE0F\u200D\u{1F3FB}-\u{1F3FF}]*(?:\p{Extended_Pictographic}[\uFE0F\u200D]*)*\s*)+/u;
+function plain(e){var w=D.createTreeWalker(e,4),n;while(n=w.nextNode()){if(!n.nodeValue.trim())continue;if(EM.test(n.nodeValue)&&n.nodeValue.replace(EM,'').trim())n.nodeValue=n.nodeValue.replace(EM,'');if(!/^[\d.\s←]+$/.test(n.nodeValue))break}}
+/* 3. Group color */
+var OF={};
+function groups(){((window.RFV2||{}).groups||[]).forEach(function(g){g.ids.forEach(function(id){OF[id]=g.n;var s=D.getElementById('m-'+id);if(s)s.setAttribute('data-g3v',Math.min(9,g.n));$$('.mcard[data-id="'+id+'"]').forEach(function(c){c.setAttribute('data-g3v',Math.min(9,g.n))})})})}
+/* 4. Pictures for the course groups */
+var card=function(x,y,w,h,t){return'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="8" fill="#fff" style="filter:drop-shadow(0 12px 14px rgba(12,34,48,.24))"/>'+t};
+var T=function(x,y,s,a){return'<text x="'+x+'" y="'+y+'" font-size="14" fill="#0c2230" '+(a||'')+'>'+s+'</text>'},M='fill="#566874"',E='text-anchor="end"';
+function field(id,a,b,c,ang){return'<defs><linearGradient id="v3f'+id+'" gradientTransform="rotate('+(ang||78)+')"><stop offset="0" stop-color="'+a+'"/><stop offset=".5" stop-color="'+b+'"/><stop offset="1" stop-color="'+c+'"/></linearGradient></defs><rect width="100%" height="100%" fill="url(#v3f'+id+')"/>'}
+function list(x,y,w,rows){return card(x,y,w,rows.length*38+8,rows.map(function(r,i){var q=y+29+i*38;return(i?'<path d="M'+(x+16)+' '+(q-25)+'H'+(x+w-16)+'" stroke="#e1e8eb"/>':'')+T(x+16,q,r[0],r[2]?'font-weight="600"':'')+T(x+w-16,q,r[1],E+' font-variant-numeric="tabular-nums" '+(r[2]?'font-weight="600" style="fill:#c2390a"':'style="fill:#0b7a4e"'))}).join(''))}
+function dots(){var o='',q=11,r=function(){return(q=q*16807%2147483647)/2147483647},g=function(){return Math.sqrt(-2*Math.log(r()))*Math.cos(6.28318*r())};
+ for(var y=0;y<3;y++)for(var x=0;x<4;x++)for(var i=0;i<11;i++)o+='<circle cx="'+(58+x*80+g()*5.5).toFixed(1)+'" cy="'+(110+y*62+g()*5.5).toFixed(1)+'" r="2.5" fill="'+(x===2&&!y?'#0c2230':y>1?'#fff':'#0b7f51')+'"/>';return o}
+var ART={
+0:function(){return['0 0 356 270',field(0,'#eef3f5','#cfdde2','#8fa9b4')+list(38,104,280,[[L('Uniform and badge','Uniforme y credencial'),L('Ready','Listo')],[L('Ladder and safety','Escalera y seguridad'),L('Ready','Listo')],[L('Tool kit','Herramientas'),L('Ready','Listo')]])]},
+1:function(){return['0 0 356 270',field(1,'#e9f8f0','#b9ecd2','#22b678')+dots()+'<g fill="none" stroke="#0c2230" stroke-width="1.5"><circle cx="218" cy="110" r="20"/><path d="M218 130V160"/></g>'+card(134,160,168,82,T(150,184,L('This dot sends','Este punto manda'),M)+'<text x="150" y="215" font-size="23" font-weight="500" letter-spacing="1" fill="#0c2230">1 1 1 0</text>'+T(150,233,L('4 bits at once','4 bits a la vez'),M))]},
+2:function(){return['0 0 356 270',field(2,'#fff3ea','#ffd2b0','#ff8a4a')+'<defs>'+[['jk','#1d3542','#5a7482','#05121a'],['br','#8d989e','#f4f7f8','#5f6b72'],['fo','#c4ced3','#ffffff','#8b989f'],['di','#eceff0','#ffffff','#c9cfd2'],['cu','#c56a2d','#ffc995','#8a3f12']].map(function(g){return'<linearGradient id="v3'+g[0]+'" x2="0" y2="1"><stop offset="0" stop-color="'+g[1]+'"/><stop offset=".32" stop-color="'+g[2]+'"/><stop offset="1" stop-color="'+g[3]+'"/></linearGradient>'}).join('')+'<pattern id="v3wv" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><path d="M0 0H9M0 0V9" stroke="#3f4d55" stroke-opacity=".55" stroke-width="1.6"/></pattern></defs><g style="filter:drop-shadow(0 14px 12px rgba(90,40,10,.28))"><rect x="250" y="163" width="84" height="12" rx="3" fill="url(#v3cu)"/><rect x="196" y="137" width="84" height="64" rx="3" fill="url(#v3di)"/><rect x="150" y="133" width="72" height="72" rx="3" fill="url(#v3fo)"/><rect x="88" y="128" width="82" height="82" rx="4" fill="url(#v3br)"/><rect x="88" y="128" width="82" height="82" rx="4" fill="url(#v3wv)"/><rect x="-12" y="121" width="122" height="96" rx="7" fill="url(#v3jk)"/></g><path d="M54 121V104M140 214V234M196 133V104M250 205V234M306 163V104" stroke="#0c2230" stroke-width="1.25"/><g text-anchor="middle" font-weight="500">'+T(54,97,L('Jacket','Cubierta'))+T(140,251,L('Braid','Malla'))+T(196,97,L('Foil','Lámina'))+T(250,251,L('Dielectric','Dieléctrico'))+T(306,97,L('Center','Centro'))+'</g>']},
+3:function(){return['0 0 356 270',field(3,'#e6f6f8','#a9dde4','#1396ad')+list(28,92,300,[['Tap','+10.9 dBmV'],['Ground block','+4.6 dBmV'],[L('Splitter in','Entrada del splitter'),'+3.4 dBmV'],[L('Splitter out','Salida del splitter'),'−19.6 dBmV',1]])]},
+4:function(){var n=function(x,y,a,b,bad){return card(x,y,112,58,T(x+15,y+24,a,M)+'<text x="'+(x+15)+'" y="'+(y+46)+'" font-size="17" font-weight="500" fill="'+(bad?'#c2390a':'#0c2230')+'">'+b+'</text>')};
+ return['0 0 728 270',field(4,'#eaf0fd','#7f9ff2','#1d47b8',8)+'<g fill="none" stroke="#fff" stroke-width="2"><path d="M140 165H400"/><path d="M500 165C550 165 540 70 592 70M500 165H592"/><path d="M500 165C550 165 540 224 592 224" stroke="#ffb184" stroke-width="3" stroke-dasharray="6 6"/></g>'+n(28,136,'Tap','+10.9')+n(210,136,'Ground block','+4.6')+n(396,136,'Splitter','+3.4')+n(592,34,L('Modem','Módem'),'−2.1')+n(592,110,L('TV box','TV box'),'−1.8')+n(592,186,'Extender','−21.1',1)]},
+5:function(){return['0 0 356 270',field(5,'#e8f7f4','#a6dcd6','#138f93')+list(38,104,280,[[L('Level','Nivel'),L('Pass','Pasa')],['MER',L('Pass','Pasa')],[L('Upstream TX','TX de subida'),L('Pass','Pasa')]])]}};
+function board(){var b=D.getElementById('dk-board');if(!b)return;$$('.dk-grp',b).forEach(function(g){var t=g.querySelector('.dk-gh text'),n=t?+t.textContent:-1;
+ if(ART[n]&&t&&!g.querySelector('.v3-art')){var a=ART[n]();g.classList.add('v3-a','v3-n'+n);g.insertAdjacentHTML('afterbegin','<svg class="v3-art" viewBox="'+a[0]+'" aria-hidden="true">'+a[1]+'</svg>')}
+ $$('.dk-n',g).forEach(function(e){var v=e.textContent.replace(/^\s*M[OÓ]DULO?E?\s*/i,'');if(v!==e.textContent)e.textContent=v})})}
+/* 5. The scan on the home page: color by frequency */
+function scan(){var S=[[0,255,122,60],[.1,250,150,60],[.101,38,196,120],[.45,20,190,140],[.72,16,160,190],[1,74,128,245]];
+ $$('.dk-svg rect').forEach(function(r){var f=+r.getAttribute('fill-opacity');if(!r.getAttribute('height')||r.hasAttribute('data-bad'))return;var t=((+r.getAttribute('x')+ +r.getAttribute('width')/2)-40)/1360,i=1;if(+r.getAttribute('width')>120)return;while(i<S.length-1&&t>S[i][0])i++;var a=S[i-1],b=S[i],k=(t-a[0])/(b[0]-a[0]);r.style.fill='rgb('+[1,2,3].map(function(j){return Math.round(a[j]+(b[j]-a[j])*k)}).join(',')+')'})}
+function titles(){$$('.nav a,.nav .ngrp,.mhead h2,section.mod .card>h3,section.mod .card h4,.pnav button,.mbar .mb-mid b,.vo .vot b,.dk-fly,.dk-go,.pclay').forEach(plain)}
+function ready(){even();groups();titles();scan();board();var b=D.getElementById('dk-board');if(b)new MutationObserver(board).observe(b,{childList:true,subtree:true});
+ addEventListener('hashchange',function(){setTimeout(function(){even();titles()},40)});setTimeout(function(){even();titles()},700)}
+window.RFV3={ready:ready,groupOf:OF};
+})();
