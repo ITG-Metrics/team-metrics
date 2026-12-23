@@ -293,3 +293,6 @@ html.v3 .v2-ans small{font-size:13px;color:var(--mut)}html.v3 .v2-ans b{font-siz
 @media(max-width:620px){html.v3 .v2-ans b{font-size:21px}}
 html.infr.infr.infr body .top .brand :is(#backsc,.v3-mode){display:none!important}
 @media(max-width:1099px){html.infr.infr.infr body .top .brand>span{display:none!important}html.infr.infr.infr body .top .brand{justify-content:flex-start!important;gap:14px!important}html.infr.infr.infr body .top .brand :is(.v3-tools,.v3-lang){margin:0!important;order:0!important}}
+/* logo in front of the name (tools/mkicons.py) */
+html.v3.v3.v3 .top .brand>span:not(#rfico):not(.h2t)::before{content:"";display:inline-block;width:30px;height:30px;margin-right:9px;vertical-align:-9px;background:url(logo/training-light.svg?v=1) center/contain no-repeat}
+html.v3.v3.v3[data-mode=dark] .top .brand>span:not(#rfico):not(.h2t)::before{background-image:url(logo/training-dark.svg?v=1)}

@@ -122,3 +122,8 @@ html.pol .sx-tools svg{width:21px;height:21px;overflow:visible}html.pol .sx-tool
 html.pol :is(.sx-seg button,.sx-mode,.sx-tools):focus-visible{outline:2px solid var(--color-ok);outline-offset:2px}
 @media(max-width:44rem){html.pol .sx-tools span{display:none}html.pol .sx-tools{color:var(--color-fg)}html.pol .snap-bar .toggles{gap:12px}}
 @media(prefers-reduced-motion:reduce){html.pol :is(.sx-seg>i,.sx-mode *,.sx-tools .lid){transition:none!important}}
+/* logo in front of the title (tools/mkicons.py) */
+html.pol .sc-title{display:flex;align-items:center;gap:.36em}
+html.pol .sc-title::before{content:"";flex:none;width:1.32em;height:1.32em;background:url(logo/team-light.svg?v=1) center/contain no-repeat}
+html.pol.scdk .sc-title::before{background-image:url(logo/team-dark.svg?v=1)}
+@media(max-width:44rem){html.pol .sc-title::before{width:1.7em;height:1.7em}}
