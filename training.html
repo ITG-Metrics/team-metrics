@@ -5508,6 +5508,8 @@ new MutationObserver(draw2).observe(document.documentElement,{attributes:true,at
         if(gwW&&lo===1) x=T.xGwWifi.replace('{D}',fmt(Math.min(gwW,plan)));
         if(need) x=T.need[kind];
         if(need) lo=-1;
+        /* Dec 22 (Dillon): on Wi-Fi, show what the gateway's Wi-Fi really gives one device, not its total capacity (10 Gbps on an XB10). Display only. */
+        if(!need&&L.wifi&&!gwW&&lo!==1){ var ge=GW[gw][1], gm=GEN[ge]; LP.forEach(function(q){ if(q[2]===ge) gm=Math.max(gm,q[3]); }); MAC.forEach(function(q){ if(q[1]===ge) gm=Math.max(gm,q[2]); }); gm=Math.max(L.v,Math.min(GW[gw][0],gm)); st[1]=[T.gwy,gw+' · '+GN[ge]+' · ~'+fmt(gm),gm]; }
         svg.setAttribute('viewBox','40 -44 520 506');
         /* Dec 20 (Dillon): speedometer 0 to 2.5 Gbps (the top plan is 2 Gbps), 240-degree sweep, fill stops at the needle, pins never overlap */
         var MAX=2500, cx=300, cy=250, R=172; function gf(v){ return Math.max(0,Math.min(1,v/MAX)); }

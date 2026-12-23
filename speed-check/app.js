@@ -4,7 +4,7 @@ const PLANS=[300,500,1000,1200,2000],GWS=Object.keys(GW),WIRED={e100:94,e1:940,e
 const TX={en:{
  device:'Device',plan:'Plan',gateway:'Gateway',change:'Change',show:'Show the customer',testh:'Compare a speed test',run:'Run Speedtest',qr:'QR for customer',qrt:'Have the customer scan this with their camera, tap Go, and read you the download number. On a laptop, type speedtest.net.',ph:'Download result',copy:'Copy for job notes',copied:'Copied',nocopy:'Couldn’t copy',
  fine:'Speeds are what to expect standing near the gateway, not the number on the box. Walls and distance take them lower.',
- pickh:'Pick the device',find:'Search: iPhone 15, S24, AX211…',kinds:{all:'All',phone:'Phones',lap:'Laptops',mac:'MacBooks',other:'Other'},recent:'Recent',none:'Nothing matches. Try the Wi-Fi type under Other.',mac:'MacBook',lapg:'laptop cards',usb:'USB adapters',wifi:'Not listed: pick the Wi-Fi type',wired:'Wired',how:'Not sure what’s in the laptop?',howh:'Find the Wi-Fi card',
+ pickh:'Pick the device',find:'Search: iPhone 15, S24, AX211…',kinds:{all:'All',phone:'Phones',lap:'Laptops',mac:'MacBooks',other:'Other'},recent:'Recent',none:'Nothing matches. Try the Wi-Fi type under Other.',mac:'MacBook',lapg:'laptop cards',usb:'USB adapters',wifi:'Not listed: pick the Wi-Fi type',wired:'Wired',port:'wired port',how:'Not sure what’s in the laptop?',howh:'Find the Wi-Fi card',
  wn:{4:'Older phone or laptop',e100:'100 Mbps port',e1:'1 Gbps port',emg:'Multi-gig port'},cable:'Ethernet cable',
  of:p=>'of the '+p+' plan',full:'Gets the full plan',hd:'The device is the limit',hg:'The gateway is the limit',hp:'The port is the limit',
  xPlan:'The plan, gateway and device can all keep up.',xGw:'It can’t carry this plan. Swap it for one that can.',xGwW:d=>'Its Wi-Fi is older than the device’s. A newer gateway would let this device reach about '+d+'.',
@@ -12,10 +12,10 @@ const TX={en:{
  sw:'If the speed-to-gateway test fails in the Xfinity app, the app offers the customer a free swap for this XB7.',
  vg:'Getting what it can',vf:'A little low',vb:'Well below',vt:(m,e)=>m+' of an expected '+e+'.',vfx:' Move closer to the gateway and run it again.',vbx:' Check it’s on 5 or 6 GHz, get closer, and run it again. If it’s still slow, test wired at the gateway.',bad:'Type the download number, like 640.',
  note:(p,g,d,r,l,m)=>'Speed check: '+p+' plan, '+g+', '+d+'. Expected ~'+r+' ('+l+').'+(m?' Speedtest: '+m+' down.':''),nl:['plan speed','gateway is the limit','device is the limit'],
- cq:d=>'Your '+d+' can get about',cqw:'This wired connection can get about',cp:'Your plan',cg:'Your gateway',cd:'Your device',
+ cq:d=>'Your '+d+' can get about',cqw:'This wired connection can get about',cp:'Your plan',cg:'Your gateway’s Wi-Fi',cgw:'Your gateway',cd:'Your device',
  cm:['It can use the full speed you pay for.','Your gateway is what’s holding the speed back right now.','That’s as fast as this device can go. The rest of your internet can go faster.'],
  cok:m=>'We just tested '+m+', so it’s getting what it should.',clow:m=>'We just tested '+m+'. It should be getting more, so we’re checking why.',
- cn:['Want more speed?','What would help','Want more speed?'],ct:['A faster plan would be the next step.','A newer gateway would let this device go faster.','A newer device'],ctw:' with Wi-Fi 6E or 7, or plugging in with a cable where you can.',ctd:'A newer device, or plugging in with a cable where you can.',ctp:'Both ends need a faster network port.',c4:'For reference, a 4K movie needs about 25 Mbps.',
+ cn:['Want more speed?','What would help','Want more speed?'],ct:['A faster plan would be the next step.','A newer gateway would let this device go faster.','A newer device'],ctw:' with Wi-Fi 6E or 7, or plugging in with a cable where you can.',ctb:'A newer device and a newer gateway together, or plugging in with a cable where you can.',ctd:'A newer device, or plugging in with a cable where you can.',ctp:'Both ends need a faster network port.',c4:'For reference, a 4K movie needs about 25 Mbps.',
  os:{w11:'Windows 11',w10:'Windows 10',cmd:'Command'},
  st:{w11:[['win11-1','Click <b>Start</b>.'],['win11-2','Open <b>Settings</b>.'],['win11-3','Click <b>Network &amp; internet</b>.'],['win11-4','Click <b>Wi-Fi</b>.'],['win11-5','Click <b>[network name] properties</b>.'],['win11-6','Scroll down to <b>Description</b>. That’s the card: search for it here.']],
   w10:[['','Click <b>Start</b>, then <b>Settings</b>.'],['','Click <b>Network &amp; Internet</b>, then <b>Wi-Fi</b>.'],['','Click the network it’s connected to.'],['','Scroll down to <b>Description</b>. That’s the card: search for it here.']],
@@ -23,7 +23,7 @@ const TX={en:{
 },es:{
  device:'Equipo',plan:'Plan',gateway:'Gateway',change:'Cambiar',show:'Mostrar al cliente',testh:'Compara una prueba de velocidad',run:'Abrir Speedtest',qr:'QR para el cliente',qrt:'Pídele al cliente que lo escanee con la cámara, toque Go y te lea el número de descarga. En una laptop, que escriba speedtest.net.',ph:'Resultado de descarga',copy:'Copiar para las notas',copied:'Copiado',nocopy:'No se pudo copiar',
  fine:'Es la velocidad que se espera cerca del gateway, no el número de la caja. Las paredes y la distancia la bajan.',
- pickh:'Escoge el equipo',find:'Busca: iPhone 15, S24, AX211…',kinds:{all:'Todos',phone:'Teléfonos',lap:'Laptops',mac:'MacBooks',other:'Otros'},recent:'Recientes',none:'No hay resultados. Prueba con el tipo de Wi-Fi en Otros.',mac:'MacBook',lapg:'tarjetas de laptop',usb:'Adaptadores USB',wifi:'No está en la lista: escoge el tipo de Wi-Fi',wired:'Por cable',how:'¿No sabes qué tiene la laptop?',howh:'Encuentra la tarjeta Wi-Fi',
+ pickh:'Escoge el equipo',find:'Busca: iPhone 15, S24, AX211…',kinds:{all:'Todos',phone:'Teléfonos',lap:'Laptops',mac:'MacBooks',other:'Otros'},recent:'Recientes',none:'No hay resultados. Prueba con el tipo de Wi-Fi en Otros.',mac:'MacBook',lapg:'tarjetas de laptop',usb:'Adaptadores USB',wifi:'No está en la lista: escoge el tipo de Wi-Fi',wired:'Por cable',port:'puerto de red',how:'¿No sabes qué tiene la laptop?',howh:'Encuentra la tarjeta Wi-Fi',
  wn:{4:'Teléfono o laptop vieja',e100:'Puerto de 100 Mbps',e1:'Puerto de 1 Gbps',emg:'Puerto multi-gig'},cable:'Cable Ethernet',
  of:p=>'del plan de '+p,full:'Llega al plan completo',hd:'El equipo es el límite',hg:'El gateway es el límite',hp:'El puerto es el límite',
  xPlan:'El plan, el gateway y el equipo dan para esto.',xGw:'No da para este plan. Cámbialo por uno que sí.',xGwW:d=>'Su Wi-Fi es más viejo que el del equipo. Con un gateway más nuevo, este equipo llegaría a unos '+d+'.',
@@ -31,10 +31,10 @@ const TX={en:{
  sw:'Si la prueba de velocidad al gateway falla en la app de Xfinity, la app le ofrece al cliente cambiar este XB7 sin costo.',
  vg:'Está sacando lo que puede',vf:'Un poco bajo',vb:'Muy por debajo',vt:(m,e)=>m+' de unos '+e+' esperados.',vfx:' Acércate al gateway y repite la prueba.',vbx:' Revisa que esté en 5 o 6 GHz, acércate y repite la prueba. Si sigue lento, prueba por cable en el gateway.',bad:'Escribe el número de descarga, como 640.',
  note:(p,g,d,r,l,m)=>'Prueba de velocidad: plan de '+p+', '+g+', '+d+'. Esperado ~'+r+' ('+l+').'+(m?' Speedtest: '+m+' de descarga.':''),nl:['velocidad del plan','el gateway es el límite','el equipo es el límite'],
- cq:d=>'Tu '+d+' puede sacar unos',cqw:'Esta conexión por cable puede sacar unos',cp:'Tu plan',cg:'Tu gateway',cd:'Tu equipo',
+ cq:d=>'Tu '+d+' puede sacar unos',cqw:'Esta conexión por cable puede sacar unos',cp:'Tu plan',cg:'El Wi-Fi de tu gateway',cgw:'Tu gateway',cd:'Tu equipo',
  cm:['Puede usar toda la velocidad que pagas.','Tu gateway es lo que limita la velocidad ahora.','Es lo más rápido que da este equipo. El resto de tu internet puede ir más rápido.'],
  cok:m=>'Acabamos de probar y sacó '+m+': está sacando lo que debe.',clow:m=>'Acabamos de probar y sacó '+m+'. Debería sacar más, así que estamos revisando por qué.',
- cn:['¿Quieres más velocidad?','Qué ayudaría','¿Quieres más velocidad?'],ct:['El siguiente paso sería un plan más rápido.','Con un gateway más nuevo, este equipo iría más rápido.','Un equipo más nuevo'],ctw:' con Wi-Fi 6E o 7, o conectarlo por cable donde se pueda.',ctd:'Un equipo más nuevo, o conectarlo por cable donde se pueda.',ctp:'Los dos lados necesitan un puerto de red más rápido.',c4:'Como referencia, una película en 4K usa unos 25 Mbps.',
+ cn:['¿Quieres más velocidad?','Qué ayudaría','¿Quieres más velocidad?'],ct:['El siguiente paso sería un plan más rápido.','Con un gateway más nuevo, este equipo iría más rápido.','Un equipo más nuevo'],ctw:' con Wi-Fi 6E o 7, o conectarlo por cable donde se pueda.',ctb:'Un equipo y un gateway más nuevos, los dos, o conectarlo por cable donde se pueda.',ctd:'Un equipo más nuevo, o conectarlo por cable donde se pueda.',ctp:'Los dos lados necesitan un puerto de red más rápido.',c4:'Como referencia, una película en 4K usa unos 25 Mbps.',
  os:{w11:'Windows 11',w10:'Windows 10',cmd:'Comando'},
  st:{w11:[['win11-1','Haz clic en <b>Inicio</b>.'],['win11-2','Abre <b>Configuración</b> (Settings).'],['win11-3','Haz clic en <b>Red e Internet</b> (Network &amp; internet).'],['win11-4','Haz clic en <b>Wi-Fi</b>.'],['win11-5','Haz clic en <b>Propiedades de [nombre de la red]</b>.'],['win11-6','Baja hasta <b>Descripción</b> (Description). Esa es la tarjeta: búscala aquí.']],
   w10:[['','Haz clic en <b>Inicio</b> y luego en <b>Configuración</b>.'],['','Haz clic en <b>Red e Internet</b> y luego en <b>Wi-Fi</b>.'],['','Haz clic en la red a la que está conectada.'],['','Baja hasta <b>Descripción</b>. Esa es la tarjeta: búscala aquí.']],
@@ -55,12 +55,16 @@ function dev(id,l=s.lang){const t=id[0],i=id.slice(2),X=TX[l];
  if(t==='e'&&i in WIRED)return{id,k:'other',n:X.wn[i],sub:X.cable,w:i,note:''};return null}
 if(!dev(s.dev))s.dev='p:11';
 
+// fastest any device on the lists gets on each gateway's Wi-Fi
+const WMAX=Object.fromEntries(GWS.map(g=>{const e=GW[g][1],own=[...LP.map(x=>[x[2],x[3]]),...MAC.map(x=>[x[1],x[2]]),...PH.map(x=>[x[2],0])].filter(x=>x[0]===e).map(x=>x[1]||GEN[e]);return[g,Math.max(GEN[e],...own)]}));
 // same math as lesson 4.7: the slowest of the plan, the gateway and the device's own connection
 function calc(plan,gw,d){const G=GW[gw],half=v=>d.note==='x1'?v*.5:d.note==='usb2'?Math.min(v,325):v;let v,own,down=false;
  if(d.w)v=own=d.w==='emg'?Math.min(G[0],9400):WIRED[d.w];
  else{const eff=Math.min(d.g,G[1]);down=d.g>G[1];own=half(d.cap||GEN[d.g]);v=half(d.cap?(down?(eff>=6.5?1300:GEN[eff]):d.cap):GEN[eff])}
  const gwWifi=down&&own>v,parts=[plan,gwWifi?Math.min(G[0],v):G[0],gwWifi?own:v];let lim=0;parts.forEach((p,i)=>{if(p<parts[lim])lim=i});
- return{res:Math.min(plan,G[0],v),parts,lim,down,gwWifi,own}}
+ // on Wi-Fi, show what the gateway's Wi-Fi really gives one device, not its total capacity (10 Gbps on an XB10). Display only, the answer doesn't change
+ const res=Math.min(plan,G[0],v);if(!d.w&&!gwWifi&&lim!==1)parts[1]=Math.max(v,Math.min(G[0],WMAX[gw]));
+ return{res,parts,lim,down,gwWifi,own}}
 function why(c,d,l=s.lang){const X=TX[l];if(c.lim===0)return[X.full,X.xPlan];
  if(c.lim===1)return[X.hg,c.gwWifi?X.xGwW(fmt(Math.min(c.own,s.plan))):X.xGw];
  return d.w?[X.hp,X[d.w]||'']:[X.hd,d.note==='x1'?X.x1:d.note==='usb2'?X.usb2:c.down?X.xDown:d.note==='w160'?X.w160:X.xWifi(GN[d.g])]}
@@ -82,7 +86,7 @@ function paint(){const X=T(),d=dev(s.dev),c=calc(s.plan,s.gw,d),[h,w]=why(c,d);r
  document.querySelectorAll('[data-t]').forEach(e=>{e.textContent=X[e.dataset.t]});document.querySelectorAll('[data-l]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===s.lang));
  roll(c.res);const f=Math.min(1,c.res/s.plan);$('fill').setAttribute('stroke-dashoffset',LEN*(1-f));$('fill').setAttribute('stroke',c.lim?'#ff8a45':'#8fb0ff');$('dial').setAttribute('aria-label','~'+fmt(c.res)+' '+X.of(fmt(s.plan)));
  $('head').textContent=h;$('why').textContent=w;
- const names=[X.plan,s.gw+(c.gwWifi?' · '+GN[GW[s.gw][1]]:''),d.n],mx=Math.max(s.plan,Math.min(2500,Math.max(...c.parts)));
+ const names=[X.plan,s.gw+(d.w?' · '+X.port:' · '+GN[GW[s.gw][1]]),d.n],mx=Math.max(s.plan,Math.min(2500,Math.max(...c.parts)));
  $('bars').innerHTML=names.map((n,i)=>`<div class="bar${i===c.lim&&i?' lim':''}"><span>${esc(n)}</span><b>${fmt(c.parts[i])}</b><i style="--w:${Math.min(100,c.parts[i]/mx*100)}%"></i></div>`).join('');
  $('dev').innerHTML=`<svg class="i" viewBox="0 0 24 24">${d.w?ICON.wire:ICON[d.k]}</svg><span><b>${esc(d.n)}</b><small>${esc(d.w?X.cable:d.k==='other'?d.sub||'Wi-Fi':GN[d.g])}</small></span><em>${X.change}</em>`;
  chips($('plan'),PLANS.map(p=>[p,p>=1000?p/1000+'G':String(p)]),s.plan,k=>{s.plan=k;paint()});chips($('gw'),GWS.map(g=>[g,g]),s.gw,k=>{s.gw=k;paint()});
@@ -106,8 +110,8 @@ function rows(){const X=T(),q=$('q').value.trim().toLowerCase().split(/\s+/).fil
 function steps(){const X=T();chips($('os'),Object.entries(X.os),os,k=>{os=k;steps();$('steps').scrollTop=0});$('steps').innerHTML=X.st[os].map(([im,t],i)=>`<figure><figcaption><b>${i+1}</b><span>${t}</span></figcaption>${im?`<img src="img/${im}.webp" alt="" loading="lazy">`:''}</figure>`).join('')}
 function customer(){const X=TX[cl],d=dev(s.dev,cl),c=calc(s.plan,s.gw,d),m=meas(),[v,u]=fmt(c.res).split(' '),mx=Math.max(s.plan,Math.min(2500,Math.max(...c.parts))),nm=d.k==='other'&&!d.w?(cl==='es'?'equipo con ':'device with ')+d.n:d.k==='lap'?'laptop':d.n.replace(/ \((?!foldable).*\)$/,'');
  document.querySelectorAll('[data-cl]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.cl===cl));
- const low=m&&m/c.res<.8,help=c.lim===2?(d.w?X.ctp:d.g>=6.5?X.ctd:X.ct[2]+X.ctw):X.ct[c.lim];
- $('cb').lang=cl;$('cb').innerHTML=`<div><p class="q">${esc(d.w?X.cqw:X.cq(nm))}</p><p class="a">${v}<small>${u}</small></p></div><p class="m">${low?'':X.cm[c.lim]+' '}${m?(low?X.clow:X.cok)(fmt(m)):''}</p><div class="cv">${[X.cp,X.cg,X.cd].map((n,i)=>`<div${i===c.lim&&i?' class="lim"':''}><span>${n}</span><b>${fmt(c.parts[i])}</b><i style="--w:${Math.min(100,c.parts[i]/mx*100)}%"></i></div>`).join('')}</div>${low?'':`<p class="nx"><b>${X.cn[c.lim]}</b>${help} ${X.c4}</p>`}`}
+ const low=m&&m/c.res<.8,help=c.lim===2?(d.w?X.ctp:c.parts[1]<=c.res*1.02&&GW[s.gw][1]<7?X.ctb:d.g>=6.5?X.ctd:X.ct[2]+X.ctw):X.ct[c.lim];
+ $('cb').lang=cl;$('cb').innerHTML=`<div><p class="q">${esc(d.w?X.cqw:X.cq(nm))}</p><p class="a">${v}<small>${u}</small></p></div><p class="m">${low?'':X.cm[c.lim]+' '}${m?(low?X.clow:X.cok)(fmt(m)):''}</p><div class="cv">${[X.cp,d.w?X.cgw:X.cg,X.cd].map((n,i)=>`<div${i===c.lim&&i?' class="lim"':''}><span>${n}</span><b>${fmt(c.parts[i])}</b><i style="--w:${Math.min(100,c.parts[i]/mx*100)}%"></i></div>`).join('')}</div>${low?'':`<p class="nx"><b>${X.cn[c.lim]}</b>${help} ${X.c4}</p>`}`}
 
 const isDark=()=>root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches,mark=()=>root.toggleAttribute('data-dk',isDark());
 if(s.mode)root.dataset.theme=s.mode;mark();const mo=new MutationObserver(mark);mo.observe(root,{attributes:true,attributeFilter:['data-theme']});matchMedia('(prefers-color-scheme:dark)').addEventListener('change',mark);
