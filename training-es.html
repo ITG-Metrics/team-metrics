@@ -585,6 +585,23 @@ html[data-theme="color"] body.pcok .nav a.ing{box-shadow:inset 2px 0 0 color-mix
 .adv-calc select{margin-left:8px}
 section.mod.exp:not(#m-exp-drills) .card{grid-column:1/-1 !important}
 </style>
+<script>/* Dec 23: a picture that fails to load is tried again twice */
+document.addEventListener('error',function(e){var i=e.target;if(!i||i.tagName!=='IMG')return;var s=i.getAttribute('src')||'',n=+(i.dataset.rt||0);if(s.indexOf('training-img/')!==0||n>1)return;i.dataset.rt=n+1;setTimeout(function(){i.src=s.replace(/&rt=\d$/,'')+(s.indexOf('?')<0?'?':'')+'&rt='+(n+1)},n?6000:1200)},true);</script>
+<style id="wfm-css">/* Dec 23 (Dillon): WiFiman nudge under the 4.6 floor plan, and the heat map preview on the WiFiman tile in Field tools (mouse only) */
+.wfm{display:grid;grid-template-columns:52px 1fr auto;gap:4px 16px;align-items:center;margin:16px 0 18px;padding:16px;border:1px solid var(--line);border-radius:8px;background:var(--panel2)} #xt-wifiman{scroll-margin-top:90px}
+.wfm img{width:52px;height:52px;border-radius:12px;display:block} .wfm h4{margin:0 0 3px;font-size:17px} .wfm p{margin:0;font-size:15px}
+.wfm .wfm-b{display:flex;flex-direction:column;gap:8px;align-items:stretch;text-align:center}
+.wfm .wfm-b a,.wfm .wfm-b button{font:inherit;font-size:15px;font-weight:600;white-space:nowrap;padding:9px 16px;border-radius:8px;cursor:pointer;text-decoration:none}
+.wfm .wfm-b a{background:var(--ink)!important;color:var(--panel)!important;border:1px solid var(--ink)} .wfm .wfm-b button{background:none;color:var(--ink);border:1px solid var(--line)}
+@media(max-width:760px){.wfm{grid-template-columns:52px 1fr;align-items:start}.wfm .wfm-b{grid-column:1/-1;flex-direction:row;margin-top:10px}.wfm .wfm-b>*{flex:1}}
+#tm-hub .g a .wfm-pop{display:none}
+@media(hover:hover) and (min-width:900px){#tm-hub .g a.has-pop{position:relative}#tm-hub .g a.has-pop:is(:hover,:focus-visible){z-index:30;filter:none}
+#tm-hub .g a.has-pop .wfm-pop{display:block;position:absolute;left:0;top:calc(100% + 8px);width:440px;padding:10px;border-radius:8px;background:var(--panel);border:1px solid var(--line);box-shadow:0 18px 50px rgba(8,24,36,.28);opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .16s,transform .16s,visibility .16s;pointer-events:none}
+#tm-hub .g a.has-pop.pop-r .wfm-pop{left:auto;right:0}
+#tm-hub .g a.has-pop:is(:hover,:focus-visible) .wfm-pop{opacity:1;visibility:visible;transform:none;transition-delay:.12s}
+#tm-hub .wfm-pop img{display:block;width:100%;height:auto;border-radius:6px} #tm-hub .wfm-pop span{display:block;padding:9px 2px 1px;font-size:14px;line-height:1.4;color:var(--mut);font-weight:400} #tm-hub .wfm-pop span b{display:inline;font-size:inherit;color:var(--ink)}}
+@media(prefers-reduced-motion:reduce){#tm-hub .g a.has-pop .wfm-pop{transition:none;transform:none}}
+</style>
 <style id="xtool-css">.xlinks{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 2px}.xlinks a{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none!important;border:1px solid color-mix(in srgb,var(--hue,var(--acc)) 55%,var(--line));background:color-mix(in srgb,var(--hue,var(--acc)) 14%,var(--panel2));color:var(--ink)!important}.xlinks a:hover{background:color-mix(in srgb,var(--hue,var(--acc)) 24%,var(--panel2))}.xsteps{margin:8px 0 0;padding-left:20px}.xsteps li{margin:5px 0}</style>
 <style id="xm-css">
 #m-xm-setup,.mcard[data-id="xm-setup"]{--hue:#0ea5e9}
@@ -5093,6 +5110,9 @@ new MutationObserver(draw2).observe(document.documentElement,{attributes:true,at
     <svg class="wf-svg" id="wf-house" viewBox="0 0 760 400" role="img" aria-label="Plano de la casa con la cobertura de Wi-Fi del gateway"></svg>
     <div class="wf-lg"><span><i style="background:#2fbf71"></i>Fuerte</span><span><i style="background:#8fd14f"></i>Buena</span><span><i style="background:#f0b000"></i>Regular</span><span><i style="background:#ff8a3d"></i>Débil</span><span><i style="background:#e5484d"></i>Casi nada</span></div>
     <p id="wf-note" style="margin-top:10px"></p>
+    <div class="wfm"><img src="training-img/wifiman-icon.webp" alt="" width="52" height="52" loading="lazy"><div><h4>Ahora mapea una casa de verdad</h4><p>El mapa de arriba es simulado. WiFiman es una app gratis que hace esto en una casa real: recorre los cuartos con ella y mira dónde se cae el Wi-Fi. Pruébala primero en tu casa, para conocerla antes de enseñársela a un cliente.</p></div>
+      <div class="wfm-b"><a href="https://apps.apple.com/us/app/ubiquiti-wifiman/id1385561119" data-gp="https://play.google.com/store/search?q=wifiman%20ubiquiti&amp;c=apps" target="_blank" rel="noopener">Bajar WiFiman ↗</a><button type="button">Cómo usarla</button></div></div>
+    <script>(function(w){var a=w.querySelector('a');if(/Android/i.test(navigator.userAgent))a.href=a.getAttribute('data-gp');w.querySelector('button').onclick=function(){var c=document.getElementById('xt-wifiman');if(!c)return;/* the steps are in part 2 of the lesson: open that part first */var m=c.closest('section.mod');[].forEach.call(m?m.querySelectorAll('.v2-parts button'):[],function(b){if(c.closest('.v2-off'))b.click()});c.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})}})(document.currentScript.previousElementSibling);</script>
     <div class="two" style="margin-top:6px">
       <div class="box"><h3 style="color:var(--acc)">✓ Ponlo</h3><p>Cerca del centro de la casa, en alto (una repisa o una mesa), al descubierto y parado. Cerca de donde más usan el internet.</p></div>
       <div class="box"><h3 style="color:var(--bad)">✗ No</h3><p>En un gabinete o clóset, en el piso, detrás de la TV, en una esquina lejos o en el garaje, ni junto a un microondas, un espejo, una pecera o mucho metal.</p></div>
@@ -9480,7 +9500,9 @@ html body.toolmode #tm-hub #tb-vo{display:inline-flex!important;margin:0 0 16px}
   hub.innerHTML='<h1></h1><p class="s"></p><div class="g"></div><p class="ft"><a></a></p>';
   hub.querySelector('h1').textContent=U.title; hub.querySelector('.s').textContent=U.sub;
   var g=hub.querySelector('.g'); L.forEach(function(t,i){ var a=document.createElement('a'); a.href=t[4]||(SCK[t[0]]?SC(t[0]):'#t-'+t[0]); a.dataset.k=t[0]; if(SCK[t[0]]) a.addEventListener('click',function(){ a.href=SC(t[0]); }); if(t[4]){ a.target='_blank'; a.rel='noopener'; } /* 5th item = outside site, opens in a new tab */ a.style.setProperty('--c',HUE[i%HUE.length]);
-    a.innerHTML='<i aria-hidden="true"></i><span><b></b><small></small></span>'; a.querySelector('i').textContent=t[1]; if(t[0]==='wifiman') a.querySelector('i').innerHTML='<img src="training-img/wifiman-icon.webp" alt="" width="48" height="48" style="display:block;width:100%;height:100%;border-radius:inherit">'; a.querySelector('b').textContent=t[2]+(t[4]?' ↗':''); a.querySelector('small').textContent=t[3]; g.appendChild(a); });
+    a.innerHTML='<i aria-hidden="true"></i><span><b></b><small></small></span>'; a.querySelector('i').textContent=t[1]; if(t[0]==='wifiman') a.querySelector('i').innerHTML='<img src="training-img/wifiman-icon.webp" alt="" width="48" height="48" style="display:block;width:100%;height:100%;border-radius:inherit">'; a.querySelector('b').textContent=t[2]+(t[4]?' ↗':''); a.querySelector('small').textContent=t[3]; g.appendChild(a);
+    if(t[0]==='wifiman'){ a.classList.add('has-pop'); var pv=document.createElement('div'); pv.className='wfm-pop'; pv.setAttribute('aria-hidden','true'); pv.innerHTML='<img src="training-img/wifi-heatmap.webp?v=1" width="528" height="370" loading="lazy" alt="Mapa de calor del Wi-Fi de una casa"><span>Así se ve un mapa de calor del Wi-Fi. En este, <b>el rojo es lo más fuerte</b> y el verde lo más débil.</span>'; a.appendChild(pv);
+      var side=function(){ a.classList.toggle('pop-r',a.getBoundingClientRect().left+460>innerWidth); }; a.addEventListener('mouseenter',side); a.addEventListener('focus',side); } });
   var fa=hub.querySelector('.ft a'); fa.textContent=U.course; fa.href=ES?'training-es.html':'training.html?lang=en';
   var bar=document.createElement('div'); bar.id='tm-bar'; bar.innerHTML='<a href="#t"></a><h2></h2>'; bar.querySelector('a').textContent=U.back;
   main.insertBefore(bar,main.firstChild); main.insertBefore(hub,main.firstChild);
