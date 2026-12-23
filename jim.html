@@ -643,7 +643,7 @@ html[lang="es"] .sc-l-es, html[lang="ht"] .sc-l-ht { display: inline; }
 .sc-tc-kpi.miss .v { color: var(--color-bad); } .sc-tc-kpi.near .v { color: var(--color-warn); } .sc-tc-kpi:not(.miss):not(.dim):not(.near) .v { color: var(--color-ok); }
 .sc-tc-kpi .need { font-size: var(--cds-font-size-caption); line-height: 1.35; }
 .sc-tc-kpi { --hc: var(--color-ok); } .sc-tc-kpi.miss { --hc: var(--color-bad); } .sc-tc-kpi.near { --hc: var(--color-warn); }
-.sc-tc-ticks { display: block; width: 100%; height: 46px; margin: 2px 0 2px; }
+.sc-tc-ticks { display: block; width: 100%; height: 54px; margin: 2px 0; }
 .sc-tc-kpi.miss .need { color: var(--color-fg); font-weight: 600; }
 .sc-tc-cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; }
 .sc-tc-box h4 { margin: 0 0 6px; font-size: var(--cds-font-size-body); }
@@ -2005,24 +2005,17 @@ html[lang="es"] .sc-l-es, html[lang="ht"] .sc-l-ht { display: inline; }
     const card = cv.closest('.sc-hero-card, .sc-tc-kpi'), cs = getComputedStyle(card), col = cs.getPropertyValue('--hc').trim() || cs.color;
     const fg = getComputedStyle(document.body).color, muted = getComputedStyle(card.querySelector('.sc-hero-k, .k') || card).color;
     const T = g.T, lo = g.lo != null ? g.lo : (T >= 99 ? 95 : T - 10), hi = 100, pos = (x) => (Math.max(lo, Math.min(hi, x)) - lo) / (hi - lo);
-    const N = W >= 340 ? 120 : W >= 200 ? 80 : 40, pad = 6, step = (W - pad * 2) / N, w = Math.max(1.1, Math.min(2.4, step * 0.5));
-    const small = W < 200, top = 9, bot = H - (small ? 4 : 18), lit = Math.round(pos(g.v) * N * g.e);
-    ctx.lineCap = 'round';
-    for (let i = 0; i < N; i++) {
-      const x = pad + step * (i + 0.5), major = i % (N / 10) === 0, on = i < lit;
-      ctx.globalAlpha = on ? 1 : 0.14; ctx.strokeStyle = on ? col : fg; ctx.lineWidth = major ? w * 1.25 : w;
-      ctx.shadowColor = on ? col : 'transparent'; ctx.shadowBlur = on ? 4 : 0;
-      ctx.beginPath(); ctx.moveTo(x, major ? top : top + 4); ctx.lineTo(x, bot); ctx.stroke();
-    }
-    ctx.globalAlpha = 1; ctx.shadowBlur = 0;
+    /* one smooth bar with a marker at the target (Dillon, Dec 22; replaced the ticks) */
+    const pad = 6, small = W < 200, top = 14, bot = 24, y = 19, span = W - pad * 2;
+    const line = function (to, c, al) { ctx.globalAlpha = al; ctx.strokeStyle = c; ctx.lineWidth = 10; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(pad, y); ctx.lineTo(Math.max(pad + .1, to), y); ctx.stroke(); ctx.globalAlpha = 1; };
+    line(pad + span, fg, .12); if (g.e > 0) line(pad + span * pos(g.v) * g.e, col, 1);
     const gx = pad + (W - pad * 2) * pos(T);
-    ctx.strokeStyle = fg; ctx.lineWidth = 2.2; ctx.beginPath(); ctx.moveTo(gx, top - 6); ctx.lineTo(gx, bot + 2); ctx.stroke();
-    ctx.fillStyle = fg; ctx.beginPath(); ctx.moveTo(gx - 5, 0); ctx.lineTo(gx + 5, 0); ctx.lineTo(gx, 6); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = fg; ctx.lineWidth = 2; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(gx, top - 6); ctx.lineTo(gx, bot + 6); ctx.stroke();
     if (!small) {
-      ctx.font = '600 10.5px system-ui, sans-serif'; ctx.textBaseline = 'top'; ctx.fillStyle = muted;
-      if (gx - pad > 80) { ctx.textAlign = 'left'; ctx.fillText(lo + '%', pad, bot + 5); }
-      if (W - pad - gx > 80) { ctx.textAlign = 'right'; ctx.fillText('100%', W - pad, bot + 5); }
-      ctx.fillStyle = fg; ctx.textAlign = 'center'; ctx.fillText(({ es: 'Meta ', ht: 'Objektif ' }[(document.documentElement.lang || 'en').slice(0, 2)] || 'Target ') + T + '%', Math.max(40, Math.min(W - 44, gx)), bot + 5);
+      ctx.font = '500 12px "Inter V3", system-ui, sans-serif'; ctx.textBaseline = 'top'; ctx.fillStyle = muted;
+      if (gx - pad > 80) { ctx.textAlign = 'left'; ctx.fillText(lo + '%', pad, bot + 13); }
+      if (W - pad - gx > 80) { ctx.textAlign = 'right'; ctx.fillText('100%', W - pad, bot + 13); }
+      ctx.fillStyle = fg; ctx.textAlign = 'center'; ctx.fillText(({ es: 'Meta ', ht: 'Objektif ' }[(document.documentElement.lang || 'en').slice(0, 2)] || 'Target ') + T + '%', Math.max(40, Math.min(W - 44, gx)), bot + 13);
     }
   };
   { const repaint = () => heroTickGauges.forEach((g) => { if (g.cv.isConnected) paintHeroTicks(g); else heroTickGauges.delete(g); });
@@ -2883,10 +2876,8 @@ html[lang="es"] .sc-l-es, html[lang="ht"] .sc-l-ht { display: inline; }
     const g = fbRange();
     el.textContent = (SC.fb.tech ? 'Surveys for Tech ' + SC.fb.tech : 'All surveys') + (th ? ' · ' + th.label : '') + (g ? ' · ' + (g.from === g.to ? fbmd(g.to) : fbmd(g.from) + ' – ' + fbmd(g.to)) : '');
   });
-  /* tNPS gauge (Dillon, Nov 8; tick dial since Nov 12): a half circle of 100 ticks from 50 to 100. Unlit ticks are faintly
-     tinted with their band (red under 85, yellow 85 to target, green at target and up); lit ticks glow in their band color
-     up to the team's tNPS this fiscal month, ending in a dot; a tick in the text color marks the target. Fills once when the
-     dial comes into view, then stops; repaints on theme change and resize. */
+  /* tNPS gauge: a smooth half ring from 50 to 100 (Dec 22; was ticks) in the color of the team's tNPS this fiscal month,
+     with a marker at the target. Fills once when it comes into view; repaints on theme change and resize. */
   const fbDial = { cv: null, v: null, e: 0, raf: 0 };
   const paintFbDial = () => {
     const cv = fbDial.cv; if (!cv || !cv.isConnected) return;
@@ -2895,25 +2886,16 @@ html[lang="es"] .sc-l-es, html[lang="ht"] .sc-l-ht { display: inline; }
     if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
     const ctx = cv.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
     const root = getComputedStyle(document.documentElement), C = (k) => root.getPropertyValue(k).trim();
-    const T = SC.T.tnps, LO = 50, HI = 100, N = 100, band = (x) => x >= T ? C('--color-ok') : x >= 85 ? C('--color-warn') : C('--color-bad');
+    const T = SC.T.tnps, LO = 50, HI = 100, band = (x) => x >= T ? C('--color-ok') : x >= 85 ? C('--color-warn') : C('--color-bad');
     const mark = getComputedStyle(document.body).color, muted = C('--color-fg-muted') || mark;
     const cx = W / 2, R = Math.min(W / 2 - 12, H - 22), cy = R + 12, ang = (x) => Math.PI + (x - LO) / (HI - LO) * Math.PI;
-    const v = Math.max(LO, Math.min(HI, fbDial.v)), lit = Math.round((v - LO) / (HI - LO) * N * fbDial.e);
-    ctx.lineCap = 'round';
-    for (let i = 0; i < N; i++) {
-      const x = LO + (i + 0.5) / N * (HI - LO), a = ang(x), major = i % 10 === 0, on = i < lit, r0 = R * (major ? 0.74 : 0.8), c = band(x);
-      ctx.globalAlpha = on ? 1 : 0.2; ctx.strokeStyle = c; ctx.lineWidth = major ? 2.6 : 1.8;
-      ctx.shadowColor = on ? c : 'transparent'; ctx.shadowBlur = on ? 5 : 0;
-      ctx.beginPath(); ctx.moveTo(cx + Math.cos(a) * r0, cy + Math.sin(a) * r0); ctx.lineTo(cx + Math.cos(a) * R, cy + Math.sin(a) * R); ctx.stroke();
-    }
-    ctx.globalAlpha = 1; ctx.shadowBlur = 0;
-    const ta = ang(T); ctx.strokeStyle = mark; ctx.lineWidth = 2.4;
-    ctx.beginPath(); ctx.moveTo(cx + Math.cos(ta) * R * 0.66, cy + Math.sin(ta) * R * 0.66); ctx.lineTo(cx + Math.cos(ta) * (R + 6), cy + Math.sin(ta) * (R + 6)); ctx.stroke();
-    const la = ang(LO + (v - LO) * fbDial.e), dc = band(fbDial.v);
-    ctx.fillStyle = dc; ctx.shadowColor = dc; ctx.shadowBlur = 10;
-    ctx.beginPath(); ctx.arc(cx + Math.cos(la) * R * 0.88, cy + Math.sin(la) * R * 0.88, 4, 0, 7); ctx.fill(); ctx.shadowBlur = 0;
-    ctx.fillStyle = muted; ctx.font = '600 11px system-ui, sans-serif'; ctx.textBaseline = 'top'; ctx.textAlign = 'center';
-    ctx.fillText('50', cx - R * 0.87, cy + 4); ctx.fillText('100', cx + R * 0.87, cy + 4);
+    const v = Math.max(LO, Math.min(HI, fbDial.v)), lw = 14, Rm = R - lw / 2;
+    const arc = (x0, x1, c, al, cap) => { ctx.globalAlpha = al; ctx.strokeStyle = c; ctx.lineWidth = lw; ctx.lineCap = cap; ctx.beginPath(); ctx.arc(cx, cy, Rm, ang(x0), ang(x1)); ctx.stroke(); ctx.globalAlpha = 1; };
+    arc(LO, HI, mark, 0.1, 'round'); if (fbDial.e > 0) arc(LO, LO + Math.max(0.1, (v - LO) * fbDial.e), band(fbDial.v), 1, 'round');
+    const ta = ang(T); ctx.strokeStyle = mark; ctx.lineWidth = 2; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(cx + Math.cos(ta) * (R - lw - 5), cy + Math.sin(ta) * (R - lw - 5)); ctx.lineTo(cx + Math.cos(ta) * (R + 5), cy + Math.sin(ta) * (R + 5)); ctx.stroke();
+    ctx.fillStyle = muted; ctx.font = '500 12px "Inter V3", system-ui, sans-serif'; ctx.textBaseline = 'top'; ctx.textAlign = 'center';
+    ctx.fillText('50', cx - Rm, cy + 10); ctx.fillText('100', cx + Rm, cy + 10);
   };
   new MutationObserver(paintFbDial).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'class'] });
   { let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(paintFbDial, 150); }); }
