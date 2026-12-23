@@ -9506,6 +9506,8 @@ body.toolmode.tm-in #tm-hub{display:none}
   pill.setAttribute('style','white-space:nowrap;font-size:13px;font-weight:600;color:var(--mut);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:5px 11px;background:var(--panel2);margin-right:6px');
   var bs=document.getElementById('backsc'); if(bs&&bs.parentNode) bs.parentNode.insertBefore(pill,bs);
   if(!on) return;
+  /* Dec 23 (Dillon): the Wi-Fi speed tool opens the Speed Check app, not the lesson page */
+  function SC(){ return 'speed-check/?from=tools&l='+(ES?'es':'en')+'&m='+(document.documentElement.getAttribute('data-mode')==='dark'?'dark':'light'); }
   window.__toolMode=true; document.body.classList.add('toolmode'); document.title=U.title+' · Cable Academy'; (function(){ var m={'training-favicon-32.png':'tools-favicon-32.png','training-favicon-192.png':'tools-favicon-192.png','training-apple-touch-icon.png':'tools-apple-touch-icon.png'}; [].forEach.call(document.querySelectorAll('link[rel="icon"],link[rel="apple-touch-icon"]'),function(l){ var h=l.getAttribute('href')||'', b=h.split('?')[0]; if(m[b]) l.setAttribute('href',m[b]+'?v=1'); }); var t=document.querySelector('meta[name="apple-mobile-web-app-title"]'); if(!t){ t=document.createElement('meta'); t.name='apple-mobile-web-app-title'; document.head.appendChild(t); } t.content=U.title; })();
   var ls=document.getElementById('langsw'); if(ls) ls.setAttribute('href',(ES?'training.html':'training-es.html')+'?tools'+(ES?'&lang=en':''));
   if(pill) pill.style.display='none';
@@ -9513,7 +9515,7 @@ body.toolmode.tm-in #tm-hub{display:none}
   var hub=document.createElement('div'); hub.id='tm-hub';
   hub.innerHTML='<h1></h1><p class="s"></p><div class="g"></div><p class="ft"><a></a></p>';
   hub.querySelector('h1').textContent=U.title; hub.querySelector('.s').textContent=U.sub;
-  var g=hub.querySelector('.g'); L.forEach(function(t,i){ var a=document.createElement('a'); a.href=t[4]||'#t-'+t[0]; a.dataset.k=t[0]; if(t[4]){ a.target='_blank'; a.rel='noopener'; } /* 5th item = outside site, opens in a new tab */ a.style.setProperty('--c',HUE[i%HUE.length]);
+  var g=hub.querySelector('.g'); L.forEach(function(t,i){ var a=document.createElement('a'); a.href=t[4]||(t[0]==='calc'?SC():'#t-'+t[0]); a.dataset.k=t[0]; if(t[0]==='calc') a.addEventListener('click',function(){ a.href=SC(); }); if(t[4]){ a.target='_blank'; a.rel='noopener'; } /* 5th item = outside site, opens in a new tab */ a.style.setProperty('--c',HUE[i%HUE.length]);
     a.innerHTML='<i aria-hidden="true"></i><span><b></b><small></small></span>'; a.querySelector('i').textContent=t[1]; a.querySelector('b').textContent=t[2]+(t[4]?' ↗':''); a.querySelector('small').textContent=t[3]; g.appendChild(a); });
   var fa=hub.querySelector('.ft a'); fa.textContent=U.course; fa.href=ES?'training-es.html':'training.html?lang=en';
   var bar=document.createElement('div'); bar.id='tm-bar'; bar.innerHTML='<a href="#t"></a><h2></h2>'; bar.querySelector('a').textContent=U.back;
@@ -9521,6 +9523,7 @@ body.toolmode.tm-in #tm-hub{display:none}
   var cur=null;
   function clear(){ [].forEach.call(document.querySelectorAll('.tm-on,.tm-keep,.tm-all'),function(e){ e.classList.remove('tm-on','tm-keep','tm-all'); }); }
   function route(){ var h=(location.hash||'').replace('#',''), k=h.indexOf('t-')===0?h.slice(2):'';
+    if(k==='calc'){ location.replace(SC()); return; }
     if(!k&&h&&h!=='t'&&document.getElementById('m-'+h)){ location.href=(ES?'training-es.html':'training.html?lang=en')+'#'+h; return; }
     clear(); var t=L.filter(function(x){ return x[0]===k; })[0], w=W[k];
     if(!t||!w){ document.body.classList.remove('tm-in'); cur=null; window.scrollTo(0,0); return; }
@@ -9530,7 +9533,7 @@ body.toolmode.tm-in #tm-hub{display:none}
     bar.querySelector('h2').textContent=t[1]+' '+t[2]; document.body.classList.add('tm-in'); cur=k; window.scrollTo(0,0);
     try{ window.dispatchEvent(new Event('resize')); }catch(e){} }
   document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.closest('a[href^="#"]'); if(!a) return; var h=a.getAttribute('href');
-    if(h==='#wifical'){ e.preventDefault(); location.hash='t-calc'; } else if(h==='#wifi'){ e.preventDefault(); location.hash='t-tests'; } },true);
+    if(h==='#wifical'){ e.preventDefault(); location.href=SC(); } else if(h==='#wifi'){ e.preventDefault(); location.hash='t-tests'; } },true);
   window.addEventListener('hashchange',route); route();
 })();
 </script>
@@ -9602,7 +9605,7 @@ body.toolmode.tm-in #tm-hub{display:none}
         var tc=document.createElement('div'); tc.className='dk-grp dk-tools';
         tc.innerHTML='<div class="dk-gh"><span class="dk-e" style="--h:#c2410c">'+svg(I.tools)+'</span><div><h3></h3><small></small></div></div>';
         tc.querySelector('h3').textContent=L.t; tc.querySelector('small').textContent=L.s;
-        [['path',I.decibel,'#d49400'],['calc',I.wifical,'#3f6be0']].forEach(function(x,i){ var a=document.createElement('a'); a.className='dk-tile'; a.href=base+'?tools#t-'+x[0]; a.style.setProperty('--h',x[2]);
+        [['path',I.decibel,'#d49400'],['calc',I.wifical,'#3f6be0']].forEach(function(x,i){ var a=document.createElement('a'); a.className='dk-tile'; a.href=x[0]==='calc'?'speed-check/?from=tools&l='+(es?'es':'en'):base+'?tools#t-'+x[0]; a.style.setProperty('--h',x[2]); if(x[0]==='calc') a.addEventListener('click',function(){ a.href='speed-check/?from=tools&l='+(es?'es':'en')+'&m='+(document.documentElement.getAttribute('data-mode')==='dark'?'dark':'light'); });
           a.innerHTML='<span class="dk-e">'+svg(x[1])+'</span><span class="dk-tx"><span class="dk-n"></span><span class="dk-t"></span></span><span class="dk-st"></span>';
           a.querySelector('.dk-n').textContent=L.k; a.querySelector('.dk-t').textContent=L.a[i]; tc.appendChild(a); });
         var mo=document.createElement('a'); mo.className='dk-more'; mo.href=base+'?tools#t'; mo.textContent=L.m; tc.appendChild(mo);
