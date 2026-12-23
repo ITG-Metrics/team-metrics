@@ -298,3 +298,58 @@ html.v3.v3.v3[data-mode=dark] .top .brand>span:not(#rfico):not(.h2t)::before{bac
 
 /* the logo and name go to the course home page (Dillon, Dec 22) */
 html.v3.v3 .top .brand .homelink{color:inherit!important;text-decoration:none!important;font:inherit;background:none!important;border:0!important;padding:0!important}html.v3.v3 .top .brand .homelink::after{content:"";position:absolute;inset:-6px 0}html.v3.v3 .top .brand .homelink:focus-visible::after{outline:2px solid var(--acc);outline-offset:1px;border-radius:8px}
+
+/* ---- One card style in every lesson: flat, hairline border, line icons (Dillon, Dec 23). Color stays only where it means something. ---- */
+.ei{display:inline-block!important;width:1.15em!important;height:1.15em!important;vertical-align:-.2em;margin-right:.35em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.ei:only-child{margin-right:0}.ei-ok{color:var(--acc)}.ei-no,.ei-ban{color:var(--bad)}.ei-warn{color:var(--warn)}
+.ei-s{fill:none!important;stroke:var(--ink);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+/* voiceover scripts are for recording: open the page with ?scripts to see them */
+html:not(.scripts) section.mod :is(.scriptbtn,.script){display:none!important}
+/* neutral cards */
+html.v3.v3.v3.v3[data-theme] section.mod :is(.lad-g>div,.lad-out>div,.lad-out>.ctl,.duo>div,.sc3>div,.wcard,.bl-ph>div,.bl-why>div,.bt-items .bl-item,.gi,.md-say .bub,.md-loc>div,.mo-ph,.mo-res>div,.wf-lad .wf-ls,.wf-why>div,.wf-tb details,.op-path>div,.st-amp,.st-alert,.tl-rec,.np-tot,.od-steps .od-key,.whatis,.wonder,.dbpanel){background:var(--panel2)!important;border:1px solid var(--line)!important;box-shadow:none!important}
+html.v3.v3.v3.v3[data-theme] section.mod .gi{background:var(--panel)!important}html.v3.v3.v3.v3 section.mod .gi:hover{transform:none}
+html.v3.v3.v3.v3[data-theme] section.mod .card>.sp:has(.tag){background:var(--panel2)!important;border:1px solid var(--line)!important}
+/* warnings and don'ts: a light tint, no stripe */
+html.v3.v3.v3.v3[data-theme] section.mod :is(.od-no>div,.mo-no>div,.ai-no>div,.bd-no,.is-warn,.pwo-no,.card>.stop){background:color-mix(in srgb,var(--bad) 7%,var(--panel))!important;border:1px solid color-mix(in srgb,var(--bad) 16%,var(--line))!important;box-shadow:none!important}
+html.v3.v3.v3.v3[data-theme] section.mod :is(.od-cover,.od-dup,.qc-call,.eq-leg,.st-note,.st-warn,.wf-real){background:color-mix(in srgb,var(--warn) 8%,var(--panel))!important;border:1px solid color-mix(in srgb,var(--warn) 18%,var(--line))!important;border-radius:8px!important;box-shadow:none!important}
+html.v3.v3.v3.v3[data-theme] section.mod :is(.pwo-ok,.tu-res.pass){background:color-mix(in srgb,var(--acc) 8%,var(--panel))!important;border:1px solid color-mix(in srgb,var(--acc) 18%,var(--line))!important}
+/* "one home or the whole node" chart */
+html.v3.v3.v3.v3[data-theme] section.mod .sf-q{background:var(--ink)!important;color:var(--bg)!important;border:0!important}html.v3.v3.v3.v3 section.mod .sf-q *{color:inherit}
+html.v3.v3.v3.v3[data-theme] section.mod .sf-res{--k:var(--acc);background:var(--panel2)!important;border:1px solid var(--line)!important;border-top:3px solid var(--k)!important}
+html.v3.v3 .sf-res.wa{--k:var(--warn)!important}html.v3.v3 .sf-res:is(.ho,.no){--k:var(--bad)!important}html.v3.v3 .sf-res>i .ei{color:var(--k)}
+/* numbers and labels that were colored for decoration */
+html.v3.v3.v3.v3[data-theme] section.mod :is(.lad-out b,.sc3 b,.wcard b,.bl-ph b,.np-tot b){color:var(--ink)!important}
+html.v3.v3.v3.v3[data-theme] section.mod .wcard *{color:var(--mut)}html.v3.v3.v3.v3[data-theme] section.mod .wcard b{color:var(--ink)!important}
+html.v3.v3.v3.v3[data-theme] section.mod .od-flow span{background:var(--panel2)!important;border:1px solid var(--line)!important}
+/* glossary: a small colored dot by the category instead of an emoji tile */
+html.v3 .gi .hd{display:block!important}html.v3 .gi .hd::before{display:none!important}
+html.v3 .gi .hd .ct{display:inline-flex;align-items:center;gap:6px;background:none!important;padding:0!important;margin-top:4px;color:var(--mut)!important;font-weight:500;font-size:13px}html.v3 .gi .hd .ct::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--cc)}
+html.v3.v3.v3 .gi .tip{background:var(--panel2)!important;border:0!important;border-radius:8px!important;padding:9px 11px;opacity:1}html.v3.v3 .gi .tip b{color:var(--ink)!important}
+html.v3.v3.v3 .gi .go{border:0!important;background:none!important;padding:4px 0!important;color:var(--acc)!important;font-weight:600}
+/* close-out list */
+html.v3.v3.v3 .bt,html.v3.v3.v3 .bt :is(.bt-ft,.bt-hd,.bt-g){border-style:solid!important;border-width:0!important}html.v3.v3.v3 .bt{border-width:1px!important}html.v3.v3.v3 .bt :is(.bt-hd,.bt-g:not(:last-of-type)){border-bottom-width:1px!important}html.v3.v3.v3 .bt .bt-ft{border-top-width:1px!important}
+/* tool usage timeline */
+.tu-line>div:not([data-i])::before{display:none!important}.tu-line .ei-p{position:absolute;top:0;left:50%;transform:translateX(-50%);width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--panel);border:1px solid var(--line);color:var(--mut)}.tu-line>.k .ei-p{color:var(--acc);border-color:var(--acc)}.tu-line .ei-p .ei{width:16px!important;height:16px!important;margin:0}
+#wf-os.seg button::before{content:none!important}
+/* fixes */
+html.v3.v3.v3.v3 #db-build .dbseg button.on{color:#fff!important}html.v3.v3.v3.v3[data-mode=dark] #db-build .dbseg button.on{color:#0a1922!important}
+html.v3 .mhead .wf-hero{--ink:#eef4f6;--line:#3d5a6b;--panel:#12303f;--panel2:#1b3f52;--hue:#8fb0ff;background:linear-gradient(150deg,#1b3a6d,#0c2230 62%);border-radius:8px}html.v3 .mhead .wf-hero text{fill:#dbe5ec!important;stroke:none!important}
+html.v3.v3.v3 #m-split .card:has(#sp-tbl){grid-column:1/-1!important}html.v3.v3.v3 #m-split .card:has(#sp-tbl)+.card{grid-column:1/-1!important}
+html.v3.v3.v3.v3 section.mod :is(.eq-tier,.wf-qrb,.bd-side,.mh-q,.wf-spd input,.wf-lad input){border-width:1px!important}
+html.v3.v3.v3.v3 section.mod :is(.ax-verd,.wf-tb .ft){border:1px solid var(--line)!important;background:var(--panel2)!important;border-radius:8px;padding:9px 12px;box-shadow:none!important}
+/* 3.2 practice questions look like the quick checks */
+html.v3.v3 #tp-quiz button{display:block;width:100%;text-align:left;background:var(--panel)!important;border:1px solid var(--line)!important;margin:6px 0 0}
+html.v3.v3.v3.v3 section.mod .tu-sc button.on{background:color-mix(in srgb,var(--acc) 12%,var(--panel))!important;border:1px solid var(--acc)!important}
+html.v3.v3.v3.v3 #m-ladder .chips span:not(.no):not(.go){background:var(--panel)!important;border:1px solid var(--line)!important}
+html.v3.v3.v3.v3 #m-ladder .card :is(.sp,.duo) .tag{background:none!important;border:0!important;padding:0!important;color:var(--mut)!important}
+html.v3[data-mode=light] #m-basics .bd.q{color:#fff!important}
+html.v3.v3.v3.v3 section.mod .od-dup .od-appr-ic{color:var(--warn)}
+html.v3.v3.v3.v3 #m-ladder .strip i{--h:var(--acc);background:var(--panel2)!important;border:1px solid var(--line)!important;color:var(--acc)}
+html.v3.v3.v3.v3 section.mod .sc-u31{background:var(--panel2)!important;border:1px solid var(--line)!important}html.v3.v3.v3.v3 section.mod .sc-u31>div .nl-box{background:var(--panel)!important}
+html.v3.v3.v3.v3 .gi .tip{background:none!important;padding:0!important;color:var(--mut)!important}
+html.v3.v3.v3.v3 #m-ladder [style*="--h"]>i:has(.ei){background:var(--panel2)!important;border:1px solid var(--line)!important;color:var(--acc)}
+html.v3.v3.v3.v3 #m-score .bad em{color:var(--bad)!important}html.v3.v3.v3.v3 #m-score .ok em,html.v3.v3.v3.v3 #m-score .tu-res.pass b{color:var(--acc)!important}
+html.v3.v3.v3.v3 #m-ug .od-appr-t,html.v3.v3.v3.v3 #m-ug .od-appr h3{color:var(--bad)!important}
+html.v3 .st-flag .ei{color:currentColor}
+@media(max-width:620px){html.v3 #m-cheat .ch-fd span{white-space:normal!important;max-width:88%}}
+html.v3 .wf-hero [fill="url(#wf-hg)"]{display:none}

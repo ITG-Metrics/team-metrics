@@ -253,6 +253,7 @@ V.ready=function(){
 
 /* ---------- the look: the parts CSS can't do alone ---------- */
 (function(){
+if(/[?&]scripts\b/.test(location.search))document.documentElement.classList.add('scripts');
 var D=document,ES=(D.documentElement.lang||'').slice(0,2)==='es',L=function(e,s){return ES?s:e},$$=function(s,r){return[].slice.call((r||D).querySelectorAll(s))};
 /* 2. Emoji in front of titles */
 var EM=/^\s*(?:(?![✓✔✗✘⚠❌✅▶])\p{Extended_Pictographic}[\uFE0F\u200D\u{1F3FB}-\u{1F3FF}]*(?:\p{Extended_Pictographic}[\uFE0F\u200D]*)*\s*)+/u;
@@ -335,3 +336,52 @@ var still=matchMedia('(prefers-reduced-motion: reduce)').matches||!!(navigator.c
  function sync(){if(done)return;var on=seen&&!still&&!D.hidden&&!window.__tourOn&&h.offsetParent;if(!on){v.pause();return}if(!v.src)v.src=phone?HV.phone:HV.wide;var p=v.play();if(p&&p.catch)p.catch(function(){})}
  new IntersectionObserver(function(e){seen=e[e.length-1].isIntersecting;size();sync()}).observe(h);D.addEventListener('visibilitychange',sync);
  new ResizeObserver(size).observe(h);new ResizeObserver(size).observe(D.body);addEventListener('resize',size);setInterval(sync,1000);size()})};
+
+/* Line icons instead of emoji inside the lessons (Dillon, Dec 23). An emoji standing alone becomes an icon; in front of words it goes,
+   except the ones that carry the meaning (pass, fail, warning, not allowed). Text that scripts write later is handled too. */
+(function(){
+var D=document,P={
+ok:'<circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 2.5 5-5.5"/>',no:'<circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/>',warn:'<path d="M12 4l9 15.5H3z"/><path d="M12 10v4M12 16.800h.01"/>',ban:'<circle cx="12" cy="12" r="9"/><path d="M5.700 5.700l12.600 12.600"/>',
+house:'<path d="M4 11l8-6.5L20 11M6 9.5V20h12V9.5M10 20v-5.5h4V20"/>',bldg:'<rect x="5" y="3" width="14" height="18" rx="1.5"/><path d="M9 7.5h1M14 7.5h1M9 11.5h1M14 11.5h1M11 21v-4.5h2V21"/>',light:'<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.600 5.600l2.200 2.200M16.200 16.200l2.200 2.200M5.600 18.400l2.200-2.200M16.200 7.800l2.200-2.200"/>',
+box:'<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9"/>',sig:'<path d="M5 20v-4M10 20v-8M15 20V8M20 20V4"/>',plug:'<path d="M9 3v4M15 3v4M7 7h10v4a5 5 0 01-10 0zM12 16v5"/>',split:'<path d="M4 12h6M10 12c4 0 4-6 10-6M10 12c4 0 4 6 10 6"/><circle cx="10" cy="12" r="1.5"/>',ant:'<path d="M12 12v9M8.5 8.5a5 5 0 017 0M5.5 5.5a9 9 0 0113 0"/><circle cx="12" cy="11" r="1.200"/>',
+phone:'<rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/>',globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/>',truck:'<path d="M3 6h11v10H3zM14 9h4l3 3v4h-7"/><circle cx="7" cy="17.5" r="1.800"/><circle cx="17" cy="17.5" r="1.800"/>',
+tool:'<path d="M14.700 6.300a4 4 0 00-5.400 5.400L3 18l3 3 6.300-6.300a4 4 0 005.400-5.400l-2.5 2.5-2.400-.6-.6-2.400z"/>',list:'<rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4V3h6v1M9 11h6M9 15h4"/>',test:'<rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4V3h6v1M9 13l2 2 4-4.5"/>',cone:'<path d="M10.5 4h3L18 19H6zM4 19.5h16M8.700 10h6.600M7.5 14.5h9"/>',again:'<path d="M4 12a8 8 0 0114-5.300M18 3v4h-4M20 12a8 8 0 01-14 5.300M6 21v-4h4"/>',
+tv:'<rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/>',grid:'<rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><path d="M14 14l5 5M19 14l-5 5"/>',gauge:'<path d="M4 16a8 8 0 1116 0M12 16l4-5"/><circle cx="12" cy="16" r="1.200"/>',video:'<rect x="3" y="7" width="12" height="10" rx="2"/><path d="M15 11l6-3v8l-6-3"/>',
+person:'<circle cx="12" cy="8" r="3.5"/><path d="M5 20c.7-4 3.5-6 7-6s6.300 2 7 6"/>',bolt:'<path d="M13 3L5 13.5h6.5L10.5 21 19 10h-6.5z"/>',door:'<path d="M6 21V3h11v18M3.5 21h17M13.5 12h.01"/>',wall:'<rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 9.700h18M3 14.300h18M9 5v4.700M15 5v4.700M12 9.700v4.600M9 14.300V19M15 14.300V19"/>',drop:'<path d="M12 3.5s6 6.700 6 11a6 6 0 01-12 0c0-4.300 6-11 6-11z"/>',
+node:'<circle cx="12" cy="12" r="3"/><path d="M12 9V4M12 15v5M9 12H4M15 12h5"/>',amp:'<path d="M6 5l13 7-13 7z"/>',tap:'<rect x="6" y="4" width="12" height="9" rx="2"/><path d="M9 13v7M12 13v7M15 13v7"/>',spk:'<path d="M4 9.5h3.5L12 5.5v13L7.5 14.5H4zM15.5 9a4 4 0 010 6M18 6.5a8 8 0 010 11"/>',mute:'<path d="M4 9.5h3.5L12 5.5v13L7.5 14.5H4zM16 9.5l5 5M21 9.5l-5 5"/>',chat:'<path d="M4 5h16v11H11l-4.5 4v-4H4z"/><path d="M9.5 9.300a2.5 2.5 0 114 2c-.9.600-1.5 1-1.5 1.700M12 14h.01"/>',
+up:'<path d="M12 20V6M6 11l6-6 6 6M5 3h14"/>',rain:'<path d="M7 14a4 4 0 01.5-8 5.5 5.5 0 0110.300 1.700A3.200 3.200 0 0117 14zM8 17l-1 3M12.5 17l-1 3M17 17l-1 3"/>',mid:'<path d="M3 12h18M7 8l-4 4 4 4M17 8l4 4-4 4M12 5v14"/>',drill:'<path d="M3 6h11v5H8v6H5v-6H3zM14 7.5h4M18 8.5h4"/>',paw:'<circle cx="7" cy="10" r="1.700"/><circle cx="12" cy="7.5" r="1.700"/><circle cx="17" cy="10" r="1.700"/><path d="M8 17.5c0-2.5 1.800-4.5 4-4.5s4 2 4 4.5c0 2-2.5 1-4 1s-4 1-4-1z"/>',lift:'<path d="M3 12h18M6 8v8M18 8v8M3.5 10v4M20.5 10v4"/>',note:'<path d="M5 4h10l4 4v12H5zM14 4v5h5M8.5 13h7M8.5 16.5h4"/>',
+gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.300 5.300l2.100 2.100M16.600 16.600l2.100 2.100M5.300 18.700l2.100-2.100M16.600 7.400l2.100-2.100"/>',cloud:'<path d="M7 18a4 4 0 01.5-8 5.5 5.5 0 0110.300 1.700A3.200 3.200 0 0117 18z"/>',rule:'<path d="M3 15L15 3l6 6L9 21zM7 11l2 2M10 8l2 2M13 5l2 2"/>',road:'<path d="M8 4L4 20M16 4l4 16M12 5v2M12 11v2M12 17v2"/>',dot:'<circle cx="12" cy="12" r="4"/>',cam:'<path d="M4 8h3.5L9 6h6l1.5 2H20v11H4z"/><circle cx="12" cy="13" r="3.5"/>'},
+M={'✅':'ok','❌':'no','⚠':'warn','🚫':'ban','⛔':'ban','🛑':'ban','📵':'ban','🏠':'house','🏡':'house','🏚':'house','🏢':'bldg','💡':'light','🔆':'light','📦':'box','📶':'sig','🔌':'plug','🔀':'split','📡':'ant','📱':'phone','🌐':'globe','⏳':'clock','⏱':'clock','🚚':'truck','🚗':'truck','🔧':'tool','🧰':'tool','🛠':'tool','🔩':'drill','🪛':'drill','🧪':'test','📋':'list','🚧':'cone','♻':'again','🔁':'again','📺':'tv','🧩':'grid','🐢':'gauge','🎥':'video','🎬':'video','🧑':'person','👷':'person','⚡':'bolt','🚪':'door','🧱':'wall','💧':'drop','🔴':'node','🔺':'amp','🟪':'tap','🔊':'spk','🔈':'spk','🔉':'spk','🔇':'mute','💭':'chat','🔝':'up','🌧':'rain','⛈':'rain','↔':'mid','🐕':'paw','🐶':'paw','🐾':'paw','🏋':'lift','🦵':'lift','📝':'note','⚙':'gear','☁':'cloud','📷':'cam','🪜':'tool','🏘':'house','📏':'rule','🛣':'road'},
+KEEP={ok:1,no:1,warn:1,ban:1},ASIS={gear:1,cloud:1},
+/* pictographs that are ordinary symbols here: leave them */
+SKIP='©®™‼⁉ℹ↔↕↖↗↘↙↩↪▪▫▶◀◻◼◽◾✓✔✕✖✗✘★☆☎♀♂⤴⤵〰',
+RX=/(?:\p{Extended_Pictographic}|[\u{1F1E6}-\u{1F1FF}])[\uFE0F\u{1F3FB}-\u{1F3FF}]*(?:\u200D\p{Extended_Pictographic}[\uFE0F\u{1F3FB}-\u{1F3FF}]*)*/gu,NS='http://www.w3.org/2000/svg';
+function has(s){RX.lastIndex=0;var m;while(m=RX.exec(s))if(SKIP.indexOf(m[0][0])<0||/\uFE0F/.test(m[0])&&'↔'.indexOf(m[0][0])>=0)return true;return false}
+function key(e){return M[e.replace(/[\uFE0F\u{1F3FB}-\u{1F3FF}]/gu,'')]||M[String.fromCodePoint(e.codePointAt(0))]}
+function icon(k){return'<svg class="ei ei-'+k+'" viewBox="0 0 24 24" aria-hidden="true">'+P[k]+'</svg>'}
+function bare(e){return SKIP.indexOf(e[0])>=0&&!(e[0]==='↔'&&/\uFE0F/.test(e))}
+function text(n){var s=n.nodeValue,p=n.parentNode;if(!p||!has(s))return;
+ if(p.closest('svg')){svgText(n,p);return}
+ if(p.closest('script,style,select,textarea,.ei'))return;
+ var rest=s.replace(RX,function(e){return bare(e)?e:''}).trim(),f=D.createDocumentFragment(),i=0,m,out='';
+ var quiet=p.closest('h2,h3,.sc-links,.tu-sc');
+ function push(t){if(t)f.appendChild(D.createTextNode(t))}
+ RX.lastIndex=0;while(m=RX.exec(s)){var e=m[0];if(bare(e))continue;var k=key(e),lead=s.slice(i,m.index);i=m.index+e.length;
+  if(e[0]==='⬇'||e[0]==='⬆'){push(lead+(e[0]==='⬇'?'↓':'↑'));continue}
+  push(lead);
+  if(!rest&&!quiet&&!(p.childNodes.length>1&&/^(B|H3|H4|P)$/.test(p.nodeName)&&!KEEP[k]))k=k||'dot';else if(quiet||!(KEEP[k]||ASIS[k])){while(s[i]===' ')i++;continue}
+  var w=D.createElement('span');w.innerHTML=icon(k);f.appendChild(w.firstChild)}
+ push(s.slice(i));p.replaceChild(f,n)}
+function svgText(n,t){var s=n.nodeValue,rest=s.replace(RX,function(e){return bare(e)?e:''}).trim(),e;RX.lastIndex=0;e=RX.exec(s);if(!e)return;var k=key(e[0]);
+ if(rest||!k){n.nodeValue=s.replace(RX,function(q){return bare(q)?q:q[0]==='⬇'?'↓':q[0]==='⬆'?'↑':KEEP[key(q)]&&q[0]==='⚠'?'':''}).replace(/^\s+/,'');return}
+ if(t.nodeName!=='text'){n.nodeValue='';return}
+ var z=(parseFloat(getComputedStyle(t).fontSize)||16)*1.150,x=+t.getAttribute('x')||0,y=+t.getAttribute('y')||0,a=getComputedStyle(t).textAnchor,g=D.createElementNS(NS,'svg');
+ g.setAttribute('viewBox','0 0 24 24');g.setAttribute('class','ei-s '+(t.getAttribute('class')||''));g.setAttribute('x',a==='middle'?x-z/2:a==='end'?x-z:x);g.setAttribute('y',y-z*.86);g.setAttribute('width',z);g.setAttribute('height',z);if(t.getAttribute('transform'))g.setAttribute('transform',t.getAttribute('transform'));
+ g.innerHTML=P[k];n.nodeValue='';t.parentNode.insertBefore(g,t.nextSibling)}
+function walk(r){if(r.nodeType===3){text(r);return}if(r.nodeType!==1||r.closest('script,style'))return;
+ var w=D.createTreeWalker(r,4),a=[],n;while(n=w.nextNode())if(has(n.nodeValue))a.push(n);a.forEach(text);
+ [].forEach.call(r.querySelectorAll('.tu-line>div[data-i]'),function(e){var k=key(e.getAttribute('data-i'));e.removeAttribute('data-i');e.insertAdjacentHTML('afterbegin','<span class="ei-p">'+icon(k||'dot')+'</span>')})}
+function go(){[].forEach.call(D.querySelectorAll('section.mod'),function(s){walk(s);
+ new MutationObserver(function(l){l.forEach(function(m){if(m.type==='characterData')text(m.target);else[].forEach.call(m.addedNodes,walk)})}).observe(s,{childList:true,subtree:true,characterData:true})})}
+if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',go);else go();
+})();
