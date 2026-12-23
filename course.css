@@ -199,13 +199,12 @@ html.v3[data-theme="color"][data-mode].nl section.mod.mod.mod.mod .card.qladv{ba
 html.v3 section.mod>.scriptbtn{justify-self:start;margin-top:24px}
 /* text that was too pale to read */
 html.v3[data-theme="color"][data-mode].nl section.mod.mod.mod .tl-buy a,html.v3[data-theme="color"][data-mode].nl section.mod.mod.mod a.xgo,html.v3[data-theme="color"][data-mode].nl section.mod.mod.mod a.wf-run{color:var(--bg)!important;background:var(--ink)!important;border-radius:8px;font-weight:500;text-decoration:none!important}
-html.v3[data-theme="color"].nl section.mod.mod.mod .mhead .cs-print{background:none!important;border:1px solid var(--line)!important;color:var(--v3i)!important}
 html.v3[data-mode=dark] :is(.dbseg,.adv-row,.card) button.on:is(.dbseg button,.qlr,[class^=ql]),html.v3[data-mode=dark] #m-quality button.qlr[aria-pressed=true],html.v3[data-mode=dark] .dbseg button.on{color:#0a1922!important}
 html.v3[data-mode=light] #m-quality :is(span.qa,h4.qa,.qa span:first-child){color:#a8520a!important}html.v3[data-mode=light] #m-quality :is(span.qp,h4.qp,.qp span:first-child){color:#0b7285!important}html.v3[data-mode=light] #m-quality :is(span.qf,h4.qf,.qf span:first-child){color:#6a3fc4!important}html.v3[data-mode=light] #m-quality .tubcap span:last-of-type{color:var(--bad)!important}html.v3[data-mode=light] #m-quality .verd.g{color:var(--acc)!important}
 html.v3 .sf-res b{color:var(--ink)!important}html.v3[data-mode=light] .sf-lab.y{color:#0a6b43!important;background:#dff3e8!important}html.v3[data-mode=light] .sf-lab.n{color:#9c2f08!important;background:#fbe6dc!important}
 html.v3 .eq-tier b,html.v3 .stat.nl-box b{color:var(--ink)!important}html.v3 .wgrp :is(span,em){color:var(--mut)!important}html.v3 .bd-rank span{color:var(--mut)!important}
 html.v3[data-mode=light] #m-basics :is(.box h3,.own.plant){color:#6a3fc4!important}html.v3 .see .h{color:var(--mut)!important}html.v3 #m-glossary .gi .go{color:var(--ink)!important}
-html.v3 .od-n{color:#0c2230!important;background:#fff!important;border:1px solid var(--line)}html.v3[data-mode=light] #m-cheat td:first-child{color:var(--ink)!important}html.v3 .bt-leg span{color:var(--mut)!important}
+html.v3 .od-n{color:#0c2230!important;background:#fff!important;border:1px solid var(--line)}html.v3 .bt-leg span{color:var(--mut)!important}
 html.v3[data-mode=dark] #m-quality .qlr button.on{color:#0a1922!important}
 /* phone home page */
 html.v3 #m-start>.hero.mhead{background:none!important;color:var(--ink)!important;padding:8px 0 0!important;border-radius:0!important;box-shadow:none!important;margin-bottom:16px}
