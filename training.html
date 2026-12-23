@@ -5338,7 +5338,8 @@ new MutationObserver(draw2).observe(document.documentElement,{attributes:true,at
         ['Apple iPhone','iPhone 14 (all models)',6],['Apple iPhone','iPhone 13 (all models)',6],['Apple iPhone','iPhone 12 (all models)',6],['Apple iPhone','iPhone 11 (all models)',6],['Apple iPhone','iPhone SE (2020 / 2022)',6],['Apple iPhone','iPhone XR / XS',5],
         ['Samsung Galaxy','Galaxy S26 / S26+ / S26 Ultra',7],['Samsung Galaxy','Galaxy S26 FE',6.5],['Samsung Galaxy','Galaxy S25 / S25+ / S25 Ultra',7],['Samsung Galaxy','Galaxy S24 Ultra',7],['Samsung Galaxy','Galaxy S24 / S24+',6.5],['Samsung Galaxy','Galaxy S23 / S23+ / S23 Ultra',6.5],
         ['Samsung Galaxy','Galaxy S22 / S22+ / S22 Ultra',6.5],['Samsung Galaxy','Galaxy S21 / S21+',6],['Samsung Galaxy','Galaxy Z Fold7 / Z Flip7',7],['Samsung Galaxy','Galaxy Z Fold6',6.5],['Samsung Galaxy','Galaxy A56',6],['Samsung Galaxy','Galaxy A15 / A16 / A17',5],
-        ['Google Pixel','Pixel 10 Pro / 10 Pro XL',7],['Google Pixel','Pixel 10',6.5],['Google Pixel','Pixel 10a / 9a',6.5],['Google Pixel','Pixel 11 Pro Fold',7],['Google Pixel','Pixel 10 Pro Fold',7],['Google Pixel','Pixel 9 Pro Fold',7]], /* saved picks go by position: add new phones at the end */ GK={4:'w4',5:'w5',6:'w6',6.5:'w6e',7:'w7'}, GN={4:'Wi-Fi 4',5:'Wi-Fi 5',6:'Wi-Fi 6',6.5:'Wi-Fi 6E',7:'Wi-Fi 7'};
+        ['Google Pixel','Pixel 10 Pro / 10 Pro XL',7],['Google Pixel','Pixel 10',6.5],['Google Pixel','Pixel 10a / 9a',6.5],['Google Pixel','Pixel 11 Pro Fold',7],['Google Pixel','Pixel 10 Pro Fold',7],['Google Pixel','Pixel 9 Pro Fold',7],['Google Pixel','Pixel 11 Pro / 11 Pro XL',7],['Google Pixel','Pixel 11',6.5],['Google Pixel','Pixel 9 Pro / 9 Pro XL',7],['Google Pixel','Pixel 9',7]], /* saved picks go by position: add new phones at the end, then put them in menu order in PHO */ GK={4:'w4',5:'w5',6:'w6',6.5:'w6e',7:'w7'}, GN={4:'Wi-Fi 4',5:'Wi-Fi 5',6:'Wi-Fi 6',6.5:'Wi-Fi 6E',7:'Wi-Fi 7'};
+      var PHO=PH.map(function(_,i){ return i; }).slice(0,30).concat([36,33,37,30,34,31,32,38,35,39]);
       var LP=[['Wi-Fi 4 laptop (N150 / N300)','Laptop Wi-Fi 4 (N150 / N300)',4,0,''],['Other Wi-Fi 5 laptop (AC600–AC1300)','Otra laptop Wi-Fi 5 (AC600–AC1300)',5,0,''],
         ['Budget USB dongle (Wi-Fi 5)','Adaptador USB económico (Wi-Fi 5)',5,0,''],['“Nano” USB adapter, 1x1 (Wi-Fi 5)','Adaptador USB “nano”, 1x1 (Wi-Fi 5)',5,0,'x1'],
         ['Intel AX200 / AX201, Killer AX1650','Intel AX200 / AX201, Killer AX1650',6,0,''],['Other Wi-Fi 6 laptop (AX1800–AX3000)','Otra laptop Wi-Fi 6 (AX1800–AX3000)',6,0,''],
@@ -5382,7 +5383,7 @@ new MutationObserver(draw2).observe(document.documentElement,{attributes:true,at
           if(x==='w'){ [['xm',D.pxm],['x1',D.px1],['1g',D.p1],['mg',D.pmg]].forEach(function(o){ var e=document.createElement('option'); e.value=o[0]; e.textContent=o[1]; sl.appendChild(e); }); sl.value=port; sl.addEventListener('change',function(){ port=sl.value; paint(); }); }
           else { var e0=document.createElement('option'); e0.value=''; e0.textContent=D.withPh; sl.appendChild(e0); var g=null;
             function add(lbl,val,txt){ if(!g||g.label!==lbl){ g=document.createElement('optgroup'); g.label=lbl; sl.appendChild(g); } var e=document.createElement('option'); e.value=val; e.textContent=txt; g.appendChild(e); }
-            PH.forEach(function(p,i){ add(p[0],'p:'+i,p[1]+' · '+GN[p[2]]); });
+            PHO.forEach(function(i){ var p=PH[i]; add(p[0],'p:'+i,p[1]+' · '+GN[p[2]]); });
             LPG.forEach(function(q){ q[1].forEach(function(i){ add(D.lap+' · '+q[0],'l:'+i,LP[i][ES?1:0]); }); });
             MAC.forEach(function(p,i){ add('MacBook','m:'+i,p[0]+' · '+GN[p[1]]); });
             [[4,'Wi-Fi 4'],[5,'Wi-Fi 5'],[6,'Wi-Fi 6'],[6.5,'Wi-Fi 6E'],[7,'Wi-Fi 7']].forEach(function(q){ add(D.type,'g:'+q[0],q[1]); });
@@ -5454,7 +5455,7 @@ new MutationObserver(draw2).observe(document.documentElement,{attributes:true,at
       var mG=seg($('wf-bg'),Object.keys(GW).map(function(k){ return [k,k]; }),gw,function(k){ gw=k; paint(); });
       var mC=seg($('wf-bc'),CON.map(function(c){ return [c[0],T.c[c[0]]]; }),con,function(k){ con=k; if(ph) ph.value=''; if(lp) lp.value=''; if(mc) mc.value=''; paint(); });
       var ph=$('wf-phone'); if(ph){ var grp=null; ph.innerHTML='<option value="">'+ph.getAttribute('data-ph')+'</option>';
-        PH.forEach(function(p,i){ if(!grp||grp.label!==p[0]){ grp=document.createElement('optgroup'); grp.label=p[0]; ph.appendChild(grp); } var o=document.createElement('option'); o.value=i; o.textContent=p[1]+' · '+GN[p[2]]; grp.appendChild(o); });
+        PHO.forEach(function(i){ var p=PH[i]; if(!grp||grp.label!==p[0]){ grp=document.createElement('optgroup'); grp.label=p[0]; ph.appendChild(grp); } var o=document.createElement('option'); o.value=i; o.textContent=p[1]+' · '+GN[p[2]]; grp.appendChild(o); });
         ph.addEventListener('change',function(){ if(ph.value!==''){ con=GK[PH[+ph.value][2]]; if(lp) lp.value=''; if(mc) mc.value=''; } paint(); }); }
       /* Dec 19: laptops / Wi-Fi adapters (tiers from typical real-world adapter speeds). [EN, ES, Wi-Fi gen, speed cap when it runs at its own gen (0 = tier default), note] */
       var lp=$('wf-lap'); if(lp){ lp.innerHTML='<option value="">'+lp.getAttribute('data-ph')+'</option>';

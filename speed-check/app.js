@@ -105,7 +105,7 @@ function test(){if(run){stop();paint();return}err='';s.meas='';$('meas').value='
  if(!$('cust').open)scrollTo({top:0,behavior:'smooth'});paint()}
 const HOME='https://itg-metrics.github.io/team-metrics/speed-check/';
 function qr(){const q=SCqr(HOME+'?'+new URLSearchParams({p:s.plan,g:s.gw,d:s.dev,l:s.lang}));$('qrs').setAttribute('viewBox',`-4 -4 ${q.n+8} ${q.n+8}`);$('qrs').innerHTML=`<rect x="-4" y="-4" width="${q.n+8}" height="${q.n+8}" fill="#fff"/><path d="${q.d}" fill="#000"/>`}
-const IDS={phone:PH.map((_,i)=>'p:'+i),mac:MAC.map((_,i)=>'m:'+i),lap:LPG.flatMap(g=>g[1]).map(i=>'l:'+i),other:['g:7','g:6.5','g:6','g:5','g:4','e:emg','e:e1','e:e100']};
+const IDS={phone:PHO.map(i=>'p:'+i),mac:MAC.map((_,i)=>'m:'+i),lap:LPG.flatMap(g=>g[1]).map(i=>'l:'+i),other:['g:7','g:6.5','g:6','g:5','g:4','e:emg','e:e1','e:e100']};
 function rows(){const X=T(),q=$('q').value.trim().toLowerCase().split(/\s+/).filter(Boolean);$('q').placeholder=X.find;$('q').setAttribute('aria-label',X.find);
  chips($('kinds'),Object.entries(X.kinds),kind,k=>{kind=k;rows();$('list').scrollTop=0});
  const row=id=>{const d=dev(id),c=calc(1e5,s.gw,d);return`<button type="button" class="r" data-id="${id}"${id===s.dev?' aria-current="true"':''}><b>${esc(d.n)}</b><small>${esc(d.w?X.cable:d.k==='other'?d.sub:GN[d.g])}</small><em>~${fmt(c.res)}</em></button>`};
