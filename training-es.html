@@ -641,7 +641,7 @@ section.mod.xmt .card{grid-column:1/-1 !important}
 @container (max-width:480px){#m-ladder .lad-g.park-g{grid-template-columns:1fr}#m-ladder .lad-g.park-g>div:nth-child(5){grid-column:span 1}}
 </style>
 <style id="wonder-css">.wonder{grid-column:1/-1;display:flex;gap:12px;align-items:flex-start;padding:12px 16px;border-radius:8px;border:1px solid color-mix(in srgb,#56c8d6 45%,var(--line));background:color-mix(in srgb,#56c8d6 9%,var(--panel2));font-size:15px;line-height:1.5}.wonder .wq{font-size:20px;line-height:1.2}.wonder b{display:block;margin-bottom:2px}.wonder .wl{font-size:13px;letter-spacing:normal;text-transform:none;color:var(--mut);font-weight:600}</style>
-<link rel="stylesheet" href="course.css?v=7"><script src="course.js?v=10"></script><script defer src="ribbon.js?v=2"></script><script defer src="qot-wheel.js?v=1"></script>
+<link rel="stylesheet" href="course.css?v=8"><script src="course.js?v=11"></script><script defer src="ribbon.js?v=2"></script><script defer src="qot-wheel.js?v=1"></script>
 </head>
 <body>
 
@@ -8936,7 +8936,7 @@ function grpLabel(g){ return g.n+' · '+g.name; }
     var cards=[].slice.call(mgridEl.querySelectorAll('.mcard'));
 
     // Desktop home board (design C1): one card per group, one tile per module; repainted with the progress below.
-    var DKL={xm:"Guía de la app XM",exp:"Después de Avanzado",adv:"Después del examen final",done:'Hecho',next:'Sigue',mod:'MÓDULO',of:' de ',dn:' hechos',ref:'Referencia',mods:' módulos hechos',locked:'EN LÍNEA',start:'▶ Empezar: ',cont:'▶ Continuar: ',all:'Todos los módulos hechos. Haga el examen final →',sub:function(g,m){return g+' grupos · '+m+' módulos · de lo más fácil a lo más difícil';}}, dkTiles=[], dkGroups=[];
+    var DKL={xm:"Guía de la app XM",exp:"Después de Avanzado",adv:"Después del examen final",done:'Hecho',next:'Sigue',mod:'MÓDULO',of:' de ',dn:' hechos',ref:'Referencia',mods:' módulos hechos',locked:'EN LÍNEA',start:'▶ Empezar: ',cont:'▶ Continuar: ',all:'Todos los módulos hechos. Haga el examen final →',sub:function(){return nums.length+' lecciones, de lo más fácil a lo más difícil';}}, dkTiles=[], dkGroups=[];
     (function(){
       var board=document.getElementById('dk-board'); if(!board) return;
       var cardOf={}; cards.forEach(function(c){ cardOf[c.getAttribute('data-id')]=c; });
@@ -8956,13 +8956,13 @@ function grpLabel(g){ return g.n+' · '+g.name; }
       });
       var sub=document.getElementById('dk-sub'); if(sub) sub.textContent=DKL.sub(GROUPS.length,MODS.filter(function(m){ return m.code; }).length);
     })();
-    function dkPaint(n,tot,resume,rm){
+    function dkPaint(n,tot,resume,rm,ex){
       if(!dkTiles.length) return;
       dkTiles.forEach(function(a){ var id=a.getAttribute('data-id'), d=!!P.done[id], nx=!d&&id===resume&&n<tot; a.classList.toggle('done',d); a.classList.toggle('next',nx); a.querySelector('.dk-st').textContent=d?DKL.done:(nx?DKL.next:''); });
       dkGroups.forEach(function(o){ var d=o.ids.filter(function(id){ return P.done[id]; }).length, t=o.ids.length;
         o.el.querySelector('small').textContent=t?d+DKL.of+t+DKL.dn:(o.g.n===7?DKL.adv:o.g.n===8?DKL.exp:o.g.n===9?DKL.xm:DKL.ref); o.el.querySelector('.dk-ring').setAttribute('stroke-dasharray',(t?d/t*113.1:0).toFixed(1)+' 113.1'); });
       var pct=Math.round(n/tot*100), el=function(i){ return document.getElementById(i); };
-      el('dk-pct').textContent=pct; el('dk-bar').style.width=pct+'%'; el('dk-meta').textContent=n+DKL.of+tot+DKL.mods; el('dk-lock').textContent=DKL.locked;
+      el('dk-pct').textContent=pct; el('dk-bar').style.width=pct+'%'; el('dk-meta').textContent=n+DKL.of+tot+(ex?' esenciales completas':DKL.mods); el('dk-lock').textContent=DKL.locked;
       var go=el('dk-go'); if(rm&&n<tot){ go.textContent=(n||P.last?DKL.cont:DKL.start)+(rm.code?rm.code+' · ':'')+rm.title; go.href='#'+rm.id; } else { go.textContent=DKL.all; go.href='#quiz'; }
     }
     var box=document.createElement('div'); box.className='card rf-prog'; var slot=document.getElementById('rf-prog-slot'); if(slot) slot.appendChild(box); else mgridEl.parentNode.insertBefore(box,mgridEl);
@@ -8973,12 +8973,13 @@ function grpLabel(g){ return g.n+' · '+g.name; }
         if(!ids.length){ c.textContent=''; return; } var d=ids.filter(function(id){ return P.done[id]; }).length; c.textContent=d+' de '+ids.length+' hechos'; h.classList.toggle('done',d===ids.length); });
       var n=nums.filter(function(m){ return P.done[m.id]; }).length, next=nums.filter(function(m){ return !P.done[m.id]; })[0];
       var resume=P.last && !P.done[P.last] && nums.some(function(m){ return m.id===P.last; }) ? P.last : (next?next.id:'');
+      var ex=window.RFV2&&RFV2.ess?RFV2.ess(P.done,P.last):null, n0=ex?ex.n:n, t0=ex?ex.tot:nums.length; if(ex) resume=ex.next;
       var rm=MODS.filter(function(m){ return m.id===resume; })[0];
-      box.innerHTML='<div class="rf-prog-top"><div class="fq-bar"><i style="width:'+(n/nums.length*100)+'%"></i></div><span class="fq-meta">'+n+' de '+nums.length+' módulos hechos</span></div>'+
-        (rm&&n<nums.length?'<button class="rf-go">'+(n||P.last?'▶ Continuar: ':'▶ Empezar: ')+(rm.code?'Módulo '+rm.code+' · ':'')+rm.title+'</button>':(n===nums.length?'<p style="margin:8px 0 0">Todos los módulos hechos. 🎉 <a href="#quiz" style="color:var(--dot)">Haz el examen final →</a></p>':''))+
+      box.innerHTML='<div class="rf-prog-top"><div class="fq-bar"><i style="width:'+(n0/t0*100)+'%"></i></div><span class="fq-meta">'+n0+' de '+t0+''+(ex?' lecciones esenciales completas':' módulos hechos')+'</span></div>'+
+        (rm&&n0<t0?'<button class="rf-go">'+(n0||P.last?'▶ Continuar: ':'▶ Empezar: ')+(rm.code?'Módulo '+rm.code+' · ':'')+rm.title+'</button>':(n0===t0?'<p style="margin:8px 0 0">Todos los'+(ex?' lecciones esenciales completas':' módulos hechos')+'. 🎉 <a href="#quiz" style="color:var(--dot)">Haz el examen final →</a></p>':''))+
         '<div class="rf-foot">'+(n?' <button class="rf-reset">↺ Borrar progreso</button>':'')+'<span class="rf-flow"></span></div>';
       var fl=box.querySelector('.rf-flow'), sv=document.querySelector('#m-start .st-flow'); if(fl&&sv){ var cl=sv.cloneNode(true); cl.removeAttribute('class'); fl.appendChild(cl); }
-      dkPaint(n,nums.length,resume,rm);
+      dkPaint(n0,t0,resume,rm,ex);
       var g=box.querySelector('.rf-go'); if(g) g.addEventListener('click',function(){ location.hash=resume; });
       var r=box.querySelector('.rf-reset'); if(r) r.addEventListener('click',function(){ P={done:{},last:''}; save(); paint(); if(window.__mbarUpd) window.__mbarUpd(); push(); });
     }
@@ -8995,6 +8996,7 @@ function grpLabel(g){ return g.n+' · '+g.name; }
       var n=nums.filter(function(m){ return P.done[m.id]; }).length;
       fetch(SY.url+'&'+mask,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields:{done:{mapValue:{fields:f}},at:{timestampValue:new Date().toISOString()},lang:{stringValue:'es'},kind:{stringValue:SY.kind},tot:{integerValue:String(nums.length)},n:{integerValue:String(n)}}})}).catch(function(){});
     },800); }
+    window.__rfPaint=paint;
     window.__rfDone=function(id){ if(P.done[id]) return; P.done[id]=1; save(); paint(); if(window.__mbarUpd) window.__mbarUpd(); push(); };
     window.__rfReset=function(){ if(!confirm('¿Reiniciar tu progreso del curso? Todos los módulos vuelven a quedar sin hacer (el resultado del examen final, si ya se registró, se queda).')) return; P.done={}; P.last=''; save(); try{ localStorage.removeItem('rf-quiz-best'); }catch(e){} paint(); if(window.__mbarUpd) window.__mbarUpd(); push(); location.hash=''; window.scrollTo(0,0); };
     if(SY.url) fetch(SY.url).then(function(r){ return r.ok?r.json():(r.status===404?{}:null); }).then(function(d){ if(!d) return;

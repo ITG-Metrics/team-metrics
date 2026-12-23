@@ -117,7 +117,7 @@ new MutationObserver(say).observe(t,{attributes:true,subtree:true,attributeFilte
 <body>
 <div id="dash-root">
 <div class="snap-bar">
-<p class="snap-stamp">Snapshot of May 22, 2026 to Nov 13, 2026, made Nov 15, 2026. This copy does not update by itself.</p><script>if (window.SC_STAMP) document.currentScript.previousElementSibling.textContent = window.SC_STAMP;</script>
+<p class="snap-stamp"></p><script>(function(){var m=/, made (.+?)\. /.exec((window.SC_STAMP||'')+' ');if(m)document.currentScript.previousElementSibling.textContent='Updated '+m[1]})();</script>
 <nav class="theme-toggle team-toggle one" aria-label="Team"><a href="jim.html" aria-label="Team: Dillon. Switch to Jim." title="Switch to Jim"><span class="team-label">Team</span><b>Dillon</b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4 3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7"/></svg></a></nav>
 <div class="toggles">
 <div class="theme-toggle lang-toggle one" data-one role="group" aria-label="Language / Idioma / Lang">
@@ -4141,7 +4141,7 @@ html[lang="es"] .sc-l-es, html[lang="ht"] .sc-l-ht { display: inline; }
     [/^Tech (\w+) is at ([\d.]+%) FTR on (\d+) jobs\. They need (\d+) first-time fixes in a row, with no repeats, to reach ([\d.]+%) this month\.$/, (m) => `Teknisyen ${m[1]} gen ${m[2]} FTR sou ${m[3]} travay. Li bezwen ${m[4]} reparasyon premye fwa youn dèyè lòt, san repetisyon, pou rive ${m[5]} mwa sa a.`],
     [/^Tech (\w+) is at ([\d.]+%) FTR on (\d+) jobs, which meets the ([\d.]+%) target\.$/, (m) => `Teknisyen ${m[1]} gen ${m[2]} FTR sou ${m[3]} travay, sa ki rive nan objektif ${m[4]} an.`],
     [/^Surveys to ([A-Z][a-z]{2} \d{1,2}, \d{4})$/, (m) => `Sondaj jiska ${dateHT(m[1])}`],
-    [/^Snapshot of (.+) to (.+), made (.+)\. This copy does not update by itself\.$/, (m) => `Done depi ${dateHT(m[1])} rive ${dateHT(m[2])}, fè ${dateHT(m[3])}. Kopi sa a pa mete tèt li ajou poukont li.`],
+    [/^Updated ([A-Z][a-z]{2} \d{1,2}, \d{4})$/, (m) => `Mete ajou ${dateHT(m[1])}`],
     [/^(Tech \w+|Team), (.+?): (.+)$/, (m) => {
       const who = m[1] === 'Team' ? 'Ekip' : m[1].replace('Tech', 'Teknisyen');
       const v = m[3].replace('no data', 'pa gen done').replace(/ on (\d+) jobs$/, ' sou $1 travay').replace(/ on (\d+) surveys$/, ' sou $1 sondaj').replace(/ on (\d+) trouble calls$/, ' sou $1 apèl pou pwoblèm');
@@ -4292,7 +4292,7 @@ html[lang="es"] .sc-l-es, html[lang="ht"] .sc-l-ht { display: inline; }
     [/^Tech (\w+) is at ([\d.]+%) FTR on (\d+) jobs\. They need (\d+) first-time fixes in a row, with no repeats, to reach ([\d.]+%) this month\.$/, (m) => `El técnico ${m[1]} tiene ${m[2]} de FTR en ${m[3]} trabajos. Necesita ${m[4]} reparaciones a la primera seguidas, sin repeticiones, para llegar a ${m[5]} este mes.`],
     [/^Tech (\w+) is at ([\d.]+%) FTR on (\d+) jobs, which meets the ([\d.]+%) target\.$/, (m) => `El técnico ${m[1]} tiene ${m[2]} de FTR en ${m[3]} trabajos, lo que cumple la meta de ${m[4]}.`],
     [/^Surveys to ([A-Z][a-z]{2} \d{1,2}, \d{4})$/, (m) => `Encuestas al ${date(m[1])}`],
-    [/^Snapshot of (.+) to (.+), made (.+)\. This copy does not update by itself\.$/, (m) => `Datos del ${date(m[1])} al ${date(m[2])}, generado el ${date(m[3])}. Esta copia no se actualiza sola.`],
+    [/^Updated ([A-Z][a-z]{2} \d{1,2}, \d{4})$/, (m) => `Actualizado el ${date(m[1])}`],
     [/^(Tech \w+|Team), (.+?): (.+)$/, (m) => {
       const who = m[1] === 'Team' ? 'Equipo' : m[1].replace('Tech', 'Técnico');
       const v = m[3].replace('no data', 'sin datos').replace(/ on (\d+) jobs$/, ' en $1 trabajos').replace(/ on (\d+) surveys$/, ' en $1 encuestas').replace(/ on (\d+) trouble calls$/, ' en $1 llamadas de servicio');

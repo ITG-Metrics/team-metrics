@@ -153,8 +153,8 @@ function steps(){var P=$('prev'),N=$('next'),p=PT[here()];if(!LBL||!P||!N)return
 function stepping(){var P=$('prev'),N=$('next');if(!P||!N)return;
  document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#next,#prev,.mb-nx,.mb-pv');if(!b)return;var d=b.matches('#next,.mb-nx')?1:-1,id=here(),p=PT[id];
   if(p&&p.at+d>=0&&p.at+d<p.n){e.preventDefault();e.stopImmediatePropagation();part(id,p.at+d,true);return}
-  WAY=d;setTimeout(function(){WAY=0},400)},true);
- function arrive(){LBL=[P.textContent,N.textContent];var id=here(),p=PT[id];if(p&&WAY)part(id,WAY>0?0:p.n-1);else steps();WAY=0}
+  WAY=d;setTimeout(function(){WAY=0},400);var g=essStep(id,d);if(g){e.preventDefault();e.stopImmediatePropagation();location.hash=g}},true);
+ function arrive(){var id=here(),p=PT[id];LBL=essStep(id,1)?['← '+essName(essStep(id,-1)),essName(essStep(id,1))+' →']:[P.textContent,N.textContent];if(p&&WAY)part(id,WAY>0?0:p.n-1);else steps();WAY=0}
  addEventListener('hashchange',arrive);arrive();
  var u=window.__mbarUpd;if(u)window.__mbarUpd=function(){u();steps()}}
 
@@ -204,13 +204,26 @@ function searchUI(){
 
 /* ---------- three paths on the start page ---------- */
 var JOB=['calls','localize','windows','iscan','pixel','pht','cheat','glossary','lab-xm2'],LAB=['lab-call','lab-xm2'];
-var PATHS=[['new',L('New tech','Técnico nuevo'),L('Start here. Everything up to the final exam, in order.','Empieza aquí. Todo hasta el examen final, en orden.')],['job',L('On the job','En el trabajo'),L('Limits, calls and tools, one tap away.','Límites, llamadas y herramientas a un toque.')],['up',L('Level up','Sube de nivel'),L('Advanced, Expert and practice.','Avanzado, Experto y práctica.')]];
+/* Essentials (Dillon, Dec 23): the short path for a new tech, same lessons as the main course. Change the lists here; everything else follows.
+   While this path is on, Next, Previous and the Start / Continue button walk these lessons in this order. */
+var DAY=['uniform','ladder','score','xm-setup','xm-jobs'],WEEK=['basics','rx-tx','windows','drop','bond','iscan','pht','localize','leave'],ESS=DAY.concat(WEEK);
+var PATHS=[['ess',L('Essentials','Lo esencial'),L('The '+ESS.length+' lessons to know first. About an hour.','Las '+ESS.length+' lecciones que debes saber primero. Cerca de una hora.')],['new',L('Main course','Curso principal'),L('Everything up to the final exam, in order.','Todo hasta el examen final, en orden.')],['job',L('On the job','En el trabajo'),L('Limits, calls and tools, one tap away.','Límites, llamadas y herramientas a un toque.')],['up',L('Level up','Sube de nivel'),L('Advanced, Expert and practice.','Avanzado, Experto y práctica.')]];
 function line(d){return'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+d+'</svg>'}
-var VAN='<path d="M3 17V7a1 1 0 011-1h9v11M13 9h4l4 4v4h-2M9 17h6"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/>',LI={'lab-xm2':'<rect x="6" y="3" width="12" height="18" rx="2"/><path d="M9 6.5h6V11H9zM9 14.5h.01M12 14.5h.01M15 14.5h.01M9 17.5h.01M12 17.5h.01M15 17.5h.01"/>','ck-3':VAN,'lab-call':VAN,skills:'<circle cx="12" cy="9" r="5.5"/><path d="M8.5 13.5L7 21l5-2.8 5 2.8-1.5-7.5"/>'},BOX='<rect x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V6a1 1 0 011-1h4a1 1 0 011 1v2M3 13h18M10 13v2h4v-2"/>';
+var VAN='<path d="M3 17V7a1 1 0 011-1h9v11M13 9h4l4 4v4h-2M9 17h6"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/>',LI={'xm-setup':'<rect x="7" y="2.500" width="10" height="19" rx="2"/><path d="M11 18.500h2"/>','xm-jobs':'<path d="M12 15V4M8 8l4-4 4 4M4 14v5a1 1 0 001 1h14a1 1 0 001-1v-5"/>',uniform:'<path d="M9 4L4 6.500l1.500 4.500L8 10v10h8V10l2.500 1L20 6.500 15 4a3 3 0 01-6 0z"/>',score:'<circle cx="12" cy="12" r="8.500"/><circle cx="12" cy="12" r="4.500"/><path d="M12 12h.01"/>',basics:'<circle cx="12" cy="12" r="9"/><path d="M15.500 8.500l-2 5-5 2 2-5z"/>',localize:'<path d="M12 21s7-6.200 7-11.500a7 7 0 10-14 0C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/>',calls:'<path d="M6 3.500h3l1.500 4.500-2 1.500a11 11 0 006 6l1.500-2 4.500 1.500v3a2 2 0 01-2 2C11 20 4 13 4 5.500a2 2 0 012-2z"/>',glossary:'<path d="M5 4h11a3 3 0 013 3v13H8a3 3 0 01-3-3zM5 17a3 3 0 013-3h11"/>','lab-xm2':'<rect x="6" y="3" width="12" height="18" rx="2"/><path d="M9 6.5h6V11H9zM9 14.5h.01M12 14.5h.01M15 14.5h.01M9 17.5h.01M12 17.5h.01M15 17.5h.01"/>','ck-3':VAN,'lab-call':VAN,skills:'<circle cx="12" cy="9" r="5.5"/><path d="M8.5 13.5L7 21l5-2.8 5 2.8-1.5-7.5"/>'},BOX='<rect x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V6a1 1 0 011-1h4a1 1 0 011 1v2M3 13h18M10 13v2h4v-2"/>';
+V.path=function(){try{var p=localStorage.getItem('rf-path');
+ // once per device: someone who hasn't finished a lesson yet starts on the short path
+ if(!localStorage.getItem('rf-ess')){localStorage.setItem('rf-ess','1');if(!p||p==='new'&&!Object.keys(get('rf-progress',{}).done||{}).length){p='ess';localStorage.setItem('rf-path',p)}}
+ return p||'ess'}catch(e){return'ess'}};
+V.ess=function(done,last){if(V.path()!=='ess')return null;var left=ESS.filter(function(i){return!done[i]});return left.length?{n:ESS.length-left.length,tot:ESS.length,next:left.indexOf(last)>=0?last:left[0]}:null};
+function essStep(id,d){var i=V.path()==='ess'?ESS.indexOf(id):-1;return i<0?'':ESS[i+d]||'start'}
+function essName(id){return id==='start'?L('Essentials','Lo esencial'):(V.code[id]||'')+' '+$('m-'+id).getAttribute('data-title')}
 function paths(){
- for(var k in LI)$$('.mcard[data-id="'+k+'"] .e').forEach(function(e){if(!e.querySelector('svg'))e.innerHTML=line(LI[k])});
- var cur='new';try{cur=localStorage.getItem('rf-path')||'new'}catch(e){}
+ for(var k in LI)$$('.mcard[data-id="'+k+'"] .e').forEach(function(e){if(!e.querySelector('svg:not(.ei-dot)'))e.innerHTML=line(LI[k])});
+ var cur=V.path();
  function tile(id){var s=$('m-'+id);if(!s)return'';var c=document.querySelector('.mcard[data-id="'+id+'"] .e'),ic=c?c.innerHTML:'';return'<a class="v2-tile" data-g3v="'+(s.getAttribute('data-g3v')||'')+'" href="#'+id+'"><span aria-hidden="true">'+ic+'</span><span><small>'+(V.code[id]||'')+'</small>'+esc(s.getAttribute('data-title'))+'</span></a>'}
+ function essHtml(){var done=get('rf-progress',{}).done||{},n=ESS.filter(function(i){return done[i]}).length,blk=function(t,ids){return'<h3>'+t+' <small>'+ids.filter(function(i){return done[i]}).length+L(' of ',' de ')+ids.length+'</small></h3><div>'+ids.map(function(i){return tile(i).replace('class="v2-tile"','class="v2-tile'+(done[i]?' done':'')+'"')}).join('')+'</div>'};
+  return blk(L('Day 1: ready to ride along','Día 1: listo para salir a la ruta'),DAY)+blk(L('Week 1: do the job right','Semana 1: haz bien el trabajo'),WEEK)+
+  '<div class="v2-then"><p><b>'+(n===ESS.length?L('Essentials done. Keep going.','Lo esencial está completo. Sigue adelante.'):L('Then: finish the main course','Después: termina el curso principal'))+'</b>'+L('What you finish here already counts there. The final exam covers all of it.','Lo que termines aquí ya cuenta allá. El examen final cubre todo.')+'</p><button type="button" class="v2-main">'+L('Open the main course','Abrir el curso principal')+'</button></div>'}
  var boards=[$('dk-board'),$('mgrid')].filter(Boolean),bars=[];
  boards.forEach(function(bd,i){
   var bar=h('div','v2-paths'+(i?' m':' d'),PATHS.map(function(p){return'<button type="button" data-p="'+p[0]+'"><b>'+p[1]+'</b><span>'+p[2]+'</span></button>'}).join('')),ex=h('div','v2-x'+(i?' m':' d'));
@@ -219,11 +232,14 @@ function paths(){
  function set(p){cur=p;try{localStorage.setItem('rf-path',p)}catch(e){}document.documentElement.setAttribute('data-path',p);
   bars.forEach(function(b){$$('[data-p]',b[0]).forEach(function(x){x.setAttribute('aria-pressed',x.getAttribute('data-p')===p)});var ids=p==='job'?JOB:p==='up'?LAB:[];
    b[1].innerHTML=ids.length?'<h3>'+(p==='job'?L('Grab it and go','Para usar ya'):L('Practice','Práctica'))+'</h3><div>'+ids.map(tile).join('')+(p==='job'?'<a class="v2-tile" data-g3v="0" href="'+(ES?'tools-es.html':'tools.html')+'"><span aria-hidden="true">'+line(BOX)+'</span><span><small>'+L('Tools','Herramientas')+'</small>'+L('Calculators and checklists','Calculadoras y listas')+'</span></a>':'')+'</div>':''});
+  if(p==='ess')bars.forEach(function(b){b[1].innerHTML=essHtml()});if(window.__rfPaint)window.__rfPaint();
   $$('#dk-board .dk-grp').forEach(function(g){var t=g.querySelector('.dk-gh text'),n=t?+t.textContent:-1;g.classList.toggle('v2-off',!show(n,p))});
   $$('#mgrid .mlane').forEach(function(l){var n=+(l.querySelector('.mgrp')||l).getAttribute('data-g');l.classList.toggle('v2-off',!show(n,p))});
   var vis=$$('#mgrid .mlane').map(function(l){return!l.classList.contains('v2-off')});$$('.laydots button').forEach(function(b,i){b.classList.toggle('v2-off',!vis[i])});
-  var g=$('mgrid');if(g){g.scrollLeft=0;g.classList.toggle('v2-off',p==='job');g.style.height=''}$$('.laydots,.layswipe').forEach(function(x){x.classList.toggle('v2-off',p==='job')});dispatchEvent(new Event('resize'))}
+  var g=$('mgrid');if(g){g.scrollLeft=0;g.classList.toggle('v2-off',p==='job'||p==='ess');g.style.height=''}$$('.laydots,.layswipe').forEach(function(x){x.classList.toggle('v2-off',p==='job'||p==='ess')});dispatchEvent(new Event('resize'))}
  function show(n,p){return p==='new'?n>=0&&n<=5:p==='up'?n>=7:n<0}
+ addEventListener('hashchange',function(){if(cur==='ess'&&(here()===''||here()==='start'))bars.forEach(function(b){b[1].innerHTML=essHtml()})});addEventListener('rf-synced',function(){if(cur==='ess')set('ess')});
+ document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('.v2-main')){set('new');var b=bars.filter(function(x){return x[0].offsetParent})[0];if(b)to(b[0])}});
  set(cur)}
 
 /* ---------- phone charts: text people can read ---------- */

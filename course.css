@@ -353,3 +353,13 @@ html.v3.v3.v3.v3 #m-ug .od-appr-t,html.v3.v3.v3.v3 #m-ug .od-appr h3{color:var(-
 html.v3 .st-flag .ei{color:currentColor}
 @media(max-width:620px){html.v3 #m-cheat .ch-fd span{white-space:normal!important;max-width:88%}}
 html.v3 .wf-hero [fill="url(#wf-hg)"]{display:none}
+
+/* Essentials path (Dec 23) */
+html.v2 .v2-paths{grid-template-columns:repeat(4,minmax(0,1fr))}
+html.v3 .v2-x h3 small{font-size:14px;font-weight:400;color:var(--mut);margin-left:6px;letter-spacing:0}
+html.v3 .v2-tile.done::after{content:'';width:20px;height:20px;border-radius:50%;background:#0b7a4e url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 12.5l3.5 3.5L17 9'/%3E%3C/svg%3E") center/16px no-repeat;transform:translateY(-50%)}
+html.v2 .v2-x .v2-then{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px;padding:18px 20px;border-radius:8px;background:var(--panel2);margin:8px 0 28px}
+.v2-then p{margin:0;flex:1 1 300px;color:var(--mut);font-size:15px;line-height:1.45}.v2-then b{display:block;color:var(--ink);font-size:17px;font-weight:600}
+html.v2 .v2-then .v2-main{font:inherit;font-weight:600;min-height:44px;padding:8px 18px;border:0;border-radius:8px;background:var(--ink);color:var(--bg);cursor:pointer}
+html.v3 .v2-tile>span:first-child svg.ei{width:22px;height:22px;font-size:22px;margin:0}
+@media(min-width:601px){html.v3 .v2-paths button{display:flex;flex-direction:column;justify-content:flex-start;align-items:flex-start}}
