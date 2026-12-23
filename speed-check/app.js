@@ -40,7 +40,7 @@ const TX={en:{
   w10:[['','Haz clic en <b>Inicio</b> y luego en <b>Configuración</b>.'],['','Haz clic en <b>Red e Internet</b> y luego en <b>Wi-Fi</b>.'],['','Haz clic en la red a la que está conectada.'],['','Baja hasta <b>Descripción</b>. Esa es la tarjeta: búscala aquí.']],
   cmd:[['cmd-1','Haz clic en <b>Buscar</b> y escribe <b>cmd</b>.'],['cmd-2','Abre <b>Símbolo del sistema</b> (Command Prompt).'],['cmd-3','Escribe <code>netsh wlan show interfaces</code> y presiona Enter.'],['cmd-4','Lee <b>Descripción</b> (Description). Esa es la tarjeta: búscala aquí.']]}
 }};
-let s={lang:/^es/.test(navigator.language||'')?'es':'en',plan:1000,gw:'XB7',dev:'p:11',meas:'',rec:[]},kind='all',os='w11',cl='';
+const open=new Set();let s={lang:/^es/.test(navigator.language||'')?'es':'en',plan:1000,gw:'XB7',dev:'p:11',meas:'',rec:[]},kind='all',os='w11',cl='';
 try{Object.assign(s,JSON.parse(localStorage.getItem('speed-check')||'{}'),{meas:''})}catch(e){}
 if(!Array.isArray(s.rec))s.rec=[];
 let guest=false,run=null,live=0,err='';
@@ -110,10 +110,10 @@ function rows(){const X=T(),q=$('q').value.trim().toLowerCase().split(/\s+/).fil
  chips($('kinds'),Object.entries(X.kinds),kind,k=>{kind=k;rows();$('list').scrollTop=0});
  const row=id=>{const d=dev(id),c=calc(1e5,s.gw,d);return`<button type="button" class="r" data-id="${id}"${id===s.dev?' aria-current="true"':''}><b>${esc(d.n)}</b><small>${esc(d.w?X.cable:d.k==='other'?d.sub:GN[d.g])}</small><em>~${fmt(c.res)}</em></button>`};
  const hit=id=>{const d=dev(id),t=((d.grp||'')+' '+d.n+' '+(d.sub||'')+' '+(d.g?GN[d.g]:'')).toLowerCase(),z=t.replace(/[\s-]/g,'');return q.every(w=>t.includes(w)||z.includes(w.replace(/-/g,'')))};
- let h='',sec=(n,ids)=>{ids=ids.filter(hit);if(ids.length)h+='<h3>'+esc(n)+'</h3>'+ids.map(row).join('')};
- const on=k=>kind==='all'||kind===k,rec=s.rec.filter(i=>dev(i));if(kind==='all'&&!q.length&&rec.length)sec(X.recent,rec);
+ let h='',sec=(n,ids,fix)=>{ids=ids.filter(hit);if(!ids.length)return;const o=fix||q.length||open.has(n);h+=fix||q.length?'<h3>'+esc(n)+'</h3>'+ids.map(row).join(''):`<div class="g"><button type="button" class="gh" data-g="${esc(n)}" aria-expanded="${!!o}"><b>${esc(n)}</b><small>${ids.length}</small><svg class="i" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>${o?ids.map(row).join(''):''}</div>`};
+ const on=k=>kind==='all'||kind===k,rec=s.rec.filter(i=>dev(i));if(kind==='all'&&!q.length&&rec.length)sec(X.recent,rec,1);
  if(kind==='lap'||kind==='all'&&q.length)h+=kind==='lap'&&!q.length?`<button type="button" class="btn howb" id="howb">${X.how}</button>`:'';
- if(on('phone'))[...new Set(PH.map(p=>p[0]))].forEach(g=>sec(g,IDS.phone.filter(i=>dev(i).grp===g)));if(on('mac'))sec(X.mac,IDS.mac);
+ if(on('phone'))[...new Set(PH.map(p=>p[0]))].forEach(g=>sec(g,IDS.phone.filter(i=>dev(i).grp===g)));if(on('mac'))sec(X.mac,IDS.mac,kind==='mac');
  if(on('lap'))LPG.forEach(([g,a])=>sec(g==='USB'?X.usb:s.lang==='es'?X.lapg[0].toUpperCase()+X.lapg.slice(1)+' '+g:g+' '+X.lapg,a.map(i=>'l:'+i)));
  if(on('other')){sec(X.wifi,IDS.other.slice(0,5));sec(X.wired,IDS.other.slice(5))}
  $('list').innerHTML=h||`<p class="none">${X.none}</p>`;const b=$('howb');if(b)b.onclick=()=>{steps();$('how').showModal()}}
@@ -130,10 +130,10 @@ document.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{s.lang=b.dataset
 document.querySelectorAll('[data-cl]').forEach(b=>b.onclick=()=>{cl=b.dataset.cl;customer()});
 document.querySelectorAll('.show').forEach(b=>b.onclick=()=>{cl=s.lang;customer();$('cust').showModal()});
 document.querySelectorAll('dialog').forEach(g=>{g.addEventListener('click',e=>{if(e.target===g||e.target.closest('[data-close]'))g.close()})});
-$('dev').onclick=()=>{$('q').value='';kind='all';rows();$('dlg').showModal();$('list').scrollTop=0;if(matchMedia('(pointer:fine)').matches)$('q').focus();else $('dlg').querySelector('[data-close]').focus()};
+$('dev').onclick=()=>{$('q').value='';kind='all';open.clear();rows();$('dlg').showModal();$('list').scrollTop=0;if(matchMedia('(pointer:fine)').matches)$('q').focus();else $('dlg').querySelector('[data-close]').focus()};
 $('cust').addEventListener('close',()=>{if(run){stop();paint()}});
 $('q').oninput=()=>{if(kind!=='all')kind='all';rows();$('list').scrollTop=0};
-$('list').onclick=e=>{const r=e.target.closest('.r');if(!r)return;s.dev=r.dataset.id;s.rec=[s.dev,...s.rec.filter(i=>i!==s.dev)].slice(0,4);s.meas='';$('meas').value='';err='';stop();$('dlg').close();paint()};
+$('list').onclick=e=>{const g=e.target.closest('.gh');if(g){const n=g.dataset.g,L=$('list'),top=g.getBoundingClientRect().top;open.has(n)?open.delete(n):open.add(n);rows();const b=[...L.querySelectorAll('.gh')].find(x=>x.dataset.g===n);L.scrollTop+=b.parentNode.getBoundingClientRect().top-Math.max(top,L.getBoundingClientRect().top);b.focus({preventScroll:true});return}const r=e.target.closest('.r');if(!r)return;s.dev=r.dataset.id;s.rec=[s.dev,...s.rec.filter(i=>i!==s.dev)].slice(0,4);s.meas='';$('meas').value='';err='';stop();$('dlg').close();paint()};
 document.querySelectorAll('.test-b').forEach(b=>b.onclick=test);
 $('meas').oninput=()=>{err='';s.meas=$('meas').value.trim();paint()};
 $('qrb').onclick=()=>{const o=$('qr').hidden;$('qr').hidden=!o;$('qrb').setAttribute('aria-expanded',o);if(o)qr()};

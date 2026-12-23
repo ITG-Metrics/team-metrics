@@ -296,3 +296,6 @@ html.infr.infr.infr body .top .brand :is(#backsc,.v3-mode){display:none!importan
 /* logo in front of the name (tools/mkicons.py) */
 html.v3.v3.v3 .top .brand>span:not(#rfico):not(.h2t)::before{content:"";display:inline-block;width:30px;height:30px;margin-right:9px;vertical-align:-9px;background:url(logo/training-light.svg?v=1) center/contain no-repeat}
 html.v3.v3.v3[data-mode=dark] .top .brand>span:not(#rfico):not(.h2t)::before{background-image:url(logo/training-dark.svg?v=1)}
+
+/* the logo and name go to the course home page (Dillon, Dec 22) */
+html.v3.v3 .top .brand .homelink{color:inherit!important;text-decoration:none!important;font:inherit;background:none!important;border:0!important;padding:0!important}html.v3.v3 .top .brand .homelink::after{content:"";position:absolute;inset:-6px 0}html.v3.v3 .top .brand .homelink:focus-visible::after{outline:2px solid var(--acc);outline-offset:1px;border-radius:8px}
