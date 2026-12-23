@@ -291,3 +291,5 @@ html.v3 .v2-s #v2-r .v2-ans{display:grid;gap:3px;text-align:left;width:100%;marg
 html.v3 .v2-s #v2-r .v2-ans:hover{border-color:var(--acc)}
 html.v3 .v2-ans small{font-size:13px;color:var(--mut)}html.v3 .v2-ans b{font-size:25px;line-height:1.25;font-weight:600;letter-spacing:-.02em;color:var(--ink)}html.v3 .v2-ans span{font-size:15px;line-height:1.45;color:var(--ink)}html.v3 .v2-ans i{font-style:normal;font-size:13px;font-weight:600;color:var(--acc);margin-top:3px}
 @media(max-width:620px){html.v3 .v2-ans b{font-size:21px}}
+html.infr.infr.infr body .top .brand :is(#backsc,.v3-mode){display:none!important}
+@media(max-width:1099px){html.infr.infr.infr body .top .brand>span{display:none!important}html.infr.infr.infr body .top .brand{justify-content:flex-start!important;gap:14px!important}html.infr.infr.infr body .top .brand :is(.v3-tools,.v3-lang){margin:0!important;order:0!important}}

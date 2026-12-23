@@ -297,7 +297,12 @@ function ctl(){var br=D.querySelector('.top .brand'),ls=D.getElementById('langsw
  mode.onclick=function(){mb.click();say()};say();new MutationObserver(say).observe(D.documentElement,{attributes:true,attributeFilter:['data-mode']});
  var tools=mk('a','v3-tools','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12.2h17V19a1 1 0 0 1-1 1h-15a1 1 0 0 1-1-1z"/><path d="M10.2 12.2v2.4h3.6v-2.4"/><g class="lid"><path d="M3.5 12.2V9.4a1.4 1.4 0 0 1 1.4-1.4h14.2a1.4 1.4 0 0 1 1.4 1.4v2.8"/><path d="M8.6 8V6a1.4 1.4 0 0 1 1.4-1.4h4A1.4 1.4 0 0 1 15.4 6v2"/></g></svg><span>'+L('Field tools','Herramientas')+'</span>');
  tools.href=tp&&tp.getAttribute('href')||(ES?'training-es.html':'training.html')+'?tools';tools.setAttribute('aria-label',L('Field tools','Herramientas'));
- br.appendChild(mode);br.appendChild(tools);br.appendChild(lang)}
+ br.appendChild(mode);br.appendChild(tools);br.appendChild(lang)
+ /* inside Homerun (html.infr): follow its dark mode and language, and keep the person's account when the language changes */
+ if(!D.documentElement.classList.contains('infr'))return;
+ var dk=function(){return D.documentElement.getAttribute('data-mode')==='dark'};
+ ls.addEventListener('click',function(){var t=new URLSearchParams(location.search).get('t');ls.setAttribute('href',ls.getAttribute('href').split(/[?#]/)[0]+'?m='+(dk()?'dark':'light')+(ES?'&lang=en':'')+(t?'&t='+encodeURIComponent(t):''))},true);
+ addEventListener('message',function(e){if(e.source!==window.parent||!e.data)return;var m=e.data.rfMode,l=e.data.rfLang;if((m==='dark'||m==='light')&&(m==='dark')!==dk())mb.click();if((l==='en'||l==='es')&&(l==='es')!==ES)ls.click()})}
 /* 5. The scan on the home page: color by frequency */
 function scan(){var S=[[0,255,122,60],[.1,250,150,60],[.101,38,196,120],[.45,20,190,140],[.72,16,160,190],[1,74,128,245]];
  $$('.dk-svg rect').forEach(function(r){var f=+r.getAttribute('fill-opacity');if(!r.getAttribute('height')||r.hasAttribute('data-bad'))return;var t=((+r.getAttribute('x')+ +r.getAttribute('width')/2)-40)/1360,i=1;if(+r.getAttribute('width')>120)return;while(i<S.length-1&&t>S[i][0])i++;var a=S[i-1],b=S[i],k=(t-a[0])/(b[0]-a[0]);r.style.fill='rgb('+[1,2,3].map(function(j){return Math.round(a[j]+(b[j]-a[j])*k)}).join(',')+')'})}

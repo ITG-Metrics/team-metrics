@@ -3,13 +3,18 @@
 <head>
 
 <meta charset="utf-8">
+<script>/* Shown as a page inside Homerun: no back link or sun/moon here (Homerun has its own), dark mode handed over as ?m=. If the
+   browser blocks storage inside another site, keep it in memory so the lessons still work; progress is saved to the tech's account (?t=). */
+(function(){var f=false;try{f=window.self!==window.top}catch(e){f=true}
+['localStorage','sessionStorage'].forEach(function(n){try{window[n].getItem('x')}catch(e){var m={};try{Object.defineProperty(window,n,{configurable:true,value:{getItem:function(k){return k in m?m[k]:null},setItem:function(k,v){m[k]=String(v)},removeItem:function(k){delete m[k]},clear:function(){m={}},key:function(i){return Object.keys(m)[i]||null},get length(){return Object.keys(m).length}}})}catch(x){}}});
+if(!f)return;document.documentElement.classList.add('infr');var q=/[?&]m=(dark|light)/.exec(location.search);if(q)try{localStorage.setItem('rf-mode',q[1])}catch(e){}})();</script>
 <script>try{if(localStorage.getItem("rf-page-lang")==="es"&&!/[?&]lang=en/.test(location.search)){try{sessionStorage.setItem("rf-ref",document.referrer)}catch(e){}location.replace("training-es.html"+location.search+location.hash)}}catch(e){}</script>
 
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="training-favicon-32.png?v=4" sizes="32x32" type="image/png">
 <link rel="icon" href="training-favicon-192.png?v=4" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="training-apple-touch-icon.png?v=4">
-<title>RF Field Training — Cable &amp; DOCSIS Basics</title>
+<title>Cable Academy — Cable &amp; DOCSIS Basics</title>
 <meta name="robots" content="noindex">
 <meta name="claude:search" content="An interactive training library for cable field technicians covering DOCSIS and RF basics in ten hands-on modules: decibels and signal-path math, downstream versus upstream, signal strength versus quality (MER) with a live constellation, level windows with gauges, cable loss and tilt on a channel scan, a catalog of impairment signatures, fault localization, and reading real PHT results from tap to modem. Dark RF-meter styling with animated charts, sliders and voiceover scripts.">
 <style>
@@ -621,7 +626,7 @@ section.mod.xmt .card{grid-column:1/-1 !important}
 @container (max-width:480px){#m-ladder .lad-g.park-g{grid-template-columns:1fr}#m-ladder .lad-g.park-g>div:nth-child(5){grid-column:span 1}}
 </style>
 <style id="wonder-css">.wonder{grid-column:1/-1;display:flex;gap:12px;align-items:flex-start;padding:12px 16px;border-radius:8px;border:1px solid color-mix(in srgb,#56c8d6 45%,var(--line));background:color-mix(in srgb,#56c8d6 9%,var(--panel2));font-size:15px;line-height:1.5}.wonder .wq{font-size:20px;line-height:1.2}.wonder b{display:block;margin-bottom:2px}.wonder .wl{font-size:13px;letter-spacing:normal;text-transform:none;color:var(--mut);font-weight:600}</style>
-<link rel="stylesheet" href="course.css?v=1"><script src="course.js?v=1"></script><script defer src="ribbon.js?v=2"></script>
+<link rel="stylesheet" href="course.css?v=2"><script src="course.js?v=2"></script><script defer src="ribbon.js?v=2"></script>
 </head>
 <body>
 
@@ -639,7 +644,7 @@ section.mod.xmt .card{grid-column:1/-1 !important}
     .nav a span{opacity:.7;margin-right:4px}
   </style>
   <div class="in">
-    <div class="brand" style="justify-content:space-between"><span id="rfico" style="cursor:default;user-select:none;-webkit-user-select:none">📡</span> <span style="flex:1">RF Field <b>Training</b></span><style>#langsw .lsw-c{display:none} @media(max-width:700px){#langsw .lsw-t{display:none} #langsw .lsw-c{display:inline}}</style><a id="langsw" title="Español / English" href="training-es.html" onclick="try{localStorage.setItem('rf-page-lang','es')}catch(e){} this.href=this.getAttribute('href').split('#')[0]+location.hash" style="white-space:nowrap;font-size:13px;font-weight:600;color:var(--mut);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:5px 11px;background:var(--panel2);margin-right:6px;gap:6px;display:inline-flex;align-items:center"><span class="lsw-f">🇪🇸</span><span class="lsw-c">ES</span><span class="lsw-t">Español</span></a><a id="backsc" href="./" style="white-space:nowrap;font-size:13px;font-weight:600;color:var(--mut);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:5px 11px;background:var(--panel2)">← Scorecard</a></div>
+    <div class="brand" style="justify-content:space-between"><span id="rfico" style="cursor:default;user-select:none;-webkit-user-select:none">📡</span> <span style="flex:1">Cable <b>Academy</b></span><style>#langsw .lsw-c{display:none} @media(max-width:700px){#langsw .lsw-t{display:none} #langsw .lsw-c{display:inline}}</style><a id="langsw" title="Español / English" href="training-es.html" onclick="try{localStorage.setItem('rf-page-lang','es')}catch(e){} this.href=this.getAttribute('href').split('#')[0]+location.hash" style="white-space:nowrap;font-size:13px;font-weight:600;color:var(--mut);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:5px 11px;background:var(--panel2);margin-right:6px;gap:6px;display:inline-flex;align-items:center"><span class="lsw-f">🇪🇸</span><span class="lsw-c">ES</span><span class="lsw-t">Español</span></a><a id="backsc" href="./" style="white-space:nowrap;font-size:13px;font-weight:600;color:var(--mut);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:5px 11px;background:var(--panel2)">← Scorecard</a></div>
     <nav class="nav" id="nav" aria-label="Modules"></nav>
   </div>
 </header>
@@ -2720,7 +2725,7 @@ new MutationObserver(draw2).observe(document.documentElement,{attributes:true,at
     </div>
     <div class="hc-tag">
         <div><b>Tag every drop</b> at the tap or pedestal with the house number. An untagged drop means the next tech has to guess or tone it out, and can end up disconnecting the wrong house.</div>
-      <figure style="margin:10px 0 0"><img src="training-img/drop-tags-tap.jpg?v=e71f99db" alt="Tagged drops at a tap" loading="lazy" style="width:100%;border-radius:12px;border:1px solid var(--line);display:block"><figcaption style="font-size:12.5px;color:var(--mut);margin-top:6px">Done right: each drop at the tap has its own tag with the house number written on it.</figcaption></figure>
+      <figure style="margin:10px 0 0"><img src="training-img/drop-tag-tap.jpg?v=e5980335" alt="A tagged drop at the tap" loading="lazy" style="width:100%;border-radius:12px;border:1px solid var(--line);display:block"><figcaption style="font-size:12.5px;color:var(--mut);margin-top:6px">Done right: a cream drop tag at the tap with the house number written on it.</figcaption></figure>
     </div>
     </div>
   </div>
@@ -6564,7 +6569,7 @@ new MutationObserver(draw2).observe(document.documentElement,{attributes:true,at
 
 
 <div class="pnav" id="pnav"><button id="prev">← Previous</button><button id="next">Next →</button></div>
-<p style="text-align:center;color:var(--mut);font-size:12px;margin-top:28px">RF Field Training · built for ITG field techs · scans and values are illustrative teaching data</p>
+<p style="text-align:center;color:var(--mut);font-size:12px;margin-top:28px">Cable Academy · built for ITG field techs · scans and values are illustrative teaching data</p>
 </main>
 
 <script>
@@ -8978,7 +8983,7 @@ function grpLabel(g){ return g.n+' · '+g.name; }
       var r=box.querySelector('.rf-reset'); if(r) r.addEventListener('click',function(){ P={done:{},last:''}; save(); paint(); if(window.__mbarUpd) window.__mbarUpd(); push(); });
     }
     // Dec 17 (Dillon): progress follows the person, not the device. Candidates (rf-cand, from their onboarding link) and techs
-    // (rf-tech, from the RF Field Training card on their Index Home) keep it in Firestore trainingProgress/{token}, which staff
+    // (rf-tech, from the Cable Academy card on their Index Home) keep it in Firestore trainingProgress/{token}, which staff
     // see on the Index site (Manage → Training Progress). Anyone else keeps it on this device only, as before.
     var SY={tok:'',kind:'',t:0,url:''};
     try{ SY.tok=localStorage.getItem('rf-cand')||''; SY.kind=SY.tok?'cand':''; if(!SY.tok){ SY.tok=localStorage.getItem('rf-tech')||''; SY.kind=SY.tok?'tech':''; } }catch(e){}
@@ -9484,7 +9489,7 @@ body.toolmode.tm-in #tm-hub{display:none}
   pill.setAttribute('style','white-space:nowrap;font-size:13px;font-weight:600;color:var(--mut);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:5px 11px;background:var(--panel2);margin-right:6px');
   var bs=document.getElementById('backsc'); if(bs&&bs.parentNode) bs.parentNode.insertBefore(pill,bs);
   if(!on) return;
-  window.__toolMode=true; document.body.classList.add('toolmode'); document.title=U.title+' · RF Field Training'; (function(){ var m={'training-favicon-32.png':'tools-favicon-32.png','training-favicon-192.png':'tools-favicon-192.png','training-apple-touch-icon.png':'tools-apple-touch-icon.png'}; [].forEach.call(document.querySelectorAll('link[rel="icon"],link[rel="apple-touch-icon"]'),function(l){ var h=l.getAttribute('href')||'', b=h.split('?')[0]; if(m[b]) l.setAttribute('href',m[b]+'?v=1'); }); var t=document.querySelector('meta[name="apple-mobile-web-app-title"]'); if(!t){ t=document.createElement('meta'); t.name='apple-mobile-web-app-title'; document.head.appendChild(t); } t.content=U.title; })();
+  window.__toolMode=true; document.body.classList.add('toolmode'); document.title=U.title+' · Cable Academy'; (function(){ var m={'training-favicon-32.png':'tools-favicon-32.png','training-favicon-192.png':'tools-favicon-192.png','training-apple-touch-icon.png':'tools-apple-touch-icon.png'}; [].forEach.call(document.querySelectorAll('link[rel="icon"],link[rel="apple-touch-icon"]'),function(l){ var h=l.getAttribute('href')||'', b=h.split('?')[0]; if(m[b]) l.setAttribute('href',m[b]+'?v=1'); }); var t=document.querySelector('meta[name="apple-mobile-web-app-title"]'); if(!t){ t=document.createElement('meta'); t.name='apple-mobile-web-app-title'; document.head.appendChild(t); } t.content=U.title; })();
   var ls=document.getElementById('langsw'); if(ls) ls.setAttribute('href',(ES?'training.html':'training-es.html')+'?tools'+(ES?'&lang=en':''));
   if(pill) pill.style.display='none';
   var main=document.querySelector('main.wrap');
