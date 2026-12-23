@@ -178,7 +178,7 @@ html.v3[data-theme="color"].nl .dk-tile .dk-n{flex:none;width:28px;font-size:14p
 html.v3[data-theme="color"].nl .dk-tile .dk-t{font-size:15px;font-weight:400;letter-spacing:-.011em}
 html.v3[data-theme="color"].nl .dk-tile.next{background:var(--panel2)}html.v3[data-theme="color"].nl .dk-tile.next .dk-t{font-weight:600}
 html.v3[data-theme="color"].nl .dk-tile .dk-st{background:none;color:var(--acc);font-size:14px;font-weight:500;padding:0}
-html.v3 .v2-tile{border:1px solid var(--line);border-radius:8px;box-shadow:none;font-weight:500}html.v3 .v2-tile>span:first-child{display:none}
+html.v3 .v2-tile{border:1px solid var(--line);border-radius:8px;box-shadow:none;font-weight:500}html.v3 .v2-tile{padding:10px 40px 10px 10px;position:relative}html.v3 .v2-tile>span:first-child{flex:none;width:44px;height:44px;border-radius:8px;display:grid;place-items:center;background:color-mix(in srgb,var(--hue) 13%,transparent);color:var(--hue);font-size:0}html.v3 .v2-tile>span:first-child svg{width:22px;height:22px;display:block}html.v3 .v2-tile::after{content:'›';position:absolute;right:16px;top:50%;transform:translateY(-54%);font-size:26px;font-weight:300;line-height:1;color:var(--mut)}
 html.v3[data-theme="color"].nl #mgrid .mcard{border:1px solid var(--line);border-radius:8px;box-shadow:none}
 html.v3[data-theme="color"].nl #mgrid .mcard .t{font-weight:500}
 html.v3 .mbar,html.v3 .msheet .ms-in{background:var(--bg)}

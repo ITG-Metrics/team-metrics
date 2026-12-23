@@ -205,9 +205,12 @@ function searchUI(){
 /* ---------- three paths on the start page ---------- */
 var JOB=['calls','localize','windows','iscan','pixel','pht','cheat','glossary','lab-xm2'],LAB=['lab-call','lab-xm2'];
 var PATHS=[['new',L('New tech','Técnico nuevo'),L('Start here. Everything up to the final exam, in order.','Empieza aquí. Todo hasta el examen final, en orden.')],['job',L('On the job','En el trabajo'),L('Limits, calls and tools, one tap away.','Límites, llamadas y herramientas a un toque.')],['up',L('Level up','Sube de nivel'),L('Advanced, Expert and practice.','Avanzado, Experto y práctica.')]];
+function line(d){return'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+d+'</svg>'}
+var VAN='<path d="M3 17V7a1 1 0 011-1h9v11M13 9h4l4 4v4h-2M9 17h6"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/>',LI={'lab-xm2':'<rect x="6" y="3" width="12" height="18" rx="2"/><path d="M9 6.5h6V11H9zM9 14.5h.01M12 14.5h.01M15 14.5h.01M9 17.5h.01M12 17.5h.01M15 17.5h.01"/>','ck-3':VAN,'lab-call':VAN,skills:'<circle cx="12" cy="9" r="5.5"/><path d="M8.5 13.5L7 21l5-2.8 5 2.8-1.5-7.5"/>'},BOX='<rect x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V6a1 1 0 011-1h4a1 1 0 011 1v2M3 13h18M10 13v2h4v-2"/>';
 function paths(){
+ for(var k in LI)$$('.mcard[data-id="'+k+'"] .e').forEach(function(e){if(!e.querySelector('svg'))e.innerHTML=line(LI[k])});
  var cur='new';try{cur=localStorage.getItem('rf-path')||'new'}catch(e){}
- function tile(id){var s=$('m-'+id);if(!s)return'';var c=document.querySelector('.mcard[data-id="'+id+'"] .e'),ic=c?c.innerHTML:'';return'<a class="v2-tile" href="#'+id+'"><span aria-hidden="true">'+ic+'</span><span><small>'+(V.code[id]||'')+'</small>'+esc(s.getAttribute('data-title'))+'</span></a>'}
+ function tile(id){var s=$('m-'+id);if(!s)return'';var c=document.querySelector('.mcard[data-id="'+id+'"] .e'),ic=c?c.innerHTML:'';return'<a class="v2-tile" data-g3v="'+(s.getAttribute('data-g3v')||'')+'" href="#'+id+'"><span aria-hidden="true">'+ic+'</span><span><small>'+(V.code[id]||'')+'</small>'+esc(s.getAttribute('data-title'))+'</span></a>'}
  var boards=[$('dk-board'),$('mgrid')].filter(Boolean),bars=[];
  boards.forEach(function(bd,i){
   var bar=h('div','v2-paths'+(i?' m':' d'),PATHS.map(function(p){return'<button type="button" data-p="'+p[0]+'"><b>'+p[1]+'</b><span>'+p[2]+'</span></button>'}).join('')),ex=h('div','v2-x'+(i?' m':' d'));
@@ -215,7 +218,7 @@ function paths(){
   bar.onclick=function(e){var b=e.target.closest('[data-p]');if(b)set(b.getAttribute('data-p'))}});
  function set(p){cur=p;try{localStorage.setItem('rf-path',p)}catch(e){}document.documentElement.setAttribute('data-path',p);
   bars.forEach(function(b){$$('[data-p]',b[0]).forEach(function(x){x.setAttribute('aria-pressed',x.getAttribute('data-p')===p)});var ids=p==='job'?JOB:p==='up'?LAB:[];
-   b[1].innerHTML=ids.length?'<h3>'+(p==='job'?L('Grab it and go','Para usar ya'):L('Practice','Práctica'))+'</h3><div>'+ids.map(tile).join('')+(p==='job'?'<a class="v2-tile" href="'+(ES?'tools-es.html':'tools.html')+'"><span aria-hidden="true">🧰</span><span><small>'+L('Tools','Herramientas')+'</small>'+L('Calculators and checklists','Calculadoras y listas')+'</span></a>':'')+'</div>':''});
+   b[1].innerHTML=ids.length?'<h3>'+(p==='job'?L('Grab it and go','Para usar ya'):L('Practice','Práctica'))+'</h3><div>'+ids.map(tile).join('')+(p==='job'?'<a class="v2-tile" data-g3v="0" href="'+(ES?'tools-es.html':'tools.html')+'"><span aria-hidden="true">'+line(BOX)+'</span><span><small>'+L('Tools','Herramientas')+'</small>'+L('Calculators and checklists','Calculadoras y listas')+'</span></a>':'')+'</div>':''});
   $$('#dk-board .dk-grp').forEach(function(g){var t=g.querySelector('.dk-gh text'),n=t?+t.textContent:-1;g.classList.toggle('v2-off',!show(n,p))});
   $$('#mgrid .mlane').forEach(function(l){var n=+(l.querySelector('.mgrp')||l).getAttribute('data-g');l.classList.toggle('v2-off',!show(n,p))});
   var vis=$$('#mgrid .mlane').map(function(l){return!l.classList.contains('v2-off')});$$('.laydots button').forEach(function(b,i){b.classList.toggle('v2-off',!vis[i])});
