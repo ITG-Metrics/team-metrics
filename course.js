@@ -12,12 +12,13 @@ var calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 function to(e){if(e)window.scrollTo({top:e.getBoundingClientRect().top+scrollY-(PHONE||innerWidth<1000?110:90),behavior:calm?'auto':'smooth'})}
 
 /* ---------- structure: meter lessons join the group they belong to; existing numbers don't change ---------- */
-var ADD={0:['xm-setup','xm-home'],1:['xm-docsis'],2:['xm-drop'],3:['xm-spectrum','xm-ofdm','xm-ingress','xm-settings','lab-xm2','ck-3'],4:['xm-speed','lab-call'],7:['xm-maint']};
-var LAST=['leave','xm-jobs','skills','quiz'];
+var ADD={0:['xm-setup','xm-home'],1:['xm-jobs','xm-docsis'],2:['xm-drop'],3:['xm-spectrum','xm-ofdm','xm-ingress','xm-settings','lab-xm2','ck-3'],4:['xm-speed','lab-call'],7:['xm-maint']};
+var LAST=['leave','skills','quiz'];
 var COUNT=['xm-setup','xm-home','xm-docsis','xm-drop','xm-spectrum','xm-ofdm','xm-ingress','xm-settings','xm-speed','xm-jobs'];
 /* Dec 22 (Dillon): section 4's checkpoint and the break-the-drop sandbox are out to cut repetition; the virtual trouble call now has the checkpoint's goal.
    drop-sandbox.html is still in the folder, so it can come back later under Field tools.
    The checkpoints in sections 1 and 2 are out too (Dillon, Dec 22 evening): too early, techs haven't learned enough by then. */
+/* 'Jobs, uploads & the dashboard' sits right before the first lesson that uses the meter: you pick the job before you scan (Dillon, Dec 22) */
 var CK=['ck-3'];
 var NEW={
  'ck-3':['🚐',L('Checkpoint: read the meter','Prueba práctica: lee el medidor'),L('Let the scan tell you where to look. Score 80 or better on two calls.','Deja que el escaneo te diga dónde buscar. Saca 80 o más en dos llamadas.')],
@@ -95,6 +96,7 @@ V.setup=function(G,NOPROG){
  // customer problem and meter link in each lesson
  Object.keys(HOOK).forEach(function(id){var m=document.querySelector('#m-'+id+' .mhead h2');if(m)m.insertAdjacentHTML('beforebegin','<p class="v2-hook">'+HOOK[id][ES?1:0]+'</p>')});
  V.code={};G.forEach(function(g){g.ids.forEach(function(id,i){V.code[id]=g.n+'.'+(i+1)})});V.groups=G;
+ Object.keys(V.code).forEach(function(id){var l=document.querySelector('#s-'+id+' .lbl');if(l)l.textContent=l.textContent.replace(/\d+\.\d+/,V.code[id])});
  Object.keys(METER).forEach(function(id){var s=$('m-'+id),x=METER[id],t=$('m-'+x);if(!s||!t)return;var a=h('a','v2-meter','<span aria-hidden="true">📱</span><span>'+L('See it on the meter','Míralo en el medidor')+'<b>'+V.code[x]+' '+esc(t.getAttribute('data-title'))+'</b></span>');a.href='#'+x;
   var sb=s.querySelector(':scope > .take:last-of-type')||s.querySelector(':scope > .scriptbtn');var tk=$$(':scope > .take',s).pop();if(tk)tk.after(a);else if(sb)s.insertBefore(a,sb);else s.appendChild(a)})};
 
