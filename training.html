@@ -9489,6 +9489,7 @@ body.toolmode section.mod.tm-on.tm-all > .mhead, body.toolmode section.mod.tm-on
 #tm-bar{display:none} body.toolmode.tm-in #tm-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;max-width:1100px;margin:14px auto 6px}
 #tm-bar a{font-weight:600;text-decoration:none;color:var(--ink);padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--panel2)} #tm-bar h2{margin:0;font-size:20px}
 body.toolmode.tm-in #tm-hub{display:none}
+html body.toolmode #tm-hub #tb-vo{display:inline-flex!important;margin:0 0 16px}
 </style>
 <script>
 /* ---- Field tools mode (Dec 20) ---- */
@@ -9514,6 +9515,21 @@ body.toolmode.tm-in #tm-hub{display:none}
   var fa=hub.querySelector('.ft a'); fa.textContent=U.course; fa.href=ES?'training-es.html':'training.html?lang=en';
   var bar=document.createElement('div'); bar.id='tm-bar'; bar.innerHTML='<a href="#t"></a><h2></h2>'; bar.querySelector('a').textContent=U.back;
   main.insertBefore(bar,main.firstChild); main.insertBefore(hub,main.firstChild);
+  /* Dec 23 (Dillon): toolbox voiceover (voice/toolbox.mp4, voice/es/toolbox.mp4). TBV = version of the recordings; empty = none yet, no player.
+     Plays by itself only the first time on a device (and never if Auto-play is off in the course); after that it waits for a tap. */
+  var TBV='', tb=null;
+  if(TBV){ tb=new Audio(); tb.preload='metadata'; tb.src='voice/'+(ES?'es/':'')+'toolbox.mp4?v='+TBV;
+    var vb=document.createElement('div'); vb.className='vo'; vb.id='tb-vo'; vb.innerHTML='<button class="vob" type="button">▶</button><span class="vot"><b></b> <span class="tm">0:00</span></span><div class="vop"><i></i></div>';
+    vb.querySelector('b').textContent=ES?'Qué hay aquí':'What’s in here'; hub.insertBefore(vb,hub.querySelector('.g'));
+    var vp=vb.querySelector('.vob'), mmss=function(t){ t=Math.floor(t||0); return Math.floor(t/60)+':'+String(t%60).padStart(2,'0'); };
+    var vs=function(){ var p=!tb.paused&&!tb.ended, d=isFinite(tb.duration)?tb.duration:0; vp.textContent=p?'❚❚':'▶'; vp.setAttribute('aria-label',p?(ES?'Pausar narración':'Pause voiceover'):(ES?'Reproducir narración':'Play voiceover')); vb.querySelector('.tm').textContent=mmss(tb.currentTime)+(d?' / '+mmss(d):''); vb.querySelector('.vop i').style.width=(d?tb.currentTime/d*100:0)+'%'; };
+    ['play','pause','timeupdate','loadedmetadata','ended'].forEach(function(ev){ tb.addEventListener(ev,vs); }); vs();
+    tb.addEventListener('playing',function(){ try{ localStorage.setItem('rf-tbvo','1'); }catch(e){} });
+    vp.addEventListener('click',function(){ if(tb.paused) tb.play().catch(function(){}); else tb.pause(); });
+    vb.querySelector('.vop').addEventListener('click',function(e){ var r=this.getBoundingClientRect(); if(tb.duration) tb.currentTime=(e.clientX-r.left)/r.width*tb.duration; });
+    window.addEventListener('pagehide',function(){ tb.pause(); });
+    var heard=true; try{ heard=localStorage.getItem('rf-tbvo')==='1'||localStorage.getItem('rf-vo-auto')==='0'; }catch(e){}
+    if(!heard&&!/^#t-/.test(location.hash)) tb.play().catch(function(){}); }
   var cur=null;
   function clear(){ [].forEach.call(document.querySelectorAll('.tm-on,.tm-keep,.tm-all'),function(e){ e.classList.remove('tm-on','tm-keep','tm-all'); }); }
   function route(){ var h=(location.hash||'').replace('#',''), k=h.indexOf('t-')===0?h.slice(2):'';
@@ -9524,7 +9540,7 @@ body.toolmode.tm-in #tm-hub{display:none}
     var sec=document.getElementById('m-'+w[0]); if(!sec){ location.hash='t'; return; }
     sec.classList.add('tm-on'); if(w[1]==='all') sec.classList.add('tm-all');
     else w[1].forEach(function(sel){ var e=sec.querySelector(sel); var c=e&&(e.closest('.card')||e); if(c){ while(c.parentNode!==sec&&c.parentNode) c=c.parentNode; c.classList.add('tm-keep'); } });
-    bar.querySelector('h2').textContent=t[1]+' '+t[2]; document.body.classList.add('tm-in'); cur=k; window.scrollTo(0,0);
+    bar.querySelector('h2').textContent=t[1]+' '+t[2]; document.body.classList.add('tm-in'); if(tb) tb.pause(); cur=k; window.scrollTo(0,0);
     try{ window.dispatchEvent(new Event('resize')); }catch(e){} }
   document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.closest('a[href^="#"]'); if(!a) return; var h=a.getAttribute('href');
     if(h==='#wifical'){ e.preventDefault(); location.href=SC(); } else if(h==='#wifi'){ e.preventDefault(); location.href=SC('tests'); } },true);
