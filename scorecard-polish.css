@@ -127,3 +127,64 @@ html.pol .sc-title{display:flex;align-items:center;gap:.36em}
 html.pol .sc-title::before{content:"";flex:none;width:1.32em;height:1.32em;background:url(logo/team-light.svg?v=1) center/contain no-repeat}
 html.pol.scdk .sc-title::before{background-image:url(logo/team-dark.svg?v=1)}
 @media(max-width:44rem){html.pol .sc-title::before{width:1.7em;height:1.7em}}
+
+/* top tech: one navy card in both themes, like the pay stub in Homerun. The bar is its top edge; "Show" unfolds the rest (Dec 23) */
+html.pol .tt{--color-fg:#eef4f6;--color-fg-muted:#a9bcc8;--color-ok:#5fe3ab;--color-panel:#0c2230;--color-border-line:rgba(238,244,246,.14);
+ position:relative;isolation:isolate;overflow:hidden;border-radius:8px;color:var(--color-fg);background:linear-gradient(112deg,#0c2230 0%,#0f2a47 52%,#193a80 100%);box-shadow:inset 0 0 0 1px rgba(134,168,255,.16);print-color-adjust:exact;-webkit-print-color-adjust:exact}
+html.pol .tt:has(>.sc-spot-bar[hidden]){display:none}
+.tt-lines{position:absolute;z-index:-1;left:0;top:0;width:100%;height:100%;max-height:270px;pointer-events:none}/* stays above the numbers */.tt-lines path{vector-effect:non-scaling-stroke}
+/* confetti: falls the height of whatever is showing, and fades out before it reaches the numbers */
+.tt-conf{position:absolute;z-index:-1;inset:0 0 0 auto;width:52%;container-type:size;overflow:hidden;pointer-events:none;opacity:.85;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28%);mask-image:linear-gradient(90deg,transparent,#000 28%)}
+.tt:has(>.sc-spot-bar[aria-expanded=true]) .tt-conf{bottom:auto;height:235px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28%),linear-gradient(#000 62%,transparent);mask-image:linear-gradient(90deg,transparent,#000 28%),linear-gradient(#000 62%,transparent);-webkit-mask-composite:source-in;mask-composite:intersect}
+.tt-conf i{position:absolute;top:0;width:15px;height:15px;animation:tt-fall var(--dur) linear var(--delay) infinite}
+.tt-conf svg{display:block;width:100%;height:100%;animation:tt-turn var(--spin) linear infinite}
+.tt:has(>.sc-spot-bar[aria-expanded=false]) .tt-conf i:not(:nth-child(3n)){display:none}
+.tt:has(>.sc-spot-bar[aria-expanded=false]) .tt-conf i{width:12px;height:12px}
+@keyframes tt-fall{0%{transform:translate(0,-18px)}50%{transform:translate(var(--sway),calc(50cqh - 9px))}100%{transform:translate(0,100cqh)}}
+@keyframes tt-turn{from{transform:rotate(var(--a))}to{transform:rotate(calc(var(--a) + 360deg))}}
+html.pol .tt .sc-spot-bar{background:none!important;border-radius:0!important;min-height:58px;padding:10px 24px!important;font-size:16px}
+html.pol .tt .sc-spot-bar:hover{background:rgba(238,244,246,.045)!important}
+html.pol .tt .sc-spot-bar:focus-visible{outline:2px solid #ff9a5c;outline-offset:-3px}
+html.pol .tt .sc-spot-bar .it{align-items:center;gap:10px}
+html.pol .tt .sc-spot-bar .k{color:var(--color-fg-muted)!important}
+html.pol .tt .sc-spot-bar b{font-weight:500;letter-spacing:-.015em}
+html.pol .tt .sc-spot-bar b .sc-av{--av:30px!important;border:0;margin:0 9px 0 4px;vertical-align:-9px;box-shadow:0 0 0 2px #0c2230,0 0 0 3.5px #ff9a5c,0 0 14px rgba(255,154,92,.5)}
+html.pol .tt .sc-spot-bar .more{font-size:14px;font-weight:500;color:var(--color-fg)}
+.tt-cup{flex:none;width:20px;height:20px;color:#ff9a5c}
+html.pol .tt .sc-champ-eyebrow{color:var(--color-fg-muted);font-size:14px;font-weight:400}
+.tt .sc-spot-bar[aria-expanded=false] .sc-champ-eyebrow,.tt .sc-spot-bar[aria-expanded=true] :is(.k,b){display:none}
+html.pol .tt .sc-champ{--gold:#ff9a5c;overflow:visible;background:none!important;padding:14px 24px 24px;gap:28px}
+html.pol .tt .sc-champ-top{gap:26px;align-items:center}
+html.pol .tt .sc-champ .sc-champ-name{font-size:clamp(34px,3.7vw,50px);line-height:1.05;margin:0}
+html.pol .tt .sc-champ-namerow{gap:14px}
+html.pol .tt .sc-champ-person{font-size:20px;font-weight:500;letter-spacing:-.02em;color:var(--color-fg);margin:4px 0 0}
+html.pol .tt .sc-champ-msg{margin-top:8px;max-width:58ch}
+html.pol .tt .sc-no1:not(.off){gap:5px;padding:4px 12px 4px 9px;font-size:15px;font-weight:600;letter-spacing:-.01em;color:#ffb487;background:rgba(255,154,92,.15);box-shadow:none}
+html.pol .tt .sc-no1 .tt-cup{width:17px;height:17px;color:inherit}
+/* the photo: a thin orange-to-blue ring, a soft glow that breathes, and a signal ring going out */
+html.pol .tt .sc-champ .sc-champ-badge{width:112px;height:112px;margin:6px 0 6px 2px;padding:3px;border:0;background:conic-gradient(from 210deg,#ff9a5c,#ffd0a8 25%,#ff9a5c 45%,#86a8ff 75%,#ff9a5c);box-shadow:none;animation:none}
+html.pol .tt .sc-champ-badge>.sc-av{position:relative;z-index:1;box-shadow:0 0 0 3px #0c2230;width:calc(100% - 6px);height:calc(100% - 6px)}
+html.pol .tt .sc-champ-badge::before,html.pol .tt .sc-champ-badge::after{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none}
+html.pol .tt .sc-champ-badge::before{box-shadow:0 0 34px 2px rgba(255,154,92,.55),0 0 70px 8px rgba(134,168,255,.28);animation:tt-glow 4s ease-in-out infinite}
+html.pol .tt .sc-champ-badge::after{border:1.5px solid #ff9a5c;opacity:0;animation:tt-ring 4s ease-out infinite}
+@keyframes tt-glow{0%,100%{opacity:.6}50%{opacity:1}}
+@keyframes tt-ring{0%{transform:scale(1);opacity:.6}60%,100%{transform:scale(1.42);opacity:0}}
+html.pol .tt .sc-champ .sc-champ-badge .tro{z-index:2;width:40px;height:40px;right:-7px;bottom:-5px;border:0;border-radius:0;background:none;filter:drop-shadow(0 2px 6px rgba(4,14,22,.6))}
+html.pol .tt .sc-champ-badge .tro svg{width:100%;height:100%}
+/* the numbers: one row split by hairlines, no boxes */
+html.pol .tt .sc-champ-stats{gap:18px 0;border-top:1px solid var(--color-border-line);padding-top:20px}
+html.pol .tt .sc-champ .sc-champ-stat{background:none!important;border-radius:0;padding:0 18px;border-left:1px solid var(--color-border-line);gap:4px;align-content:start}
+html.pol .tt .sc-champ-stat .v{font-size:30px}
+html.pol .tt .sc-champ-foot{line-height:1.5}
+@media(min-width:60.01rem){html.pol .tt .sc-champ .sc-champ-stat:first-child{border-left:0;padding-left:0}}
+@media(max-width:60rem) and (min-width:30.01rem){html.pol .tt .sc-champ .sc-champ-stat:nth-child(3n+1){border-left:0;padding-left:0}}
+@media(max-width:30rem){html.pol .tt .sc-champ .sc-champ-stat:nth-child(2n+1){border-left:0;padding-left:0}}
+@media(max-width:40rem){html.pol .tt .sc-spot-bar{padding:10px 16px!important;flex-wrap:nowrap}
+ html.pol .tt .sc-spot-bar .it{min-width:0}html.pol .tt .sc-spot-bar .more{flex:none}
+ html.pol .tt .sc-spot-bar[aria-expanded=false] .it{position:relative;display:block;padding-left:48px;line-height:1.35}html.pol .tt .sc-spot-bar[aria-expanded=false] .tt-cup{display:none}
+ html.pol .tt .sc-spot-bar[aria-expanded=false] :is(.k,b){display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px}html.pol .tt .sc-spot-bar[aria-expanded=false] b{font-size:15px}
+ html.pol .tt .sc-spot-bar b .sc-av{position:absolute;left:4px;top:4px;margin:0}
+ html.pol .tt .sc-champ{padding:8px 16px 20px;gap:22px}html.pol .tt .sc-champ-top{flex-direction:column;align-items:flex-start;gap:16px}
+ html.pol .tt .sc-champ .sc-champ-badge{width:92px;height:92px}.tt:has(>.sc-spot-bar[aria-expanded=true]) .tt-conf{top:50px;height:150px;width:66%}.tt-lines{max-height:200px}.tt:has(>.sc-spot-bar[aria-expanded=false]) .tt-conf{width:34%;opacity:.5}}
+@media(prefers-reduced-motion:no-preference){.tt .sc-spot:not([hidden])>.sc-champ{animation:tt-open .45s cubic-bezier(.2,.7,.2,1)}@keyframes tt-open{from{opacity:0;transform:translateY(-10px)}}}
+@media(prefers-reduced-motion:reduce){.tt-conf i{animation:none;top:var(--top)}.tt-conf svg{animation:none;transform:rotate(var(--a))}html.pol .tt .sc-champ-badge::before,html.pol .tt .sc-champ-badge::after{animation:none}}
