@@ -12,10 +12,11 @@ var calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 function to(e){if(e)window.scrollTo({top:e.getBoundingClientRect().top+scrollY-(PHONE||innerWidth<1000?110:90),behavior:calm?'auto':'smooth'})}
 
 /* ---------- structure: meter lessons join the group they belong to; existing numbers don't change ---------- */
-var ADD={0:['xm-setup','xm-home'],1:['xm-jobs','xm-docsis'],2:['xm-drop'],3:['xm-spectrum','xm-ofdm','xm-ingress','xm-settings','lab-xm2','ck-3'],4:['xm-speed','lab-call'],7:['xm-maint']};
-var LAST=['leave','skills','quiz'];
+var ADD={0:['xm-setup','xm-home'],1:['xm-jobs','xm-docsis'],2:['xm-drop'],3:['xm-spectrum','xm-ofdm','xm-ingress','xm-settings','lab-xm2','ck-3'],4:['xm-speed'],7:['xm-maint']};
+var LAST=['leave','skills','quiz','lab-call'];
 var COUNT=['xm-setup','xm-home','xm-docsis','xm-drop','xm-spectrum','xm-ofdm','xm-ingress','xm-settings','xm-speed','xm-jobs'];
-/* Dec 22 (Dillon): section 4's checkpoint and the break-the-drop sandbox are out to cut repetition; the virtual trouble call now has the checkpoint's goal.
+/* Dec 22 (Dillon): section 4's checkpoint and the break-the-drop sandbox are out to cut repetition.
+   The virtual trouble call sits after the final quiz as optional practice (nothing graded, not in the module count); the skills test is the graded one.
    drop-sandbox.html is still in the folder, so it can come back later under Field tools.
    The checkpoints in sections 1 and 2 are out too (Dillon, Dec 22 evening): too early, techs haven't learned enough by then. */
 /* 'Jobs, uploads & the dashboard' sits right before the first lesson that uses the meter: you pick the job before you scan (Dillon, Dec 22) */
@@ -23,9 +24,9 @@ var CK=['ck-3'];
 var NEW={
  'ck-3':['🚐',L('Checkpoint: read the meter','Prueba práctica: lee el medidor'),L('Let the scan tell you where to look. Score 80 or better on two calls.','Deja que el escaneo te diga dónde buscar. Saca 80 o más en dos llamadas.')],
  skills:['🏅',L('Skills test','Examen práctico'),L('Five trouble calls from anywhere in the course. You need an average of 80. Then take the final quiz.','Cinco llamadas de cualquier parte del curso. Necesitas un promedio de 80. Después haz el examen final.')],
- 'lab-call':['🚐',L('Virtual trouble call','Llamada virtual'),L('Put the whole section to work. Score 80 or better on three different calls to finish it, then practice as much as you want: 32 cases, 18 houses and 14 apartments.','Pon en práctica toda la sección. Saca 80 o más en tres llamadas distintas para completarla y luego practica todo lo que quieras: 32 casos, 18 casas y 14 apartamentos.')],
+ 'lab-call':['🚐',L('Virtual trouble call (optional)','Llamada virtual (opcional)'),L('Extra practice, whenever you want it. Same meter as the skills test, but your scores don’t count toward the course and you can replay any case: 18 houses and 14 apartments.','Práctica extra, cuando quieras. El mismo medidor del examen práctico, pero tus notas no cuentan para el curso y puedes repetir cualquier caso: 18 casas y 14 apartamentos.')],
  'lab-xm2':['📱',L('XM2 practice meter','Medidor XM2 de práctica'),L('Nine tasks on a simulated meter, then free practice on random houses.','Nueve tareas en un medidor simulado y práctica libre con casas al azar. Esta herramienta está en inglés por ahora.')]};
-var SRC=function(id){return id==='lab-xm2'?'xm2-practice.html?in=1&v=7':(ES?'trouble-call-es.html':'trouble-call.html')+'?in=1&v=7'+(id==='lab-call'?'':'&set='+id)};
+var SRC=function(id){return id==='lab-xm2'?'xm2-practice.html?in=1&v=8':(ES?'trouble-call-es.html':'trouble-call.html')+'?in=1&v=8'+(id==='lab-call'?'':'&set='+id)};
 
 /* ---------- the customer problem that opens each module ---------- */
 var HOOK={
@@ -83,10 +84,10 @@ V.setup=function(G,NOPROG){
  var by={};G.forEach(function(g){by[g.n]=g});
  Object.keys(ADD).forEach(function(n){if(by[n])by[n].ids=by[n].ids.concat(ADD[n])});by[5].ids=LAST.slice();
  for(var i=G.length-1;i>=0;i--)if(G[i].n>8)G.splice(i,1);
- COUNT.concat(CK,['skills','lab-call']).forEach(function(id){delete NOPROG[id]});['lab-drop','lab-xm2'].forEach(function(id){NOPROG[id]=1});
+ COUNT.concat(CK,['skills']).forEach(function(id){delete NOPROG[id]});['lab-drop','lab-xm2','lab-call'].forEach(function(id){NOPROG[id]=1});
  // someone who was already partway through keeps the exam rules they started with
  var p=get('rf-progress',{});if(!localStorage.getItem('rf-v2')){put('rf-v2',{legacy:Object.keys(p.done||{}).length>0?1:0})}
- V.legacy=!!get('rf-v2',{}).legacy;V.isNew=function(id){return COUNT.concat(CK,['skills','lab-call']).indexOf(id)>=0};
+ V.legacy=!!get('rf-v2',{}).legacy;V.isNew=function(id){return COUNT.concat(CK,['skills']).indexOf(id)>=0};
  ['lab-drop','ck-4'].forEach(function(id){var s=$('m-'+id);if(s)s.remove()});
  // create what's missing, then put the sections in course order
  var pn=$('pnav');
@@ -237,8 +238,6 @@ function fit(svg){if(!PHONE||svg.closest('.mhead,.modebtn,button,a'))return;var 
 function fitAll(){var s=document.querySelector('section.mod.on');if(s)$$('svg[viewBox]',s).forEach(fit)}
 
 V.ready=function(){
- // whoever passed the old section 4 checkpoint keeps the credit, now on the virtual trouble call (checked again after the saved progress loads). Calls done full screen count too
- [600,4000,12000].forEach(function(t){setTimeout(function(){var d=get('rf-progress',{}).done||{};if((d['ck-4']||Object.keys(get('rf-lab-80',{})).length>=3)&&!d['lab-call'])V.pass('lab-call')},t)});
  parts();stepping();searchUI();
  if(PHONE)$$('#m-stock .tl-tx>p,#m-tools .tl-tx>p').forEach(function(p){p.classList.add('v2-more');p.addEventListener('click',function(){p.classList.toggle('open')})});
  setTimeout(function(){paths();if(!location.hash||location.hash==='#start')scrollTo(0,0)},450);

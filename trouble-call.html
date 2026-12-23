@@ -46,11 +46,9 @@ try{rec=JSON.parse(localStorage.getItem('rf-lab-call'))||rec;won=JSON.parse(loca
 // ?set=ck-1 : checkpoint, solve `need` calls at 80 or better. ?set=skills : five calls, average 80 or better. Reports to the course page.
 const QS=new URLSearchParams(location.search),SET=typeof SETS!=='undefined'&&SETS[QS.get('set')]||null,RUN={done:[],ok:0,end:false};
 const host=()=>{try{return window.parent!==window&&window.parent.RFV2||null}catch(e){return null}};
-// free practice inside the course: three different calls at 80 or better finish the module (Dec 22)
-let OK80={};try{OK80=JSON.parse(localStorage.getItem('rf-lab-80'))||{}}catch(e){}
-const GOAL=3,okN=()=>Object.keys(OK80).length;
+// free practice (no set) is optional and reports nothing; only checkpoints and the skills test report to the course page
 function runDone(){
- if(!SET){if(S.total>=80){OK80[S.sc.id]=1;try{localStorage.setItem('rf-lab-80',JSON.stringify(OK80))}catch(e){}}const h=host();if(h&&okN()>=GOAL)h.pass('lab-call',S.total);return}
+ if(!SET)return;
  if(RUN.end)return;RUN.done.push(S.total);if(S.total>=80)RUN.ok++;
  const avg=Math.round(RUN.done.reduce((a,b)=>a+b,0)/RUN.done.length);RUN.avg=avg;
  if(SET.exam?RUN.done.length>=SET.exam:RUN.ok>=SET.need){RUN.end=true;RUN.pass=SET.exam?avg>=80:true;const h=host();if(h&&RUN.pass)h.pass(QS.get('set'),avg);if(h&&SET.exam)h.skill(avg)}}
@@ -68,7 +66,7 @@ function draw(){
  const d={};S.seen.forEach(k=>d[k]=1);
  const tot=k=>CASES.filter(x=>x.kind===k),got=k=>tot(k).filter(x=>won[x.id]).length;
  if(SET)$('mode').innerHTML=`<b>${SET.exam?`Call ${Math.min(SET.exam,RUN.done.length+(S.done?0:1))} of ${SET.exam}`:`Solved ${Math.min(RUN.ok,SET.need)} of ${SET.need}`}</b><span class="sm">${SET.exam?'Average 80 or better to pass.':'Score 80 or better on a call to solve it.'}${RUN.done.length?' Scores so far: '+RUN.done.join(', '):''}</span>`;
- else $('mode').innerHTML=[['all','Mixed'],['h','Houses'],['m','Apartments']].map(x=>`<button data-pool="${x[0]}" aria-pressed="${mode===x[0]}">${x[1]}</button>`).join('')+`<span class="sm"><b style="color:var(--ink);font-weight:600">${okN()>=GOAL?'Goal met: 3 calls at 80 or better.':`Goal: 80 or better on 3 calls. You have ${okN()}.`}</b> Solved: ${got('h')} of ${tot('h').length} houses, ${got('m')} of ${tot('m').length} apartments</span>`;
+ else $('mode').innerHTML=[['all','Mixed'],['h','Houses'],['m','Apartments']].map(x=>`<button data-pool="${x[0]}" aria-pressed="${mode===x[0]}">${x[1]}</button>`).join('')+`<span class="sm">Solved: ${got('h')} of ${tot('h').length} houses, ${got('m')} of ${tot('m').length} apartments</span>`;
  $('wo').innerHTML=`<span class="sm">Trouble call ${S.num} · ${S.kind==='m'?'Apartment 204 · '+S.c.in1+' ft drop from the lockbox · modem in the bedroom':'House · '+S.c.drop+' ft drop'}</span><q>${S.say}</q>`;
  $('house').innerHTML=RF.house({kind:S.kind,at:S.cur,done:d,faults:S.done?S.all:[]});
  $('pts').innerHTML=(S.kind==='m'?RF.PTM:RF.PT).map((n,k)=>`<button data-k="${k}" aria-pressed="${S.cur===k}">${k+1}. ${n}</button>`).join('');
