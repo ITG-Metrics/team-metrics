@@ -9501,13 +9501,14 @@ body.toolmode.tm-in #tm-hub{display:none}
 /* ---- Field tools mode (Dec 20) ---- */
 (function(){
   var on=/[?&]tools\b/.test(location.search); var ES=document.documentElement.lang==='es';
-  var L=[["calc", "🧮", "Wi-Fi speed calculator", "What the customer’s device can really get"], ["tests", "📶", "Three speed tests", "Is it the line, the gateway or coverage?"], ["wifiman", "📡", "WiFiman home map", "Map the Wi-Fi room by room"], ["bloat", "⏱️", "Bufferbloat test", "Lag under load: grade the line"], ["adapter", "💻", "Laptop Wi-Fi adapter", "Find it in Windows, and what each tier gets"], ["close", "✅", "Close-out ticket", "Lock in the work, then walk the customer"], ["stock", "🚚", "Truck stock checklist", "Everything to grab at the warehouse"], ["cheat", "📋", "Limits cheat sheet", "Every PHT limit and number on one page"], ["pixel", "📺", "Pixelation troubleshooting", "Find the channel, test it at the tap, make the call"], ["path", "➕", "Signal path calculator", "Add up gains and losses in dB"], ["box", "🔀", "Box setups", "Splitter setups that pass QC"], ["remote", "🎛️", "Xfinity remote setup", "Pick the remote, get pairing steps and TV codes", "https://www.xfinity.com/support/remotes/"], ["mdu", "🏢", "MDU lockbox checklist", "Before you close the lockbox"], ["ladder", "🪜", "Ladder 4 to 1", "How far out to set the feet"], ["gloss", "📖", "Glossary", "Plain-English definitions"]], U={"title": "Field tools", "sub": "The calculators and checklists from the course, ready on the job.", "back": "← All tools", "course": "Open the full course →", "pill": "🧰 Tools"}, W={calc:['wifical',['#wf-pipe','#wf-win']],wifiman:['wifi',['#xt-wifiman']],bloat:['adv-latency',['#xt-bloat']],tests:['wifi',['#wf-bars']],adapter:['wifical',['.wf-tb','#wf-win']],close:['leave',['#bt']],stock:['stock','all'],cheat:['cheat','all'],path:['decibel',['#db-build']],box:['qcx',['#qx-cfg']],mdu:['mdu',['[data-tool=mdu]']],ladder:['ladder',['#lad-svg']],pixel:['pixel','all'],gloss:['glossary','all']}, HUE=['#3f6be0','#1D9E75','#7F77DD','#2fbf71','#d99a00','#e0446a','#138ea0','#c2410c','#5b6b82','#D4537E','#8a5cd6','#2b7bb9'];
+  var L=[["calc", "🧮", "Speed Check", "What the customer’s device can really get"], ["tests", "📶", "Three speed tests", "Is it the line, the gateway or coverage?"], ["wifiman", "📡", "WiFiman home map", "Map the Wi-Fi room by room"], ["bloat", "⏱️", "Bufferbloat test", "Lag under load: grade the line"], ["adapter", "💻", "Laptop Wi-Fi adapter", "Find it in Windows, and what each tier gets"], ["close", "✅", "Close-out ticket", "Lock in the work, then walk the customer"], ["stock", "🚚", "Truck stock checklist", "Everything to grab at the warehouse"], ["cheat", "📋", "Limits cheat sheet", "Every PHT limit and number on one page"], ["pixel", "📺", "Pixelation troubleshooting", "Find the channel, test it at the tap, make the call"], ["path", "➕", "Signal path calculator", "Add up gains and losses in dB"], ["box", "🔀", "Box setups", "Splitter setups that pass QC"], ["remote", "🎛️", "Xfinity remote setup", "Pick the remote, get pairing steps and TV codes", "https://www.xfinity.com/support/remotes/"], ["mdu", "🏢", "MDU lockbox checklist", "Before you close the lockbox"], ["ladder", "🪜", "Ladder 4 to 1", "How far out to set the feet"], ["gloss", "📖", "Glossary", "Plain-English definitions"]], U={"title": "Field tools", "sub": "The calculators and checklists from the course, ready on the job.", "back": "← All tools", "course": "Open the full course →", "pill": "🧰 Tools"}, W={calc:['wifical',['#wf-pipe','#wf-win']],wifiman:['wifi',['#xt-wifiman']],bloat:['adv-latency',['#xt-bloat']],tests:['wifi',['#wf-bars']],adapter:['wifical',['.wf-tb','#wf-win']],close:['leave',['#bt']],stock:['stock','all'],cheat:['cheat','all'],path:['decibel',['#db-build']],box:['qcx',['#qx-cfg']],mdu:['mdu',['[data-tool=mdu]']],ladder:['ladder',['#lad-svg']],pixel:['pixel','all'],gloss:['glossary','all']}, HUE=['#3f6be0','#1D9E75','#7F77DD','#2fbf71','#d99a00','#e0446a','#138ea0','#c2410c','#5b6b82','#D4537E','#8a5cd6','#2b7bb9'];
   var pill=document.createElement('a'); pill.href=(ES?'training-es.html':'training.html')+'?tools'; pill.innerHTML='🧰<span class="tm-pt"></span>'; pill.querySelector('.tm-pt').textContent=' '+U.pill.replace('🧰 ',''); pill.id='tm-pill'; pill.title=U.title;
   pill.setAttribute('style','white-space:nowrap;font-size:13px;font-weight:600;color:var(--mut);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:5px 11px;background:var(--panel2);margin-right:6px');
   var bs=document.getElementById('backsc'); if(bs&&bs.parentNode) bs.parentNode.insertBefore(pill,bs);
   if(!on) return;
   /* Dec 23 (Dillon): the Wi-Fi speed tool opens the Speed Check app, not the lesson page */
-  function SC(){ return 'speed-check/?from=tools&l='+(ES?'es':'en')+'&m='+(document.documentElement.getAttribute('data-mode')==='dark'?'dark':'light'); }
+  var SCK={calc:1,tests:1};
+  function SC(k){ return 'speed-check/?'+(k==='tests'?'tests&':'')+'from=tools&l='+(ES?'es':'en')+'&m='+(document.documentElement.getAttribute('data-mode')==='dark'?'dark':'light'); }
   window.__toolMode=true; document.body.classList.add('toolmode'); document.title=U.title+' · Cable Academy'; (function(){ var m={'training-favicon-32.png':'tools-favicon-32.png','training-favicon-192.png':'tools-favicon-192.png','training-apple-touch-icon.png':'tools-apple-touch-icon.png'}; [].forEach.call(document.querySelectorAll('link[rel="icon"],link[rel="apple-touch-icon"]'),function(l){ var h=l.getAttribute('href')||'', b=h.split('?')[0]; if(m[b]) l.setAttribute('href',m[b]+'?v=1'); }); var t=document.querySelector('meta[name="apple-mobile-web-app-title"]'); if(!t){ t=document.createElement('meta'); t.name='apple-mobile-web-app-title'; document.head.appendChild(t); } t.content=U.title; })();
   var ls=document.getElementById('langsw'); if(ls) ls.setAttribute('href',(ES?'training.html':'training-es.html')+'?tools'+(ES?'&lang=en':''));
   if(pill) pill.style.display='none';
@@ -9515,7 +9516,7 @@ body.toolmode.tm-in #tm-hub{display:none}
   var hub=document.createElement('div'); hub.id='tm-hub';
   hub.innerHTML='<h1></h1><p class="s"></p><div class="g"></div><p class="ft"><a></a></p>';
   hub.querySelector('h1').textContent=U.title; hub.querySelector('.s').textContent=U.sub;
-  var g=hub.querySelector('.g'); L.forEach(function(t,i){ var a=document.createElement('a'); a.href=t[4]||(t[0]==='calc'?SC():'#t-'+t[0]); a.dataset.k=t[0]; if(t[0]==='calc') a.addEventListener('click',function(){ a.href=SC(); }); if(t[4]){ a.target='_blank'; a.rel='noopener'; } /* 5th item = outside site, opens in a new tab */ a.style.setProperty('--c',HUE[i%HUE.length]);
+  var g=hub.querySelector('.g'); L.forEach(function(t,i){ var a=document.createElement('a'); a.href=t[4]||(SCK[t[0]]?SC(t[0]):'#t-'+t[0]); a.dataset.k=t[0]; if(SCK[t[0]]) a.addEventListener('click',function(){ a.href=SC(t[0]); }); if(t[4]){ a.target='_blank'; a.rel='noopener'; } /* 5th item = outside site, opens in a new tab */ a.style.setProperty('--c',HUE[i%HUE.length]);
     a.innerHTML='<i aria-hidden="true"></i><span><b></b><small></small></span>'; a.querySelector('i').textContent=t[1]; a.querySelector('b').textContent=t[2]+(t[4]?' ↗':''); a.querySelector('small').textContent=t[3]; g.appendChild(a); });
   var fa=hub.querySelector('.ft a'); fa.textContent=U.course; fa.href=ES?'training-es.html':'training.html?lang=en';
   var bar=document.createElement('div'); bar.id='tm-bar'; bar.innerHTML='<a href="#t"></a><h2></h2>'; bar.querySelector('a').textContent=U.back;
@@ -9523,7 +9524,7 @@ body.toolmode.tm-in #tm-hub{display:none}
   var cur=null;
   function clear(){ [].forEach.call(document.querySelectorAll('.tm-on,.tm-keep,.tm-all'),function(e){ e.classList.remove('tm-on','tm-keep','tm-all'); }); }
   function route(){ var h=(location.hash||'').replace('#',''), k=h.indexOf('t-')===0?h.slice(2):'';
-    if(k==='calc'){ location.replace(SC()); return; }
+    if(SCK[k]){ location.replace(SC(k)); return; }
     if(!k&&h&&h!=='t'&&document.getElementById('m-'+h)){ location.href=(ES?'training-es.html':'training.html?lang=en')+'#'+h; return; }
     clear(); var t=L.filter(function(x){ return x[0]===k; })[0], w=W[k];
     if(!t||!w){ document.body.classList.remove('tm-in'); cur=null; window.scrollTo(0,0); return; }
@@ -9533,7 +9534,7 @@ body.toolmode.tm-in #tm-hub{display:none}
     bar.querySelector('h2').textContent=t[1]+' '+t[2]; document.body.classList.add('tm-in'); cur=k; window.scrollTo(0,0);
     try{ window.dispatchEvent(new Event('resize')); }catch(e){} }
   document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.closest('a[href^="#"]'); if(!a) return; var h=a.getAttribute('href');
-    if(h==='#wifical'){ e.preventDefault(); location.href=SC(); } else if(h==='#wifi'){ e.preventDefault(); location.hash='t-tests'; } },true);
+    if(h==='#wifical'){ e.preventDefault(); location.href=SC(); } else if(h==='#wifi'){ e.preventDefault(); location.href=SC('tests'); } },true);
   window.addEventListener('hashchange',route); route();
 })();
 </script>
@@ -9600,8 +9601,8 @@ body.toolmode.tm-in #tm-hub{display:none}
         ts.forEach(function(t){ cw.appendChild(t); }); big.appendChild(cw); big.classList.add('wide');
         var half=Math.ceil(ts.length/2); if(ts[half]) ts[half].classList.add('c2top');
         var es=document.documentElement.lang==='es', base=es?'training-es.html':'training.html';
-        var L=es?{t:'Herramientas de campo',s:'Las calculadoras y listas del curso, listas para el trabajo',k:'HERRAMIENTA',a:['Calculadora de la señal','Calculadora de velocidad Wi-Fi'],m:'Ver todas las herramientas →'}
-                :{t:'Field tools',s:'The course calculators and checklists, ready on the job',k:'TOOL',a:['Signal path calculator','Wi-Fi speed calculator'],m:'See all the tools →'};
+        var L=es?{t:'Herramientas de campo',s:'Las calculadoras y listas del curso, listas para el trabajo',k:'HERRAMIENTA',a:['Calculadora de la señal','Speed Check'],m:'Ver todas las herramientas →'}
+                :{t:'Field tools',s:'The course calculators and checklists, ready on the job',k:'TOOL',a:['Signal path calculator','Speed Check'],m:'See all the tools →'};
         var tc=document.createElement('div'); tc.className='dk-grp dk-tools';
         tc.innerHTML='<div class="dk-gh"><span class="dk-e" style="--h:#c2410c">'+svg(I.tools)+'</span><div><h3></h3><small></small></div></div>';
         tc.querySelector('h3').textContent=L.t; tc.querySelector('small').textContent=L.s;

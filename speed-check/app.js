@@ -43,7 +43,7 @@ const TX={en:{
 const open=new Set();let s={lang:/^es/.test(navigator.language||'')?'es':'en',plan:1000,gw:'XB7',dev:'p:11',meas:'',rec:[]},kind='all',os='w11',cl='';
 try{Object.assign(s,JSON.parse(localStorage.getItem('speed-check')||'{}'),{meas:''})}catch(e){}
 if(!Array.isArray(s.rec))s.rec=[];
-let guest=false,run=null,live=0,err='';
+let ready=0,guest=false,run=null,live=0,err='';
 {const u=new URLSearchParams(location.search);if(u.get('d')){guest=true;s.plan=+u.get('p');s.gw=u.get('g');s.dev=u.get('d');if(TX[u.get('l')])s.lang=u.get('l')}
  // opened from Field tools: same language, same light or dark (unless picked here before), and a way back
  else if(u.get('from')==='tools'){if(TX[u.get('l')])s.lang=u.get('l');if(!s.mode&&/^(dark|light)$/.test(u.get('m')))s.mode=u.get('m');$('back').hidden=false}}
@@ -87,7 +87,7 @@ function roll(to,of=T().of(fmt(s.plan))){cancelAnimationFrame(raf);const from=sh
 const meas=()=>{const n=parseFloat(String(s.meas).replace(',','.'));return isFinite(n)&&n>0?n:0};
 const chips=(el,a,cur,on)=>{if(el.children.length!==a.length)el.innerHTML=a.map(()=>'<button type="button"></button>').join('');a.forEach(([k,n],i)=>{const b=el.children[i];b.textContent=n;b.setAttribute('aria-pressed',k===cur);b.onclick=()=>on(k)})};
 
-function paint(){const X=T(),d=dev(s.dev),c=calc(s.plan,s.gw,d),[h,w]=why(c,d);root.lang=s.lang;$('back').href=s.lang==='es'?'../training-es.html?tools':'../training.html?tools&lang=en';$('back').setAttribute('aria-label',X.back);$('back').title=X.back;
+function paint(){if(ready)paint3();const X=T(),d=dev(s.dev),c=calc(s.plan,s.gw,d),[h,w]=why(c,d);root.lang=s.lang;$('back').href=s.lang==='es'?'../training-es.html?tools':'../training.html?tools&lang=en';$('back').setAttribute('aria-label',X.back);$('back').title=X.back;
  document.querySelectorAll('[data-t]').forEach(e=>{e.textContent=X[e.dataset.t]});document.querySelectorAll('[data-l]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===s.lang));
  document.querySelectorAll('.test-b').forEach(b=>{b.textContent=run?X.stop:X.run});$('fill').closest('.hero').classList.toggle('run',!!run);
  const m=run?0:meas(),k=m?(m/c.res>=.8?0:m/c.res>=.5?1:2):-1,big=run?live:m||c.res;if(run&&!live){cancelAnimationFrame(raf);shown=0;$('big').textContent='…';$('unit').textContent=X.testing}else roll(big,run?X.testing:undefined);const f=Math.min(1,big/s.plan);$('fill').setAttribute('stroke-dashoffset',LEN*(1-f));$('fill').setAttribute('stroke',m?['#3ddc97','#f3b34c','#ff8a5c'][k]:!run&&c.lim?'#ff8a45':run?'#fff':'#8fb0ff');$('dial').setAttribute('aria-label',(m?X.tested+' '+fmt(m):'~'+fmt(c.res))+' '+X.of(fmt(s.plan)));
@@ -99,7 +99,7 @@ function paint(){const X=T(),d=dev(s.dev),c=calc(s.plan,s.gw,d),[h,w]=why(c,d);r
  $('swap').hidden=!(s.gw==='XB7'&&s.plan>=2000);$('swap').textContent=X.sw;$('meas').placeholder=X.ph;$('meas').setAttribute('aria-label',X.ph);
  const v=$('ver');v.hidden=run||!s.meas&&!err;$('mk').toggleAttribute('hidden',!m);$('tst').hidden=!m&&!err||!!run;
  if(m){v.className='ver '+['ok','mid','lo'][k];$('tst').innerHTML='<span><b>'+X.exp+' '+fmt(c.res)+'</b></span><button type="button" id="clr">'+X.clr+'</button>';$('clr').onclick=()=>{s.meas='';$('meas').value='';paint()};v.innerHTML='<b>'+[X.vg,X.vf,X.vb][k]+'</b>'+X.vt(fmt(m),fmt(c.res))+['',X.vfx,X.vbx][k];$('mk').style.transformOrigin=CX+'px '+CY+'px';$('mk').style.transform=`rotate(${150+240*Math.min(1,c.res/s.plan)}deg)`}else{v.className='ver';v.textContent=err?X[err]:X.bad;$('tst').textContent=err?X[err]:''}
- if($('cust').open)customer();if(!$('qr').hidden)qr();save()}
+ if($('cust').open)tab==='find'?customer3():customer();if(!$('qr').hidden)qr();save()}
 
 function stop(){if(run)run();run=null;live=0}
 function test(){if(run){stop();paint();return}err='';s.meas='';$('meas').value='';live=0;if(!navigator.onLine){err='off';paint();return}
@@ -129,13 +129,13 @@ const isDark=()=>root.dataset.theme?root.dataset.theme==='dark':matchMedia('(pre
 if(s.mode)root.dataset.theme=s.mode;mark();const mo=new MutationObserver(mark);mo.observe(root,{attributes:true,attributeFilter:['data-theme']});matchMedia('(prefers-color-scheme:dark)').addEventListener('change',mark);
 $('mode').onclick=()=>{s.mode=isDark()?'light':'dark';root.dataset.theme=s.mode;save()};
 document.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{s.lang=b.dataset.l;paint()});
-document.querySelectorAll('[data-cl]').forEach(b=>b.onclick=()=>{cl=b.dataset.cl;customer()});
+document.querySelectorAll('[data-cl]').forEach(b=>b.onclick=()=>{cl=b.dataset.cl;tab==='find'?customer3():customer()});
 document.querySelectorAll('.show').forEach(b=>b.onclick=()=>{cl=s.lang;customer();$('cust').showModal()});
 document.querySelectorAll('dialog').forEach(g=>{g.addEventListener('click',e=>{if(e.target===g||e.target.closest('[data-close]'))g.close()})});
 $('dev').onclick=()=>{$('q').value='';kind='all';open.clear();rows();$('dlg').showModal();$('list').scrollTop=0;if(matchMedia('(pointer:fine)').matches)$('q').focus();else $('dlg').querySelector('[data-close]').focus()};
 $('cust').addEventListener('close',()=>{if(run){stop();paint()}});
 $('q').oninput=()=>{if(kind!=='all')kind='all';rows();$('list').scrollTop=0};
-$('list').onclick=e=>{const g=e.target.closest('.gh');if(g){const n=g.dataset.g,L=$('list'),top=g.getBoundingClientRect().top;open.has(n)?open.delete(n):open.add(n);rows();const b=[...L.querySelectorAll('.gh')].find(x=>x.dataset.g===n);L.scrollTop+=b.parentNode.getBoundingClientRect().top-Math.max(top,L.getBoundingClientRect().top);b.focus({preventScroll:true});return}const r=e.target.closest('.r');if(!r)return;s.dev=r.dataset.id;s.rec=[s.dev,...s.rec.filter(i=>i!==s.dev)].slice(0,4);s.meas='';$('meas').value='';err='';stop();$('dlg').close();paint()};
+$('list').onclick=e=>{const g=e.target.closest('.gh');if(g){const n=g.dataset.g,L=$('list'),top=g.getBoundingClientRect().top;open.has(n)?open.delete(n):open.add(n);rows();const b=[...L.querySelectorAll('.gh')].find(x=>x.dataset.g===n);L.scrollTop+=b.parentNode.getBoundingClientRect().top-Math.max(top,L.getBoundingClientRect().top);b.focus({preventScroll:true});return}const r=e.target.closest('.r');if(!r)return;s.dev=r.dataset.id;s.rec=[s.dev,...s.rec.filter(i=>i!==s.dev)].slice(0,4);s.meas='';$('meas').value='';err='';stop();$('dlg').close();if(t3.n!==null||t3.r!==null){t3.n=t3.r=null;save3()}paint()};
 document.querySelectorAll('.test-b').forEach(b=>b.onclick=test);
 $('meas').oninput=()=>{err='';s.meas=$('meas').value.trim();paint()};
 $('qrb').onclick=()=>{const o=$('qr').hidden;$('qr').hidden=!o;$('qrb').setAttribute('aria-expanded',o);if(o)qr()};
@@ -143,5 +143,90 @@ $('copy').onclick=async()=>{const X=T(),d=dev(s.dev),c=calc(s.plan,s.gw,d),m=mea
 window.__sc={calc,dev,IDS,PLANS,GWS};
 const hot=window.claude?.hot;hot?.snapshot(()=>({plan:s.plan,gw:s.gw,dev:s.dev,meas:s.meas,lang:s.lang}));
 const boot=d=>{if(d&&d.dev&&dev(d.dev))Object.assign(s,d);$('meas').value=s.meas||'';paint()};
+/* ---- Find the problem (Dec 23): the three speed tests of lesson 4.6, one step at a time. Same pass marks as the lesson: wired 80%, next to the gateway 70%, room half of that. ---- */
+Object.assign(TX.en,{tabD:'Device',tabF:'Find the problem',sEdit:'Change',sDone:'Done',st3:['Wired','By the gateway','In the room'],
+ h3:['Start at the gateway, wired','Now Wi-Fi, next to the gateway','Now the room with the problem'],p3:['This shows whether the line and the plan are good.','Stand a few feet away, nothing in between. This shows what the gateway’s Wi-Fi can do.','Same phone or laptop, where they use it. This shows the coverage.'],
+ port:'Testing with',ports:{xm:['XM2-M','Orange port, 2.5G'],x1:['XM2','Yellow port, 1G'],'1g':['Laptop','1G port'],mg:['Laptop','2.5G port or faster']},want:'Good is at least',sameD:d=>'Tests the phone or laptop you’re holding. Set to '+d+'.',notIt:'Not this one?',needD:'Pick the Wi-Fi device you’re testing with.',pickD:'Pick the device',t3:['Test this laptop','Test here','Test in this room'],typ:'Or type a result',typW:'Download result',use:'Save',skip:'Can’t test wired',room:'Which room? (optional)',good:'Good',low:'Low',skd:'Skipped',redo:'Redo',any:['Test the Wi-Fi anyway','Test the room anyway'],over:'Start over',dow:'Do the wired test',res:'Results',
+ v:{w:['The problem is before the Wi-Fi','Wired is slow too. Check the PHT, the plan speed and the gateway, then the port and cable you tested with. If the PHT fails, it’s RF: test at the tap and work in.'],
+  n:['The gateway’s Wi-Fi is the problem','The line is good, but it’s slow right next to the gateway. Check the phone is on 5 or 6 GHz, restart the gateway, move it out in the open, and test again. If it stays low, look at the gateway.'],
+  ns:['Slow right next to the gateway','It could be the line or the gateway’s Wi-Fi. The wired test tells you which one.'],
+  r:['The problem is coverage','It’s good next to the gateway and drops in the room. Move the gateway higher and more central, or add a pod about halfway.'],
+  ok:['Everything checks out','The line, the gateway and the room are all good. If they still say it’s slow, check the device itself.'],
+  oks:['The Wi-Fi is good in both spots','The wired test was skipped, so the line wasn’t checked on its own.']},
+ vr:n=>'The problem is coverage in the '+n,
+ cq3:'Here’s what we found',cl3:['The line into your home','Wi-Fi next to the gateway','Wi-Fi in the room'],clr3:n=>'Wi-Fi in the '+n,cs:['Good','Slower than it should be','Not tested'],
+ cv3:{w:'The slowdown is before the Wi-Fi, so that’s where we’re working next.',n:'Your internet line is good. The slowdown is the Wi-Fi coming from the gateway.',ns:'The Wi-Fi is slow next to the gateway, so we’re checking the line next.',r:'Your internet and gateway are working well. The Wi-Fi just gets weak by the time it reaches this room.',ok:'Your internet and Wi-Fi are working the way they should.',oks:'The Wi-Fi is working the way it should in both spots.'},
+ ch3:{r:['What would help','Moving the gateway higher and closer to the middle of the home, or adding a Wi-Fi pod about halfway to this room.'],n:['What would help','Keeping the gateway out in the open, away from cabinets, TVs and metal.']},
+ n3:(p,g,a)=>'Speed tests: '+p+' plan, '+g+'. '+a,ns3:['Wired','Wi-Fi next to gateway','Wi-Fi in room'],nw:w=>' (want '+w+'+)',nf:'Finding: ',nv:{w:'slow before the Wi-Fi',n:'gateway Wi-Fi',ns:'slow next to the gateway, wired not tested',r:'coverage',ok:'all good',oks:'Wi-Fi good, wired not tested'}});
+Object.assign(TX.es,{tabD:'Equipo',tabF:'Encontrar la falla',sEdit:'Cambiar',sDone:'Listo',st3:['Por cable','Junto al gateway','En el cuarto'],
+ h3:['Empieza en el gateway, por cable','Ahora Wi-Fi, junto al gateway','Ahora el cuarto con el problema'],p3:['Esto muestra si la línea y el plan están bien.','Párate a unos pies, sin nada en medio. Esto muestra lo que da el Wi-Fi del gateway.','El mismo teléfono o laptop, donde lo usan. Esto muestra la cobertura.'],
+ port:'Probando con',ports:{xm:['XM2-M','Puerto naranja, 2.5G'],x1:['XM2','Puerto amarillo, 1G'],'1g':['Laptop','Puerto de 1G'],mg:['Laptop','Puerto de 2.5G o más']},want:'Está bien si saca al menos',sameD:d=>'Prueba el teléfono o laptop que tienes en la mano. Escogido: '+d+'.',notIt:'¿No es este?',needD:'Escoge el equipo Wi-Fi con el que pruebas.',pickD:'Escoger el equipo',t3:['Probar esta laptop','Probar aquí','Probar en este cuarto'],typ:'O escríbelo',typW:'Descarga',use:'Guardar',skip:'No puedo probar por cable',room:'¿Qué cuarto? (opcional)',good:'Bien',low:'Bajo',skd:'Sin probar',redo:'Repetir',any:['Probar el Wi-Fi de todos modos','Probar el cuarto de todos modos'],over:'Empezar de nuevo',dow:'Hacer la prueba por cable',res:'Resultados',
+ v:{w:['La falla está antes del Wi-Fi','Por cable también sale lento. Revisa el PHT, la velocidad del plan y el gateway, y luego el puerto y el cable de la prueba. Si el PHT falla, es RF: prueba en el tap y trabaja hacia adentro.'],
+  n:['La falla es el Wi-Fi del gateway','La línea está bien, pero sale lento junto al gateway. Revisa que el teléfono esté en 5 o 6 GHz, reinicia el gateway, ponlo en un lugar abierto y prueba otra vez. Si sigue bajo, revisa el gateway.'],
+  ns:['Lento junto al gateway','Puede ser la línea o el Wi-Fi del gateway. La prueba por cable te dice cuál.'],
+  r:['La falla es la cobertura','Sale bien junto al gateway y baja en el cuarto. Pon el gateway más alto y más al centro, o agrega un pod más o menos a la mitad.'],
+  ok:['Todo está bien','La línea, el gateway y el cuarto salen bien. Si todavía dicen que está lento, revisa el equipo.'],
+  oks:['El Wi-Fi está bien en los dos lugares','Se saltó la prueba por cable, así que la línea no se revisó sola.']},
+ vr:n=>'La falla es la cobertura: '+n,
+ cq3:'Esto fue lo que encontramos',cl3:['La línea que llega a tu casa','Wi-Fi junto al gateway','Wi-Fi en el cuarto'],clr3:n=>'Wi-Fi: '+n,cs:['Bien','Más lento de lo que debe','Sin probar'],
+ cv3:{w:'La lentitud está antes del Wi-Fi, así que ahí seguimos trabajando.',n:'Tu línea de internet está bien. La lentitud es el Wi-Fi que sale del gateway.',ns:'El Wi-Fi sale lento junto al gateway, así que ahora revisamos la línea.',r:'Tu internet y tu gateway funcionan bien. El Wi-Fi llega débil a este cuarto.',ok:'Tu internet y tu Wi-Fi funcionan como deben.',oks:'El Wi-Fi funciona como debe en los dos lugares.'},
+ ch3:{r:['Qué ayudaría','Poner el gateway más alto y más al centro de la casa, o agregar un pod de Wi-Fi más o menos a la mitad del camino a este cuarto.'],n:['Qué ayudaría','Dejar el gateway en un lugar abierto, lejos de gabinetes, TVs y metal.']},
+ n3:(p,g,a)=>'Pruebas de velocidad: plan de '+p+', '+g+'. '+a,ns3:['Por cable','Wi-Fi junto al gateway','Wi-Fi en el cuarto'],nw:w=>' (se quieren '+w+'+)',nf:'Resultado: ',nv:{w:'lento antes del Wi-Fi',n:'Wi-Fi del gateway',ns:'lento junto al gateway, sin probar por cable',r:'cobertura',ok:'todo bien',oks:'Wi-Fi bien, sin probar por cable'}});
+const KEY3='speed-check-tests',NEW3=()=>({w:null,n:null,r:null,port:'xm',room:'',go:0,at:0}),K3=['w','n','r'],mouse=matchMedia('(pointer:fine)').matches;
+let t3=NEW3(),tab='dev',edit=null,run3=null,live3=0,err3='';
+// kept for 3 hours, so closing the app between rooms loses nothing and tomorrow starts clean
+try{const o=JSON.parse(localStorage.getItem(KEY3)||'null');if(o&&Date.now()-o.at<108e5)Object.assign(t3,o)}catch(e){}
+ready=1;
+const save3=()=>{t3.at=Date.now();try{localStorage.setItem(KEY3,JSON.stringify(t3))}catch(e){}};
+function marks(){const d=dev(s.dev),G=GW[s.gw][0],w=Math.min(s.plan,t3.port==='1g'||t3.port==='x1'?940:t3.port==='xm'?Math.min(G,2350):Math.min(G,9400))*.8,n=d.w?Math.min(s.plan*.6,600):calc(s.plan,s.gw,d).res*.7;
+ return{w,n,r:Math.max((typeof t3.n==='number'?t3.n:0)*.5,1)}}
+const isN=v=>typeof v==='number',state=(k,M=marks())=>isN(t3[k])?(t3[k]>=M[k]?'ok':'lo'):t3[k]==='skip'?'skip':'';
+// what the results say so far, and which test is next (null when finished)
+function find(){const M=marks(),a=state('w',M),b=state('n',M),c=state('r',M);let v='',next=!a?'w':!b?'n':!c?'r':null;
+ if(!a);else if(a==='lo'){v='w';if(t3.go<1)next=null}else if(!b);else if(b==='lo'){v=a==='skip'?'ns':'n';if(t3.go<2)next=null}else if(c==='lo')v='r';else if(c==='ok')v=a==='skip'?'oks':'ok';
+ return{v,next,M}}
+const room=()=>t3.room.trim();
+function put3(k,v){t3[k]=v;err3='';save3();paint()}
+function stop3(){if(run3)run3();run3=null;live3=0}
+function test3(k){if(run3){stop3();paint();return}err3='';live3=0;if(!navigator.onLine){err3='off';paint();return}
+ const fin=f=>{run3=null;live3=0;f();paint()};run3=SCtest({live:v=>{live3=v;const e=$('lv');if(e)e.textContent=fmt(v)},done:v=>fin(()=>{t3[k]=v<10?Math.round(v*10)/10:Math.round(v);save3()}),fail:()=>fin(()=>{err3=navigator.onLine?'tfail':'off'})});paint()}
+const NODE=['<rect x="5" y="4" width="14" height="16" rx="2.5"/><path d="M9.500 16v-4.500h1.500V9.500h2v2h1.500V16"/>','<rect x="8" y="9" width="8" height="12" rx="2"/><path d="M8.500 6a5 5 0 0 1 7 0M6 3.300a8.600 8.600 0 0 1 12 0"/>','<path d="M4 11.500 12 4l8 7.500M6.500 10v10h11V10M10.500 20v-5h3v5"/>'],MARK={ok:'<path d="m5 12.500 4.500 4.500L19 7.500"/>',lo:'<path d="M12 6v7.500M12 18h.01"/>',skip:'<path d="M7 12h10"/>'};
+function setTab(k,link){if(k===tab)return;if(run){stop()}stop3();tab=k;root.toggleAttribute('data-find',k==='find');if(!link){const u=new URL(location.href);k==='find'?u.searchParams.set('tests',''):u.searchParams.delete('tests');history.replaceState(null,'',u.pathname+u.search.replace('tests=','tests'));scrollTo(0,0)}paint()}
+function paint3(){const X=T(),d=dev(s.dev),{v,next,M}=find(),done=v&&!next;
+ document.querySelectorAll('[data-tab]').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.tab===tab)});
+ $('sum').innerHTML='<span><b>'+fmt(s.plan)+' · '+s.gw+'</b><small>'+esc(d.n)+'</small></span><em>'+(edit?X.sDone:X.sEdit)+'</em>';$('sum').setAttribute('aria-expanded',!!edit);root.toggleAttribute('data-edit',!!edit);
+ $('path').innerHTML=K3.map((k,i)=>{const z=state(k,M);return`<li class="${z}${k===next?' on':''}"><i><svg class="i" viewBox="0 0 24 24">${z?MARK[z]:NODE[i]}</svg></i><b>${X.st3[i]}</b><span>${isN(t3[k])?fmt(t3[k]):z==='skip'?X.skd:''}</span></li>`}).join('');
+ const i=K3.indexOf(next),V=v?X.v[v]:null;$('h3h').textContent=run3?X.testing:V&&(!next||!t3.go)||done?(v==='r'&&room()?X.vr(room()):V[0]):X.h3[i];$('h3p').textContent=run3?X.tl:done?V[1]:X.p3[i];$('hf').className='hero hf f3 '+(done?(v==='ok'||v==='oks'?'good':'bad'):'');
+ const box=$('step'),key=[next,s.lang,s.plan,s.gw,s.dev,t3.port,!!run3,err3,v,t3.go,t3.w,t3.n,t3.r].join();if(box.dataset.key!==key){box.dataset.key=key;let h='';
+  if(next){const wired=next==='w',can=!wired&&!d.w||wired&&mouse;h=`<div class="card3"><p class="goal">${X.want} <b>${fmt(M[next])}</b></p>`;
+   if(wired&&!run3)h+=`<div><span class="lab">${X.port}</span><div class="ports">${Object.entries(X.ports).map(([k,p])=>`<button type="button" data-port="${k}" aria-pressed="${k===t3.port}"><b>${p[0]}</b><small>${p[1]}</small></button>`).join('')}</div></div>`;
+   if(!wired&&d.w)h+=`<p>${X.needD}</p><button type="button" class="btn go" id="pd">${X.pickD}</button>`;
+   else{if(!wired&&!run3)h+=`<p class="fine">${esc(X.sameD(d.n))} <button type="button" class="ln" id="pd">${X.notIt}</button></p>`;
+    if(next==='r'&&!run3)h+=`<label class="inp"><input id="room" maxlength="30" autocomplete="off" placeholder="${X.room}" aria-label="${X.room}" value="${esc(t3.room)}"></label>`;
+    if(run3)h+=`<p class="lv" id="lv">…</p><div class="pr"></div>`;
+    if(can)h+=`<button type="button" class="btn${run3?'':' go'}" id="t3b">${run3?X.stop:X.t3[i]}</button>`;
+    if(!run3)h+=(err3?`<p class="ver lo"><b>${X[err3]}</b></p>`:'')+`<form class="inp" id="tf"><input id="ty" inputmode="decimal" autocomplete="off" maxlength="7" placeholder="${can?X.typ:X.typW}" aria-label="${X.typW}"><span>Mbps</span><button type="submit">${X.use}</button></form>`+(wired?`<button type="button" class="ln" id="sk">${X.skip}</button>`:'')}
+   h+='</div>'}
+  else if(v){h+=(v==='w'||v==='n'||v==='ns')&&t3[v==='w'?'n':'r']===null?`<button type="button" class="btn" id="any">${X.any[v==='w'?0:1]}</button>`:'';h=(v==='ns'?`<button type="button" class="btn go" id="dow">${X.dow}</button>`:'')+h}
+  box.innerHTML=h;
+  const on=(id,f)=>{const e=$(id);if(e)e.onclick=f};box.querySelectorAll('[data-port]').forEach(b=>b.onclick=()=>{t3.port=b.dataset.port;save3();paint()});
+  on('pd',()=>$('dev').onclick());on('t3b',()=>test3(next));on('sk',()=>put3('w','skip'));on('any',()=>{t3.go=v==='w'?1:2;save3();paint()});on('dow',()=>{t3.go=0;put3('w',null)});
+  if($('room'))$('room').oninput=e=>{t3.room=e.target.value;save3()};
+  if($('tf'))$('tf').onsubmit=e=>{e.preventDefault();const n=parseFloat($('ty').value.replace(',','.'));if(isFinite(n)&&n>0)put3(next,n);else{$('ty').value='';$('ty').placeholder=X.bad;$('ty').focus()}}}
+ const any=K3.some(k=>t3[k]!==null);$('list3').hidden=!any||!!run3;$('list3').innerHTML=any?`<h3>${X.res}</h3>`+K3.map((k,j)=>{const z=state(k,M);if(!z)return'';return`<div class="r3 ${z}"><span><b>${k==='r'&&room()?esc(room()[0].toUpperCase()+room().slice(1)):X.st3[j]}</b><small>${z==='skip'?X.skd:X.want+' '+fmt(M[k])}</small></span><strong>${z==='skip'?'–':fmt(t3[k])}</strong><em>${z==='ok'?X.good:z==='lo'?X.low:''}</em><button type="button" data-re="${k}" aria-label="${X.redo}: ${X.st3[j]}"><svg class="i" viewBox="0 0 24 24"><path d="M5.500 8.500A8 8 0 1 1 4 13M5 4v5h5"/></svg></button></div>`}).join(''):'';
+ $('list3').querySelectorAll('[data-re]').forEach(b=>b.onclick=()=>{const k=b.dataset.re;t3.go=k==='w'?0:k==='n'?Math.min(t3.go,1):t3.go;if(k==='r'&&state('n')==='lo')t3.go=2;put3(k,null);scrollTo({top:0,behavior:'smooth'})});
+ $('end3').hidden=!done||!!run3;$('ov3').hidden=!any||!!run3}
+function note3(){const X=T(),d=dev(s.dev),{v,M}=find();return X.n3(fmt(s.plan),s.gw,K3.map((k,i)=>{const z=state(k,M);if(!z)return'';const w=i===0?' ('+X.ports[t3.port].join(', ')+')':i===1?' ('+d.n+')':room()?' ('+room()+')':'';return X.ns3[i]+w+': '+(z==='skip'?X.skd.toLowerCase():fmt(t3[k])+', '+(z==='ok'?X.good:X.low+X.nw(fmt(M[k]))).replace(/^./,c=>c.toLowerCase()))+'. '}).join('')+(v?X.nf+X.nv[v]+'.':''))}
+function customer3(){const X=TX[cl],{v,M}=find(),help=X.ch3[v];document.querySelectorAll('[data-cl]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.cl===cl));$('cb').lang=cl;
+ $('cb').innerHTML=`<div><p class="q">${X.cq3}</p><p class="m" style="font-size:24px;font-weight:600;letter-spacing:-.03em;line-height:1.25;margin-top:8px">${X.cv3[v]||''}</p></div><ul class="c3">${K3.map((k,i)=>{const z=state(k,M);return`<li class="${z||'skip'}"><i><svg class="i" viewBox="0 0 24 24">${MARK[z||'skip']}</svg></i><span><b>${i===2&&room()?esc(X.clr3(room())):X.cl3[i]}</b><small>${X.cs[z==='ok'?0:z==='lo'?1:2]}</small></span><strong>${isN(t3[k])?fmt(t3[k]):''}</strong></li>`}).join('')}</ul>${help?`<p class="nx"><b>${help[0]}</b>${help[1]}</p>`:''}`}
+$('hf').insertAdjacentHTML('afterbegin','<svg class="rib" viewBox="0 0 600 500" preserveAspectRatio="none" aria-hidden="true">'+$('rib').innerHTML+'</svg>');
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>setTab(b.dataset.tab));
+$('sum').onclick=()=>{edit=!edit;paint()};
+$('sh3').onclick=()=>{cl=s.lang;customer3();$('cust').showModal()};
+$('ov3').onclick=()=>{const p=t3.port;t3=NEW3();t3.port=p;err3='';save3();paint();scrollTo({top:0,behavior:'smooth'})};
+$('cp3').onclick=async()=>{const l=$('cp3').querySelector('span');let ok=true;try{await navigator.clipboard.writeText(note3())}catch(e){ok=false}l.textContent=ok?T().copied:T().nocopy;setTimeout(()=>{l.textContent=T().copy},1600)};
+window.__sc3={find,marks,note3,get t(){return t3}};
+if(!guest&&new URLSearchParams(location.search).has('tests')){edit=!s.rec.length&&!t3.w;setTab('find',1)}
+
 paint();if(guest){cl=s.lang;customer();$('cust').showModal();$('ct').focus({focusVisible:false});history.replaceState(null,'',location.pathname)}else if(hot?.ready)hot.ready(boot);
 }
