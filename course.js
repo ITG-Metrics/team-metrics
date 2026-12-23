@@ -12,15 +12,14 @@ var calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 function to(e){if(e)window.scrollTo({top:e.getBoundingClientRect().top+scrollY-(PHONE||innerWidth<1000?110:90),behavior:calm?'auto':'smooth'})}
 
 /* ---------- structure: meter lessons join the group they belong to; existing numbers don't change ---------- */
-var ADD={0:['xm-setup','xm-home'],1:['xm-docsis','ck-1'],2:['xm-drop'],3:['xm-spectrum','xm-ofdm','xm-ingress','xm-settings','lab-xm2','ck-3'],4:['xm-speed','lab-call'],7:['xm-maint']};
+var ADD={0:['xm-setup','xm-home'],1:['xm-docsis'],2:['xm-drop'],3:['xm-spectrum','xm-ofdm','xm-ingress','xm-settings','lab-xm2','ck-3'],4:['xm-speed','lab-call'],7:['xm-maint']};
 var LAST=['leave','xm-jobs','skills','quiz'];
 var COUNT=['xm-setup','xm-home','xm-docsis','xm-drop','xm-spectrum','xm-ofdm','xm-ingress','xm-settings','xm-speed','xm-jobs'];
 /* Dec 22 (Dillon): section 4's checkpoint and the break-the-drop sandbox are out to cut repetition; the virtual trouble call now has the checkpoint's goal.
    drop-sandbox.html is still in the folder, so it can come back later under Field tools.
-   Section 2's checkpoint is out too (Dillon, Dec 22 evening): it asked about things the course hasn't taught yet at that point. */
-var CK=['ck-1','ck-3'];
+   The checkpoints in sections 1 and 2 are out too (Dillon, Dec 22 evening): too early, techs haven't learned enough by then. */
+var CK=['ck-3'];
 var NEW={
- 'ck-1':['🚐',L('Checkpoint: how cable works','Prueba práctica: cómo funciona el cable'),L('Two trouble calls using only what you’ve learned so far: levels, loss, and which way the signal goes. Score 80 or better on two calls.','Dos llamadas usando solo lo que ya aprendiste: niveles, pérdida y hacia dónde va la señal. Saca 80 o más en dos llamadas.')],
  'ck-3':['🚐',L('Checkpoint: read the meter','Prueba práctica: lee el medidor'),L('Let the scan tell you where to look. Score 80 or better on two calls.','Deja que el escaneo te diga dónde buscar. Saca 80 o más en dos llamadas.')],
  skills:['🏅',L('Skills test','Examen práctico'),L('Five trouble calls from anywhere in the course. You need an average of 80. Then take the final quiz.','Cinco llamadas de cualquier parte del curso. Necesitas un promedio de 80. Después haz el examen final.')],
  'lab-call':['🚐',L('Virtual trouble call','Llamada virtual'),L('Put the whole section to work. Score 80 or better on three different calls to finish it, then practice as much as you want: 32 cases, 18 houses and 14 apartments.','Pon en práctica toda la sección. Saca 80 o más en tres llamadas distintas para completarla y luego practica todo lo que quieras: 32 casos, 18 casas y 14 apartamentos.')],
