@@ -9516,7 +9516,7 @@ html body.toolmode #tm-hub #tb-vo{display:inline-flex!important;margin:0 0 16px}
   main.insertBefore(bar,main.firstChild); main.insertBefore(hub,main.firstChild);
   /* Dec 23 (Dillon): toolbox voiceover (voice/toolbox.mp4, voice/es/toolbox.mp4). TBV = version of the recordings; empty = none yet, no player.
      Plays by itself only the first time on a device (and never if Auto-play is off in the course); after that it waits for a tap. */
-  var TBV='', tb=null;
+  var TBV='20261223a', tb=null;
   if(TBV){ tb=new Audio(); tb.preload='metadata'; tb.src='voice/'+(ES?'es/':'')+'toolbox.mp4?v='+TBV;
     var vb=document.createElement('div'); vb.className='vo'; vb.id='tb-vo'; vb.innerHTML='<button class="vob" type="button">▶</button><span class="vot"><b></b> <span class="tm">0:00</span></span><div class="vop"><i></i></div>';
     vb.querySelector('b').textContent=ES?'Qué hay aquí':'What’s in here'; hub.insertBefore(vb,hub.querySelector('.g'));
