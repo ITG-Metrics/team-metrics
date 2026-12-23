@@ -626,7 +626,7 @@ section.mod.xmt .card{grid-column:1/-1 !important}
 @container (max-width:480px){#m-ladder .lad-g.park-g{grid-template-columns:1fr}#m-ladder .lad-g.park-g>div:nth-child(5){grid-column:span 1}}
 </style>
 <style id="wonder-css">.wonder{grid-column:1/-1;display:flex;gap:12px;align-items:flex-start;padding:12px 16px;border-radius:8px;border:1px solid color-mix(in srgb,#56c8d6 45%,var(--line));background:color-mix(in srgb,#56c8d6 9%,var(--panel2));font-size:15px;line-height:1.5}.wonder .wq{font-size:20px;line-height:1.2}.wonder b{display:block;margin-bottom:2px}.wonder .wl{font-size:13px;letter-spacing:normal;text-transform:none;color:var(--mut);font-weight:600}</style>
-<link rel="stylesheet" href="course.css?v=3"><script src="course.js?v=6"></script><script defer src="ribbon.js?v=2"></script>
+<link rel="stylesheet" href="course.css?v=3"><script src="course.js?v=6"></script><script defer src="ribbon.js?v=2"></script><script defer src="qot-wheel.js?v=1"></script>
 </head>
 <body>
 
@@ -4689,6 +4689,13 @@ new MutationObserver(draw2).observe(document.documentElement,{attributes:true,at
     <div class="svgwrap"><svg id="px-qot" viewBox="0 0 760 430" role="img" aria-label="MER over time on one carrier with the 33 dB line, and pre- and post-error counts over time"></svg></div>
     <div class="take" id="px-take"></div>
     <p style="font-size:12px;margin:10px 0 0">Screens can look a little different depending on the XM software version. If yours does, look for the same wheel and the Quality Over Time button.</p>
+  </div>
+
+  <div class="card">
+    <h3>Your turn: find the bad channels</h3>
+    <p>You’re at the tap, and the customer’s box said <b>153 MHz</b>. Spin the wheel, let each channel run, and call what you see. <span class="k">Five of these twelve channels have a problem</span>, and more than one can have the same kind.</p>
+    <div id="px-xm"></div>
+    <p style="font-size:13px;margin:12px 0 0;color:var(--mut)">This is sped up: one second here is about 10 seconds on the job. The real wheel lists every channel. Forgot what one looks like? Go back to the example buttons above.</p>
   </div>
 
   <div class="card">
