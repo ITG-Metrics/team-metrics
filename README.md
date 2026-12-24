@@ -19,6 +19,7 @@ If the pages are ever rebuilt whole with the old builder, run
 ## Scorecard look
 One look since Dec 22, 2026; the older one and its switch are gone (in git before the commit "One look"). Files: `scorecard-polish.css` (on top
 of the CSS inside the pages), `scorecard-controls.js` (team, language, dark mode, Field tools) and `ribbon.js` (moving lines behind the title).
+On phones the tabs are a bottom bar with a More sheet (`phoneBar` in `scorecard-controls.js`, "phone bar" in the CSS); a new tab must be added to its lists. Not shown inside Homerun.
 Bump their `?v=` in `index.html` and `jim.html` after a change.
 `scorecard-version.js` stays only for scorecard copies saved inside Homerun before that date (see the note in it).
 

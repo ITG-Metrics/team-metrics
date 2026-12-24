@@ -191,3 +191,26 @@ html.pol .tt .sc-champ-foot{line-height:1.5}
 
 /* Off for now (Dec 23, Dillon): the yellow "Showing last month's final results" note. Delete this line to bring it back on the 22nd to 25th. */
 #sc-lastmo{display:none!important}
+
+/* phone bar (Dec 24, Dillon): on phones the pages are in a bar along the bottom and the header buttons fit on one row. Made by phoneBar() in scorecard-controls.js; never inside Homerun. */
+.sx-bar,.sx-more{display:none}
+@media(max-width:44rem){
+ html.sx-phone .sc-tabs{display:none!important}html.sx-phone .sx-tools{display:none!important}
+ html.sx-phone body{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}html.sx-lock{overflow:hidden}
+ html.sx-phone .snap-bar{gap:8px 12px}html.sx-phone .snap-bar .snap-stamp{flex:0 0 100%}html.sx-phone .snap-bar .toggles{flex:1 1 auto;margin:0;flex-wrap:nowrap}html.sx-phone .snap-bar .sx-lang{margin-left:auto}
+ html.sx-lock .to-top{display:none}html.sx-phone .to-top{bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+ .sx-bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:60;padding:0 4px env(safe-area-inset-bottom,0px);background:color-mix(in srgb,var(--color-bg) 95%,transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-top:1px solid var(--color-border-line)}
+ .sx-bar button{position:relative;flex:1 1 0;min-width:0;min-height:62px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:6px 2px;border:0;background:none;color:var(--color-fg-muted);font:500 12.5px/1.2 Inter,system-ui,sans-serif;letter-spacing:-.005em;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+ .sx-bar svg{width:25px;height:25px;flex:none}.sx-bar span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .sx-bar button:active,.sx-more button:active{background:color-mix(in srgb,var(--color-fg) 9%,transparent)}
+ .sx-bar [aria-current]{color:var(--color-fg);font-weight:600}.sx-bar [aria-current] svg{color:#e0793c}.sx-bar [aria-current]::before{content:"";position:absolute;top:-1px;left:22%;right:22%;height:3px;border-radius:0 0 3px 3px;background:#e0793c}
+ .sx-more:not([hidden]){position:fixed;inset:0;z-index:59;display:flex;align-items:flex-end;background:rgb(5 14 22/.55)}
+ .sx-more>div{width:100%;box-sizing:border-box;max-height:85vh;overflow-y:auto;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:18px 16px calc(80px + env(safe-area-inset-bottom,0px));border-radius:16px 16px 0 0;border-top:1px solid var(--color-border-line);background:var(--color-bg)}
+ .sx-more button{display:flex;align-items:center;gap:11px;min-height:58px;padding:8px 14px;border:1px solid var(--color-border-line);border-radius:10px;background:color-mix(in srgb,var(--color-fg) 5%,var(--color-bg));color:var(--color-fg);font:500 16px/1.25 Inter,system-ui,sans-serif;letter-spacing:-.011em;text-align:left;cursor:pointer}
+ .sx-more svg{width:23px;height:23px;flex:none;color:var(--color-fg-muted)}.sx-more [aria-current]{border-color:#e0793c;box-shadow:inset 0 0 0 1px #e0793c}
+ .sx-more .x{grid-column:1/-1;justify-content:center;min-height:50px;background:none}
+ .sx-more [data-k=tools]{grid-column:1/-1}
+ :is(.sx-bar,.sx-more) button:focus-visible{outline:2px solid #e0793c;outline-offset:-4px;border-radius:8px}
+ body:has(:is(input:not([type=checkbox],[type=radio],[type=range],[type=button]),textarea):focus) .sx-bar{display:none}
+}
+@media print{.sx-bar,.sx-more{display:none!important}}
