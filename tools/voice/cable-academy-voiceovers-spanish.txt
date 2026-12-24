@@ -1,0 +1,928 @@
+CABLE ACADEMY · TODAS LAS NARRACIONES · ESPAÑOL (ALL VOICEOVERS · SPANISH)
+Prepared Dec 24, 2026 · 78 recordings
+
+HOW TO SPLIT THIS FILE
+- Every block is in Spanish. Use one Latin American Spanish voice and the same speed for all of them.
+- Each recording starts with a line "=== FILE: <name> ===" and ends with "=== END ===".
+- Make one separate audio file per block, named exactly as the FILE line says. They go in the es folder.
+- Read only the text between those two lines. Do not read the FILE or END lines, or the lines that start with #.
+- [pause] means a short pause of about one second. Do not read the word "pause".
+- Read numbers the way they are written in words.
+- Do not add a title, a number or an introduction to any recording.
+
+
+# ---------- PARA EMPEZAR ----------
+
+# Empieza aquí
+=== FILE: es/start.mp4 ===
+Bienvenido a Cable Academy. Aquí aprendes cómo funciona el cable, cómo leer tu medidor y cómo arreglar el problema a la primera.
+[pause]
+Empieza con el panorama general, cómo llega la señal del headend a la casa. Luego avanza hasta resolver problemas. Todo en estas páginas se mueve, así que juega con ello.
+[pause]
+La meta es sencilla: ver el problema en el medidor antes de irte, y dejar de volver a la misma casa.
+=== END ===
+
+# Uniforme de trabajo
+=== FILE: es/uniform.mp4 ===
+Antes del primer trabajo del día, tómate diez segundos y revísate de pies a cabeza. En esa puerta tú eres la cara de Xfinity, y el cliente decide mucho de ti antes de que digas una palabra.
+[pause]
+Ponte la camisa polo de Xfinity, limpia y por dentro. El chaleco reflectante va encima, en cada trabajo, no solo en la calle. Tu identificación va por fuera del chaleco, donde el cliente la pueda ver. Si no puede ver quién eres, no tiene por qué dejarte entrar.
+[pause]
+Pantalones largos de trabajo, nada de shorts. Y botas con punta de acero que también sean antideslizantes: la grama mojada, las escaleras y las vigas del ático no perdonan una suela lisa.
+[pause]
+Toca los números en la foto para ver cada uno. Si te ves profesional, el cliente confía en el trabajo antes de que empieces.
+=== END ===
+
+# Escaleras y seguridad
+=== FILE: es/ladder.mp4 ===
+La mayoría de las lesiones en este trabajo vienen de tres cosas: escaleras, líneas eléctricas y la calle. Vamos a mantenerte fuera de esa lista.
+[pause]
+Antes de subir la escalera, mira hacia arriba. Encuentra cada cable, y mantente por lo menos a diez pies de las líneas eléctricas.
+[pause]
+Ponla a cuatro por uno: por cada cuatro pies de altura, las patas van un pie hacia afuera. En suelo firme y nivelado, nunca sobre una cubeta o la cama del camión.
+[pause]
+En un poste, el poste va metido en la muesca en V, tocando los dos lados. Luego amarra la escalera al poste antes de trabajar.
+[pause]
+En el strand, recuerda esto: los ganchos no te sostienen. Los dos rieles descansan en el strand y cargan el peso. Los ganchos solo evitan que te deslices. Primero prueba el strand con tu peso desde el suelo. Pon los dos ganchos. Luego sube, revisa que no haya voltaje, y amarra. Un poco de movimiento es normal. Deslizarse no.
+[pause]
+¿Trabajas en un drop? Suéltalo primero en la casa, y ponte del lado contrario a la casa. Si una línea tirante se suelta, el strand brinca.
+[pause]
+Sube con tres puntos de contacto, las herramientas en el cinturón, y quédate centrado entre los rieles. ¿Peldaños mojados, viento fuerte o relámpagos? Espera.
+[pause]
+En el camión: no uses la entrada del cliente, estaciónate en reversa, y pon un cono cada vez.
+[pause]
+Toma agua todo el día. Y si un lugar se siente inseguro, vete y llama a tu supervisor. Ningún trabajo vale una lesión.
+=== END ===
+
+# Prepara tu teléfono
+=== FILE: es/maps.mp4 ===
+Antes de tu primer trabajo, pon tres apps en tu teléfono: F5 Access, XM y Tech tres sesenta.
+[pause]
+Empieza con F5 Access. Ese es tu VPN. Ábrela, toca Settings abajo a la derecha, y luego Add Configuration. Ponle de nombre Comcast BP VPN, copia la dirección del servidor de esta página, prende Web Logon, y guarda. Asegúrate de que tenga la marca. Luego prende la conexión y entra con tu usuario de trabajo de BP.
+[pause]
+Después viene XM, la app que maneja tu medidor. En la App Store se llama Optek Xfinity Meter. Descárgala por Wi-Fi. Cuando la abras, permite la ubicación, y di OK a la red local.
+[pause]
+Ahora prueba el mapa de planta. Con F5 conectado, abre XM, baja y toca Design Map. Si el mapa no carga, revisa F5 primero.
+[pause]
+La última es Tech tres sesenta. Ahí ves tu ruta todos los días. Inicia sesión y asegúrate de que salga tu ruta. Si no sale, avísale a tu supervisor.
+=== END ===
+
+# Tu kit de herramientas
+=== FILE: es/tools.mp4 ===
+Llega con el kit completo. La mayoría de los conectores mal puestos y los atajos peligrosos empiezan con una herramienta que falta.
+[pause]
+Primero la seguridad: lentes de seguridad, chaleco reflectante, casco, un probador de voltaje sin contacto, y un cinturón de arnés con una eslinga con amortiguador.
+[pause]
+Para el coaxial, el kit de herramientas pela y comprime cada conector, una llave de siete dieciseisavos los deja bien apretados, y la herramienta de terminadores se encarga de los puertos del tap. Para entrar a la planta, lleva el kit de llaves can wrench y la llave del pedestal.
+[pause]
+Para instalar, necesitas el taladro percutor inalámbrico, la broca larga de tres octavos para meter el drop por la pared, la broca chica de tres dieciseisavos para los tornillos de montaje, el juego de dados para taladro, la guía pasacables, un martillo y el porta carretes. Para líneas de teléfono, un butt set.
+[pause]
+Cada tarjeta tiene foto, precio y un enlace para comprarla, y el botón de la lista de deseos pide todo el kit de una vez. Las mejoras opcionales, como la engrapadora RG6, no están en el total.
+[pause]
+Revisa tu kit antes de cada turno.
+=== END ===
+
+# Material del camión
+=== FILE: es/stock.mp4 ===
+Antes de salir a tu ruta, pasa por el almacén y carga el camión. Lleva al menos un poco de todo lo de esta lista, todos los días. Una pieza que falta significa un viaje de vuelta, un atajo o un trabajo repetido.
+[pause]
+Empieza con el cable: cable aéreo negro, cable subterráneo naranja, RG6 blanco para tendidos adentro y por la pared exterior, y una bolsa de cable RG6. Para drops aéreos, lleva colgadores de drop, ganchos P, abrazaderas de strand y etiquetas de drop.
+[pause]
+Luego los conectores: RG6 para interior y exterior, RG11 para exterior, y barriles. Splitters: el de dos vías, el de tres vías balanceado, unos menos cinco y medio en cada puerto, y el de cuatro vías.
+[pause]
+Para la tierra: el ground block MoCA, un filtro MoCA, el clip de bonding para la caja del medidor, abrazaderas de tierra y etiquetas verdes de tierra. El ground block sin MoCA es solo para instalaciones FDX.
+[pause]
+Para terminar el trabajo: una caja de la casa, silicona blanca y transparente, bujes para pared, grapas de clavo, grapas de tornillo, y amarres plásticos negros y blancos.
+[pause]
+Dos cosas opcionales valen la pena. Grapas, si usas la engrapadora RB-2. Y un cable RCA: el almacén no los da, pero compra uno y tenlo en el camión. Te salva con los televisores viejos.
+[pause]
+Toca Cargado en cada artículo cuando lo subas al camión. Las marcas se borran cada mañana.
+=== END ===
+
+# Tu scorecard
+=== FILE: es/score.mp4 ===
+Tres números deciden cómo te va: tool usage, tNPS y FTR.
+[pause]
+Tool usage tiene una meta de noventa y nueve y medio por ciento, y un trabajo solo pasa cuando se cumplen dos cosas. Primero, haces y subes el escaneo de ingress después de ponerte en el trabajo. Un escaneo de antes de tu hora de inicio no cuenta, aunque haya salido limpio. Segundo, el PHT tiene que pasar cuando cierras. Si falla cualquiera de las dos, el trabajo falla.
+[pause]
+Hay dos casos diferentes. Un PHT que pasa con overrides, el diamante naranja, igual cuenta como que pasó, pero solo si lo que se pasó por alto es lo único que falla y tu escaneo de ingress está hecho. Si algo más falla junto con eso, o Premise Health sale en falla cuando cierras, es un PHT fallado, y necesitas un U31 para que no te cuente en tool usage.
+[pause]
+Y un RTM U31 que afecta el servicio: cuando un problema de planta antes del tap está afectando el servicio del cliente y lo comprobaste en el puerto del tap, el trabajo sale por completo de tool usage. No cuenta ni a favor ni en contra.
+[pause]
+Un fallo en cien trabajos te baja a noventa y nueve, y hacen falta unos cien trabajos limpios para recuperarte.
+[pause]
+El tNPS es la encuesta del cliente, del cero al diez. Los nueve y diez te ayudan, del cero al seis te perjudican, y los siete y ocho igual te bajan la puntuación. Así que llama antes, explica lo que hiciste, diles qué pasa después y deja todo limpio y funcionando.
+[pause]
+FTR significa bien a la primera: si se completa una llamada de problema en ese cliente dentro de treinta días de tu trabajo, cuenta en tu contra. La meta es noventa y tres por ciento. La mayoría de las repeticiones son algo que ya estaba ahí cuando te fuiste.
+[pause]
+Haz el escaneo después de ponerte en el trabajo, cierra con un PHT que pase y no dejes nada que te haga volver.
+=== END ===
+
+# Puesta en marcha
+=== FILE: es/xm-setup.mp4 ===
+Configura bien el medidor una vez, y funciona bien todos los días.
+[pause]
+Primero, revisa qué medidor tienes. Mira el puerto Ethernet. Si es naranja, es el XM2-M, y ese es el que debes tener. Si es amarillo, avísale a tu supervisor.
+[pause]
+La app XM necesita dos ajustes del iPhone: la ubicación al usar la app, y la red local. Sin esos dos, no funciona.
+[pause]
+Inicia sesión cada setenta y dos horas. Puedes posponerlo una hora, pero nada se sube hasta que inicies sesión.
+[pause]
+Toma posesión de tu medidor con DOCSIS enganchado. Así es también como un medidor nuevo recibe el bootfile de gigabit. Si un medidor nuevo da unos once megas, es por eso.
+=== END ===
+
+# La pantalla principal y la barra de control
+=== FILE: es/xm-home.mp4 ===
+La pantalla principal tiene todos los widgets, y la barra de control de arriba tiene los atajos: tu trabajo, el Wi-Fi, la batería, el estado de DOCSIS, el modo de prueba de velocidad, las subidas, el tema, el apagado y los ajustes.
+[pause]
+Toca Online para volver a registrar el medidor rápido. Toca Speed para cambiar el XM2 entre modo medidor y modo prueba de velocidad.
+[pause]
+Y fíjate en el número TP de arriba. La compensación del punto de prueba le suma la pérdida de un punto de prueba de amplificador o tap. En el puerto del tap de un cliente, tiene que estar en cero.
+=== END ===
+
+
+# ---------- CÓMO FUNCIONA EL CABLE ----------
+
+# El panorama general
+=== FILE: es/basics.mp4 ===
+Antes de tocar un medidor, imagina el viaje completo. El cable es un solo alambre que lleva cientos de señales a la vez, cada una en su propia frecuencia, como estaciones de radio compartiendo el aire.
+[pause]
+El headend lo envía todo por fibra a un nodo en tu vecindario, donde se convierte en RF sobre coaxial. Los amplificadores lo mantienen fuerte a lo largo de la calle, y el tap saca un pedazo para la casa. Del puerto del tap hacia adentro, es tuyo: el drop, el ground block, los splitters, el módem.
+[pause]
+Cada pie de cable y cada splitter cuesta señal, así que la meta es que el módem caiga dentro de la ventana. Y el módem contesta en las frecuencias bajas del mismo cable, por una subida que comparten todas las casas del nodo. Un solo conector con fuga puede poner lento a todo el vecindario.
+[pause]
+Consigue el nivel correcto, mantenlo limpio y demuestra dónde empieza el problema. Ese es el trabajo.
+=== END ===
+
+# El decibel
+=== FILE: es/decibel.mp4 ===
+Un dB es una proporción: cuánto más, o cuánto menos. dBmV es un nivel real, medido contra un milivoltio.
+[pause]
+Como es logarítmico, tres dB es el doble o la mitad de la potencia, y diez dB es diez veces.
+[pause]
+Y lo mejor: en dB, las ganancias y las pérdidas solo se suman. Empieza con lo que hay en el tap, resta cada splitter y cada pie de cable, y eso es lo que ve el módem. Arma un camino y mira el número.
+=== END ===
+
+# Bajada vs. subida
+=== FILE: es/rx-tx.mp4 ===
+Un cable, dos direcciones, separadas por frecuencia.
+[pause]
+La bajada llega a la casa por la banda alta: primero los canales SC-QAM, y luego dos bloques OFDM anchos cerca de la parte de arriba. Ese es tu RX.
+[pause]
+La subida regresa por la banda baja: cuatro portadoras QAM y un bloque OFDMA ancho, cada uno con su propia lectura de TX. El TX es qué tan fuerte tiene que hablar el módem para que lo oigan.
+[pause]
+Si la línea tiene un problema, normalmente lo vas a ver en los dos.
+=== END ===
+
+# Cómo hablan el módem y el CMTS
+=== FILE: es/talk.mp4 ===
+Cada módem de un nodo está en una conversación constante con una caja en el headend: el CMTS. De bajada, el CMTS les habla a todos los módems a la vez, y cada módem se queda solo con lo que va dirigido a él. De subida, los pone a tomar turnos, y le dice a cada uno qué tan fuerte hablar y exactamente cuándo.
+[pause]
+Cuando un módem arranca, sigue los mismos pasos cada vez: engancha un canal de bajada, aprende la subida, hace ranging, obtiene una dirección, descarga su configuración, se registra, y luego une el resto de sus canales.
+[pause]
+No todos los canales hacen lo mismo. En nuestros nodos, los canales por debajo de cuatrocientos cuarenta y un megahertz llevan la televisión. De cuatrocientos cuarenta y uno a seiscientos veintisiete, treinta y dos canales llevan el internet, y más arriba, los dos bloques OFDM llevan casi toda la velocidad. Así que un problema en los canales de TV pixela la imagen, y un problema en el bloque de internet pone lenta la conexión.
+[pause]
+Donde se atora el módem te dice dónde buscar. Si no engancha, es la bajada. Si no hace ranging, es la subida. Y si está en línea pero lento, puede ser un solo canal malo del grupo.
+[pause]
+Y como todas las casas de un nodo comparten la misma subida, el ruido que entra en una casa lo oyen todas. Port SNR bajo y vecinos con problemas, es el nodo. ¿Port SNR bien pero un módem malo? Esa es la casa donde estás parado.
+=== END ===
+
+# Fuerza vs. calidad
+=== FILE: es/quality.mp4 ===
+El nivel es qué tan fuerte. El MER es qué tan claro.
+[pause]
+Cada una de estas nubes de puntos es un símbolo que el módem tiene que reconocer. Señal limpia, puntos apretados. Baja el MER de la línea y se embarran. Eso son errores no corregibles y pixelación.
+[pause]
+Ahora sube el nivel con MER malo: sigue mal. Subirlo no arregla el ruido.
+[pause]
+Pero mira la curva en forma de bañera. Pon el nivel muy caliente, y la distorsión baja el MER, y las esquinas de la cuadrícula se aplastan. Bájalo demasiado, y el piso de ruido lo hunde. Fuerza y calidad son cosas distintas, pero si el nivel está mal, se convierte en un problema de calidad. Apunta al centro.
+=== END ===
+
+# Escena 3D: viaja con la señal
+=== FILE: es/s3-ride.mp4 ===
+Este es tu drop, cortado para ver adentro. La señal viaja por él como una onda. De lado, solo sube y baja. Pero imagínala como un sacacorchos, y también puedes ver su ángulo.
+[pause]
+La frecuencia es qué tan apretado va ese sacacorchos. Más frecuencia, más vueltas. A treinta y cinco punto seis megahertz, una vuelta mide unos veintitrés pies. Cerca de mil megahertz, mide unas diez pulgadas. Todos los canales comparten el mismo cable, cada uno en su propia frecuencia. Así el módem escoge uno.
+[pause]
+Ahora los datos. El que envía toma cuatro bits a la vez, y esos cuatro bits escogen un punto. El punto decide dos cosas: qué tan grande es el giro, y en qué ángulo empieza. La frecuencia no cambia.
+[pause]
+Cada grupo de bits es un tramo de onda, y los tramos viajan uno detrás de otro. En un canal real de bajada, un tramo mide unos ciento cincuenta pies. Así que un drop común lleva más o menos uno a la vez.
+[pause]
+Al módem, la onda llega girando. Entonces, ¿cómo lee el ángulo? Hace girar su propia flecha a la misma frecuencia. Eso es estar sincronizado. Las dos flechas giran juntas, así que el espacio entre ellas no cambia. Ese espacio es la fase. Quita el giro, y queda un punto quieto, con los mismos cuatro bits.
+[pause]
+A velocidad real, son unos cinco millones de puntos por segundo en cada canal. El ruido empuja cada punto un poco fuera de lugar, y esa dispersión es lo que mide el MER. Cuando un punto cruza la línea, el módem lee los bits equivocados.
+=== END ===
+
+# Conoce el equipo
+=== FILE: es/equip.mp4 ===
+Conoce lo que hay en la casa antes de hacer pruebas.
+[pause]
+Empieza con el plan de velocidad. Cada plan tiene su color: trescientos, quinientos, un giga, uno punto dos gigas y dos gigas. La subida depende del nodo, no solo del plan. Si en la dirección se ofrece el plan de dos gigas, el nodo ya fue actualizado y tiene las subidas más altas. Los planes X-Class tienen la misma velocidad de bajada y de subida, y solo funcionan en nodos FDX.
+[pause]
+Luego, el gateway: una sola caja que es el módem y el Wi-Fi. El XB3 es solo DOCSIS tres punto cero, así que no puede usar los bloques OFDM. El XB6, el XB7 y el XB8 son DOCSIS tres punto uno, y el XB7 y el XB8 aguantan todos los planes hasta dos gigas. El XB10 es DOCSIS cuatro punto cero, hecho para nodos FDX y planes X-Class. Las etiquetas de color en cada gateway muestran qué planes aguanta.
+[pause]
+Después, las cajas de TV. El XG1, el XG1 cuatro K y el XG2 son cajas principales conectadas al coaxial, y los diagnósticos OSD solo funcionan en estas. El Xid es una caja adicional chica en el coaxial, y el Xi6 no tiene coaxial: funciona por la red de la casa.
+[pause]
+Identifica el gateway y las cajas de TV en cuanto entres. Así sabes qué probar y qué herramientas van a funcionar.
+=== END ===
+
+# Trabajos, subidas y el dashboard
+=== FILE: es/xm-jobs.mp4 ===
+Elige el trabajo antes de escanear, para que cada prueba quede en esa cuenta. Not on job se sube igual con tu ubicación, y el trabajo queda seleccionado hasta que te alejes un cuarto de milla.
+[pause]
+Los channel scans, los outlet checks, las pruebas de velocidad y los resultados del Howler se suben solos. Ingress, quality over time, OFDM, noise y ping los subes tú con el botón de la nube.
+[pause]
+Las fotos de trabajo se toman desde la servidumbre pública, hacia el equipo. Si tienes dudas, no la subas.
+[pause]
+Y Team Viewer y el XM Dashboard te dejan a ti y a tu supervisor encontrar cualquier escaneo después, y compartirlo en un RTM.
+=== END ===
+
+# DOCSIS, Flux y QAM Analysis
+=== FILE: es/xm-docsis.mp4 ===
+El widget DOCSIS muestra lo que ve el módem que lleva el medidor. Por defecto engancha cuatro canales de bajada. El TX de subida sale en verde arriba.
+[pause]
+Compara el Port MER, en el CMTS, con el MER de subida del módem. Si solo el módem está mal, es la casa.
+[pause]
+Flux encuentra ecos y problemas de blindaje. Un ICFR de más de tres dB sale en rojo.
+[pause]
+Y QAM Analysis mira un canal de cerca, con la constelación, el MER y el BER, y Quality Over Time para problemas que van y vienen.
+=== END ===
+
+
+# ---------- HAZLO BIEN ----------
+
+# Cómo hacer un drop limpio
+=== FILE: es/drop.mp4 ===
+Casi todos los arreglos terminan igual: rehaz el conector. Así se hace bien.
+[pause]
+Corta el cable derecho, pélalo con la herramienta correcta, dobla la malla hacia atrás sin hilos sueltos, y revisa el conductor central: limpio, derecho, y que no pase más de un octavo de pulgada del conector. Comprímelo completo y apriétalo con llave, no con los dedos. Afuera, usa conectores sellados contra el agua.
+[pause]
+Trata el cable con cuidado: sin dobleces, sin partes aplastadas, un drip loop en la entrada, y termina cada puerto que no uses.
+[pause]
+Haz el bonding. El ground block va cerca de la entrada, con cable de cobre de calibre catorce o más grueso, lo más corto y derecho posible, nunca más de veinte pies en una casa, y con una etiqueta verde en las dos puntas.
+[pause]
+Después organiza la casa: el módem va en el primer splitter, no al final de una cadena, y quita todo lo que el cliente no use.
+[pause]
+Hazlo bien una vez, y el trabajo no regresa.
+=== END ===
+
+# Bonding (cada trabajo)
+=== FILE: es/bond.mp4 ===
+Cada drop se une a la tierra que ya tiene la casa. La puesta a tierra es trabajo de la compañía de luz: conecta el sistema eléctrico de la casa a la tierra. El bonding es el nuestro: un cable de cobre del ground block a esa misma tierra, para que la descarga de un rayo o de una falla eléctrica se vaya a tierra en vez de pasar por la TV, el módem, o una persona.
+[pause]
+Usa el primer lugar de la lista al que puedas llegar. Uno, el bond block en el medidor. Dos, la varilla de tierra de FPL. Tres, el cable de tierra de FPL. Cuatro, el conduit de metal encima del medidor. Cinco, un tubo de agua de metal cerca de donde entra a la casa, nunca PVC. Seis, el clip con el tornillo verde en la caja del medidor.
+[pause]
+El cable es de cobre, calibre catorce o más grueso, corto y derecho, de veinte pies o menos. Ponle una etiqueta verde en las dos puntas, en el ground block y en el punto de bonding.
+[pause]
+Y nunca hagas bonding a un tubo de gas o de plástico.
+=== END ===
+
+# Clip de bonding 1
+=== FILE: es/bond-1.mp4 ===
+Opción uno: el bond block. Es el bloque de terminales de bonding en el medidor de luz, y está hecho justo para este trabajo. Siempre es tu primera opción. Pon el cable en una terminal libre y apriétala.
+=== END ===
+
+# Clip de bonding 2
+=== FILE: es/bond-2.mp4 ===
+Opción dos: la varilla de tierra de FPL. Es la varilla que la compañía de luz clavó en la tierra junto al medidor, así que es un camino directo a tierra. Usa una abrazadera aprobada para varilla de tierra, y déjala por encima del suelo, donde se pueda ver y revisar.
+=== END ===
+
+# Clip de bonding 3
+=== FILE: es/bond-3.mp4 ===
+Opción tres: el cable de tierra de FPL. Es el cable de cobre sin forro que baja del medidor a la varilla. Agárrate a él con un split bolt, y nunca lo cortes ni lo aflojes. Si mueves ese cable, acabas de romper la tierra eléctrica de la casa.
+=== END ===
+
+# Clip de bonding 4
+=== FILE: es/bond-4.mp4 ===
+Opción cuatro: el conduit de metal. Es el tubo de metal grande encima del medidor, por donde bajan los cables de la luz. Ponle una abrazadera de tierra alrededor, sobre metal limpio. Está más abajo en la lista porque solo funciona si el conduit mismo está unido a tierra en el medidor, y las uniones viejas se pueden oxidar o aflojar.
+=== END ===
+
+# Clip de bonding 5
+=== FILE: es/bond-5.mp4 ===
+Opción cinco: el tubo de agua de metal. Úsalo solo cerca de donde la línea entra a la casa, y solo si es de metal. Está casi al final de la lista porque no puedes ver toda la línea. Si un plomero cambió un pedazo por PVC o PEX, tu bonding deja de funcionar y nadie se entera. Nunca uses la línea de gas.
+=== END ===
+
+# Clip de bonding 6
+=== FILE: es/bond-6.mp4 ===
+Opción seis: el clip de la caja del medidor. Es el clip chico con el tornillo verde, arriba de la caja del medidor. Es tu última opción, para cuando no hay nada de lo anterior. Depende de que la caja del medidor esté unida a tierra por dentro, y ese clip chico es la conexión más fácil de aflojar de un golpe. Uses la opción que uses, pon una etiqueta verde en las dos puntas del cable.
+=== END ===
+
+# Ejemplos de buenos QC
+=== FILE: es/qcx.mp4 ===
+Estos son trabajos reales de nuestros técnicos que pasaron el QC. Fíjate en lo que tienen en común.
+[pause]
+El ground block está montado dentro de la caja. El cable de bonding es corto, derecho, y tiene etiqueta en las dos puntas. El coaxial está en un lazo de servicio limpio, sin dobleces. Los cables están con grapas en la pared, derechos y a nivel, y bajan por conduit en vez de colgar sueltos. Cada conector está apretado y sellado, y cada puerto abierto está terminado.
+[pause]
+También vas a ver las configuraciones de caja que más vas a armar: una conexión directa, un splitter de dos vías, tres salidas en uno de cuatro vías con el puerto libre terminado, uno de ocho vías, y un splitter MoCA que alimenta dos de dos vías. Desliza para verlas.
+[pause]
+Fíjate en la configuración FDX. Lleva un ground block sin MoCA. Un ground block MoCA filtra todo lo que está arriba de un gigahertz, y FDX usa esa parte de la banda. En el escaneo se ve igual que un roll-off. Con el ground block equivocado, vas a buscar un problema que no existe.
+[pause]
+Antes de cerrar la caja, toma la foto que tomaría un QC. Si no se ve como estas, arréglalo primero.
+=== END ===
+
+# Drops subterráneos y temporales
+=== FILE: es/ug.mp4 ===
+Ya no entierras drops. Dejas un temporal seguro para que el cliente tenga servicio hoy, luego envías una solicitud de OneDrop desde Tech tres sesenta, y el equipo de OneDrop lo entierra en conduit en uno a cinco días.
+[pause]
+Primero va la aprobación del supervisor. Antes de dejar un temporal o crear un ticket de OneDrop, mándale a tu supervisor fotos de la ruta del drop y espera el visto bueno. Deja un temporal solo cuando, sin él, el cliente quedaría sin servicio o con servicio degradado.
+[pause]
+Déjalo conectado en ambos extremos, y colócalo junto a cercas, paredes y el borde de la propiedad, fuera de donde se corta la grama o se camina. Déjalo bien en el pedestal: buenos conectores, puertos abiertos terminados, y la tapa cerrada y asegurada. Dile al cliente que es temporal, y que no lo mueva ni lo corte.
+[pause]
+Nunca pases un temporal por la entrada de un vecino, por una acera pública, ni por donde alguien pueda tropezar. Si tiene que cruzar la entrada o la acera del propio cliente, cubre todo el cruce con una cubierta de drop.
+[pause]
+Luego, antes de irte, envía el OneDrop: página del trabajo, el menú arriba a la derecha, Forms and documents, Submit OneDrop. Llena cada pantalla y escribe buenos comentarios: por dónde va el temporal, qué cruza, portones, perros.
+[pause]
+Si ya se enterró un drop en esta dirección en los últimos ciento veinte días, di que es un drop duplicado y por qué.
+=== END ===
+
+# Instalaciones en MDU
+=== FILE: es/mdu.mp4 ===
+Los apartamentos y condominios comparten cableado, así que un error en la caja puede dejar sin servicio a un vecino. Hazlo en orden.
+[pause]
+Primero, entra de la forma correcta. Empieza en la oficina de alquiler. Si está cerrada, llama al número de administración o de mantenimiento, que normalmente está en la entrada o en la puerta del cuarto de medidores. Nunca fuerces una cerradura, y deja todo como lo encontraste.
+[pause]
+Luego, encuentra la caja. En el sur de Florida normalmente está en un cuarto de medidores en la planta baja, en un clóset al final de cada pasillo, en un clóset de servicios al lado de la puerta de la unidad, o en una pared exterior junto a los medidores eléctricos.
+[pause]
+Después, encuentra tu línea. Si tiene la etiqueta con el número de unidad, confírmalo. Si no, pon el generador de tono en la línea en la placa de pared de la unidad, y pasa la sonda por los drops de la caja hasta encontrar el tono más fuerte. Ponle la etiqueta antes de hacer cualquier otra cosa.
+[pause]
+Dentro de la unidad, la placa de pared que tiene más de un coaxial detrás normalmente es donde entra el drop. Los demás son jumps a los otros cuartos. Si el módem va en otro cuarto, busca el jump con el generador de tono, y haz tu escaneo de ingress en el tap, al final del drop, y en la salida que alimenta el módem.
+[pause]
+Antes de cerrar la caja, revisa tu etiqueta, termina los puertos abiertos, y toca solo tu línea.
+=== END ===
+
+# MoCA en la casa
+=== FILE: es/moca.mp4 ===
+MoCA permite que las cajas de TV y los extensores se comuniquen por el coaxial de la casa, por encima de los canales del cable. Una caja es el host, normalmente el gateway o la caja principal, y las demás se conectan a ella.
+[pause]
+El filtro de punto de entrada va en el ground block, antes del primer splitter. Mantiene el MoCA de la casa adentro y el de los vecinos afuera. El ground block MoCA ya lo trae. Un filtro por casa. Y en un nodo FDX, nada de MoCA: usa el ground block sin MoCA.
+[pause]
+MoCA tiene que saltar de un puerto del splitter a otro, así que el splitter importa. Usa splitters para MoCA, pon la menor cantidad posible y termina todo puerto que no se use.
+[pause]
+En el splitter MoCA, los puertos H llevan cable y MoCA. Los puertos M solo llevan MoCA. El gateway siempre va en un puerto H.
+[pause]
+¿La caja no conecta? Revísalo en orden: el filtro, los splitters, los puertos y conectores, el camino y luego las cajas.
+=== END ===
+
+# Drop Validation, Outlet Check y Loss Calculator
+=== FILE: es/xm-drop.mp4 ===
+Drop Validation compara un escaneo en el tap con uno en el ground block. Pon el largo del drop y el tipo de cable, haz los dos escaneos, y te muestra la pérdida, el cambio de MER y la subida. Azul es el tap, amarillo es lo que deberías ver en el ground block, naranja es lo que salió. Un drop integrity factor cerca de cero significa un buen drop.
+[pause]
+Outlet Check hace espectro, channel scan, DOCSIS y Flux en una sola prueba en cada salida.
+[pause]
+Y el Loss Calculator te dice cuánta pérdida debería tener un cable en cada frecuencia.
+=== END ===
+
+
+# ---------- LEE EL MEDIDOR ----------
+
+# Niveles dentro de especificación
+=== FILE: es/windows.mp4 ===
+Los niveles tienen una ventana, y el PHT te califica con ella. Para el RX, cada canal SC-QAM, todo el bloque de ciento ocho a seiscientos veintisiete megahertz, falla en más o menos doce. Así que apunta cerca de cero y déjate espacio.
+[pause]
+Para los bloques OFDM es distinto. Cada rebanada falla pasando más o menos quince, y todo el bloque falla si su MER promedio baja de treinta y tres.
+[pause]
+Además, los dos bloques suelen fallar por razones distintas. El OFDM uno, de seiscientos treinta y tres a ochocientos siete, está encima de las bandas de celular, así que su problema de siempre es el ingress angosto: una caída del MER que se puede esconder dentro de un promedio que pasa. El OFDM dos, de ochocientos trece a novecientos noventa y nueve, es lo más alto de la lista de canales, así que es el primero en sufrir la pérdida en la parte alta: un cable dañado o mojado, RG59, o un splitter viejo de novecientos megahertz. Si se pierde un bloque, el módem sigue en línea, pero la velocidad cae muy por debajo del plan.
+[pause]
+Para el TX, el PHT falla por debajo de veinticinco, o por encima de cincuenta y cuatro. Cerca de cincuenta y cuatro, el módem está gritando para vencer la pérdida en el camino de subida.
+[pause]
+Pasar por un pelito no es la meta. La meta es el centro de la ventana, para que siga pasando la semana que viene.
+=== END ===
+
+# El tap
+=== FILE: es/tap.mp4 ===
+El tap es donde la planta le entrega la señal a tu drop. El número que tiene, veintitrés, veinte, diecisiete, catorce, once u ocho, es cuántos dB le quita a la hardline para la casa.
+[pause]
+Justo después de un amplificador la hardline está caliente, así que el primer tap necesita un número grande. Y acuérdate: un número más grande quita más. No da más señal. Cada tramo y cada tap debilitan la línea, así que cada tap después necesita un número más chico que quite menos, bajando de tres en tres hasta que se acaba la línea. La meta es que cada casa reciba más o menos el mismo nivel.
+[pause]
+Los amplificadores también mandan la señal inclinada hacia arriba, y la hardline la aplana a lo largo de la calle. Así que un tap cerca del amplificador se lee inclinado hacia arriba, y uno cerca del final se lee más plano.
+[pause]
+La subida funciona al revés: un módem en un tap de veintitrés tiene que transmitir más fuerte que uno en un tap de ocho.
+[pause]
+Júntalo todo, y un tap te dice mucho. Si el puerto da lo que debería dar ese lugar de la calle, la planta está bien. Revisa tu drop. Si todos los puertos están bajos o mal inclinados para su lugar, el problema está antes del tap. Demuéstralo y haz el RTM.
+=== END ===
+
+# Pérdida, tilt y el escaneo
+=== FILE: es/scan.mp4 ===
+Dos cosas en cada escaneo: las barras son tus niveles, y la línea de puntos es el MER.
+[pause]
+La pérdida del coaxial sube con la frecuencia, así que un tramo largo se inclina hacia abajo, como una rampa suave. El tap también puede llegar inclinado: hacia arriba cerca de un amplificador, más plano al final de la línea. Un poco hacia abajo por un tramo largo es normal. Si el tap mismo está mal inclinado para su lugar, eso es planta. Haz el RTM.
+[pause]
+Y ninguna pieza arregla una falla. Si hay agua o un conector malo, tienes que encontrarlo y arreglarlo.
+[pause]
+Ahora cambia a la falla. La parte de arriba de la banda se cae. Eso es un roll-off. Los canales bajan hacia el piso de ruido, y el MER baja junto con ellos. Eso no es pérdida del cable. La pérdida inclina. Las fallas se desploman.
+=== END ===
+
+# ¿En qué planta estoy?
+=== FILE: es/split.mp4 ===
+Cada nodo divide el cable en subida y bajada, pero no siempre en el mismo lugar. Hay cuatro configuraciones.
+[pause]
+Sub-split: la subida termina en cuarenta y dos, y la bajada empieza cerca de cincuenta y cuatro.
+[pause]
+Mid-split, que es nuestra planta normal: la subida llega hasta ochenta y cinco, no hay nada entre ochenta y cinco y ciento ocho, y la bajada empieza en ciento ocho.
+[pause]
+High-split: la subida llega hasta doscientos cuatro, y la bajada no empieza hasta cerca de doscientos cincuenta y ocho.
+[pause]
+Y FDX: la subida y la bajada comparten las mismas frecuencias por encima de ciento ocho, y el PHT muestra una tabla D cuatro punto cero OFDMA Upstream.
+[pause]
+La forma rápida de saberlo: mira la frecuencia de subida más alta en el PHT y el primer canal de bajada en el escaneo. Luego configura el medidor igual. En la app XM, ve a Configuration, Meter Settings, y pon el diplexer en ochenta y cinco en un nodo mid-split, y en cuarenta y dos en sub-split. Pon Thresholds en PHT y Max Frequency en uno punto dos gigahertz, y guarda.
+[pause]
+Si dejas el diplexer en cuarenta y dos en un nodo mid-split, el escaneo de ingress en el drop solo revisa hasta cuarenta y dos. El ruido de la casa entre cuarenta y dos y ochenta y cinco, justo donde va nuestra subida OFDMA, nunca se revisa.
+=== END ===
+
+# Escaneo de ingress (cada trabajo)
+=== FILE: es/iscan.mp4 ===
+Haz un escaneo de ingress en cada trabajo. Es el paso que los técnicos más se saltan, porque todavía no se ve nada mal, y por eso mismo es importante. Te avisa de un cable dañado o un conector malo antes de que se convierta en un trabajo repetido.
+[pause]
+Abre la app XM y toca Ingress. Usa el puerto uno, el mismo puerto con el que revisaste el tap. Ahora lo más importante: en el tap, conecta el medidor al drop que va a la casa, no al puerto del tap. Así estás probando el drop y todo el cable dentro de la casa.
+[pause]
+En la gráfica, la quieres plana, abajo en el piso, alrededor de menos cincuenta. Picos que pasan de menos cuarenta quieren decir que algo está pasando en ese cable. Menos treinta o más alto falla, y hay que reemplazarlo.
+[pause]
+¿Encontraste algo? Desconecta el lado de la casa en el ground block, termínalo, y escanea otra vez. ¿Ya sale limpio? Es dentro de la casa. ¿Sigue sucio? Es el drop.
+=== END ===
+
+# Cómo leer un PHT real
+=== FILE: es/pht.mp4 ===
+Hora de leer un PHT real. Es un árbol: empieza arriba, sigue las fallas hacia abajo y sáltate todo lo que pasó.
+[pause]
+Busca el equipo que falló. Su columna de mensaje es tu resumen. DSRX es un problema de nivel de bajada. DSSNR es ruido en la bajada. USREG significa que unos canales de subida no se registraron. Y RANGING STATUS significa que el módem no pudo hacer ranging en un canal.
+[pause]
+¿Niveles bien, pero el SNR muerto en unos canales, como seiscientos veintisiete y seiscientos treinta y tres? Es la banda celular de seiscientos megahertz metiéndose. Aprieta conectores y termina puertos. ¿La parte de arriba de OFDM dos fallando por nivel y MER juntos? Es pérdida en las frecuencias altas. Escanea en el tap para demostrar dónde. ¿Conectado en solo uno de cuatro canales de subida? Mira el que funciona, y luego revisa conectores e ingress en la banda baja. Y una falla de Flux o ICFR es un reflejo. Rehaz los conectores de esa pata.
+[pause]
+En la subida, compara TX Power con Act TX. TX Power es lo que la red le dijo al módem que mandara. Act TX es lo que de verdad está mandando. Cuando Act TX sube mucho, el módem está gritando para que lo oigan. Eso apunta a un problema serio del lado de la casa. Encuéntralo antes de cerrar.
+[pause]
+Un diamante naranja quiere decir que pasó con overrides: se dejó pasar algo conocido. Solo cuenta como que pasó si nada más está fallando, así que lee qué se pasó por alto y por qué.
+[pause]
+Luego revisa el WAN Score. Mira una semana completa hacia atrás, así que un puntaje bajo o que se hunde significa que el cliente ha tenido problemas que van y vienen, aunque todo pase hoy.
+[pause]
+Lee el código, abre lo que falló, y demuéstralo antes de arreglar o hacer el RTM.
+=== END ===
+
+# Ds Spectrum, Channel Scan y SID
+=== FILE: es/xm-spectrum.mp4 ===
+Ds Spectrum es un analizador de espectro en vivo, con o sin DOCSIS enganchado.
+[pause]
+El espectro muestra rebanadas muy pequeñas de potencia, llamadas bins. Un bin lee mucho más bajo que la potencia real del canal, así que lee los niveles de canal en el Channel Scan, no en el pico del espectro.
+[pause]
+El botón FM salta a la banda FM. Limpio en el tap pero con picos en el ground block significa que el drop lo deja entrar.
+[pause]
+Y cada channel scan corre SID, que marca suckouts, adjacencies, canales que faltan, ruido y ondas estacionarias. Verde con palomita significa que pasó.
+=== END ===
+
+# OFDM y OFDMA
+=== FILE: es/xm-ofdm.mp4 ===
+En el XM2, el widget OFDM muestra el bloque tres punto uno de bajada: PLC, MER, codewords y errores por perfil, ICFR, tilt y potencia en tramos de seis megahertz.
+[pause]
+El widget OFDMA muestra el bloque de subida: potencia de transmisión, modulación, ICFR, respuesta al impulso, group delay y fase. Un hueco en la gráfica es una zona de exclusión.
+=== END ===
+
+# Ingress, Noise y Howler
+=== FILE: es/xm-ingress.mp4 ===
+Tres herramientas para ruido y fugas.
+[pause]
+El widget Ingress revisa el cableado de la casa de cinco a ciento veinticinco megahertz. Conéctate al drop, no al tap, y junta al menos veinte muestras antes de subirlo. La pequeña joroba en la parte más baja la genera el propio medidor. Ignórala.
+[pause]
+El widget Noise es para la planta, en el barrel dos, y necesita un filtro pasa bajos o el sintonizador se satura.
+[pause]
+Y el Howler prueba la casa a presión: conéctalo en el drop o el ground block, nunca a la planta activa, y sigue el tono hasta la fuga.
+=== END ===
+
+# Ajustes, firmware y el XM Dashboard
+=== FILE: es/xm-settings.mp4 ===
+Los ajustes que vale la pena conocer: pon el diplexer igual que tu nodo, cuarenta y dos, ochenta y cinco o doscientos cuatro. El data mode decide si el iPad tiene internet por el medidor o por el teléfono. Y el meter logging es solo para cuando algo anda mal, porque hace más lento el medidor.
+[pause]
+El firmware viene dentro de la app. Cuando lo pida, mantén el iPad cerca del medidor hasta que se reinicie.
+[pause]
+Y para ver tus escaneos completos, abre el XM Dashboard en una laptop o en el navegador de tu teléfono. Inicia sesión con tu BP y contraseña la primera vez cada día.
+=== END ===
+
+
+# ---------- RESUELVE EL PROBLEMA ----------
+
+# Catálogo de fallas
+=== FILE: es/impairments.mp4 ===
+Cada falla deja una huella.
+[pause]
+El tilt excesivo es una bajada empinada pero suave. Un roll-off es la parte de arriba de la banda cayéndose. Un suck-out es una muesca: un grupo de canales se hunde y luego regresa.
+[pause]
+Las ondas estacionarias hacen que los niveles ondulen. Es señal rebotando en un conector malo o un puerto abierto. Y el ingress se esconde en el MER. Los niveles se ven bien, pero la línea se hunde donde está entrando señal de afuera.
+[pause]
+Aprende estas formas y puedes identificar la mayoría de los problemas directo desde el medidor.
+=== END ===
+
+# Encuéntralo y decide
+=== FILE: es/localize.mp4 ===
+Un escaneo te dice que hay un problema. Para saber dónde, prueba en el tap y luego avanza hacia la casa. Donde se pone mal es la pieza que acabas de pasar.
+[pause]
+¿Limpio en el tap y mal en el ground block? Es el drop, tu trabajo. Si con conectores nuevos directo del puerto del tap todavía no se limpia, eso es planta. Haz el RTM, con los escaneos para demostrarlo.
+=== END ===
+
+# Cómo resolver la pixelación
+=== FILE: es/pixel.mp4 ===
+La pixelación en un solo canal normalmente es una sola portadora, no toda la señal. Así que primero, busca en qué portadora viaja ese canal. Esto solo funciona en una caja X1 principal con cable, una XG1 o XG2, no en cajas Xi ni en cajas inalámbricas Xumo.
+[pause]
+Pon la caja en el canal que se está pixelando, mantén presionado Exit en el control hasta que parpadee la luz, presiona abajo dos veces y luego el dos. Entra a OSD Diagnostics, y después a Diag Details, página dos de dos. La línea de frecuencia la muestra en hertz. Quita los últimos seis ceros para tener megahertz, así que ciento cincuenta y tres millones de hertz son ciento cincuenta y tres megahertz.
+[pause]
+Ahora ve al tap y abre la herramienta de análisis QAM en XM. Toca Quality Over Time. Luego gira la rueda hasta tu frecuencia. Cada línea muestra un número de canal a la izquierda y los megahertz a la derecha. No te fijes en el número de canal. Busca los megahertz que sacaste de la caja. Deja Quality Over Time seleccionado y déjalo correr unos minutos.
+[pause]
+Vigila tres cosas. El MER debe quedarse estable, entre treinta y cinco y treinta y nueve más o menos. Por debajo de treinta y tres, o hundiéndose, es falla. Pre-errores que siguen subiendo significan que se está formando un problema. Y cualquier post-error es lo que el cliente ve como pixelación.
+[pause]
+¿Mal en el tap? Es la planta. Guarda las lecturas y haz el RTM. ¿Limpio en el tap? El problema está adentro. Sigue probando hacia adentro hasta que se ponga mal.
+=== END ===
+
+# Cómo resolver problemas de subida
+=== FILE: es/upstream.mp4 ===
+Los problemas de subida se esconden de tu medidor. El cliente te lo dice: subidas lentas, videollamadas que se congelan, el internet que se cae y vuelve. El PHT te lo dice: TX fallando, subida parcial, timeouts T tres o T cuatro.
+[pause]
+Empieza con el TX, y júzgalo según el valor del tap. Cada splitter y cada conector cuestan lo mismo de subida, así que el módem tiene que hablar más fuerte para compensar. Unos cuarenta y cinco es normal en un tap de veintitrés, y es una señal de alerta en un tap de ocho.
+[pause]
+Después, compara el Port SNR con el CM SNR. ¿Port SNR bajo y los vecinos también tienen problemas? Es el nodo. ¿Port SNR bien pero este módem está sucio? Es esta casa.
+[pause]
+Luego compruébalo: conecta el módem en el ground block y corre el PHT otra vez. ¿Ya sale limpio? El problema está en la casa. Vuelve a conectarla una pata a la vez. ¿Sigue mal en el tap? Es la planta. Guarda los dos PHT y haz el RTM.
+=== END ===
+
+# Nodos FDX
+=== FILE: es/fdx.mp4 ===
+FDX es la forma en que Comcast usa DOCSIS cuatro punto cero. En un nodo normal, cada frecuencia lleva datos en una sola dirección. En FDX, una gran parte de la banda lleva subida y bajada al mismo tiempo, y el nodo usa cancelación de eco para separarlas. Eso significa subidas mucho más rápidas en el mismo coaxial.
+[pause]
+Para saber si estás en uno, revisa la Plant Information de la cuenta: el Node State dice FDX. El PHT va a mostrar una tabla D cuatro punto cero OFDMA Upstream. Lee tres filas. El Actual TX Power tiene que estar entre veinticinco y cincuenta y cuatro. El ICFR tiene que estar debajo de tres. El Ranging Status tiene que ser cuatro punto cero.
+[pause]
+En el medidor, pon el diplexer en doscientos cuatro y la frecuencia máxima en uno punto dos gigahertz. En el escaneo, la banda compartida se ve más baja que la bajada que está encima, y eso es normal. Lo que no es normal es que el MER baje de treinta y tres en cualquier parte de la banda.
+=== END ===
+
+# Wi-Fi lento: ¿es la red?
+=== FILE: es/wifi.mp4 ===
+"Está lento" es la queja más común de Wi-Fi, y casi nunca se arregla adivinando. La velocidad es tan rápida como el tubo más angosto: la línea, el gateway, el Wi-Fi, o el equipo. Tu trabajo es encontrar cuál es.
+[pause]
+Para eso son las tres pruebas de velocidad, y el orden importa. Primero, por cable en el gateway con tu medidor. Si sale bien, la línea y el plan están bien. Segundo, Wi-Fi parado junto al gateway. Si sale bien, el Wi-Fi del gateway está bien. Tercero, Wi-Fi en el cuarto donde se quejan. Si esa baja, es cobertura: distancia y paredes.
+[pause]
+Escribe lo que te salió y escoge el equipo con el que probaste. La herramienta pone una meta justa para ese equipo, así no persigues un número que no puede alcanzar. Un puerto naranja en tu medidor quiere decir XM2-M, que llega a dos gigas y medio.
+[pause]
+También vas a ver dónde debe ir el gateway, qué banda usar, y cuándo la respuesta es un pod o el extensor Pro. Termina enseñándole al cliente la app de Xfinity, para que sepa qué revisar antes de volver a llamar.
+=== END ===
+
+# Wi-Fi lento: ¿es el equipo?
+=== FILE: es/wifical.mp4 ===
+A veces todas las pruebas salen bien y el cliente sigue inconforme, porque su teléfono o su laptop no puede ir tan rápido como su plan. Esta calculadora lo demuestra en unos diez segundos.
+[pause]
+Escoge el plan, el gateway, y luego el equipo: teléfono, laptop, MacBook, o solo el tipo de Wi-Fi. El velocímetro enseña lo máximo que ese equipo va a sacar, y la tarjeta roja enseña qué lo está frenando. Si el límite es el equipo, no es un problema del servicio, y ahora se lo puedes enseñar.
+[pause]
+Con una laptop, no adivines. Usa la guía de Windows en esta página para ver el adaptador y la velocidad de vínculo. Una prueba real sale más o menos entre la mitad y dos tercios de esa velocidad. Y el número grande de la caja, como AX tres mil, es un número de laboratorio que nadie ve.
+[pause]
+Luego toca Speedtest, córrelo en su equipo y escribe el resultado. La aguja amarilla te dice enseguida si está sacando lo que puede. Enséñale el velocímetro. Es la forma más clara de explicar un equipo lento y evitar que esa llamada se repita.
+=== END ===
+
+# Las llamadas más comunes
+=== FILE: es/calls.mp4 ===
+Estas son las llamadas que vas a ver una y otra vez: pixelación en un canal, pixelación en todo, internet lento, internet que se cae, subidas lentas, una sola TV fallando, un PHT que no pasa al final de una instalación, y la visita repetida.
+[pause]
+Cada tarjeta te dice qué revisar primero, qué suele ser, cómo arreglarlo, y cuándo de verdad es un RTM.
+[pause]
+La regla no cambia: prueba en el tap. Mal en el tap en todos los puertos es planta. Limpio en el tap quiere decir que es tuyo, así que avanza hacia adentro hasta encontrarlo.
+[pause]
+Cada tarjeta te lleva a la lección que lo explica.
+=== END ===
+
+# Escaneos reales
+=== FILE: es/realscans.mp4 ===
+Estos son escaneos reales de nuestros propios trabajos. Los nombres y números de trabajo se quitaron. Mira cada uno, escoge lo que muestra, y lee la respuesta.
+[pause]
+Un tap limpio se ve parejo, y una sola barra corta es solo un espacio vacío. Cuando el escaneo de adentro cae muy por debajo de un ground block limpio, o se cae la parte alta, el problema está en la casa. Canales que faltan son una conexión mala.
+[pause]
+Un SNR de subida bajo en el tap quiere decir que el ruido entra antes de la casa. Un TX por encima de cincuenta y cuatro nunca se cierra. Y el ingress en la banda de FM es una rotura del blindaje.
+[pause]
+Escanea en el tap, escanea adentro, y vuelve a escanear después del arreglo. El segundo escaneo es tu prueba.
+=== END ===
+
+# Prueba de velocidad, Ping y Traceroute
+=== FILE: es/xm-speed.mp4 ===
+El XM2 puede hacer la prueba de velocidad por el coaxial. Elige XM2 Meter. Se vuelve a registrar en modo prueba de velocidad de treinta y dos canales y prueba contra los servidores más cercanos. Las pestañas DS y US muestran lo que sacó cada canal.
+[pause]
+Cuando termines, toca Speed en la barra de control para volver al modo medidor.
+[pause]
+Para probar el gateway del cliente, elige CPE Ethernet y conéctate a él.
+[pause]
+Y Ping y Traceroute revisan la latencia, el jitter y el camino, por RF o Ethernet.
+=== END ===
+
+
+# ---------- CIÉRRALO ----------
+
+# Antes de irte
+=== FILE: es/leave.mp4 ===
+Cinco minutos antes de cerrar el trabajo, en dos partes.
+[pause]
+Primero, asegura el trabajo. El PHT pasa y lo guardaste, y el escaneo de ingress está en el drop. Cada conector está apretado con llave y sellado, cada puerto sin usar está terminado, y el ground block tiene su bonding, con etiqueta verde en las dos puntas. El drop está asegurado con un drip loop y etiquetado con el número de la casa. El módem está en la pata con menos pérdida, y corriste una prueba de velocidad por cable.
+[pause]
+Después, explícale todo al cliente. Muéstrale cada servicio funcionando. Dale el nombre y la contraseña de su Wi-Fi, y ayúdale a entrar a la app de Xfinity. Enséñale a reiniciar el gateway y las cajas de TV, porque eso evita la mayoría de las llamadas. Dile lo que arreglaste en palabras simples, y qué pasa después. Pregunta si hay algo más, y deja el área limpia.
+[pause]
+Márcalos, en cada trabajo.
+=== END ===
+
+# Examen final
+=== FILE: es/quiz.mp4 ===
+Hora de ponerte a prueba. Cuarenta preguntas y escenarios de campo de todo el curso.
+[pause]
+Este es el examen final, así que las respuestas se muestran al final, con lo que debes repasar. Apruebas con treinta y seis de cuarenta, y puedes repetirlo las veces que necesites.
+=== END ===
+
+
+# ---------- AVANZADO ----------
+
+# Errores con buenos niveles
+=== FILE: es/adv-fec.mp4 ===
+Bienvenido a la sección avanzada. Este primer módulo es sobre los trabajos que pasan el PHT y aun así regresan.
+[pause]
+Los datos viajan en bloques pequeños llamados codewords. Cada uno lleva bits extra de verificación, que se llaman F-E-C, para que el módem pueda reparar un poco de daño por su cuenta. Corregido significa que se dañó pero se reparó, y el cliente ni se entera. No corregido significa que estaba muy dañado para arreglarlo. Esos datos se pierden, y eso es pixelación, buffering y reintentos.
+[pause]
+Aquí está el detalle. El R-X y el MER son promedios. Una ráfaga de ruido de un motor, un dimmer o un conector flojo que se mueve con el viento dura unos microsegundos. Casi no mueve el promedio, pero destroza codewords. Entonces, niveles limpios con errores subiendo es ruido, no pérdida.
+[pause]
+Anota los contadores, espera unos minutos y compara. Mueve cada conector mientras los miras. El conteo salta cuando tocas el malo.
+[pause]
+Y en DOCSIS tres punto uno, un módem con MER débil pasa a un perfil OFDM más lento. Nada falla. El cliente solo recibe menos velocidad. Si los niveles pasan pero la queja no se va, revisa los errores antes de irte.
+=== END ===
+
+# Micro-reflexiones y distancia a la falla
+=== FILE: es/adv-reflect.mp4 ===
+Cuando la señal choca con algo que no coincide con el cable, parte de ella rebota. Un tramo doblado, una grapa que atravesó el forro, un conector flojo, agua, o un puerto de splitter abierto sin terminador. Todos lo hacen.
+[pause]
+La señal y su eco llegan con una diferencia mínima. Se suman en unas frecuencias y se cancelan en otras. En el escaneo, eso se ve como una onda regular a lo largo de las barras. Esa onda es una regla.
+[pause]
+Mide de un pico al siguiente, en megahertz. En RG6, divide cuatrocientos dieciocho entre ese número, y te da la distancia en pies entre los dos puntos que reflejan. ¿Picos cada ocho punto cuatro megahertz? Unos cincuenta pies. Usa la calculadora de esta página y prueba varios.
+[pause]
+Después pregúntate qué hay a esa distancia: un splitter en el ático, una placa de pared, un conector, un puerto abierto. Arréglalo o sáltalo, y vuelve a escanear. Si la onda se fue, lo encontraste.
+[pause]
+El mismo problema puede fallar el ICFR, que es qué tan plana está la señal dentro de un canal, aunque el nivel promedio se vea bien. Encuentra el punto que no coincide, y arreglas las dos cosas.
+=== END ===
+
+# Identifica la causa por su huella
+=== FILE: es/adv-cause.mp4 ===
+Cada problema deja su propia huella en el escaneo. Apréndelas, y sabrás dónde buscar antes de abrir un solo conector.
+[pause]
+Una baja pareja en todas las frecuencias es pérdida plana: splitters, o un pad. Cuenta los splitters, y revisa que el módem esté en la pata correcta.
+[pause]
+Una parte alta más baja que la baja, que empeora con la distancia, es el tilt de un tramo de cable largo.
+[pause]
+Una parte alta que empeora un poco cada día, y cambia con el clima, es agua. Busca un forro rajado, humedad o corrosión verde.
+[pause]
+Un escaneo irregular que salta entre lecturas es un conector flojo o corroído, o un splitter malo. Haz la prueba de mover mientras escaneas.
+[pause]
+Una onda regular es una reflexión. Mídela. Y un hueco profundo en un punto es un suck-out. Revísalo en el tap. Si también está ahí, es la planta.
+[pause]
+Una más: la corrosión puede crear C-P-D, un peine de picos de ruido pequeños e igual de separados en la subida. Si ves un peine, busca corrosión antes de culpar al ingress. Y nunca solo vuelvas a apretar un conector mojado o verde. Corta hasta cobre limpio y usa uno nuevo.
+=== END ===
+
+# Fallas intermitentes y el log del módem
+=== FILE: es/adv-intermit.mp4 ===
+Las llamadas más difíciles son las que funcionan bien mientras estás parado ahí. Así se agarra un problema que va y viene.
+[pause]
+Empieza con preguntas. ¿Cuándo pasa? Las tardes calientes apuntan a un conector o cable que se abre con el calor. La lluvia apunta al agua. Solo de noche puede significar que el nodo está ocupado. ¿Es en todos los equipos o en uno solo? ¿Y el gateway se reinicia, o solo se pone lento?
+[pause]
+Después lee el log de eventos del módem. Un T-tres timeout significa que el módem pidió un chequeo de subida y no recibió respuesta: mira el camino de retorno, el ruido, un T-X alto, un conector malo. Un T-cuatro timeout significa que el CMTS dejó de chequearlo, así que el módem se reinició. Perdió sync significa que perdió la bajada: R-X bajo, agua, un conector flojo. Y los reinicios sin errores de R-F normalmente son la corriente. Revisa primero el enchufe y el cable de poder.
+[pause]
+Ahora haz que aparezca. Mueve cada conector mientras corre un escaneo. Si falla con el calor, prueba en la tarde. Mira el historial de los niveles, no una sola lectura. Y anota lo que cambiaste, para que el próximo técnico sepa.
+[pause]
+Una lectura limpia no prueba que quedó arreglado.
+=== END ===
+
+# Fuga (leakage) e ingress
+=== FILE: es/adv-leak.mp4 ===
+Cada hueco en el cable funciona en los dos sentidos. Nuestra señal se sale, y el ruido de afuera se mete.
+[pause]
+La fuga es nuestra señal escapándose al aire. El ingress es señal de afuera, radio, celulares, electrodomésticos, entrando al cable. Vienen de los mismos lugares: conectores flojos o que faltan, cable rajado, puertos abiertos, splitters baratos y placas de pared malas.
+[pause]
+La fuga importa porque el cable usa algunas de las mismas frecuencias que la radio de los aviones. La F-C-C nos obliga a encontrar y arreglar las fugas, y la planta se vigila por eso. Una casa con fuga también puede afectar el servicio de los vecinos.
+[pause]
+La buena noticia: arregla la fuga, y el ingress se va con ella. Recorre el camino: el drop, el ground block, cada splitter, cada salida. Ponle terminador a cada puerto sin usar y a cada punta abierta. Cambia los jumpers viejos de RG cincuenta y nueve y los splitters baratos. Y sigue el proceso y las herramientas de fuga de tu mercado.
+[pause]
+Ponle terminador a cada puerto abierto, siempre. Detiene la fuga y el ingress al mismo tiempo.
+=== END ===
+
+# ¿Soy yo o es el nodo?
+=== FILE: es/adv-node.mp4 ===
+Unos problemas viven en una sola casa. Otros viven en todo el nodo. Saber cuál tienes evita una repetida, y pone a la gente correcta a trabajar.
+[pause]
+Pistas de que es el nodo: el SNR de subida está bajo igual en el tap y en el módem, porque todos los módems del nodo lo comparten. Los vecinos del mismo tap tienen la misma queja. O el problema ya está en el tap, con tu drop desconectado.
+[pause]
+Pistas de que es la casa: está limpio en el tap y malo en el ground block o adentro. Solo este módem tiene T-X alto o T-tres timeouts. O el problema se mueve cuando cambias un conector o un splitter.
+[pause]
+Cuando es la planta, entrégalo con evidencia. Guarda el escaneo del tap. Anota el R-X, el MER, el T-X y el SNR de subida. Toma fotos, escribe lo que descartaste en la casa, y cuándo pasa. Eso es lo que hace que trabajen un RTM en vez de devolverlo. Y recuerda, un U-treinta y uno es solo para un problema real de la planta que afecta el servicio.
+[pause]
+Prueba en el tap primero. Divide cada problema en mío o de la planta en un solo paso.
+=== END ===
+
+# Lo básico de IP para técnicos
+=== FILE: es/adv-ip.mp4 ===
+Muchos problemas de internet no son de R-F. Un poco de redes ayuda mucho.
+[pause]
+El gateway recibe una dirección I-P pública de Comcast, y les reparte direcciones privadas a todos los equipos de la casa. Esas empiezan con ciento noventa y dos punto ciento sesenta y ocho, o con diez. Ese reparto se llama D-H-C-P.
+[pause]
+Si un equipo muestra una dirección que empieza con ciento sesenta y nueve punto doscientos cincuenta y cuatro, nunca recibió dirección del gateway. Es un problema de Wi-Fi, de cable o del equipo dentro de la casa, no de la línea.
+[pause]
+Si el cliente tiene su propio router, el gateway puede ir en modo bridge. Le pasa la dirección pública directo a su router, y el Wi-Fi del gateway se apaga. Si los dos están enrutando a la vez, eso es doble NAT, y los juegos muchas veces dicen strict NAT. Arréglalo poniendo el gateway en bridge, o usando solo el gateway.
+[pause]
+De cualquier manera, prueba la velocidad por cable en el gateway primero. Esa es la línea divisoria. Si ahí está bien, el problema está después del gateway.
+=== END ===
+
+# Velocidad, latencia y jitter
+=== FILE: es/adv-latency.mp4 ===
+Un internet rápido no es solo megabits. Las llamadas se congelan y los juegos se atrasan en líneas que miden rápido.
+[pause]
+Son tres cosas distintas. La velocidad es cuántos datos se mueven a la vez. La latencia, o ping, es cuánto tarda un viaje de ida y vuelta, en milisegundos. Y el jitter es cuánto salta esa latencia. A las videollamadas y a los juegos les importan mucho más la latencia y el jitter que la velocidad.
+[pause]
+Cuando la línea se llena, con un backup en la nube, una subida grande o la descarga de un juego, los datos empiezan a hacer fila, y la latencia se dispara. Eso se llama bufferbloat. Speedtest punto net muestra la latencia en reposo y durante la bajada y la subida. Un salto grande con carga es tu pista. Normalmente es la subida la que se llena, porque es el tubo más pequeño.
+[pause]
+Eso no es un problema de R-F, así que no lo persigas con el medidor. Ayuda al cliente a programar los backups de noche, o a ver un plan con más subida.
+[pause]
+Y cuando dos pruebas de velocidad no coinciden, compara igual con igual: el mismo equipo, por cable, en el mismo servidor.
+=== END ===
+
+# Wi-Fi y MoCA a fondo
+=== FILE: es/adv-wifi.mp4 ===
+Un buen Wi-Fi es más que sacar el gateway del gabinete.
+[pause]
+Dos punto cuatro gigahertz llega más lejos y atraviesa paredes, pero es más lento y está lleno. Cinco gigahertz es más rápido, con menos alcance. Seis gigahertz, en Wi-Fi seis E y siete, es el más rápido y limpio, con el menor alcance, y solo lo pueden usar los equipos nuevos.
+[pause]
+Algunos canales de cinco gigahertz se comparten con radares del clima y de aeropuertos. Se llaman canales D-F-S. Cuando el router oye un radar, se tiene que mover, y los equipos se pueden caer un momento. Pasa más cerca de los aeropuertos.
+[pause]
+Los pods hablan con el gateway por Wi-Fi. Muy lejos, el enlace es débil, y el pod pasa esa debilidad. Muy cerca, casi no ayuda. Ponlo más o menos a la mitad entre el gateway y el área débil, al aire libre, nunca en un gabinete ni en el piso.
+[pause]
+Y MoCA deja que las cajas de TV y los extensores hablen por el coaxial de la casa, por encima de los canales de cable. El filtro MoCA en el ground block mantiene ese tráfico dentro de la casa. Las casas FDX no usan MoCA, por eso llevan el ground block sin MoCA.
+=== END ===
+
+# Cómo está diseñada la planta
+=== FILE: es/adv-plant.mp4 ===
+Saber por qué los niveles son como son hace que cada escaneo sea más fácil de leer.
+[pause]
+La hardline pierde más en las frecuencias altas que en las bajas. Por eso los amplificadores mandan la parte alta más caliente, y para el próximo amplificador, el cable ya lo emparejó. Por eso un tap justo después de un amplificador puede mostrar un escaneo que sube. Eso es normal.
+[pause]
+Justo después de un amplificador, la hardline está fuerte, así que los taps ahí tienen valores altos, como veintitrés o veinte, para bajarla a un buen nivel de puerto. Más abajo en la calle, la hardline está más débil, así que los taps tienen valores más chicos: catorce, once, ocho. La meta es más o menos el mismo nivel de puerto en cada tap de la calle.
+[pause]
+Entonces, si los puertos de un tap leen muy distinto al resto, algo pasa con ese tap, o con la hardline cerca de él.
+[pause]
+Los técnicos de mantenimiento balancean los amplificadores, hacen sweep a la planta, y persiguen el ingress y el C-P-D. Cuando les entregas un buen RTM con escaneos del tap, les estás enseñando exactamente en qué punto de la calle empieza el problema.
+=== END ===
+
+# FDX y DOCSIS 4.0 a fondo
+=== FILE: es/adv-fdx.mp4 ===
+FDX manda la subida y la bajada en las mismas frecuencias, al mismo tiempo. Así funciona, y por eso la casa tiene que estar limpia.
+[pause]
+Normalmente, la subida y la bajada viven en frecuencias distintas. En FDX, comparten una banda. El nodo sabe exactamente lo que mandó, así que resta su propio eco para oír a los módems. Eso es la cancelación de eco.
+[pause]
+Pero los ecos que el nodo no espera, como las reflexiones de un conector malo o de un cable doblado, son mucho más difíciles de cancelar. Por eso FDX es tan sensible a las reflexiones.
+[pause]
+Hay un detalle más. En FDX, la subida de una casa puede caer en la bajada de un vecino. El sistema agrupa los módems que se pueden oír entre ellos, para que se turnen. Pero una casa con mal aislamiento, splitters baratos, puertos abiertos o fugas, todavía puede afectar a los vecinos.
+[pause]
+Entonces, en FDX: usa el X-B-diez y el ground block sin MoCA. Mantén las reflexiones bajas con buenos conectores y sin dobleces. Ponle terminador a cada puerto sin usar. No agregues splitters que no hacen falta. FDX premia una instalación limpia más que cualquier otra planta.
+=== END ===
+
+# La llamada del avión
+=== FILE: es/adv-air.mp4 ===
+Se va cada vez que pasa un avión. Suena a cuento, pero bajo las rutas de vuelo del aeropuerto es una llamada real.
+[pause]
+Los aviones hablan y navegan en la banda aérea, de unos ciento ocho a ciento treinta y siete megahertz. Son las mismas frecuencias que nuestros canales de bajada más bajos. Un drop bueno deja esa señal afuera. Un conector flojo, una chaqueta rajada o RG59 viejo convierten el drop en una antena, y durante los segundos que el avión pasa por arriba, esos canales tienen errores.
+[pause]
+En un nodo high-split, esa banda aérea está dentro de la subida, así que puede afectar a todo el nodo.
+[pause]
+Solo dura unos segundos, así que los niveles se ven bien. Mira los codewords no corregidos y el log del módem. Usa una app de vuelos, espera un avión y mira el medidor. Y recorre el drop con el medidor de fugas, porque si entra, nuestra señal sale.
+[pause]
+El arreglo es la fuga: conectores apretados y sellados, cambia los drops rajados y el RG59, termina los puertos abiertos. Arregla el blindaje y se van los dos problemas.
+=== END ===
+
+# Casos de campo
+=== FILE: es/adv-cases.mp4 ===
+Aquí es donde se junta toda la sección avanzada.
+[pause]
+Cada tarjeta es un tipo de trabajo real: la queja, las lecturas, y lo que verías en la casa. Lee las pistas primero. Decide qué pasa, y cuál sería tu primer paso. Solo después, toca Ver la respuesta.
+[pause]
+Algunos casos son de RF: ráfagas de ruido, una onda que se puede medir, corrosión con el calor. Algunos son de la planta, y los vas a tener que entregar con evidencia. Y algunos no son de RF para nada, como el doble NAT o el bufferbloat.
+[pause]
+Cada respuesta te dice qué lección lo explica, así que si fallas uno, regresa y vuelve a leer esa lección.
+[pause]
+Tómate tu tiempo con estos. La meta no es adivinar rápido. Es crear el hábito de leer las pistas antes de agarrar una herramienta.
+=== END ===
+
+# Herramientas de mantenimiento: alineación, generador de señal y mapas
+=== FILE: es/xm-maint.mp4 ===
+Estas son herramientas de mantenimiento de planta del XM2.
+[pause]
+Ds Alignment balancea un amplificador: pon los canales de tilt bajo y alto, balancea con la respuesta cruda y guarda una referencia. Rojo es más de uno y medio dB fuera, amarillo más de uno, blanco menos de uno.
+[pause]
+Us Alignment usa el ICFR de subida unido, básicamente un barrido de retorno. Si el ICFR ya está mal antes del primer amplificador, arregla eso primero.
+[pause]
+El generador de señal de subida manda un tono de prueba para optimizar el láser. Nunca lo pongas dentro de un canal de subida activo.
+[pause]
+Y Design Map muestra el mapa de planta, con VPN.
+=== END ===
+
+
+# ---------- EXPERTO ----------
+
+# Matemática de RF de memoria
+=== FILE: es/exp-math.mp4 ===
+Los decibeles no se suman como números normales. Dos señales iguales juntas son tres dB más, no el doble. Para muchos canales iguales, el total es un canal más diez veces el logaritmo de cuántos hay. Treinta y dos canales de más cinco suman unos más veinte.
+[pause]
+Para convertir, suma cuarenta y ocho punto siete cinco para pasar de dBm a dBmV. Por eso la luz de la fibra se ve tan distinta.
+[pause]
+OFDM se muestra por cada seis megahertz para que lo compares con los otros canales. El bloque entero lleva mucha más potencia.
+[pause]
+Y la pérdida del cable crece con la raíz cuadrada de la frecuencia. Cuatro veces la frecuencia es más o menos el doble de pérdida. De ahí sale el tilt.
+=== END ===
+
+# OFDM como un ingeniero
+=== FILE: es/exp-ofdm.mp4 ===
+Un canal OFDM son miles de portadoras pequeñas repartidas en un bloque ancho. Un problema angosto solo afecta a las portadoras donde cae.
+[pause]
+El CMTS tiene varios perfiles, de muy rápido a seguro, y pone a cada módem en el más rápido que su línea aguanta. Cuando baja el MER, el módem pasa a un perfil más lento. Sigue en línea, pero el cliente recibe menos velocidad.
+[pause]
+Lee la gráfica de MER: una caída angosta es una frecuencia, una bajada arriba es pérdida en la parte alta, y bajo en todo es ruido o nivel bajo.
+[pause]
+Y mira los codewords corregidos. OFDM arregla muchos errores hasta que de repente ya no puede.
+=== END ===
+
+# Upstream como un ingeniero
+=== FILE: es/exp-upstream.mp4 ===
+El módem no elige su propio nivel de transmisión. El CMTS le dice que suba o baje hasta que llegue al nivel correcto. Así que el TX te dice cuánta pérdida hay entre el módem y el nodo.
+[pause]
+El límite del módem es sobre su potencia total. Cada vez que duplicas los canales, cada uno pierde unos tres dB de espacio. Un módem sin espacio puede soltar canales y trabajar más lento.
+[pause]
+El SNR de subida se mide en el nodo para todos los módems juntos, así que compara casas del mismo nodo antes de decidir que es tuyo.
+[pause]
+Y el módem pre-distorsiona lo que envía para cancelar ecos. Una línea limpia pone casi todo en el tap principal.
+=== END ===
+
+# Pre-eq: ¿qué tan lejos está el eco?
+=== FILE: es/exp-preeq.mp4 ===
+Cada tap de pre eq es un símbolo de tiempo. A cinco punto uno dos millones de símbolos por segundo, son unos ciento noventa y cinco nanosegundos.
+[pause]
+En coaxial, eso da unos ochenta pies por tap entre los dos puntos que reflejan. Un eco a un tap suele estar en la casa o el drop. A cuatro taps o más está en la planta.
+[pause]
+Si un módem muestra el eco, es esa casa. Si varios módems de la misma calle lo muestran a la misma distancia, es la planta que comparten, y eso es evidencia fuerte para un RTM.
+=== END ===
+
+# Embudo de ruido: una casa, todo el nodo
+=== FILE: es/exp-funnel.mp4 ===
+De bajada, el nodo manda una señal a todas las casas. De subida, la señal de cada casa se junta como en un embudo, y el ruido de cada casa también.
+[pause]
+Por eso una casa con fugas puede afectar a todos los módems del nodo. Una casa limpia puede mostrar malos números de subida por la fuga de otra, y arreglar un drop malo puede limpiar todo un nodo.
+[pause]
+En la subida, cada casa es problema de todos. Deja cada drop sellado.
+=== END ===
+
+# 75 ohmios: impedancia y return loss
+=== FILE: es/exp-match.mp4 ===
+Todo en la línea está hecho para setenta y cinco ohmios. Donde eso cambia, en un cable aplastado, un conector malo o un puerto abierto, algo de señal rebota. El return loss te dice cuánto. Más alto es mejor.
+[pause]
+Un punto malo cuesta un poco de nivel. Dos en la misma línea rebotan la señal de uno a otro, y esa es la onda que ves en el escaneo. Menos cable entre ellos la hace más grande.
+[pause]
+Termina cada puerto abierto, no dobles ni aplastes el cable y usa buenos conectores.
+=== END ===
+
+# Amplificadores de casa: cuándo, dónde y cuál
+=== FILE: es/exp-amps.mp4 ===
+Haz el presupuesto de pérdida antes de pensar en un amplificador. Si el tap está bajo, es un problema de planta que hay que reportar. Un amplificador es para una casa bien hecha que aun así tiene demasiada pérdida.
+[pause]
+Cada amplificador suma su propio ruido, y uno con retorno activo también sube el ingress de la casa hasta el nodo. Muchos bloquean MoCA, y necesitan corriente.
+[pause]
+Si hace falta: un solo amplificador, en la entrada, antes de los splitters, con retorno pasivo cuando puedas. Y mide después, porque demasiado alto también es una falla.
+=== END ===
+
+# Calor, tiempo y variaciones
+=== FILE: es/exp-temp.mp4 ===
+El coaxial pierde un poco más de señal al calentarse, más o menos un uno por ciento más de pérdida por cada diez grados. En un tramo largo de planta al sol de Florida, eso suma.
+[pause]
+El calor también hace que el metal crezca y se encoja. Un conector que apenas hace contacto puede abrirse cada tarde. Esa es la clásica llamada de se cae cada tarde de calor.
+[pause]
+Así que anota la hora con tus lecturas, pregúntale al cliente cuándo pasa y deja margen. Si solo falla en la tarde, busca un conector.
+=== END ===
+
+# El módem es un medidor (PNM)
+=== FILE: es/exp-pnm.mp4 ===
+Cada módem mide su propia línea todo el tiempo: niveles, MER en cada subportadora, un escaneo de toda la banda y sus ecos de subida. Es un medidor en cada casa, funcionando siempre.
+[pause]
+Un software junta los módems de un nodo, y los que comparten el mismo eco o el mismo suck-out apuntan al tap o amplificador que tienen en común.
+[pause]
+Para ti significa que tu arreglo se nota, que el historial vale más que una lectura y que los datos pueden respaldar tu RTM. Antes de irte, pregúntate: ¿esta línea se vería limpia mañana?
+=== END ===
+
+# Ejercicios de experto
+=== FILE: es/exp-drills.mp4 ===
+Estos son los difíciles. Cada ejercicio usa algo de la sección Experto: la matemática, los perfiles OFDM, la distancia de pre eq, el embudo de ruido, el return loss, los amplificadores o el calor.
+[pause]
+Resuelve cada uno antes de abrir la respuesta. Si los sacas bien, estás pensando como un experto.
+=== END ===
+
+
+# ---------- PÁGINA DE HERRAMIENTAS ----------
+
+# Herramientas de campo
+=== FILE: es/toolbox.mp4 ===
+Estas son tus herramientas de campo. Calculadoras, listas y guías rápidas del curso, listas para usar en el trabajo.
+[pause]
+Si solo te acuerdas de tres, que sean estas. Speed Check te muestra lo que el equipo del cliente de verdad puede sacar, y sus tres pruebas te dicen si el problema es la línea, el gateway o la cobertura del Wi-Fi.
+[pause]
+Signal Path suma todas las pérdidas desde el tap hasta el módem, para que sepas qué nivel esperar.
+[pause]
+Y la hoja de límites tiene todos los límites del PHT en una sola página.
+[pause]
+También tienes la lista del camión, configuraciones de caja que pasan QC, ayuda con la pixelación, los pasos para emparejar el control, y WiFiman para mapear el Wi-Fi de la casa. Toca cualquier tarjeta para abrirla.
+=== END ===
