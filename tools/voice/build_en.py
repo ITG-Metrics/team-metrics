@@ -7,8 +7,8 @@ for b in re.split(r'^@@',open(os.path.join(HERE,'en_new.txt')).read(),flags=re.M
     k,t=b.split('\n',1);OV[k.strip()]=re.sub(r'\n{2,}','\n\n',t.strip())
 AL={'impairments':'imp','localize':'loc','realscans':'rsx'}
 ORDER=[('Get started','start uniform maps xm-setup tools stock equip score xm-home ladder'),('How cable works','basics decibel rx-tx talk quality s3-ride xm-jobs xm-docsis'),
-('Build it right','drop bond bond-1 bond-2 bond-3 bond-4 bond-5 bond-6 qcx ug mdu moca xm-drop'),('Read the meter','iscan windows tap scan split pht xm-spectrum xm-ofdm xm-ingress xm-settings'),
-('Troubleshoot','impairments localize pixel upstream fdx wifi wifical realscans xm-speed'),('Close it out','quiz'),
+('Build it right','drop bond bond-1 bond-2 bond-3 bond-4 bond-5 bond-6 qcx ug mdu moca xm-drop'),('Read the meter','iscan windows tap scan split pht xm-spectrum'),
+('Troubleshoot','impairments localize pixel upstream fdx wifi realscans'),('Close it out','quiz'),
 ('Advanced','adv-fec adv-reflect adv-cause adv-intermit adv-leak adv-node adv-ip adv-latency adv-wifi adv-plant adv-fdx adv-air adv-cases xm-maint'),
 ('Expert','exp-math exp-ofdm exp-upstream exp-preeq exp-funnel exp-match exp-amps exp-temp exp-pnm exp-drills'),('Field tools page','toolbox calls leave')]
 def text(k):

@@ -12,11 +12,11 @@ var calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 function to(e){if(e)window.scrollTo({top:e.getBoundingClientRect().top+scrollY-(PHONE||innerWidth<1000?110:90),behavior:calm?'auto':'smooth'})}
 
 /* ---------- structure: meter lessons join the group they belong to; existing numbers don't change ---------- */
-var ADD={1:['xm-jobs','xm-docsis'],2:['xm-drop'],3:['xm-spectrum','xm-ofdm','xm-ingress','xm-settings','lab-xm2','ck-3'],4:['xm-speed'],7:['xm-maint']};
+var ADD={1:['xm-jobs','xm-docsis'],2:['xm-drop'],3:['xm-spectrum','lab-xm2','ck-3'],7:['xm-maint']};
 /* Section 0 in Dillon's order (Dec 24): the phone, then the meter; ladder and safety closes it */
 var FIRST=['start','uniform','maps','xm-setup','tools','stock','equip','score','xm-home','ladder'];
 var LAST=['skills','quiz','lab-call'];
-var COUNT=['xm-setup','xm-home','xm-docsis','xm-drop','xm-spectrum','xm-ofdm','xm-ingress','xm-settings','xm-speed','xm-jobs'];
+var COUNT=['xm-setup','xm-home','xm-docsis','xm-drop','xm-spectrum','xm-jobs'];
 /* Dec 22 (Dillon): section 4's checkpoint and the break-the-drop sandbox are out to cut repetition.
    The virtual trouble call sits after the final quiz as optional practice (nothing graded, not in the module count); the skills test is the graded one.
    drop-sandbox.html is still in the folder, so it can come back later under Field tools.
@@ -68,14 +68,15 @@ var HOOK={
  leave:['You fixed it. What keeps it from coming back in 30 days?','Ya lo arreglaste. ¿Qué evita que regrese en 30 días?']};
 
 /* topic lesson -> the meter screen that goes with it */
-var METER={maps:'xm-home',talk:'xm-docsis',quality:'xm-docsis',windows:'xm-docsis',pixel:'xm-docsis',upstream:'xm-docsis',drop:'xm-drop',scan:'xm-spectrum',impairments:'xm-spectrum',split:'xm-settings',iscan:'xm-ingress',pht:'xm-ofdm',fdx:'xm-ofdm',localize:'xm-drop',wifi:'xm-speed',leave:'xm-jobs'};
+var METER={maps:'xm-home',talk:'xm-docsis',quality:'xm-docsis',windows:'xm-docsis',pixel:'xm-docsis',upstream:'xm-docsis',drop:'xm-drop',scan:'xm-spectrum',impairments:'xm-spectrum',pht:'xm-spectrum',fdx:'xm-spectrum',localize:'xm-drop',leave:'xm-jobs'};
 
 /* long pages in parts: number of cards in each part, and its name */
 var PARTS={
  maps:[[2,L('VPN','VPN')],[4,L('XM and the plant map','XM y el mapa de planta')],[9,'Tech 360']],
  pht:[[2,L('How to read it','Cómo leerlo')],[3,L('Cases 1–3','Casos 1–3')],[9,L('Flux, WAN Score, overrides','Flux, WAN Score, excepciones')]],
  windows:[[3,L('RX, TX and MER','RX, TX y MER')],[9,L('OFDM and too hot','OFDM y nivel alto')]],
- wifi:[[3,L('Test it','Pruébalo')],[9,L('Fix it','Arréglalo')]],
+ wifi:[[5,L('Test it','Pruébalo')],[9,L('Fix it','Arréglalo')]],
+ 'xm-spectrum':[[5,L('Spectrum and channel scan','Espectro y channel scan')],[9,L('OFDM and OFDMA','OFDM y OFDMA')]],
  equip:[[2,L('Plans and gateways','Planes y gateways')],[9,L('Lights, TV and pods','Luces, TV y pods')]],
  moca:[[4,L('How it works','Cómo funciona')],[9,L('Fix it','Arréglalo')]],
  ladder:[[2,L('Look up, 4 to 1','Mira arriba, 4 por 1')],[3,L('Pole and strand','Poste y strand')],[9,L('Truck and street','Camioneta y calle')]]};
@@ -84,8 +85,8 @@ var V=window.RFV2={es:ES,phone:PHONE,blurbs:{},icons:{}};
 Object.keys(NEW).forEach(function(id){V.blurbs[id]=NEW[id][2];V.icons[id]=NEW[id][0]+' '});
 
 /* Only in Field tools since Dec 24 (Dillon): the common calls and the close-out list. The sections stay in the page because the tools are built from them. */
-var TOOLONLY={calls:'calls',leave:'close'},TM=/[?&]tools\b/.test(location.search);
-function toTool(){var k=TOOLONLY[(location.hash||'').slice(1)];if(k&&!TM)location.replace((ES?'training-es.html?tools':'training.html?tools&lang=en')+'#t-'+k)}
+var TOOLONLY={calls:'calls',leave:'close',wifical:'adapter','xm-settings':'settings'}/* merged into another lesson the same day; old links still land somewhere useful */,MOVED={'xm-ingress':'iscan','xm-ofdm':'xm-spectrum','xm-speed':'wifi'},TM=/[?&]tools\b/.test(location.search);
+function toTool(){var mv=MOVED[(location.hash||'').slice(1)];if(mv){location.replace('#'+mv);return}var k=TOOLONLY[(location.hash||'').slice(1)];if(k&&!TM)location.replace((ES?'training-es.html?tools':'training.html?tools&lang=en')+'#t-'+k)}
 V.setup=function(G,NOPROG){
  if(!TM){Object.keys(TOOLONLY).forEach(function(id){var s=$('m-'+id);if(s){s.className='tool-only';s.hidden=true;s.style.display='none'}});toTool();addEventListener('hashchange',toTool)}
  var by={};G.forEach(function(g){by[g.n]=g});
