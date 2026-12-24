@@ -1,9 +1,9 @@
 import {mount} from './ride.js';
 import {es,a,p,f,player} from './player.js';
-const T=es?{sender:'Envío',sees:'Lo que ve el módem',clock:'reloj del módem',angle:'ángulo = fase',size:'tamaño = amplitud',
+const T=es?{sender:'Envío',sees:'Lo que ve el módem',clock:'reloj del módem',hold:'reloj: se queda quieto',sig:'señal que llega',angle:'ángulo = fase',size:'tamaño = amplitud',
  ch:['La onda','Frecuencia','Los bits','El viaje','La llegada','Todos los puntos'],play:'Reproducir',pause:'Pausa',again:'Ver de nuevo',err:'Este navegador no puede mostrar la escena 3D. El laboratorio de abajo enseña la misma idea en 2D.',
  free:'Tu turno. Mueve los controles o arrastra la escena para girarla.',twist:(l,m)=>`A ${m} MHz, una vuelta mide ${/pul/.test(l)?'unas':'unos'} <b>${l}</b> de cable.`,bad:b=>b?`<b class="x">${b} de cada 100 grupos</b> caen en la casilla equivocada.`:'Todos los puntos caen en su casilla.',sync:'El reloj del módem gira a otra velocidad, así que los puntos dan vueltas y nada cae en su casilla.',ft:' pies',inch:' pulgadas'}
-:{sender:'Sender',sees:'What the modem sees',clock:"modem's clock",angle:'angle = phase',size:'size = amplitude',
+:{sender:'Sender',sees:'What the modem sees',clock:"modem's clock",hold:'clock: stays put',sig:'incoming signal',angle:'angle = phase',size:'size = amplitude',
  ch:['The wave','Frequency','The bits','The ride','The landing','Every dot'],play:'Play',pause:'Pause',again:'Watch again',err:"This browser can't show the 3D scene. The lab below teaches the same idea in 2D.",
  free:'Your turn. Move the controls, or drag the scene to turn it.',twist:(l,m)=>`At ${m} MHz, one full twist is about <b>${l}</b> of cable.`,bad:b=>b?`<b class="x">${b} in 100 groups</b> land in the wrong box.`:'Every dot lands in its box.',sync:"The modem's clock is spinning at a different speed, so the dots smear around in circles and nothing stays in its box.",ft:' ft',inch:' inches'};
 /* Dillon's recordings (Muse, Dec 24). Everything runs on the voice's clock: captions and chapters are in seconds of the recording,

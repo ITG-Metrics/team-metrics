@@ -7,7 +7,7 @@ CSS='''<style>
 :is(#s3d,#s3b,#s3n) .s3-lab{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 :is(#s3d,#s3b,#s3n) .s3-t{position:absolute;left:0;top:0;white-space:nowrap;font-size:13px;font-weight:600;color:#dbe7ec;opacity:0;text-shadow:0 1px 4px #04101a,0 0 10px #04101a;will-change:transform}
 :is(#s3d,#s3b,#s3n) .s3-t.bits{font:700 15px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.06em;color:#081721;background:var(--k,#fff);padding:2px 8px;border-radius:6px;text-shadow:none}
-:is(#s3d,#s3b,#s3n) .s3-t.big{font-size:19px} :is(#s3d,#s3b,#s3n) .s3-t.a{color:var(--qa)} :is(#s3d,#s3b,#s3n) .s3-t.p{color:var(--qp)} :is(#s3d,#s3b,#s3n) .s3-t.f{color:var(--qf)} :is(#s3d,#s3b,#s3n) .s3-t.r{color:#ff9c9c;font-size:14px;font-weight:700} :is(#s3d,#s3b,#s3n) .s3-t.y{color:#ffc94d;font-size:15px} :is(#s3d,#s3b,#s3n) .s3-t.u{color:#ffb45c}
+:is(#s3d,#s3b,#s3n) .s3-t.big{font-size:19px} :is(#s3d,#s3b,#s3n) .s3-t.a{color:var(--qa)} :is(#s3d,#s3b,#s3n) .s3-t.p{color:var(--qp)} :is(#s3d,#s3b,#s3n) .s3-t.f{color:var(--qf)} #s3d .s3-t.sg{color:#8fb4ff} :is(#s3d,#s3b,#s3n) .s3-t.r{color:#ff9c9c;font-size:14px;font-weight:700} :is(#s3d,#s3b,#s3n) .s3-t.y{color:#ffc94d;font-size:15px} :is(#s3d,#s3b,#s3n) .s3-t.u{color:#ffb45c}
 :is(#s3d,#s3b,#s3n) .s3-cap{min-height:3.1em;margin:0;padding:14px 20px 6px;font-size:17px;line-height:1.5;color:#eef4f6;text-wrap:pretty}
 :is(#s3d,#s3b,#s3n) .s3-cap b{color:inherit} :is(#s3d,#s3b,#s3n) .s3-cap .a{color:var(--qa)} :is(#s3d,#s3b,#s3n) .s3-cap .p{color:var(--qp)} :is(#s3d,#s3b,#s3n) .s3-cap .f{color:var(--qf)} :is(#s3d,#s3b,#s3n) .s3-cap .x{color:#ff7a86}
 :is(#s3d,#s3b,#s3n) .s3-big{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:76px;height:76px;border-radius:50%;border:0;background:#3ddc97;color:#06231a;cursor:pointer;display:grid;place-items:center;box-shadow:0 8px 30px rgba(0,0,0,.45)}
@@ -29,7 +29,7 @@ CSS='''<style>
 @media(max-width:700px){:is(#s3d,#s3b,#s3n) .s3-stage{aspect-ratio:6/5}:is(#s3d,#s3b,#s3n) .s3-cap{font-size:16px;padding:12px 14px 4px;min-height:6.2em}:is(#s3d,#s3b,#s3n) .s3-bar,:is(#s3d,#s3b,#s3n) .s3-chs{padding-left:14px;padding-right:14px}:is(#s3d,#s3b,#s3n) .s3-try{grid-template-columns:minmax(0,1fr);padding:14px}:is(#s3d,#s3b,#s3n) .s3-t{font-size:11.5px}:is(#s3d,#s3b,#s3n) .s3-t.bits{font-size:12px;padding:1px 6px}:is(#s3d,#s3b,#s3n) .s3-t.big{font-size:15px}}
 </style>'''
 
-VER=4
+VER=5
 def loader(id,fn,es):
     m='La escena 3D no cargó. Actualiza la página para intentar de nuevo.' if es else 'The 3D scene did not load. Refresh the page to try again.'
     return f"""<script>(function(){{var r=document.getElementById('{id}'),d=0;function go(){{if(d)return;d=1;var W=window;W.s3l=W.s3l||new Promise(function(y,n){{var s=document.createElement('script');s.src='signal3d.js?v={VER}';s.onload=y;s.onerror=n;document.body.appendChild(s)}});W.s3l.then(function(){{S3.{fn}()}}).catch(function(){{r.classList.add('s3-no');r.querySelector('.s3-cap').textContent='{m}'}})}}

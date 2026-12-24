@@ -39,7 +39,7 @@ export function mount(stage,opt){
 
  br.add(live,bS.G,bR.G,bA.m);
  br.add(live,bS.G,bR.G,bA.m);
- const LB=[0,1,2,3,4].map(()=>lab('bits')),lS=lab(),lM=lab(),lC=lab('f'),lG=lab('p'),lB=lab('bits big'),lZ=lab('a'),lQ=lab('bits');
+ const LB=[0,1,2,3,4].map(()=>lab('bits')),lS=lab(),lM=lab(),lC=lab('f'),lG=lab('p'),lB=lab('bits big'),lZ=lab('a'),lQ=lab('bits'),lH=lab('f'),lI=lab('sg'),lJ=lab('sg');
  const bp=(z,y)=>br.localToWorld(new Vector3(-.05,y,z));
 
  const env=u=>{ /* complex size/angle at symbol position u, with a quick change between symbols */
@@ -71,6 +71,8 @@ export function mount(stage,opt){
   for(let i=0;i<5;i++){const m=Math.floor(s)-i,mid=X0+(s-m-.5)*L,w=sym(m);put(LB[i],mid,2.25,0,w.b,m>=M0&&mid>X0+.5&&mid<XR-.3&&(!o.t||o.t<66)&&!o.hideBits&&!o.down,'#'+w.c.getHexString())}
   const zI=!o.free&&o.t>27&&o.t<38&&data;put(lS,X0-.7,H+.3,0,T.sender,bs.visible&&(o.free||o.t>25));{const b=bp(0,H+.32);put(lM,b.x,b.y,b.z,T.sees,end&&!o.down&&(o.free||o.t>50))}
   put(lC,XR,Math.sin(a-dr)*2.15,Math.cos(a-dr)*2.15,T.clock,ck&&!o.free&&o.clock>.6);
+  /* both arrows named, on the cable and on the grid, while they are being explained (Dec 24) */
+  {const n=ck&&!o.free&&o.cloud<30&&o.clock>.6,b=bp(1.05,-.26),d=bp(li+(li<0?.62:0),lq-.46),w=Math.hypot(y,z)||1;put(lH,b.x,b.y,b.z,T.hold,n);put(lI,d.x,d.y,d.z,T.sig,n);put(lJ,XR,y+.42*y/w,z+.42*z/w,T.sig,n&&innerWidth>700)}
   {put(lG,X0-.72,-.98,0,T.angle,zI&&o.t>30.5);put(lZ,X0-.72,-.6,0,T.size,zI&&o.t>30.5);put(lQ,X0-.72,e0[1]+.42,e0[0],e0[2].b,data&&!o.free&&o.t<39.5,'#'+c0.getHexString())}
   {const b=bp(li,lq+.4);put(lB,b.x,b.y,b.z,sym(nR).b,ck&&o.cloud<30&&!o.free&&o.t>60,'#'+c.getHexString())}
   return{bad:n?bad/n:0}}
