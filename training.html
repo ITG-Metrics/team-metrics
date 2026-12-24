@@ -6895,8 +6895,8 @@ function grpLabel(g){ return g.n+' · '+g.name; }
 
   /* ================= 1. Decibel ================= */
   (function(){
-    var T={"html_p": "Set the tap level and the drop outside, then build what's inside the house. The math and the spectrum update as you go.", "sw": "Style", "sA": "🏠 House", "sB": "▦ Columns", "sC": "▤ Waterfall", "tapL": "Signal at the tap", "drop": "Drop", "gb": "Ground block", "gbLock": "Always outside, always −0.5", "out": "Outside", "ins": "Inside", "wall": "At the wall", "atModem": "At the modem", "run": "Cable run", "split": "Splitter", "s2": "2-way splitter", "s3": "3-way splitter (balanced)", "s3u": "3-way splitter (unbalanced)", "s4": "4-way splitter", "sh2": "2-way", "sh3": "3-way", "sh3u": "3-way U", "sh4": "4-way", "leg35": "Modem on the −3.5 port", "leg7": "Modem on a −7 port", "port": "port", "addCab": "Cable run", "addSp": "Splitter", "remove": "Remove", "undo": "↶ Undo", "clear": "Clear inside", "emptyIns": "Nothing inside yet: tap + Cable run or + Splitter.", "tapTip": "Tap", "modem": "Modem", "wallLbl": "wall", "hi": "1 GHz", "edit": "Editing", "tapHint": "Tap any part of the drawing to change it.", "wfHint": "Tap a bar to change that part.", "legWarn": "The modem is on a −7 port of an unbalanced 3-way. Move it to the −3.5 port and it gets 3.5 dB back.", "longTip": "Long RG6 drop: RG11 loses about a third less over the same run.", "presets": [["Modem direct", {"drop": {"t": "rg6", "ft": 100}, "inside": [{"k": "cab", "t": "rg6", "ft": 25}]}], ["Modem + TV (2-way)", {"drop": {"t": "rg6", "ft": 100}, "inside": [{"k": "cab", "t": "rg6", "ft": 50}, {"k": "sp", "s": "s2", "leg": 0}]}], ["3 outlets (4-way)", {"drop": {"t": "rg6", "ft": 100}, "inside": [{"k": "sp", "s": "s4", "leg": 0}, {"k": "cab", "t": "rg6", "ft": 50}]}], ["Old unbalanced 3-way", {"drop": {"t": "rg6", "ft": 100}, "inside": [{"k": "sp", "s": "s3u", "leg": 1}, {"k": "cab", "t": "rg6", "ft": 75}]}], ["Long drop, RG11", {"drop": {"t": "rg11", "ft": 250}, "inside": [{"k": "sp", "s": "s2", "leg": 0}, {"k": "cab", "t": "rg6", "ft": 50}]}]], "stG": "In window — good", "stAlo": "Passes — close to the −12 fail line", "stAhi": "Passes — close to the +12 fail line", "stRlo": "Fails PHT — too low", "stRhi": "Fails PHT — too hot", "noch": "no change in power", "pw1": "about 1/{x} of the power that left the tap", "pw2": "about {x}× the power that left the tap", "net": "Net change", "band": "Low end (108 MHz) {lo} · high end (~1 GHz) {hi} · the path took {a} off the bottom and {b} off the top. ", "nf": "{n} of {t} channels fail PHT.", "allp": "Every channel passes PHT."};
-    var G={"stO": "1 · Outside: tap & drop", "stI": "2 · Inside: wall to modem", "pO": "Outside: from the tap to the house", "pI": "Inside: from the wall to the modem", "tapCtl": "Tap level", "tapDrag": "drag", "gbFix": "Ground block: −0.5 dB, always on the outside wall and always counted.", "nextI": "Next: build the inside →", "backO": "← Back to outside", "nextBan": "② Next: build the inside →", "needCab": "Every home needs at least one cable run from the wall to the modem. Add splitters and more runs for the outlets the house needs.", "lastCab": "Keep at least one cable run", "addHere": "add a part", "partN": "Part", "pick": "Tap a part to change it, or add one:", "outLbl": "① Outside", "insLbl": "② Inside"};
+    var T={"html_p": "Set the tap level and the drop outside, then build what's inside the house. The math and the spectrum update as you go.", "sw": "Style", "sA": "🏠 House", "sB": "▦ Columns", "sC": "▤ Waterfall", "tapL": "Signal at the tap", "drop": "Drop", "gb": "Ground block", "addGb": "Ground block", "out": "Outside", "ins": "Inside", "wall": "At the wall", "atModem": "At the modem", "run": "Cable run", "split": "Splitter", "s2": "2-way splitter", "s3": "3-way splitter (balanced)", "s3u": "3-way splitter (unbalanced)", "s4": "4-way splitter", "sh2": "2-way", "sh3": "3-way", "sh3u": "3-way U", "sh4": "4-way", "leg35": "Modem on the −3.5 port", "leg7": "Modem on a −7 port", "port": "port", "addCab": "Cable run", "addSp": "Splitter", "remove": "Remove", "undo": "↶ Undo", "clear": "Clear inside", "emptyIns": "Nothing inside yet: tap + Cable run or + Splitter.", "tapTip": "Tap", "modem": "Modem", "wallLbl": "wall", "hi": "1 GHz", "edit": "Editing", "tapHint": "Tap any part of the drawing to change it.", "wfHint": "Tap a bar to change that part.", "legWarn": "The modem is on a −7 port of an unbalanced 3-way. Move it to the −3.5 port and it gets 3.5 dB back.", "longTip": "Long RG6 drop: RG11 loses about a third less over the same run.", "presets": [["Modem direct", {"drop": {"t": "rg6", "ft": 100}, "inside": [{"k": "cab", "t": "rg6", "ft": 25}]}], ["Modem + TV (2-way)", {"drop": {"t": "rg6", "ft": 100}, "inside": [{"k": "cab", "t": "rg6", "ft": 50}, {"k": "sp", "s": "s2", "leg": 0}]}], ["3 outlets (4-way)", {"drop": {"t": "rg6", "ft": 100}, "inside": [{"k": "sp", "s": "s4", "leg": 0}, {"k": "cab", "t": "rg6", "ft": 50}]}], ["Old unbalanced 3-way", {"drop": {"t": "rg6", "ft": 100}, "inside": [{"k": "sp", "s": "s3u", "leg": 1}, {"k": "cab", "t": "rg6", "ft": 75}]}], ["Long drop, RG11", {"drop": {"t": "rg11", "ft": 250}, "inside": [{"k": "sp", "s": "s2", "leg": 0}, {"k": "cab", "t": "rg6", "ft": 50}]}]], "stG": "In window — good", "stAlo": "Passes — close to the −12 fail line", "stAhi": "Passes — close to the +12 fail line", "stRlo": "Fails PHT — too low", "stRhi": "Fails PHT — too hot", "noch": "no change in power", "pw1": "about 1/{x} of the power that left the tap", "pw2": "about {x}× the power that left the tap", "net": "Net change", "band": "Low end (108 MHz) {lo} · high end (~1 GHz) {hi} · the path took {a} off the bottom and {b} off the top. ", "nf": "{n} of {t} channels fail PHT.", "allp": "Every channel passes PHT."};
+    var G={"stO": "1 · Outside: tap & drop", "stI": "2 · Inside: wall to modem", "pO": "Outside: from the tap to the house", "pI": "Inside: from the wall to the modem", "tapCtl": "Tap level", "tapDrag": "drag", "gbNote": "Take it out if the path does not go through one.", "nextI": "Next: build the inside →", "backO": "← Back to outside", "nextBan": "② Next: build the inside →", "needCab": "Every home needs at least one cable run from the wall to the modem. Add splitters and more runs for the outlets the house needs.", "lastCab": "Keep at least one cable run", "addHere": "add a part", "partN": "Part", "pick": "Tap a part to change it, or add one:", "outLbl": "① Outside", "insLbl": "② Inside"};
     var CAB={rg6:{n:'RG6',per:6.0},rg11:{n:'RG11',per:3.8}};
     var SPL={s2:{n:T.s2,sh:T.sh2,legs:[-3.5,-3.5]},s3:{n:T.s3,sh:T.sh3,legs:[-5.5,-5.5,-5.5]},s3u:{n:T.s3u,sh:T.sh3u,legs:[-3.5,-7,-7]},s4:{n:T.s4,sh:T.sh4,legs:[-7,-7,-7,-7]}};
     var DL=[25,50,75,100,125,150,175,200,250,300], IL=[3,6,10,15,25,50,75,100,150], MAXI=6;
@@ -6909,9 +6909,11 @@ function grpLabel(g){ return g.n+' · '+g.name; }
     function cabDb(c){ return -Math.round(CAB[c.t].per*c.ft/100*10)/10; }
     function spDb(s){ var L=SPL[s.s].legs; return L[Math.min(s.leg||0,L.length-1)]; }
     function lossAt(p,f){ return p.cable ? p.db*Math.sqrt(f/REF) : p.db*(1+0.12*(f-REF)/(1002-REF)); }
+    function out(){ return M.nogb?1:2; } /* parts before the wall: the drop, and the ground block unless it was taken out */
+    function gbBtn(){ var off=!M.nogb, b=h('button',off?'dbx':'dbplus',off?'\u2715 '+T.remove:'+ '+T.addGb); b.type='button'; b.onclick=function(){ save(); if(off) M.nogb=1; else delete M.nogb; sel='drop'; chg(); }; return b; }
     function flat(){
       var a=[{id:'drop',z:'o',n:T.drop+' \u00b7 '+M.drop.ft+' ft '+CAB[M.drop.t].n,sh:M.drop.ft+' ft',sh2:CAB[M.drop.t].n,db:cabDb(M.drop),cable:1},
-             {id:'gb',z:'o',n:T.gb,sh:'GB',sh2:'',db:-0.5}];
+             ].concat(M.nogb?[]:[{id:'gb',z:'o',n:T.gb,sh:'GB',sh2:'',db:-0.5}]);
       M.inside.forEach(function(it,i){
         if(it.k==='cab') a.push({id:i,z:'i',n:T.run+' \u00b7 '+it.ft+' ft '+CAB[it.t].n,sh:it.ft+' ft',sh2:CAB[it.t].n,db:cabDb(it),cable:1});
         else a.push({id:i,z:'i',n:SPL[it.s].n,sh:SPL[it.s].sh,sh2:it.s==='s3u'?f1(spDb(it)):'',db:spDb(it)}); });
@@ -6923,7 +6925,7 @@ function grpLabel(g){ return g.n+' · '+g.name; }
     function pick(opts,cur,on){ var s=document.createElement('select'); opts.forEach(function(o){ var op=h('option','',o[1]); op.value=o[0]; if(String(o[0])===String(cur)) op.selected=true; s.appendChild(op); }); s.onchange=function(){ on(s.value); }; return s; }
     function ctlFor(id){
       var w=h('span','dbctl');
-      if(id==='gb'){ w.appendChild(h('span','dblock','\ud83d\udd12 '+T.gbLock)); return w; }
+      if(id==='gb'){ w.appendChild(gbBtn()); return w; }
       var it=itemOf(id); if(!it) return w;
       if(id==='drop'||it.k==='cab'){ var L=(id==='drop'?DL:IL).slice(); if(L.indexOf(it.ft)<0){ L.push(it.ft); L.sort(function(a,b){return a-b;}); }
         w.appendChild(seg([['rg6','RG6'],['rg11','RG11']],it.t,function(v){ save(); it.t=v; chg(); }));
@@ -6959,13 +6961,14 @@ function grpLabel(g){ return g.n+' · '+g.name; }
     function panelO(){ var d=h('div','dbpanel o'); d.appendChild(h('h4','',G.pO));
       var l1=h('div','dbline'); l1.appendChild(h('b','',G.tapCtl)); l1.appendChild(tapCtl()); d.appendChild(l1);
       var l2=h('div','dbline'); l2.appendChild(h('b','',T.drop)); l2.appendChild(ctlFor('drop')); d.appendChild(l2);
-      d.appendChild(h('div','dbnote','\ud83d\udd12 '+G.gbFix));
+      var l3=h('div','dbline dbadd'); l3.style.marginTop='6px'; l3.appendChild(h('b','',T.gb)); if(!M.nogb) l3.appendChild(h('span','','\u22120.5 dB')); l3.appendChild(gbBtn()); d.appendChild(l3);
+      if(!M.nogb) d.appendChild(h('div','dbnote',G.gbNote));
       var nx=h('button','dbgo',G.nextI); nx.type='button'; nx.onclick=function(){ step='i'; sel=0; render(); }; d.appendChild(nx);
       return d; }
     function panelI(P){ var d=h('div','dbpanel i'); d.appendChild(h('h4','',G.pI));
       d.appendChild(h('div','dbnote',G.pick));
       var ps=h('div','dbparts');
-      P.slice(2).forEach(function(p,i){ var b=h('button',sel===p.id?'on':'',(i+1)+' \u00b7 '+p.sh+(p.cable?' '+p.sh2:'')+'  '+f1(p.db)); b.type='button';
+      P.slice(out()).forEach(function(p,i){ var b=h('button',sel===p.id?'on':'',(i+1)+' \u00b7 '+p.sh+(p.cable?' '+p.sh2:'')+'  '+f1(p.db)); b.type='button';
         b.onclick=function(){ sel=p.id; render(); }; ps.appendChild(b); });
       d.appendChild(ps);
       if(typeof sel==='number' && M.inside[sel]){ var p0=null; P.forEach(function(x){ if(x.id===sel) p0=x; });
@@ -7023,16 +7026,17 @@ function grpLabel(g){ return g.n+' · '+g.name; }
       g.appendChild(mk('text',{x:lx,y:ly,'text-anchor':'middle','font-size':13,'font-weight':700,fill:'var(--ink)'},P[0].sh+' '+P[0].sh2));
       g.appendChild(mk('text',{x:lx,y:ly+15,'text-anchor':'middle','font-size':12,fill:'var(--mut)'},f1(P[0].db)+' dB'));
       hit('drop',g,'o');
-      // ground block: fixed, always counted
-      s.appendChild(mk('rect',{x:hl-16,y:wy-14,width:32,height:28,rx:5,fill:'#d99a00'}));
+      // ground block: there unless it was taken out
+      if(M.nogb) s.appendChild(mk('line',{x1:hl-15,y1:wy,x2:hl+17,y2:wy,stroke:'var(--ink)','stroke-width':3}));
+      else { s.appendChild(mk('rect',{x:hl-16,y:wy-14,width:32,height:28,rx:5,fill:'#d99a00'}));
       s.appendChild(mk('text',{x:hl,y:wy+5,'text-anchor':'middle','font-size':12,'font-weight':700,fill:'#1b1b1b'},'GB'));
-      s.appendChild(mk('text',{x:hl,y:wy-20,'text-anchor':'middle','font-size':11,fill:'var(--mut)'},'\u22120.5'));
-      s.appendChild(mk('text',{x:hl,y:wy+34,'text-anchor':'middle','font-size':13,'font-weight':700,fill:'var(--ink)'},f1(lv[2])));
+      s.appendChild(mk('text',{x:hl,y:wy-20,'text-anchor':'middle','font-size':11,fill:'var(--mut)'},'\u22120.5')); }
+      s.appendChild(mk('text',{x:hl,y:wy+34,'text-anchor':'middle','font-size':13,'font-weight':700,fill:'var(--ink)'},f1(lv[out()])));
       s.appendChild(mk('text',{x:hl,y:wy+50,'text-anchor':'middle','font-size':11,fill:'var(--mut)'},T.wallLbl));
       // inside parts, then a dashed "add a part" slot before the modem
-      var n=P.length-2, addW=oI?(NAR?40:56):0, x0=hl+16, x1=mx-30-addW, sw=n?(x1-x0)/n:0;
+      var n=P.length-out(), addW=oI?(NAR?40:56):0, x0=hl+16, x1=mx-30-addW, sw=n?(x1-x0)/n:0;
       s.appendChild(mk('line',{x1:x0,y1:wy,x2:mx-30,y2:wy,stroke:'var(--ink)','stroke-width':3}));
-      for(var i=0;i<n;i++){ var p=P[i+2], cx=x0+sw*(i+0.5), id=p.id; g=mk('g',{});
+      for(var i=0;i<n;i++){ var p=P[i+out()], cx=x0+sw*(i+0.5), id=p.id; g=mk('g',{});
         if(p.cable){ g.appendChild(mk('rect',{x:x0+sw*i+2,y:wy-22,width:sw-4,height:44,fill:'transparent'}));
           g.appendChild(mk('line',{x1:x0+sw*i+4,y1:wy,x2:x0+sw*(i+1)-4,y2:wy,stroke:on(id)?'var(--acc)':'#7F77DD','stroke-width':on(id)?7:5,'stroke-linecap':'round'}));
           g.appendChild(mk('text',{x:cx,y:wy-26,'text-anchor':'middle','font-size':13,'font-weight':700,fill:'var(--ink)'},p.sh));
@@ -7044,7 +7048,7 @@ function grpLabel(g){ return g.n+' · '+g.name; }
         }
         hit(id,g,'i');
         var yy=wy+34+((n>4&&i%2)?16:0);
-        if(i<n-1) s.appendChild(mk('text',{x:x0+sw*(i+1),y:yy,'text-anchor':'middle','font-size':12.5,fill:'var(--mut)'},f1(lv[i+3])));
+        if(i<n-1) s.appendChild(mk('text',{x:x0+sw*(i+1),y:yy,'text-anchor':'middle','font-size':12.5,fill:'var(--mut)'},f1(lv[i+out()+1])));
       }
       if(oI && M.inside.length<MAXI){ var ax=x1+addW/2; g=mk('g',{class:'hit'});
         g.appendChild(mk('circle',{cx:ax,cy:wy,r:13,fill:'var(--panel)',stroke:'#7F77DD','stroke-width':2,'stroke-dasharray':'4 3',class:'pulse'}));
@@ -7071,11 +7075,11 @@ function grpLabel(g){ return g.n+' · '+g.name; }
       r.appendChild(ls); return r; }
     function viewB(V,P,lv){
       var g=h('div','dbcols'), o=h('div','dbcol o'), i=h('div','dbcol i');
-      o.appendChild(h('h4','',T.out)); o.appendChild(row(P[0])); o.appendChild(row(P[1]));
-      var fo=h('div','dbfoot'); fo.innerHTML=T.wall+': <b>'+f1(lv[2])+' dBmV</b>'; o.appendChild(fo);
+      o.appendChild(h('h4','',T.out)); o.appendChild(row(P[0])); if(M.nogb){ var ag=h('div','dbadd'); ag.appendChild(gbBtn()); o.appendChild(ag); } else o.appendChild(row(P[1]));
+      var fo=h('div','dbfoot'); fo.innerHTML=T.wall+': <b>'+f1(lv[out()])+' dBmV</b>'; o.appendChild(fo);
       i.appendChild(h('h4','',T.ins));
-      if(P.length===2) i.appendChild(h('div','dbhint',T.emptyIns));
-      P.slice(2).forEach(function(p){ i.appendChild(row(p)); });
+      if(P.length===out()) i.appendChild(h('div','dbhint',T.emptyIns));
+      P.slice(out()).forEach(function(p){ i.appendChild(row(p)); });
       i.appendChild(addBtns());
       var fi=h('div','dbfoot'); fi.innerHTML=T.atModem+': <b>'+f1(lv[lv.length-1])+' dBmV</b>'; i.appendChild(fi);
       g.appendChild(o); g.appendChild(i); V.appendChild(g);
@@ -7092,9 +7096,9 @@ function grpLabel(g){ return g.n+' · '+g.name; }
       var tip=[]; M.inside.forEach(function(it){ if(it.k==='sp'&&it.s==='s3u'&&it.leg) tip.push(T.legWarn); });
       if(M.drop.t==='rg6'&&M.drop.ft>=150) tip.push(T.longTip);
       $('db-tip').textContent=tip.join(' ');
-      var eo=[start.toFixed(1)], ei=[lv[2].toFixed(1)];
+      var eo=[start.toFixed(1)], ei=[lv[out()].toFixed(1)];
       P.forEach(function(p){ (p.z==='o'?eo:ei).push('\u2212 '+Math.abs(p.db).toFixed(1)); });
-      $('db-eq').textContent=T.out+': '+eo.join(' ')+' = '+lv[2].toFixed(1)+' ('+T.wall.toLowerCase()+')  \u00b7  '+T.ins+': '+ei.join(' ')+' = '+total.toFixed(1)+' dBmV';
+      $('db-eq').textContent=T.out+': '+eo.join(' ')+' = '+lv[out()].toFixed(1)+' ('+T.wall.toLowerCase()+')  \u00b7  '+T.ins+': '+ei.join(' ')+' = '+total.toFixed(1)+' dBmV';
       $('db-final').textContent=total.toFixed(1)+' dBmV';
       meter.set(total);
       var st=$('db-status');
