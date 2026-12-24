@@ -12,7 +12,9 @@ var calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 function to(e){if(e)window.scrollTo({top:e.getBoundingClientRect().top+scrollY-(PHONE||innerWidth<1000?110:90),behavior:calm?'auto':'smooth'})}
 
 /* ---------- structure: meter lessons join the group they belong to; existing numbers don't change ---------- */
-var ADD={0:['xm-setup','xm-home'],1:['xm-jobs','xm-docsis'],2:['xm-drop'],3:['xm-spectrum','xm-ofdm','xm-ingress','xm-settings','lab-xm2','ck-3'],4:['xm-speed'],7:['xm-maint']};
+var ADD={1:['xm-jobs','xm-docsis'],2:['xm-drop'],3:['xm-spectrum','xm-ofdm','xm-ingress','xm-settings','lab-xm2','ck-3'],4:['xm-speed'],7:['xm-maint']};
+/* Section 0 in Dillon's order (Dec 24): the phone, then the meter; ladder and safety closes it */
+var FIRST=['start','uniform','maps','xm-setup','tools','stock','score','xm-home','ladder'];
 var LAST=['leave','skills','quiz','lab-call'];
 var COUNT=['xm-setup','xm-home','xm-docsis','xm-drop','xm-spectrum','xm-ofdm','xm-ingress','xm-settings','xm-speed','xm-jobs'];
 /* Dec 22 (Dillon): section 4's checkpoint and the break-the-drop sandbox are out to cut repetition.
@@ -83,7 +85,7 @@ Object.keys(NEW).forEach(function(id){V.blurbs[id]=NEW[id][2];V.icons[id]=NEW[id
 
 V.setup=function(G,NOPROG){
  var by={};G.forEach(function(g){by[g.n]=g});
- Object.keys(ADD).forEach(function(n){if(by[n])by[n].ids=by[n].ids.concat(ADD[n])});by[5].ids=LAST.slice();
+ Object.keys(ADD).forEach(function(n){if(by[n])by[n].ids=by[n].ids.concat(ADD[n])});by[0].ids=FIRST.slice();by[5].ids=LAST.slice();
  for(var i=G.length-1;i>=0;i--)if(G[i].n>8)G.splice(i,1);
  COUNT.concat(CK,['skills']).forEach(function(id){delete NOPROG[id]});['lab-drop','lab-xm2','lab-call'].forEach(function(id){NOPROG[id]=1});
  // someone who was already partway through keeps the exam rules they started with

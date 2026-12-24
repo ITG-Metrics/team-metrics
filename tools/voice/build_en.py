@@ -6,7 +6,7 @@ OV={}
 for b in re.split(r'^@@',open(os.path.join(HERE,'en_new.txt')).read(),flags=re.M)[1:]:
     k,t=b.split('\n',1);OV[k.strip()]=re.sub(r'\n{2,}','\n\n',t.strip())
 AL={'impairments':'imp','localize':'loc','realscans':'rsx'}
-ORDER=[('Get started','start uniform ladder maps tools stock score xm-setup xm-home'),('How cable works','basics decibel rx-tx talk quality s3-ride equip xm-jobs xm-docsis'),
+ORDER=[('Get started','start uniform maps xm-setup tools stock score xm-home ladder'),('How cable works','basics decibel rx-tx talk quality s3-ride equip xm-jobs xm-docsis'),
 ('Build it right','drop bond bond-1 bond-2 bond-3 bond-4 bond-5 bond-6 qcx ug mdu moca xm-drop'),('Read the meter','windows tap scan split iscan pht xm-spectrum xm-ofdm xm-ingress xm-settings'),
 ('Troubleshoot','impairments localize pixel upstream fdx wifi wifical calls realscans xm-speed'),('Close it out','leave quiz'),
 ('Advanced','adv-fec adv-reflect adv-cause adv-intermit adv-leak adv-node adv-ip adv-latency adv-wifi adv-plant adv-fdx adv-air adv-cases xm-maint'),
