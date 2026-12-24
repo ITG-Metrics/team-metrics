@@ -1,0 +1,350 @@
+@@start
+Welcome to Cable Academy. This is where you learn how cable works, how to read your meter, and how to fix the problem the first time.
+
+Start with the big picture, how the signal gets from the headend to the house. Then work your way up to troubleshooting. Everything on these pages moves, so play with it.
+
+The goal is simple: see the problem on the meter before you leave, and stop coming back to the same house.
+@@ladder
+Most injuries in this job come from three things: ladders, power lines and the street. Let's keep you off that list.
+
+Before the ladder goes up, look up. Find every wire, and stay at least ten feet from power lines.
+
+Set it at four to one: for every four feet of height, the feet go one foot out. On firm, level ground, never on a bucket or the truck bed.
+
+On a pole, the pole sits deep in the V notch, touching both sides. Then strap the ladder to the pole before you work.
+
+On the strand, remember this: the hooks don't hold you up. Both rails rest on the strand and carry the weight. The hooks just keep you from sliding. Test the strand with your weight from the ground first. Get both hooks on. Then climb, check for voltage, and tie off. A little movement is normal. Sliding is not.
+
+Working on a drop? Unhook it at the house first, and set up on the side away from the house. If a tight line lets go, the strand jumps.
+
+Climb with three points of contact, tools on your belt, and stay centered between the rails. Wet rungs, high wind or lightning? Wait it out.
+
+At the truck: stay off the customer's driveway, back into every spot, and put a cone out every time.
+
+Drink water all day. And if a place feels unsafe, leave and call your supervisor. No job is worth getting hurt.
+@@maps
+Before your first job, get three apps on your phone: F5 Access, XM, and Tech three sixty.
+
+Start with F5 Access. That's your VPN. Open it, tap Settings in the bottom right, then Add Configuration. Name it Comcast BP VPN, copy in the server address from this page, turn on Web Logon, and save. Make sure it has the check mark. Then flip the connection on and sign in with your work BP login.
+
+Next is XM, the app that runs your meter. In the App Store it's called Optek Xfinity Meter. Download it on Wi-Fi. When you open it, allow Location, and say OK to Local Network.
+
+Now try the plant map. With F5 connected, open XM, scroll down and tap Design Map. If the map won't load, check F5 first.
+
+Last one is Tech three sixty. That's where you see your route every day. Sign in and make sure your route shows up. If it doesn't, let your supervisor know.
+@@tools
+Show up with the full kit. Most bad fittings and unsafe shortcuts start with a missing tool.
+
+Safety comes first: safety glasses, a hi-vis vest, a hard hat, a non-contact voltage tester, and a harness belt with a shock-absorbing lanyard.
+
+For coax, the coax tool kit strips and compresses every fitting, a seven-sixteenths wrench gets them wrench-tight, and the terminator tool handles tap ports. For plant access, carry the can wrench kit and the pedestal key.
+
+To install, you need the cordless hammer drill, the long three-eighths masonry bit to bring the drop through the wall, the small three-sixteenths bit for mounting screws, the nut driver set, the fish tape, a claw hammer and the cable caddy. For phone lines, a butt set.
+
+Each card has a photo, a price and a link to buy it, and the wish list button orders the whole kit at once. Optional upgrades, like the RG6 stapler, aren't in the kit total.
+
+Check your kit before every shift.
+@@xm-setup
+Set the meter up right once, and it works right every day.
+
+First, check which meter you have. Look at the Ethernet port. Orange means it's the XM2-M, and that's the one you should have. If it's yellow, let your supervisor know.
+
+The XM app needs two iPhone settings: Location while using the app, and Local Network. Without those two, it won't work.
+
+Sign in every seventy two hours. You can put it off for an hour, but nothing uploads until you sign in.
+
+Take ownership of your meter while it's DOCSIS locked. That's also how a new meter gets the gig bootfile. If a new meter speed tests at about eleven megs, that's why.
+@@basics
+Before we touch a meter, picture the whole trip. Cable is one wire carrying hundreds of signals at once, each on its own frequency, like radio stations sharing the air.
+
+The headend sends it all over fiber to a node in your neighborhood, where it turns into RF on coax. Amps keep it strong down the street, and the tap peels off a piece for the house. From the tap port in, it's yours: the drop, the ground block, the splitters, the modem.
+
+Every foot of cable and every split costs signal, so the goal is to land the modem in the window. And the modem talks back on the low frequencies of the same wire, into an upstream every house on the node shares. One leaky fitting can slow down the whole neighborhood.
+
+Get the level right, keep it clean, and prove where a problem starts. That's the job.
+@@decibel
+A dB is a ratio: how much more, or how much less. dBmV is an actual level, measured against one millivolt.
+
+Because it's logarithmic, three dB is double or half the power, and ten dB is ten times.
+
+And here's the best part. In dB, gains and losses just add up. Start with what's at the tap, subtract every splitter and every foot of cable, and that's what the modem sees. Build a path and watch the number.
+@@rx-tx
+One cable, two directions, split by frequency.
+
+Downstream comes to the house on the high band: SC-QAM channels first, then two wide OFDM blocks near the top. That's your RX.
+
+Upstream goes back on the low band: four QAM carriers and one wide OFDMA block, each with its own TX reading. TX is how loud the modem has to talk to be heard.
+
+If the line has a problem, you'll usually see it in both.
+@@talk
+Every modem on a node is in a constant conversation with one box at the headend: the CMTS. Going down, the CMTS talks to every modem at once, and each modem keeps only what's addressed to it. Going up, it makes them take turns, and it tells each one how loud to talk and exactly when.
+
+When a modem boots, it walks the same steps every time: lock one downstream channel, learn the upstream, range, get an address, download its settings, register, and then bond the rest of its channels.
+
+Not every channel does the same job. On our nodes, the channels below four forty one megahertz carry TV. From four forty one to six twenty seven, thirty two channels carry internet, and above that, the two OFDM blocks carry most of the speed. So a problem on the TV channels pixelates the picture, and a problem in the internet block slows the connection.
+
+Where a modem gets stuck tells you where to look. Can't lock is a downstream problem. Can't range is upstream. And online but slow can be one bad channel in the group.
+
+And because every home on a node shares the same upstream, noise leaking in at one house is heard by all of them. Low port SNR with neighbors struggling is the node. Port SNR fine but one bad modem? That's the home you're standing in.
+@@quality
+Level is how loud. MER is how clear.
+
+Each of these dot clouds is a symbol the modem has to recognize. Clean signal, tight dots. Drop the line MER and they smear together. That's uncorrectables and pixelation.
+
+Now crank the level up with bad MER: still bad. Turning it up doesn't fix noise.
+
+But watch the bathtub. Push the level too hot, and distortion drags the MER down, and the corners of the grid squash in. Drop it too low, and the noise floor drags it down. Strength and quality are different things, but get the level wrong and it turns into a quality problem. Aim for the middle.
+@@s3-ride
+This is your drop, cut open. The signal travels down it as a wave. From the side, it just goes up and down. But picture it as a corkscrew, and you can see its angle too.
+
+Frequency is how tightly that corkscrew is twisted. Higher frequency, more twists. Down at thirty five point six megahertz, one twist is about twenty three feet long. Up near a thousand megahertz, it's about ten inches. Every channel shares the same cable, each at its own frequency. That's how the modem picks one out.
+
+Now the data. The sender takes four bits at a time, and those four bits pick one dot. The dot sets two things: how big the twist is, and what angle it starts at. The frequency stays put.
+
+Each group of bits is one stretch of wave, and they travel one behind the other. On a real downstream channel, one stretch is about a hundred and fifty feet long. So a typical drop holds roughly one at a time.
+
+At the modem, the wave comes in spinning. So how does it read the angle? It spins its own arrow at the same frequency. That's what being locked means. Both arrows turn together, so the gap between them holds still. That gap is the phase. Take the spin away, and you're left with one steady dot, and the same four bits.
+
+At real speed, that's about five million dots every second, on every channel. Noise pushes each dot a little off target, and that spread is what MER measures. When a dot crosses the line, the modem reads the wrong bits.
+@@equip
+Know what's in the house before you test it.
+
+Start with the speed plan. Each plan has its own color: three hundred, five hundred, one gig, one point two gig and two gig. Upload depends on the node, not just the plan. If two gig is offered at the address, the node has been upgraded and gets the higher uploads. X-Class plans are the same speed up and down, and they only run on FDX nodes.
+
+Next, the gateway: one box that's both the modem and the Wi-Fi. The XB3 is DOCSIS three point oh only, so it can't use the OFDM blocks. The XB6, XB7 and XB8 are DOCSIS three point one, and the XB7 and XB8 handle every plan up to two gig. The XB10 is DOCSIS four point oh, built for FDX nodes and X-Class plans. The color tags on each gateway show which plans it can handle.
+
+Then the TV boxes. The XG1, the XG1 four K and the XG2 are main boxes on the coax, and OSD diagnostics only work on these. The Xid is a small add-on box on the coax, and the Xi6 has no coax at all: it runs over the home network.
+
+Spot the gateway and the TV boxes as soon as you walk in. It tells you what to test and which tools will work.
+@@drop
+Almost every fix ends the same way: re-make the fitting. Here's how to do it right.
+
+Cut the cable square, strip it with the right tool, fold the braid back with no stray strands, and check the center conductor: clean, straight, and flush to about an eighth of an inch past the fitting. Compress it fully and tighten it with a wrench, not your fingers. Outside, use weather-sealed fittings.
+
+Handle the cable gently: no kinks, no crushed spots, a drip loop at the entry, and terminate every port you're not using.
+
+Bond it. The ground block goes near the entry, with copper wire at least fourteen gauge, as short and straight as you can, never more than twenty feet on a house, and a green tag on both ends.
+
+Then lay out the house: the modem goes on the first splitter, not the end of a chain, and take out anything the customer doesn't use.
+
+Do it right once, and the job doesn't come back.
+@@bond
+Every drop gets bonded to the home's existing ground. Grounding is the power company's job: it ties the home's electrical system to the earth. Bonding is ours: a copper wire from the ground block to that same ground, so a surge from lightning or a power fault goes to ground instead of through the TV, the modem, or a person.
+
+Use the first spot on the list you can reach. One, the bond block at the meter. Two, the FPL ground rod. Three, the FPL ground wire. Four, the metal conduit on top of the meter. Five, a metal water pipe near where it enters the house, never PVC. Six, the clip with the green screw on the meter box.
+
+The wire is copper, fourteen gauge or bigger, short and straight, twenty feet or less. Put a green tag on both ends, at the ground block and at the bond point.
+
+And never bond to a gas pipe or plastic pipe.
+@@bond-1
+Option one: the bond block. This is the bonding terminal block at the power meter, and it's made for exactly this job. It's always your first choice. Land the wire on an open terminal and tighten it.
+@@bond-2
+Option two: the FPL ground rod. This is the rod the power company drove into the ground at the meter, so it's a direct path to earth. Use an approved ground rod clamp, and keep it above the dirt, where it can be seen and checked.
+@@bond-3
+Option three: the FPL ground wire. This is the bare copper wire running from the meter down to the rod. Clamp onto it with a split bolt, and never cut it or loosen it. If you disturb that wire, you just broke the home's power ground.
+@@bond-4
+Option four: the metal conduit. This is the large metal pipe on top of the meter, where the power lines come down. Wrap a ground strap around it, on clean metal. It's lower on the list because it only works if the conduit itself is bonded at the meter, and old fittings can rust or work loose.
+@@bond-5
+Option five: the metal water pipe. Use it only close to where the line comes into the house, and only if it's metal. It's near the bottom of the list because you can't see the whole line. If a plumber ever swapped a section for PVC or PEX, your bond stops working and nobody knows. Never use the gas line.
+@@bond-6
+Option six: the meter box clip. This is the small clip with the green screw, on top of the meter box. It's your last choice, for when nothing above it is there. It depends on the meter box being bonded inside, and that small clip is the easiest connection to knock loose. Whichever option you use, put a green tag on both ends of the wire.
+@@qcx
+These are real jobs from our techs that passed QC. Look at what they have in common.
+
+The ground block is mounted inside the box. The bonding wire is short, straight, and tagged on both ends. The coax sits in a clean service loop with no kinks. Cables are clipped to the wall, straight and level, and run down in conduit instead of hanging loose. Every fitting is tight and sealed, and every open port is terminated.
+
+You'll also see the box setups you'll build most: a direct run, a two-way, three outlets on a four-way with the open port terminated, an eight-way, and a MoCA splitter feeding two two-ways. Swipe through them.
+
+Pay attention to the FDX setup. It uses a non-MoCA ground block. A MoCA ground block filters everything above one gigahertz, and FDX uses that part of the band. On the scan it looks just like a roll-off. Wrong ground block, and you'll chase a problem that isn't there.
+
+Before you close the box, take the photo a QC would take. If it doesn't look like these, fix it first.
+@@ug
+You don't bury drops anymore. You leave a safe temp so the customer works today, then send a OneDrop request from Tech three sixty, and the OneDrop team buries it in conduit in one to five days.
+
+Supervisor approval comes first. Before you leave a temp or create a OneDrop ticket, send your supervisor photos of the drop path and wait for the OK. Only leave a temp when the customer would otherwise have no service or degraded service.
+
+Leave it connected at both ends, and lay it along fences, walls and the edge of the property, out of mowing and walking paths. Make it right at the pedestal: good fittings, open ports terminated, lid closed and latched. Tell the customer it's temporary, and not to move it or cut it.
+
+Never run a temp across a neighbor's driveway, a public sidewalk, or anywhere someone could trip on it. If it has to cross the customer's own driveway or sidewalk, cover the whole crossing with a drop cover.
+
+Then, before you leave, submit the OneDrop: job page, the menu at the top right, Forms and documents, Submit OneDrop. Fill in every screen and write good comments: where the temp runs, what it crosses, gates, dogs.
+
+If a drop was buried at this address in the last hundred and twenty days, say it's a duplicate drop and why.
+@@mdu
+Apartments and condos share wiring, so one wrong move in the box can take down a neighbor. Work it in order.
+
+First, get in the right way. Start at the leasing office. If it's closed, call the management or maintenance number, usually posted at the entrance or on the meter room door. Never force a lock, and leave everything the way you found it.
+
+Next, find the box. In South Florida it's usually in a ground-floor meter room, a closet at the end of each hallway, a utility closet next to the unit's front door, or on an outside wall by the electric meters.
+
+Then find your line. If it's tagged with the unit number, confirm it. If not, put the tone generator on the line at the unit's wall plate, and run the probe across the drops in the box until you find the loudest tone. Tag it before you do anything else.
+
+Inside the unit, the wall plate with more than one coax behind it is usually where the drop comes in. The others are jumps to the other rooms. If the modem goes in another room, tone the jump, and run your ingress scan at the tap, at the end of the drop, and at the outlet that feeds the modem.
+
+Before you close the box, check your tag, terminate open ports, and touch only your line.
+@@windows
+Levels have a window, and the PHT grades you on it. For RX, every SC-QAM channel, the whole block from one oh eight to six twenty seven megahertz, fails at plus or minus twelve. So aim near zero and give yourself room.
+
+For the OFDM blocks it's different. Each slice fails past plus or minus fifteen, and the whole block fails if its mean MER drops under thirty three.
+
+The two blocks also tend to fail for different reasons. OFDM one, from six thirty three to eight oh seven, sits on top of the cell phone bands, so its usual problem is narrow ingress: a dip in MER that can hide inside a passing average. OFDM two, from eight thirteen to nine ninety nine, is the highest in the lineup, so it's the first to suffer from high-end loss: a damaged or wet cable, RG59, or an old nine hundred megahertz splitter. Lose a block and the modem stays online, but the speed drops way under the plan.
+
+For TX, the PHT fails under twenty five, or over fifty four. Up near fifty four, the modem's shouting through loss in the upstream path.
+
+Passing by a hair isn't the goal. The middle of the window is, so it still passes next week.
+@@tap
+The tap is where the plant hands the signal to your drop. The number on it, twenty three, twenty, seventeen, fourteen, eleven or eight, is how many dB it takes off the hardline for the house.
+
+Right after an amp the hardline is hot, so the first tap needs a big number. And remember, a bigger number takes more off. It doesn't give more signal. Every span and every tap weakens the line, so each tap after it needs a smaller number that takes less off, stepping down by three until the line ends. The goal is for every house to get about the same level.
+
+Amps also send the signal out tilted uphill, and the hardline flattens it out down the street. So a tap near the amp reads uphill, and one near the end reads flatter.
+
+Upstream works in reverse: a modem on a twenty three tap has to transmit louder than one on an eight.
+
+Put it together and one tap tells you a lot. If the port reads what that spot on the street should give, the plant is fine. Look at your drop. If every port is low or tilted wrong for its spot, the problem is upstream of the tap. Prove it, and RTM.
+@@scan
+Two things on every scan: the bars are your levels, and the line of dots is MER.
+
+Coax loss goes up with frequency, so a long run tilts downhill, in a smooth ramp. The tap can arrive tilted too: uphill near an amp, flatter at the end of the line. A little downhill from a long run is normal. If the tap itself is tilted wrong for its spot, that's plant. RTM it.
+
+And no part fixes a fault. Add water or a bad fitting, and you have to find it and fix it.
+
+Now flip to the fault. The top of the band falls away. That's a roll-off. Channels drop toward the noise floor, and the MER drops right along with them. That's not cable loss. Loss tilts. Faults cliff.
+@@split
+Every node splits the cable into upstream and downstream, but not always in the same place. There are four setups.
+
+Sub-split: upstream stops at forty two, and downstream starts around fifty four.
+
+Mid-split, which is our normal plant: upstream runs up to eighty five, nothing between eighty five and one oh eight, and downstream starts at one oh eight.
+
+High-split: upstream runs up to two oh four, and downstream doesn't start until about two fifty eight.
+
+And FDX: upstream and downstream share the same frequencies above one oh eight, and the PHT shows a D four point oh OFDMA Upstream table.
+
+The quick way to tell: look at the highest upstream frequency on the PHT and the first downstream channel on the scan. Then set your meter to match. In the XM app, go to Configuration, Meter Settings, and set the diplexer to eighty five on a mid-split node, forty two on sub-split. Set Thresholds to PHT and Max Frequency to one point two gigahertz, then save.
+
+If you leave the diplexer on forty two at a mid-split node, the ingress scan on the drop only checks up to forty two. Noise from the house between forty two and eighty five, right where our OFDMA upstream lives, never gets checked.
+@@iscan
+Run an ingress scan on every job. It's the step techs skip the most, because nothing looks wrong yet, and that's exactly why it matters. It catches damaged cable or a bad fitting before it turns into a repeat.
+
+Open the XM app and tap Ingress. Use port one, the same port you checked the tap on. Now the big one: at the tap, connect the meter to the drop going to the house, not to the tap port. That way you're testing the drop and every cable inside the house.
+
+On the graph, you want it flat, down at the floor around minus fifty. Spikes past minus forty mean something's going on in that cable. Minus thirty or higher fails, and it has to be replaced.
+
+Found something? Disconnect the house side at the ground block, terminate it, and scan again. Clean now? It's inside the house. Still dirty? It's the drop.
+@@impairments
+Every fault leaves a fingerprint.
+
+Excessive tilt is a steep but smooth slide. A roll-off is the top of the band falling away. A suck-out is a notch: a chunk of channels dips, then comes back.
+
+Standing waves make the levels ripple. That's signal bouncing off a bad fitting or an open port. And ingress hides in the MER. The levels look fine, but the line dips where outside signal is leaking in.
+
+Learn these shapes and you can call most problems right from the meter.
+@@localize
+A scan tells you there's a problem. To find where, test at the tap, then work toward the house. Where it goes bad is the piece you just passed.
+
+Clean at the tap, bad at the ground block? It's the drop, your work. If new fittings straight off the tap port still don't clean it up, that's plant. RTM it, with the scans to prove it.
+@@pixel
+Pixelation on one channel is usually one carrier, not the whole signal. So first, find which carrier that channel rides on. This only works on a wired main X1 box, an XG1 or XG2, not on Xi boxes or wireless Xumo boxes.
+
+Tune the box to the channel that's pixelating, hold Exit on the remote until the light flashes, press down twice, then press two. Go to OSD Diagnostics, then Diag Details page two of two. The frequency line shows it in hertz. Drop the last six zeros to get megahertz, so one fifty three million hertz is one fifty three megahertz.
+
+Now go to the tap and open the QAM analysis tool in XM. Tap Quality Over Time. Then spin the wheel to your frequency. Each line shows a channel number on the left and the megahertz on the right. Ignore the channel number and match the megahertz you got from the box. Keep Quality Over Time selected and let it run a few minutes.
+
+Watch three things. MER should stay steady in the mid to high thirties. Under thirty three, or dipping, is a fail. Pre-errors that keep climbing mean trouble is building. And any post-errors at all are what the customer sees as pixelation.
+
+Bad at the tap? That's the plant. Save the readings and RTM. Clean at the tap? The problem is inside. Test your way in until it goes bad.
+@@upstream
+Upstream problems hide from your meter. The customer tells you: slow uploads, video calls freezing, the internet dropping and coming back. The PHT tells you: TX failing, partial upstream, T three or T four timeouts.
+
+Start with TX, and judge it by the tap value. Every splitter and fitting costs the same on the way up, so the modem has to talk louder to make up for it. Mid forties is normal on a twenty three tap and a warning sign on an eight.
+
+Next, put Port SNR next to CM SNR. Port SNR low and the neighbors are struggling? That's the node. Port SNR fine but this modem is dirty? That's this home.
+
+Then prove it: connect the modem at the ground block and run the PHT again. Clean now? The problem is in the house. Put it back one leg at a time. Still bad at the tap? That's the plant. Save both PHTs and RTM.
+@@fdx
+FDX is how Comcast does DOCSIS four point oh. On a normal node, each frequency carries data one way. On FDX, a big part of the band carries upstream and downstream at the same time, and the node uses echo cancellation to tell them apart. That means much faster uploads on the same coax.
+
+To know you're on one, check the account's Plant Information: Node State says FDX. The PHT will show a D four point oh OFDMA Upstream table. Read three rows. Actual TX Power has to be between twenty five and fifty four. ICFR has to be under three. Ranging Status has to be four point oh.
+
+On the meter, set the diplexer to two oh four and the max frequency to one point two gigahertz. On the scan, the shared band reads lower than the downstream above it, and that's normal. What isn't normal is MER dropping under thirty three anywhere across the band.
+@@wifi
+"It's slow" is the most common Wi-Fi complaint, and the fix is almost never a guess. Speed is only as fast as the narrowest pipe: the line, the gateway, the Wi-Fi, or the device. Your job is to find which one.
+
+That's what the three speed tests do, and the order matters. First, wired at the gateway with your meter. If that's good, the line and the plan are fine. Second, Wi-Fi standing next to the gateway. If that's good, the gateway's Wi-Fi is fine. Third, Wi-Fi in the room they're complaining about. If that one drops, it's coverage: distance and walls.
+
+Type in what you got, and pick the device you tested with. The tool sets a fair target for that device, so you're never chasing a number it can't reach. An orange port on your meter means XM2-M, good for two and a half gig.
+
+You'll also see where the gateway should sit, which band to use, and when a pod or the Pro extender is the answer. Finish by showing the customer the Xfinity app, so they know what to check before they call again.
+@@wifical
+Sometimes every test passes and the customer still isn't happy, because their phone or laptop simply can't go as fast as their plan. This calculator proves it in about ten seconds.
+
+Pick the plan, the gateway, then the device: phone, laptop, MacBook, or just the Wi-Fi type. The dial shows the most that device will ever get, and the red card shows what's holding it back. If the limit is the device, that's not a service problem, and now you can show them why.
+
+For a laptop, don't guess. Use the Windows guide on this page to find the adapter and the link speed. A real speed test usually lands at about half to two-thirds of that link speed. And the big number on the box, like AX three thousand, is a lab number nobody ever sees.
+
+Then tap Speedtest, run it on their device, and type the result back in. The yellow needle tells you right away whether it's getting what it can. Show them the dial. It's the clearest way to explain a slow device and keep that call from coming back.
+@@calls
+These are the calls you'll see over and over: pixelation on one channel, pixelation on everything, slow internet, internet that keeps dropping, slow uploads, one TV acting up, a PHT that won't pass at the end of an install, and the repeat visit.
+
+Each card tells you what to check first, what it usually turns out to be, how to fix it, and when it's really an RTM.
+
+The rule doesn't change: test at the tap. Bad at the tap on every port is plant. Clean at the tap means it's yours, so work in until you find it.
+
+Each card links back to the lesson that explains it.
+@@realscans
+These are real scans from our own jobs. Names and job numbers are left out. Look at each one, pick what it shows, then read the answer.
+
+A clean tap is flat, and one short bar is just an empty slot. When the inside scan drops far below a clean ground block, or the high end falls away, the problem is in the house. Missing channels mean a bad connection.
+
+Low upstream SNR at the tap means the noise is getting in before the house. TX over fifty four never gets closed. And ingress in the FM band means a shield break.
+
+Scan at the tap, scan inside, and scan again after the fix. The second scan is your proof.
+@@xm-ofdm
+On the XM2, the OFDM widget shows the downstream three point one block: PLC, MER, profile codewords and errors, ICFR, tilt, and power in six megahertz chunks.
+
+The OFDMA widget shows the upstream block: transmit power, modulation, ICFR, impulse response, group delay and phase. A gap in the graph is an exclusion zone.
+@@quiz
+Time to check yourself. Forty questions and field scenarios from the whole course.
+
+This is the final exam, so the answers show at the end, with what to review. You pass with thirty six out of forty, and you can retake it as many times as you need.
+@@adv-reflect
+When signal hits something that doesn't match the cable, part of it bounces back. A kinked run, a staple through the jacket, a loose fitting, water, or an open splitter port with no terminator. All of them do it.
+
+The signal and its echo arrive a hair apart. They add up at some frequencies and cancel at others. On the scan, that looks like a regular wave across the bars. That ripple is a ruler.
+
+Measure from one peak to the next, in megahertz. On RG6, divide four hundred eighteen by that number, and you get the distance in feet between the two spots that are reflecting. Peaks every eight point four megahertz? About fifty feet. Use the calculator on this page and try a few.
+
+Then ask what's about that far away: a splitter in the attic, a wall plate, a fitting, an open port. Fix it or bypass it, and scan again. If the ripple is gone, you found it.
+
+The same problem can fail ICFR, which is how flat the signal is inside one channel, even when the average level looks fine. Find the mismatch, and you fix both.
+@@adv-wifi
+Good Wi-Fi takes more than moving the gateway out of the cabinet.
+
+Two point four gigahertz reaches farther and goes through walls, but it's slower and crowded. Five gigahertz is faster, with a shorter range. Six gigahertz, on Wi-Fi six E and seven, is the fastest and cleanest, with the shortest range, and only newer devices can use it.
+
+Some five gigahertz channels are shared with weather and airport radar. Those are called D-F-S channels. When the router hears radar, it has to move off, and devices can drop for a moment. It happens more near airports.
+
+Pods talk to the gateway over Wi-Fi. Too far away, the link is weak, and the pod passes that weakness on. Too close, and it adds almost nothing. Put it about halfway between the gateway and the weak area, out in the open, never in a cabinet or on the floor.
+
+And MoCA lets TV boxes and extenders talk over the home's coax, above the cable channels. The MoCA filter at the ground block keeps that traffic inside the house. FDX homes don't use MoCA, which is why they get the non-MoCA ground block.
+@@adv-cases
+This is where the whole advanced section comes together.
+
+Each card is a real kind of job: the complaint, the readings, and what you'd see at the house. Read the clues first. Decide what's wrong, and what your first move would be. Only then, tap Show the answer.
+
+Some cases are RF: noise bursts, a ripple you can measure, corrosion in the heat. Some are the plant, and you'll need to hand them off with evidence. And some aren't RF at all, like double NAT or bufferbloat.
+
+Each answer points back to the lesson that covers it, so if you get one wrong, go back and read that lesson again.
+
+Take your time with these. The goal isn't to guess fast. It's to build the habit of reading the clues before you pick up a tool.
+@@toolbox
+These are your field tools. Quick calculators, checklists and guides from the course, ready to use on the job.
+
+If you only remember three, make it these. Speed Check shows what a customer's device can really get, and its three tests tell you if the problem is the line, the gateway or the Wi-Fi coverage.
+
+Signal Path adds up every loss from the tap to the modem, so you know what level to expect.
+
+And the limits cheat sheet has every PHT limit on one page.
+
+You'll also find the truck stock checklist, box setups that pass QC, pixelation help, remote pairing steps, and WiFiman for mapping the Wi-Fi in a home. Tap any card to open it.
