@@ -60,7 +60,7 @@ main{max-width:1160px;margin:0 auto;padding:0 16px 24px;display:grid;gap:16px}
 .test{border-top:1px solid var(--line);padding-top:20px;display:grid;gap:12px}.test h3{font-size:18px;font-weight:600;letter-spacing:-.025em}.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1 1 150px}@media(max-width:899px){.row .btn{padding:0 8px;font-size:15px;gap:7px}}
 .inp{display:flex;align-items:center;background:var(--soft);border-radius:10px;padding-right:14px;color:var(--mut)}.inp:focus-within{outline:2px solid var(--blue)}.inp input{flex:1;width:100%;height:52px;border:0;background:none;outline:0;padding:0 14px;font-size:20px;font-weight:600;color:var(--ink)}.inp input::placeholder{font-weight:400;font-size:16px;color:var(--mut);opacity:1}
 .ver{font-size:15.5px;line-height:1.4}.ver b{display:block;font-size:17px}.ok b{color:var(--ok)}.mid b{color:var(--warn)}.lo b{color:var(--bad)}
-.qr{display:grid;grid-template-columns:132px minmax(0,1fr);gap:16px;align-items:center;font-size:15px}.qr svg{width:132px;border-radius:8px;display:block}
+.qr{display:grid;grid-template-columns:132px minmax(0,1fr);gap:16px;align-items:center;font-size:15px}.qr svg{width:132px;border-radius:8px;display:block}.qr p b{display:block}.qpc{grid-column:1/-1;display:grid;gap:12px;border-top:1px solid var(--line);padding-top:16px}.qpc .adr{font-size:clamp(17px,5vw,21px);letter-spacing:-.02em;line-height:1.3;user-select:all}
 .act{position:sticky;bottom:0;z-index:5;display:flex;gap:8px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line)}.act>*{flex:1;padding:0 10px}
 .fine{font-size:13px;color:var(--mut);line-height:1.5}
 @media(min-width:900px){.act{position:static;border:0;padding:0;background:none}.act.m{display:none}}@media(max-width:899px){.act.d{display:none}}
@@ -75,7 +75,7 @@ main{max-width:1160px;margin:0 auto;padding:0 16px 24px;display:grid;gap:16px}
 <div class="test d1"><h3 data-t="testh"></h3>
 <button type="button" class="btn go test-b"></button><p class="fine" data-t="testn"></p>
 <div class="row"><button type="button" class="btn" id="qrb" aria-expanded="false" aria-controls="qr"><svg class="i" viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2zM18 14h2M14 18v2"/></svg><span data-t="qr"></span></button><a class="btn" href="https://www.speedtest.net/" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg><span>Speedtest.net</span></a></div>
-<div class="qr" id="qr" hidden><svg id="qrs" shape-rendering="crispEdges" role="img" aria-label="QR code"></svg><p data-t="qrt"></p></div>
+<div class="qr" id="qr" hidden><svg id="qrs" shape-rendering="crispEdges" role="img" aria-label="QR code"></svg><p><b data-t="qph"></b><span data-t="qrt"></span></p><div class="qpc"><p><b data-t="qpc"></b><span data-t="qpt"></span></p><b class="adr">itg-metrics.github.io/<wbr>team-metrics/pc</b><button type="button" class="btn" id="shr" data-t="shr"></button></div></div>
 <label class="inp"><input id="meas" inputmode="decimal" autocomplete="off" maxlength="7"><span>Mbps</span></label>
 <div id="ver" class="ver" aria-live="polite" hidden></div>
 <button type="button" class="btn" id="copy"><svg class="i" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span data-t="copy"></span></button></div>
@@ -108,6 +108,6 @@ dialog{border:0;padding:0;color:var(--ink);background:var(--bg);width:min(620px,
 
 <script src="devices.js?v=4"></script>
 <script src="engine.js?v=2"></script>
-<script src="app.js?v=8"></script>
+<script src="app.js?v=9"></script>
 <script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){})</script>
 </body></html>
