@@ -15,7 +15,7 @@ function to(e){if(e)window.scrollTo({top:e.getBoundingClientRect().top+scrollY-(
 var ADD={1:['xm-jobs','xm-docsis'],2:['xm-drop'],3:['xm-spectrum','xm-ofdm','xm-ingress','xm-settings','lab-xm2','ck-3'],4:['xm-speed'],7:['xm-maint']};
 /* Section 0 in Dillon's order (Dec 24): the phone, then the meter; ladder and safety closes it */
 var FIRST=['start','uniform','maps','xm-setup','tools','stock','equip','score','xm-home','ladder'];
-var LAST=['leave','skills','quiz','lab-call'];
+var LAST=['skills','quiz','lab-call'];
 var COUNT=['xm-setup','xm-home','xm-docsis','xm-drop','xm-spectrum','xm-ofdm','xm-ingress','xm-settings','xm-speed','xm-jobs'];
 /* Dec 22 (Dillon): section 4's checkpoint and the break-the-drop sandbox are out to cut repetition.
    The virtual trouble call sits after the final quiz as optional practice (nothing graded, not in the module count); the skills test is the graded one.
@@ -83,7 +83,11 @@ var PARTS={
 var V=window.RFV2={es:ES,phone:PHONE,blurbs:{},icons:{}};
 Object.keys(NEW).forEach(function(id){V.blurbs[id]=NEW[id][2];V.icons[id]=NEW[id][0]+' '});
 
+/* Only in Field tools since Dec 24 (Dillon): the common calls and the close-out list. The sections stay in the page because the tools are built from them. */
+var TOOLONLY={calls:'calls',leave:'close'},TM=/[?&]tools\b/.test(location.search);
+function toTool(){var k=TOOLONLY[(location.hash||'').slice(1)];if(k&&!TM)location.replace((ES?'training-es.html?tools':'training.html?tools&lang=en')+'#t-'+k)}
 V.setup=function(G,NOPROG){
+ if(!TM){Object.keys(TOOLONLY).forEach(function(id){var s=$('m-'+id);if(s){s.className='tool-only';s.hidden=true;s.style.display='none'}});toTool();addEventListener('hashchange',toTool)}
  var by={};G.forEach(function(g){by[g.n]=g});
  Object.keys(ADD).forEach(function(n){if(by[n])by[n].ids=by[n].ids.concat(ADD[n])});by[0].ids=FIRST.slice();by[5].ids=LAST.slice();
  for(var i=G.length-1;i>=0;i--)if(G[i].n>8)G.splice(i,1);

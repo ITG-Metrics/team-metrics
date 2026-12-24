@@ -8,9 +8,9 @@ for b in re.split(r'^@@',open(os.path.join(HERE,'en_new.txt')).read(),flags=re.M
 AL={'impairments':'imp','localize':'loc','realscans':'rsx'}
 ORDER=[('Get started','start uniform maps xm-setup tools stock equip score xm-home ladder'),('How cable works','basics decibel rx-tx talk quality s3-ride xm-jobs xm-docsis'),
 ('Build it right','drop bond bond-1 bond-2 bond-3 bond-4 bond-5 bond-6 qcx ug mdu moca xm-drop'),('Read the meter','iscan windows tap scan split pht xm-spectrum xm-ofdm xm-ingress xm-settings'),
-('Troubleshoot','impairments localize pixel upstream fdx wifi wifical calls realscans xm-speed'),('Close it out','leave quiz'),
+('Troubleshoot','impairments localize pixel upstream fdx wifi wifical realscans xm-speed'),('Close it out','quiz'),
 ('Advanced','adv-fec adv-reflect adv-cause adv-intermit adv-leak adv-node adv-ip adv-latency adv-wifi adv-plant adv-fdx adv-air adv-cases xm-maint'),
-('Expert','exp-math exp-ofdm exp-upstream exp-preeq exp-funnel exp-match exp-amps exp-temp exp-pnm exp-drills'),('Field tools page','toolbox')]
+('Expert','exp-math exp-ofdm exp-upstream exp-preeq exp-funnel exp-match exp-amps exp-temp exp-pnm exp-drills'),('Field tools page','toolbox calls leave')]
 def text(k):
     if k in OV: return OV[k]
     b=re.search(r'<div class="script" id="s-'+re.escape(AL.get(k,k))+r'">(.*?)</div>',PAGE,re.S)[1]
