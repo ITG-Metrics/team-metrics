@@ -2342,6 +2342,7 @@ section.mod.xmt .card{grid-column:1/-1 !important}
 :is(#s3d,#s3b,#s3n) .s3-box button:not(.s3-big):hover{background:#183646}
 :is(#s3d,#s3b,#s3n) .s3-box button[aria-pressed=true]{background:#3ddc97!important;border-color:#3ddc97!important;color:#06231a!important}
 :is(#s3d,#s3b,#s3n) .s3-box button:focus-visible,:is(#s3d,#s3b,#s3n) input:focus-visible{outline:2px solid #3ddc97;outline-offset:2px}
+.s3-snd svg{display:block;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}#s3d .s3-snd{flex:none;padding-left:11px;padding-right:11px}#s3d .s3-snd[aria-pressed=false]{color:var(--mut)}
 :is(#s3d,#s3b,#s3n) .s3-play{display:inline-flex;align-items:center;gap:7px;white-space:nowrap} :is(#s3d,#s3b,#s3n) .s3-play svg{width:14px;height:14px;fill:currentColor}
 :is(#s3d,#s3b,#s3n) input[type=range]{accent-color:var(--c,#3ddc97);width:100%;margin:0;min-width:0}
 :is(#s3d,#s3b,#s3n) .s3-chs{display:flex;flex-wrap:wrap;gap:6px;padding:0 20px 16px}
@@ -2353,7 +2354,7 @@ section.mod.xmt .card{grid-column:1/-1 !important}
 @media(max-width:700px){:is(#s3d,#s3b,#s3n) .s3-stage{aspect-ratio:6/5}:is(#s3d,#s3b,#s3n) .s3-cap{font-size:16px;padding:12px 14px 4px;min-height:6.2em}:is(#s3d,#s3b,#s3n) .s3-bar,:is(#s3d,#s3b,#s3n) .s3-chs{padding-left:14px;padding-right:14px}:is(#s3d,#s3b,#s3n) .s3-try{grid-template-columns:minmax(0,1fr);padding:14px}:is(#s3d,#s3b,#s3n) .s3-t{font-size:13px}:is(#s3d,#s3b,#s3n) .s3-t.bits{font-size:13px;padding:1px 6px}:is(#s3d,#s3b,#s3n) .s3-t.big{font-size:15px}}
 </style>
     <h3>🧊 Ride the signal in 3D</h3>
-    <p>What a signal looks like inside the coax, what frequency really is, and how the bits land on their dots. It runs about a minute and a half. Drag the picture any time to look around.</p>
+    <p>What a signal looks like inside the coax, what frequency really is, and how the bits land on their dots. It runs about a minute and a half, with narration. Drag the picture any time to look around.</p>
     <div class="s3-box"><div class="s3-stage"><canvas tabindex="0" role="img" aria-label="3D view of a signal moving down a cut-open coax cable. Use the arrow keys to turn it and the space bar to play."></canvas><div class="s3-lab" aria-hidden="true"></div><button type="button" class="s3-big" aria-label="Play"><svg viewBox="0 0 16 16"><path d="M4 2.5v11l9-5.5z"/></svg></button></div>
       <p class="s3-cap">Loading the 3D scene…</p>
       <div class="s3-bar"><button type="button" class="s3-play"></button><input type="range" class="s3-seek" min="0" max="84" step="0.05" value="0" aria-label="Position in the video"><button type="button" class="s3-slow" aria-pressed="false" aria-label="Half speed">½×</button></div>
@@ -2365,7 +2366,7 @@ section.mod.xmt .card{grid-column:1/-1 !important}
         <label class="s3-ck"><input type="checkbox" class="s3-sy" checked>Modem locked to the frequency</label></div>
     </div>
     <p style="font-size:12.5px;color:var(--mut);margin:12px 0 0">Teaching picture, not to scale. The voltage on the cable really goes up and down; the corkscrew is the standard way to draw its size and angle together. It shows 16-QAM (4 bits per dot). Most downstream SC-QAM channels run 256-QAM, which is 8 bits per dot.</p>
-    <script>(function(){var r=document.getElementById('s3d'),d=0;function go(){if(d)return;d=1;var W=window;W.s3l=W.s3l||new Promise(function(y,n){var s=document.createElement('script');s.src='signal3d.js?v=3';s.onload=y;s.onerror=n;document.body.appendChild(s)});W.s3l.then(function(){S3.ride()}).catch(function(){r.classList.add('s3-no');r.querySelector('.s3-cap').textContent='The 3D scene did not load. Refresh the page to try again.'})}
+    <script>(function(){var r=document.getElementById('s3d'),d=0;function go(){if(d)return;d=1;var W=window;W.s3l=W.s3l||new Promise(function(y,n){var s=document.createElement('script');s.src='signal3d.js?v=4';s.onload=y;s.onerror=n;document.body.appendChild(s)});W.s3l.then(function(){S3.ride()}).catch(function(){r.classList.add('s3-no');r.querySelector('.s3-cap').textContent='The 3D scene did not load. Refresh the page to try again.'})}
     if(!window.IntersectionObserver)return go();new IntersectionObserver(function(e,o){if(e.some(function(x){return x.isIntersecting})){o.disconnect();go()}},{rootMargin:'500px'}).observe(r)})()</script>
   </div>
   <div class="card" id="mchan" style="grid-column:1/-1"><style>
@@ -4284,7 +4285,7 @@ new MutationObserver(draw2).observe(document.documentElement,{attributes:true,at
         <div><label class="s3-ck"><input type="checkbox" class="s3-is">Leak is inside the house, not the drop</label><label class="s3-ck"><input type="checkbox" class="s3-uh">Unhook the house at the ground block</label></div></div>
     </div>
     <p style="font-size:12.5px;color:var(--mut);margin:12px 0 0">Teaching picture, not to scale. A real node serves many more homes, and the graph is a drawn example, not a real scan. More on this in <a href="#adv-leak">7.5 Leakage vs ingress</a> and <a href="#exp-funnel">8.5 Noise funneling</a>.</p>
-    <script>(function(){var r=document.getElementById('s3n'),d=0;function go(){if(d)return;d=1;var W=window;W.s3l=W.s3l||new Promise(function(y,n){var s=document.createElement('script');s.src='signal3d.js?v=3';s.onload=y;s.onerror=n;document.body.appendChild(s)});W.s3l.then(function(){S3.noise()}).catch(function(){r.classList.add('s3-no');r.querySelector('.s3-cap').textContent='The 3D scene did not load. Refresh the page to try again.'})}
+    <script>(function(){var r=document.getElementById('s3n'),d=0;function go(){if(d)return;d=1;var W=window;W.s3l=W.s3l||new Promise(function(y,n){var s=document.createElement('script');s.src='signal3d.js?v=4';s.onload=y;s.onerror=n;document.body.appendChild(s)});W.s3l.then(function(){S3.noise()}).catch(function(){r.classList.add('s3-no');r.querySelector('.s3-cap').textContent='The 3D scene did not load. Refresh the page to try again.'})}
     if(!window.IntersectionObserver)return go();new IntersectionObserver(function(e,o){if(e.some(function(x){return x.isIntersecting})){o.disconnect();go()}},{rootMargin:'500px'}).observe(r)})()</script>
   </div>
   <div class="take">Port 1, <span class="k">meter on the drop, not the tap</span>. Flat at the floor is good, past −40 means look closer, −30 or higher fails.</div>
@@ -4518,7 +4519,7 @@ new MutationObserver(draw2).observe(document.documentElement,{attributes:true,at
         <label class="s3-ck"><input type="checkbox" class="s3-kk" checked>Kink in the cable</label></div>
     </div>
     <p style="font-size:12.5px;color:var(--mut);margin:12px 0 0">Teaching picture, not to scale. Distances use RG6. The second spot can also be a splitter, an open port or the box itself. To turn a ripple on your meter into feet, use the calculator in <a href="#adv-reflect">7.2 Micro-reflections</a>.</p>
-    <script>(function(){var r=document.getElementById('s3b'),d=0;function go(){if(d)return;d=1;var W=window;W.s3l=W.s3l||new Promise(function(y,n){var s=document.createElement('script');s.src='signal3d.js?v=3';s.onload=y;s.onerror=n;document.body.appendChild(s)});W.s3l.then(function(){S3.bounce()}).catch(function(){r.classList.add('s3-no');r.querySelector('.s3-cap').textContent='The 3D scene did not load. Refresh the page to try again.'})}
+    <script>(function(){var r=document.getElementById('s3b'),d=0;function go(){if(d)return;d=1;var W=window;W.s3l=W.s3l||new Promise(function(y,n){var s=document.createElement('script');s.src='signal3d.js?v=4';s.onload=y;s.onerror=n;document.body.appendChild(s)});W.s3l.then(function(){S3.bounce()}).catch(function(){r.classList.add('s3-no');r.querySelector('.s3-cap').textContent='The 3D scene did not load. Refresh the page to try again.'})}
     if(!window.IntersectionObserver)return go();new IntersectionObserver(function(e,o){if(e.some(function(x){return x.isIntersecting})){o.disconnect();go()}},{rootMargin:'500px'}).observe(r)})()</script>
   </div>
   <div class="card">

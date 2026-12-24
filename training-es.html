@@ -2340,6 +2340,7 @@ section.mod.xmt .card{grid-column:1/-1 !important}
 :is(#s3d,#s3b,#s3n) .s3-box button:not(.s3-big):hover{background:#183646}
 :is(#s3d,#s3b,#s3n) .s3-box button[aria-pressed=true]{background:#3ddc97!important;border-color:#3ddc97!important;color:#06231a!important}
 :is(#s3d,#s3b,#s3n) .s3-box button:focus-visible,:is(#s3d,#s3b,#s3n) input:focus-visible{outline:2px solid #3ddc97;outline-offset:2px}
+.s3-snd svg{display:block;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}#s3d .s3-snd{flex:none;padding-left:11px;padding-right:11px}#s3d .s3-snd[aria-pressed=false]{color:var(--mut)}
 :is(#s3d,#s3b,#s3n) .s3-play{display:inline-flex;align-items:center;gap:7px;white-space:nowrap} :is(#s3d,#s3b,#s3n) .s3-play svg{width:14px;height:14px;fill:currentColor}
 :is(#s3d,#s3b,#s3n) input[type=range]{accent-color:var(--c,#3ddc97);width:100%;margin:0;min-width:0}
 :is(#s3d,#s3b,#s3n) .s3-chs{display:flex;flex-wrap:wrap;gap:6px;padding:0 20px 16px}
@@ -2351,7 +2352,7 @@ section.mod.xmt .card{grid-column:1/-1 !important}
 @media(max-width:700px){:is(#s3d,#s3b,#s3n) .s3-stage{aspect-ratio:6/5}:is(#s3d,#s3b,#s3n) .s3-cap{font-size:16px;padding:12px 14px 4px;min-height:6.2em}:is(#s3d,#s3b,#s3n) .s3-bar,:is(#s3d,#s3b,#s3n) .s3-chs{padding-left:14px;padding-right:14px}:is(#s3d,#s3b,#s3n) .s3-try{grid-template-columns:minmax(0,1fr);padding:14px}:is(#s3d,#s3b,#s3n) .s3-t{font-size:13px}:is(#s3d,#s3b,#s3n) .s3-t.bits{font-size:13px;padding:1px 6px}:is(#s3d,#s3b,#s3n) .s3-t.big{font-size:15px}}
 </style>
     <h3>🧊 Viaja con la señal en 3D</h3>
-    <p>Cómo se ve la señal dentro del coaxial, qué es en realidad la frecuencia y cómo caen los bits en sus puntos. Dura un minuto y medio. Arrastra la imagen cuando quieras para mirar alrededor.</p>
+    <p>Cómo se ve la señal dentro del coaxial, qué es en realidad la frecuencia y cómo caen los bits en sus puntos. Dura un minuto y medio, con narración. Arrastra la imagen cuando quieras para mirar alrededor.</p>
     <div class="s3-box"><div class="s3-stage"><canvas tabindex="0" role="img" aria-label="Vista 3D de una señal que viaja por un cable coaxial cortado. Usa las flechas para girar y la barra espaciadora para reproducir."></canvas><div class="s3-lab" aria-hidden="true"></div><button type="button" class="s3-big" aria-label="Reproducir"><svg viewBox="0 0 16 16"><path d="M4 2.5v11l9-5.5z"/></svg></button></div>
       <p class="s3-cap">Cargando la escena 3D…</p>
       <div class="s3-bar"><button type="button" class="s3-play"></button><input type="range" class="s3-seek" min="0" max="84" step="0.05" value="0" aria-label="Posición en el video"><button type="button" class="s3-slow" aria-pressed="false" aria-label="Media velocidad">½×</button></div>
@@ -2363,7 +2364,7 @@ section.mod.xmt .card{grid-column:1/-1 !important}
         <label class="s3-ck"><input type="checkbox" class="s3-sy" checked>Módem sincronizado con la frecuencia</label></div>
     </div>
     <p style="font-size:12.5px;color:var(--mut);margin:12px 0 0">Dibujo para enseñar, no está a escala. El voltaje en el cable en realidad sube y baja; el sacacorchos es la forma común de dibujar su tamaño y su ángulo juntos. Muestra 16-QAM (4 bits por punto). La mayoría de los canales SC-QAM de bajada usan 256-QAM, que son 8 bits por punto.</p>
-    <script>(function(){var r=document.getElementById('s3d'),d=0;function go(){if(d)return;d=1;var W=window;W.s3l=W.s3l||new Promise(function(y,n){var s=document.createElement('script');s.src='signal3d.js?v=3';s.onload=y;s.onerror=n;document.body.appendChild(s)});W.s3l.then(function(){S3.ride()}).catch(function(){r.classList.add('s3-no');r.querySelector('.s3-cap').textContent='La escena 3D no cargó. Actualiza la página para intentar de nuevo.'})}
+    <script>(function(){var r=document.getElementById('s3d'),d=0;function go(){if(d)return;d=1;var W=window;W.s3l=W.s3l||new Promise(function(y,n){var s=document.createElement('script');s.src='signal3d.js?v=4';s.onload=y;s.onerror=n;document.body.appendChild(s)});W.s3l.then(function(){S3.ride()}).catch(function(){r.classList.add('s3-no');r.querySelector('.s3-cap').textContent='La escena 3D no cargó. Actualiza la página para intentar de nuevo.'})}
     if(!window.IntersectionObserver)return go();new IntersectionObserver(function(e,o){if(e.some(function(x){return x.isIntersecting})){o.disconnect();go()}},{rootMargin:'500px'}).observe(r)})()</script>
   </div>
   <div class="card" id="mchan" style="grid-column:1/-1"><style>
@@ -4283,7 +4284,7 @@ new MutationObserver(draw2).observe(document.documentElement,{attributes:true,at
         <div><label class="s3-ck"><input type="checkbox" class="s3-is">La fuga está adentro de la casa, no en el drop</label><label class="s3-ck"><input type="checkbox" class="s3-uh">Desconectar la casa en el ground block</label></div></div>
     </div>
     <p style="font-size:12.5px;color:var(--mut);margin:12px 0 0">Dibujo para enseñar, no está a escala. Un nodo real sirve a muchas más casas, y la gráfica es un ejemplo dibujado, no un escaneo real. Hay más en <a href="#adv-leak">7.5 Leakage vs ingress</a> y <a href="#exp-funnel">8.5 Embudo de ruido</a>.</p>
-    <script>(function(){var r=document.getElementById('s3n'),d=0;function go(){if(d)return;d=1;var W=window;W.s3l=W.s3l||new Promise(function(y,n){var s=document.createElement('script');s.src='signal3d.js?v=3';s.onload=y;s.onerror=n;document.body.appendChild(s)});W.s3l.then(function(){S3.noise()}).catch(function(){r.classList.add('s3-no');r.querySelector('.s3-cap').textContent='La escena 3D no cargó. Actualiza la página para intentar de nuevo.'})}
+    <script>(function(){var r=document.getElementById('s3n'),d=0;function go(){if(d)return;d=1;var W=window;W.s3l=W.s3l||new Promise(function(y,n){var s=document.createElement('script');s.src='signal3d.js?v=4';s.onload=y;s.onerror=n;document.body.appendChild(s)});W.s3l.then(function(){S3.noise()}).catch(function(){r.classList.add('s3-no');r.querySelector('.s3-cap').textContent='La escena 3D no cargó. Actualiza la página para intentar de nuevo.'})}
     if(!window.IntersectionObserver)return go();new IntersectionObserver(function(e,o){if(e.some(function(x){return x.isIntersecting})){o.disconnect();go()}},{rootMargin:'500px'}).observe(r)})()</script>
   </div>
   <div class="take">Puerto 1, <span class="k">el medidor en el drop, no en el tap</span>. Plana en el piso está bien, pasando de −40 hay que revisar, de −30 para arriba falla.</div>
@@ -4517,7 +4518,7 @@ new MutationObserver(draw2).observe(document.documentElement,{attributes:true,at
         <label class="s3-ck"><input type="checkbox" class="s3-kk" checked>Doblez en el cable</label></div>
     </div>
     <p style="font-size:12.5px;color:var(--mut);margin:12px 0 0">Dibujo para enseñar, no está a escala. Las distancias son para RG6. El segundo punto también puede ser un splitter, un puerto abierto o el mismo equipo. Para convertir la ondulación de tu medidor en pies, usa la calculadora de <a href="#adv-reflect">7.2 Micro-reflexiones</a>.</p>
-    <script>(function(){var r=document.getElementById('s3b'),d=0;function go(){if(d)return;d=1;var W=window;W.s3l=W.s3l||new Promise(function(y,n){var s=document.createElement('script');s.src='signal3d.js?v=3';s.onload=y;s.onerror=n;document.body.appendChild(s)});W.s3l.then(function(){S3.bounce()}).catch(function(){r.classList.add('s3-no');r.querySelector('.s3-cap').textContent='La escena 3D no cargó. Actualiza la página para intentar de nuevo.'})}
+    <script>(function(){var r=document.getElementById('s3b'),d=0;function go(){if(d)return;d=1;var W=window;W.s3l=W.s3l||new Promise(function(y,n){var s=document.createElement('script');s.src='signal3d.js?v=4';s.onload=y;s.onerror=n;document.body.appendChild(s)});W.s3l.then(function(){S3.bounce()}).catch(function(){r.classList.add('s3-no');r.querySelector('.s3-cap').textContent='La escena 3D no cargó. Actualiza la página para intentar de nuevo.'})}
     if(!window.IntersectionObserver)return go();new IntersectionObserver(function(e,o){if(e.some(function(x){return x.isIntersecting})){o.disconnect();go()}},{rootMargin:'500px'}).observe(r)})()</script>
   </div>
   <div class="card">

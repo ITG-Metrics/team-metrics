@@ -7,7 +7,7 @@ const sym=n=>{const q=n<M0?null:(n-M0<SEQ.length?SEQ[n-M0]:[Math.floor(rnd(n)*4)
 /* ---- the film: [time, value] keys ---- */
 export const DUR=84,CH=[0,11,25,39,49,67];
 const RATE=[[0,.3],[24,.3],[25.2,.13],[38,.13],[39.5,.36],[52,.36],[53,.1],[65.5,.1],[68,.6],[84,.6]];
-const TURNS=[[0,1.5],[13,1.5],[16,3],[17,3],[20,7],[21.6,7],[24,3]];
+const TURNS=[[0,1.5],[13.6,1.5],[14.6,4.5],[15.3,4.5],[16.3,1.5],[18.9,1.5],[20,7],[22.4,7],[24.6,3]]; /* follows the voice: more twists, down at 35 MHz, up near 1,000 */
 const FLAT=[[0,0],[4.5,0],[7.5,1]];
 const NOISE=[[0,0],[73.5,0],[79,.21]];
 const CLOUD=[[0,0],[67.5,0],[73,400]];

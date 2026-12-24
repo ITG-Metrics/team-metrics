@@ -17,6 +17,7 @@ CSS='''<style>
 :is(#s3d,#s3b,#s3n) .s3-box button:not(.s3-big):hover{background:#183646}
 :is(#s3d,#s3b,#s3n) .s3-box button[aria-pressed=true]{background:#3ddc97!important;border-color:#3ddc97!important;color:#06231a!important}
 :is(#s3d,#s3b,#s3n) .s3-box button:focus-visible,:is(#s3d,#s3b,#s3n) input:focus-visible{outline:2px solid #3ddc97;outline-offset:2px}
+.s3-snd svg{display:block;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}#s3d .s3-snd{flex:none;padding-left:11px;padding-right:11px}#s3d .s3-snd[aria-pressed=false]{color:var(--mut)}
 :is(#s3d,#s3b,#s3n) .s3-play{display:inline-flex;align-items:center;gap:7px;white-space:nowrap} :is(#s3d,#s3b,#s3n) .s3-play svg{width:14px;height:14px;fill:currentColor}
 :is(#s3d,#s3b,#s3n) input[type=range]{accent-color:var(--c,#3ddc97);width:100%;margin:0;min-width:0}
 :is(#s3d,#s3b,#s3n) .s3-chs{display:flex;flex-wrap:wrap;gap:6px;padding:0 20px 16px}
@@ -28,7 +29,7 @@ CSS='''<style>
 @media(max-width:700px){:is(#s3d,#s3b,#s3n) .s3-stage{aspect-ratio:6/5}:is(#s3d,#s3b,#s3n) .s3-cap{font-size:16px;padding:12px 14px 4px;min-height:6.2em}:is(#s3d,#s3b,#s3n) .s3-bar,:is(#s3d,#s3b,#s3n) .s3-chs{padding-left:14px;padding-right:14px}:is(#s3d,#s3b,#s3n) .s3-try{grid-template-columns:minmax(0,1fr);padding:14px}:is(#s3d,#s3b,#s3n) .s3-t{font-size:11.5px}:is(#s3d,#s3b,#s3n) .s3-t.bits{font-size:12px;padding:1px 6px}:is(#s3d,#s3b,#s3n) .s3-t.big{font-size:15px}}
 </style>'''
 
-VER=3
+VER=4
 def loader(id,fn,es):
     m='La escena 3D no cargó. Actualiza la página para intentar de nuevo.' if es else 'The 3D scene did not load. Refresh the page to try again.'
     return f"""<script>(function(){{var r=document.getElementById('{id}'),d=0;function go(){{if(d)return;d=1;var W=window;W.s3l=W.s3l||new Promise(function(y,n){{var s=document.createElement('script');s.src='signal3d.js?v={VER}';s.onload=y;s.onerror=n;document.body.appendChild(s)}});W.s3l.then(function(){{S3.{fn}()}}).catch(function(){{r.classList.add('s3-no');r.querySelector('.s3-cap').textContent='{m}'}})}}
@@ -122,7 +123,7 @@ def card(es):
     return f'''<!-- 3D signal ride (Dec 22). Built file: signal3d.js, source in tools/signal3d -->
   <div class="card" id="s3d" style="grid-column:1/-1">{CSS}
     <h3>{t("🧊 Ride the signal in 3D","🧊 Viaja con la señal en 3D")}</h3>
-    <p>{t("What a signal looks like inside the coax, what frequency really is, and how the bits land on their dots. It runs about a minute and a half. Drag the picture any time to look around.","Cómo se ve la señal dentro del coaxial, qué es en realidad la frecuencia y cómo caen los bits en sus puntos. Dura un minuto y medio. Arrastra la imagen cuando quieras para mirar alrededor.")}</p>
+    <p>{t("What a signal looks like inside the coax, what frequency really is, and how the bits land on their dots. It runs about a minute and a half, with narration. Drag the picture any time to look around.","Cómo se ve la señal dentro del coaxial, qué es en realidad la frecuencia y cómo caen los bits en sus puntos. Dura un minuto y medio, con narración. Arrastra la imagen cuando quieras para mirar alrededor.")}</p>
     {stage(es,LB1(es),84,X1(es))}
     <p style="font-size:12.5px;color:var(--mut);margin:12px 0 0">{t("Teaching picture, not to scale. The voltage on the cable really goes up and down; the corkscrew is the standard way to draw its size and angle together. It shows 16-QAM (4 bits per dot). Most downstream SC-QAM channels run 256-QAM, which is 8 bits per dot.","Dibujo para enseñar, no está a escala. El voltaje en el cable en realidad sube y baja; el sacacorchos es la forma común de dibujar su tamaño y su ángulo juntos. Muestra 16-QAM (4 bits por punto). La mayoría de los canales SC-QAM de bajada usan 256-QAM, que son 8 bits por punto.")}</p>
     {loader('s3d','ride',es)}
