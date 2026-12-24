@@ -188,3 +188,6 @@ html.pol .tt .sc-champ-foot{line-height:1.5}
  html.pol .tt .sc-champ .sc-champ-badge{width:92px;height:92px}.tt:has(>.sc-spot-bar[aria-expanded=true]) .tt-conf{top:50px;height:150px;width:66%}.tt-lines{max-height:200px}.tt:has(>.sc-spot-bar[aria-expanded=false]) .tt-conf{width:34%;opacity:.5}}
 @media(prefers-reduced-motion:no-preference){.tt .sc-spot:not([hidden])>.sc-champ{animation:tt-open .45s cubic-bezier(.2,.7,.2,1)}@keyframes tt-open{from{opacity:0;transform:translateY(-10px)}}}
 @media(prefers-reduced-motion:reduce){.tt-conf i{animation:none;top:var(--top)}.tt-conf svg{animation:none;transform:rotate(var(--a))}html.pol .tt .sc-champ-badge::before,html.pol .tt .sc-champ-badge::after{animation:none}}
+
+/* Off for now (Dec 23, Dillon): the yellow "Showing last month's final results" note. Delete this line to bring it back on the 22nd to 25th. */
+#sc-lastmo{display:none!important}
