@@ -31,7 +31,7 @@ var SRC=function(id){return id==='lab-xm2'?'xm2-practice.html?in=1&v=8':(ES?'tro
 /* ---------- the customer problem that opens each module ---------- */
 var HOOK={
  uniform:['“Who is that at my door?”','“¿Quién está en mi puerta?”'],
- ladder:['The drop is 18 feet up and it rained an hour ago. How do you get there safely?','El drop está a 18 pies y llovió hace una hora. ¿Cómo subes sin peligro?'],
+ ladder:['The tap is 18 feet up, out on the strand. How do you get there safely?','El tap está a 18 pies, en el strand. ¿Cómo subes sin peligro?'],
  maps:['It’s your first morning. Is everything you need on your phone?','Es tu primera mañana. ¿Tienes todo lo que necesitas en el teléfono?'],
  tools:['The fitting keeps pulling off, and your compression tool is at home.','El conector se sale y dejaste la herramienta de compresión en casa.'],
  stock:['It’s 4 p.m., the drop is bad, and you’re out of ground blocks.','Son las 4 p. m., el drop está malo y no te quedan ground blocks.'],
@@ -76,7 +76,7 @@ var PARTS={
  wifi:[[3,L('Test it','Pruébalo')],[9,L('Fix it','Arréglalo')]],
  equip:[[2,L('Plans and gateways','Planes y gateways')],[9,L('Lights, TV and pods','Luces, TV y pods')]],
  moca:[[4,L('How it works','Cómo funciona')],[9,L('Fix it','Arréglalo')]],
- ladder:[[3,L('The ladder','La escalera')],[9,L('Truck and street','Camioneta y calle')]]};
+ ladder:[[2,L('Look up, 4 to 1','Mira arriba, 4 por 1')],[3,L('Pole and strand','Poste y strand')],[9,L('Truck and street','Camioneta y calle')]]};
 
 var V=window.RFV2={es:ES,phone:PHONE,blurbs:{},icons:{}};
 Object.keys(NEW).forEach(function(id){V.blurbs[id]=NEW[id][2];V.icons[id]=NEW[id][0]+' '});
