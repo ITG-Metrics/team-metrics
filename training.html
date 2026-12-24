@@ -6486,7 +6486,7 @@ new MutationObserver(draw2).observe(document.documentElement,{attributes:true,at
   <div class="wonder"><span class="wq">💭</span><div><span class="wl">You might be wondering</span><b>Why haven't I ever used this?</b>TP compensation is for maintenance techs reading amp and node test points, which sit 20 to 30 dB below the real line level. You connect straight to a tap port or fitting, so there's no test point loss to add back: leave it at 0. If readings look way off, say a modem showing +17 when it should be −3, check it. Someone may have set it, or the meter came from maintenance.</div></div>
   <div class="take"><b>Check TP is 0 before you read a tap port.</b> A leftover 20 dB makes every level look 20 dB hot.</div>
   <button class="scriptbtn" data-script="s-xm-home" style="margin-top:14px">🎙 Voiceover script</button>
-  <div class="script" id="s-xm-home"><span class="lbl">Module 0.9 · ~0:35</span><p>The home screen has every widget, and the control bar across the top has the shortcuts: your job, Wi-Fi, battery, DOCSIS status, speed test mode, uploads, theme, power and settings.</p><p>Tap Online to quickly re-register the meter. Tap Speed to switch the XM2 between meter mode and speed test mode.</p><p>And watch the TP number at the top. Test point compensation adds back the loss of an amp or tap test point. At a customer's tap port, it should be zero.</p></div>
+  <div class="script" id="s-xm-home"><span class="lbl">Module 0.9 · ~0:40</span><p>When you open the XM app on your phone, the first thing you see is the XM home screen. It has every widget your meter can run, and the control bar across the top has the shortcuts: your job, Wi-Fi, battery, DOCSIS status, speed test mode, uploads, theme, power and settings.</p><p>Tap Online to quickly re-register the meter. Tap Speed to switch the XM2 between meter mode and speed test mode.</p><p>And watch the TP number at the top. Test point compensation adds back the loss of an amp or tap test point. At a customer's tap port, it should be zero.</p></div>
 </section>
 <section class="mod adv xmt" id="m-xm-spectrum" data-title="Ds Spectrum, Channel Scan &amp; OFDM">
   <div class="mhead"><span class="tag">Meter training</span><h2>📊 Ds Spectrum, Channel Scan & OFDM</h2>
@@ -8540,7 +8540,7 @@ function grpLabel(g){ return g.n+' · '+g.name; }
       o.chk.addEventListener('change',function(){ auto=this.checked; try{ localStorage.setItem('rf-vo-auto',auto?'1':'0'); }catch(e){} Object.keys(ui).forEach(function(k){ ui[k].chk.checked=auto; }); });
       ui[m.id]=o; });
     var FBMSG={es:'No Spanish voiceover for this module yet — playing English.',en:'No English voiceover for this module yet — playing Spanish.'};
-    var VOV='20261224d'; /* bump when recordings are replaced */
+    var VOV='20261224e'; /* bump when recordings are replaced */
     function srcFor(id,l){ return (l==='en'?'voice/'+id+'.mp4':'voice/'+l+'/'+id+'.mp4')+'?v='+VOV; }
     function showFb(){ var u=ui[curId]; if(u&&audio._fb){ u.hint.textContent=FBMSG[lang]||FBMSG.es; u.hint.style.display='block'; } }
     function load(id){ audio.pause(); curId=id; var l=(VOA[lang]&&VOA[lang][id])?lang:(VOA.en[id]?'en':'es'); audio._fb=(l!==lang); audio.src=srcFor(id,l); audio.load(); showFb(); sync(); }
