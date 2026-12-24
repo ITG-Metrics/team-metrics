@@ -133,7 +133,7 @@ Take ownership of your meter while it's DOCSIS locked. That's also how a new met
 
 # The home screen & control bar
 === FILE: xm-home.mp4 ===
-The home screen has every widget, and the control bar across the top has the shortcuts: your job, Wi-Fi, battery, DOCSIS status, speed test mode, uploads, theme, power and settings.
+When you open the XM app on your phone, the first thing you see is the XM home screen. It has every widget your meter can run, and the control bar across the top has the shortcuts: your job, Wi-Fi, battery, DOCSIS status, speed test mode, uploads, theme, power and settings.
 [pause]
 Tap Online to quickly re-register the meter. Tap Speed to switch the XM2 between meter mode and speed test mode.
 [pause]

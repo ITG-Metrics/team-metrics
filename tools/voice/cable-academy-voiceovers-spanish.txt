@@ -133,7 +133,7 @@ Toma posesión de tu medidor con DOCSIS enganchado. Así es también como un med
 
 # La pantalla principal y la barra de control
 === FILE: es/xm-home.mp4 ===
-La pantalla principal tiene todos los widgets, y la barra de control de arriba tiene los atajos: tu trabajo, el Wi-Fi, la batería, el estado de DOCSIS, el modo de prueba de velocidad, las subidas, el tema, el apagado y los ajustes.
+Cuando abres la app XM en tu teléfono, lo primero que ves es la pantalla principal del XM. Ahí están todos los widgets que tu medidor puede usar, y la barra de control de arriba tiene los atajos: tu trabajo, el Wi-Fi, la batería, el estado de DOCSIS, el modo de prueba de velocidad, las subidas, el tema, el apagado y los ajustes.
 [pause]
 Toca Online para volver a registrar el medidor rápido. Toca Speed para cambiar el XM2 entre modo medidor y modo prueba de velocidad.
 [pause]

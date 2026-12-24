@@ -32,3 +32,9 @@ Signal Path adds up every loss from the tap to the modem, so you know what level
 And the limits cheat sheet has every PHT limit on one page.
 
 You'll also find the truck stock checklist, box setups that pass QC, pixelation help, remote pairing steps, and WiFiman for mapping the Wi-Fi in a home. Tap any card to open it.
+@@xm-home
+When you open the XM app on your phone, the first thing you see is the XM home screen. It has every widget your meter can run, and the control bar across the top has the shortcuts: your job, Wi-Fi, battery, DOCSIS status, speed test mode, uploads, theme, power and settings.
+
+Tap Online to quickly re-register the meter. Tap Speed to switch the XM2 between meter mode and speed test mode.
+
+And watch the TP number at the top. Test point compensation adds back the loss of an amp or tap test point. At a customer's tap port, it should be zero.
