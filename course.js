@@ -14,7 +14,7 @@ function to(e){if(e)window.scrollTo({top:e.getBoundingClientRect().top+scrollY-(
 /* ---------- structure: meter lessons join the group they belong to; existing numbers don't change ---------- */
 var ADD={1:['xm-jobs','xm-docsis'],2:['xm-drop'],3:['xm-spectrum','xm-ofdm','xm-ingress','xm-settings','lab-xm2','ck-3'],4:['xm-speed'],7:['xm-maint']};
 /* Section 0 in Dillon's order (Dec 24): the phone, then the meter; ladder and safety closes it */
-var FIRST=['start','uniform','maps','xm-setup','tools','stock','score','xm-home','ladder'];
+var FIRST=['start','uniform','maps','xm-setup','tools','stock','equip','score','xm-home','ladder'];
 var LAST=['leave','skills','quiz','lab-call'];
 var COUNT=['xm-setup','xm-home','xm-docsis','xm-drop','xm-spectrum','xm-ofdm','xm-ingress','xm-settings','xm-speed','xm-jobs'];
 /* Dec 22 (Dillon): section 4's checkpoint and the break-the-drop sandbox are out to cut repetition.
