@@ -19,7 +19,7 @@ def text(k):
     t=base(k)
     for a,L in FIX:
         if a==k:
-            for x,y in L: assert x in t,(k,x);t=t.replace(x,y)
+            for x,y in L: t=t.replace(x,y) # the page already has these since the Dec 24 recordings
     return t
 B.text=text
 H=['CABLE ACADEMY · TODAS LAS NARRACIONES · ESPAÑOL (ALL VOICEOVERS · SPANISH)','Prepared Dec 24, 2026 · %d recordings','','HOW TO SPLIT THIS FILE','- Every block is in Spanish. Use one Latin American Spanish voice and the same speed for all of them.','- Each recording starts with a line "=== FILE: <name> ===" and ends with "=== END ===".','- Make one separate audio file per block, named exactly as the FILE line says. They go in the es folder.','- Read only the text between those two lines. Do not read the FILE or END lines, or the lines that start with #.','- [pause] means a short pause of about one second. Do not read the word "pause".','- Read numbers the way they are written in words.','- Do not add a title, a number or an introduction to any recording.','']

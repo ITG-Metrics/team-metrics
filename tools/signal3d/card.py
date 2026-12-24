@@ -29,7 +29,7 @@ CSS='''<style>
 @media(max-width:700px){:is(#s3d,#s3b,#s3n) .s3-stage{aspect-ratio:6/5}:is(#s3d,#s3b,#s3n) .s3-cap{font-size:16px;padding:12px 14px 4px;min-height:6.2em}:is(#s3d,#s3b,#s3n) .s3-bar,:is(#s3d,#s3b,#s3n) .s3-chs{padding-left:14px;padding-right:14px}:is(#s3d,#s3b,#s3n) .s3-try{grid-template-columns:minmax(0,1fr);padding:14px}:is(#s3d,#s3b,#s3n) .s3-t{font-size:11.5px}:is(#s3d,#s3b,#s3n) .s3-t.bits{font-size:12px;padding:1px 6px}:is(#s3d,#s3b,#s3n) .s3-t.big{font-size:15px}}
 </style>'''
 
-VER=5
+VER=6
 def loader(id,fn,es):
     m='La escena 3D no cargó. Actualiza la página para intentar de nuevo.' if es else 'The 3D scene did not load. Refresh the page to try again.'
     return f"""<script>(function(){{var r=document.getElementById('{id}'),d=0;function go(){{if(d)return;d=1;var W=window;W.s3l=W.s3l||new Promise(function(y,n){{var s=document.createElement('script');s.src='signal3d.js?v={VER}';s.onload=y;s.onerror=n;document.body.appendChild(s)}});W.s3l.then(function(){{S3.{fn}()}}).catch(function(){{r.classList.add('s3-no');r.querySelector('.s3-cap').textContent='{m}'}})}}
