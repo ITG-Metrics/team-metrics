@@ -1225,8 +1225,8 @@ html[lang="es"] .sc-l-es, html[lang="ht"] .sc-l-ht { display: inline; }
     </div>
     <div class="sc-mk-bar">
       <div class="sc-pills" role="group" aria-label="Market">
-        <button type="button" data-market="Broward" aria-pressed="true">Broward</button>
-        <button type="button" data-market="Dade" aria-pressed="false">Dade</button>
+        <button type="button" data-market="Broward" aria-pressed="false">Broward</button>
+        <button type="button" data-market="Dade" aria-pressed="true">Dade</button>
       </div>
       <div class="sc-pills small" role="group" aria-label="Timeframe">
         <button type="button" data-mkwin="1" aria-pressed="true">This month</button>
@@ -3528,7 +3528,7 @@ html[lang="es"] .sc-l-es, html[lang="ht"] .sc-l-ht { display: inline; }
     el.append(head, mk('p', 'sc-note', note), frame); if (slides.length > 1) el.appendChild(dots); go(0);
   };
   /* Market leaders: every tech in the Broward or Dade market, ranked by the race score. */
-  SC.mk = { market: 'Broward', win: 1 };
+  SC.mk = { market: 'Dade', win: 1 }; /* Dec 24 (Dillon): opens on Dade, where both teams mostly work */
   const mkRows = (off = 0) => {
     const d = dash.data('market'); if (d.status !== 'ok' || !d.data.length) return null;
     const rows = d.data.filter((r) => r.market === SC.mk.market);
