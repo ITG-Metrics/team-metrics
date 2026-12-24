@@ -4315,6 +4315,8 @@ new MutationObserver(draw2).observe(document.documentElement,{attributes:true,at
 <!-- ===================== INGRESS SCAN ===================== -->
 <section class="mod" id="m-iscan" data-title="Ingress scan (every job)">
   <style>
+    #m-iscan .is-hump{display:grid;grid-template-columns:260px minmax(0,1fr);gap:16px;align-items:center;margin-top:14px;padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--panel2)} #m-iscan .is-hump img{width:100%;border-radius:8px;cursor:zoom-in;display:block} #m-iscan .is-hump b.h{font-size:17px;color:var(--ink)} #m-iscan .is-hump p{margin:4px 0 0} @media(max-width:620px){#m-iscan .is-hump{grid-template-columns:minmax(0,1fr)}}
+
     .is-warn{border:2px solid var(--bad);border-radius:8px;padding:12px 14px;background:color-mix(in srgb,var(--bad) 9%,var(--panel2));margin-top:12px}
     .is-warn b.h{display:block;font-size:16px;color:var(--bad);margin-bottom:4px}
     #is-hook,#is-graph{display:block;width:100%;height:auto}
@@ -4335,7 +4337,8 @@ new MutationObserver(draw2).observe(document.documentElement,{attributes:true,at
       <div><h3><span class="n">1</span>Check the Diplexer</h3><p>In the XM app: <b>Configuration → Meter Settings → Diplexer</b>. On our plant it goes on <b>85 MHz</b>, then tap <b>Save Settings</b>. On 42, the scan never checks for noise from 42 to 85. The why is in <a href="#split">3.5 Which plant am I on?</a></p>
         <h3 style="margin-top:14px"><span class="n">2</span>Open Ingress</h3><p>In the XM app, tap the <b>Ingress</b> tile (the antenna icon under DOCSIS).</p>
         <h3 style="margin-top:14px"><span class="n">3</span>Use port 1</h3><p>Run it from <b>port 1</b> on the XM2, the same port you checked the tap signal on.</p>
-        <h3 style="margin-top:14px"><span class="n">4</span>At the tap, connect to the <u>drop</u></h3><p>Connect the meter to the <b>drop going to the house</b>, not to the tap port. Now the scan is testing the drop and <b>every cable and fitting inside the house</b>.</p></div></div>
+        <h3 style="margin-top:14px"><span class="n">4</span>At the tap, connect to the <u>drop</u></h3><p>Connect the meter to the <b>drop going to the house</b>, not to the tap port. Now the scan is testing the drop and <b>every cable and fitting inside the house</b>.</p>
+        <h3 style="margin-top:14px"><span class="n">5</span>Wait for 20 samples, then upload</h3><p>Let it run until the <b>Samples</b> counter at the bottom right reaches at least <b>20</b>. Then tap the <b>cloud button</b> to upload it. If the meter is offline, it uploads once you’re back online.</p></div></div>
     <div class="is-warn"><b class="h">⚠ Most common mistake</b>Connecting the meter to the tap port and running the ingress scan there. That tests the plant, not the drop and house wiring you're responsible for. <b>Meter on the drop, not the tap.</b></div>
     <svg id="is-hook" viewBox="0 0 700 170" role="img" aria-label="Meter connected to the drop at the tap, not to the tap port"></svg>
   </div>
@@ -4353,6 +4356,7 @@ new MutationObserver(draw2).observe(document.documentElement,{attributes:true,at
       <div style="border-color:color-mix(in srgb,var(--warn) 55%,var(--line))"><b style="color:var(--warn)">Spikes past −40</b>Something's going on in that cable. Find it.</div>
       <div style="border-color:color-mix(in srgb,var(--bad) 55%,var(--line))"><b style="color:var(--bad)">−30 or higher</b>Fails Comcast PHT standard. Must replace.</div>
     </div>
+    <div class="is-hump"><img class="xm-shot" src="training-img/xm/ingress-hump.svg?v=1" alt="The small hump at the far left of the graph, made by the meter" loading="lazy"><div><b class="h">Ignore the small hump at the far left</b><p>A clean scan still rises a little at the very start, near 5 MHz. <b>The meter makes that itself</b>, it’s not ingress. Judge the rest of the line.</p></div></div>
     <p style="font-size:12px;margin:8px 0 0">Graphs are redrawn examples in the style of the meter screen, not real scans.</p>
   </div>
 

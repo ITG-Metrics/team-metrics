@@ -4314,6 +4314,8 @@ new MutationObserver(draw2).observe(document.documentElement,{attributes:true,at
 <!-- ===================== INGRESS SCAN ===================== -->
 <section class="mod" id="m-iscan" data-title="Escaneo de ingress (cada trabajo)">
   <style>
+    #m-iscan .is-hump{display:grid;grid-template-columns:260px minmax(0,1fr);gap:16px;align-items:center;margin-top:14px;padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--panel2)} #m-iscan .is-hump img{width:100%;border-radius:8px;cursor:zoom-in;display:block} #m-iscan .is-hump b.h{font-size:17px;color:var(--ink)} #m-iscan .is-hump p{margin:4px 0 0} @media(max-width:620px){#m-iscan .is-hump{grid-template-columns:minmax(0,1fr)}}
+
     .is-warn{border:2px solid var(--bad);border-radius:8px;padding:12px 14px;background:color-mix(in srgb,var(--bad) 9%,var(--panel2));margin-top:12px}
     .is-warn b.h{display:block;font-size:16px;color:var(--bad);margin-bottom:4px}
     #is-hook,#is-graph{display:block;width:100%;height:auto}
@@ -4334,7 +4336,8 @@ new MutationObserver(draw2).observe(document.documentElement,{attributes:true,at
       <div><h3><span class="n">1</span>Revisa el Diplexer</h3><p>En la aplicación XM: <b>Configuration → Meter Settings → Diplexer</b>. En nuestra planta va en <b>85 MHz</b>, y se guarda con <b>Save Settings</b>. En 42, el escaneo no revisa el ruido de 42 a 85. El porqué está en <a href="#split">3.5 ¿En qué planta estoy?</a></p>
         <h3 style="margin-top:14px"><span class="n">2</span>Abre Ingress</h3><p>En la aplicación XM, toca el cuadro de <b>Ingress</b> (el ícono de antena debajo de DOCSIS).</p>
         <h3 style="margin-top:14px"><span class="n">3</span>Usa el puerto 1</h3><p>Hazlo desde el <b>puerto 1</b> del XM2, el mismo puerto con el que revisaste la señal del tap.</p>
-        <h3 style="margin-top:14px"><span class="n">4</span>En el tap, conéctalo al <u>drop</u></h3><p>Conecta el medidor al <b>drop que va a la casa</b>, no al puerto del tap. Así el escaneo está probando el drop y <b>cada cable y conector dentro de la casa</b>.</p></div></div>
+        <h3 style="margin-top:14px"><span class="n">4</span>En el tap, conéctalo al <u>drop</u></h3><p>Conecta el medidor al <b>drop que va a la casa</b>, no al puerto del tap. Así el escaneo está probando el drop y <b>cada cable y conector dentro de la casa</b>.</p>
+        <h3 style="margin-top:14px"><span class="n">5</span>Espera 20 muestras y súbelo</h3><p>Déjalo correr hasta que el contador de <b>Samples</b>, abajo a la derecha, llegue al menos a <b>20</b>. Después toca el <b>botón de la nube</b> para subirlo. Si el medidor está sin conexión, se sube cuando vuelvas a tener internet.</p></div></div>
     <div class="is-warn"><b class="h">⚠ El error más común</b>Conectar el medidor al puerto del tap y hacer el escaneo de ingress ahí. Eso prueba la planta, no el drop ni el cableado de la casa, que son tu responsabilidad. <b>El medidor en el drop, no en el tap.</b></div>
     <svg id="is-hook" viewBox="0 0 700 170" role="img" aria-label="Medidor conectado al drop en el tap, no al puerto del tap"></svg>
   </div>
@@ -4352,6 +4355,7 @@ new MutationObserver(draw2).observe(document.documentElement,{attributes:true,at
       <div style="border-color:color-mix(in srgb,var(--warn) 55%,var(--line))"><b style="color:var(--warn)">Picos que pasan de −40</b>Algo está pasando en ese cable. Encuéntralo.</div>
       <div style="border-color:color-mix(in srgb,var(--bad) 55%,var(--line))"><b style="color:var(--bad)">−30 o más alto</b>Falla el estándar del PHT de Comcast. Hay que reemplazar.</div>
     </div>
+    <div class="is-hump"><img class="xm-shot" src="training-img/xm/ingress-hump.svg?v=1" alt="Joroba del lado izquierdo de la gráfica, hecha por el medidor" loading="lazy"><div><b class="h">Ignora la joroba del lado izquierdo</b><p>Casi todos los escaneos limpios suben un poco al principio, cerca de 5 MHz. Eso lo hace <b>el propio medidor</b>, no es ingress. Fíjate en el resto de la línea.</p></div></div>
     <p style="font-size:12px;margin:8px 0 0">Las gráficas son ejemplos redibujados al estilo de la pantalla del medidor, no escaneos reales.</p>
   </div>
 
