@@ -35,10 +35,10 @@ html.v2 .m.v2-paths,html.v2 .m.v2-x{display:none}
 html.v2 .v2-paths{gap:6px}html.v2 .v2-paths button{padding:10px;border-radius:14px;text-align:center}html.v2 .v2-paths b{font-size:15.5px;line-height:1.2}html.v2 .v2-paths span{display:none}html.v2 .v2-x>div{grid-template-columns:1fr;gap:8px}
 html.v2 .v2-parts button{flex:1 1 40%;font-size:14.5px;line-height:1.25}
 /* truck stock and tools: a compact list instead of one big photo card per item */
-html.v2 :is(#m-stock,#m-tools) .tl-grid{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:8px!important}
-html.v2 :is(#m-stock,#m-tools) .tl-grid>.tl-card{display:grid!important;grid-template-columns:84px minmax(0,1fr)!important;align-items:start;min-height:0!important}
-html.v2 :is(#m-stock,#m-tools) .tl-grid>.tl-card .tl-ph{height:84px!important;aspect-ratio:auto!important;min-height:0!important}html.v2 :is(#m-stock,#m-tools) .tl-grid>.tl-card .tl-ph img{height:84px!important;width:84px!important;object-fit:contain!important}
-html.v2 :is(#m-stock,#m-tools) .tl-grid>.tl-card .tl-tx{padding:8px 12px 10px!important}html.v2 :is(#m-stock,#m-tools) .tl-grid>.tl-card .tl-tx>p{font-size:14px;line-height:1.4;margin:3px 0 0}html.v2 #m-stock .st-chk{margin-top:6px;min-height:40px}
+html.v2 :is(#m-stock,#m-tools,#eq-stock) .tl-grid{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:8px!important}
+html.v2 :is(#m-stock,#m-tools,#eq-stock) .tl-grid>.tl-card{display:grid!important;grid-template-columns:84px minmax(0,1fr)!important;align-items:start;min-height:0!important}
+html.v2 :is(#m-stock,#m-tools,#eq-stock) .tl-grid>.tl-card .tl-ph{height:84px!important;aspect-ratio:auto!important;min-height:0!important}html.v2 :is(#m-stock,#m-tools,#eq-stock) .tl-grid>.tl-card .tl-ph img{height:84px!important;width:84px!important;object-fit:contain!important}
+html.v2 :is(#m-stock,#m-tools,#eq-stock) .tl-grid>.tl-card .tl-tx{padding:8px 12px 10px!important}html.v2 :is(#m-stock,#m-tools,#eq-stock) .tl-grid>.tl-card .tl-tx>p{font-size:14px;line-height:1.4;margin:3px 0 0}:is(html.v2 #m-stock,html.v2 #eq-stock) .st-chk{margin-top:6px;min-height:40px}
 html.v2 .v2-more:not(.open){display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
 html.v2 .top .in{position:relative}html.v2 .v2-find{position:absolute;right:16px;top:3px;width:auto;min-height:34px;padding:4px 13px;margin:0;border-radius:999px;font-size:13px}}
 @media(prefers-reduced-motion:reduce){html.v2 .v2-flash{animation:none;outline:4px solid var(--hue)}}
@@ -358,15 +358,15 @@ html.v3 .st-flag .ei{color:currentColor}
 @media(max-width:620px){html.v3 #m-cheat .ch-fd span{white-space:normal!important;max-width:88%}}
 html.v3 .wf-hero [fill="url(#wf-hg)"]{display:none}
 
-/* Essentials path (Dec 23) */
-html.v2 .v2-paths{grid-template-columns:repeat(4,minmax(0,1fr))}
+/* Start page paths: two since Dec 24 */
+html.v2 .v2-paths{grid-template-columns:repeat(2,minmax(0,1fr))}
 html.v3 .v2-x h3 small{font-size:14px;font-weight:400;color:var(--mut);margin-left:6px;letter-spacing:0}
 html.v3 .v2-tile.done::after{content:'';width:20px;height:20px;border-radius:50%;background:#0b7a4e url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 12.5l3.5 3.5L17 9'/%3E%3C/svg%3E") center/16px no-repeat;transform:translateY(-50%)}
-html.v2 .v2-x .v2-then{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px;padding:18px 20px;border-radius:8px;background:var(--panel2);margin:8px 0 28px}
-.v2-then p{margin:0;flex:1 1 300px;color:var(--mut);font-size:15px;line-height:1.45}.v2-then b{display:block;color:var(--ink);font-size:17px;font-weight:600}
-html.v2 .v2-then .v2-main{font:inherit;font-weight:600;min-height:44px;padding:8px 18px;border:0;border-radius:8px;background:var(--ink);color:var(--bg);cursor:pointer}
 html.v3 .v2-tile>span:first-child svg.ei{width:22px;height:22px;font-size:22px;margin:0}
 @media(min-width:601px){html.v3 .v2-paths button{display:flex;flex-direction:column;justify-content:flex-start;align-items:flex-start}}
 /* Icons on the module cards: a fixed size. The box around them has no text size (0), and icons sized from the text disappeared. */
 html.v3.v3 #mgrid .mcard.mcard .e svg,html.v3.v3 #tm-hub .g i svg{width:24px!important;height:24px!important;margin:0!important;display:block!important}
 html.v3.v3 .v2-tile>span:first-child svg{width:22px!important;height:22px!important;margin:0!important}
+/* Field tools: equipment checklist (Dec 24), and no lesson links at the bottom of the tools page */
+@media(min-width:621px){html.v2 #eq-stock .tl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}html.v2 #eq-stock .tl-grid>.tl-card{display:grid;grid-template-columns:104px minmax(0,1fr);align-items:stretch}html.v2 #eq-stock .tl-ph{width:104px;height:auto;min-height:104px;aspect-ratio:auto;background:#fff;display:grid;place-items:center;padding:6px}html.v2 #eq-stock .tl-ph img{width:92px;height:92px;object-fit:contain}}
+html.v2 body.toolmode #pnav{display:none!important}
