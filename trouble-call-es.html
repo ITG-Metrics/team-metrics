@@ -45,7 +45,10 @@ let S={},deck=[],mode='all',rec={n:0,sum:0,best:0},won={};
 try{rec=JSON.parse(localStorage.getItem('rf-lab-call'))||rec;won=JSON.parse(localStorage.getItem('rf-lab-solved'))||{};mode=localStorage.getItem('rf-lab-mode')||mode}catch(e){}
 // ?set=ck-1 : checkpoint, solve `need` calls at 80 or better. ?set=skills : five calls, average 80 or better. Reports to the course page.
 const QS=new URLSearchParams(location.search),SET=typeof SETS!=='undefined'&&SETS[QS.get('set')]||null,RUN={done:[],ok:0,end:false};
-const host=()=>{try{return window.parent!==window&&window.parent.RFV2||null}catch(e){return null}};
+// opened full screen there is no course page around it: leave the results on the device (rf-lab-box) and the course picks them up when it opens
+const BOX={add(k,v){try{const id=localStorage.getItem('rf-cand')||localStorage.getItem('rf-tech')||'',o=JSON.parse(localStorage.getItem('rf-lab-box'))||[];o.push([k,v,id]);localStorage.setItem('rf-lab-box',JSON.stringify(o.slice(-80)))}catch(e){}},pass(id){this.add('pass',id)},skill(a){this.add('skill',a)},call(c){this.add('call',c)}};
+const host=()=>{try{if(window.parent!==window&&window.parent.RFV2)return window.parent.RFV2}catch(e){}return SET?BOX:null};
+if(SET){const a=document.querySelector('nav.top a');a.href=a.getAttribute('href').replace('#lab-call','#'+QS.get('set'))}
 // free practice (no set) is optional and reports nothing; only checkpoints and the skills test report to the course page
 function runDone(){
  if(!SET)return;
