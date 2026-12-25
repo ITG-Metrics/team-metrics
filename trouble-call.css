@@ -1,4 +1,4 @@
-/* The virtual trouble call and the skills test (trouble-call.html, trouble-call-es.html). Dec 25, 2026 (Dillon): everything you read while testing is in one view.
+/* The skills test and Skills practice (trouble-call.html, trouble-call-es.html, skills.js). Dec 25, 2026 (Dillon): everything you read while testing is in one view.
    Left: the customer, the picture and one line per spot. Right: the meter. Under them: the decision. fit() in the page sets --hh (picture) and the graph height from the window. */
 main{gap:12px;max-width:1420px}.in main{padding:2px 2px 8px}
 #mode{scroll-margin-top:10px;min-height:24px}.in #mode{scroll-margin-top:28px;padding-right:400px}#mode .sm{margin-left:4px}
@@ -25,14 +25,25 @@ html[data-mode=dark] .sp[aria-pressed=true] .good{color:#0b7a4e}html[data-mode=d
 .tile.look{background:color-mix(in srgb,var(--warn) 13%,var(--panel))}.tile.look :is(b,.st){color:var(--warn)}
 .empty{flex:1;display:grid;place-content:center;min-height:220px;padding:34px 18px;text-align:center;color:#c3ccd8}
 #call{padding:10px 16px 12px}.ch{display:flex;align-items:center;flex-wrap:wrap;gap:4px 12px;margin-bottom:6px}.ch h2,.ch h3{margin:0}.ch h2{font-size:19px}.ch .go{margin-left:auto;min-height:36px;padding:5px 14px}.ch .sm+.go{margin-left:0}.ch .sm{margin-left:auto}
-.opts{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}.opts button{font-size:14px;line-height:1.25;padding:6px 10px}.opts+h3{margin:10px 0 6px}
+.opts{display:grid;grid-template-columns:repeat(var(--n,6),minmax(0,1fr));gap:8px}.opts button{font-size:14px;line-height:1.25;padding:6px 10px}.opts+h3{margin:10px 0 6px}
 .score{display:flex;gap:18px;align-items:center;flex-wrap:wrap}.score>b{font-size:60px;line-height:1;font-variant-numeric:tabular-nums}.rs{background:var(--panel2);border-radius:10px;padding:10px 12px;margin-bottom:16px}
 .pt{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;margin:0 0 12px;max-width:520px}.pt b{text-align:right;font-variant-numeric:tabular-nums}
 html:not(.in) .top{max-width:1420px}
 @media(min-width:860px){html:not(.in) .top a{padding:6px 0}html:not(.in) main{padding-top:0}html:not(.in) .ttl{display:flex;align-items:baseline;gap:14px}html:not(.in) .ttl h1{font-size:24px;margin:0}html:not(.in) .ttl p{margin:0;color:var(--mut);font-size:15px}}
-@media(min-width:860px) and (max-width:1120px){.key{font-size:12px;gap:0 8px}.key span:last-child{display:none}.sp .f{font-size:12.5px;line-height:1.2}.see{font-size:14px;margin-bottom:6px}.opts button{font-size:13.5px;padding:5px 8px;line-height:1.2}.tile{padding:6px 8px}.tile b{font-size:14.5px;letter-spacing:-.04em}.tile span,.tile small{font-size:12px;letter-spacing:-.03em}.tile .hd{gap:3px}.tile .st{font-size:11.5px}}
+:root{--wire:#20242e;--attic:#e9dcc2;--edge:#1c212b;--air:#2b57d0}:root[data-mode=dark]{--wire:#b9c8d2;--attic:#1a2a34;--edge:#7d8c99;--air:#7fb0ff}
+.wo .gear{margin:2px 0 0;max-width:none;font-size:14px;line-height:1.4;color:var(--mut)}.gear b{font-weight:600;color:var(--ink)}
+.tp{cursor:pointer}.tp text{font-size:15px}.tp.sm circle{stroke-width:2.2}.tp.sm text{font-size:11.5px}
+/* one row per line in the home: who is on it, then the splitter port and the outlet */
+.lgh,.lg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.72fr) minmax(0,.72fr);gap:0 6px;align-items:center;font-size:14px;line-height:1.25}
+.lgh{padding:6px 10px 0;font-size:13px;color:var(--mut)}.lgh span+span{padding-left:6px}
+.lg .who{display:grid;grid-template-columns:22px minmax(0,1fr);gap:0 10px;align-items:center;padding-left:10px}.lg .who i{font-style:normal;font-weight:700;color:var(--mut)}.lg .who b{font-weight:600}.lg .who .u{color:var(--mut);white-space:nowrap}
+.pt2{min-height:34px;padding:3px 10px;display:flex;align-items:center;gap:8px;font-weight:400;font-size:14px;line-height:1.2;white-space:nowrap;overflow:hidden}.pt2 .n{font-weight:600;font-variant-numeric:tabular-nums}.pt2 .u{color:var(--mut)}
+.lg.one .pt2,.lgh.one span+span{grid-column:2/4}
+.pt2[aria-pressed=true] .u{color:inherit}.pt2[aria-pressed=true] .good{color:#5fe0a0}.pt2[aria-pressed=true] .err{color:#ff9a76}html[data-mode=dark] .pt2[aria-pressed=true] .good{color:#0b7a4e}html[data-mode=dark] .pt2[aria-pressed=true] .err{color:#b3350a}
+.sp{min-height:34px}
+@media(min-width:860px) and (max-width:1120px){.key{font-size:12px;gap:0 8px}.key span:last-child{display:none}.sp .f{font-size:12.5px;line-height:1.2}.see{font-size:14px;margin-bottom:6px}.opts button{font-size:13.5px;padding:5px 8px;line-height:1.2}.pt2{gap:5px;padding:3px 7px;font-size:13px}.tile{padding:6px 8px}.tile b{font-size:14.5px;letter-spacing:-.04em}.tile span,.tile small{font-size:12px;letter-spacing:-.03em}.tile .hd{gap:3px}.tile .st{font-size:11.5px}}
 @media(min-width:1121px) and (max-width:1260px){.tile b{font-size:16px}.tile .hd{gap:4px}}
-@media(pointer:coarse){.sp{min-height:44px}.mh button{min-height:44px}}
+@media(pointer:coarse){.sp,.pt2{min-height:44px}.mh button{min-height:44px}}
 @media(max-width:859px){.in #mode{padding-right:0}.bench,.gr{grid-template-columns:minmax(0,1fr)}.sp,.sph{grid-template-columns:18px minmax(0,1.2fr) 48px minmax(0,1fr) 52px;gap:0 8px}.sp{min-height:44px;padding:4px 8px}.sph{padding:0 8px}
- #meter{scroll-margin-top:8px}.in #meter{scroll-margin-top:112px}.nums,.mh,.see{order:-2}.tiles{order:-1;margin:0 0 10px}.key{display:none}.see{font-size:14px;margin:4px 0 8px}.nums{display:flex;gap:6px;width:100%}.nums button{flex:1;min-height:44px;margin:0;padding:0;text-align:center;font-size:16px;font-weight:700}.mh button{margin-left:0}
+ #meter{scroll-margin-top:8px}.in #meter{scroll-margin-top:112px}.nums,.mh,.see{order:-2}.tiles{order:-1;margin:0 0 10px}.key{display:none}.see{font-size:14px;margin:4px 0 8px}.nums{display:flex;gap:6px;width:100%;overflow-x:auto;scrollbar-width:none}.nums button{flex:1 0 46px;min-height:46px;margin:0;padding:0 4px;text-align:center;font-size:16px;font-weight:700;line-height:1.1}.nums small{display:block;font-size:11px;font-weight:500;color:inherit;opacity:.75}.pt2{min-height:44px;padding:4px 6px;gap:5px;font-size:13px}.lgh,.lg{gap:0 5px}.lgh,.lg{grid-template-columns:minmax(0,1fr) minmax(0,.8fr) minmax(0,.8fr)}.lg .who{padding-left:8px;gap:0 8px;grid-template-columns:18px minmax(0,1fr)}.lg .who .u{white-space:normal}.mh button{margin-left:0}
  .tiles{grid-template-columns:1fr 1fr}.empty{min-height:110px}.opts{grid-template-columns:1fr 1fr}.ch .go{margin-left:0}.ch .sm{margin-left:0}}

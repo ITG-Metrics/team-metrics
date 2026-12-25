@@ -1,13 +1,13 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Virtual trouble call · Cable Academy</title><meta name="robots" content="noindex,nofollow">
+<title>Skills practice · Cable Academy</title><meta name="robots" content="noindex,nofollow">
 <link rel="icon" href="training-favicon-32.png?v=5" sizes="32x32" type="image/png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap">
-<link rel="stylesheet" href="rf-sim.css?v=3"><script src="rf-sim.js?v=5"></script><script src="trouble-cases.js?v=3"></script>
-<link rel="stylesheet" href="trouble-call.css?v=2"></head><body>
+<link rel="stylesheet" href="rf-sim.css?v=3"><link rel="stylesheet" href="trouble-call.css?v=3"><script src="rf-sim.js?v=6"></script><script src="skills-cases.js?v=1"></script>
+</head><body>
 <nav class="top"><a href="training.html#lab-call">← Back to the course</a></nav>
 <main>
-<div class="ttl"><h1>Virtual trouble call</h1><p>Find what’s wrong, fix it, and prove it’s fixed. Some calls have more than one problem.</p></div>
+<div class="ttl"><h1>Skills practice</h1><p>Find what’s wrong, fix it, and prove it’s fixed. Some calls have more than one problem.</p></div>
 <div class="row" id="mode" role="group" aria-label="Kind of call"></div>
 <div class="bench" id="bench">
  <div class="card"><div id="wo" class="wo"></div><div id="house"></div><div class="spots" id="pts" role="group" aria-label="Hook up the meter at"></div><p class="sm" id="note" aria-live="polite"></p></div>
@@ -15,122 +15,4 @@
 </div>
 <div class="card" id="call"></div>
 </main>
-<script>
-{
-const $=i=>document.getElementById(i);
-const WH={h:[[0,'Plant: open an RTM'],[1,'Drop or its fittings'],[2,'Ground block to splitter'],[3,'The splitter, or what’s on it'],[4,'Splitter to outlet'],[-1,'Not RF: check Wi-Fi or the device']],
- m:[[0,'Plant: open an RTM'],[2,'The drop or its fittings'],[3,'Central plate: the splitter, or what’s on it'],[4,'The jump to the room'],[-1,'Not RF: check Wi-Fi or the device']]};
-const CA={h:{0:['suck','low','noise'],1:['loose','water','kink','chew'],2:['loose','water','kink','rg59'],3:['oldsplit','deadleg','cascade','open','branch'],4:['loose','water','kink','rg59']},
- m:{0:['suck','low','noise'],2:['loose','wrongline','water','kink','cut','rg59'],3:['oldsplit','deadleg','open','branch'],4:['loose','kink','rg59','cut']}};
-const RTM='Rule out your own fitting and jumper at the tap, save the scans, then open an RTM.',LINE='Try new fittings at both ends first. If the line itself is bad, it has to be replaced. In a building, call your sup before you start that.';
-const FIX={loose:'Cut back and make new fittings at both ends, then tighten them.',water:'Replace the cable. Water doesn’t dry out, and new ends won’t save it.',kink:'Replace the damaged cable. A crushed spot can’t be straightened.',chew:'Replace the drop.',oldsplit:'Swap in a splitter rated past 1 GHz.',deadleg:'Replace the splitter and terminate any unused port.',rg59:'Replace the run with RG6 and take the shortest path.',cascade:'Take out the extra splitters and give the modem the first split.',open:'Terminate the port, or remove the splitter if nobody needs it.',branch:'Make new fittings on that device’s line, or replace it. Until then, leave it unhooked with the port capped.',boxsplit:'Give the unit its own tap port. If every port is in use, don’t unplug anyone. Call your sup.',wrongline:'Tone from the plate, find this unit’s line, hook it up and tag it. Put the other unit’s line back the way it was.',cut:LINE,suck:RTM,low:RTM,noise:'Save the port MER from the tap, then open an RTM. It affects the whole node.'};
-const FIXM={water:LINE,kink:LINE};
-const LOOK={h:['The tap port is tight. Nothing looks wrong.','The ground block is bonded and the connectors are on.',c=>`A ${c.ways}-way splitter. Every unused port is capped.`,'The leg that feeds the modem.','One cable at the wall plate, one gateway.'],
- m:['The lockbox was locked. The port is tight, the drop on it is tagged 204, and the unused ports are terminated.','This line is tagged 204, the unit you’re in.',c=>`Two cables behind the plate, on a ${c.ways}-way splitter. One is the drop, the other jumps to the bedroom. The TV plugs in here.`,'This is where the jump to the bedroom starts.','One cable at the bedroom plate, one gateway.']};
-// the spots a meter can go on, in order. In a building the drop is dead at the lockbox end, so there are four: tap port, central plate, start of the jump, outlet
-const spots=()=>S.kind==='m'?[0,2,3,4]:[0,1,2,3,4],num=k=>spots().indexOf(k)+1,prev=k=>S.kind==='m'&&k===2?0:k-1;
-const ansOf=x=>x.ans==null?x.at:x.ans,ptn=k=>(S.kind==='m'?RF.PTM:RF.PT)[k],where=()=>WH[S.kind],causes=w=>CA[S.kind][w]||[],fixOf=x=>S.kind==='m'&&x.at===2&&FIXM[x.t]||FIX[x.t];
-// with the other legs unhooked and capped, noise from an open port or another device's line is gone
-const live=()=>S.iso?Object.assign({},S.c,{faults:S.c.faults.filter(x=>x.t!=='open'&&x.t!=='branch')}):S.c;
-function look(k){const hit=S.c.faults.find(x=>x.look&&x.look[k]);if(hit)return hit.look[k];const d=LOOK[S.kind][k];return typeof d==='function'?d(S.c):d}
-let S={},deck=[],mode='all',rec={n:0,sum:0,best:0},won={};
-try{rec=JSON.parse(localStorage.getItem('rf-lab-call'))||rec;won=JSON.parse(localStorage.getItem('rf-lab-solved'))||{};mode=localStorage.getItem('rf-lab-mode')||mode}catch(e){}
-// ?set=ck-1 : checkpoint, solve `need` calls at 80 or better. ?set=skills : five calls, average 80 or better. Reports to the course page.
-const QS=new URLSearchParams(location.search),SET=typeof SETS!=='undefined'&&SETS[QS.get('set')]||null,RUN={done:[],ok:0,end:false};
-// opened full screen there is no course page around it: leave the results on the device (rf-lab-box) and the course picks them up when it opens
-const BOX={add(k,v){try{const id=localStorage.getItem('rf-cand')||localStorage.getItem('rf-tech')||'',o=JSON.parse(localStorage.getItem('rf-lab-box'))||[];o.push([k,v,id]);localStorage.setItem('rf-lab-box',JSON.stringify(o.slice(-80)))}catch(e){}},pass(id){this.add('pass',id)},skill(a){this.add('skill',a)},call(c){this.add('call',c)}};
-const host=()=>{try{if(window.parent!==window&&window.parent.RFV2)return window.parent.RFV2}catch(e){}return SET?BOX:null};
-if(SET){document.querySelector('.ttl h1').textContent=document.title=SET.exam?'Skills test':'Checkpoint';const a=document.querySelector('nav.top a');a.href=a.getAttribute('href').replace('#lab-call','#'+QS.get('set'))}
-// free practice (no set) is optional and reports nothing; only checkpoints and the skills test report to the course page
-function runDone(){
- if(!SET)return;
- if(RUN.end)return;RUN.done.push(S.total);if(S.total>=80)RUN.ok++;
- const avg=Math.round(RUN.done.reduce((a,b)=>a+b,0)/RUN.done.length);RUN.avg=avg;
- if(SET.exam?RUN.done.length>=SET.exam:RUN.ok>=SET.need){RUN.end=true;RUN.pass=SET.exam?avg>=80:true;const h=host();if(h&&RUN.pass)h.pass(QS.get('set'),avg);if(h&&SET.exam)h.skill(avg)}}
-function next(id){
- if(SET&&RUN.end){RUN.done=[];RUN.ok=0;RUN.end=false}
- let sc=id&&CASES.find(x=>x.id===id);
- if(!sc){const pool=CASES.filter(x=>SET?(!SET.ids||SET.ids.includes(x.id)):mode==='all'||x.kind===mode);deck=deck.filter(x=>pool.includes(x));if(!deck.length)deck=pool.slice().sort(()=>Math.random()-.5);sc=deck.pop();if(S.sc===sc&&deck.length){const y=deck.pop();deck.unshift(sc);sc=y}}
- const seed=1+Math.floor(Math.random()*1e6),c=Object.assign(RF.base(seed,sc.kind),sc.set||{});c.faults=sc.f.slice();
- S={sc,kind:sc.kind,at:sc.f.length?ansOf(sc.f[0]):-1,c,all:c.faults.slice(),fixed:[],first:null,iso:false,cur:-1,seen:[],where:null,cause:null,done:false,say:sc.say[Math.floor(Math.random()*sc.say.length)],num:rec.n+1};draw()}
-function hook(k){if(!S.seen.includes(k)&&!S.done)S.seen.push(k);S.cur=k;draw();if(innerWidth<860)S.done||$('meter').scrollIntoView({block:'start'});else if(S.seen.length===1&&!S.done)$('mode').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
-const mark=(c,k)=>{const m=RF.meas(c,k),b=RF.chk(m),bad=b.filter(x=>!x.ok);return{m,b,bad}};
-const SHORT={rx:'SC-QAM',snr:'MER',ofl:'OFDM',ofm:'OFDM MER',tx:'TX',icfr:'Flux',up:'Upstream MER'},STW=["Pass","Fail","Look"];
-// one tile per reading, short enough for two rows of four; the full wording is in the tooltip
-function tiles(b,mx){const L=b.map(x=>[x.n,x.v,/^(rx|snr|ofl)$/.test(x.id)?x.s.split(', ').pop():/^(ofm|up)$/.test(x.id)?x.s.split(', ')[0]:x.s,x.ok?0:1,x.s]);
- if(mx!=null)L.push(['Ingress peak',mx.toFixed(0)+' dBmV',mx>=-30?'noise from past here':mx>-40?'past −40, look closer':'flat at the floor',mx>=-30?1:mx>-40?2:0]);
- return L.map(x=>`<div class="tile${['',' no',' look'][x[3]]}" title="${x[0]}: ${x[4]||x[2]}"><span>${x[0]}</span><div class="hd"><b>${x[1]}</b><span class="st">${STW[x[3]]}</span></div><small>${x[2]}</small></div>`).join('')}
-// graph and picture heights that let the whole bench fit the window: the course page's window when this is inside a lesson
-let GH=200;function fit(){let h=innerHeight,o=112;try{if(document.documentElement.classList.contains('in')){h=window.parent.innerHeight;o=66}}catch(e){}
- const t=h-o-12-112-8,c=(a,v,b)=>Math.max(a,Math.min(b,v));GH=innerWidth<860?135:c(112,t-298,250);document.documentElement.style.setProperty('--hh',(innerWidth<860?230:c(100,t-318,250))+'px')}
-function draw(){
- const d={};S.seen.forEach(k=>d[k]=1);
- const tot=k=>CASES.filter(x=>x.kind===k),got=k=>tot(k).filter(x=>won[x.id]).length;
- if(SET)$('mode').innerHTML=`<b>${SET.exam?`Call ${Math.min(SET.exam,RUN.done.length+(S.done?0:1))} of ${SET.exam}`:`Solved ${Math.min(RUN.ok,SET.need)} of ${SET.need}`}</b><span class="sm">${SET.exam?'Average 80 or better to pass.':'Score 80 or better on a call to solve it.'}${RUN.done.length?' Scores so far: '+RUN.done.join(', '):''}</span>`;
- else $('mode').innerHTML=[['all','Mixed'],['h','Houses'],['m','Apartments']].map(x=>`<button data-pool="${x[0]}" aria-pressed="${mode===x[0]}">${x[1]}</button>`).join('')+`<span class="sm">Solved: ${got('h')} of ${tot('h').length} houses, ${got('m')} of ${tot('m').length} apartments</span>`;
- $('wo').innerHTML=`<span class="sm">Trouble call ${S.num} · ${S.kind==='m'?'Apartment 204 · '+S.c.in1+' ft drop from the lockbox · modem in the bedroom':'House · '+S.c.drop+' ft drop'}</span><q>${S.say}</q>`;
- $('house').innerHTML=RF.house({kind:S.kind,at:S.cur,done:d,faults:S.done?S.all:[]});
- $('pts').innerHTML='<div class="sph" aria-hidden="true"><span></span><span>Spot</span><span>603 MHz</span><span>Signal</span><span>Ingress</span></div>'+spots().map(k=>{const n=ptn(k),on=S.seen.includes(k)||S.cur===k,r=on&&mark(live(),k),f=on?r.bad.map(x=>SHORT[x.id]).join(', '):'',v=on?r.m.ch.find(q=>q.f===603).lvl:0;
-  return`<button class="sp" data-k="${k}" aria-pressed="${S.cur===k}"><i>${num(k)}</i><b>${n}</b>${on?`<span class="n">${v<=-40?'No signal':(v>0?'+':'')+v.toFixed(1)}</span><span class="f ${f?'err':'good'}" title="${r.bad.map(x=>x.n).join(', ')}">${f?'Fails: '+f:'Passes'}</span>${k<4?`<span class="${r.m.ing>-40?'err':'good'}">${r.m.ing>-40?'Noise':'Clean'}</span>`:'<span class="u">–</span>'}`:'<span class="u">–</span><span class="u">–</span><span class="u">–</span>'}</button>`}).join('');
- $('note').textContent=S.done?'Job closed. Hook up anywhere to look around.':S.fixed.length?(S.seen.length?'':'Your old scans don’t count anymore. Hook up again to prove the fix.'):S.seen.length?'':'Pick a numbered spot to hook up your meter. Work your way from the tap to the outlet and get a reading at every spot.';
- if(S.seen.length&&!S.done&&!S.fixed.length)$('mode').insertAdjacentHTML('beforeend',`<span class="sm">Spots checked: <b>${S.seen.length}</b> of ${spots().length}</span>`);
- fit();
- const nums='<div class="nums" role="group" aria-label="Move the meter to">'+spots().map(k=>`<button data-k="${k}" aria-pressed="${S.cur===k}" aria-label="${num(k)}. ${ptn(k)}">${num(k)}</button>`).join('')+'</div>';
- if(S.cur<0)$('meter').innerHTML=`<div class="mh"><h2>Your meter</h2></div><div class="scr empty">Not connected. ${S.done?'Hook up again to see what it looked like.':S.fixed.length?'The repair is done. Is the line clean now?':'Hook up at the spot you’d test first.'}</div>`;
- else{const k=S.cur,cc=live(),r=mark(cc,k);
-  $('meter').innerHTML=nums+`<div class="mh"><h2>Meter at: ${ptn(k).toLowerCase()}</h2>${k===2?`<button data-iso aria-pressed="${S.iso}" title="Watch what the ingress does.">${S.iso?'Hook the other legs back up':'Unhook and cap the other legs'}</button>`:''}</div><p class="see"><b>What you see:</b> ${look(k)}${S.iso?' <b>'+(k===2?'Only the modem’s leg is connected now.':'The other legs are still unhooked and capped.')+'</b>':''}</p>
-  <div class="gr"><div><h3>${['Signal arriving here','Signal from the tap port'][k?0:1]}</h3><div class="scr"><svg id="sc" role="img" aria-label="Channel scan at: ${ptn(k).toLowerCase()}"></svg></div><p class="key"><span>Bars: level, dBmV (left)</span><span>Dots: MER, dB (right)</span><span>Red lines: PHT fail lines</span></p></div><div><h3>${['Ingress toward the modem','Ingress into the drop'][k?0:1]}</h3>${k<4?'<div class="scr"><svg id="in" role="img" aria-label="Ingress scan"></svg></div>':`<div class="scr none" style="min-height:${GH+8}px">Nothing past the outlet but the modem, so there’s nothing to scan from here.</div>`}</div></div><div class="tiles" id="ti"></div>`;
-  RF.scan($('sc'),r.m,{h:GH});$('ti').innerHTML=tiles(r.b,k<4?RF.ingress($('in'),cc,k,0,{h:GH}):null)}
- S.done?result():ask()}
-function ask(){
- const w=S.where,again=S.fixed.length,list=w===null||w<0?[]:causes(w),ready=w!==null&&(w<0||S.cause)&&S.seen.length;
- const go=w===0?'Open the RTM':w>0?'Fix it':'Close the job';
- const ok=again&&w===null?'':`${S.seen.length?'':'<span class="sm">Test at least one spot first.</span>'}<button class="go" id="sub" ${ready?'':'disabled'}>${go}</button>`;
- $('call').innerHTML=(again?`<div class="ch"><h2>Fixed: ${RF.F[S.fixed[0].t].n.toLowerCase()}</h2><span>What now?</span><button class="go" id="end">Close the job</button></div><div class="ch"><h3>Found something else? Where is it?</h3>${ok}</div>`:`<div class="ch"><h2>Make the call</h2><h3>Where is the problem?</h3>${ok}</div>`)
- +`<div class="opts">${where().filter(x=>!again||x[0]>=0).map(x=>`<button data-w="${x[0]}" aria-pressed="${w===x[0]}">${x[1]}</button>`).join('')}</div>${list.length?`<h3>What is it?</h3><div class="opts">${list.map(t=>`<button data-c="${t}" aria-pressed="${S.cause===t}">${RF.F[t].n}</button>`).join('')}</div>`:''}`}
-// score lines: [label, points, out of]
-function firstGrade(){
- const n=S.seen.length,h=k=>S.seen.includes(k),hit=S.all.find(x=>ansOf(x)===S.where),pf=hit&&hit.proof,at=hit?ansOf(hit):S.at,place=!!hit||(S.at<0&&S.where<0),cause=place&&(S.at<0||S.cause===hit.t);
- const proof=S.at<0?h(4):at===0?h(0):pf?h(pf[0])&&h(pf[1]):h(at)&&h(prev(at)),pa=pf?pf[0]:prev(at),pb=pf?pf[1]:at;
- const need=S.at<0?'Prove the RF is good at the outlet':at===0?'Test straight off the tap port':`Test both sides: ${ptn(pa).toLowerCase()} and ${ptn(pb).toLowerCase()}`;
- // checking the whole line earns points; how many scans it takes doesn't matter (Dillon, Dec 25). The splitter output is optional: many techs go straight to the outlet
- const main=spots().filter(k=>k!==3),miss=main.filter(k=>!h(k));
- return{hit,at,place,cause,n,lines:[['Right spot',place?45:0,45],['Right cause',cause?20:0,20],['Proof. '+need,proof?15:0,15]].concat(at===0?[]:[['Checked the whole line'+(miss.length?'. Missed: '+miss.map(k=>ptn(k).toLowerCase()).join(', '):''),miss.length?miss.length===1?5:0:10,10]])}}
-function submit(){
- if(!S.fixed.length){S.first=firstGrade();
-  if(S.first.place&&S.first.cause&&S.where>0){fix(S.first.hit);return}
-  return finish()}
- const hit=S.c.faults.find(x=>ansOf(x)===S.where&&x.t===S.cause);S.rescan=S.rescan||S.seen.length>0;
- if(hit)fix(hit);else{S.wrong2=true;finish()}}
-function fix(x){S.fixed.push(x);S.c.faults=S.c.faults.filter(y=>y!==x);S.seen=[];S.cur=-1;S.iso=false;S.where=S.cause=null;if(x.t==='cascade'||x.t==='open'&&S.c.ways>2)S.c.ways=2;
- if(S.fixed.length>1)return finish();
- draw();$('call').scrollIntoView({block:'nearest'})}
-function finish(){
- S.rescan=S.rescan||(S.fixed.length===1&&S.seen.length>0);S.done=true;
- const L=S.first.lines.slice(),two=S.all.length>1;
- if(S.at>0&&S.first.place&&S.first.cause){L.push(['Rescan after the fix',S.rescan?10:0,10]);if(two)L.push(['Second problem found and fixed',S.fixed.length>1?20:0,20])}
- if(S.wrong2)L.push(['Replaced something that wasn’t bad',0,15]);
- S.lines=L;S.total=Math.round(L.reduce((a,x)=>a+x[1],0)/L.reduce((a,x)=>a+x[2],0)*100);S.missed=S.all.filter(x=>!S.fixed.includes(x));S.c.faults=S.all.slice();Object.assign(S.c,S.sc.set||{});S.cur=-1;S.iso=false;
- const g=S.first;if(g.place&&g.cause&&!S.wrong2&&(S.at<=0||!S.missed.length)){won[S.sc.id]=1;try{localStorage.setItem('rf-lab-solved',JSON.stringify(won))}catch(e){}}
-
- rec={n:rec.n+1,sum:rec.sum+S.total,best:Math.max(rec.best,S.total)};try{localStorage.setItem('rf-lab-call',JSON.stringify(rec))}catch(e){}
- runDone();const hh=host();if(hh)hh.call({id:S.sc.id,score:S.total,spot:!S.first.place,cause:S.first.place&&!S.first.cause,proof:!S.first.lines[2][1],rescan:S.at>0&&S.first.place&&S.first.cause&&!S.rescan,second:S.all.length>1&&S.missed.length>0});
- draw();$('call').scrollIntoView({block:'start'})}
-function result(){
- const g=S.first,at=S.at,two=S.all.length>1,full=g.place&&g.cause&&(at<=0||!S.missed.length)&&!S.wrong2;
- const head=!g.place?'Wrong spot. This one comes back.':!g.cause?'Right spot, wrong cause.':two&&S.missed.length?'Half fixed. This one comes back.':S.wrong2?'Good fix, but there was nothing else wrong.':two?'You caught both. That’s a job that stays closed.':at>0&&!S.rescan?'Right call, but you didn’t prove the fix.':'Right call, first time.';
- const names=S.all.length?S.all.map(x=>`<b>${RF.F[x.t].n}.</b> ${where().find(y=>y[0]===ansOf(x))[1]}.`).join('<br>'):'<b>There was no RF problem.</b> Every reading passes all the way to the outlet.';
- const hid=`<h3>${two?'Why there were two':'Remember this one'}</h3><p>${S.sc.tip}</p>`;
- $('call').innerHTML=(SET&&RUN.end?`<div class="rs"><b>${RUN.pass?(SET.exam?'You passed the skills test.':'Checkpoint passed.'):'Not yet.'}</b> ${SET.exam?`Average ${RUN.avg} over ${SET.exam} calls.`:''} ${RUN.pass?'You can go on, or keep practicing.':'You need an average of 80. Review the notes below and take it again.'}</div>`:'')+`<div class="score"><b class="${full?'good':'err'}">${S.total}</b><div><h2 style="margin:0 0 4px">${head}</h2><p style="margin:0"><span class="sm">Case: ${S.sc.name}</span><br>${names}</p></div></div>
- <div class="two" style="margin-top:14px"><div>${S.all.length?S.all.map(x=>`<h3>${two?RF.F[x.t].n:'Why it looked like that'}</h3><p>${RF.F[x.t].why}</p><p><b>The fix:</b> ${fixOf(x)}</p>`).join('')+hid:hid+'<h3>What to do next</h3><p>The signal is clean, so new fittings won’t help. Run a wired speed test at the gateway, then look at Wi-Fi: gateway placement, distance, bands and the device itself.</p>'}<button class="go" id="nx">${SET&&RUN.end?(SET.exam?'Take it again':'Another call'):'Next call'}</button>${SET&&SET.exam?'':' <button id="again">Same case, new readings</button>'}</div>
- <div><h3>How you scored</h3><div class="pt">${S.lines.map(x=>`<span>${x[0]}</span><b>${x[1]} / ${x[2]}</b>`).join('')}</div><p class="sm">Everything is back to how you found it. Keep testing any spot to see what you missed. It won’t change your score.</p></div></div>`}
-document.addEventListener('click',e=>{const q=s=>e.target.closest(s);let b;
- if(b=q('[data-tp]'))hook(+b.dataset.tp);else if(b=q('[data-k]')){const k=+b.dataset.k;hook(k);const n=document.querySelector((b.closest('.nums')?'.nums ':'')+`[data-k="${k}"]`);if(n)n.focus({preventScroll:true})}
- else if(b=q('[data-w]')){S.where=+b.dataset.w;S.cause=null;ask();$('call').scrollIntoView({block:'nearest'})}else if(b=q('[data-c]')){S.cause=b.dataset.c;ask()}
- else if(q('#sub'))submit();else if(q('#end'))finish();else if(b=q('[data-pool]')){mode=b.dataset.pool;try{localStorage.setItem('rf-lab-mode',mode)}catch(e){}if(S.done||!S.seen.length&&!S.fixed.length)next();else draw()}
- else if(q('[data-iso]')){S.iso=!S.iso;draw()}else if(q('#again')){next(S.sc.id);document.querySelector('main').scrollIntoView({block:'start'})}
- else if(q('#nx')){next();document.querySelector('main').scrollIntoView({block:'start'})}});
-let w0=innerWidth;const redo=()=>{const g=GH;fit();if(innerWidth!==w0||GH!==g){w0=innerWidth;if(!S.done)draw();else{const c=$('call').innerHTML;draw();$('call').innerHTML=c}}};addEventListener('resize',redo);try{if(window.parent!==window)window.parent.addEventListener('resize',redo)}catch(e){}
-window.__S=()=>S;window.__next=next;next(QS.get('s'));
-}
-</script></body></html>
+<script src="skills.js?v=1"></script></body></html>

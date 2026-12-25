@@ -48,6 +48,17 @@ var RF=(function(){
       why:'The connection opens up for a moment and then comes back. Any single scan can look perfect, so you have to watch it over time.'},
     cut:{n:'Broken or cut line',loss:function(){return 60},rip:[0,40],ing:-50,src:-27,
       why:'No signal gets past the break. The open end also works like an antenna, so there is some noise on it from the lockbox side.'},
+    barrel:{n:'Bad wall plate or barrel',loss:function(f){return 1.5+15*Math.pow(Math.max(0,f-430)/570,1.5)},rip:[.9,10],ing:-46,
+      why:'A corroded or painted barrel holds the low channels and loses more and more toward the top, so OFDM falls first. The cable on both sides of it can be perfect.'},
+    filter:{n:'Old filter on the line',loss:function(f){return 38/(1+Math.exp((f-47)/3))},rip:[.2,20],ing:-50,
+      why:'A leftover filter lets the downstream through and blocks the upstream. Every downstream reading looks great while TX climbs to the limit.'},
+    ampoff:{n:'House amp with no power',loss:function(){return 34},rip:[.3,20],ing:-50,only:3,
+      why:'With no power, an amp’s regular ports pass almost nothing. The passive port still works, so whatever is on that one stays up.'},
+    addsplit:{n:'Extra splitter on this line',loss:function(f){return 9+3*f/1000},rip:[.3,12],ing:-50,
+      why:'Another splitter takes its share of everything: the whole scan drops evenly on this line only, and TX climbs by the same amount.'},
+    unhooked:{n:'Not connected at the splitter',loss:function(){return 60},rip:[0,40],ing:-50,
+      why:'The port is good and the cable is good. They just aren’t connected to each other, so the outlet has nothing on it.'},
+    hiss:{n:'Noise from another line',loss:function(){return 0},rip:[0,40],ing:-50,why:''},
     suck:{n:'Plant suck-out',loss:function(f){return 24*g(f,447,26)},rip:[0,40],ing:-50,only:0,
       why:'A deep notch that is already there at the tap port. Nothing in the house can put those channels back.'},
     low:{n:'Low tap',loss:function(f){return f<100?0:24},rip:[0,40],ing:-50,only:0,
@@ -63,7 +74,7 @@ var RF=(function(){
     seen(c,k).forEach(function(x){var d=F[x.t];l+=d.loss(f)+d.rip[0]*Math.sin(2*Math.PI*f*d.rip[1]/418+x.at)}); return l}
   // noise from a leak at x loses everything between x and the meter, so loss can hide ingress
   function behind(c,k,x,f){return Math.max(0,loss({drop:c.drop,in1:c.in1,ways:c.ways,in2:c.in2,faults:c.faults.filter(function(y){return y!==x&&y.at<=x.at})},x.at,f)-loss(c,k,f))}
-  function src(x){return F[x.t].src||F[x.t].ing}
+  function src(x){return x.src||F[x.t].src||F[x.t].ing}
   function meas(c,k){
     var ch=CH.map(function(q,i){var f=q.f,lv=c.tap[0]+(c.tap[1]-c.tap[0])*(f-108)/891-loss(c,k,f)+.6*jit(c,k,i), n=p10(-(41+1.2*jit(c,k,i+500)))+p10(-(lv+49));
       seen(c,k).forEach(function(x){var a=F[x.t].ing;if(a>-30)n+=p10(a-lv)*(g(f,630,15)+.8*g(f,738,9))});
