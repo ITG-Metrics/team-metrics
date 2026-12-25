@@ -2019,7 +2019,21 @@ section.mod.xmt .card{grid-column:1/-1 !important}
     $('lg-db').addEventListener('input',upd); upd();
   })();
   </script>
-  <div class="card" id="bal-card">
+  <div class="card" id="db-worth" style="grid-column:1/-1">
+    <style>
+      #db-worth{--w:var(--acc)} #db-worth .dw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 32px;margin-top:12px;align-items:start} @media(max-width:760px){#db-worth .dw{grid-template-columns:minmax(0,1fr)}}
+      #db-worth table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums} #db-worth :is(th,td){text-align:left;white-space:nowrap;padding:9px 10px 9px 0;border-bottom:1px solid var(--line);font-size:15px} #db-worth th{font-size:13px;font-weight:500;color:var(--mut)} #db-worth td:first-child{font-weight:600;white-space:nowrap}
+      #db-worth h4{margin:0 0 2px;font-size:17px} #db-worth .dw small{display:block;color:var(--mut);font-size:13px;line-height:1.5}
+      #db-worth .bw{margin-top:12px} #db-worth .bw div{display:flex;justify-content:space-between;gap:10px;font-size:15px} #db-worth .bw span:last-child{color:var(--mut);white-space:nowrap;font-variant-numeric:tabular-nums} #db-worth .bw b{color:var(--ink);font-weight:600}
+      #db-worth .bw i{display:block;height:10px;margin-top:5px;border-radius:3px;background:linear-gradient(var(--w),var(--w)) 0/var(--p) 100% no-repeat color-mix(in srgb,var(--ink) 14%,transparent)}
+    </style>
+    <h3>¿Cuánta señal es eso en realidad?</h3>
+    <p>Con los dB solo sumas y restas, pero ayuda saber cuánto vale ese número. Pasar de 0 a +3 dBmV <span class="k">no es 3 veces la señal, es el doble</span>. La lectura sube 3 porque el dBmV cuenta los dB por encima o por debajo de 1 milivoltio.</p>
+    <div class="dw"><div><table><thead><tr><th>En tu medidor</th><th>Potencia</th><th>Voltaje</th></tr></thead><tbody><tr><td>+20 dBmV</td><td>100×</td><td>10 mV</td></tr><tr><td>+10 dBmV</td><td>10×</td><td>3.2 mV</td></tr><tr><td>+6 dBmV</td><td>4×</td><td>2 mV</td></tr><tr><td>+3 dBmV</td><td>2×</td><td>1.4 mV</td></tr><tr><td>0 dBmV</td><td>el punto de partida</td><td>1 mV</td></tr><tr><td>−3 dBmV</td><td>la mitad</td><td>0.7 mV</td></tr><tr><td>−10 dBmV</td><td>1/10</td><td>0.3 mV</td></tr></tbody></table><small style="margin-top:10px">Funciona desde cualquier punto: de +7 a +10 se duplica la potencia, y de −10 a −7 también. 0 dBmV no es “sin señal”, y un número negativo tampoco. El voltaje necesita 6 dB para duplicarse.</small></div>
+    <div><h4>Lo que te deja cada pieza</h4><small>Parte de la potencia de la señal que sale del otro lado.</small><div class="bw"><div><span>Conector malo</span><span>−3 dB · <b>más o menos la mitad</b></span></div><i style="--p:50%"></i></div><div class="bw"><div><span>Splitter de 2</span><span>−3.5 dB · <b>45%</b></span></div><i style="--p:45%"></i></div><div class="bw"><div><span>Splitter de 3, balanceado</span><span>−5.5 dB · <b>28%</b></span></div><i style="--p:28%"></i></div><div class="bw"><div><span>100 pies de RG6, parte alta</span><span>−6 dB · <b>25%</b></span></div><i style="--p:25%"></i></div><div class="bw"><div><span>Splitter de 4</span><span>−7 dB · <b>20%</b></span></div><i style="--p:20%"></i></div></div></div>
+    <div class="take" style="margin-top:16px"><b>¿Pasa por un pelo?</b> Un módem en −11 dBmV pasa el PHT, pero apenas. Quita un splitter de 2 que nadie necesita y marca −7.5. Parece un cambio pequeño, pero ahora al módem le llega <b>más del doble de la potencia</b>. Además no tiene que transmitir tan fuerte, porque la subida perdía los mismos 3.5 dB.</div>
+  </div>
+  <div class="card" id="bal-card" style="grid-column:1/-1">
     <h3>Splitters balanceados y desbalanceados</h3>
     <p>Todo splitter divide la señal, pero no siempre por igual. <span class="k">Lee la pérdida impresa al lado de cada puerto</span>: eso es lo que pierde la señal en esa salida, y es el número que sumas.</p>
     <div class="collist plain">
@@ -8893,7 +8907,7 @@ function grpLabel(g){ return g.n+' · '+g.name; }
         ['¿Qué es el tap?',['La caja en el hardline donde se conecta tu drop','La fuente de poder del módem','Un splitter dentro de la casa'],'El tap saca un poquito de señal del hardline para cada casa.']],
       talk:[['¿Con qué equipo habla de regreso cada módem del nodo?',['El CMTS','El tap','La caja de TV'],'El CMTS maneja el nodo: reparte los canales, le marca el tiempo a cada módem y los escucha a todos.'],
         ['Una casa tiene un conector malo dejando entrar ruido. ¿A quién puede afectar?',['A cada módem del nodo','Solo a esa casa','Solo a las TVs de esa casa'],'La subida es compartida. El ruido que entra en una casa cae en la subida de todos.']],
-      decibel:[['Puerto del tap +10 dBmV, luego un splitter de 4 salidas (−7). ¿Qué llega a cada pata?',['+3 dBmV','+17 dBmV','+1.4 dBmV'],'En dB solo restas: 10 − 7 = 3.'],
+      decibel:[['Quitas un splitter de 2 que nadie necesita y el módem pasa de −11 a −7.5 dBmV. ¿Qué pasó con la potencia de su señal?',['Subió a más del doble','Subió como 3%','Casi nada, ya estaba pasando'],'3 dB es el doble, así que 3.5 dB es un poco más del doble.'],['Puerto del tap +10 dBmV, luego un splitter de 4 salidas (−7). ¿Qué llega a cada pata?',['+3 dBmV','+17 dBmV','+1.4 dBmV'],'En dB solo restas: 10 − 7 = 3.'],
         ['¿Qué significa −10 dB en potencia?',['Una décima parte','La mitad','10 watts menos'],'Cada −10 dB es una décima parte de la potencia. −3 dB es como la mitad.']],
       'rx-tx':[['En nuestra planta mid-split, ¿más o menos en qué frecuencia empieza la bajada?',['108 MHz','42 MHz','1 GHz'],'La subida llega hasta unos 85 MHz, y la bajada empieza por encima, en 108.'],
         ["¿Qué te dice el TX?", ["Qué tan fuerte tiene que hablar el módem para que lo oigan", "Cuánta señal le llega al módem", "Qué tan limpia está la señal"], "El TX es la subida: el módem lo sube para compensar la pérdida del camino de regreso."]],

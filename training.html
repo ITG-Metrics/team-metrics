@@ -2021,7 +2021,21 @@ section.mod.xmt .card{grid-column:1/-1 !important}
     $('lg-db').addEventListener('input',upd); upd();
   })();
   </script>
-  <div class="card" id="bal-card">
+  <div class="card" id="db-worth" style="grid-column:1/-1">
+    <style>
+      #db-worth{--w:var(--acc)} #db-worth .dw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 32px;margin-top:12px;align-items:start} @media(max-width:760px){#db-worth .dw{grid-template-columns:minmax(0,1fr)}}
+      #db-worth table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums} #db-worth :is(th,td){text-align:left;white-space:nowrap;padding:9px 10px 9px 0;border-bottom:1px solid var(--line);font-size:15px} #db-worth th{font-size:13px;font-weight:500;color:var(--mut)} #db-worth td:first-child{font-weight:600;white-space:nowrap}
+      #db-worth h4{margin:0 0 2px;font-size:17px} #db-worth .dw small{display:block;color:var(--mut);font-size:13px;line-height:1.5}
+      #db-worth .bw{margin-top:12px} #db-worth .bw div{display:flex;justify-content:space-between;gap:10px;font-size:15px} #db-worth .bw span:last-child{color:var(--mut);white-space:nowrap;font-variant-numeric:tabular-nums} #db-worth .bw b{color:var(--ink);font-weight:600}
+      #db-worth .bw i{display:block;height:10px;margin-top:5px;border-radius:3px;background:linear-gradient(var(--w),var(--w)) 0/var(--p) 100% no-repeat color-mix(in srgb,var(--ink) 14%,transparent)}
+    </style>
+    <h3>How much signal is that, really?</h3>
+    <p>You only ever add and subtract dB, but it helps to know what the number is worth. Going from 0 to +3 dBmV <span class="k">isn't 3 times the signal, it's double</span>. The reading goes up by 3 because dBmV counts dB above or below 1 millivolt.</p>
+    <div class="dw"><div><table><thead><tr><th>On your meter</th><th>Power</th><th>Voltage</th></tr></thead><tbody><tr><td>+20 dBmV</td><td>100×</td><td>10 mV</td></tr><tr><td>+10 dBmV</td><td>10×</td><td>3.2 mV</td></tr><tr><td>+6 dBmV</td><td>4×</td><td>2 mV</td></tr><tr><td>+3 dBmV</td><td>2×</td><td>1.4 mV</td></tr><tr><td>0 dBmV</td><td>the starting point</td><td>1 mV</td></tr><tr><td>−3 dBmV</td><td>half</td><td>0.7 mV</td></tr><tr><td>−10 dBmV</td><td>1/10</td><td>0.3 mV</td></tr></tbody></table><small style="margin-top:10px">It works from any starting point: +7 to +10 doubles the power, and so does −10 to −7. 0 dBmV isn't "no signal", and neither is a negative number. Voltage takes 6 dB to double.</small></div>
+    <div><h4>What each part leaves you</h4><small>Share of the signal power that comes out the other side.</small><div class="bw"><div><span>Bad fitting</span><span>−3 dB · <b>about half</b></span></div><i style="--p:50%"></i></div><div class="bw"><div><span>2-way splitter</span><span>−3.5 dB · <b>45%</b></span></div><i style="--p:45%"></i></div><div class="bw"><div><span>3-way splitter, balanced</span><span>−5.5 dB · <b>28%</b></span></div><i style="--p:28%"></i></div><div class="bw"><div><span>100 ft of RG6, high end</span><span>−6 dB · <b>25%</b></span></div><i style="--p:25%"></i></div><div class="bw"><div><span>4-way splitter</span><span>−7 dB · <b>20%</b></span></div><i style="--p:20%"></i></div></div></div>
+    <div class="take" style="margin-top:16px"><b>Passing by a hair?</b> A modem at −11 dBmV passes PHT, but barely. Take out a 2-way splitter nobody needs and it reads −7.5. That looks like a small change, but the modem now gets <b>more than double the signal power</b>. It also doesn't have to transmit as hard, because the upstream was losing the same 3.5 dB.</div>
+  </div>
+  <div class="card" id="bal-card" style="grid-column:1/-1">
     <h3>Balanced vs unbalanced splitters</h3>
     <p>Every splitter divides the signal, but not always evenly. <span class="k">Read the loss printed next to each port</span>: that's what the signal loses on that leg, and it's the number you add up.</p>
     <div class="collist plain">
@@ -8923,7 +8937,7 @@ function grpLabel(g){ return g.n+' · '+g.name; }
         ['What is the tap?',['The box on the hardline where your drop connects','The modem’s power supply','A splitter inside the house'],'The tap pulls a little signal off the hardline for each house.']],
       talk:[['Which device does every modem on the node talk back to?',['The CMTS','The tap','The TV box'],'The CMTS runs the node: it hands out channels, times every modem, and listens to all of them.'],
         ['One house has a bad fitting letting noise in. Who can it hurt?',['Every modem on the node','Only that house','Only the TVs in that house'],'The upstream is shared. Noise that gets in at one house lands on everyone’s upstream.']],
-      decibel:[['Tap port +10 dBmV, then a 4-way splitter (−7). What reaches each leg?',['+3 dBmV','+17 dBmV','+1.4 dBmV'],'In dB you just subtract: 10 − 7 = 3.'],
+      decibel:[['You take out a 2-way splitter nobody needs and the modem goes from −11 to −7.5 dBmV. What happened to its signal power?',['It more than doubled','It went up about 3%','Almost nothing, it was passing already'],'3 dB is double, so 3.5 dB is a little more than double.'],['Tap port +10 dBmV, then a 4-way splitter (−7). What reaches each leg?',['+3 dBmV','+17 dBmV','+1.4 dBmV'],'In dB you just subtract: 10 − 7 = 3.'],
         ['What does −10 dB mean in power?',['One tenth','Half','10 less watts'],'Every −10 dB is a tenth of the power. −3 dB is about half.']],
       'rx-tx':[['Downstream starts at about what frequency on our mid-split plant?',['108 MHz','42 MHz','1 GHz'],'Upstream runs up to about 85 MHz, and downstream starts above it at 108.'],
         ["What does TX tell you?", ["How loud the modem has to talk to be heard", "How much signal reaches the modem", "How clean the signal is"], "TX is the upstream: the modem raises it to make up for loss on the way back."]],
