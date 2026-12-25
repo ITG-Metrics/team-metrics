@@ -72,13 +72,13 @@ function draw(){
  $('house').innerHTML=RF.house({kind:S.kind,at:S.cur,done:d,faults:S.done?S.all:[]});
  $('pts').innerHTML='<div class="sph" aria-hidden="true"><span></span><span>Spot</span><span>603 MHz</span><span>Signal</span><span>Ingress</span></div>'+spots().map(k=>{const n=ptn(k),on=S.seen.includes(k)||S.cur===k,r=on&&mark(live(),k),f=on?r.bad.map(x=>SHORT[x.id]).join(', '):'',v=on?r.m.ch.find(q=>q.f===603).lvl:0;
   return`<button class="sp" data-k="${k}" aria-pressed="${S.cur===k}"><i>${num(k)}</i><b>${n}</b>${on?`<span class="n">${v<=-40?'No signal':(v>0?'+':'')+v.toFixed(1)}</span><span class="f ${f?'err':'good'}" title="${r.bad.map(x=>x.n).join(', ')}">${f?'Fails: '+f:'Passes'}</span>${k<4?`<span class="${r.m.ing>-40?'err':'good'}">${r.m.ing>-40?'Noise':'Clean'}</span>`:'<span class="u">–</span>'}`:'<span class="u">–</span><span class="u">–</span><span class="u">–</span>'}</button>`}).join('');
- $('note').textContent=S.done?'Job closed. Hook up anywhere to look around.':S.fixed.length?(S.seen.length?'':'Your old scans don’t count anymore. Hook up again to prove the fix.'):S.seen.length?'':'Pick a numbered spot to hook up your meter. 3 hook-ups or fewer earns full marks for speed.';
- if(S.seen.length&&!S.done&&!S.fixed.length)$('mode').insertAdjacentHTML('beforeend',`<span class="sm">Hook-ups used: <b>${S.seen.length}</b> (3 or fewer is best)</span>`);
+ $('note').textContent=S.done?'Job closed. Hook up anywhere to look around.':S.fixed.length?(S.seen.length?'':'Your old scans don’t count anymore. Hook up again to prove the fix.'):S.seen.length?'':'Pick a numbered spot to hook up your meter. Work your way from the tap to the outlet and get a reading at every spot.';
+ if(S.seen.length&&!S.done&&!S.fixed.length)$('mode').insertAdjacentHTML('beforeend',`<span class="sm">Spots checked: <b>${S.seen.length}</b> of ${spots().length}</span>`);
  fit();
  const nums='<div class="nums" role="group" aria-label="Move the meter to">'+spots().map(k=>`<button data-k="${k}" aria-pressed="${S.cur===k}" aria-label="${num(k)}. ${ptn(k)}">${num(k)}</button>`).join('')+'</div>';
  if(S.cur<0)$('meter').innerHTML=`<div class="mh"><h2>Your meter</h2></div><div class="scr empty">Not connected. ${S.done?'Hook up again to see what it looked like.':S.fixed.length?'The repair is done. Is the line clean now?':'Hook up at the spot you’d test first.'}</div>`;
  else{const k=S.cur,cc=live(),r=mark(cc,k);
-  $('meter').innerHTML=nums+`<div class="mh"><h2>Meter at: ${ptn(k).toLowerCase()}</h2>${k===2?`<button data-iso aria-pressed="${S.iso}" title="Doesn’t count as a hook-up. Watch what the ingress does.">${S.iso?'Hook the other legs back up':'Unhook and cap the other legs'}</button>`:''}</div><p class="see"><b>What you see:</b> ${look(k)}${S.iso?' <b>'+(k===2?'Only the modem’s leg is connected now.':'The other legs are still unhooked and capped.')+'</b>':''}</p>
+  $('meter').innerHTML=nums+`<div class="mh"><h2>Meter at: ${ptn(k).toLowerCase()}</h2>${k===2?`<button data-iso aria-pressed="${S.iso}" title="Watch what the ingress does.">${S.iso?'Hook the other legs back up':'Unhook and cap the other legs'}</button>`:''}</div><p class="see"><b>What you see:</b> ${look(k)}${S.iso?' <b>'+(k===2?'Only the modem’s leg is connected now.':'The other legs are still unhooked and capped.')+'</b>':''}</p>
   <div class="gr"><div><h3>${['Signal arriving here','Signal from the tap port'][k?0:1]}</h3><div class="scr"><svg id="sc" role="img" aria-label="Channel scan at: ${ptn(k).toLowerCase()}"></svg></div><p class="key"><span>Bars: level, dBmV (left)</span><span>Dots: MER, dB (right)</span><span>Red lines: PHT fail lines</span></p></div><div><h3>${['Ingress toward the modem','Ingress into the drop'][k?0:1]}</h3>${k<4?'<div class="scr"><svg id="in" role="img" aria-label="Ingress scan"></svg></div>':`<div class="scr none" style="min-height:${GH+8}px">Nothing past the outlet but the modem, so there’s nothing to scan from here.</div>`}</div></div><div class="tiles" id="ti"></div>`;
   RF.scan($('sc'),r.m,{h:GH});$('ti').innerHTML=tiles(r.b,k<4?RF.ingress($('in'),cc,k,0,{h:GH}):null)}
  S.done?result():ask()}
@@ -93,7 +93,9 @@ function firstGrade(){
  const n=S.seen.length,h=k=>S.seen.includes(k),hit=S.all.find(x=>ansOf(x)===S.where),pf=hit&&hit.proof,at=hit?ansOf(hit):S.at,place=!!hit||(S.at<0&&S.where<0),cause=place&&(S.at<0||S.cause===hit.t);
  const proof=S.at<0?h(4):at===0?h(0):pf?h(pf[0])&&h(pf[1]):h(at)&&h(prev(at)),pa=pf?pf[0]:prev(at),pb=pf?pf[1]:at;
  const need=S.at<0?'Prove the RF is good at the outlet':at===0?'Test straight off the tap port':`Test both sides: ${ptn(pa).toLowerCase()} and ${ptn(pb).toLowerCase()}`;
- return{hit,at,place,cause,n,lines:[['Right spot',place?45:0,45],['Right cause',cause?20:0,20],['Proof. '+need,proof?15:0,15],[`Speed. You used ${n} hook-up${n>1?'s':''}, target 3`,place?(n<=3?10:n===4?5:0):0,10]]}}
+ // checking the whole line earns points; how many scans it takes doesn't matter (Dillon, Dec 25). The splitter output is optional: many techs go straight to the outlet
+ const main=spots().filter(k=>k!==3),miss=main.filter(k=>!h(k));
+ return{hit,at,place,cause,n,lines:[['Right spot',place?45:0,45],['Right cause',cause?20:0,20],['Proof. '+need,proof?15:0,15]].concat(at===0?[]:[['Checked the whole line'+(miss.length?'. Missed: '+miss.map(k=>ptn(k).toLowerCase()).join(', '):''),miss.length?miss.length===1?5:0:10,10]])}}
 function submit(){
  if(!S.fixed.length){S.first=firstGrade();
   if(S.first.place&&S.first.cause&&S.where>0){fix(S.first.hit);return}

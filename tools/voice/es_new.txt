@@ -45,10 +45,10 @@ Empieza por lo que dice el cliente, arriba. Es una pista, no la respuesta. Despu
 
 Hazlo como en un trabajo de verdad. Encuentra el último punto donde está bien y el primero donde está mal. El problema está entre esos dos. Si ya está mal en el puerto del tap, es planta. Si todo pasa hasta la salida, no es RF.
 
-En el splitter puedes desconectar y terminar las otras patas. Si el ingress se va, venía de una de esas patas. Eso no cuenta como conexión.
+En el splitter puedes desconectar y terminar las otras patas. Si el ingress se va, venía de una de esas patas.
 
 Cuando ya sepas, ve a Toma la decisión. Escoge dónde está el problema, y después escoge qué es. Si arreglaste algo, no cierres el trabajo todavía. Conéctate otra vez y demuestra que la línea quedó limpia. Algunas llamadas tienen un segundo problema escondido detrás del primero.
 
-Encontrar el lugar correcto es lo que más puntos vale. También ganas puntos por la causa correcta, por probar los dos lados del problema, por escanear después del arreglo, y por usar tres conexiones o menos antes de decidir. Si adivinas y cambias algo que no estaba malo, te cuesta puntos.
+Encontrar el lugar correcto es lo que más puntos vale. También ganas puntos por la causa correcta, por probar los dos lados del problema, por escanear después del arreglo. Si adivinas y cambias algo que no estaba malo, te cuesta puntos.
 
 Después de cada llamada vas a ver tu puntaje y lo que se te pasó. Necesitas un promedio de ochenta entre las cinco. Haz las cinco de una vez, porque si sales de la página, el examen empieza de nuevo. Si no pasas, lee las notas y hazlo otra vez, las veces que necesites. Cuando pases, ya estás listo para el examen final.
