@@ -1,0 +1,38 @@
+/* The virtual trouble call and the skills test (trouble-call.html, trouble-call-es.html). Dec 25, 2026 (Dillon): everything you read while testing is in one view.
+   Left: the customer, the picture and one line per spot. Right: the meter. Under them: the decision. fit() in the page sets --hh (picture) and the graph height from the window. */
+main{gap:12px;max-width:1420px}.in main{padding:2px 2px 8px}
+#mode{scroll-margin-top:10px;min-height:24px}.in #mode{scroll-margin-top:28px;padding-right:400px}#mode .sm{margin-left:4px}
+.bench{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.22fr);gap:12px;align-items:stretch}
+.bench>.card{padding:14px 16px}.bench>.card>div:first-child{margin-top:0}
+.wo{display:grid;gap:0}.wo q{font-size:18px;font-weight:600;line-height:1.35;quotes:"“" "”"}
+.house{max-width:calc(var(--hh,230px)*2.4516);margin:8px auto 0}
+.spots{margin-top:8px;display:grid;gap:2px}
+.sp,.sph{display:grid;grid-template-columns:22px minmax(0,1.25fr) 58px minmax(0,1.2fr) 58px;gap:0 10px;align-items:center;font-size:14px;line-height:1.25}
+.sph{padding:0 10px;font-size:13px;color:var(--mut)}
+.sp{width:100%;min-height:36px;padding:3px 10px;font-weight:400}.sp b{font-weight:600}.sp i{font-style:normal;font-weight:700;color:var(--mut)}.sp span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sp .n{font-variant-numeric:tabular-nums;font-weight:600}
+.sp .u{color:var(--mut)}.sp[aria-pressed=true] :is(i,.u){color:inherit}.sp[aria-pressed=true] .good{color:#5fe0a0}.sp[aria-pressed=true] .err{color:#ff9a76}
+html[data-mode=dark] .sp[aria-pressed=true] .good{color:#0b7a4e}html[data-mode=dark] .sp[aria-pressed=true] .err{color:#b3350a}
+.sp .f{font-size:13.5px;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+#note{margin:8px 0 0;max-width:none}#note:empty{display:none}
+#meter{display:flex;flex-direction:column}.mh{display:flex;align-items:center;gap:6px 12px;min-height:32px;flex-wrap:wrap}.mh h2{margin:0;font-size:19px}.mh button{min-height:32px;padding:4px 12px;font-size:14px;margin-left:auto}
+.nums{display:none}
+.see{margin:2px 0 8px;max-width:none;font-size:15px;line-height:1.4}
+.gr{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:12px}.gr h3{font-size:14px;margin:0 0 4px}.gr .scr{padding:6px 4px 2px}.gr .none{display:grid;place-content:center;text-align:center;padding:16px;color:#c3ccd8;font-size:14px}
+.key{font-size:12.5px;margin:4px 0 0;gap:0 12px}.gr h3{white-space:nowrap}
+.tiles{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:8px}
+.tile{padding:6px 10px}.tile span{font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tile .hd .st{flex:none}.tile .hd{display:flex;align-items:baseline;justify-content:space-between;gap:6px}
+.tile b{font-size:17px;white-space:nowrap;letter-spacing:-.025em}.tile small{font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tile.look{background:color-mix(in srgb,var(--warn) 13%,var(--panel))}.tile.look :is(b,.st){color:var(--warn)}
+.empty{flex:1;display:grid;place-content:center;min-height:220px;padding:34px 18px;text-align:center;color:#c3ccd8}
+#call{padding:10px 16px 12px}.ch{display:flex;align-items:center;flex-wrap:wrap;gap:4px 12px;margin-bottom:6px}.ch h2,.ch h3{margin:0}.ch h2{font-size:19px}.ch .go{margin-left:auto;min-height:36px;padding:5px 14px}.ch .sm+.go{margin-left:0}.ch .sm{margin-left:auto}
+.opts{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}.opts button{font-size:14px;line-height:1.25;padding:6px 10px}.opts+h3{margin:10px 0 6px}
+.score{display:flex;gap:18px;align-items:center;flex-wrap:wrap}.score>b{font-size:60px;line-height:1;font-variant-numeric:tabular-nums}.rs{background:var(--panel2);border-radius:10px;padding:10px 12px;margin-bottom:16px}
+.pt{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;margin:0 0 12px;max-width:520px}.pt b{text-align:right;font-variant-numeric:tabular-nums}
+html:not(.in) .top{max-width:1420px}
+@media(min-width:860px){html:not(.in) .top a{padding:6px 0}html:not(.in) main{padding-top:0}html:not(.in) .ttl{display:flex;align-items:baseline;gap:14px}html:not(.in) .ttl h1{font-size:24px;margin:0}html:not(.in) .ttl p{margin:0;color:var(--mut);font-size:15px}}
+@media(min-width:860px) and (max-width:1120px){.key{font-size:12px;gap:0 8px}.key span:last-child{display:none}.sp .f{font-size:12.5px;line-height:1.2}.see{font-size:14px;margin-bottom:6px}.opts button{font-size:13.5px;padding:5px 8px;line-height:1.2}.tile{padding:6px 8px}.tile b{font-size:14.5px;letter-spacing:-.04em}.tile span,.tile small{font-size:12px;letter-spacing:-.03em}.tile .hd{gap:3px}.tile .st{font-size:11.5px}}
+@media(min-width:1121px) and (max-width:1260px){.tile b{font-size:16px}.tile .hd{gap:4px}}
+@media(pointer:coarse){.sp{min-height:44px}.mh button{min-height:44px}}
+@media(max-width:859px){.in #mode{padding-right:0}.bench,.gr{grid-template-columns:minmax(0,1fr)}.sp,.sph{grid-template-columns:18px minmax(0,1.2fr) 48px minmax(0,1fr) 52px;gap:0 8px}.sp{min-height:44px;padding:4px 8px}.sph{padding:0 8px}
+ #meter{scroll-margin-top:8px}.in #meter{scroll-margin-top:112px}.nums,.mh,.see{order:-2}.tiles{order:-1;margin:0 0 10px}.key{display:none}.see{font-size:14px;margin:4px 0 8px}.nums{display:flex;gap:6px;width:100%}.nums button{flex:1;min-height:44px;margin:0;padding:0;text-align:center;font-size:16px;font-weight:700}.mh button{margin-left:0}
+ .tiles{grid-template-columns:1fr 1fr}.empty{min-height:110px}.opts{grid-template-columns:1fr 1fr}.ch .go{margin-left:0}.ch .sm{margin-left:0}}

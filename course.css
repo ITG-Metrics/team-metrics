@@ -370,3 +370,5 @@ html.v3.v3 .v2-tile>span:first-child svg{width:22px!important;height:22px!import
 /* Field tools: equipment checklist (Dec 24), and no lesson links at the bottom of the tools page */
 @media(min-width:621px){html.v2 #eq-stock .tl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}html.v2 #eq-stock .tl-grid>.tl-card{display:grid;grid-template-columns:104px minmax(0,1fr);align-items:stretch}html.v2 #eq-stock .tl-ph{width:104px;height:auto;min-height:104px;aspect-ratio:auto;background:#fff;display:grid;place-items:center;padding:6px}html.v2 #eq-stock .tl-ph img{width:92px;height:92px;object-fit:contain}}
 html.v2 body.toolmode #pnav{display:none!important}
+/* skills test and checkpoint: on wide screens the voiceover bar sits at the right, on the same line as "Call 1 of 5", so the whole bench fits (Dec 25) */
+@media(min-width:1000px){html.v2 :is(#m-skills,#m-ck-3)>.vo{margin-left:auto}}
