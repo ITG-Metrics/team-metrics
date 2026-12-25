@@ -392,3 +392,12 @@ html.big.big.big section.mod.lab>.labl.labl{position:fixed;inset:0 0 auto;z-inde
 html.v3 .card:has(>.eq-grid:not(.eq-grid4)){container-type:inline-size}
 @container (min-width:960px){html.v3 .eq-grid.eq-grid:not(.eq-grid4){grid-template-columns:repeat(5,minmax(0,1fr))}}
 @container (max-width:959px){html.v3 .eq-grid.eq-grid:not(.eq-grid4){grid-template-columns:minmax(0,1fr);gap:8px}html.v3 .eq-grid:not(.eq-grid4) .eq-card.eq-card{display:grid;grid-template-columns:minmax(104px,32%) minmax(0,1fr);align-items:stretch}html.v3 .eq-grid:not(.eq-grid4) .eq-ph.eq-ph{height:100%;min-height:150px;aspect-ratio:auto;background:#fff;border-radius:0;display:grid;place-items:center;overflow:hidden}html.v3 .eq-grid:not(.eq-grid4) .eq-ph.eq-ph img{width:100%;height:100%;max-height:200px;object-fit:contain}html.v3 .eq-grid:not(.eq-grid4) .eq-tx.eq-tx{padding:12px 14px 14px}}
+/* Sliders: rounded square handle and a squared bar, like the buttons (Dillon, Dec 25). The handle paints the filled part, so values set by script need no extra code */
+html.v3 input[type=range]{-webkit-appearance:none;appearance:none;height:28px;padding:0;border:0;background:none;overflow:hidden;cursor:pointer;border-radius:6px;--slb:color-mix(in srgb,var(--ink) 20%,var(--bg))}
+html.v3 input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:3px;background:var(--slb)}
+html.v3 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;margin-top:-6px;border:0;border-radius:6px;background:var(--sl);border-image:linear-gradient(var(--sl),var(--sl)) 0 fill/6px 0/0 0 0 100vw}
+html.v3 input[type=range]::-moz-range-track{height:8px;border-radius:3px;background:var(--slb)}
+html.v3 input[type=range]::-moz-range-progress{height:8px;border-radius:3px;background:var(--sl)}
+html.v3 input[type=range]::-moz-range-thumb{width:20px;height:20px;border:0;border-radius:6px;background:var(--sl)}
+html.v3 input[type=range]:focus-visible{outline:0!important}html.v3 input[type=range]:focus-visible::-webkit-slider-thumb{outline:2px solid var(--bg);outline-offset:-6px}html.v3 input[type=range]:focus-visible::-moz-range-thumb{outline:2px solid var(--bg);outline-offset:-6px}html.v3 input[type=range]:disabled{opacity:.45;cursor:default}
+html.v3 input[type=range]{--sl:var(--acc)}html.v3 .adv-calc input[type=range],html.v3 .pq input[type=range]{--sl:var(--hue,var(--acc))}html.v3 #ql input[type=range]{--sl:var(--c,var(--acc))}html.v3 :is(#s3d,#s3b) input[type=range]{--sl:var(--c,#3ddc97);--slb:rgb(255 255 255/.2)}

@@ -10,6 +10,16 @@
 label.sl{display:grid;grid-template-columns:1fr auto;font-weight:600;gap:0 10px}input[type=range]{grid-column:1/-1;width:100%;height:40px;margin:0;accent-color:var(--acc)}
 .pts{align-items:stretch}@media(max-width:760px){.parts{grid-template-columns:1fr 1fr}.parts button{font-size:15px;line-height:1.25;padding:8px 10px}}.see{display:grid;gap:10px;margin-top:14px}.see p{margin:0}
 .place{background:color-mix(in srgb,#6aa7ff 18%,var(--panel));border-radius:12px;padding:12px;margin-top:12px}
+
+/* Sliders: rounded square handle and a squared bar, like the buttons (Dillon, Dec 25). The handle paints the filled part, so values set by script need no extra code */
+input[type=range]{-webkit-appearance:none;appearance:none;height:28px;padding:0;border:0;background:none;overflow:hidden;cursor:pointer;border-radius:6px;--slb:color-mix(in srgb,var(--ink) 20%,var(--bg))}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:3px;background:var(--slb)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;margin-top:-6px;border:0;border-radius:6px;background:var(--sl);border-image:linear-gradient(var(--sl),var(--sl)) 0 fill/6px 0/0 0 0 100vw}
+input[type=range]::-moz-range-track{height:8px;border-radius:3px;background:var(--slb)}
+input[type=range]::-moz-range-progress{height:8px;border-radius:3px;background:var(--sl)}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border:0;border-radius:6px;background:var(--sl)}
+input[type=range]:focus-visible{outline:0!important}input[type=range]:focus-visible::-webkit-slider-thumb{outline:2px solid var(--bg);outline-offset:-6px}input[type=range]:focus-visible::-moz-range-thumb{outline:2px solid var(--bg);outline-offset:-6px}input[type=range]:disabled{opacity:.45;cursor:default}
+input[type=range]{--sl:var(--acc)}
 </style></head><body>
 <nav class="top"><a href="training.html#lab-drop">← Back to the course</a></nav>
 <main>
