@@ -66,3 +66,6 @@ html:not(.in) .top{max-width:1420px}
 @media(max-width:1200px){.in #demo li span{display:none}.in #demo li button{min-height:36px}}
 @media(max-width:859px){#mode .wd{margin-left:4px}.in #demo ol{margin-right:0}#demo ol{gap:4px}#demo li span{display:none}#demo li button{min-height:44px;padding-top:10px}.dl{flex-wrap:wrap;gap:8px}.dl p{order:-1;flex:1 0 100%;font-size:16px;min-height:5.6em;align-items:flex-start}.dl :is(button,a){min-height:44px}}
 @media(prefers-reduced-motion:reduce){#ring{transition:none}}
+/* clues: on the meter, and kept above the answers */
+.see.hot,.notes .hot{background:color-mix(in srgb,#f0a832 22%,transparent);border-radius:8px;padding:8px 12px;color:var(--ink);font-size:15.5px;font-weight:500}.see.hot{margin:4px 0 10px}
+.notes{padding-bottom:10px;margin-bottom:10px;border-bottom:1px solid var(--line)}.notes h3{margin:0 0 6px}.notes p{margin:4px 0 0;max-width:none;line-height:1.4}.hot b{font-weight:650}
