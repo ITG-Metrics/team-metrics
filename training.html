@@ -2747,7 +2747,7 @@ new MutationObserver(draw2).observe(document.documentElement,{attributes:true,at
     <button class="scriptbtn" data-script="s-equip" style="margin-top:14px">🎙 Voiceover script</button>
   <div class="script" id="s-equip"><span class="lbl">Module 0.7 · ~1:25</span><p>Know what's in the house before you test it.</p><p>Start with the speed plan. Each plan has its own color: three hundred, five hundred, one gig, one point two gig and two gig. Upload depends on the node, not just the plan. If two gig is offered at the address, the node has been upgraded and gets the higher uploads. X-Class plans are the same speed up and down, and they only run on FDX nodes.</p><p>Next, the gateway: one box that's both the modem and the Wi-Fi. The XB3 is DOCSIS three point oh only, so it can't use the OFDM blocks. The XB6, XB7 and XB8 are DOCSIS three point one, and the XB7 and XB8 handle every plan up to two gig. The XB10 is DOCSIS four point oh, built for FDX nodes and X-Class plans. The color tags on each gateway show which plans it can handle.</p><p>Then the TV boxes. The XG1, the XG1 four K and the XG2 are main boxes on the coax, and OSD diagnostics only work on these. The Xid is a small add-on box on the coax, and the Xi6 has no coax at all: it runs over the home network.</p><p>Spot the gateway and the TV boxes as soon as you walk in. It tells you what to test and which tools will work.</p></div>
   <script>
-  (function(){ var z=document.getElementById('eq-zoom'); if(!z) return;
+  (function(){ var z=document.getElementById('eq-zoom'); if(!z) return; document.body.appendChild(z); /* outside the lesson, or its parts hide it */
     document.querySelectorAll('#m-equip .eq-ph').forEach(function(b){ b.addEventListener('click',function(){ var i=b.querySelector('img'); z.querySelector('img').src=i.src; z.querySelector('img').alt=i.alt; var nm=b.parentNode.querySelector('.eq-n'); z.querySelector('figcaption').textContent=nm?nm.textContent:i.alt; z.classList.add('on'); }); });
     z.addEventListener('click',function(){ z.classList.remove('on'); }); document.addEventListener('keydown',function(e){ if(e.key==='Escape') z.classList.remove('on'); }); })();
   </script>
@@ -8780,7 +8780,7 @@ function grpLabel(g){ return g.n+' · '+g.name; }
     // copy button + zoom
     document.querySelectorAll('#m-maps .vp-copy').forEach(function(b){ b.addEventListener('click',function(){ var t=$(b.getAttribute('data-copy')).textContent;
       (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){ b.textContent='Copied ✓'; setTimeout(function(){ b.textContent='Copy'; },1500); },function(){ b.textContent='Select it'; }); }); });
-    var z=$('vp-zoom'); document.querySelectorAll('#m-maps .vp-step img').forEach(function(im){ im.addEventListener('click',function(){ z.querySelector('img').src=im.src; z.querySelector('img').alt=im.alt; z.classList.add('on'); }); });
+    var z=$('vp-zoom'); document.body.appendChild(z); document.querySelectorAll('#m-maps .vp-step img').forEach(function(im){ im.addEventListener('click',function(){ z.querySelector('img').src=im.src; z.querySelector('img').alt=im.alt; z.classList.add('on'); }); });
     z.addEventListener('click',function(){ z.classList.remove('on'); });
   })();
 

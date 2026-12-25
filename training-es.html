@@ -2745,7 +2745,7 @@ new MutationObserver(draw2).observe(document.documentElement,{attributes:true,at
     <button class="scriptbtn" data-script="s-equip" style="margin-top:14px">🎙 Guion de la narración</button>
   <div class="script" id="s-equip"><span class="lbl">Módulo 0.7 · ~1:30</span><p>Conoce lo que hay en la casa antes de hacer pruebas.</p><p>Empieza con el plan de velocidad. Cada plan tiene su color: trescientos, quinientos, un giga, uno punto dos gigas y dos gigas. La subida depende del nodo, no solo del plan. Si en la dirección se ofrece el plan de dos gigas, el nodo ya fue actualizado y tiene las subidas más altas. Los planes X-Class tienen la misma velocidad de bajada y de subida, y solo funcionan en nodos FDX.</p><p>Luego, el gateway: una sola caja que es el módem y el Wi-Fi. El XB3 es solo DOCSIS tres punto cero, así que no puede usar los bloques OFDM. El XB6, el XB7 y el XB8 son DOCSIS tres punto uno, y el XB7 y el XB8 aguantan todos los planes hasta dos gigas. El XB10 es DOCSIS cuatro punto cero, hecho para nodos FDX y planes X-Class. Las etiquetas de color en cada gateway muestran qué planes aguanta.</p><p>Después, las cajas de TV. El XG1, el XG1 cuatro K y el XG2 son cajas principales conectadas al coaxial, y los diagnósticos OSD solo funcionan en estas. El Xid es una caja adicional chica en el coaxial, y el Xi6 no tiene coaxial: funciona por la red de la casa.</p><p>Identifica el gateway y las cajas de TV en cuanto entres. Así sabes qué probar y qué herramientas van a funcionar.</p></div>
   <script>
-  (function(){ var z=document.getElementById('eq-zoom'); if(!z) return;
+  (function(){ var z=document.getElementById('eq-zoom'); if(!z) return; document.body.appendChild(z); /* outside the lesson, or its parts hide it */
     document.querySelectorAll('#m-equip .eq-ph').forEach(function(b){ b.addEventListener('click',function(){ var i=b.querySelector('img'); z.querySelector('img').src=i.src; z.querySelector('img').alt=i.alt; var nm=b.parentNode.querySelector('.eq-n'); z.querySelector('figcaption').textContent=nm?nm.textContent:i.alt; z.classList.add('on'); }); });
     z.addEventListener('click',function(){ z.classList.remove('on'); }); document.addEventListener('keydown',function(e){ if(e.key==='Escape') z.classList.remove('on'); }); })();
   </script>
@@ -8750,7 +8750,7 @@ function grpLabel(g){ return g.n+' · '+g.name; }
     // copy button + zoom
     document.querySelectorAll('#m-maps .vp-copy').forEach(function(b){ b.addEventListener('click',function(){ var t=$(b.getAttribute('data-copy')).textContent;
       (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){ b.textContent='Copied ✓'; setTimeout(function(){ b.textContent='Copiar'; },1500); },function(){ b.textContent='Selecciónalo'; }); }); });
-    var z=$('vp-zoom'); document.querySelectorAll('#m-maps .vp-step img').forEach(function(im){ im.addEventListener('click',function(){ z.querySelector('img').src=im.src; z.querySelector('img').alt=im.alt; z.classList.add('on'); }); });
+    var z=$('vp-zoom'); document.body.appendChild(z); document.querySelectorAll('#m-maps .vp-step img').forEach(function(im){ im.addEventListener('click',function(){ z.querySelector('img').src=im.src; z.querySelector('img').alt=im.alt; z.classList.add('on'); }); });
     z.addEventListener('click',function(){ z.classList.remove('on'); });
   })();
 
