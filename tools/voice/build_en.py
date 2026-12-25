@@ -8,7 +8,7 @@ for b in re.split(r'^@@',open(os.path.join(HERE,'en_new.txt')).read(),flags=re.M
 AL={'impairments':'imp','localize':'loc','realscans':'rsx'}
 ORDER=[('Get started','start uniform maps xm-setup tools stock equip score xm-home ladder'),('How cable works','basics decibel rx-tx talk quality s3-ride xm-jobs xm-docsis'),
 ('Build it right','drop bond bond-1 bond-2 bond-3 bond-4 bond-5 bond-6 qcx ug mdu moca xm-drop'),('Read the meter','iscan windows tap scan split pht xm-spectrum'),
-('Troubleshoot','impairments localize pixel upstream fdx wifi realscans'),('Close it out','quiz'),
+('Troubleshoot','impairments localize pixel upstream fdx wifi realscans'),('Close it out','skills quiz'),
 ('Advanced','adv-fec adv-reflect adv-cause adv-intermit adv-leak adv-node adv-ip adv-latency adv-wifi adv-plant adv-fdx adv-air adv-cases xm-maint'),
 ('Expert','exp-math exp-ofdm exp-upstream exp-preeq exp-funnel exp-match exp-amps exp-temp exp-pnm exp-drills'),('Field tools page','toolbox calls leave')]
 def text(k):
@@ -18,7 +18,7 @@ def text(k):
     return t.replace('’',"'").replace('“','"').replace('”','"')
 def title(k):
     m=re.search(r'id="m-'+re.escape(k)+r'" data-title="([^"]*)"',PAGE)
-    return html.unescape(m[1]) if m else {'s3-ride':'3D scene: ride the signal','toolbox':'Field tools'}.get(k,'Bonding clip '+k[-1])
+    return html.unescape(m[1]) if m else {'skills':'Skills test','s3-ride':'3D scene: ride the signal','toolbox':'Field tools'}.get(k,'Bonding clip '+k[-1])
 if __name__=='__main__':
     n=sum(len(i.split()) for _,i in ORDER);out=['CABLE ACADEMY · ALL VOICEOVERS · ENGLISH','Prepared Dec 24, 2026 · %d recordings'%n,'','HOW TO SPLIT THIS FILE','- Each recording starts with a line "=== FILE: <name> ===" and ends with "=== END ===".','- Make one separate audio file per block, named exactly as the FILE line says.','- Use the same voice and speed for every block.','- Read only the text between those two lines. Do not read the FILE or END lines, or the lines that start with #.','- [pause] means a short pause of about one second. Do not read the word "pause".','- Read numbers the way they are written in words.','- Do not add a title, a number or an introduction to any recording.','']
     tot=0

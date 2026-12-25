@@ -1,5 +1,5 @@
 CABLE ACADEMY · ALL VOICEOVERS · ENGLISH
-Prepared Dec 24, 2026 · 78 recordings
+Prepared Dec 24, 2026 · 74 recordings
 
 HOW TO SPLIT THIS FILE
 - Each recording starts with a line "=== FILE: <name> ===" and ends with "=== END ===".
@@ -33,27 +33,6 @@ Full-length work pants, no shorts. And steel-toe boots that are also non-slip: w
 Tap the numbers on the photo to see each one. Look the part, and the customer trusts the work before you start.
 === END ===
 
-# Ladder & safety
-=== FILE: ladder.mp4 ===
-Most injuries in this job come from three things: ladders, power lines and the street. Let's keep you off that list.
-[pause]
-Before the ladder goes up, look up. Find every wire, and stay at least ten feet from power lines.
-[pause]
-Set it at four to one: for every four feet of height, the feet go one foot out. On firm, level ground, never on a bucket or the truck bed.
-[pause]
-On a pole, the pole sits deep in the V notch, touching both sides. Then strap the ladder to the pole before you work.
-[pause]
-On the strand, remember this: the hooks don't hold you up. Both rails rest on the strand and carry the weight. The hooks just keep you from sliding. Test the strand with your weight from the ground first. Get both hooks on. Then climb, check for voltage, and tie off. A little movement is normal. Sliding is not.
-[pause]
-Working on a drop? Unhook it at the house first, and set up on the side away from the house. If a tight line lets go, the strand jumps.
-[pause]
-Climb with three points of contact, tools on your belt, and stay centered between the rails. Wet rungs, high wind or lightning? Wait it out.
-[pause]
-At the truck: stay off the customer's driveway, back into every spot, and put a cone out every time.
-[pause]
-Drink water all day. And if a place feels unsafe, leave and call your supervisor. No job is worth getting hurt.
-=== END ===
-
 # Set up your phone
 === FILE: maps.mp4 ===
 Before your first job, get three apps on your phone: F5 Access, XM, and Tech three sixty.
@@ -65,6 +44,19 @@ Next is XM, the app that runs your meter. In the App Store it's called Optek Xfi
 Now try the plant map. With F5 connected, open XM, scroll down and tap Design Map. If the map won't load, check F5 first.
 [pause]
 Last one is Tech three sixty. That's where you see your route every day. Sign in and make sure your route shows up. If it doesn't, let your supervisor know.
+=== END ===
+
+# Getting set up
+=== FILE: xm-setup.mp4 ===
+Set the meter up right once, and it works right every day.
+[pause]
+First, check which meter you have. Look at the Ethernet port. Orange means it's the XM2-M, and that's the one you should have. If it's yellow, let your supervisor know.
+[pause]
+The XM app needs two iPhone settings: Location while using the app, and Local Network. Without those two, it won't work.
+[pause]
+Sign in every seventy two hours. You can put it off for an hour, but nothing uploads until you sign in.
+[pause]
+Take ownership of your meter while it's DOCSIS locked. That's also how a new meter gets the gig bootfile. If a new meter speed tests at about eleven megs, that's why.
 === END ===
 
 # Your tool kit
@@ -99,6 +91,19 @@ Two optional items are worth having. Staples, if you use the RB-2 stapler. And a
 Tap Loaded on each item as it goes on the truck. Your checks reset every morning.
 === END ===
 
+# Know the equipment
+=== FILE: equip.mp4 ===
+Know what's in the house before you test it.
+[pause]
+Start with the speed plan. Each plan has its own color: three hundred, five hundred, one gig, one point two gig and two gig. Upload depends on the node, not just the plan. If two gig is offered at the address, the node has been upgraded and gets the higher uploads. X-Class plans are the same speed up and down, and they only run on FDX nodes.
+[pause]
+Next, the gateway: one box that's both the modem and the Wi-Fi. The XB3 is DOCSIS three point oh only, so it can't use the OFDM blocks. The XB6, XB7 and XB8 are DOCSIS three point one, and the XB7 and XB8 handle every plan up to two gig. The XB10 is DOCSIS four point oh, built for FDX nodes and X-Class plans. The color tags on each gateway show which plans it can handle.
+[pause]
+Then the TV boxes. The XG1, the XG1 four K and the XG2 are main boxes on the coax, and OSD diagnostics only work on these. The Xid is a small add-on box on the coax, and the Xi6 has no coax at all: it runs over the home network.
+[pause]
+Spot the gateway and the TV boxes as soon as you walk in. It tells you what to test and which tools will work.
+=== END ===
+
 # Your scorecard
 === FILE: score.mp4 ===
 Three numbers decide how you're doing: tool usage, tNPS and FTR.
@@ -118,26 +123,34 @@ FTR means first time right: if a trouble call gets completed at that customer wi
 Scan after you go on the job, close on a passing PHT, and leave nothing behind that brings you back.
 === END ===
 
-# Getting set up
-=== FILE: xm-setup.mp4 ===
-Set the meter up right once, and it works right every day.
-[pause]
-First, check which meter you have. Look at the Ethernet port. Orange means it's the XM2-M, and that's the one you should have. If it's yellow, let your supervisor know.
-[pause]
-The XM app needs two iPhone settings: Location while using the app, and Local Network. Without those two, it won't work.
-[pause]
-Sign in every seventy two hours. You can put it off for an hour, but nothing uploads until you sign in.
-[pause]
-Take ownership of your meter while it's DOCSIS locked. That's also how a new meter gets the gig bootfile. If a new meter speed tests at about eleven megs, that's why.
-=== END ===
-
-# The home screen & control bar
+# The XM home screen & control bar
 === FILE: xm-home.mp4 ===
 When you open the XM app on your phone, the first thing you see is the XM home screen. It has every widget your meter can run, and the control bar across the top has the shortcuts: your job, Wi-Fi, battery, DOCSIS status, speed test mode, uploads, theme, power and settings.
 [pause]
 Tap Online to quickly re-register the meter. Tap Speed to switch the XM2 between meter mode and speed test mode.
 [pause]
 And watch the TP number at the top. Test point compensation adds back the loss of an amp or tap test point. At a customer's tap port, it should be zero.
+=== END ===
+
+# Ladder & safety
+=== FILE: ladder.mp4 ===
+Most injuries in this job come from three things: ladders, power lines and the street. Let's keep you off that list.
+[pause]
+Before the ladder goes up, look up. Find every wire, and stay at least ten feet from power lines.
+[pause]
+Set it at four to one: for every four feet of height, the feet go one foot out. On firm, level ground, never on a bucket or the truck bed.
+[pause]
+On a pole, the pole sits deep in the V notch, touching both sides. Then strap the ladder to the pole before you work.
+[pause]
+On the strand, remember this: the hooks don't hold you up. Both rails rest on the strand and carry the weight. The hooks just keep you from sliding. Test the strand with your weight from the ground first. Get both hooks on. Then climb, check for voltage, and tie off. A little movement is normal. Sliding is not.
+[pause]
+Working on a drop? Unhook it at the house first, and set up on the side away from the house. If a tight line lets go, the strand jumps.
+[pause]
+Climb with three points of contact, tools on your belt, and stay centered between the rails. Wet rungs, high wind or lightning? Wait it out.
+[pause]
+At the truck: stay off the customer's driveway, back into every spot, and put a cone out every time.
+[pause]
+Drink water all day. And if a place feels unsafe, leave and call your supervisor. No job is worth getting hurt.
 === END ===
 
 
@@ -183,8 +196,6 @@ When a modem boots, it walks the same steps every time: lock one downstream chan
 Not every channel does the same job. On our nodes, the channels below four forty one megahertz carry TV. From four forty one to six twenty seven, thirty two channels carry internet, and above that, the two OFDM blocks carry most of the speed. So a problem on the TV channels pixelates the picture, and a problem in the internet block slows the connection.
 [pause]
 Where a modem gets stuck tells you where to look. Can't lock is a downstream problem. Can't range is upstream. And online but slow can be one bad channel in the group.
-[pause]
-And because every home on a node shares the same upstream, noise leaking in at one house is heard by all of them. Low port SNR with neighbors struggling is the node. Port SNR fine but one bad modem? That's the home you're standing in.
 === END ===
 
 # Strength vs quality
@@ -213,28 +224,15 @@ At the modem, the wave comes in spinning. So how does it read the angle? It spin
 At real speed, that's about five million dots every second, on every channel. Noise pushes each dot a little off target, and that spread is what MER measures. When a dot crosses the line, the modem reads the wrong bits.
 === END ===
 
-# Know the equipment
-=== FILE: equip.mp4 ===
-Know what's in the house before you test it.
-[pause]
-Start with the speed plan. Each plan has its own color: three hundred, five hundred, one gig, one point two gig and two gig. Upload depends on the node, not just the plan. If two gig is offered at the address, the node has been upgraded and gets the higher uploads. X-Class plans are the same speed up and down, and they only run on FDX nodes.
-[pause]
-Next, the gateway: one box that's both the modem and the Wi-Fi. The XB3 is DOCSIS three point oh only, so it can't use the OFDM blocks. The XB6, XB7 and XB8 are DOCSIS three point one, and the XB7 and XB8 handle every plan up to two gig. The XB10 is DOCSIS four point oh, built for FDX nodes and X-Class plans. The color tags on each gateway show which plans it can handle.
-[pause]
-Then the TV boxes. The XG1, the XG1 four K and the XG2 are main boxes on the coax, and OSD diagnostics only work on these. The Xid is a small add-on box on the coax, and the Xi6 has no coax at all: it runs over the home network.
-[pause]
-Spot the gateway and the TV boxes as soon as you walk in. It tells you what to test and which tools will work.
-=== END ===
-
 # Jobs, uploads & the dashboard
 === FILE: xm-jobs.mp4 ===
 Pick the job before you scan, so every test lands on that account. Not on job still uploads with your location, and the job stays selected until you're a quarter mile away.
 [pause]
-Channel scans, outlet checks, speed tests and Howler results upload on their own. Ingress, quality over time, OFDM, noise and ping, you upload with the cloud button.
-[pause]
 Job photos are from the public easement, toward the equipment. If you're in doubt, don't upload it.
 [pause]
 And Team Viewer and the XM Dashboard let you and your sup find any scan later, and share it for an RTM.
+[pause]
+And to see your scans in full, open the XM Dashboard on a laptop or your phone's browser. Sign in with your BP and password the first time each day.
 === END ===
 
 # DOCSIS, Flux & QAM Analysis
@@ -258,8 +256,6 @@ Almost every fix ends the same way: re-make the fitting. Here's how to do it rig
 Cut the cable square, strip it with the right tool, fold the braid back with no stray strands, and check the center conductor: clean, straight, and flush to about an eighth of an inch past the fitting. Compress it fully and tighten it with a wrench, not your fingers. Outside, use weather-sealed fittings.
 [pause]
 Handle the cable gently: no kinks, no crushed spots, a drip loop at the entry, and terminate every port you're not using.
-[pause]
-Bond it. The ground block goes near the entry, with copper wire at least fourteen gauge, as short and straight as you can, never more than twenty feet on a house, and a green tag on both ends.
 [pause]
 Then lay out the house: the modem goes on the first splitter, not the end of a chain, and take out anything the customer doesn't use.
 [pause]
@@ -375,6 +371,17 @@ And the Loss Calculator tells you how much loss a cable should have at each freq
 
 # ---------- READ THE METER ----------
 
+# Ingress scan (every job)
+=== FILE: iscan.mp4 ===
+Run an ingress scan on every job. It's the step techs skip the most, because nothing looks wrong yet, and that's exactly why it matters. It catches damaged cable or a bad fitting before it turns into a repeat.
+[pause]
+Open the XM app and tap Ingress. Use port one, the same port you checked the tap on. Now the big one: at the tap, connect the meter to the drop going to the house, not to the tap port. That way you're testing the drop and every cable inside the house.
+[pause]
+On the graph, you want it flat, down at the floor around minus fifty. Spikes past minus forty mean something's going on in that cable. Minus thirty or higher fails, and it has to be replaced.
+[pause]
+Found something? Disconnect the house side at the ground block, terminate it, and scan again. Clean now? It's inside the house. Still dirty? It's the drop.
+=== END ===
+
 # Levels in spec
 === FILE: windows.mp4 ===
 Levels have a window, and the PHT grades you on it. For RX, every SC-QAM channel, the whole block from one oh eight to six twenty seven megahertz, fails at plus or minus twelve. So aim near zero and give yourself room.
@@ -429,17 +436,6 @@ The quick way to tell: look at the highest upstream frequency on the PHT and the
 If you leave the diplexer on forty two at a mid-split node, the ingress scan on the drop only checks up to forty two. Noise from the house between forty two and eighty five, right where our OFDMA upstream lives, never gets checked.
 === END ===
 
-# Ingress scan (every job)
-=== FILE: iscan.mp4 ===
-Run an ingress scan on every job. It's the step techs skip the most, because nothing looks wrong yet, and that's exactly why it matters. It catches damaged cable or a bad fitting before it turns into a repeat.
-[pause]
-Open the XM app and tap Ingress. Use port one, the same port you checked the tap on. Now the big one: at the tap, connect the meter to the drop going to the house, not to the tap port. That way you're testing the drop and every cable inside the house.
-[pause]
-On the graph, you want it flat, down at the floor around minus fifty. Spikes past minus forty mean something's going on in that cable. Minus thirty or higher fails, and it has to be replaced.
-[pause]
-Found something? Disconnect the house side at the ground block, terminate it, and scan again. Clean now? It's inside the house. Still dirty? It's the drop.
-=== END ===
-
 # Reading a real PHT
 === FILE: pht.mp4 ===
 Time to read a real PHT. It's a tree: start at the top, follow the fails down, and skip everything that passed.
@@ -457,7 +453,7 @@ Then check the WAN Score. It looks back a whole week, so a low or dipping score 
 Read the code, open what failed, and prove it before you fix or RTM.
 === END ===
 
-# Ds Spectrum, Channel Scan & SID
+# Ds Spectrum, Channel Scan & OFDM
 === FILE: xm-spectrum.mp4 ===
 Ds Spectrum is a live spectrum analyzer, with or without DOCSIS lock.
 [pause]
@@ -466,33 +462,10 @@ The spectrum shows tiny slices of power, called bins. A bin is much lower than t
 The FM button jumps to the FM band. Clean at the tap but spiky at the ground block means the drop is letting it in.
 [pause]
 And every channel scan runs SID, which flags suckouts, adjacencies, missing channels, noise and standing waves. Green with a check means it passed.
-=== END ===
-
-# OFDM & OFDMA
-=== FILE: xm-ofdm.mp4 ===
+[pause]
 On the XM2, the OFDM widget shows the downstream three point one block: PLC, MER, profile codewords and errors, ICFR, tilt, and power in six megahertz chunks.
 [pause]
 The OFDMA widget shows the upstream block: transmit power, modulation, ICFR, impulse response, group delay and phase. A gap in the graph is an exclusion zone.
-=== END ===
-
-# Ingress, Noise & Howler
-=== FILE: xm-ingress.mp4 ===
-Three tools for noise and leaks.
-[pause]
-The Ingress widget checks the house wiring from five to one twenty five megahertz. Connect to the drop, not the tap, and collect at least twenty samples before you upload. The small hump at the very low end is made by the meter itself. Ignore it.
-[pause]
-The Noise widget is for the plant, on barrel two, and it needs a low pass filter or the tuner saturates.
-[pause]
-And the Howler pressure tests a house: connect it at the drop or ground block, never into live plant, and follow the tone to the leak.
-=== END ===
-
-# Settings, firmware & the XM Dashboard
-=== FILE: xm-settings.mp4 ===
-The settings worth knowing: set the diplexer to match your node, forty two, eighty five or two oh four. Data mode decides whether the iPad gets internet through the meter or the phone. And meter logging is only for when something's wrong, because it slows the meter down.
-[pause]
-Firmware comes inside the app. When it asks, keep the iPad close to the meter until it reboots.
-[pause]
-And to see your scans in full, open the XM Dashboard on a laptop or your phone's browser. Sign in with your BP and password the first time each day.
 === END ===
 
 
@@ -549,7 +522,7 @@ To know you're on one, check the account's Plant Information: Node State says FD
 On the meter, set the diplexer to two oh four and the max frequency to one point two gigahertz. On the scan, the shared band reads lower than the downstream above it, and that's normal. What isn't normal is MER dropping under thirty three anywhere across the band.
 === END ===
 
-# Slow Wi-Fi: is it the network?
+# Slow Wi-Fi: line, gateway or device?
 === FILE: wifi.mp4 ===
 "It's slow" is the most common Wi-Fi complaint, and the fix is almost never a guess. Speed is only as fast as the narrowest pipe: the line, the gateway, the Wi-Fi, or the device. Your job is to find which one.
 [pause]
@@ -557,29 +530,13 @@ That's what the three speed tests do, and the order matters. First, wired at the
 [pause]
 Type in what you got, and pick the device you tested with. The tool sets a fair target for that device, so you're never chasing a number it can't reach. An orange port on your meter means XM2-M, good for two and a half gig.
 [pause]
+The XM2 can speed test over the coax. Pick XM2 Meter. It re-registers in thirty two channel speed test mode and tests against the closest servers. The DS and US tabs show what each channel pulled.
+[pause]
+When you're done, tap Speed in the control bar to go back to meter mode.
+[pause]
+To test the customer's gateway, pick CPE Ethernet and plug into it.
+[pause]
 You'll also see where the gateway should sit, which band to use, and when a pod or the Pro extender is the answer. Finish by showing the customer the Xfinity app, so they know what to check before they call again.
-=== END ===
-
-# Slow Wi-Fi: is it the device?
-=== FILE: wifical.mp4 ===
-Sometimes every test passes and the customer still isn't happy, because their phone or laptop simply can't go as fast as their plan. This calculator proves it in about ten seconds.
-[pause]
-Pick the plan, the gateway, then the device: phone, laptop, MacBook, or just the Wi-Fi type. The dial shows the most that device will ever get, and the red card shows what's holding it back. If the limit is the device, that's not a service problem, and now you can show them why.
-[pause]
-For a laptop, don't guess. Use the Windows guide on this page to find the adapter and the link speed. A real speed test usually lands at about half to two-thirds of that link speed. And the big number on the box, like AX three thousand, is a lab number nobody ever sees.
-[pause]
-Then tap Speedtest, run it on their device, and type the result back in. The yellow needle tells you right away whether it's getting what it can. Show them the dial. It's the clearest way to explain a slow device and keep that call from coming back.
-=== END ===
-
-# Most common calls
-=== FILE: calls.mp4 ===
-These are the calls you'll see over and over: pixelation on one channel, pixelation on everything, slow internet, internet that keeps dropping, slow uploads, one TV acting up, a PHT that won't pass at the end of an install, and the repeat visit.
-[pause]
-Each card tells you what to check first, what it usually turns out to be, how to fix it, and when it's really an RTM.
-[pause]
-The rule doesn't change: test at the tap. Bad at the tap on every port is plant. Clean at the tap means it's yours, so work in until you find it.
-[pause]
-Each card links back to the lesson that explains it.
 === END ===
 
 # Real scans
@@ -593,29 +550,24 @@ Low upstream SNR at the tap means the noise is getting in before the house. TX o
 Scan at the tap, scan inside, and scan again after the fix. The second scan is your proof.
 === END ===
 
-# Speed test, Ping & Traceroute
-=== FILE: xm-speed.mp4 ===
-The XM2 can speed test over the coax. Pick XM2 Meter. It re-registers in thirty two channel speed test mode and tests against the closest servers. The DS and US tabs show what each channel pulled.
-[pause]
-When you're done, tap Speed in the control bar to go back to meter mode.
-[pause]
-To test the customer's gateway, pick CPE Ethernet and plug into it.
-[pause]
-And Ping and Traceroute check latency, jitter and the path, over RF or Ethernet.
-=== END ===
-
 
 # ---------- CLOSE IT OUT ----------
 
-# Before you leave
-=== FILE: leave.mp4 ===
-Five minutes before you close the job, in two parts.
+# Skills test
+=== FILE: skills.mp4 ===
+This is your skills test. You get five trouble calls, picked at random. Some are houses and some are apartments. Your job on each one is to find what's wrong, fix it, and prove it's fixed.
 [pause]
-First, lock in the work. The PHT passes and you saved it, and the ingress scan is on the drop. Every fitting is wrench-tight and sealed, every unused port is terminated, and the ground block is bonded with a green tag on both ends. The drop is secured with a drip loop and tagged with the house number. The modem is on the lowest-loss leg, and you ran a wired speed test.
+Start with what the customer says at the top. It's a hint, not the answer. Then look at the picture. The numbered spots, from the tap to the outlet, are the places you can hook up your meter. Tap one, and you'll see the signal arriving there, the ingress coming from the house side, and what passes or fails.
 [pause]
-Then, walk the customer through it. Show them every service working. Give them their Wi-Fi name and password, and get them into the Xfinity app. Teach them how to restart the gateway and the TV boxes, because that's what stops most callbacks. Tell them what you fixed in plain words, and what happens next. Ask if there's anything else, and leave the area clean.
+Work it like a real job. Find the last spot where it's good and the first spot where it's bad. The problem is between those two. If it's already bad at the tap port, it's plant. If everything passes all the way to the outlet, it's not RF.
 [pause]
-Tick them off, every job.
+At the splitter, you can unhook and cap the other legs. If the ingress goes away, it was coming from one of those legs. That doesn't count as a hook-up.
+[pause]
+When you know, go to Make the call. Pick where the problem is, then pick what it is. If you fixed something, don't close the job yet. Hook up again and prove the line is clean. Some calls have a second problem hiding behind the first one.
+[pause]
+Finding the right spot is worth the most points. You also earn points for the right cause, for testing both sides of the problem, for the rescan, and for using three hook-ups or fewer before you make the call. If you guess and replace something that wasn't bad, it costs you.
+[pause]
+After each call you'll see your score and what you missed. You need an average of eighty over all five. Do all five in one sitting, because if you leave the page, the test starts over. If you don't pass, read the notes and take it again as many times as you need. Once you pass, you're ready for the final quiz.
 === END ===
 
 # Final quiz
@@ -734,6 +686,8 @@ When the line gets busy, with a cloud backup, a big upload or a game download, d
 That's not an R-F problem, so don't chase it with the meter. Help the customer schedule backups overnight, or look at a plan with more upload.
 [pause]
 And when two speed tests disagree, compare like with like: the same device, wired, on the same server.
+[pause]
+And Ping and Traceroute check latency, jitter and the path, over RF or Ethernet.
 === END ===
 
 # Wi-Fi and MoCA, deeper
@@ -801,7 +755,7 @@ Each answer points back to the lesson that covers it, so if you get one wrong, g
 Take your time with these. The goal isn't to guess fast. It's to build the habit of reading the clues before you pick up a tool.
 === END ===
 
-# Maintenance tools: alignment, signal generator & maps
+# Maintenance tools: alignment, noise, signal generator & maps
 === FILE: xm-maint.mp4 ===
 These are plant maintenance tools on the XM2.
 [pause]
@@ -810,6 +764,8 @@ Ds Alignment balances an amp: enter the low and high tilt channels, balance to t
 Us Alignment uses the stitched upstream ICFR, basically a return sweep. If ICFR is already bad before the first amp, fix that first.
 [pause]
 The upstream signal generator sends a test tone for laser optimization. Never put it inside an active upstream channel.
+[pause]
+The Noise widget is for the plant, on barrel two, and it needs a low pass filter or the tuner saturates.
 [pause]
 And Design Map shows the plant map, on VPN.
 === END ===
@@ -925,4 +881,26 @@ Signal Path adds up every loss from the tap to the modem, so you know what level
 And the limits cheat sheet has every PHT limit on one page.
 [pause]
 You'll also find the truck stock checklist, box setups that pass QC, pixelation help, remote pairing steps, and WiFiman for mapping the Wi-Fi in a home. Tap any card to open it.
+=== END ===
+
+# Most common calls
+=== FILE: calls.mp4 ===
+These are the calls you'll see over and over: pixelation on one channel, pixelation on everything, slow internet, internet that keeps dropping, slow uploads, one TV acting up, a PHT that won't pass at the end of an install, and the repeat visit.
+[pause]
+Each card tells you what to check first, what it usually turns out to be, how to fix it, and when it's really an RTM.
+[pause]
+The rule doesn't change: test at the tap. Bad at the tap on every port is plant. Clean at the tap means it's yours, so work in until you find it.
+[pause]
+Each card links back to the lesson that explains it.
+=== END ===
+
+# Before you leave
+=== FILE: leave.mp4 ===
+Five minutes before you close the job, in two parts.
+[pause]
+First, lock in the work. The PHT passes and you saved it, and the ingress scan is on the drop. Every fitting is wrench-tight and sealed, every unused port is terminated, and the ground block is bonded with a green tag on both ends. The drop is secured with a drip loop and tagged with the house number. The modem is on the lowest-loss leg, and you ran a wired speed test.
+[pause]
+Then, walk the customer through it. Show them every service working. Give them their Wi-Fi name and password, and get them into the Xfinity app. Teach them how to restart the gateway and the TV boxes, because that's what stops most callbacks. Tell them what you fixed in plain words, and what happens next. Ask if there's anything else, and leave the area clean.
+[pause]
+Tick them off, every job.
 === END ===
