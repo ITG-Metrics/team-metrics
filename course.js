@@ -324,6 +324,11 @@ function ctl(){var br=D.querySelector('.top .brand'),ls=D.getElementById('langsw
  if(!D.documentElement.classList.contains('infr'))return;
  var dk=function(){return D.documentElement.getAttribute('data-mode')==='dark'};
  ls.addEventListener('click',function(){var t=new URLSearchParams(location.search).get('t');ls.setAttribute('href',ls.getAttribute('href').split(/[?#]/)[0]+'?m='+(dk()?'dark':'light')+(ES?'&lang=en':'')+(t?'&t='+encodeURIComponent(t):''))},true);
+ /* leaving the Cable Academy page only hides this frame (Dillon, Dec 25): stop anything with sound, and don't let auto-play start while hidden. Playing again is up to the tech. */
+ (function(){var all=[],away=false,p0=HTMLMediaElement.prototype.play;
+ HTMLMediaElement.prototype.play=function(){if(all.indexOf(this)<0)all.push(this);if(away&&!this.muted)return Promise.reject(new DOMException('hidden','AbortError'));return p0.apply(this,arguments)};
+ function set(v){if(v===away)return;away=window.__rfAway=v;document.dispatchEvent(new Event('visibilitychange'));if(v)all.forEach(function(m){if(!m.paused&&!m.muted)m.pause()})}
+ if(window.IntersectionObserver)new IntersectionObserver(function(l){set(!l[l.length-1].isIntersecting)}).observe(document.documentElement)})();
  addEventListener('message',function(e){if(e.source!==window.parent||!e.data)return;var m=e.data.rfMode,l=e.data.rfLang;if((m==='dark'||m==='light')&&(m==='dark')!==dk())mb.click();if((l==='en'||l==='es')&&(l==='es')!==ES)ls.click()})}
 /* 5. The scan on the home page: color by frequency */
 function scan(){var S=[[0,255,122,60],[.1,250,150,60],[.101,38,196,120],[.45,20,190,140],[.72,16,160,190],[1,74,128,245]];

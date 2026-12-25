@@ -643,7 +643,7 @@ section.mod.xmt .card{grid-column:1/-1 !important}
 @container (max-width:480px){#m-ladder .lad-g.park-g{grid-template-columns:1fr}#m-ladder .lad-g.park-g>div:nth-child(5){grid-column:span 1}}
 </style>
 <style id="wonder-css">.wonder{grid-column:1/-1;display:flex;gap:12px;align-items:flex-start;padding:12px 16px;border-radius:8px;border:1px solid color-mix(in srgb,#56c8d6 45%,var(--line));background:color-mix(in srgb,#56c8d6 9%,var(--panel2));font-size:15px;line-height:1.5}.wonder .wq{font-size:20px;line-height:1.2}.wonder b{display:block;margin-bottom:2px}.wonder .wl{font-size:13px;letter-spacing:normal;text-transform:none;color:var(--mut);font-weight:600}</style>
-<link rel="stylesheet" href="course.css?v=11"><script src="course.js?v=20"></script><script defer src="ribbon.js?v=2"></script><script defer src="qot-wheel.js?v=1"></script>
+<link rel="stylesheet" href="course.css?v=11"><script src="course.js?v=21"></script><script defer src="ribbon.js?v=2"></script><script defer src="qot-wheel.js?v=1"></script>
 </head>
 <body>
 
@@ -887,7 +887,7 @@ section.mod.xmt .card{grid-column:1/-1 !important}
           function to(g,v,tc){ g.gain.setTargetAtTime(v,ac.currentTime,tc||0.12); }
           var LV={gap:[.5,0,0],uq:[.1,.55,0],ofdma:[.08,.4,.3],qam:[.13,0,0],ofdm:[.04,0,.55]}, top=false;
           function shown(){ var sec=document.getElementById('m-start'); return !!(sec&&sec.offsetParent!==null&&sec.getClientRects().length); }   /* Dec 17 (Dillon): the scan sound only plays on 0.1 Start here */
-          function level(){ if(!ok) return; var hear=on&&!vo()&&!top&&!document.hidden&&shown(); to(mast,hear?0.16:0,top?0.3:0.15);
+          function level(){ if(!ok) return; var hear=on&&!vo()&&!top&&!document.hidden&&!window.__rfAway&&shown(); to(mast,hear?0.16:0,top?0.3:0.15);
             if(hear&&ac.state==='suspended') ac.resume().catch(function(){}); else if(!hear&&ac.state==='running') setTimeout(function(){ if(ok&&ac.state==='running'&&!(on&&!vo()&&!top&&!document.hidden&&shown())) ac.suspend().catch(function(){}); },400); }
           function blip(fq,v,len,dl){ var t=ac.currentTime+(dl||0), o=ac.createOscillator(), g=ac.createGain(); o.type='sine'; o.frequency.value=fq;
             g.gain.setValueAtTime(0.0001,t); g.gain.linearRampToValueAtTime(v,t+0.005); g.gain.exponentialRampToValueAtTime(0.0001,t+len); o.connect(g); g.connect(mast); o.start(t); o.stop(t+len+0.02); }
