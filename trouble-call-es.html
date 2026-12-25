@@ -3,7 +3,7 @@
 <title>Llamada virtual · Cable Academy</title><meta name="robots" content="noindex,nofollow">
 <link rel="icon" href="training-favicon-32.png?v=5" sizes="32x32" type="image/png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap">
-<link rel="stylesheet" href="rf-sim.css?v=3"><script src="rf-sim.js?v=4"></script><script src="trouble-cases.js?v=2"></script><script src="trouble-es.js?v=1"></script>
+<link rel="stylesheet" href="rf-sim.css?v=3"><script src="rf-sim.js?v=5"></script><script src="trouble-cases.js?v=3"></script><script src="trouble-es.js?v=2"></script>
 <link rel="stylesheet" href="trouble-call.css?v=2"></head><body>
 <nav class="top"><a href="training-es.html#lab-call">← Volver al curso</a></nav>
 <main>
@@ -19,14 +19,16 @@
 {
 const $=i=>document.getElementById(i);
 const WH={h:[[0,'Planta: abre un RTM'],[1,'El drop o sus conectores'],[2,'Del ground block al splitter'],[3,'El splitter, o lo que tiene conectado'],[4,'Del splitter a la salida'],[-1,'No es RF: revisa el Wi-Fi o el equipo']],
- m:[[0,'Planta: abre un RTM'],[1,'La conexión en el lockbox'],[2,'El drop a la unidad'],[3,'Placa central: el splitter, o lo que tiene conectado'],[4,'El jump al cuarto'],[-1,'No es RF: revisa el Wi-Fi o el equipo']]};
+ m:[[0,'Planta: abre un RTM'],[2,'El drop o sus conectores'],[3,'Placa central: el splitter, o lo que tiene conectado'],[4,'El jump al cuarto'],[-1,'No es RF: revisa el Wi-Fi o el equipo']]};
 const CA={h:{0:['suck','low','noise'],1:['loose','water','kink','chew'],2:['loose','water','kink','rg59'],3:['oldsplit','deadleg','cascade','open','branch'],4:['loose','water','kink','rg59']},
- m:{0:['suck','low','noise'],1:['loose','boxsplit','wrongline'],2:['water','kink','cut','rg59'],3:['oldsplit','deadleg','open','branch'],4:['loose','kink','rg59','cut']}};
+ m:{0:['suck','low','noise'],2:['loose','wrongline','water','kink','cut','rg59'],3:['oldsplit','deadleg','open','branch'],4:['loose','kink','rg59','cut']}};
 const RTM='Descarta tu propio conector y jumper en el tap, guarda los escaneos y abre un RTM.',LINE='Primero prueba con conectores nuevos en los dos extremos. Si la línea está mala, hay que cambiarla. En un edificio, llama a tu supervisor antes de empezar.';
 const FIX={loose:'Corta y haz conectores nuevos en los dos extremos, y apriétalos.',water:'Cambia el cable. El agua no se seca y los conectores nuevos no lo salvan.',kink:'Cambia el cable dañado. Un punto aplastado no se puede enderezar.',chew:'Cambia el drop.',oldsplit:'Pon un splitter que pase de 1 GHz.',deadleg:'Cambia el splitter y termina los puertos sin usar.',rg59:'Cambia el tramo por RG6 y usa la ruta más corta.',cascade:'Quita los splitters de más y dale al módem la primera división.',open:'Termina el puerto, o quita el splitter si nadie lo necesita.',branch:'Haz conectores nuevos en la línea de ese equipo, o cámbiala. Mientras tanto, déjala desconectada y con el puerto terminado.',boxsplit:'Dale a la unidad su propio puerto en el tap. Si todos están en uso, no desconectes a nadie. Llama a tu supervisor.',wrongline:'Usa el toner desde la placa, encuentra la línea de esta unidad, conéctala y ponle etiqueta. Deja la línea de la otra unidad como estaba.',cut:LINE,suck:RTM,low:RTM,noise:'Guarda el MER del puerto desde el tap y abre un RTM. Afecta a todo el nodo.'};
 const FIXM={water:LINE,kink:LINE};
 const LOOK={h:['El puerto del tap está apretado. Nada se ve mal.','El ground block tiene bonding y los conectores están puestos.',c=>`Un splitter de ${c.ways} vías. Los puertos sin usar están terminados.`,'La pata que alimenta el módem.','Un cable en la placa de pared y un gateway.'],
- m:['El lockbox estaba cerrado con llave y los puertos sin usar están terminados.','Esta línea tiene la etiqueta 204, la unidad donde estás.',c=>`Dos cables detrás de la placa, en un splitter de ${c.ways} vías. Uno es el drop y el otro es el jump al cuarto. La TV se conecta aquí.`,'Aquí empieza el jump al cuarto.','Un cable en la placa del cuarto y un gateway.']};
+ m:['El lockbox estaba cerrado con llave. El puerto está apretado, el drop que tiene dice 204 y los puertos sin usar están terminados.','Esta línea tiene la etiqueta 204, la unidad donde estás.',c=>`Dos cables detrás de la placa, en un splitter de ${c.ways} vías. Uno es el drop y el otro es el jump al cuarto. La TV se conecta aquí.`,'Aquí empieza el jump al cuarto.','Un cable en la placa del cuarto y un gateway.']};
+// the spots a meter can go on, in order. In a building the drop is dead at the lockbox end, so there are four: tap port, central plate, start of the jump, outlet
+const spots=()=>S.kind==='m'?[0,2,3,4]:[0,1,2,3,4],num=k=>spots().indexOf(k)+1,prev=k=>S.kind==='m'&&k===2?0:k-1;
 const ansOf=x=>x.ans==null?x.at:x.ans,ptn=k=>(S.kind==='m'?RF.PTM:RF.PT)[k],where=()=>WH[S.kind],causes=w=>CA[S.kind][w]||[],fixOf=x=>S.kind==='m'&&x.at===2&&FIXM[x.t]||FIX[x.t];
 // with the other legs unhooked and capped, noise from an open port or another device's line is gone
 const live=()=>S.iso?Object.assign({},S.c,{faults:S.c.faults.filter(x=>x.t!=='open'&&x.t!=='branch')}):S.c;
@@ -68,16 +70,16 @@ function draw(){
  else $('mode').innerHTML=[['all','Mixto'],['h','Casas'],['m','Apartamentos']].map(x=>`<button data-pool="${x[0]}" aria-pressed="${mode===x[0]}">${x[1]}</button>`).join('')+`<span class="sm">Resueltas: ${got('h')} de ${tot('h').length} casas, ${got('m')} de ${tot('m').length} apartamentos</span>`;
  $('wo').innerHTML=`<span class="sm">Llamada ${S.num} · ${S.kind==='m'?'Apartamento 204 · drop de '+S.c.in1+' pies desde el lockbox · módem en el cuarto':'Casa · drop de '+S.c.drop+' pies'}</span><q>${S.say}</q>`;
  $('house').innerHTML=RF.house({kind:S.kind,at:S.cur,done:d,faults:S.done?S.all:[]});
- $('pts').innerHTML='<div class="sph" aria-hidden="true"><span></span><span>Punto</span><span>603 MHz</span><span>Señal</span><span>Ingress</span></div>'+(S.kind==='m'?RF.PTM:RF.PT).map((n,k)=>{const on=S.seen.includes(k)||S.cur===k,r=on&&mark(live(),k),f=on?r.bad.map(x=>SHORT[x.id]).join(', '):'',v=on?r.m.ch.find(q=>q.f===603).lvl:0;
-  return`<button class="sp" data-k="${k}" aria-pressed="${S.cur===k}"><i>${k+1}</i><b>${n}</b>${on?`<span class="n">${v<=-40?'Sin señal':(v>0?'+':'')+v.toFixed(1)}</span><span class="f ${f?'err':'good'}" title="${r.bad.map(x=>x.n).join(', ')}">${f?'Falla: '+f:'Pasa'}</span>${k<4?`<span class="${r.m.ing>-40?'err':'good'}">${r.m.ing>-40?'Ruido':'Limpio'}</span>`:'<span class="u">–</span>'}`:'<span class="u">–</span><span class="u">–</span><span class="u">–</span>'}</button>`}).join('');
+ $('pts').innerHTML='<div class="sph" aria-hidden="true"><span></span><span>Punto</span><span>603 MHz</span><span>Señal</span><span>Ingress</span></div>'+spots().map(k=>{const n=ptn(k),on=S.seen.includes(k)||S.cur===k,r=on&&mark(live(),k),f=on?r.bad.map(x=>SHORT[x.id]).join(', '):'',v=on?r.m.ch.find(q=>q.f===603).lvl:0;
+  return`<button class="sp" data-k="${k}" aria-pressed="${S.cur===k}"><i>${num(k)}</i><b>${n}</b>${on?`<span class="n">${v<=-40?'Sin señal':(v>0?'+':'')+v.toFixed(1)}</span><span class="f ${f?'err':'good'}" title="${r.bad.map(x=>x.n).join(', ')}">${f?'Falla: '+f:'Pasa'}</span>${k<4?`<span class="${r.m.ing>-40?'err':'good'}">${r.m.ing>-40?'Ruido':'Limpio'}</span>`:'<span class="u">–</span>'}`:'<span class="u">–</span><span class="u">–</span><span class="u">–</span>'}</button>`}).join('');
  $('note').textContent=S.done?'Trabajo cerrado. Conéctate donde quieras para mirar.':S.fixed.length?(S.seen.length?'':'Tus escaneos de antes ya no cuentan. Conéctate otra vez para demostrar el arreglo.'):S.seen.length?'':'Elige un punto numerado para conectar tu medidor. Con 3 conexiones o menos te llevas todos los puntos de rapidez.';
  if(S.seen.length&&!S.done&&!S.fixed.length)$('mode').insertAdjacentHTML('beforeend',`<span class="sm">Conexiones usadas: <b>${S.seen.length}</b> (lo mejor: 3 o menos)</span>`);
  fit();
- const nums='<div class="nums" role="group" aria-label="Mueve el medidor a">'+[0,1,2,3,4].map(k=>`<button data-k="${k}" aria-pressed="${S.cur===k}" aria-label="${k+1}. ${ptn(k)}">${k+1}</button>`).join('')+'</div>';
+ const nums='<div class="nums" role="group" aria-label="Mueve el medidor a">'+spots().map(k=>`<button data-k="${k}" aria-pressed="${S.cur===k}" aria-label="${num(k)}. ${ptn(k)}">${num(k)}</button>`).join('')+'</div>';
  if(S.cur<0)$('meter').innerHTML=`<div class="mh"><h2>Tu medidor</h2></div><div class="scr empty">Sin conectar. ${S.done?'Conéctate otra vez para ver cómo se veía.':S.fixed.length?'La reparación está hecha. ¿Ya está limpia la línea?':'Conéctate en el punto que probarías primero.'}</div>`;
  else{const k=S.cur,cc=live(),r=mark(cc,k);
   $('meter').innerHTML=nums+`<div class="mh"><h2>Medidor en: ${ptn(k).toLowerCase()}</h2>${k===2?`<button data-iso aria-pressed="${S.iso}" title="No cuenta como conexión. Mira qué hace el ingress.">${S.iso?'Volver a conectar las otras patas':'Desconectar y terminar las otras patas'}</button>`:''}</div><p class="see"><b>Lo que ves:</b> ${look(k)}${S.iso?' <b>'+(k===2?'Ahora solo está conectada la pata del módem.':'Las otras patas siguen desconectadas y terminadas.')+'</b>':''}</p>
-  <div class="gr"><div><h3>Señal que llega aquí</h3><div class="scr"><svg id="sc" role="img" aria-label="Escaneo de canales en: ${ptn(k).toLowerCase()}"></svg></div><p class="key"><span>Barras: nivel, dBmV (izquierda)</span><span>Puntos: MER, dB (derecha)</span><span>Líneas rojas: límites de falla del PHT</span></p></div><div><h3>Ingress hacia el módem</h3>${k<4?'<div class="scr"><svg id="in" role="img" aria-label="Ingress scan (escaneo)"></svg></div>':`<div class="scr none" style="min-height:${GH+8}px">Después de la salida solo está el módem, así que desde aquí no hay nada que escanear.</div>`}</div></div><div class="tiles" id="ti"></div>`;
+  <div class="gr"><div><h3>${['Señal que llega aquí','Señal del puerto del tap'][k?0:1]}</h3><div class="scr"><svg id="sc" role="img" aria-label="Escaneo de canales en: ${ptn(k).toLowerCase()}"></svg></div><p class="key"><span>Barras: nivel, dBmV (izquierda)</span><span>Puntos: MER, dB (derecha)</span><span>Líneas rojas: límites de falla del PHT</span></p></div><div><h3>${['Ingress hacia el módem','Ingress en el drop'][k?0:1]}</h3>${k<4?'<div class="scr"><svg id="in" role="img" aria-label="Ingress scan (escaneo)"></svg></div>':`<div class="scr none" style="min-height:${GH+8}px">Después de la salida solo está el módem, así que desde aquí no hay nada que escanear.</div>`}</div></div><div class="tiles" id="ti"></div>`;
   RF.scan($('sc'),r.m,{h:GH});$('ti').innerHTML=tiles(r.b,k<4?RF.ingress($('in'),cc,k,0,{h:GH}):null)}
  S.done?result():ask()}
 function ask(){
@@ -89,7 +91,7 @@ function ask(){
 // score lines: [label, points, out of]
 function firstGrade(){
  const n=S.seen.length,h=k=>S.seen.includes(k),hit=S.all.find(x=>ansOf(x)===S.where),pf=hit&&hit.proof,at=hit?ansOf(hit):S.at,place=!!hit||(S.at<0&&S.where<0),cause=place&&(S.at<0||S.cause===hit.t);
- const proof=S.at<0?h(4):at===0?h(0):pf?h(pf[0])&&h(pf[1]):h(at)&&h(at-1),pa=pf?pf[0]:at-1,pb=pf?pf[1]:at;
+ const proof=S.at<0?h(4):at===0?h(0):pf?h(pf[0])&&h(pf[1]):h(at)&&h(prev(at)),pa=pf?pf[0]:prev(at),pb=pf?pf[1]:at;
  const need=S.at<0?'Demuestra que el RF está bien en la salida':at===0?'Prueba directo en el puerto del tap':`Prueba los dos lados: ${ptn(pa).toLowerCase()} y ${ptn(pb).toLowerCase()}`;
  return{hit,at,place,cause,n,lines:[['Lugar correcto',place?45:0,45],['Causa correcta',cause?20:0,20],['Prueba. '+need,proof?15:0,15],[`Rapidez. Usaste ${n} ${n>1?'conexiones':'conexión'}, la meta es 3`,place?(n<=3?10:n===4?5:0):0,10]]}}
 function submit(){

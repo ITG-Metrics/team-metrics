@@ -130,7 +130,7 @@ var RF=(function(){
     h+='<path d="M520 112H590" stroke="#20242e" stroke-width="3"/><rect x="590" y="96" width="54" height="32" rx="3" fill="#1c212b"/><path d="M608 128H626V136H608Z" fill="#1c212b"/>';}
     if(o.hot)SG.forEach(function(p,i){h+='<circle class="hot" data-seg="'+i+'" cx="'+p[0]+'" cy="'+p[1]+'" r="24"/>'});
     (o.faults||[]).forEach(function(x){var p=x.t==='branch'?(mdu?[398,244]:[590,112]):SG[x.ans==null?x.at:x.ans],n=o.faults.filter(function(y){return y.at===x.at}).indexOf(x);h+='<g transform="translate('+(p[0]+n*12)+' '+(p[1]-n*8)+')"><path d="M0 -20L18 12H-18Z" fill="#ffcf33" stroke="#20242e" stroke-width="2.5" stroke-linejoin="round"/><path d="M0 -9V2" stroke="#20242e" stroke-width="4"/><circle cy="7.5" r="2.2" fill="#20242e"/></g>'});
-    PP.forEach(function(p,i){h+='<g class="tp'+(cur===i?' on':'')+(done[i]?' done':'')+'" data-tp="'+i+'"><circle cx="'+p[0]+'" cy="'+p[1]+'" r="17"/><text x="'+p[0]+'" y="'+(p[1]+6.5)+'" text-anchor="middle">'+(i+1)+'</text></g>'});
+    PP.forEach(function(p,i){if(mdu&&i===1)return;h+='<g class="tp'+(cur===i?' on':'')+(done[i]?' done':'')+'" data-tp="'+i+'"><circle cx="'+p[0]+'" cy="'+p[1]+'" r="17"/><text x="'+p[0]+'" y="'+(p[1]+6.5)+'" text-anchor="middle">'+(mdu&&i?i:i+1)+'</text></g>'});
     return h+'</svg>'}
   function boot(){ // follow the course's light/dark switch, and drop the page header inside the course
     var d=document.documentElement;function m(){try{d.dataset.mode=localStorage.getItem('rf-mode')==='dark'?'dark':'light'}catch(e){d.dataset.mode='light'}}m();addEventListener('storage',m);
