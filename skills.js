@@ -129,16 +129,16 @@ function house(o){
 let S={},deck=[],mode='all',rec={n:0,sum:0,best:0},won={};const H=()=>S.h;
 try{rec=JSON.parse(localStorage.getItem('rf-lab-call'))||rec;won=JSON.parse(localStorage.getItem('rf-lab-solved'))||{};mode=localStorage.getItem('rf-lab-mode')||mode}catch(e){}
 // ?set=ck-3: solve `need` calls at 80 or better. ?set=skills: five calls, average 80 or better. Both report to the course page. No set = Skills practice, reports nothing
-const QS=new URLSearchParams(location.search),SET=SETS[QS.get('set')]||null,RUN={done:[],ok:0,end:false};
+const QS=new URLSearchParams(location.search),DEMO=QS.has('demo'),SET=DEMO?null:SETS[QS.get('set')]||null,RUN={done:[],ok:0,end:false};
 // opened full screen there is no course page around it: leave the results on the device (rf-lab-box) and the course picks them up when it opens
 const BOX={add(k,v){try{const id=localStorage.getItem('rf-cand')||localStorage.getItem('rf-tech')||'',o=JSON.parse(localStorage.getItem('rf-lab-box'))||[];o.push([k,v,id]);localStorage.setItem('rf-lab-box',JSON.stringify(o.slice(-80)))}catch(e){}},pass(id){this.add('pass',id)},skill(a){this.add('skill',a)},call(c){this.add('call',c)}};
-const host=()=>{try{if(window.parent!==window&&window.parent.RFV2)return window.parent.RFV2}catch(e){}return SET?BOX:null};
-document.querySelector('.ttl h1').textContent=document.title=!SET?L('Skills practice','Práctica de llamadas'):SET.exam?L('Skills test','Examen práctico'):L('Checkpoint','Prueba práctica');
+const host=()=>{if(DEMO)return null;try{if(window.parent!==window&&window.parent.RFV2)return window.parent.RFV2}catch(e){}return SET?BOX:null};
+document.querySelector('.ttl h1').textContent=document.title=DEMO?L('Watch one worked','Mira una llamada resuelta'):!SET?L('Skills practice','Práctica de llamadas'):SET.exam?L('Skills test','Examen práctico'):L('Checkpoint','Prueba práctica');
 if(SET){const a=document.querySelector('nav.top a');a.href=a.getAttribute('href').replace('#lab-call','#'+QS.get('set'))}
 const mix=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 function refill(){
- if(SET&&SET.exam){ // two houses, two apartments and one of either; at most one with no RF problem, and at least one home with three lines or more
-  let p,n=0;do{const h=mix(CASES.filter(x=>x.k==='h')),m=mix(CASES.filter(x=>x.k==='m')),r=Math.random()<.5;p=h.slice(0,r?3:2).concat(m.slice(0,r?2:3))}while(++n<60&&(p.filter(x=>!x.f.length).length>1||p.filter(x=>x.f[0]&&x.f[0].at==='tap').length>1||!p.some(x=>x.legs.length>2)));
+ if(SET&&SET.exam){ // two houses, two apartments and one of either; at most one with no RF problem, and at least one home with three lines or more. Not the call that 'Watch one worked' gives away
+  let p,n=0;do{const h=mix(CASES.filter(x=>x.k==='h'&&x.id!=='attic-outlet')),m=mix(CASES.filter(x=>x.k==='m')),r=Math.random()<.5;p=h.slice(0,r?3:2).concat(m.slice(0,r?2:3))}while(++n<60&&(p.filter(x=>!x.f.length).length>1||p.filter(x=>x.f[0]&&x.f[0].at==='tap').length>1||!p.some(x=>x.legs.length>2)));
   deck=mix(p);return}
  const pool=CASES.filter(x=>SET?SET.ids.includes(x.id):mode==='all'||x.k===mode);
  deck=mix(pool.filter(x=>won[x.id]&&!SET)).concat(mix(pool.filter(x=>SET||!won[x.id])))} // practice: the ones not solved yet come first
@@ -161,7 +161,7 @@ function tiles(b,mx){const A=b.map(x=>x.v==='–'?[x.n,'–',L('no signal','sin 
  if(mx!=null)A.push([L('Ingress peak','Pico de ingress'),mx.toFixed(0)+' dBmV',mx>=-30?L('noise from past here','ruido después de aquí'):mx>-40?L('past −40, look closer','pasa de −40, mira bien'):L('flat at the floor','plano en el piso'),mx>=-30?1:mx>-40?2:0]);
  return A.map(x=>`<div class="tile${['',' no',' look'][x[3]]}" title="${x[0]}: ${x[4]||x[2]}"><span>${x[0]}</span><div class="hd"><b>${x[1]}</b><span class="st">${STW[x[3]]}</span></div><small>${x[2]}</small></div>`).join('')}
 // graph and picture heights that let the whole bench fit the window: the course page's window when this is inside a lesson
-let GH=200;function fit(){let h=innerHeight,o=112;try{if(document.documentElement.classList.contains('in')){h=window.parent.innerHeight;o=66}}catch(e){}
+let GH=200;function fit(){let h=innerHeight,o=112;try{if(document.documentElement.classList.contains('in')){h=window.parent.innerHeight;o=66}}catch(e){}if(DEMO)o+=76;
  const t=h-o-12-112-8,c=(a,v,b)=>Math.max(a,Math.min(b,v)),R=document.documentElement.style,pic=$('house').offsetHeight,rest=[...$('house').parentNode.children].reduce((a,e)=>a+e.offsetHeight,0)-pic+44;
  GH=innerWidth<860?135:c(112,t-298,250);R.setProperty('--hh',(innerWidth<860?230:c(120,t-rest,250))+'px')}
 const lv=(m,dark)=>{const v=m.ch.find(q=>q.f===603).lvl;return dark||v<=-40?L('None','Nada'):((v>0?'+':'')+v.toFixed(1)).replace(/^[+-]0\.0$/,'0.0')};
@@ -172,6 +172,7 @@ function draw(){
  if(SET)$('mode').innerHTML=`<b>${SET.exam?L(`Call ${Math.min(SET.exam,RUN.done.length+(S.done?0:1))} of ${SET.exam}`,`Llamada ${Math.min(SET.exam,RUN.done.length+(S.done?0:1))} de ${SET.exam}`):L(`Solved ${Math.min(RUN.ok,SET.need)} of ${SET.need}`,`Resueltas: ${Math.min(RUN.ok,SET.need)} de ${SET.need}`)}</b><span class="sm">${SET.exam?L('Average 80 or better to pass.','Promedio de 80 o más para pasar.'):L('Score 80 or better on a call to solve it.','Saca 80 o más en una llamada para resolverla.')}${RUN.done.length?L(' Scores so far: ',' Puntajes hasta ahora: ')+RUN.done.join(', '):''}</span>`;
  else $('mode').innerHTML=[['all',L('Mixed','Mixto')],['h',L('Houses','Casas')],['m',L('Apartments','Apartamentos')]].map(x=>`<button data-pool="${x[0]}" aria-pressed="${mode===x[0]}">${x[1]}</button>`).join('')+`<span class="sm">${L(`Solved: ${got('h')} of ${tot('h').length} houses, ${got('m')} of ${tot('m').length} apartments`,`Resueltas: ${got('h')} de ${tot('h').length} casas, ${got('m')} de ${tot('m').length} apartamentos`)}</span>`;
  if(S.seen.length&&!S.done&&!S.fixed.length)$('mode').insertAdjacentHTML('beforeend',`<span class="sm">${L('Spots checked: ','Puntos revisados: ')}<b>${S.seen.length}</b> ${L('of','de')} ${h.spots.length}</span>`);
+ if(!DEMO&&!S.seen.length&&!S.done&&!S.fixed.length&&!(SET&&RUN.done.length))$('mode').insertAdjacentHTML('beforeend',`<a class="wd" href="${location.pathname}?${(q=>{q.set('demo',1);q.delete('s');return q})(new URLSearchParams(location.search))}">${L('Watch one worked (1 min)','Mira una resuelta (1 min)')}</a>`);
  $('wo').innerHTML=`<span class="sm">${SET?L('Trouble call','Llamada'):L('Practice call','Llamada de práctica')} ${S.sc.no} · ${h.m?L(`Apartment 204 · ${h.ft} ft drop from the lockbox`,`Apartamento 204 · drop de ${h.ft} pies desde el lockbox`):L(`House · ${h.ft} ft drop`,`Casa · drop de ${h.ft} pies`)}</span><q>${S.say}</q><p class="gear">${gear(h)}</p>`;
  $('house').innerHTML=house({at:S.cur,seen:S.seen,faults:S.done?S.c:[]});
  const cell=(s,cls)=>{const on=S.seen.includes(s)||S.cur===s,r=on&&mark(s),f=on?r.bad.map(x=>SHORT[x.id]||x.n.toLowerCase()).join(', '):'';return{on,r,f}};
@@ -228,8 +229,8 @@ function finish(){
  if(S.wrong2)A.push([L('Replaced something that wasn’t bad','Cambiaste algo que no estaba malo'),0,15]);
  S.lines=A;S.total=Math.round(A.reduce((a,x)=>a+x[1],0)/A.reduce((a,x)=>a+x[2],0)*100);S.missed=S.c.filter(x=>!S.fixed.includes(x));S.inside=inside;S.was=S.fixed;S.fixed=[];S.cur=null;S.iso=false;
  S.full=good&&(!inside||!S.missed.length)&&!S.wrong2;
- if(S.full){won[S.sc.id]=1;try{localStorage.setItem('rf-lab-solved',JSON.stringify(won))}catch(e){}}
- rec={n:rec.n+1,sum:rec.sum+S.total,best:Math.max(rec.best,S.total)};try{localStorage.setItem('rf-lab-call',JSON.stringify(rec))}catch(e){}
+ if(S.full&&!DEMO){won[S.sc.id]=1;try{localStorage.setItem('rf-lab-solved',JSON.stringify(won))}catch(e){}}
+ if(!DEMO)rec={n:rec.n+1,sum:rec.sum+S.total,best:Math.max(rec.best,S.total)};if(!DEMO)try{localStorage.setItem('rf-lab-call',JSON.stringify(rec))}catch(e){}
  runDone();const hh=host();if(hh)hh.call({id:S.sc.id,score:S.total,spot:!S.first.place,cause:S.first.place&&!S.first.cause,proof:!S.first.lines[2][1],rescan:inside&&good&&!S.rescan,second:two&&S.missed.length>0});
  draw();$('call').scrollIntoView({block:'start'})}
 function result(){
@@ -249,5 +250,6 @@ document.addEventListener('click',e=>{const q=s=>e.target.closest(s);let b;
  else if(q('[data-iso]')){S.iso=!S.iso;draw()}else if(q('#again')){next(S.sc.id);document.querySelector('main').scrollIntoView({block:'start'})}
  else if(q('#nx')){next();document.querySelector('main').scrollIntoView({block:'start'})}});
 let w0=innerWidth;const redo=()=>{const g=GH;fit();if(innerWidth!==w0||GH!==g){w0=innerWidth;draw()}};addEventListener('resize',redo);try{if(window.parent!==window)window.parent.addEventListener('resize',redo)}catch(e){}
-window.__S=()=>S;window.__next=next;window.__mark=mark;next(QS.get('s'));
+window.__S=()=>S;window.__next=next;window.__mark=mark;next(DEMO?'attic-outlet':QS.get('s'));
+if(DEMO){document.documentElement.classList.add('demo');const j=document.createElement('script');j.src='skills-demo.js?v=1';document.body.append(j)}
 }
