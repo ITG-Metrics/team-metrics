@@ -5,6 +5,7 @@ data/scan-archive.json  kept copy of every curve a card uses (data/signal-curves
 -> data/scan-library.json  live cards + their curves (what techs see)
 -> data/scan-drafts.json   draft cards + their curves (the review page: training.html?review=1#realscans)
 
+A card can have "img" (a photo shown once it is answered; imgAlt in en and es), used by r01.
 A new card can name src/cmpsrc as tech|job|scan keys from data/signal-curves; the first build copies those
 curves into the archive under neutral ids. Nothing about the tech, job, customer or address goes into the
 library or drafts files.  Usage: python3 tools/build_scan_library.py

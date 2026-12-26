@@ -697,6 +697,43 @@
    "status": "live",
    "added": "2026-12-18",
    "curve": "e05a"
+  },
+  {
+   "id": "r01",
+   "kind": "cs",
+   "cat": "plant",
+   "level": 2,
+   "ok": 2,
+   "en": {
+    "t": "Full scan at the tap location",
+    "meta": "Rx −16.2 to −36.7 · no DOCSIS lock",
+    "q": "Very low everywhere, worst at the low end, with a tall block at 88–108 MHz. What does that point to?",
+    "o": [
+     "A long or old drop",
+     "A tap value that’s too high",
+     "Something is open: the meter isn’t really connected to the plant",
+     "A bad splitter in the house"
+    ],
+    "a": "This is what was there: the hardline was broken off at the pedestal and the tap was gone. RF can jump a gap, so the meter still picks up a little of what leaks out, about 35 dB below a normal tap. Two clues say open instead of bad cable. The low end is the worst, because high frequencies jump a gap more easily, while long or bad cable loses the high end first. And the block at 88–108 MHz is FM radio coming in through the open end. Don’t touch the hardline: it can carry power for the amps. Send photos and the scan, and report it as urgent, since other customers on that line may be out.",
+    "imgAlt": "Broken hardline at a pedestal with the cover off, the tap missing, and an orange drop connected to nothing"
+   },
+   "es": {
+    "t": "Escaneo completo donde va el tap",
+    "meta": "Rx −16.2 a −36.7 · sin conexión DOCSIS",
+    "q": "Muy bajo en todo, peor en la parte baja, con un bloque alto en 88–108 MHz. ¿A qué apunta eso?",
+    "o": [
+     "Un drop largo o viejo",
+     "Un tap de valor muy alto",
+     "Algo está abierto: el medidor en realidad no está conectado a la planta",
+     "Un splitter malo en la casa"
+    ],
+    "a": "Esto era lo que había: el hardline estaba roto en el pedestal y el tap no estaba. La señal de RF puede saltar un espacio, así que el medidor todavía recoge un poco de lo que se escapa, unos 35 dB por debajo de un tap normal. Dos pistas dicen que está abierto y no que el cable está malo. La parte baja es la peor, porque las frecuencias altas saltan un espacio más fácil, mientras que un cable largo o malo pierde primero la parte alta. Y el bloque en 88–108 MHz es radio FM que entra por la punta abierta. No toques el hardline: puede llevar corriente para los amplificadores. Manda las fotos y el escaneo, y repórtalo como urgente, porque otros clientes de esa línea pueden estar sin servicio.",
+    "imgAlt": "Hardline roto en un pedestal sin tapa, sin el tap, y un drop naranja que no está conectado a nada"
+   },
+   "status": "live",
+   "added": "2026-12-26",
+   "curve": "r01a",
+   "img": "training-img/open-hardline.jpg?v=1"
   }
  ]
 }

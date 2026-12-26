@@ -5932,7 +5932,7 @@ new MutationObserver(draw2).observe(document.documentElement,{attributes:true,at
       if((picked!=null||c.cmpFirst)&&c.cmp) h+='<div class="seg"><button type="button" data-v="this" class="'+(showCmp?'':'on')+'">'+esc(T.this)+'</button><button type="button" data-v="cmp" class="'+(showCmp?'on':'')+'">'+esc(x.cmpT)+'</button></div>';
       h+='<div class="svgwrap"><svg id="rsx-svg" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(x.t)+'"></svg></div>'+stats(c,key);
       h+='<div class="rsx-q">'+esc(x.q)+'</div><div class="rsx-o">'+x.o.map(function(o,i){ var cl=picked==null?'':(i===c.ok?'right':(c._p===i?'wrong':'')); return '<button type="button" data-i="'+i+'" class="'+cl+'"'+(picked!=null?' disabled':'')+'><i>'+'ABCD'[i]+'</i><span>'+esc(o)+'</span></button>'; }).join('')+'</div>';
-      if(picked!=null) h+='<div class="take rsx-a'+(picked?'':' no')+'"><b class="v">'+(picked?'✓ '+T.right+'.':'✗ '+T.wrong+'.')+'</b>'+esc(x.a)+'</div>';
+      if(picked!=null) h+='<div class="take rsx-a'+(picked?'':' no')+'"><b class="v">'+(picked?'✓ '+T.right+'.':'✗ '+T.wrong+'.')+'</b>'+esc(x.a)+(c.img?'<img class="xm-shot rsx-ph" src="'+esc(c.img)+'" alt="'+esc(x.imgAlt||'')+'" style="display:block;width:100%;max-width:340px;height:auto;margin:14px auto 0;border-radius:8px">':'')+'</div>';
       h+='<div class="rsx-nav"><button type="button" id="rsx-back"'+(at?'':' style="visibility:hidden"')+'>← '+esc(T.back)+'</button><button type="button" class="go" id="rsx-next"'+(picked==null?' style="visibility:hidden"':'')+'>'+esc(T.next)+' →</button></div>';
       st.innerHTML=h;
       var svg=$('rsx-svg'); if(c.kind==='ig') ingress(svg,EX[key].v); else scan(svg,EX[key].v,EX[key].ds);
