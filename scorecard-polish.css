@@ -214,3 +214,5 @@ html.pol .tt .sc-champ-foot{line-height:1.5}
  body:has(:is(input:not([type=checkbox],[type=radio],[type=range],[type=button]),textarea):focus) .sx-bar{display:none}
 }
 @media print{.sx-bar,.sx-more{display:none!important}}
+/* the page title is orange (Dillon, Dec 26), same orange as Cable Academy */
+html.pol .sc-title{color:#b4500f!important}html.pol.scdk .sc-title{color:#ff9a5c!important}
