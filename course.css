@@ -410,3 +410,14 @@ html.v3[data-theme="color"].nl body section.mod:not(#m-start) .mhead h2{color:va
 html.v3 .card.qc>h3,html.v3 .card.qc .qc-t,html.v3 .fq-q{color:var(--v3o)!important}
 html.v3[data-theme][data-mode] body.pcok .nav a.on{border-left-color:var(--v3ot)!important}
 html.v3 .v2-parts button.on{border-bottom-color:var(--v3ot)!important}
+/* A page of one color reads like a wall (Dillon, Dec 26): section headings take the same orange, plain sentences go one step softer, so the bold words stand out.
+   Orange stays on headings and questions only: not on bold words, tiles, buttons or numbers. */
+html.v3[data-theme="color"].nl section.mod:not(#m-start) .card :is(h3,.gtitle h3){color:var(--v3o)}
+html.v3{--v3t:color-mix(in srgb,var(--ink) 76%,var(--bg))}
+html.v3[data-theme="color"].nl section.mod:not(#m-start) .card:not(.qc) :is(p,li):not([class]):not([style*="color"]):not(:is(button,a,svg,[class*="say"],[class*="hero"]) *){color:var(--v3t)!important}
+html.v3[data-theme="color"].nl section.mod:not(#m-start) .card:not(.qc) :is(.nl-box:has(>b:first-child):not([style*="color"]):not(a,button,label),.gd){color:var(--v3t)}
+html.v3[data-theme="color"].nl section.mod:not(#m-start) .card:not(.qc) :is(p:not([class]),li:not([class]),.nl-box)>:is(b,strong):not([class]):not([style*="color"]){color:var(--ink)}
+html.v3[data-theme="color"].nl section.mod:not(#m-start) :is(.gi h3,.glist h3,.card h3.rsx-t){color:var(--ink)}
+html.v3[data-theme="color"].nl section.mod:not(#m-start) .card:not(.qc) p:has(+.pq-game):not([class]):not([style*="color"]):not(a *){color:var(--v3o)!important}
+html.v3 section.mod :is(.mh-q,.tp-q>div:first-child,.rsx-q){color:var(--v3o)!important}html.v3 section.mod .xq-t.xq-t{color:var(--v3o)!important}
+html.v3[data-theme="color"].nl body.toolmode :is(#tm-hub h1,#tm-bar h2){color:var(--v3ot)}
