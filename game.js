@@ -4,6 +4,9 @@
    MODE guest: opened on its own, usually from a challenge link: that call, random calls and survival, nothing on the board.
    MODE sample: the one-file preview (tools/gamepreview.py), with made-up names. */
 {
+/* OPEN false: not finished (Dillon, Dec 25), only supervisors and admins signed in to Homerun get in. True opens it to techs and challenge links;
+   Homerun has its own switch, GAME_TECHS in index.html. */
+const OPEN=false;
 let MODE=window.FTR_DOC?'sample':new URLSearchParams(location.search).get('in')==='hr'&&window.parent!==window?'wait':'guest',SV={me:null,players:{},scores:[],view:false,err:''};
 const KEY='ftr1',$=(q,r)=>(r||document).querySelector(q),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 let P=Object.assign({name:MODE==='sample'?'Dillon':'',pts:0,days:{},best:0,run:0,noise:0,pat:[],snd:true,lang:(navigator.language||'').slice(0,2)==='es'?'es':'en'},(()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return{}}})());
@@ -22,10 +25,10 @@ addEventListener('message',e=>{const d=e.data;if(e.source!==window.parent||!d||d
 const real=x=>String(x||'').trim().replace(/\s+/g,' ').slice(0,40),pic=u=>/^https:\/\/[^"'()\\\s]+$/.test(u||'')?u:'',tint=k=>['#c2571a','#0c7a55','#3a56c8','#8a3f8f','#2c7f92','#b3391d','#a06f00','#46508f','#a83a6b','#4d7a1e'][[...String(k)].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7)%10];
 async function load(){const v=await HR('board',{from:mon(),to:today()});SV.players={};v.players.forEach(x=>SV.players[x.uid]=x);SV.scores=v.scores;SV.at=Date.now();
  SV.scores.forEach(x=>{if(x.uid===SV.me.id&&x.s!=null)P.days[x.day]={s:x.s,t:x.t,f:x.f}})}
-async function join(){try{const v=await HR('hello');SV.me=v.me;SV.view=!!v.view;SV.full=!!v.full;if(SV.full){HR('full').catch(()=>{});document.documentElement.classList.add('full')}try{P=Object.assign(P,{name:'',pts:0,days:{},best:0,noise:0,pat:[],str:[0,0],start:null},JSON.parse(localStorage.getItem(KEY+'-'+SV.me.id))||{})}catch(e){}
+async function join(){try{const v=await HR('hello');SV.me=v.me;SV.view=!!v.view;if(v.lang)P.lang=v.lang==='es'?'es':'en';if(!OPEN&&(SV.view||!SV.me.staff))return closed();SV.full=!!v.full;if(SV.full){HR('full').catch(()=>{});document.documentElement.classList.add('full')}try{P=Object.assign(P,{name:'',pts:0,days:{},best:0,noise:0,pat:[],str:[0,0],start:null},JSON.parse(localStorage.getItem(KEY+'-'+SV.me.id))||{})}catch(e){}
   if(v.lang)P.lang=v.lang==='es'?'es':'en';const q=v.player;if(q){P.name=q.user||'';P.pts=Math.max(P.pts,q.pts||0);P.best=Math.max(P.best,q.best||0);P.noise=Math.max(P.noise,q.noise||0);P.pat=[...new Set(P.pat.concat(q.pat||[]))];if(q.str&&q.str[0]>P.str[0])P.str=q.str}
   MODE='home';if(P.pend)await HR('finish',P.pend).then(()=>{P.pend=null;save()},()=>{});await load();home();if(!P.name&&!SV.view)naming(true)}
- catch(e){SV.err=String(e.message);MODE=SV.me?'home':'guest';home()}}
+ catch(e){if(!OPEN&&!(SV.me&&SV.me.staff))return closed();SV.err=String(e.message);MODE=SV.me?'home':'guest';home()}}
 const put=()=>{save();if(MODE==='home'&&!SV.view)HR('save',{p:{user:P.name,pts:P.pts,best:P.best,noise:P.noise,pat:P.pat,str:P.str}}).catch(()=>{SV.err='save'})};
 /* ---------- ranks and patches ---------- */
 const RANK=[[0,'Ride-along','Acompañante'],[400,'Solo tech','Técnico solo'],[1200,'Route runner','Dueño de la ruta'],[3000,'Lead tech','Técnico líder'],[6000,'The closer','El que cierra'],[10000,'Legend','Leyenda']],rank=()=>RANK.filter(r=>P.pts>=r[0]).pop(),up=()=>RANK.find(r=>P.pts<r[0]);
@@ -137,7 +140,8 @@ function naming(first){const s=sheet(`<article class="wo"><h2>${first?L('Pick yo
   P.name=v;if(SV.me)SV.players[SV.me.id]=Object.assign({name:SV.me.name,team:SV.me.team},SV.players[SV.me.id],{user:v});put();closeSheet();home()};$('.go',s).onclick=ok;i.onkeydown=e=>{if(e.key==='Enter')ok()}}
 // staff only: blank a username that isn't OK. The player picks a new one next time they open the game
 function manage(uid){const x=who(uid,0,0);if(!SV.me||!SV.me.staff||SV.view)return;const s=sheet(`<article class="wo"><h2>${esc(x.n)}</h2><p style="margin-bottom:18px">${esc(x.r)}. ${L('If this username isn’t OK, clear it. They’ll be asked for a new one.','Si este nombre no está bien, bórralo. Le pedirá uno nuevo.')}</p><div class="acts"><button class="go">${L('Clear username','Borrar nombre')}</button><button class="txt" data-close>${L('Leave it','Dejarlo')}</button></div></article>`,L('Player','Jugador'));$('.go',s).onclick=()=>HR('clear',{uid}).then(()=>{SV.players[uid].user='';closeSheet();home()},()=>closeSheet())}
-function hash(){const m=/^#c=([\w-]+)$/.exec(location.hash),c=m&&unpack(m[1]);if(m)try{history.replaceState(null,'',location.href.split('#')[0])}catch(e){}if(c)dare(c)}
+function closed(){MODE='closed';document.documentElement.lang=P.lang;$('#play').hidden=true;$('#play').innerHTML='';$('#home').hidden=false;$('#home').innerHTML=`<div class="wait"><p>${L('This page isn’t open yet.','Esta página todavía no está abierta.')}</p></div>`}
+function hash(){if(MODE==='closed')return;const m=/^#c=([\w-]+)$/.exec(location.hash),c=m&&unpack(m[1]);if(m)try{history.replaceState(null,'',location.href.split('#')[0])}catch(e){}if(c)dare(c)}
 document.addEventListener('click',e=>{const q=s=>e.target.closest('['+s+']');let b;
  if(b=q('data-daily'))openDaily(b);else if(q('data-redo')){delete P.days[today()];delete P.start;if(P.str&&P.str[1])P.str=[today()-1,P.str[1]-1];save();home()}
  else if(q('data-route'))route();else if(q('data-nextcall'))nextCall(G);else if(q('data-random')){const c=LIST[Math.floor(Math.random()*LIST.length)];play({mode:'set',id:c,seed:1+Math.floor(Math.random()*1e6)})}
@@ -150,5 +154,5 @@ document.addEventListener('click',e=>{const q=s=>e.target.closest('['+s+']');let
  else if(q('data-name')){if(MODE!=='home'||!SV.view)naming()}
  else if(b=q('data-who'))manage(b.dataset.who)});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&$('.sheet')&&!G)closeSheet()});addEventListener('hashchange',hash);
-window.__F=()=>({P,G,SV,MODE,daily,today,rows,LIST});home();if(MODE==='wait')join();else hash();
+window.__F=()=>({P,G,SV,MODE,daily,today,rows,LIST});if(MODE==='guest'&&!OPEN)closed();else{home();if(MODE==='wait')join();else hash()}
 }
