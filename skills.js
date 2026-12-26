@@ -131,10 +131,11 @@ function house(o){
 let S={},deck=[],mode='all',rec={n:0,sum:0,best:0},won={};const H=()=>S.h;
 try{rec=JSON.parse(localStorage.getItem('rf-lab-call'))||rec;won=JSON.parse(localStorage.getItem('rf-lab-solved'))||{};mode=localStorage.getItem('rf-lab-mode')||mode}catch(e){}
 // ?set=ck-3: solve `need` calls at 80 or better. ?set=skills: five calls, average 80 or better. Both report to the course page. No set = Skills practice, reports nothing
-const QS=new URLSearchParams(location.search),DEMO=QS.has('demo'),SET=DEMO?null:SETS[QS.get('set')]||null,RUN={done:[],ok:0,end:false};
+// ?game=1&s=ID&seed=N: one call inside First Time Right (game.js). Same readings for the same seed, nothing saved here, the result goes to the page around it
+const QS=new URLSearchParams(window.__Q||location.search),DEMO=QS.has('demo'),GAME=QS.has('game'),RND=GAME?RF.rng(+QS.get('seed')||1):Math.random,SET=DEMO||GAME?null:SETS[QS.get('set')]||null,RUN={done:[],ok:0,end:false};
 // opened full screen there is no course page around it: leave the results on the device (rf-lab-box) and the course picks them up when it opens
 const BOX={add(k,v){try{const id=localStorage.getItem('rf-cand')||localStorage.getItem('rf-tech')||'',o=JSON.parse(localStorage.getItem('rf-lab-box'))||[];o.push([k,v,id]);localStorage.setItem('rf-lab-box',JSON.stringify(o.slice(-80)))}catch(e){}},pass(id){this.add('pass',id)},skill(a){this.add('skill',a)},call(c){this.add('call',c)}};
-const host=()=>{if(DEMO)return null;try{if(window.parent!==window&&window.parent.RFV2)return window.parent.RFV2}catch(e){}return SET?BOX:null};
+const host=()=>{if(DEMO||GAME)return null;try{if(window.parent!==window&&window.parent.RFV2)return window.parent.RFV2}catch(e){}return SET?BOX:null};
 document.querySelector('.ttl h1').textContent=document.title=DEMO?L('Watch one worked','Mira una llamada resuelta'):!SET?L('Skills practice','Práctica de llamadas'):SET.exam?L('Skills test','Examen práctico'):L('Checkpoint','Prueba práctica');
 if(SET){const a=document.querySelector('nav.top a');a.href=a.getAttribute('href').replace('#lab-call','#'+QS.get('set'))}
 const mix=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -152,8 +153,8 @@ function next(id){
  if(SET&&RUN.end){RUN.done=[];RUN.ok=0;RUN.end=false;deck=[]}
  let sc=id&&CASES.find(x=>x.id===id||x.no===+id);
  if(!sc){if(!deck.length)refill();sc=deck.pop();if(S.sc===sc&&deck.length){const y=deck.pop();deck.unshift(sc);sc=y}}
- const h=plan(sc,1+Math.floor(Math.random()*1e6));
- S={sc,h,known:[],noted:[],c:sc.f.slice(),at:sc.f.length?sc.f[0].at:'none',fixed:[],first:null,iso:false,cur:null,seen:[],where:null,cause:null,done:false,say:T(sc.say[Math.floor(Math.random()*sc.say.length)])};draw()}
+ const h=plan(sc,1+Math.floor(RND()*1e6));
+ S={sc,h,known:[],noted:[],c:sc.f.slice(),at:sc.f.length?sc.f[0].at:'none',fixed:[],first:null,iso:false,cur:null,seen:[],where:null,cause:null,done:false,say:T(sc.say[Math.floor(RND()*sc.say.length)])};draw()}
 function hook(k){if(!S.noted.includes(k))S.noted.push(k);if(!S.seen.includes(k)&&!S.done)S.seen.push(k);S.cur=k;if(k===2||k[0]==='p')S.c.forEach(x=>{if(x.t==='unhooked'&&(k===2||legOf(k)===x.at)&&!S.known.includes(x.at))S.known.push(x.at)});if(k!==2)S.iso=false;draw();
  if(innerWidth<860)S.done||$('meter').scrollIntoView({block:'start'});else if(S.seen.length===1&&!S.done)$('mode').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
 /* ---------- the page ---------- */
@@ -175,7 +176,7 @@ function draw(){
  else $('mode').innerHTML=[['all',L('Mixed','Mixto')],['h',L('Houses','Casas')],['m',L('Apartments','Apartamentos')]].map(x=>`<button data-pool="${x[0]}" aria-pressed="${mode===x[0]}">${x[1]}</button>`).join('')+`<span class="sm">${L(`Solved: ${got('h')} of ${tot('h').length} houses, ${got('m')} of ${tot('m').length} apartments`,`Resueltas: ${got('h')} de ${tot('h').length} casas, ${got('m')} de ${tot('m').length} apartamentos`)}</span>`;
  if(S.seen.length&&!S.done&&!S.fixed.length)$('mode').insertAdjacentHTML('beforeend',`<span class="sm">${L('Spots checked: ','Puntos revisados: ')}<b>${S.seen.length}</b> ${L('of','de')} ${h.spots.length}</span>`);
  if(!DEMO&&!S.seen.length&&!S.done&&!S.fixed.length&&!(SET&&RUN.done.length))$('mode').insertAdjacentHTML('beforeend',`<a class="wd" href="${location.pathname}?${(q=>{q.set('demo',1);q.delete('s');return q})(new URLSearchParams(location.search))}">${L('Watch one worked (1 min)','Mira una resuelta (1 min)')}</a>`);
- $('wo').innerHTML=`<span class="sm">${SET?L('Trouble call','Llamada'):L('Practice call','Llamada de práctica')} ${S.sc.no} · ${h.m?L(`Apartment 204 · ${h.ft} ft drop from the lockbox`,`Apartamento 204 · drop de ${h.ft} pies desde el lockbox`):L(`House · ${h.ft} ft drop`,`Casa · drop de ${h.ft} pies`)}</span><q>${S.say}</q><p class="gear">${gear(h)}</p>`;
+ $('wo').innerHTML=`<span class="sm">${GAME?'':(SET?L('Trouble call','Llamada'):L('Practice call','Llamada de práctica'))+' '+S.sc.no+' · '}${h.m?L(`Apartment 204 · ${h.ft} ft drop from the lockbox`,`Apartamento 204 · drop de ${h.ft} pies desde el lockbox`):L(`House · ${h.ft} ft drop`,`Casa · drop de ${h.ft} pies`)}</span><q>${S.say}</q><p class="gear">${gear(h)}</p>`;
  $('house').innerHTML=house({at:S.cur,seen:S.seen,faults:S.done?S.c:[]});
  const cell=(s,cls)=>{const on=S.seen.includes(s)||S.cur===s,r=on&&mark(s),f=on?r.bad.map(x=>SHORT[x.id]||x.n.toLowerCase()).join(', '):'';return{on,r,f}};
  $('pts').innerHTML=`<div class="sph" aria-hidden="true"><span></span><span>${L('Spot','Punto')}</span><span>603 MHz</span><span>${L('Signal','Señal')}</span><span>Ingress</span></div>`+h.trunk.map(s=>{const c=cell(s);
@@ -197,7 +198,7 @@ function ask(){
  const go=w==='tap'?L('Open the RTM','Abrir el RTM'):w===null||w==='none'?L('Close the job','Cerrar el trabajo'):L('Fix it','Arreglarlo');
  const ok=again&&w===null?'':`${S.seen.length?'':`<span class="sm">${L('Test at least one spot first.','Primero prueba al menos un punto.')}</span>`}<button class="go" id="sub" ${ready?'':'disabled'}>${go}</button>`;
  $('call').innerHTML=notes()+(again?`<div class="ch"><h2>${L('Fixed: ','Arreglado: ')}${RF.F[S.fixed[0].t].n.toLowerCase()}</h2><span>${L('What now?','¿Y ahora?')}</span><button class="go" id="end">${L('Close the job','Cerrar el trabajo')}</button></div>${S.first.kin?`<div class="rs apart close"><h3>${L('Close. ','Cerca. ')}${SAME[KIN[S.first.hit.t]]}</h3>${closeTo(S.first.pick,S.first.hit.t)}</div>`:''}<div class="ch"><h3>${L('Found something else? Where is it?','¿Encontraste algo más? ¿Dónde está?')}</h3>${ok}</div>`:`<div class="ch"><h2>${L('Make the call','Toma la decisión')}</h2><h3>${L('Where is the problem?','¿Dónde está el problema?')}</h3>${ok}</div>`)
- +`<div class="opts" style="--n:${Math.min(6,Math.max(4,Math.ceil(answers(h).length/(answers(h).length>6?2:1))))}">${answers(h).filter(x=>!again||x[0]!=='none').map(x=>`<button data-w="${x[0]}" aria-pressed="${w===x[0]}">${x[1]}</button>`).join('')}</div>${list.length?`<h3>${L('What is it?','¿Qué es?')}</h3>${recap(w)?`<p class="rec">${recap(w)}</p>`:''}${evidence(w)}<div class="opts why" style="--n:${Math.max(4,list.length)}">${list.map(t=>`<button data-c="${t}" aria-pressed="${S.cause===t}"><b>${RF.F[t].n}</b><small>${SIGN[t]}</small></button>`).join('')}</div>`:''}`}
+ +`<div class="opts" style="--n:${Math.min(6,Math.max(4,Math.ceil(answers(h).length/(answers(h).length>6?2:1))))}">${answers(h).filter(x=>!again||x[0]!=='none').map(x=>`<button data-w="${x[0]}" aria-pressed="${w===x[0]}">${x[1]}</button>`).join('')}</div>${list.length?`<h3>${L('What is it?','¿Qué es?')}</h3>${recap(w)?`<p class="rec">${recap(w)}</p>`:''}${GAME?'':evidence(w)}<div class="opts why" style="--n:${Math.max(4,list.length)}">${list.map(t=>`<button data-c="${t}" aria-pressed="${S.cause===t}"><b>${RF.F[t].n}</b><small>${SIGN[t]}</small></button>`).join('')}</div>`:''}`}
 // two causes with the same repair are close: half the cause points, and the job goes on (Dillon, Dec 25)
 const KIN={loose:'end',barrel:'end',water:'cable',kink:'cable',chew:'cable',rg59:'cable',cut:'cable',oldsplit:'split',deadleg:'split',ampoff:'split',suck:'rtm',low:'rtm',noise:'rtm'},near=(a,b)=>a!==b&&!!KIN[a]&&KIN[a]===KIN[b];
 const SAME={end:L('The repair is the same: new parts at that connection.','El arreglo es el mismo: piezas nuevas en esa conexión.'),cable:L('The repair is the same: that run gets replaced.','El arreglo es el mismo: se cambia ese tramo.'),split:L('The repair is the same: it gets replaced.','El arreglo es el mismo: se cambia.'),rtm:L('The next step is the same: open an RTM.','El siguiente paso es el mismo: abrir un RTM.')};
@@ -232,7 +233,7 @@ function firstGrade(){
  const h=H(),w=S.where,hit=S.c.find(x=>x.at===w),at=hit?hit.at:S.at,place=!!hit||S.at==='none'&&w==='none',cause=place&&(S.at==='none'||S.cause===hit.t),kin=place&&!cause&&near(S.cause,hit.t),pr=proof(h,hit||S.c[0],at),miss=h.spots.filter(k=>k[0]!=='p'&&!S.seen.includes(k));
  return{hit,at,place,cause,kin,pick:S.cause,lines:[[L('Right spot','Lugar correcto'),place?45:0,45],[kin?L('Right cause: close, same repair','Causa: cerca, mismo arreglo'):L('Right cause','Causa correcta'),cause?20:kin?10:0,20],[L('Proof. ','Prueba. ')+pr[0],pr[1]?15:0,15]].concat(at==='tap'?[]:[[L('Checked the whole line','Revisaste toda la línea')+(miss.length?L('. Missed: ','. Te faltó: ')+miss.map(k=>low(nm(k))).join(', '):''),miss.length?miss.length===1?5:0:10,10]])}}
 function submit(){
- if(!S.fixed.length){S.first=firstGrade();
+ if(!S.fixed.length){S.snap={where:S.where,cause:S.cause,seen:S.seen.slice()};S.first=firstGrade();
   if(S.first.place&&(S.first.cause||S.first.kin)&&S.where!=='tap'&&S.where!=='none'){fix(S.first.hit);return}
   return finish()}
  const hit=live().find(x=>x.at===S.where&&(x.t===S.cause||near(S.cause,x.t)));if(hit&&hit.t!==S.cause)S.pick2=S.cause;S.rescan=S.rescan||S.seen.length>0;
@@ -247,10 +248,10 @@ function finish(){
  if(S.wrong2)A.push([L('Replaced something that wasn’t bad','Cambiaste algo que no estaba malo'),0,15]);
  S.lines=A;S.total=Math.round(A.reduce((a,x)=>a+x[1],0)/A.reduce((a,x)=>a+x[2],0)*100);S.missed=S.c.filter(x=>!S.fixed.includes(x));S.inside=inside;S.was=S.fixed;S.fixed=[];S.cur=null;S.iso=false;
  S.full=good&&(!inside||!S.missed.length)&&!S.wrong2;
- if(S.full&&!DEMO){won[S.sc.id]=1;try{localStorage.setItem('rf-lab-solved',JSON.stringify(won))}catch(e){}}
- if(!DEMO)rec={n:rec.n+1,sum:rec.sum+S.total,best:Math.max(rec.best,S.total)};if(!DEMO)try{localStorage.setItem('rf-lab-call',JSON.stringify(rec))}catch(e){}
+ if(S.full&&!DEMO&&!GAME){won[S.sc.id]=1;try{localStorage.setItem('rf-lab-solved',JSON.stringify(won))}catch(e){}}
+ if(!DEMO&&!GAME)rec={n:rec.n+1,sum:rec.sum+S.total,best:Math.max(rec.best,S.total)};if(!DEMO&&!GAME)try{localStorage.setItem('rf-lab-call',JSON.stringify(rec))}catch(e){}
  runDone();const hh=host();if(hh)hh.call({id:S.sc.id,score:S.total,spot:!S.first.place,cause:S.first.place&&!S.first.cause,proof:!S.first.lines[2][1],rescan:inside&&good&&!S.rescan,second:two&&S.missed.length>0});
- draw();$('call').scrollIntoView({block:'start'})}
+  draw();$('call').scrollIntoView({block:'start'});if(GAME)try{window.parent.FTR.done({id:S.sc.id,score:S.total,full:S.full,lines:S.lines.map(x=>x.slice()),head:$('call').querySelector('.score h2').textContent,what:S.c.length?S.c.map(x=>[RF.F[x.t].n,answers(H()).find(y=>y[0]===x.at)[1]]):[],types:S.c.map(x=>x.t),tip:T(S.sc.tip),name:T(S.sc.n)})}catch(e){}}
 function result(){
  const g=S.first,two=S.c.length>1,name=x=>answers(H()).find(y=>y[0]===x.at)[1];
  const head=!g.place?L('Wrong spot. This one comes back.','Lugar equivocado. Esta regresa.'):!g.cause&&!g.kin?L('Right spot, wrong cause.','Lugar correcto, causa equivocada.'):two&&S.missed.length?L('Half fixed. This one comes back.','Arreglado a medias. Esta regresa.'):S.wrong2?L('Good fix, but there was nothing else wrong.','Buen arreglo, pero no había nada más malo.'):two?L('You caught both. That’s a job that stays closed.','Encontraste los dos. Este trabajo se queda cerrado.'):S.inside&&!S.rescan?L('Right call, but you didn’t prove the fix.','Decisión correcta, pero no demostraste el arreglo.'):g.kin?L('Right spot, right repair. The cause was close.','Lugar correcto, arreglo correcto. La causa estuvo cerca.'):L('Right call, first time.','Decisión correcta a la primera.');
@@ -269,5 +270,9 @@ document.addEventListener('click',e=>{const q=s=>e.target.closest(s);let b;
  else if(q('#nx')){next();document.querySelector('main').scrollIntoView({block:'start'})}});
 let w0=innerWidth;const redo=()=>{const g=GH;fit();if(innerWidth!==w0||GH!==g){w0=innerWidth;draw()}};addEventListener('resize',redo);try{if(window.parent!==window)window.parent.addEventListener('resize',redo)}catch(e){}
 window.__S=()=>S;window.__next=next;window.__mark=mark;next(DEMO?'attic-outlet':QS.get('s'));
+// the game's language switch: the other language opens the same call and picks up where this one was
+if(GAME){window.__keep=()=>S.done?null:{seen:S.seen,noted:S.noted,known:S.known,iso:S.iso,cur:S.cur,where:S.where,cause:S.cause,pick2:S.pick2,rescan:S.rescan,wrong2:S.wrong2,snap:S.snap,fixed:S.fixed.map(x=>S.c.indexOf(x)),y:scrollY};
+ window.__take=o=>{const{fixed,snap,y,...k}=JSON.parse(JSON.stringify(o));if(snap){Object.assign(S,snap);S.first=firstGrade();S.snap=snap}Object.assign(S,k);S.fixed=fixed.map(i=>S.c[i]);draw();scrollTo(0,y)}}
+if(GAME){const d=document.documentElement,k=()=>{d.dataset.mode='dark'};d.classList.add('game');k();addEventListener('storage',k)} // always dark, also after the page around it saves something
 if(DEMO){document.documentElement.classList.add('demo');const j=document.createElement('script');j.src='skills-demo.js?v=1';document.body.append(j)}
 }
