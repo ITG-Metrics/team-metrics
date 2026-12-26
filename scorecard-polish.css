@@ -214,5 +214,6 @@ html.pol .tt .sc-champ-foot{line-height:1.5}
  body:has(:is(input:not([type=checkbox],[type=radio],[type=range],[type=button]),textarea):focus) .sx-bar{display:none}
 }
 @media print{.sx-bar,.sx-more{display:none!important}}
-/* the page title is orange (Dillon, Dec 26), same orange as Cable Academy */
-html.pol .sc-title{color:#b4500f!important}html.pol.scdk .sc-title{color:#ff9a5c!important}
+/* only the word "scorecard" in the title is orange (Dillon, Dec 26), same orange as Cable Academy. The title has its own three languages (data-no-tr), so the word can be colored in each. */
+.sc-title em{font-style:normal}html.pol .sc-title em{color:#b4500f}html.pol.scdk .sc-title em{color:#ff9a5c}
+.sc-title :is(.t-es,.t-ht),html[lang^=es] .sc-title .t-en,html[lang^=ht] .sc-title .t-en{display:none}html[lang^=es] .sc-title .t-es,html[lang^=ht] .sc-title .t-ht{display:inline}
