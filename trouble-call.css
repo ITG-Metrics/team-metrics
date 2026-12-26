@@ -72,3 +72,8 @@ html:not(.in) .top{max-width:1420px}
 /* reading one channel: RF.probe in rf-sim.js */
 .gr h3:has(.tip){display:flex;justify-content:space-between;align-items:baseline;gap:10px}.gr .tip{font-size:12.5px;font-weight:400;overflow:hidden;text-overflow:ellipsis}
 .tile b em{font-style:normal}@media(min-width:860px) and (max-width:1260px){.tile b em{font-size:11px;font-weight:500;letter-spacing:-.02em}}@media(min-width:860px) and (max-width:940px){.tile{padding:6px}.tile b{font-size:13.5px}.tile b em{font-size:10px;margin-left:-2px}.tile .st{font-size:11px}}
+/* what your scans say: the change across the place they picked, next to a good one */
+.ev{margin:0 0 10px;padding:10px 12px;border-radius:10px;background:var(--panel2)}.ev h3{margin:0 0 6px;font-size:15px}.ev h3 small{font-weight:400}.ev p{margin:0}
+.ev table{border-collapse:collapse;width:100%;max-width:760px;font-variant-numeric:tabular-nums}.ev :is(th,td){text-align:left;padding:5px 12px 5px 0;font-size:14.5px;line-height:1.25;border-top:1px solid var(--line);font-weight:600;vertical-align:middle}.ev thead th{border-top:0;font-size:12.5px;font-weight:400;color:var(--mut);padding-top:0}.ev td.no{color:var(--bad)}.ev td.lk{color:var(--warn)}.ev .nr>*{font-weight:400;color:var(--mut)}
+.rs.close{margin:4px 0 12px;background:color-mix(in srgb,var(--warn) 13%,var(--panel))}
+@media(max-width:859px){.ev{padding:10px}.ev :is(th,td){font-size:13.5px;padding:6px 6px 6px 0}.ev thead th{font-size:12px;vertical-align:bottom}}
