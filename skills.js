@@ -233,7 +233,7 @@ function firstGrade(){
  const h=H(),w=S.where,hit=S.c.find(x=>x.at===w),at=hit?hit.at:S.at,place=!!hit||S.at==='none'&&w==='none',cause=place&&(S.at==='none'||S.cause===hit.t),kin=place&&!cause&&near(S.cause,hit.t),pr=proof(h,hit||S.c[0],at),miss=h.spots.filter(k=>k[0]!=='p'&&!S.seen.includes(k));
  return{hit,at,place,cause,kin,pick:S.cause,lines:[[L('Right spot','Lugar correcto'),place?45:0,45],[kin?L('Right cause: close, same repair','Causa: cerca, mismo arreglo'):L('Right cause','Causa correcta'),cause?20:kin?10:0,20],[L('Proof. ','Prueba. ')+pr[0],pr[1]?15:0,15]].concat(at==='tap'?[]:[[L('Checked the whole line','Revisaste toda la línea')+(miss.length?L('. Missed: ','. Te faltó: ')+miss.map(k=>low(nm(k))).join(', '):''),miss.length?miss.length===1?5:0:10,10]])}}
 function submit(){
- if(!S.fixed.length){S.first=firstGrade();
+ if(!S.fixed.length){S.snap={where:S.where,cause:S.cause,seen:S.seen.slice()};S.first=firstGrade();
   if(S.first.place&&(S.first.cause||S.first.kin)&&S.where!=='tap'&&S.where!=='none'){fix(S.first.hit);return}
   return finish()}
  const hit=live().find(x=>x.at===S.where&&(x.t===S.cause||near(S.cause,x.t)));if(hit&&hit.t!==S.cause)S.pick2=S.cause;S.rescan=S.rescan||S.seen.length>0;
@@ -270,6 +270,9 @@ document.addEventListener('click',e=>{const q=s=>e.target.closest(s);let b;
  else if(q('#nx')){next();document.querySelector('main').scrollIntoView({block:'start'})}});
 let w0=innerWidth;const redo=()=>{const g=GH;fit();if(innerWidth!==w0||GH!==g){w0=innerWidth;draw()}};addEventListener('resize',redo);try{if(window.parent!==window)window.parent.addEventListener('resize',redo)}catch(e){}
 window.__S=()=>S;window.__next=next;window.__mark=mark;next(DEMO?'attic-outlet':QS.get('s'));
+// the game's language switch: the other language opens the same call and picks up where this one was
+if(GAME){window.__keep=()=>S.done?null:{seen:S.seen,noted:S.noted,known:S.known,iso:S.iso,cur:S.cur,where:S.where,cause:S.cause,pick2:S.pick2,rescan:S.rescan,wrong2:S.wrong2,snap:S.snap,fixed:S.fixed.map(x=>S.c.indexOf(x)),y:scrollY};
+ window.__take=o=>{const{fixed,snap,y,...k}=JSON.parse(JSON.stringify(o));if(snap){Object.assign(S,snap);S.first=firstGrade();S.snap=snap}Object.assign(S,k);S.fixed=fixed.map(i=>S.c[i]);draw();scrollTo(0,y)}}
 if(GAME){const d=document.documentElement,k=()=>{d.dataset.mode='dark'};d.classList.add('game');k();addEventListener('storage',k)} // always dark, also after the page around it saves something
 if(DEMO){document.documentElement.classList.add('demo');const j=document.createElement('script');j.src='skills-demo.js?v=1';document.body.append(j)}
 }
