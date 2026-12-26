@@ -5909,7 +5909,7 @@ new MutationObserver(draw2).observe(document.documentElement,{attributes:true,at
         else out.push([act.length+' / '+sc.length,S.chan,act.length<sc.length*0.6?'bad':'']);
         if(e.us&&e.us.length){ var txs=e.us.map(function(u){return u[1];}), sn=e.us.map(function(u){return u[2];}).filter(function(x){return x>0;});
           var a=Math.min.apply(null,txs), b=Math.max.apply(null,txs); out.push([a.toFixed(1)+(b!==a?'–'+b.toFixed(1):''),S.tx,b>54||a<25?'bad':'']);
-          if(sn.length){ var s=Math.min.apply(null,sn); out.push([s.toFixed(1)+' dB',S.snr,s<30?'bad':'']); } }
+          if(sn.length&&c.cat==='upstream'){ var s=Math.min.apply(null,sn); out.push([s.toFixed(1)+' dB',S.snr,s<30?'bad':'']); } }
       }
       return '<div class="stats">'+out.map(function(o){ return '<div class="stat '+o[2]+'"><b>'+o[0]+'</b><span>'+esc(o[1])+'</span></div>'; }).join('')+'</div>';
     }
