@@ -75,5 +75,5 @@ h1,h2,h3,.dis{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:800;l
 /* whole window (Homerun gives it the window and takes it back) */
 .back{display:flex;align-items:center;gap:6px;min-height:44px;padding:4px 14px 4px 6px;margin-left:-8px;border-radius:8px;font-weight:600;color:var(--soft)}.back:hover{background:var(--dusk);color:var(--txt)}.back svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 #play{overflow:hidden}
-@media(min-width:1500px){.bar,.street .in,.rest{max-width:1440px}}
+@media(min-width:1500px){.bar,.street .in,.rest{max-width:min(1760px,92vw)}.street .in,.rest{grid-template-columns:minmax(0,1fr) minmax(0,560px)}}
 @media(max-width:700px){.full .bar{gap:8px;padding:10px 12px}.back{padding:4px;margin:0 -4px 0 -6px}.back span{display:none}.full .logo{font-size:21px;gap:6px;white-space:nowrap}.full .logo svg{width:28px;height:28px}}@media(max-width:379px){.full .logo svg{display:none}.full .logo{font-size:19px}}

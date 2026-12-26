@@ -164,9 +164,9 @@ function tiles(b,mx){const A=b.map(x=>x.v==='–'?[x.n,'–',L('no signal','sin 
  if(mx!=null)A.push([L('Ingress peak','Pico de ingress'),mx.toFixed(0)+' dBmV',mx>=-30?L('noise from past here','ruido después de aquí'):mx>-40?L('past −40, look closer','pasa de −40, mira bien'):L('flat at the floor','plano en el piso'),mx>=-30?1:mx>-40?2:0]);
  return A.map(x=>`<div class="tile${['',' no',' look'][x[3]]}" title="${x[0]}: ${x[4]||x[2]}"><span>${x[0]}</span><div class="hd"><b>${x[1].replace(/ (dBmV|dB)$/,' <em>$1</em>')}</b><span class="st">${STW[x[3]]}</span></div><small>${x[2]}</small></div>`).join('')}
 // graph and picture heights that let the whole bench fit the window: the course page's window when this is inside a lesson
-let GH=200;function fit(){let h=innerHeight,o=112;try{if(document.documentElement.classList.contains('in')){h=window.parent.innerHeight;o=window.parent.document.documentElement.classList.contains('big')?112:66}}catch(e){}if(DEMO)o+=76;if(GAME)o=128; // also room for "What you’ve seen", so the answers stay on screen after the first test
+let GH=200,NH=0;function fit(){let h=innerHeight,o=112;try{if(document.documentElement.classList.contains('in')){h=window.parent.innerHeight;o=window.parent.document.documentElement.classList.contains('big')?112:66}}catch(e){}if(DEMO)o+=76;if(GAME)o=40+Math.max(88,NH); // also room for "What you’ve seen", so the answers stay on screen after the first test
  
- const t=h-o-12-112-8,c=(a,v,b)=>Math.max(a,Math.min(b,v)),R=document.documentElement.style,pic=$('house').offsetHeight,rest=[...$('house').parentNode.children].reduce((a,e)=>a+e.offsetHeight,0)-pic+44;
+ const t=h-o-12-112-8,c=(a,v,b)=>Math.max(a,Math.min(b,v)),R=document.documentElement.style,pic=$('house').offsetHeight,rest=[...$('house').parentNode.children].reduce((a,e)=>a+e.offsetHeight,0)-pic+(GAME?16+($('note').offsetHeight?0:28):44);
  GH=innerWidth<860?135:c(112,t-298,GAME?330:250);R.setProperty('--hh',(innerWidth<860?230:c(120,t-rest,GAME?300:250))+'px')}
 const lv=(m,dark)=>{const v=m.ch.find(q=>q.f===603).lvl;return dark||v<=-40?L('None','Nada'):((v>0?'+':'')+v.toFixed(1)).replace(/^[+-]0\.0$/,'0.0')};
 const FAIL=L('Fails','Falla'),PASS=L('Passes','Pasa'),NOISE=L('Noise','Ruido'),CLEAN=L('Clean','Limpio');
@@ -198,6 +198,7 @@ function ask(){
  const h=H(),w=S.where,again=S.fixed.length,list=causes(w),ready=w!==null&&(w==='none'||S.cause)&&S.seen.length;
  const go=w==='tap'?L('Open the RTM','Abrir el RTM'):w===null||w==='none'?L('Close the job','Cerrar el trabajo'):L('Fix it','Arreglarlo');
  const ok=again&&w===null?'':`${S.seen.length?'':`<span class="sm">${L('Test at least one spot first.','Primero prueba al menos un punto.')}</span>`}<button class="go" id="sub" ${ready?'':'disabled'}>${go}</button>`;
+ if(GAME&&innerWidth>859)setTimeout(()=>{const n=document.querySelector('#call>.notes'),v=n?n.offsetHeight:0;if(v>88&&Math.abs(v-NH)>4){NH=v;draw()}},0);
  $('call').innerHTML=notes()+(again?`<div class="ch"><h2>${L('Fixed: ','Arreglado: ')}${RF.F[S.fixed[0].t].n.toLowerCase()}</h2><span>${L('What now?','¿Y ahora?')}</span><button class="go" id="end">${L('Close the job','Cerrar el trabajo')}</button></div>${S.first.kin?`<div class="rs apart close"><h3>${L('Close. ','Cerca. ')}${SAME[KIN[S.first.hit.t]]}</h3>${closeTo(S.first.pick,S.first.hit.t)}</div>`:''}<div class="ch"><h3>${L('Found something else? Where is it?','¿Encontraste algo más? ¿Dónde está?')}</h3>${ok}</div>`:`<div class="ch"><h2>${L('Make the call','Toma la decisión')}</h2><h3>${L('Where is the problem?','¿Dónde está el problema?')}</h3>${ok}</div>`)
  +`<div class="opts" style="--n:${Math.min(6,Math.max(4,Math.ceil(answers(h).length/(answers(h).length>6?2:1))))}">${answers(h).filter(x=>!again||x[0]!=='none').map(x=>`<button data-w="${x[0]}" aria-pressed="${w===x[0]}">${x[1]}</button>`).join('')}</div>${list.length?`<h3>${L('What is it?','¿Qué es?')}</h3>${recap(w)?`<p class="rec">${recap(w)}</p>`:''}${GAME?'':evidence(w)}<div class="opts why" style="--n:${Math.max(4,list.length)}">${list.map(t=>`<button data-c="${t}" aria-pressed="${S.cause===t}"><b>${RF.F[t].n}</b><small>${SIGN[t]}</small></button>`).join('')}</div>`:''}`}
 // two causes with the same repair are close: half the cause points, and the job goes on (Dillon, Dec 25)
@@ -217,8 +218,8 @@ function evidence(w){const h=H(),F=live(),rd=(s,f)=>{const[v,k]=put(h,f,s,false)
 // what the tech saw at the spots on both sides of the place they picked, repeated next to the causes: that's often what separates two of them
 function recap(w){const h=H(),k=w==='tap'?[0]:w==='drop'?[0,h.trunk[1]!=null?h.trunk[1]:'o0']:w==='in'?[1,2]:w==='split'?[2]:h.split?[2,'p'+w,'o'+w]:[1,'o0'];
  return k.filter(s=>!(S.noted.includes(s)&&clue(s))).map(s=>`<span><b>${nm(s)}:</b> ${S.seen.includes(s)?look(s):L('not tested yet.','sin probar todavía.')}</span>`).join(' ')}
-function notes(){const h=H(),hot=h.spots.filter(k=>S.noted.includes(k)&&clue(k)),ok=h.spots.filter(k=>S.seen.includes(k)&&!clue(k));if(!hot.length&&!ok.length)return'';
- return`<div class="notes"><h3>${L('What you’ve seen','Lo que has visto')}</h3>${hot.map(k=>`<p class="hot"><b>${nm(k)}:</b> ${look(k)}</p>`).join('')}${ok.length?`<p class="rec">${L('Nothing unusual to see at: ','Nada raro a la vista en: ')}${ok.map(k=>low(nm(k).replace(', ',' (')+(/, /.test(nm(k))?')':''))).join(', ')}.</p>`:''}</div>`}
+function notes(){const h=H(),hot=h.spots.filter(k=>S.noted.includes(k)&&clue(k)),ok=h.spots.filter(k=>S.seen.includes(k)&&!clue(k));if(!hot.length&&!ok.length&&!GAME)return'';
+ return`<div class="notes"><h3>${L('What you’ve seen','Lo que has visto')}</h3>${hot.map(k=>`<p class="hot"><b>${nm(k)}:</b> ${look(k)}</p>`).join('')}${ok.length?`<p class="rec">${L('Nothing unusual to see at: ','Nada raro a la vista en: ')}${ok.map(k=>low(nm(k).replace(', ',' (')+(/, /.test(nm(k))?')':''))).join(', ')}.</p>`:''}${hot.length||ok.length?'':`<p class="rec">${L('Nothing tested yet.','Nada probado todavía.')}</p>`}</div>`}
 /* ---------- scoring ---------- */
 // the spots that prove it: [what to say, was it done]
 function proof(h,x,at){const g=k=>S.seen.includes(k),n=k=>low(nm(k)),both=(a,b)=>[L(`Test both sides: ${n(a)} and ${n(b)}`,`Prueba los dos lados: ${n(a)} y ${n(b)}`),g(a)&&g(b)];
@@ -269,7 +270,7 @@ document.addEventListener('click',e=>{const q=s=>e.target.closest(s);let b;
  else if(q('#sub'))submit();else if(q('#end'))finish();else if(b=q('[data-pool]')){mode=b.dataset.pool;deck=[];try{localStorage.setItem('rf-lab-mode',mode)}catch(e){}if(S.done||!S.seen.length&&!S.fixed.length)next();else draw()}
  else if(q('[data-iso]')){S.iso=!S.iso;draw()}else if(q('#again')){next(S.sc.id);document.querySelector('main').scrollIntoView({block:'start'})}
  else if(q('#nx')){next();document.querySelector('main').scrollIntoView({block:'start'})}});
-let w0=innerWidth;const redo=()=>{const g=GH;fit();if(innerWidth!==w0||GH!==g){w0=innerWidth;draw()}};addEventListener('resize',redo);try{if(window.parent!==window)window.parent.addEventListener('resize',redo)}catch(e){}
+let w0=innerWidth;const redo=()=>{const g=GH;fit();if(innerWidth!==w0||GH!==g){w0=innerWidth;draw()}};addEventListener('resize',redo);if(GAME&&document.fonts)document.fonts.ready.then(redo);try{if(window.parent!==window)window.parent.addEventListener('resize',redo)}catch(e){}
 window.__S=()=>S;window.__next=next;window.__mark=mark;next(DEMO?'attic-outlet':QS.get('s'));
 // the game's language switch: the other language opens the same call and picks up where this one was
 if(GAME){window.__keep=()=>S.done?null:{seen:S.seen,noted:S.noted,known:S.known,iso:S.iso,cur:S.cur,where:S.where,cause:S.cause,pick2:S.pick2,rescan:S.rescan,wrong2:S.wrong2,snap:S.snap,fixed:S.fixed.map(x=>S.c.indexOf(x)),y:scrollY};
