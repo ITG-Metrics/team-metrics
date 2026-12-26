@@ -16,7 +16,7 @@ var C=[
   why:L('Half the house is fed by a second line from outside. The two sides never touch, so MoCA has no path between them.','La mitad de la casa recibe señal por una segunda línea de afuera. Los dos lados nunca se tocan, así que MoCA no tiene por dónde pasar.'),
   fix:L('Bring both sides to one ground block and one splitter. Then disconnect the second line and terminate its tap port.','Lleva los dos lados a un solo ground block y un solo splitter. Después desconecta la segunda línea y pon terminador en su puerto del tap.')}];
 var st=D.createElement('style');st.textContent=
-'#m-moca .ms-on>.mo-opt:not(#mo-mode),#m-moca .ms-on>.svgwrap,#m-moca .ms-on>.mo-res,#m-moca .ms-on>.mo-pht,#m-moca .ms-on>.take{display:none}'+
+'#m-moca .ms-on .mo-opt:not(#mo-mode),#m-moca .ms-on .mo-r,#m-moca .ms-on>.svgwrap,#m-moca .ms-on>.mo-res{display:none!important}'+
 '#mo-split{display:none;margin-top:12px} #m-moca .ms-on>#mo-split{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:20px;align-items:start}'+
 '#mo-split svg{display:block;width:100%;border:1px solid var(--line);border-radius:8px;background:var(--panel2)}'+
 '#mo-split .ms-lead{font-size:16px;color:var(--ink);margin:0 0 12px} #mo-split h4{margin:14px 0 4px;font-size:15px} #mo-split p{margin:0 0 8px;font-size:15px}'+
@@ -33,7 +33,7 @@ var box=D.createElement('div');box.id='mo-split';box.innerHTML='<svg viewBox="0 
  L('Write down which boxes can see each other. That’s your two groups.','Anota qué cajas se ven entre sí. Esos son tus dos grupos.')+'</li><li>'+
  L('Follow both groups back to where their cables meet. What’s sitting there is what splits them.','Sigue los cables de los dos grupos hasta donde se juntan. Lo que esté ahí es lo que los divide.')+'</li><li>'+
  L('Fix it and run the PHT again. If a box doesn’t join, reboot it.','Arréglalo y corre el PHT otra vez. Si una caja no se conecta, reiníciala.')+'</li></ol></div>';
-row.after(box);
+row.closest('.mo-top').after(box);
 var svg=box.querySelector('svg'),cur=0,fixed=false,A='#22a565',B='#f08a24',R='#e0383e',M='var(--mut)';
 function E(t,a,p){var e=D.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);(p||svg).appendChild(e);return e}
 function tx(x,y,s,c,z,w){var t=E('text',{x:x,y:y,fill:c||'var(--ink)','font-size':z||14,'text-anchor':'middle'});if(w)t.setAttribute('font-weight',w);t.textContent=s}
