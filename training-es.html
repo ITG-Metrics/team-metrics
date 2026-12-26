@@ -4311,7 +4311,7 @@ new MutationObserver(draw2).observe(document.documentElement,{attributes:true,at
       <div><h3><span class="n">1</span>Revisa el Diplexer</h3><p>En la aplicación XM: <b>Configuration → Meter Settings → Diplexer</b>. En nuestra planta va en <b>85 MHz</b>, y se guarda con <b>Save Settings</b>. En 42, el escaneo no revisa el ruido de 42 a 85. El porqué está en <a href="#split">3.5 ¿En qué planta estoy?</a></p>
         <h3 style="margin-top:14px"><span class="n">2</span>Abre Ingress</h3><p>En la aplicación XM, toca el cuadro de <b>Ingress</b> (el ícono de antena debajo de DOCSIS).</p>
         <h3 style="margin-top:14px"><span class="n">3</span>Usa el puerto 1</h3><p>Hazlo desde el <b>puerto 1</b> del XM2, el mismo puerto con el que revisaste la señal del tap.</p>
-        <h3 style="margin-top:14px"><span class="n">4</span>En el tap, conéctalo al <u>drop</u></h3><p>Conecta el medidor al <b>drop que va a la casa</b>, no al puerto del tap. Así el escaneo está probando el drop y <b>cada cable y conector dentro de la casa</b>.</p>
+        <h3 style="margin-top:14px"><span class="n">4</span>En el tap, conéctalo al <u>drop</u></h3><p>Conecta el medidor al <b>drop que va a la casa</b>, no al puerto del tap. Así el escaneo está probando el drop y <b>cada cable y conector dentro de la casa</b>.</p><p><b>Deja todos los equipos conectados y encendidos.</b> Una fuente de poder o una caja mala solo hace ruido mientras está prendida. El escaneo debe quedar plano aunque todo esté conectado.</p>
         <h3 style="margin-top:14px"><span class="n">5</span>Espera 20 muestras y súbelo</h3><p>Déjalo correr hasta que el contador de <b>Samples</b>, abajo a la derecha, llegue al menos a <b>20</b>. Después toca el <b>botón de la nube</b> para subirlo. Si el medidor está sin conexión, se sube cuando vuelvas a tener internet.</p></div></div>
     <div class="is-warn"><b class="h">⚠ El error más común</b>Conectar el medidor al puerto del tap y hacer el escaneo de ingress ahí. Eso prueba la planta, no el drop ni el cableado de la casa, que son tu responsabilidad. <b>El medidor en el drop, no en el tap.</b></div>
     <svg id="is-hook" viewBox="0 0 700 170" role="img" aria-label="Medidor conectado al drop en el tap, no al puerto del tap"></svg>
@@ -4342,7 +4342,7 @@ new MutationObserver(draw2).observe(document.documentElement,{attributes:true,at
       <div>De vuelta en el tap, <b>haz el escaneo de ingress otra vez</b> en el drop.</div>
     </div>
     <div class="two" style="margin-top:10px">
-      <div class="box"><p><b style="color:var(--acc)">¿Ya sale limpio?</b> El ruido venía de <b>adentro de la casa</b>. Revisa los conectores, splitters, puertos abiertos y cable de adentro.</p></div>
+      <div class="box"><p><b style="color:var(--acc)">¿Ya sale limpio?</b> El ruido venía de <b>adentro de la casa</b>. Vuelve a conectarla y quita una línea del splitter a la vez, poniendo un terminador en cada puerto, hasta que baje el ruido. Luego, en esa línea, <b>desconecta el equipo pero deja el cable</b>. ¿Ya está plano? Es el equipo. ¿Sigue ahí? Es el cable o un conector.</p></div>
       <div class="box"><p><b style="color:var(--bad)">¿Sigue sucio?</b> Es <b>el drop mismo</b>: los conectores de cualquiera de las dos puntas, o cable dañado o viejo. Cambia lo que esté malo.</p></div>
     </div>
   </div>

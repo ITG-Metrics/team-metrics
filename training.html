@@ -4312,7 +4312,7 @@ new MutationObserver(draw2).observe(document.documentElement,{attributes:true,at
       <div><h3><span class="n">1</span>Check the Diplexer</h3><p>In the XM app: <b>Configuration → Meter Settings → Diplexer</b>. On our plant it goes on <b>85 MHz</b>, then tap <b>Save Settings</b>. On 42, the scan never checks for noise from 42 to 85. The why is in <a href="#split">3.5 Which plant am I on?</a></p>
         <h3 style="margin-top:14px"><span class="n">2</span>Open Ingress</h3><p>In the XM app, tap the <b>Ingress</b> tile (the antenna icon under DOCSIS).</p>
         <h3 style="margin-top:14px"><span class="n">3</span>Use port 1</h3><p>Run it from <b>port 1</b> on the XM2, the same port you checked the tap signal on.</p>
-        <h3 style="margin-top:14px"><span class="n">4</span>At the tap, connect to the <u>drop</u></h3><p>Connect the meter to the <b>drop going to the house</b>, not to the tap port. Now the scan is testing the drop and <b>every cable and fitting inside the house</b>.</p>
+        <h3 style="margin-top:14px"><span class="n">4</span>At the tap, connect to the <u>drop</u></h3><p>Connect the meter to the <b>drop going to the house</b>, not to the tap port. Now the scan is testing the drop and <b>every cable and fitting inside the house</b>.</p><p><b>Leave every device connected and powered on.</b> A bad power supply or box only makes noise while it’s running. The scan should stay flat even with everything hooked up.</p>
         <h3 style="margin-top:14px"><span class="n">5</span>Wait for 20 samples, then upload</h3><p>Let it run until the <b>Samples</b> counter at the bottom right reaches at least <b>20</b>. Then tap the <b>cloud button</b> to upload it. If the meter is offline, it uploads once you’re back online.</p></div></div>
     <div class="is-warn"><b class="h">⚠ Most common mistake</b>Connecting the meter to the tap port and running the ingress scan there. That tests the plant, not the drop and house wiring you're responsible for. <b>Meter on the drop, not the tap.</b></div>
     <svg id="is-hook" viewBox="0 0 700 170" role="img" aria-label="Meter connected to the drop at the tap, not to the tap port"></svg>
@@ -4343,7 +4343,7 @@ new MutationObserver(draw2).observe(document.documentElement,{attributes:true,at
       <div>Back at the tap, <b>run the ingress scan again</b> on the drop.</div>
     </div>
     <div class="two" style="margin-top:10px">
-      <div class="box"><p><b style="color:var(--acc)">Clean now?</b> The noise was coming from <b>inside the house</b>. Work through the in-home fittings, splitters, open ports and cable.</p></div>
+      <div class="box"><p><b style="color:var(--acc)">Clean now?</b> The noise was coming from <b>inside the house</b>. Hook it back up and take one line off the splitter at a time, terminating each port, until the noise drops. Then on that line, <b>unhook the device but leave the cable</b>. Flat now? It’s the device. Still there? It’s the cable or a fitting.</p></div>
       <div class="box"><p><b style="color:var(--bad)">Still dirty?</b> It's <b>the drop itself</b>: fittings at either end, damaged or old cable. Replace what's bad.</p></div>
     </div>
   </div>
