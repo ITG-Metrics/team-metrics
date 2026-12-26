@@ -1,5 +1,5 @@
 /* Works without signal: newest version when online (waits up to 4 seconds), saved copy when not. When a script changes, bump its ?v= in index.html (the saved copy ignores it). */
-var C='billing-help-4',F=["./", "app.js", "inter.woff2", "manifest.webmanifest", "icon.svg", "icon-180.png"];
+var C='billing-help-5',F=["./", "app.js", "inter.woff2", "manifest.webmanifest", "icon.svg", "icon-180.png"];
 addEventListener('install',function(e){skipWaiting();e.waitUntil(caches.open(C).then(function(c){return c.addAll(F.map(function(f){return new Request(f,{cache:'reload'})}))}))});
 addEventListener('activate',function(e){e.waitUntil(caches.keys().then(function(k){return Promise.all(k.filter(function(n){return n.indexOf('billing-help-')===0&&n!==C}).map(function(n){return caches.delete(n)}))}).then(function(){return clients.claim()}))});
 addEventListener('fetch',function(e){var r=e.request;if(r.method!=='GET'||r.url.indexOf(registration.scope)!==0)return;
