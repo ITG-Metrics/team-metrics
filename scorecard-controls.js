@@ -20,6 +20,9 @@ function run(){
  say();/* watch only the original buttons: watching these new ones too would loop forever */
  [].forEach.call(box.querySelectorAll('[data-lang-choice],[data-theme-choice]'),function(b){new MutationObserver(say).observe(b,{attributes:true,attributeFilter:['aria-pressed']})});
  box.appendChild(tools);box.appendChild(lang);box.appendChild(mode);
+ /* Cable Academy isn't linked here anymore (Dillon, Dec 25): techs open it from Homerun, where they're signed in and it counts. Three quick clicks on the page title still open it */
+ var old=D.getElementById('tab-training');if(old)old.remove();/* Homerun's saved copy of the page may still have the tab */
+ var h1=D.querySelector('.sc-title,h1'),n=0,last=0;if(h1){h1.style.userSelect=h1.style.webkitUserSelect='none';h1.style.touchAction='manipulation';h1.addEventListener('click',function(e){n=e.timeStamp-last<700?n+1:1;last=e.timeStamp;if(n===3){n=0;location.href=B+(isEs()?'training-es.html':'training.html')}})}
  /* team: Dillon | Jim */
  var nav=D.querySelector('.snap-bar .team-toggle'),a=nav&&nav.querySelector('a');
  if(a){var jim=/jim/i.test(location.pathname)||!/jim\.html/.test(a.getAttribute('href')||''),face=function(f){return'<img src="'+B+'avatars/'+f+'.jpg" alt="" width="22" height="22">'};
@@ -34,18 +37,18 @@ function phoneBar(isEs){
  if(window.top!==window.self||!D.getElementById('tab-overview'))return null;
  var S=function(p){return'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>'};
  var I={overview:S('<path d="M4 18.5a8.5 8.5 0 1 1 16 0"/><path d="m12 15 3.6-5"/><circle cx="12" cy="15.6" r="1.3"/>'),techs:S('<circle cx="9" cy="8" r="3.4"/><path d="M2.8 19.5a6.2 6.2 0 0 1 12.4 0M16 4.9a3.4 3.4 0 0 1 0 6.2M17.8 14a6.2 6.2 0 0 1 3.4 5.5"/>'),weekly:S('<path d="M4 4v16h16"/><path d="m7.5 14.500 3.700-4 3 2.700L19.500 7.500"/>'),
-  academy:S('<path d="M12 5 2.500 9.700 12 14.400l9.500-4.700z"/><path d="M6.500 12v4.300c0 1.200 2.500 2.500 5.500 2.500s5.500-1.300 5.500-2.500V12"/>'),more:S('<rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/>'),
+  more:S('<rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/>'),
   feedback:S('<path d="M5 5h14a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1h-7l-4.500 3.500V16H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/>'),qc:S('<path d="M8 5H6a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1h-2"/><rect x="8" y="3.500" width="8" height="3.500" rx="1"/><path d="m8.800 13.500 2.300 2.300 4.200-4.600"/>'),
   market:S('<path d="M4 20v-6h5v6M9.500 20V8h5v12M15 20v-8.500h5V20M3 20h18"/>'),repeats:S('<path d="M4 11a8 8 0 0 1 14-4.500L20 8.500M20 4v4.500h-4.500M20 13a8 8 0 0 1-14 4.500L4 15.500M4 20v-4.500h4.500"/>'),tools:S('<path d="M3.500 12.200h17V19a1 1 0 0 1-1 1h-15a1 1 0 0 1-1-1zM10.200 12.200v2.400h3.600v-2.400M3.500 12.200V9.400A1.400 1.400 0 0 1 4.900 8h14.200a1.400 1.400 0 0 1 1.400 1.400v2.800M8.600 8V6A1.400 1.400 0 0 1 10 4.600h4A1.400 1.400 0 0 1 15.400 6v2"/>')};
- var N={overview:['Overview','Resumen'],techs:['Techs','Técnicos'],weekly:['Weekly','Semanal'],academy:['Academy','Academia'],more:['More','Más'],feedback:['TNPS','TNPS'],qc:['QC','QC'],market:['Market leaders','Líderes del mercado'],repeats:['Repeats','Repeticiones'],tools:['Field tools','Herramientas']};
- var MAIN=['overview','techs','weekly','academy','more'],REST=['feedback','qc','market','repeats','tools'];
+ var N={overview:['Overview','Resumen'],techs:['Techs','Técnicos'],weekly:['Weekly','Semanal'],more:['More','Más'],feedback:['TNPS','TNPS'],qc:['QC','QC'],market:['Market leaders','Líderes del mercado'],repeats:['Repeats','Repeticiones'],tools:['Field tools','Herramientas']};
+ var MAIN=['overview','techs','weekly','feedback','more'],REST=['qc','market','repeats','tools'];
  var bar=mk('nav','sx-bar',''),sheet=mk('div','sx-more','');bar.setAttribute('data-no-tr','');sheet.setAttribute('data-no-tr','');sheet.hidden=true;sheet.setAttribute('role','dialog');sheet.setAttribute('aria-modal','true');
  var tab=function(k){return D.getElementById('tab-'+k)},cur=function(){var t=D.querySelector('.sc-tab[aria-selected=true]');return t?t.dataset.page:''},nm=function(k){return N[k][isEs()?1:0]};
  var btn=function(k,on){return'<button type="button" data-k="'+k+'"'+(on?' aria-current="page"':'')+(k==='more'?' aria-haspopup="dialog" aria-expanded="'+!sheet.hidden+'"':'')+'>'+I[k]+'<span>'+nm(k)+'</span></button>'};
  function draw(){var c=cur();bar.setAttribute('aria-label',isEs()?'Páginas':'Pages');bar.innerHTML=MAIN.map(function(k){return btn(k,k===c||k==='more'&&REST.indexOf(c)>=0)}).join('')}
  function shut(back){if(sheet.hidden)return;sheet.hidden=true;D.documentElement.classList.remove('sx-lock');draw();if(back)bar.querySelector('[data-k=more]').focus()}
  function open(){var c=cur();sheet.setAttribute('aria-label',nm('more'));sheet.innerHTML='<div>'+REST.map(function(k){return btn(k,k===c)}).join('')+'<button type="button" class="x">'+(isEs()?'Cerrar':'Close')+'</button></div>';sheet.hidden=false;D.documentElement.classList.add('sx-lock');draw();sheet.querySelector('button').focus()}
- function go(k){shut();if(k==='academy')location.href=B+(isEs()?'training-es.html':'training.html');else if(k==='tools')D.querySelector('.sx-tools').click();else{tab(k).click();scrollTo(0,0)}}
+ function go(k){shut();if(k==='tools')D.querySelector('.sx-tools').click();else{tab(k).click();scrollTo(0,0)}}
  bar.onclick=function(e){var b=e.target.closest('[data-k]');if(!b)return;if(b.dataset.k==='more')sheet.hidden?open():shut(true);else go(b.dataset.k)};
  sheet.onclick=function(e){var b=e.target.closest('[data-k]');if(b)go(b.dataset.k);else if(e.target===sheet||e.target.closest('.x'))shut(true)};
  addEventListener('keydown',function(e){if(e.key==='Escape')shut(true)});
