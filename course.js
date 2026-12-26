@@ -105,7 +105,7 @@ function room(){var H=document.documentElement,labs=$$('section.mod').filter(fun
   f.addEventListener('load',function(){try{f.contentWindow.addEventListener('keydown',esc)}catch(e){}})});
  paint();
  var nb=h('button','navhide');nb.type='button';document.body.appendChild(nb);
- function nav(v,save){H.classList.toggle('nonav',v);nb.innerHTML=svg('nav')+(v?'<span>'+L('Modules','Módulos')+'</span>':'');nb.setAttribute('aria-expanded',String(!v));nb.title=v?L('Show the modules','Mostrar los módulos'):L('Hide the modules','Ocultar los módulos');nb.setAttribute('aria-label',nb.title);if(save)try{localStorage.setItem('rf-nonav',v?'1':'')}catch(e){}nudge()}
+ function nav(v,save){H.classList.toggle('nonav',v);nb.innerHTML=svg('nav');nb.setAttribute('aria-expanded',String(!v));nb.title=v?L('Show the modules','Mostrar los módulos'):L('Hide the modules','Ocultar los módulos');nb.setAttribute('aria-label',nb.title);if(save)try{localStorage.setItem('rf-nonav',v?'1':'')}catch(e){}nudge()}
  nb.addEventListener('click',function(){nav(!H.classList.contains('nonav'),true)});var was='';try{was=localStorage.getItem('rf-nonav')}catch(e){}nav(was==='1')}
 V.setup=function(G,NOPROG){
  if(!TM){Object.keys(TOOLONLY).forEach(function(id){var s=$('m-'+id);if(s){s.className='tool-only';s.hidden=true;s.style.display='none'}});toTool();addEventListener('hashchange',toTool)}
