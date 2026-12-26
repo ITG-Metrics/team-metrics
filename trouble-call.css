@@ -71,3 +71,4 @@ html:not(.in) .top{max-width:1420px}
 .notes{padding-bottom:10px;margin-bottom:10px;border-bottom:1px solid var(--line)}.notes h3{margin:0 0 6px}.notes p{margin:4px 0 0;max-width:none;line-height:1.4}.hot b{font-weight:650}
 /* reading one channel: RF.probe in rf-sim.js */
 .gr h3:has(.tip){display:flex;justify-content:space-between;align-items:baseline;gap:10px}.gr .tip{font-size:12.5px;font-weight:400;overflow:hidden;text-overflow:ellipsis}
+.tile b em{font-style:normal}@media(min-width:860px) and (max-width:1260px){.tile b em{font-size:11px;font-weight:500;letter-spacing:-.02em}}@media(min-width:860px) and (max-width:940px){.tile{padding:6px}.tile b{font-size:13.5px}.tile b em{font-size:10px;margin-left:-2px}.tile .st{font-size:11px}}

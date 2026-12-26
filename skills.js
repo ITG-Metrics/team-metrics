@@ -161,7 +161,7 @@ const SHORT=ES?{rx:'SC-QAM',snr:'MER',ofl:'OFDM',ofm:'MER OFDM',tx:'TX',icfr:'Fl
 // one tile per reading, short enough for two rows of four; the full wording is in the tooltip
 function tiles(b,mx){const A=b.map(x=>x.v==='–'?[x.n,'–',L('no signal','sin señal'),1]:[x.n,x.v,/^(rx|snr|ofl)$/.test(x.id)?x.s.split(', ').pop():/^(ofm|up)$/.test(x.id)?x.s.split(', ')[0]:x.s,x.ok?0:1,x.s]);
  if(mx!=null)A.push([L('Ingress peak','Pico de ingress'),mx.toFixed(0)+' dBmV',mx>=-30?L('noise from past here','ruido después de aquí'):mx>-40?L('past −40, look closer','pasa de −40, mira bien'):L('flat at the floor','plano en el piso'),mx>=-30?1:mx>-40?2:0]);
- return A.map(x=>`<div class="tile${['',' no',' look'][x[3]]}" title="${x[0]}: ${x[4]||x[2]}"><span>${x[0]}</span><div class="hd"><b>${x[1]}</b><span class="st">${STW[x[3]]}</span></div><small>${x[2]}</small></div>`).join('')}
+ return A.map(x=>`<div class="tile${['',' no',' look'][x[3]]}" title="${x[0]}: ${x[4]||x[2]}"><span>${x[0]}</span><div class="hd"><b>${x[1].replace(/ (dBmV|dB)$/,' <em>$1</em>')}</b><span class="st">${STW[x[3]]}</span></div><small>${x[2]}</small></div>`).join('')}
 // graph and picture heights that let the whole bench fit the window: the course page's window when this is inside a lesson
 let GH=200;function fit(){let h=innerHeight,o=112;try{if(document.documentElement.classList.contains('in')){h=window.parent.innerHeight;o=window.parent.document.documentElement.classList.contains('big')?112:66}}catch(e){}if(DEMO)o+=76;
  const t=h-o-12-112-8,c=(a,v,b)=>Math.max(a,Math.min(b,v)),R=document.documentElement.style,pic=$('house').offsetHeight,rest=[...$('house').parentNode.children].reduce((a,e)=>a+e.offsetHeight,0)-pic+44;
