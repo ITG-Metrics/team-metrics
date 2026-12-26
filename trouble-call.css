@@ -82,3 +82,4 @@ html:not(.in) .top{max-width:1420px}
 :root.game.game{--bg:#151b42;--panel:#1c2354;--panel2:#262e68;--ink:#f4f6ff;--mut:#b3bbe6;--line:#3b4588;--acc:#ffc857;--acct:#1a2050;--warn:#ffb648;--bad:#ff8f73;--scr:#0d1232;--sky:#2b3576;--wall:#39437f;--wall2:#2c3568}
 :root.game body{font-family:Barlow,"Inter V3",system-ui,sans-serif;letter-spacing:0}.game :is(.top,.ttl,#mode,#nx,#again){display:none!important}.game main{padding-top:12px;max-width:1500px}.game h2{font-weight:600;letter-spacing:-.01em}
 .game :is(.good,.tile .st){color:#74e0a6}.game :is(.err,.tile.no .st){color:var(--bad)}.game :is(.sp,.pt2)[aria-pressed=true] .good{color:#0b7a4e}
+@media(min-width:860px){:root.game:not(.in) main{padding-top:12px;max-width:1680px}}

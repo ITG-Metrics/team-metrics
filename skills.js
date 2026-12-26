@@ -164,9 +164,10 @@ function tiles(b,mx){const A=b.map(x=>x.v==='–'?[x.n,'–',L('no signal','sin 
  if(mx!=null)A.push([L('Ingress peak','Pico de ingress'),mx.toFixed(0)+' dBmV',mx>=-30?L('noise from past here','ruido después de aquí'):mx>-40?L('past −40, look closer','pasa de −40, mira bien'):L('flat at the floor','plano en el piso'),mx>=-30?1:mx>-40?2:0]);
  return A.map(x=>`<div class="tile${['',' no',' look'][x[3]]}" title="${x[0]}: ${x[4]||x[2]}"><span>${x[0]}</span><div class="hd"><b>${x[1].replace(/ (dBmV|dB)$/,' <em>$1</em>')}</b><span class="st">${STW[x[3]]}</span></div><small>${x[2]}</small></div>`).join('')}
 // graph and picture heights that let the whole bench fit the window: the course page's window when this is inside a lesson
-let GH=200;function fit(){let h=innerHeight,o=112;try{if(document.documentElement.classList.contains('in')){h=window.parent.innerHeight;o=window.parent.document.documentElement.classList.contains('big')?112:66}}catch(e){}if(DEMO)o+=76;
+let GH=200;function fit(){let h=innerHeight,o=112;try{if(document.documentElement.classList.contains('in')){h=window.parent.innerHeight;o=window.parent.document.documentElement.classList.contains('big')?112:66}}catch(e){}if(DEMO)o+=76;if(GAME)o=128; // also room for "What you’ve seen", so the answers stay on screen after the first test
+ 
  const t=h-o-12-112-8,c=(a,v,b)=>Math.max(a,Math.min(b,v)),R=document.documentElement.style,pic=$('house').offsetHeight,rest=[...$('house').parentNode.children].reduce((a,e)=>a+e.offsetHeight,0)-pic+44;
- GH=innerWidth<860?135:c(112,t-298,250);R.setProperty('--hh',(innerWidth<860?230:c(120,t-rest,250))+'px')}
+ GH=innerWidth<860?135:c(112,t-298,GAME?330:250);R.setProperty('--hh',(innerWidth<860?230:c(120,t-rest,GAME?300:250))+'px')}
 const lv=(m,dark)=>{const v=m.ch.find(q=>q.f===603).lvl;return dark||v<=-40?L('None','Nada'):((v>0?'+':'')+v.toFixed(1)).replace(/^[+-]0\.0$/,'0.0')};
 const FAIL=L('Fails','Falla'),PASS=L('Passes','Pasa'),NOISE=L('Noise','Ruido'),CLEAN=L('Clean','Limpio');
 function gear(h){const a=h.legs.map(l=>`<b>${T(DEV[l.d])}</b> (${T(ROOM[l.r]).toLowerCase()})`),w=h.wifi.map(l=>`<b>${T(DEV[l.d])}</b> (${T(ROOM[l.r]).toLowerCase()}, Wi-Fi)`);return`<span class="lab">${L('Equipment','Equipo')}:</span> `+a.concat(w).join(', ')}

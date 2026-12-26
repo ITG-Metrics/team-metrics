@@ -72,3 +72,8 @@ h1,h2,h3,.dis{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:800;l
 .wait{min-height:70vh;display:grid;place-content:center;justify-items:center;gap:14px;color:var(--soft)}
 .brd li b{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px;white-space:normal;line-height:1.15;padding:5px 0;overflow-wrap:anywhere}.brd li b small{font-size:12.5px;font-weight:400;color:var(--soft)}.brd .you b small{color:#4a4a63}.brd li b button{font-weight:600;min-height:32px}.brd li b button:hover{text-decoration:underline}
 .brd .none{padding:18px 0 6px;border-top:1px solid var(--rail)}.wo .bad{color:var(--red);font-weight:600;margin:-6px 0 12px}.brd .fine b{color:var(--sun);font-weight:600}
+/* whole window (Homerun gives it the window and takes it back) */
+.back{display:flex;align-items:center;gap:6px;min-height:44px;padding:4px 14px 4px 6px;margin-left:-8px;border-radius:8px;font-weight:600;color:var(--soft)}.back:hover{background:var(--dusk);color:var(--txt)}.back svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#play{overflow:hidden}
+@media(min-width:1500px){.bar,.street .in,.rest{max-width:1440px}}
+@media(max-width:700px){.full .bar{gap:8px;padding:10px 12px}.back{padding:4px;margin:0 -4px 0 -6px}.back span{display:none}.full .logo{font-size:21px;gap:6px;white-space:nowrap}.full .logo svg{width:28px;height:28px}}@media(max-width:379px){.full .logo svg{display:none}.full .logo{font-size:19px}}
