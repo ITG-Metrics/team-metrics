@@ -69,3 +69,5 @@ html:not(.in) .top{max-width:1420px}
 /* clues: on the meter, and kept above the answers */
 .see.hot,.notes .hot{background:color-mix(in srgb,#f0a832 22%,transparent);border-radius:8px;padding:8px 12px;color:var(--ink);font-size:15.5px;font-weight:500}.see.hot{margin:4px 0 10px}
 .notes{padding-bottom:10px;margin-bottom:10px;border-bottom:1px solid var(--line)}.notes h3{margin:0 0 6px}.notes p{margin:4px 0 0;max-width:none;line-height:1.4}.hot b{font-weight:650}
+/* reading one channel: RF.probe in rf-sim.js */
+.gr h3:has(.tip){display:flex;justify-content:space-between;align-items:baseline;gap:10px}.gr .tip{font-size:12.5px;font-weight:400;overflow:hidden;text-overflow:ellipsis}

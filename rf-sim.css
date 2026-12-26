@@ -28,3 +28,4 @@ button:hover{border-color:var(--mut)}button[aria-pressed=true]{background:var(--
 .good{color:var(--acc)}.err{color:var(--bad)}
 @media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}.card{padding:14px}.hl{display:none}.tiles{grid-template-columns:1fr 1fr}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.scr svg{-webkit-tap-highlight-color:transparent}.scr svg:focus:not(:focus-visible){outline:0}

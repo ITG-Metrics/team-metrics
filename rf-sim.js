@@ -101,6 +101,19 @@ var RF=(function(){
      {id:'icfr',n:'Flux ICFR',v:R(ic).toFixed(1)+' dB',s:'red over 3 dB',ok:R(ic)<=3},
      {id:'up',n:'Upstream MER',v:Math.round(m.up)+' / '+Math.round(m.port),s:'modem / port, '+(m.up>=30?'both clean':m.port<30?'both low':'only the modem low'),ok:m.up>=30}]}
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  // read a graph: point, slide a finger or use the arrow keys, and it snaps to the nearest point. p: xs (sorted), W, H, top, bot, row(i) -> {t: first line, a: [[text,color]..], y: dots [[y,color]..], bar}
+  function probe(el,p){var N='http://www.w3.org/2000/svg',G=document.createElementNS(N,'g'),at=-1,mk=/^touch/;G.setAttribute('pointer-events','none');G.setAttribute('class','probe');G.setAttribute('font-family','Inter,system-ui,sans-serif');el.appendChild(G);
+    function hide(){at=-1;G.innerHTML=''}
+    function show(i){if(i===at)return;at=i;var x=p.xs[i],r=p.row(i),h='';
+      if(r.bar)h+='<rect x="'+(x-r.bar[1]/2-.6)+'" y="'+r.bar[0]+'" width="'+(r.bar[1]+1.2)+'" height="'+Math.max(0,p.bot-r.bar[0])+'" fill="#fff"/>';
+      h+='<path d="M'+x+' '+p.top+'V'+(r.bar?r.bar[0]:p.bot)+'" stroke="#fff" stroke-opacity=".45"/>';r.y.forEach(function(q){h+='<circle cx="'+x+'" cy="'+q[0]+'" r="4" fill="'+q[1]+'" stroke="#fff" stroke-width="1.5"/>'});
+      h+='<g><rect class="bx" rx="7" fill="#061118" fill-opacity=".94" stroke="#5b6b7d"/><text class="t1" font-size="12.5" fill="#c3ccd8">'+r.t+'</text><text class="t2" font-size="14" font-weight="600">'+r.a.map(function(q,j){return'<tspan'+(j?' dx="9"':'')+' fill="'+q[1]+'">'+q[0]+'</tspan>'}).join('')+'</text></g>';
+      G.innerHTML=h;var a=G.querySelector('.t1'),b=G.querySelector('.t2'),w=Math.max(a.getComputedTextLength(),b.getComputedTextLength()+(r.a.length-1)*9)+20,l=x+12+w<=p.W-2?x+12:x-12-w;l=Math.max(2,Math.min(p.W-2-w,l));
+      var bx=G.querySelector('.bx');bx.setAttribute('x',l);bx.setAttribute('y',2);bx.setAttribute('width',w);bx.setAttribute('height',42);a.setAttribute('x',l+10);a.setAttribute('y',18);b.setAttribute('x',l+10);b.setAttribute('y',36)}
+    function near(e){var b=el.getBoundingClientRect(),x=(e.clientX-b.left)*p.W/b.width,i=0,d=1e9;p.xs.forEach(function(v,j){var q=Math.abs(v-x);if(q<d){d=q;i=j}});show(i)}
+    el.style.touchAction='pan-y';el.style.cursor='crosshair';el.setAttribute('tabindex','0');el.onpointermove=el.onpointerdown=near;el.onpointerleave=function(e){if(e.pointerType!=='touch')hide()};el.onblur=hide;
+    el.onkeydown=function(e){var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(e.key==='Escape'&&at>=0){hide();e.stopPropagation()}if(d){e.preventDefault();show(at<0?(d>0?0:p.xs.length-1):Math.max(0,Math.min(p.xs.length-1,at+d*(e.shiftKey?10:1))))}}}
+  function sg(v){v=Math.round(v*10)/10;return(v>0?'+':v<0?'\u2212':'')+Math.abs(v).toFixed(1)}
   // full-band scan: bars = level, dots = MER, red lines = fail lines, ghost = healthy level
   function scan(el,m,o){o=o||{};var W=Math.max(280,el.clientWidth||600),H=o.h||(W<460?220:270),L=30,Rr=28,T=18,B=24,x=function(f){return L+(f-105)/900*(W-L-Rr)},y=function(v){return T+(25-Math.max(-42,Math.min(25,v)))/67*(H-T-B)},yM=function(v){return T+(50-Math.max(10,Math.min(50,v)))/40*(H-T-B)},w=Math.max(1,6/900*(W-L-Rr)-.6),h='';
     [20,0,-20,-40].forEach(function(v){h+='<path d="M'+L+' '+y(v)+'H'+(W-Rr)+'" stroke="#2b3547"/><text x="'+(L-5)+'" y="'+(y(v)+4)+'" text-anchor="end">'+v+'</text>'});
@@ -111,13 +124,15 @@ var RF=(function(){
     [[108,630,12],[633,999,15]].forEach(function(z){[1,-1].forEach(function(s){h+='<path d="M'+x(z[0])+' '+y(z[2]*s)+'H'+x(z[1])+'" stroke="#ff5f66" stroke-width="1.4"/>'})});
     m.ch.forEach(function(q){h+='<circle cx="'+x(q.f).toFixed(1)+'" cy="'+yM(q.mer).toFixed(1)+'" r="'+(W<460?1.5:2)+'" fill="'+(q.mer<32.95?'#ffb020':'#c58cff')+'"/>'});
     h+='<path d="M'+L+' '+yM(33)+'H'+(W-Rr)+'" stroke="#c58cff" stroke-dasharray="2 4" opacity=".8"/>';
-    el.setAttribute('viewBox','0 0 '+W+' '+H);el.style.height=H+'px';el.innerHTML='<g font-size="12" fill="#9fb0c3" font-family="Inter,system-ui,sans-serif">'+h+'</g>'}
-  function ingress(el,c,k,n,o){var W=Math.max(260,el.clientWidth||400),H=(o&&o.h)||170,L=30,y=function(v){return 10+(0-v)/60*(H-34)},x=function(f){return L+(f-5)/120*(W-L-8)},r=rng(c.seed+k*17+(n||0)),d=[],mx=-99,f,v;
-    for(f=5;f<=125;f+=.5){v=ingAt(c,k,f,r());if(f>9)mx=Math.max(mx,v);d.push(x(f).toFixed(1)+' '+y(v).toFixed(1))}
+    el.setAttribute('viewBox','0 0 '+W+' '+H);el.style.height=H+'px';el.innerHTML='<g font-size="12" fill="#9fb0c3" font-family="Inter,system-ui,sans-serif">'+h+'</g>';
+    probe(el,{xs:m.ch.map(function(q){return x(q.f)}),W:W,H:H,top:T,bot:H-B,row:function(i){var q=m.ch[i],bad=Math.abs(q.lvl)>(q.b?15.05:12.05);return{t:q.f+' MHz · '+(q.b?'OFDM '+q.b:'SC-QAM'),a:[[sg(q.lvl)+' dBmV',bad?'#ff8a8e':'#5fe0a0'],['MER '+q.mer.toFixed(1),q.mer<32.95?'#ffb020':'#d3a8ff']],y:[[yM(q.mer),q.mer<32.95?'#ffb020':'#c58cff']],bar:[y(q.lvl),w]}}})}
+  function ingress(el,c,k,n,o){var W=Math.max(260,el.clientWidth||400),H=(o&&o.h)||170,L=30,y=function(v){return 10+(0-v)/60*(H-34)},x=function(f){return L+(f-5)/120*(W-L-8)},r=rng(c.seed+k*17+(n||0)),d=[],P=[],mx=-99,f,v;
+    for(f=5;f<=125;f+=.5){v=ingAt(c,k,f,r());if(f>9)mx=Math.max(mx,v);P.push([x(f),v,f]);d.push(x(f).toFixed(1)+' '+y(v).toFixed(1))}
     var bad=mx>=-30,h='';[0,-20,-40,-60].forEach(function(q){h+='<path d="M'+L+' '+y(q)+'H'+(W-8)+'" stroke="#2b3547"/><text x="'+(L-5)+'" y="'+(y(q)+4)+'" text-anchor="end">'+q+'</text>'});
     h+='<path d="M'+L+' '+y(-30)+'H'+(W-8)+'" stroke="#ff5f66" stroke-width="1.4"/><path d="M'+d.join('L')+'L'+x(125)+' '+y(-60)+'L'+x(5)+' '+y(-60)+'Z" fill="'+(bad?'#ff5f66':'#2fbf7a')+'" fill-opacity=".35" stroke="'+(bad?'#ff8a8e':'#5fe0a0')+'" stroke-width="1.3"/>';
     [25,65,98].forEach(function(q){h+='<text x="'+x(q)+'" y="'+(H-6)+'" text-anchor="middle">'+(q===98?'FM':q+' MHz')+'</text>'});
-    el.setAttribute('viewBox','0 0 '+W+' '+H);el.style.height=H+'px';el.innerHTML='<g font-size="12" fill="#9fb0c3" font-family="Inter,system-ui,sans-serif">'+h+'</g>';return mx}
+    el.setAttribute('viewBox','0 0 '+W+' '+H);el.style.height=H+'px';el.innerHTML='<g font-size="12" fill="#9fb0c3" font-family="Inter,system-ui,sans-serif">'+h+'</g>';
+    probe(el,{xs:P.map(function(q){return q[0]}),W:W,H:H,top:10,bot:y(-60),row:function(i){var q=P[i];return{t:q[2]+' MHz',a:[[sg(q[1])+' dBmV',q[1]>=-30?'#ff8a8e':'#5fe0a0']],y:[[y(q[1]),q[1]>=-30?'#ff5f66':'#2fbf7a']]}}});return mx}
   // the house picture: numbered test points 1-5, optional fault markers
   var PX=[[118,96],[318,182],[430,120],[492,120],[640,226]], SEG=[[60,70],[205,122],[372,150],[461,120],[572,172]];
   // apartment: lockbox, drop to the central plate, jump to the bedroom
