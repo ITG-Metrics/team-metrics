@@ -402,3 +402,11 @@ html.v3 input[type=range]::-moz-range-thumb{width:20px;height:20px;border:0;bord
 html.v3 input[type=range]:focus-visible{outline:0!important}html.v3 input[type=range]:focus-visible::-webkit-slider-thumb{outline:2px solid var(--bg);outline-offset:-6px}html.v3 input[type=range]:focus-visible::-moz-range-thumb{outline:2px solid var(--bg);outline-offset:-6px}html.v3 input[type=range]:disabled{opacity:.45;cursor:default}
 html.v3 input[type=range]{--sl:var(--acc)}html.v3 .adv-calc input[type=range],html.v3 .pq input[type=range]{--sl:var(--hue,var(--acc))}html.v3 #ql input[type=range]{--sl:var(--c,var(--acc))}html.v3 :is(#s3d,#s3b) input[type=range]{--sl:var(--c,#3ddc97);--slb:rgb(255 255 255/.2)}
 html.v3 .eq-trow .eq-tier small{width:auto;min-width:38px;margin-right:6px}
+
+/* ---------- the site's orange (Dillon, Dec 25): the lesson's title and every question you have to answer, plus where you are in the list ----------
+   One meaning, so it stands out: "this is the lesson" and "this one is for you". Green stays for passes and buttons. Small text in light mode is a darker orange so it can be read. */
+html.v3{--v3o:#b4500f;--v3ot:#e2702a}html.v3[data-mode=dark]{--v3o:#ff9a5c;--v3ot:#ff8a4a}
+html.v3[data-theme="color"].nl body section.mod:not(#m-start) .mhead h2{color:var(--v3ot)}
+html.v3 .card.qc>h3,html.v3 .card.qc .qc-t,html.v3 .fq-q{color:var(--v3o)!important}
+html.v3[data-theme][data-mode] body.pcok .nav a.on{border-left-color:var(--v3ot)!important}
+html.v3 .v2-parts button.on{border-bottom-color:var(--v3ot)!important}

@@ -1,7 +1,7 @@
 /* Shared look for the trial tools. Follows the course's light/dark mode. */
 @font-face{font-family:"Inter V3";font-style:normal;font-weight:100 900;font-display:swap;src:url(vendor/inter/inter-latin-opsz-normal.woff2) format("woff2")}
-:root{--bg:#fff;--panel:#fff;--panel2:#f4f7f8;--ink:#0c2230;--mut:#566874;--line:#e1e8eb;--acc:#0b7a4e;--acct:#fff;--warn:#9a5b00;--bad:#c2390a;--sky:#cfe4f5;--grass:#8fbf7a;--wall:#f6ecd9;--wall2:#dccdb0;--scr:#0c2230}
-:root[data-mode=dark]{--bg:#0a1922;--panel:#0a1922;--panel2:#112632;--ink:#eef4f6;--mut:#a3b5bf;--line:#223a47;--acc:#3ddc97;--acct:#061118;--warn:#f3b34c;--bad:#ff8a5c;--scr:#061118;--sky:#15303f;--grass:#24483a;--wall:#2f4350;--wall2:#22343f;color-scheme:dark}
+:root{--org:#b4500f;--bg:#fff;--panel:#fff;--panel2:#f4f7f8;--ink:#0c2230;--mut:#566874;--line:#e1e8eb;--acc:#0b7a4e;--acct:#fff;--warn:#9a5b00;--bad:#c2390a;--sky:#cfe4f5;--grass:#8fbf7a;--wall:#f6ecd9;--wall2:#dccdb0;--scr:#0c2230}
+:root[data-mode=dark]{--org:#ff9a5c;--bg:#0a1922;--panel:#0a1922;--panel2:#112632;--ink:#eef4f6;--mut:#a3b5bf;--line:#223a47;--acc:#3ddc97;--acct:#061118;--warn:#f3b34c;--bad:#ff8a5c;--scr:#061118;--sky:#15303f;--grass:#24483a;--wall:#2f4350;--wall2:#22343f;color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);letter-spacing:-.011em;font:16px/1.5 "Inter V3",Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
 main{max-width:1180px;margin:0 auto;padding:16px max(16px,2vw) 40px;display:grid;gap:16px}

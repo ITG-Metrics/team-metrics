@@ -27,10 +27,10 @@ var NEW={
  'ck-3':['🚐',L('Checkpoint: read the meter','Prueba práctica: lee el medidor'),L('Let the scan tell you where to look. Score 80 or better on two calls.','Deja que el escaneo te diga dónde buscar. Saca 80 o más en dos llamadas.')],
  skills:['🏅',L('Skills test','Examen práctico'),L('Five trouble calls picked from a library of 53. You need an average of 80. Then take the final quiz.','Cinco llamadas escogidas de una biblioteca de 53. Necesitas un promedio de 80. Después haz el examen final.')],
  'lab-call':['🚐',L('Skills practice','Práctica de llamadas'),L('The full library behind the skills test: 53 calls in houses and apartments, each with its own layout and equipment. It’s optional and your scores don’t count. Calls you haven’t solved yet come up first.','La biblioteca completa del examen práctico: 53 llamadas en casas y apartamentos, cada una con su propio cableado y equipo. Es opcional y tus notas no cuentan. Primero salen las que no has resuelto.')],
- 'lab-xm2':['📱',L('XM2 practice meter','Medidor XM2 de práctica'),L('Nine tasks on a simulated meter, then free practice on random houses.','Nueve tareas en un medidor simulado y práctica libre con casas al azar. Esta herramienta está en inglés por ahora.')]};
+ 'lab-xm2':['📱',L('XM2 practice meter','Medidor XM2 de práctica'),L('Nine tasks on a simulated meter. Finish all nine to complete this lesson and open the final exam.','Nueve tareas en un medidor simulado. Termina las nueve para completar esta lección y abrir el examen final.')]};
 /* lessons built here that have a voiceover: length and script card (recordings are voice/<id>.mp4 and voice/es/<id>.mp4, listed in VOA in the page) */
 var TALK={skills:[L('~1:45','~1:55'),L('<p>This is your skills test. You get five trouble calls, picked at random. Some are houses and some are apartments. Your job on each one is to find what’s wrong, fix it, and prove it’s fixed.</p><p>Start with what the customer says at the top. It’s a hint, not the answer. Then look at the picture. The numbered spots, from the tap to the outlet, are the places you can hook up your meter. Tap one, and you’ll see the signal arriving there, the ingress coming from the house side, and what passes or fails.</p><p>Work it like a real job. Find the last spot where it’s good and the first spot where it’s bad. The problem is between those two. If it’s already bad at the tap port, it’s plant. If everything passes all the way to the outlet, it’s not RF.</p><p>At the splitter, you can unhook and cap the other legs. If the ingress goes away, it was coming from one of those legs.</p><p>When you know, go to <b>Make the call</b>. Pick where the problem is, then pick what it is. If you fixed something, don’t close the job yet. Hook up again and prove the line is clean. Some calls have a second problem hiding behind the first one.</p><p>Finding the right spot is worth the most points. You also earn points for the right cause, for testing both sides of the problem, for the rescan. If you guess and replace something that wasn’t bad, it costs you.</p><p>After each call you’ll see your score and what you missed. You need an average of eighty over all five. Do all five in one sitting, because if you leave the page, the test starts over. If you don’t pass, read the notes and take it again as many times as you need. Once you pass, you’re ready for the final quiz.</p>','<p>Este es tu examen práctico. Te tocan cinco llamadas, escogidas al azar. Unas son casas y otras son apartamentos. En cada una, tu trabajo es encontrar qué está mal, arreglarlo y demostrar que quedó arreglado.</p><p>Empieza por lo que dice el cliente, arriba. Es una pista, no la respuesta. Después mira el dibujo. Los puntos con número, desde el tap hasta la salida, son los lugares donde puedes conectar el medidor. Toca uno y vas a ver la señal que llega ahí, el ingress que viene del lado de la casa, y qué pasa o qué falla.</p><p>Hazlo como en un trabajo de verdad. Encuentra el último punto donde está bien y el primero donde está mal. El problema está entre esos dos. Si ya está mal en el puerto del tap, es planta. Si todo pasa hasta la salida, no es RF.</p><p>En el splitter puedes desconectar y terminar las otras patas. Si el ingress se va, venía de una de esas patas.</p><p>Cuando ya sepas, ve a <b>Toma la decisión</b>. Escoge dónde está el problema, y después escoge qué es. Si arreglaste algo, no cierres el trabajo todavía. Conéctate otra vez y demuestra que la línea quedó limpia. Algunas llamadas tienen un segundo problema escondido detrás del primero.</p><p>Encontrar el lugar correcto es lo que más puntos vale. También ganas puntos por la causa correcta, por probar los dos lados del problema, por escanear después del arreglo. Si adivinas y cambias algo que no estaba malo, te cuesta puntos.</p><p>Después de cada llamada vas a ver tu puntaje y lo que se te pasó. Necesitas un promedio de ochenta entre las cinco. Haz las cinco de una vez, porque si sales de la página, el examen empieza de nuevo. Si no pasas, lee las notas y hazlo otra vez, las veces que necesites. Cuando pases, ya estás listo para el examen final.</p>')]};
-var SRC=function(id){return id==='lab-xm2'?'xm2-practice.html?in=1&v=9':(ES?'trouble-call-es.html':'trouble-call.html')+'?in=1&v=24'+(id==='lab-call'?'':'&set='+id)};
+var SRC=function(id){return id==='lab-xm2'?'xm2-practice.html?in=1&v=10'+(ES?'&lang=es':''):(ES?'trouble-call-es.html':'trouble-call.html')+'?in=1&v=25'+(id==='lab-call'?'':'&set='+id)};
 
 /* ---------- the customer problem that opens each module ---------- */
 var HOOK={
@@ -112,7 +112,7 @@ V.setup=function(G,NOPROG){
  var by={};G.forEach(function(g){by[g.n]=g});
  Object.keys(ADD).forEach(function(n){if(by[n])by[n].ids=by[n].ids.concat(ADD[n])});by[0].ids=FIRST.slice();by[5].ids=LAST.slice();
  for(var i=G.length-1;i>=0;i--)if(G[i].n>8)G.splice(i,1);
- COUNT.concat(CK,['skills']).forEach(function(id){delete NOPROG[id]});['lab-drop','lab-xm2','lab-call'].forEach(function(id){NOPROG[id]=1});
+ COUNT.concat(CK,['skills']).forEach(function(id){delete NOPROG[id]});['lab-drop','lab-call'].forEach(function(id){NOPROG[id]=1});delete NOPROG['lab-xm2'];/* counts and is required since Dec 25 (Dillon) */
  // someone who was already partway through keeps the exam rules they started with
  var p=get('rf-progress',{});if(!localStorage.getItem('rf-v2')){put('rf-v2',{legacy:Object.keys(p.done||{}).length>0?1:0})}
  V.legacy=!!get('rf-v2',{}).legacy;V.isNew=function(id){return COUNT.concat(CK,['skills']).indexOf(id)>=0};
@@ -144,7 +144,7 @@ V.answered=function(id,card,w,wrong){
 
 /* ---------- trouble calls report here ---------- */
 var CALLS=get('rf-calls',{n:0,sum:0,spot:0,cause:0,proof:0,rescan:0,second:0,skill:0});
-V.pass=function(id){if(window.__rfDone)window.__rfDone(id)};
+V.pass=function(id){if(window.__rfDone)window.__rfDone(id);try{dispatchEvent(new Event('rf-synced'))}catch(e){}};/* the event lets a locked exam page look again */
 V.skill=function(avg){if(avg>(CALLS.skill||0)){CALLS.skill=avg;put('rf-calls',CALLS);sync()}};
 V.call=function(c){CALLS.n++;CALLS.sum+=c.score;['spot','cause','proof','rescan','second'].forEach(function(k){if(c[k])CALLS[k]=(CALLS[k]||0)+1});put('rf-calls',CALLS);sync()};
 /* results from a checkpoint or the skills test opened full screen (rf-lab-box, written by trouble-call.html), for the same person only */
@@ -235,7 +235,7 @@ function searchUI(){
  var b=h('button','v2-find','<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg><span>'+L('Search','Buscar')+'</span>');b.type='button';b.onclick=open;var br=document.querySelector('.top .brand');if(br)br.after(b)}
 
 /* ---------- three paths on the start page ---------- */
-var LAB=['lab-call','lab-xm2'];
+var LAB=['lab-call'];
 /* Two paths (Dillon, Dec 24): new techs do the whole main course, so there is no short path to stop at. Essentials and On the job are gone;
    quick look-ups live in Field tools and Search. */
 var PATHS=[['new',L('Main course','Curso principal'),L('Everything up to the final exam, in order.','Todo hasta el examen final, en orden.')],['up',L('Level up','Sube de nivel'),L('Advanced, Expert and practice.','Avanzado, Experto y práctica.')]];
@@ -316,9 +316,9 @@ function board(){var b=D.getElementById('dk-board');if(!b)return;$$('.dk-grp',b)
  if(ART[n]&&t&&!g.querySelector('.v3-art')){var a=ART[n]();g.classList.add('v3-a','v3-n'+n);g.insertAdjacentHTML('afterbegin','<svg class="v3-art" viewBox="'+a[0]+'" aria-hidden="true">'+a[1]+'</svg>')}
  $$('.dk-n',g).forEach(function(e){var v=e.textContent.replace(/^\s*M[OÓ]DULO?E?\s*/i,'');if(v!==e.textContent)e.textContent=v})})}
 /* 4b. Desktop: a course picture opens the earliest lesson in that course that isn't done yet. All done: the first one, to review.
-   The start page itself and the practice meter (lab-xm2) can't be finished, so they are left out. */
+   The start page itself can't be finished, so it is left out. */
 function store(k){try{return JSON.parse(localStorage.getItem(k))||{}}catch(e){return{}}}
-function resume(g){var done=store('rf-progress').done||{},ids=g.ids.filter(function(i){return i!=='start'&&!/^lab-(?!call)/.test(i)&&D.getElementById('m-'+i)}),open=ids.filter(function(i){return!done[i]});
+function resume(g){var done=store('rf-progress').done||{},ids=g.ids.filter(function(i){return i!=='start'&&!/^lab-(?!call|xm2)/.test(i)&&D.getElementById('m-'+i)}),open=ids.filter(function(i){return!done[i]});
  return{id:open[0]||ids[0],began:open.length<ids.length,all:!open.length}}
 var RO=window.ResizeObserver&&new ResizeObserver(function(es){es.forEach(function(e){fitGo(e.target)})});
 function fitGo(v){var a=v.parentNode&&v.parentNode.querySelector(':scope>.v3-go');if(!a)return;var r=v.getBoundingClientRect(),q=v.parentNode.getBoundingClientRect();if(!r.width)return;a.style.left=r.left-q.left-v.parentNode.clientLeft+'px';a.style.top=r.top-q.top-v.parentNode.clientTop+'px';a.style.width=r.width+'px';a.style.height=r.height+'px'}

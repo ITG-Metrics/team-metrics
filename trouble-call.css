@@ -85,3 +85,4 @@ html:not(.in) .top{max-width:1420px}
 /* edge to edge: the two cards take whatever height is left, the picture and the graphs grow with it (fit()) */
 @media(min-width:860px){:root.game:not(.in) main{box-sizing:border-box;max-width:none;min-height:100vh;margin:0;padding:12px 14px;display:flex;flex-direction:column}
  .game .bench{flex:1 0 auto}.game #call{flex:none;margin:0}.game .bench>.card:first-child{display:flex;flex-direction:column}.game #house{flex:1;display:grid;align-items:center}.game .house{width:100%;margin-top:0}.game #meter .tiles{flex:1;grid-auto-rows:1fr}.game .tile{display:flex;flex-direction:column;justify-content:center}}
+:root:not(.game) #call .ch h3{color:var(--org)}

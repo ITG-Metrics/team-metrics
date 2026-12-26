@@ -71,7 +71,7 @@ var RF=(function(){
   function seen(c,k){return c.faults.filter(function(x){return x.at<=k})}
   function loss(c,k,f){var l=0;
     if(k>=1)l+=rg6(f,c.drop); if(k>=2)l+=rg6(f,c.in1); if(k>=3)l+=SPL[c.ways][0]+SPL[c.ways][1]*f/1000; if(k>=4)l+=rg6(f,c.in2);
-    seen(c,k).forEach(function(x){var d=F[x.t];l+=d.loss(f)+d.rip[0]*Math.sin(2*Math.PI*f*d.rip[1]/418+x.at)}); return l}
+    seen(c,k).forEach(function(x){var d=F[x.t];l+=d.loss(f)+(x.db||d.rip[0])*Math.sin(2*Math.PI*f*(x.ft||d.rip[1])/418+x.at)}); return l}
   // noise from a leak at x loses everything between x and the meter, so loss can hide ingress
   function behind(c,k,x,f){return Math.max(0,loss({drop:c.drop,in1:c.in1,ways:c.ways,in2:c.in2,faults:c.faults.filter(function(y){return y!==x&&y.at<=x.at})},x.at,f)-loss(c,k,f))}
   function src(x){return x.src||F[x.t].src||F[x.t].ing}
@@ -85,7 +85,7 @@ var RF=(function(){
     // toward the house: only faults past this point
     var ing=-50; c.faults.forEach(function(x){if(x.at>k)ing=Math.max(ing,src(x)-behind(c,k,x,98))});
     var avg=function(b){var a=ch.filter(function(q){return q.b===b});return a.reduce(function(s,q){return s+q.mer},0)/a.length};
-    var echo=0,big=0;seen(c,k).forEach(function(x){if(F[x.t].rip[0]>big){big=F[x.t].rip[0];echo=F[x.t].rip[1]}});
+    var echo=0,big=0;seen(c,k).forEach(function(x){if(F[x.t].rip[0]>big){big=F[x.t].rip[0];echo=x.ft||F[x.t].rip[1]}});
     return{ch:ch,tx:tx,ofdma:c.t0+1.5+loss(c,k,62),icfr:icfr,port:port,up:up,ing:ing,m1:avg(1),m2:avg(2),echo:big>1?echo:0,k:k}}
   // ingress trace across 5-125 MHz, looking toward the house from point k
   function ingAt(c,k,f,r){var v=-50+2*(r-.5)+9*Math.exp(-(f-5)/5);
