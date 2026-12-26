@@ -421,3 +421,5 @@ html.v3[data-theme="color"].nl section.mod:not(#m-start) :is(.gi h3,.glist h3,.c
 html.v3[data-theme="color"].nl section.mod:not(#m-start) .card:not(.qc) p:has(+.pq-game):not([class]):not([style*="color"]):not(a *){color:var(--v3o)!important}
 html.v3 section.mod :is(.mh-q,.tp-q>div:first-child,.rsx-q){color:var(--v3o)!important}html.v3 section.mod .xq-t.xq-t{color:var(--v3o)!important}
 html.v3[data-theme="color"].nl body.toolmode :is(#tm-hub h1,#tm-bar h2){color:var(--v3ot)}
+/* sections 6 to 8, under the divider in the menu: orange, so they read as extra (Dillon, Dec 26) */
+html.v3 .nav .npart.two~.ngrp,html.v3 .nav .npart.two~.ngrp>span:nth-child(2){color:var(--v3o)!important}html.v3 .nav .npart.two~.ngrp:hover>span:nth-child(2){text-decoration:underline;text-underline-offset:4px}html.v3 .nav .npart.two~.ngrp>.ngc{color:var(--mut)!important}
