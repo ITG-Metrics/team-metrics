@@ -2426,7 +2426,7 @@ section.mod.xmt .card{grid-column:1/-1 !important}
         <label class="s3-ck"><input type="checkbox" class="s3-sy" checked>Modem locked to the frequency</label></div>
     </div>
     <p style="font-size:12.5px;color:var(--mut);margin:12px 0 0">Teaching picture, not to scale. The voltage on the cable really goes up and down; the corkscrew is the standard way to draw its size and angle together. It shows 16-QAM (4 bits per dot). Most downstream SC-QAM channels run 256-QAM, which is 8 bits per dot.</p>
-    <script>(function(){var r=document.getElementById('s3d'),d=0;function go(){if(d)return;d=1;var W=window;W.s3l=W.s3l||new Promise(function(y,n){var s=document.createElement('script');s.src='signal3d.js?v=6';s.onload=y;s.onerror=n;document.body.appendChild(s)});W.s3l.then(function(){S3.ride()}).catch(function(){r.classList.add('s3-no');r.querySelector('.s3-cap').textContent='The 3D scene did not load. Refresh the page to try again.'})}
+    <script>(function(){var r=document.getElementById('s3d'),d=0;function go(){if(d)return;d=1;var W=window;W.s3l=W.s3l||new Promise(function(y,n){var s=document.createElement('script');s.src='signal3d.js?v=7';s.onload=y;s.onerror=n;document.body.appendChild(s)});W.s3l.then(function(){S3.ride()}).catch(function(){r.classList.add('s3-no');r.querySelector('.s3-cap').textContent='The 3D scene did not load. Refresh the page to try again.'})}
     if(!window.IntersectionObserver)return go();new IntersectionObserver(function(e,o){if(e.some(function(x){return x.isIntersecting})){o.disconnect();go()}},{rootMargin:'500px'}).observe(r)})()</script>
   </div>
   <div class="card" id="mchan" style="grid-column:1/-1"><style>
@@ -3279,7 +3279,7 @@ new MutationObserver(draw2).observe(document.documentElement,{attributes:true,at
     var CL=new Audio(); CL.preload='none'; var hooked=false;
     function clipLang(){ var b=document.querySelector('#m-bond .vlb.on'); return b?b.getAttribute('data-l'):(document.documentElement.lang==='es'?'es':'en'); }
     function say(i){ var main=window.__voAudio; if(main){ if(!main.paused) main.pause(); if(!hooked){ hooked=true; main.addEventListener('play',function(){ CL.pause(); }); } }
-      CL.pause(); CL.src=(clipLang()==='es'?'voice/es/':'voice/')+'bond-'+i+'.mp4?v=20261224c'; CL.play().catch(function(){}); }
+      CL.pause(); CL.src=(clipLang()==='es'?'voice/es/':'voice/')+'bond-'+i+'.mp4?v=20261227a'; CL.play().catch(function(){}); }
     window.addEventListener('hashchange',function(){ CL.pause(); });
     pins.forEach(function(p){ p.addEventListener('click',function(){ var i=p.getAttribute('data-i'); pick(i); say(i); var l=li[+i-1]; if(l&&l.scrollIntoView) l.scrollIntoView({block:'nearest',behavior:'smooth'}); }); });
     li.forEach(function(l){ l.addEventListener('click',function(){ var i=l.getAttribute('data-i'); pick(i); say(i); }); });
@@ -3702,7 +3702,7 @@ new MutationObserver(draw2).observe(document.documentElement,{attributes:true,at
   </div>
   <div class="take">In an MDU the box is shared. <span class="k">Get in the right way, find and tag your line, put back anything you unhook, and scan the whole path to the modem.</span></div>
   <button class="scriptbtn" data-script="s-mdu" style="margin-top:14px">🎙 Voiceover script</button>
-  <div class="script" id="s-mdu"><span class="lbl">Module 2.5 · ~1:50</span><p>Apartments and condos share wiring, so one wrong move in the box can take down a neighbor. Work it in order.</p><p>First, get in the right way. Start at the leasing office. If it's closed, call the management or maintenance number, usually posted at the entrance or on the meter room door. Never force a lock, and leave everything the way you found it.</p><p>Next, find the box. In South Florida it's usually in a ground-floor meter room, a closet at the end of each hallway, a utility closet next to the unit's front door, or on an outside wall by the electric meters.</p><p>Then find your line. If it's tagged with the unit number, confirm it. If not, check for signal at the wall plate first. No signal usually means the line is loose in the box. Put the tester's remote end on the line at the wall plate, then test the loose lines in the box, one at a time, until one beeps. If your line is connected and you still have to find it, skip the tagged ones, unhook one untagged line at a time, and put it back tight before the next. Then tag yours before you do anything else.</p><p>Inside the unit, the wall plate with more than one coax behind it is usually where the drop comes in. The others are jumps to the other rooms. If the modem goes in another room, test the jump, and run your ingress scan at the tap, at the end of the drop, and at the outlet that feeds the modem.</p><p>Before you close the box, check your tag, terminate open ports, and make sure every line you unhooked is back on tight.</p></div>
+  <div class="script" id="s-mdu"><span class="lbl">Module 2.5 · ~1:40</span><p>Apartments and condos share wiring, so one wrong move in the box can take down a neighbor. Work it in order.</p><p>First, get in the right way. Start at the leasing office. If it's closed, call the management or maintenance number, usually posted at the entrance or on the meter room door. Never force a lock, and leave everything the way you found it.</p><p>Next, find the box. In South Florida it's usually in a ground-floor meter room, a closet at the end of each hallway, a utility closet next to the unit's front door, or on an outside wall by the electric meters.</p><p>Then find your line. If it's tagged with the unit number, confirm it. If not, check for signal at the wall plate first. No signal usually means the line is loose in the box. Put the tester's remote end on the line at the wall plate, then test the loose lines in the box, one at a time, until one beeps. If your line is connected and you still have to find it, skip the tagged ones, unhook one untagged line at a time, and put it back tight before the next. Then tag yours before you do anything else.</p><p>Inside the unit, the wall plate with more than one coax behind it is usually where the drop comes in. The others are jumps to the other rooms. If the modem goes in another room, test the jump, and run your ingress scan at the tap, at the end of the drop, and at the outlet that feeds the modem.</p><p>Before you close the box, check your tag, terminate open ports, and make sure every line you unhooked is back on tight.</p></div>
   <script>(function(){
     var root=document.getElementById('tn'); if(root){
       var X=[430,490,550],i=0,run=!matchMedia('(prefers-reduced-motion: reduce)').matches,t;
@@ -4603,7 +4603,7 @@ new MutationObserver(draw2).observe(document.documentElement,{attributes:true,at
         <label class="s3-ck"><input type="checkbox" class="s3-kk" checked>Kink in the cable</label></div>
     </div>
     <p style="font-size:12.5px;color:var(--mut);margin:12px 0 0">Teaching picture, not to scale. Distances use RG6. The second spot can also be a splitter, an open port or the box itself. To turn a ripple on your meter into feet, use the calculator in <a href="#adv-reflect">6.2 Micro-reflections</a>.</p>
-    <script>(function(){var r=document.getElementById('s3b'),d=0;function go(){if(d)return;d=1;var W=window;W.s3l=W.s3l||new Promise(function(y,n){var s=document.createElement('script');s.src='signal3d.js?v=6';s.onload=y;s.onerror=n;document.body.appendChild(s)});W.s3l.then(function(){S3.bounce()}).catch(function(){r.classList.add('s3-no');r.querySelector('.s3-cap').textContent='The 3D scene did not load. Refresh the page to try again.'})}
+    <script>(function(){var r=document.getElementById('s3b'),d=0;function go(){if(d)return;d=1;var W=window;W.s3l=W.s3l||new Promise(function(y,n){var s=document.createElement('script');s.src='signal3d.js?v=7';s.onload=y;s.onerror=n;document.body.appendChild(s)});W.s3l.then(function(){S3.bounce()}).catch(function(){r.classList.add('s3-no');r.querySelector('.s3-cap').textContent='The 3D scene did not load. Refresh the page to try again.'})}
     if(!window.IntersectionObserver)return go();new IntersectionObserver(function(e,o){if(e.some(function(x){return x.isIntersecting})){o.disconnect();go()}},{rootMargin:'500px'}).observe(r)})()</script>
   </div>
   <div class="card">
@@ -8594,7 +8594,7 @@ function grpLabel(g){ return g.n+' · '+g.name; }
       o.chk.addEventListener('change',function(){ auto=this.checked; try{ localStorage.setItem('rf-vo-auto',auto?'1':'0'); }catch(e){} Object.keys(ui).forEach(function(k){ ui[k].chk.checked=auto; }); });
       ui[m.id]=o; });
     var FBMSG={es:'No Spanish voiceover for this module yet — playing English.',en:'No English voiceover for this module yet — playing Spanish.'};
-    var VOV='20261225b'; /* bump when recordings are replaced */
+    var VOV='20261227a'; /* bump when recordings are replaced */
     function srcFor(id,l){ return (l==='en'?'voice/'+id+'.mp4':'voice/'+l+'/'+id+'.mp4')+'?v='+VOV; }
     function showFb(){ var u=ui[curId]; if(u&&audio._fb){ u.hint.textContent=FBMSG[lang]||FBMSG.es; u.hint.style.display='block'; } }
     function load(id){ audio.pause(); curId=id; var l=(VOA[lang]&&VOA[lang][id])?lang:(VOA.en[id]?'en':'es'); audio._fb=(l!==lang); audio.src=srcFor(id,l); audio.load(); showFb(); sync(); }
@@ -9645,7 +9645,7 @@ html body.toolmode #tm-hub #tb-vo{display:inline-flex!important;margin:0 0 16px}
   main.insertBefore(bar,main.firstChild); main.insertBefore(hub,main.firstChild);
   /* Dec 23 (Dillon): toolbox voiceover (voice/toolbox.mp4, voice/es/toolbox.mp4). TBV = version of the recordings; empty = none yet, no player.
      Plays by itself only the first time on a device (and never if Auto-play is off in the course); after that it waits for a tap. */
-  var TBV='20261224c', tb=null;
+  var TBV='20261227a', tb=null;
   if(TBV){ tb=new Audio(); tb.preload='metadata'; tb.src='voice/'+(ES?'es/':'')+'toolbox.mp4?v='+TBV;
     var vb=document.createElement('div'); vb.className='vo'; vb.id='tb-vo'; vb.innerHTML='<button class="vob" type="button">▶</button><span class="vot"><b></b> <span class="tm">0:00</span></span><div class="vop"><i></i></div>';
     vb.querySelector('b').textContent=ES?'Qué hay aquí':'What’s in here'; hub.insertBefore(vb,hub.querySelector('.g'));
