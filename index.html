@@ -799,27 +799,36 @@ html[lang="es"] .sc-l-es, html[lang="ht"] .sc-l-ht { display: inline; }
   .sc-rep-mo td.down { color: var(--color-ok); }
   .sc-rep-tbl td.d.fast { color: var(--color-bad); font-weight: 600; }
   .sc-rep-tbl td { white-space: nowrap; }
-  /* Dec 27: All repeats beside the tech bars. The box takes whatever height the bars leave and scrolls inside. */
-  .sc .sc-rep-side { display: flex; flex-direction: column; }
-  .sc-rep-lh { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-top: 10px; } .sc-rep-lh h3 { margin: 0; }
-  .sc-rep-box { container-type: inline-size; flex: 1 1 21rem; height: 0; min-height: 21rem; overflow-y: auto; border-top: 1px solid var(--color-border-line); }
+  /* Dec 27 (Dillon, layout A): number row with the days in it, then a slim tech column beside All repeats. The list takes the height the techs leave (never under 34rem) and scrolls inside. */
+  .sc-rep-top4 { display: grid; gap: 12px; grid-template-columns: minmax(0, .95fr) minmax(0, 1.15fr) minmax(0, 1.35fr) minmax(0, 4.2fr); } .sc-rep-top4 > .sc-qc-sum { display: contents; }
+  .sc-rep-dtile { display: flex; flex-direction: column; justify-content: space-between; gap: 6px; }
+  .sc-rep-dtile .sc-rep-days { gap: 18px; } html .sc .sc-rep-dtile .sc-rep-day, html.pol .sc .sc-rep-dtile .sc-rep-day { border: 0; background: none; padding: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: baseline; gap: 4px 8px; }
+  .sc-rep-dtile .sc-rep-day .v { grid-area: 1 / 1; font-size: 24px; } .sc-rep-dtile .sc-rep-day .k { grid-area: 1 / 2; } .sc-rep-dtile .sc-rep-day .bar { grid-area: 2 / 1 / 3 / 3; }
+  .sc-rep-main { display: grid; gap: 28px 44px; grid-template-columns: 19.5rem minmax(0, 1fr); margin-top: 6px; } .sc-rep-main > * { min-width: 0; }
+  .sc-rep-techs { display: grid; gap: 10px; align-content: start; } .sc-rep-techs h3 { margin: 0; }
+  .sc-rep-side { display: flex; flex-direction: column; gap: 10px; }
+  .sc-rep-lh { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; } .sc-rep-lh h3 { margin: 0; }
+  .sc-rep-box { container-type: inline-size; flex: 1 1 34rem; height: 0; min-height: 34rem; overflow-y: auto; border-top: 1px solid var(--color-border-line); scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--color-fg-muted) 45%, transparent) transparent; }
+  @media (max-width: 68rem) { .sc-rep-top4 { grid-template-columns: repeat(3, minmax(0, 1fr)); } .sc-rep-dtile { grid-column: 1 / -1; } }
+  @media (max-width: 60rem) { .sc-rep-main { grid-template-columns: minmax(0, 1fr); } }
+  @media (min-width: 44.01rem) and (max-width: 60rem) { .sc-rate-bars { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; } }
   .sc-rep-box:focus-visible { outline: 2px solid var(--cds-chart-axis); outline-offset: 2px; }
   .sc .sc-rep-mini { width: 100%; }
-  .sc .sc-rep-mini th { position: sticky; top: 0; z-index: 1; background: var(--color-panel); padding: 7px 8px; vertical-align: top; } html.pol .sc-rep-mini th { background: var(--color-bg); }
+  .sc .sc-rep-mini th { position: sticky; top: 0; z-index: 1; background: var(--color-panel); padding: 8px 16px 10px 10px; vertical-align: top; } html.pol .sc-rep-mini th { background: var(--color-bg); }
   html .sc .sc-rep-mini th button, html.pol .sc .sc-rep-mini th button { display: block; width: auto; min-height: 0; padding: 1px 0; font-size: 12.5px; line-height: 1.35; white-space: normal; text-align: left; color: var(--color-fg-muted); }
   .sc .sc-rep-mini th:last-child button { margin-left: auto; }
-  .sc .sc-rep-mini th button::after { content: none; } .sc .sc-rep-mini th button.on { color: var(--color-fg); font-weight: 600; } .sc .sc-rep-mini th button.on::after { content: " ↓"; } .sc .sc-rep-mini th button.up::after { content: " ↑"; }
-  .sc .sc-rep-mini td { padding: 7px 8px; vertical-align: top; white-space: normal; line-height: 1.35; font-size: 14px; } .sc .sc-rep-mini td.nw { white-space: nowrap; }
-  .sc-rep-mini td .a { display: block; } .sc-rep-mini td .b { display: block; color: var(--color-fg-muted); font-size: 13px; }
+  .sc .sc-rep-mini th button::after { content: none; } .sc .sc-rep-mini th button.on { white-space: nowrap; color: var(--color-fg); font-weight: 600; } .sc .sc-rep-mini th button.on::after { content: " ↓"; } .sc .sc-rep-mini th button.up::after { content: " ↑"; }
+  .sc .sc-rep-mini td { padding: 12px 16px 12px 10px; vertical-align: top; white-space: normal; line-height: 1.35; font-size: 15px; } .sc .sc-rep-mini :is(th, td):last-child { padding-right: 12px; } .sc .sc-rep-mini td.nw { white-space: nowrap; }
+  .sc-rep-mini td .a { display: block; } .sc-rep-mini td .b { display: block; margin-top: 2px; color: var(--color-fg-muted); font-size: 13.5px; }
   .sc-rep-mini td .acct { display: block; font-size: 13px; font-variant-numeric: tabular-nums; } .sc-rep-mini td .acct.multi { color: var(--color-bad); font-weight: 600; } .sc-rep-mini td .acct .num { user-select: all; -webkit-user-select: all; cursor: text; }
   /* narrow box (phones, tablets): dates, tech and days on one line, the codes side by side under them */
   @container (max-width: 535px) {
     .sc .sc-rep-mini, .sc .sc-rep-mini thead, .sc .sc-rep-mini tbody { display: block; } .sc .sc-rep-mini thead { position: sticky; top: 0; z-index: 1; background: var(--color-bg); }
-    .sc .sc-rep-mini tr { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; border-bottom: 1px solid var(--color-border-line); padding: 5px 0; }
-    .sc .sc-rep-mini :is(th, td) { display: block; position: static; border: 0; padding: 3px 4px; grid-row: 1; } .sc .sc-rep-mini :is(th, td):nth-child(3) { grid-area: 2 / 1; } .sc .sc-rep-mini :is(th, td):nth-child(4) { grid-area: 2 / 2 / auto / span 2; }
+    .sc .sc-rep-mini tr { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 2.9rem; border-bottom: 1px solid var(--color-border-line); padding: 5px 0; }
+    .sc .sc-rep-mini :is(th, td) { display: block; position: static; border: 0; padding: 5px 4px 5px 10px; grid-row: 1; } .sc .sc-rep-mini :is(th, td):nth-child(3) { grid-area: 2 / 1; } .sc .sc-rep-mini :is(th, td):nth-child(4) { grid-area: 2 / 2 / auto / span 2; }
     .sc .sc-rep-mini td[colspan] { grid-column: 1 / -1; }
   }
-  @media (max-width: 44rem) { html.pol .sc-rep-day { padding: 12px 9px; } .sc-rep-day .k { font-size: 12px; } }
+  @media (max-width: 44rem) { .sc-rep-top4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .sc-rep-top4 .sc-qc-sum > :nth-child(3) { grid-column: 1 / -1; } .sc-rep-dtile .sc-rep-days { gap: 12px; } html .sc .sc-rep-dtile .sc-rep-day, html.pol .sc .sc-rep-dtile .sc-rep-day { grid-template-columns: minmax(0, 1fr); } .sc-rep-dtile .sc-rep-day .k { grid-area: 2 / 1; } .sc-rep-dtile .sc-rep-day .bar { grid-area: 3 / 1; } html.pol .sc-rep-day { padding: 12px 9px; } .sc-rep-day .k { font-size: 12px; } }
   @media (max-width: 44rem) { .sc-rep-box { flex: none; height: auto; min-height: 0; max-height: 70vh; } }
   .sc-rep-tbl tbody tr.click { cursor: pointer; }
   .sc-rep-watch li .ln { display: block; }
@@ -945,19 +954,19 @@ html[lang="es"] .sc-l-es, html[lang="ht"] .sc-l-ht { display: inline; }
   /* Repeats tab additions (Nov 11): repeat rate by tech, came back fast cards, repeat calendar */
   .sc-rate-avg { display: flex; align-items: center; gap: 6px; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
   .sc-rate-avg i { display: inline-block; width: 14px; border-top: 2px dashed var(--color-fg); opacity: .7; }
-  .sc-rate-bars { display: grid; gap: 4px; }
-  .sc-rate-row { all: unset; box-sizing: border-box; cursor: pointer; display: grid; grid-template-columns: minmax(0, 11.5rem) minmax(0, 1fr) 3.4rem; grid-template-rows: auto auto; column-gap: 10px; align-items: center; padding: 4px 6px; border-radius: 8px; font-size: var(--cds-font-size-body); }
+  .sc-rate-bars { display: grid; gap: 2px; margin-inline: -10px; }
+  .sc-rate-row { all: unset; box-sizing: border-box; cursor: pointer; display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; column-gap: 12px; row-gap: 1px; align-items: baseline; padding: 10px; border-radius: 8px; }
+  .sc-rate-row > :first-child { grid-area: 1 / 1 / 3 / 2; align-self: center; }
   .sc-rate-row:hover { background: color-mix(in srgb, var(--color-fg) 5%, transparent); }
   .sc-rate-row:focus-visible { outline: 2px solid var(--cds-chart-axis); }
   .sc-rate-row.dim { opacity: .45; } .sc-rate-row.on { background: color-mix(in srgb, var(--color-fg) 8%, transparent); }
-  .sc-rate-row .who { display: inline-flex; align-items: center; gap: 6px; min-width: 0; } .sc-rate-row .who b { font-weight: 700; } .sc-rate-row .who .nm { color: var(--color-fg-muted); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .sc-rate-row .tr { position: relative; height: 12px; border-radius: 4px; background: var(--cds-chart-grid); }
-  .sc-rate-row .tr i { position: absolute; inset: 0 auto 0 0; border-radius: 4px; background: color-mix(in srgb, var(--color-fg-muted) 60%, transparent); }
+  .sc-rate-row .nm { grid-area: 1 / 2; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .sc-rate-row .tr { grid-area: 3 / 2 / 4 / 4; margin-top: 7px; position: relative; height: 5px; border-radius: 3px; background: var(--cds-chart-grid); }
+  .sc-rate-row .tr i { position: absolute; inset: 0 auto 0 0; border-radius: 3px; background: color-mix(in srgb, var(--color-fg-muted) 60%, transparent); }
   .sc-rate-row.over .tr i { background: var(--color-bad); }
   .sc-rate-row .tr .avg { position: absolute; top: -4px; bottom: -4px; width: 0; border-left: 2px dashed var(--color-fg); opacity: .7; }
-  .sc-rate-row .v { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; } .sc-rate-row.over .v { color: var(--color-bad); }
-  .sc-rate-row .raw { grid-column: 2 / 4; font-size: 11.5px; color: var(--color-fg-muted); }
-  @media (max-width: 44rem) { .sc-rate-row { grid-template-columns: minmax(0, 5.2rem) minmax(0, 1fr) 3.2rem; } .sc-rate-row .who .nm { display: none; } }
+  .sc-rate-row .v { grid-area: 1 / 3; text-align: right; font-size: 17px; font-weight: 600; font-variant-numeric: tabular-nums; } .sc-rate-row.over .v { color: var(--color-bad); }
+  .sc-rate-row .raw { grid-area: 2 / 2 / 3 / 4; display: flex; gap: 10px; font-size: 13px; color: var(--color-fg-muted); } .sc-rate-row .raw b { font-weight: 600; }
   .sc-fast { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); }
   .sc-fast-card { background: color-mix(in srgb, var(--color-fg) 4%, var(--color-panel)); border: 1px solid var(--color-border-line); border-left: 4px solid var(--color-bad); border-radius: 10px; padding: 10px 12px; display: grid; gap: 6px; min-width: 0; cursor: pointer; }
   .sc-fast-card .top { display: flex; align-items: center; gap: 8px; } .sc-fast-card .who { min-width: 0; display: grid; } .sc-fast-card .who b { font-size: 13.5px; }
@@ -1398,20 +1407,19 @@ html[lang="es"] .sc-l-es, html[lang="ht"] .sc-l-ht { display: inline; }
       <p class="sc-note"><span>Jobs of ours that failed FTR: the customer needed another visit within 30 days. From BP-Ontrac’s NSR FTR Detail report.</span> <span data-draw="repnote" data-source="repeats"></span></p>
     </div>
     <div class="sc-rep-filters" data-draw="repfilters" data-source="repeats tech_table"></div>
-    <div class="sc-qc-sum" data-draw="repsum" data-source="repeats"></div>
-    <div class="sc-grid">
-      <article class="sc-card">
+    <!-- Dec 27 (Dillon, layout A): days between moved up into the number row; techs in a slim column, the repeats take the rest. -->
+    <div class="sc-rep-top4"><div class="sc-qc-sum" data-draw="repsum" data-source="repeats"></div>
+      <div class="sc-tile sc-rep-dtile" title="Repeats inside a week usually mean something was missed on the first visit. Later ones are more often a new problem."><span class="k">Days between the two jobs</span><div class="sc-rep-days" data-draw="repdays" data-source="repeats"></div></div></div>
+    <div class="sc-rep-main">
+      <article class="sc-rep-techs">
         <h3 class="small">Repeat rate by tech</h3>
-        <p class="sc-note">Repeats per 100 jobs this fiscal month, so a tech who ran more jobs isn't judged on raw count. Red means above the team average (dashed line). Select a tech to see only theirs.</p>
+        <p class="sc-note">Per 100 jobs. Red is above the team average. Select a tech to see only theirs.</p>
         <div class="sc-rate-avg" data-draw="repavg" data-source="repeats metrics"><i></i><span>—</span></div>
         <div class="sc-rate-bars" data-draw="repbars" data-source="repeats metrics"></div>
       </article>
-      <article class="sc-card sc-rep-side">
-        <h3 class="small">Days between the two jobs</h3>
-        <p class="sc-note">Repeats inside a week usually mean something was missed on the first visit. Later ones are more often a new problem.</p>
-        <div class="sc-rep-days" data-draw="repdays" data-source="repeats"></div>
+      <article class="sc-rep-side">
         <div class="sc-rep-lh"><h3 class="small">All repeats</h3><span class="sc-rep-count" data-draw="repcount" data-source="repeats"></span></div>
-        <p class="sc-note">Newest first. Each row is one repeat: our visit on the left, the visit that followed on the right. Select a column name to sort, or a row to see the whole chain of visits.</p>
+        <p class="sc-note">Select a row to see the whole chain of visits, or a column name to sort.</p>
         <div class="sc-rep-box" tabindex="0" role="region" aria-label="All repeats"><table class="sc-table sc-rep-tbl sc-rep-mini" data-draw="replist" data-source="repeats"></table></div>
       </article>
     </div>
@@ -3402,9 +3410,9 @@ html[lang="es"] .sc-l-es, html[lang="ht"] .sc-l-ht { display: inline; }
   });
   dash.draw('repsum', (el) => {
     el.replaceChildren(); const all = repRows(); if (!all) return; const rs = repFilter(all), n = rs.length;
-    const fast = rs.filter((r) => r.days <= 7).length, ins = rs.filter((r) => repKind(r.type) === 1).length, [why, wc] = repTop(rs, (r) => r.why, 1)[0] || ['—', 0];
+    const ins = rs.filter((r) => repKind(r.type) === 1).length, [why, wc] = repTop(rs, (r) => r.why, 1)[0] || ['—', 0];
     const pct = (a) => n ? Math.round(a / n * 100) + '%' : '';
-    [['Repeats', String(n), SC.rep.tech ? 'Tech ' + SC.rep.tech : null], ['Within 7 days', String(fast), pct(fast), fast ? 'bad' : null], ['Installs that came back', String(ins), pct(ins)], ['Top callback reason', why, wc ? '×' + wc : null, 'sm']]
+    [['Repeats', String(n), SC.rep.tech ? 'Tech ' + SC.rep.tech : null], ['Installs that came back', String(ins), pct(ins)], ['Top callback reason', why, wc ? '×' + wc : null, 'sm']]
       .forEach(([k, v, tag, c]) => { const d = fbEl('div', 'sc-tile'); d.appendChild(fbEl('span', 'k', k)); const row = fbEl('div', 'row'); const vv = fbEl('span', 'v' + (c === 'sm' ? ' sm' : ''), v);
         if (c === 'bad') vv.classList.add('bad'); if (c === 'sm') vv.dataset.noTr = '1'; row.appendChild(vv); if (tag) row.appendChild(fbEl('span', 'tag', tag)); d.appendChild(row); el.appendChild(d); });
   });
@@ -3428,9 +3436,10 @@ html[lang="es"] .sc-l-es, html[lang="ht"] .sc-l-ht { display: inline; }
   dash.draw('repbars', (el) => {
     el.replaceChildren(); const R = repRates(); if (!R) return; const max = Math.max(R.avg * 1.6, ...R.rows.map((x) => x.r)) * 1.08 || 1;
     R.rows.forEach((x) => { const b = fbEl('button', 'sc-rate-row' + (x.r > R.avg ? ' over' : '') + (SC.rep.tech === x.t ? ' on' : SC.rep.tech ? ' dim' : '')); b.type = 'button'; b.setAttribute('aria-pressed', String(SC.rep.tech === x.t));
-      const who = fbEl('span', 'who'); who.appendChild(SC.av(x.t, 22)); const id = fbEl('b', null, x.t); id.dataset.noTr = '1'; who.appendChild(id); if (SC.names[x.t]) { const nm = fbEl('span', 'nm', SC.names[x.t]); nm.dataset.noTr = '1'; who.appendChild(nm); }
+      const nm = fbEl('span', 'nm', SC.names[x.t] || x.t), id = fbEl('b', null, x.t), raw = fbEl('span', 'raw'); nm.dataset.noTr = id.dataset.noTr = '1'; nm.title = nm.textContent;
+      raw.append(id, fbEl('span', null, x.n + (x.n === 1 ? ' repeat of ' : ' repeats of ') + x.j + ' jobs'));
       const tr = fbEl('span', 'tr'), i = fbEl('i'); i.style.width = (x.r / max * 100) + '%'; const a = fbEl('span', 'avg'); a.style.left = (R.avg / max * 100) + '%'; tr.append(i, a);
-      b.append(who, tr, fbEl('span', 'v', x.r.toFixed(1) + '%'), fbEl('span', 'raw', x.n + (x.n === 1 ? ' repeat of ' : ' repeats of ') + x.j + ' jobs'));
+      b.append(SC.av(x.t, 34), nm, fbEl('span', 'v', x.r.toFixed(1) + '%'), raw, tr);
       b.onclick = () => { SC.rep.tech = SC.rep.tech === x.t ? null : x.t; repRedraw(); }; el.appendChild(b); });
   });
   /* Came back fast this week (Dillon, Nov 11): repeats within 0–3 days whose return visit was in the last 7 days of data. */
@@ -3583,7 +3592,7 @@ html[lang="es"] .sc-l-es, html[lang="ht"] .sc-l-ht { display: inline; }
     const tb = fbEl('tbody');
     rs.forEach((r) => { const tr = fbEl('tr', 'click'), cell = (cls, a, b, raw) => { const td = fbEl('td', cls); [[a, 'a'], [b, 'b']].forEach(([v, c]) => { if (v == null) return; const x = fbEl('span', c, v || '—'); if (raw) x.dataset.noTr = '1'; td.appendChild(x); }); tr.appendChild(td); return td; };
       cell('l nw', fbmd(r.d2), fbmd(r.d1));
-      const tt = cell('l nw', r.tech, r.type, true); if (SC.names && SC.names[r.tech]) tt.title = SC.names[r.tech];
+      const nm = SC.names && SC.names[r.tech]; cell('l tn', nm || r.tech, nm ? r.tech + ' · ' + r.type : r.type, true);
       const fv = cell('l', r.job, r.fix1, true);
       if (SC.repAcct) { const a = repAcctOf(r), td = fbEl('span', 'acct'); td.dataset.noTr = '1'; td.appendChild(fbEl('span', 'num', a || '—')); td.addEventListener('click', (e) => e.stopPropagation());
         if (a && ac.get(a) > 1) { td.classList.add('multi'); td.appendChild(repChainBtn(a, ac.get(a))); } fv.appendChild(td); }
@@ -4117,7 +4126,7 @@ html[lang="es"] .sc-l-es, html[lang="ht"] .sc-l-ht { display: inline; }
     'Score: 60% FTR, 30% tNPS and 10% tool usage, the same as the race. A tech needs at least 40 jobs and 5 surveys in the timeframe to be ranked; the rest are in the drop-down below the ranking. Highlighted rows are techs on this team. Select a column heading to sort by it.': 'Puntaje: 60% FTR, 30% tNPS y 10% uso de herramienta, igual que la carrera. Un técnico necesita al menos 40 trabajos y 5 encuestas en el periodo para clasificar; los demás están en la lista desplegable debajo de la clasificación. Las filas resaltadas son técnicos de este equipo. Seleccione el título de una columna para ordenar por ella.',
     'Badges this month:': 'Insignias este mes:', 'Perfect tool usage': 'Uso perfecto de herramienta', '5 promoters in a row': '5 promotores seguidos', 'Zero repeats': 'Cero repeticiones', 'Most improved FTR': 'FTR que más mejoró', 'Comment of the week': 'Comentario de la semana', 'Team tNPS this month': 'tNPS del equipo este mes', 'new': 'nuevo',
     'Top tech': 'Mejor técnico', 'Top tech, last 3 months': 'Mejor técnico, últimos 3 meses', 'Race leader': 'Líder de la carrera', 'Show': 'Mostrar', 'Hide': 'Ocultar',
-    'Repeat rate by tech': 'Tasa de repeticiones por técnico', "Repeats per 100 jobs this fiscal month, so a tech who ran more jobs isn't judged on raw count. Red means above the team average (dashed line). Select a tech to see only theirs.": 'Repeticiones por cada 100 trabajos este mes fiscal, para no juzgar por el total a quien hizo más trabajos. Rojo: por encima del promedio del equipo (línea discontinua). Selecciona un técnico para ver solo las suyas.', 'Came back fast: this week': 'Volvieron rápido: esta semana', 'Repeat calendar': 'Calendario de repeticiones', 'Each day shows how many of our visits that day turned into repeats. Darker means more. Select a day to see them. Dashed outline: the current fiscal month. Visits from before this fiscal month only count repeats that came back this month.': 'Cada día muestra cuántas de nuestras visitas de ese día terminaron en repetición. Más oscuro es más. Selecciona un día para verlas. Borde discontinuo: el mes fiscal actual. Las visitas de antes de este mes fiscal solo cuentan repeticiones que volvieron este mes.', 'Our fix': 'Nuestra reparación', 'Came back for': 'Volvió por', 'Next fix': 'Siguiente reparación', 'None this week.': 'Ninguna esta semana.', 'day': 'día', 'days': 'días', 'Fewer': 'Menos', 'More': 'Más', 'Mon': 'Lun', 'Tue': 'Mar', 'Wed': 'Mié', 'Thu': 'Jue', 'Fri': 'Vie', 'Sat': 'Sáb', 'Sun': 'Dom',
+    'Repeat rate by tech': 'Tasa de repeticiones por técnico', 'Per 100 jobs. Red is above the team average. Select a tech to see only theirs.': 'Por cada 100 trabajos. En rojo, por encima del promedio del equipo. Selecciona un técnico para ver solo los suyos.', 'Select a row to see the whole chain of visits, or a column name to sort.': 'Selecciona una fila para ver toda la cadena de visitas, o el nombre de una columna para ordenar.', "Repeats per 100 jobs this fiscal month, so a tech who ran more jobs isn't judged on raw count. Red means above the team average (dashed line). Select a tech to see only theirs.": 'Repeticiones por cada 100 trabajos este mes fiscal, para no juzgar por el total a quien hizo más trabajos. Rojo: por encima del promedio del equipo (línea discontinua). Selecciona un técnico para ver solo las suyas.', 'Came back fast: this week': 'Volvieron rápido: esta semana', 'Repeat calendar': 'Calendario de repeticiones', 'Each day shows how many of our visits that day turned into repeats. Darker means more. Select a day to see them. Dashed outline: the current fiscal month. Visits from before this fiscal month only count repeats that came back this month.': 'Cada día muestra cuántas de nuestras visitas de ese día terminaron en repetición. Más oscuro es más. Selecciona un día para verlas. Borde discontinuo: el mes fiscal actual. Las visitas de antes de este mes fiscal solo cuentan repeticiones que volvieron este mes.', 'Our fix': 'Nuestra reparación', 'Came back for': 'Volvió por', 'Next fix': 'Siguiente reparación', 'None this week.': 'Ninguna esta semana.', 'day': 'día', 'days': 'días', 'Fewer': 'Menos', 'More': 'Más', 'Mon': 'Lun', 'Tue': 'Mar', 'Wed': 'Mié', 'Thu': 'Jue', 'Fri': 'Vie', 'Sat': 'Sáb', 'Sun': 'Dom',
     'Monthly QCs': 'QC del mes', 'On pace': 'Al día', 'Behind pace': 'Atrasado', 'Ride Along': 'Acompañamiento', 'After the Fact': 'Después del trabajo', 'Done': 'Listo',
     'QC observations by other observers': 'Observaciones de QC hechas por otros observadores', 'QCs by tech': 'QC por técnico',
     'Select a tech to see only theirs.': 'Selecciona un técnico para ver solo los suyos.', 'All QCs': 'Todos los QC',
@@ -4270,7 +4279,7 @@ html[lang="es"] .sc-l-es, html[lang="ht"] .sc-l-ht { display: inline; }
     'Knowledgeable': 'Konn travay li', 'Professional': 'Pwofesyonèl', 'Friendly and pleasant': 'Janti e agreyab', 'Helpful': 'Ede anpil',
     'Quick and on time': 'Rapid e alè', 'Explained things': 'Te esplike bagay yo', 'Fixed the problem': 'Te ranje pwoblèm nan', 'Score': 'Nòt',
     'Comments': 'Kòmantè', 'Average score': 'Nòt mwayèn', 'Out of 10': 'Sou 10',
-    'Repeat rate by tech': 'To repetisyon pa teknisyen', "Repeats per 100 jobs this fiscal month, so a tech who ran more jobs isn't judged on raw count. Red means above the team average (dashed line). Select a tech to see only theirs.": 'Repetisyon pou chak 100 travay mwa fiskal sa a, pou yo pa jije yon teknisyen ki fè plis travay sou total la. Wouj: pi wo pase mwayèn ekip la (liy pwentiye). Chwazi yon teknisyen pou wè sa pa l yo sèlman.', 'Came back fast: this week': 'Tounen vit: semèn sa a', 'Repeat calendar': 'Kalandriye repetisyon', 'Each day shows how many of our visits that day turned into repeats. Darker means more. Select a day to see them. Dashed outline: the current fiscal month. Visits from before this fiscal month only count repeats that came back this month.': 'Chak jou montre konbyen nan vizit nou jou sa a ki tounen repetisyon. Pi fonse vle di plis. Chwazi yon jou pou wè yo. Kad pwentiye: mwa fiskal kounye a. Vizit anvan mwa fiskal sa a konte sèlman repetisyon ki tounen mwa sa a.', 'Our fix': 'Reparasyon nou', 'Came back for': 'Tounen pou', 'Next fix': 'Pwochen reparasyon', 'None this week.': 'Pa gen semèn sa a.', 'day': 'jou', 'days': 'jou', 'Fewer': 'Mwens', 'More': 'Plis', 'Mon': 'Len', 'Tue': 'Mad', 'Wed': 'Mèk', 'Thu': 'Jed', 'Fri': 'Van', 'Sat': 'Sam', 'Sun': 'Dim',
+    'Repeat rate by tech': 'To repetisyon pa teknisyen', 'Per 100 jobs. Red is above the team average. Select a tech to see only theirs.': 'Pou chak 100 travay. Wouj vle di pi wo pase mwayèn ekip la. Chwazi yon teknisyen pou wè pa li sèlman.', 'Select a row to see the whole chain of visits, or a column name to sort.': 'Chwazi yon ranje pou wè tout chèn vizit yo, oswa non yon kolòn pou klase.', "Repeats per 100 jobs this fiscal month, so a tech who ran more jobs isn't judged on raw count. Red means above the team average (dashed line). Select a tech to see only theirs.": 'Repetisyon pou chak 100 travay mwa fiskal sa a, pou yo pa jije yon teknisyen ki fè plis travay sou total la. Wouj: pi wo pase mwayèn ekip la (liy pwentiye). Chwazi yon teknisyen pou wè sa pa l yo sèlman.', 'Came back fast: this week': 'Tounen vit: semèn sa a', 'Repeat calendar': 'Kalandriye repetisyon', 'Each day shows how many of our visits that day turned into repeats. Darker means more. Select a day to see them. Dashed outline: the current fiscal month. Visits from before this fiscal month only count repeats that came back this month.': 'Chak jou montre konbyen nan vizit nou jou sa a ki tounen repetisyon. Pi fonse vle di plis. Chwazi yon jou pou wè yo. Kad pwentiye: mwa fiskal kounye a. Vizit anvan mwa fiskal sa a konte sèlman repetisyon ki tounen mwa sa a.', 'Our fix': 'Reparasyon nou', 'Came back for': 'Tounen pou', 'Next fix': 'Pwochen reparasyon', 'None this week.': 'Pa gen semèn sa a.', 'day': 'jou', 'days': 'jou', 'Fewer': 'Mwens', 'More': 'Plis', 'Mon': 'Len', 'Tue': 'Mad', 'Wed': 'Mèk', 'Thu': 'Jed', 'Fri': 'Van', 'Sat': 'Sam', 'Sun': 'Dim',
     'Monthly QCs': 'QC chak mwa', 'On pace': 'Nan ritm', 'Behind pace': 'An reta', 'Ride Along': 'Akonpayman', 'After the Fact': 'Apre travay la', 'Done': 'Fini',
     'QC observations by other observers': 'Obsèvasyon QC lòt obsèvatè fè', 'QCs by tech': 'QC pa teknisyen',
     'Select a tech to see only theirs.': 'Chwazi yon teknisyen pou wè sèlman pa l yo.', 'All QCs': 'Tout QC',
