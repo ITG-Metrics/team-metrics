@@ -63,13 +63,17 @@ Toma posesión de tu medidor con DOCSIS enganchado. Así es también como un med
 === FILE: es/tools.mp4 ===
 Llega con el kit completo. La mayoría de los conectores mal puestos y los atajos peligrosos empiezan con una herramienta que falta.
 [pause]
-Primero la seguridad: lentes de seguridad, chaleco reflectante, casco, un probador de voltaje sin contacto, y un cinturón de arnés con una eslinga con amortiguador.
+Primero la seguridad: lentes de seguridad, chaleco reflectante, casco, y un probador de voltaje sin contacto. Para trabajar en postes, hay un cinturón de posicionamiento y una eslinga. El cinturón te mantiene en tu lugar mientras trabajas. No está hecho para detener una caída, así que pregúntale a tu supervisor qué usar con él en postes y techos.
 [pause]
-Para el coaxial, el kit de herramientas pela y comprime cada conector, una llave de siete dieciseisavos los deja bien apretados, y la herramienta de terminadores se encarga de los puertos del tap. Para entrar a la planta, lleva el kit de llaves can wrench y la llave del pedestal.
+Para el coaxial, tienes dos opciones. Elige una, no las dos. El kit completo trae una bolsa, una linterna y una llave de torque. El juego más económico no trae esas tres cosas. Con cualquiera de los dos, tienes la peladora y la crimpadora para hacer cada conector.
+[pause]
+Lleva dos llaves de siete dieciseisavos. En un conector barril, una sujeta mientras la otra aprieta. La herramienta de terminadores se encarga de los puertos del tap, y el kit de llaves can wrench y la llave del pedestal te dan acceso a la planta.
 [pause]
 Para instalar, necesitas el taladro percutor inalámbrico, la broca larga de tres octavos para meter el drop por la pared, la broca chica de tres dieciseisavos para los tornillos de montaje, el juego de dados para taladro, la guía pasacables, un martillo y el porta carretes. Para líneas de teléfono, un butt set.
 [pause]
-Cada tarjeta tiene foto, precio y un enlace para comprarla, y el botón de la lista de deseos pide todo el kit de una vez. Las mejoras opcionales, como la engrapadora RG6, no están en el total.
+Los extras no están en ninguna de las dos listas, pero algunos valen mucho la pena. Empieza con una batería portátil, para prender un módem directamente en el tap. Una cuchilla utilitaria, correas para la escalera en el rack y un botiquín cuestan muy poco.
+[pause]
+Cuando estés listo para pedir, hay dos listas de Amazon, y cada una está completa. Elige el kit completo o el más económico, y agrega todo lo de esa lista al carrito.
 [pause]
 Revisa tu kit antes de cada turno.
 === END ===

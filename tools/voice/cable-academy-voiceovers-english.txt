@@ -63,13 +63,17 @@ Take ownership of your meter while it's DOCSIS locked. That's also how a new met
 === FILE: tools.mp4 ===
 Show up with the full kit. Most bad fittings and unsafe shortcuts start with a missing tool.
 [pause]
-Safety comes first: safety glasses, a hi-vis vest, a hard hat, a non-contact voltage tester, and a harness belt with a shock-absorbing lanyard.
+Safety comes first: safety glasses, a hi-vis vest, a hard hat, and a non-contact voltage tester. For pole work, there's a work positioning belt and a lanyard. The belt holds you in place while you work. It isn't made to stop a fall, so ask your supervisor what to wear with it on poles and roofs.
 [pause]
-For coax, the coax tool kit strips and compresses every fitting, a seven-sixteenths wrench gets them wrench-tight, and the terminator tool handles tap ports. For plant access, carry the can wrench kit and the pedestal key.
+For coax, you have two choices. Pick one, not both. The full coax kit comes with a pouch, a flashlight and a torque wrench. The lower-cost set leaves those three out. Either way, you get the cable stripper and the crimper that make every fitting.
+[pause]
+Carry two seven-sixteenths wrenches. On a barrel connector, one holds while the other tightens. The terminator tool handles tap ports, and the can wrench kit and the pedestal key get you into the plant.
 [pause]
 To install, you need the cordless hammer drill, the long three-eighths masonry bit to bring the drop through the wall, the small three-sixteenths bit for mounting screws, the nut driver set, the fish tape, a claw hammer and the cable caddy. For phone lines, a butt set.
 [pause]
-Each card has a photo, a price and a link to buy it, and the wish list button orders the whole kit at once. Optional upgrades, like the RG6 stapler, aren't in the kit total.
+The extras aren't on either list, but some are well worth it. Start with a portable battery, so you can power a modem right at the tap. A utility knife, straps for the ladder rack and a first aid kit cost very little.
+[pause]
+When you're ready to order, there are two Amazon lists, and each one is complete. Choose the full kit or the lower-cost one, and add everything on it to your cart.
 [pause]
 Check your kit before every shift.
 === END ===
