@@ -41,7 +41,7 @@ import set_data as S  # noqa: E402
 
 TEAMS = {'27746': 'dillon', '28717': 'jim'}
 MARKETS = {'28718': 'Broward', '28716': 'Dade'}
-EXCLUDE = {'7026', '7189'}         # never shown (7189 Ernst Jourdain termed Nov 23)
+EXCLUDE = {'7026', '7189', 'I0QS', 'I0A2'}   # never shown (7189 termed Nov 23; I0QS, I0A2 termed Dec 2026: take a number out if ITG gives it to someone new)
 NOT_ON = {'jim': {'7044'}}         # 7044 moved back to Dillon's team (Dec 5; was on Jim's from Nov 10)
 CHECK = ['total_jobs', 'tnps_surveys', 'ftr_total_jobs', 'ftr_fail_jobs', 'promoters', 'detractors', 'tu_eligible', 'tu_result']
 MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
