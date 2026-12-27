@@ -233,12 +233,20 @@ def do_ontrac(path, pages, state, log):
             pg.sets['weekly'] = (pg.cols('weekly') or MC, allw)
         # Dec 15: for the Daily FTR/tNPS view, one fiscal-month-to-date range per day for the last 14 days (script 0.1.6,
         # kind 'mtd'). Older scripts sent 'wtd' (0.1.5) or single 'day' rows (0.1.4); the page only draws 'mtd'.
-        # Each pull that has them replaces the whole daily set; a pull without them keeps it.
+        # Each pull that has them replaces the days it covers; a pull without them keeps the set. Dec 27: earlier days stay
+        # (35 days back, techs still on this team), because BP-Ontrac can run days behind and the Daily tab shows the last
+        # 14 days that have jobs.
         DK = ('mtd', 'wtd', 'day')
         nd = [proj(r) for r in new if r['period_kind'] in DK]
         # the Totals row of each day too: it tells the page which days were pulled (an empty day has only this row)
         nd += [proj(r) for r in rows if r['team_id'] == team_id and r['period_kind'] in DK and r['tech_id'] == '_team']
         if any(r['team_id'] == team_id and r['period_kind'] in DK for r in rows):
+            mtd = lambda r: str(r.get('period_label', '')).startswith('MTD ')  # noqa: E731
+            if any(mtd(r) for r in nd):
+                days = sorted(r['period_end'] for r in nd)
+                floor = (dt.date.fromisoformat(days[-1]) - dt.timedelta(days=34)).isoformat()
+                team_ids = {r['tech_id'] for r in new} | {'_team'}
+                nd += [r for r in pg.rows('daily') if mtd(r) and floor <= r['period_end'] < days[0] and r['tech_id'] in team_ids]
             nd.sort(key=lambda r: (r['period_end'], r['tech_id']))
             pg.sets['daily'] = (pg.cols('daily') or MC, nd)
         m = re.match(r'Snapshot of (.+?) to (.+?), made (.+?)\.', pg.stamp)
