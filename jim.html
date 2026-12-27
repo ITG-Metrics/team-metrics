@@ -721,6 +721,9 @@ html[lang="es"] .sc-l-es, html[lang="ht"] .sc-l-ht { display: inline; }
   .sc-mk-table tr.ours td { background: color-mix(in srgb, #e8b931 14%, transparent); }
   .sc-mk-table tr.ours td:first-child { box-shadow: inset 3px 0 0 #e8b931; }
   .sc-mk-table .chip { display: inline-block; margin-left: 6px; padding: 1px 7px; border-radius: 999px; font-size: 11px; font-weight: 600; background: #e8b931; color: #1a212c; vertical-align: 1px; }
+  /* ITG's report (Dec 27): no months, no job mix, no tool usage fails */
+  #page-market.itg :is(.sc-mk-bar .sc-pills.small, .sc-legend, .sc-mk-bpn, th[data-col="tc_share"], th[data-col="tu_fails"], td.bpo), #page-market:not(.itg) .sc-mk-itgn { display: none; }
+  #page-market .sc-mk-table td.kpi.near:not(.miss) { color: var(--color-warn); }
   .sc-mk-table tr.nq td { color: var(--color-fg-muted); }
   .sc-mk-more { margin-top: var(--cds-gap-sm); border-top: 1px solid var(--color-border-line); }
   .sc-mk-more > summary { cursor: pointer; list-style: none; display: flex; align-items: center; gap: 8px; padding: var(--cds-pad-sm) var(--cds-pad-sm); font-size: var(--cds-font-size-caption); font-weight: 600; color: var(--color-fg-muted); }
@@ -1289,6 +1292,7 @@ html[lang="es"] .sc-l-es, html[lang="ht"] .sc-l-ht { display: inline; }
       <p class="sc-note" data-draw="mknote" data-source="market">—</p>
     </div>
     <div class="sc-mk-bar">
+      <select class="dash-select" id="sc-mkrep" aria-label="Report" hidden></select>
       <div class="sc-pills" role="group" aria-label="Market">
         <button type="button" data-market="Broward" aria-pressed="false">Broward</button>
         <button type="button" data-market="Dade" aria-pressed="true">Dade</button>
@@ -1345,7 +1349,8 @@ html[lang="es"] .sc-l-es, html[lang="ht"] .sc-l-ht { display: inline; }
           </table>
         </div>
       </details>
-      <p class="sc-note">Score: 60% FTR, 30% tNPS and 10% tool usage. So a small sample can't jump to the top, the score blends each tech's FTR and tNPS with the market average: FTR as if they had 20 more jobs at the market rate, tNPS as if they had 5 more surveys at the market rate. The blend fades as jobs and surveys add up. The FTR and tNPS columns show each tech's real numbers. Highlighted rows are techs on this team. Select a column heading to sort by it.</p>
+      <p class="sc-note sc-mk-itgn">Same score as the Market site: 40% FTR, 35% tool usage and 25% tNPS, with ties going to the higher FTR, then more jobs. tNPS only counts with 5 or more surveys, so a tech with fewer gets no tNPS points and ranks lower. FTR is fails out of all jobs. Highlighted rows are techs on this team. Select a column heading to sort by it.</p>
+      <p class="sc-note sc-mk-bpn">Score: 60% FTR, 30% tNPS and 10% tool usage. So a small sample can't jump to the top, the score blends each tech's FTR and tNPS with the market average: FTR as if they had 20 more jobs at the market rate, tNPS as if they had 5 more surveys at the market rate. The blend fades as jobs and surveys add up. The FTR and tNPS columns show each tech's real numbers. Highlighted rows are techs on this team. Select a column heading to sort by it.</p>
     </article>
   </section>
 
@@ -3632,8 +3637,47 @@ html[lang="es"] .sc-l-es, html[lang="ht"] .sc-l-ht { display: inline; }
     el.append(head, mk('p', 'sc-note', note), frame); if (slides.length > 1) el.appendChild(dots); go(0);
   };
   /* Market leaders: every tech in the Broward or Dade market, ranked by the race score. */
-  SC.mk = { market: 'Dade', win: 1 }; /* Dec 24 (Dillon): opens on Dade, where both teams mostly work */
+  /* One set of rankings (Dillon, Dec 27): once BOTH markets have an ITG website report newer than ITG_FROM, Market leaders and Supervisor
+     ranking switch by themselves to ITG's numbers (data/itg/<Market>.json), the same moment the Market site does (FROM there).
+     ?src=itg shows it early, to check it. SC.itg: undefined = still loading, null = not yet, else both markets' reports. */
+  const ITG_FROM = '2026-12-15', ITG_SRC = new URLSearchParams(location.search).get('src');
+  const itgGet = (f) => fetch('https://itg-metrics.github.io/team-metrics/data/' + f + '.json', { cache: 'no-cache' }).then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
+  const itgFlag = (v) => { try { if (v == null) return localStorage.getItem('sc-itg-only') === '1'; v ? localStorage.setItem('sc-itg-only', '1') : localStorage.removeItem('sc-itg-only'); } catch (e) {} return false; };
+  const itgNice = (iso) => ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][+iso.slice(5, 7) - 1] + ' ' + (+iso.slice(8, 10)) + ', ' + iso.slice(0, 4);
+  const itgOpts = (sel, I) => { sel.replaceChildren(...Object.keys(I.reports).sort().reverse().map((d) => { const o = document.createElement('option'); o.value = d; o.textContent = itgNice(d); return o; })); sel.value = I.latest; };
+  const itgR1 = (v) => v == null ? 0 : Math.round(v * 10) / 10, itgScore = (x) => itgR1(x.ftr) * .4 + itgR1(x.tu) * .35 + Math.max(0, itgR1(x.tnps)) * .25;
+  const itgCase = (v) => String(v || '').toLowerCase().replace(/(^|[\s'-])\S/g, (m) => m.toUpperCase());
+  SC.itgReady = Promise.all([itgGet('itg/Broward'), itgGet('itg/Dade')]).then(([B, D]) => {
+    const on = B.latest > ITG_FROM && D.latest > ITG_FROM; itgFlag(on);
+    return on || ITG_SRC === 'itg' ? { Broward: B, Dade: D } : null;
+  });
+  SC.mk = { market: 'Dade', win: 1, rep: null, err: false }; /* Dec 24 (Dillon): opens on Dade, where both teams mostly work */
+  const MK_DRAWS = ['mktitle', 'mknote', 'mksum', 'mkpodium', 'mktable', 'mktable2', 'mkrestn'];
+  const mkReport = () => { const I = SC.itg[SC.mk.market]; SC.mk.rep = I.latest; itgOpts(document.getElementById('sc-mkrep'), I); };
+  /* ITG's report with the Market site's tech ranking (rows() and miss() there); off = 1 is the report before it */
+  const mkItg = (off) => {
+    const I = SC.itg[SC.mk.market], ks = Object.keys(I.reports).sort(), rep = I.reports[ks[ks.indexOf(SC.mk.rep) - off]]; if (!rep) return null;
+    const bp = dash.data('market'), sups = new Map(bp.status === 'ok' ? bp.data.filter((r) => r.supervisor).map((r) => [r.supervisor.toLowerCase(), r.supervisor]) : []);
+    const miss = (k, v) => v != null && itgR1(v) < SC.T[k] - (k === 'tu' ? 0 : .5), near = (k, v) => v != null && !miss(k, v) && itgR1(v) < SC.T[k];
+    const out = rep.techs.map((a) => {
+      const t = Object.fromEntries(I.tech_cols.map((c, i) => [c, a[i]])), surveys = t.surveys || 0, low = surveys < 5;
+      const tu_miss = miss('tu', t.tu), tnps_miss = !low && miss('tnps', t.tnps), ftr_miss = miss('ftr', t.ftr), misses = [tu_miss, tnps_miss, ftr_miss].filter(Boolean).length;
+      return { tech_id: t.id, name: itgCase(t.name), sup: sups.get(String(t.sup || '').toLowerCase()) || itgCase(t.sup), jobs: t.jobs || 0, surveys, ftr: t.ftr, tnps: t.tnps, tu: t.tu, ok: true,
+        score: itgScore({ ftr: t.ftr, tu: t.tu, tnps: low ? null : t.tnps }), misses, status: misses === 0 ? 'On target' : misses + ' below target', tu_miss, tnps_miss, ftr_miss, low_sample: low,
+        tnps_near: !low && near('tnps', t.tnps), ftr_near: near('ftr', t.ftr), tnps_fails: t.det || 0, ftr_fails: t.fails || 0, tu_fails: 0, has_mix: false, tc_share: null };
+    });
+    out.sort((a, b) => b.score - a.score || itgR1(b.ftr) - itgR1(a.ftr) || b.jobs - a.jobs).forEach((r, i) => { r.rank = i + 1; });
+    return { ranked: out, rest: [], date: rep.date };
+  };
+  SC.itgReady.then((I) => {
+    SC.itg = I;
+    if (I) { document.getElementById('page-market').classList.add('itg'); document.getElementById('sc-mkrep').hidden = false; mkReport(); }
+    MK_DRAWS.forEach((n) => dash.draw(n));
+  }).catch(() => { /* already on ITG's numbers on this device: say so instead of showing other ones */ SC.itg = null; SC.mk.err = itgFlag() || ITG_SRC === 'itg'; MK_DRAWS.forEach((n) => dash.draw(n)); });
+  document.getElementById('sc-mkrep').addEventListener('change', (e) => { SC.mk.rep = e.target.value; MK_DRAWS.forEach((n) => dash.draw(n)); });
   const mkRows = (off = 0) => {
+    if (SC.itg === undefined || SC.mk.err) return null;
+    if (SC.itg) return mkItg(off);
     const d = dash.data('market'); if (d.status !== 'ok' || !d.data.length) return null;
     const rows = d.data.filter((r) => r.market === SC.mk.market);
     const ps = [...new Set(d.data.map((r) => r.period_start))].sort(), win = off ? ps.slice(-(SC.mk.win + off), -off) : ps.slice(-SC.mk.win);
@@ -3670,12 +3714,12 @@ html[lang="es"] .sc-l-es, html[lang="ht"] .sc-l-ht { display: inline; }
   };
   const mkOurs = () => { const t = dash.data('tech_table'); return new Set(t.status === 'ok' ? t.data.map((r) => String(r.tech_id)) : []); };
   for (const b of document.querySelectorAll('[data-market]')) b.addEventListener('click', () => {
-    SC.mk.market = b.dataset.market; document.querySelectorAll('[data-market]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-    ['mktitle', 'mknote', 'mksum', 'mkpodium', 'mktable', 'mktable2', 'mkrestn'].forEach((n) => dash.draw(n));
+    SC.mk.market = b.dataset.market; document.querySelectorAll('[data-market]').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); if (SC.itg) mkReport();
+    MK_DRAWS.forEach((n) => dash.draw(n));
   });
   for (const b of document.querySelectorAll('[data-mkwin]')) b.addEventListener('click', () => {
-    SC.mk.win = +b.dataset.mkwin; document.querySelectorAll('[data-mkwin]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-    ['mktitle', 'mknote', 'mksum', 'mkpodium', 'mktable', 'mktable2', 'mkrestn'].forEach((n) => dash.draw(n));
+    SC.mk.win = +b.dataset.mkwin; document.querySelectorAll('[data-mkwin]').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); if (SC.itg) mkReport();
+    MK_DRAWS.forEach((n) => dash.draw(n));
   });
   /* Podium for the top 3 (Dillon, Nov 8): blocks rise, then the techs appear on top. */
   /* Initials by tech id (first name + first last name, from Dillon's shift exports and the names he gave). Used on the Market leaders podium when there is no photo. */
@@ -3695,7 +3739,7 @@ html[lang="es"] .sc-l-es, html[lang="ht"] .sc-l-ht { display: inline; }
       const pod = document.createElement('div'); pod.className = 'sc-pod p' + (ix + 1); pod.style.setProperty('--k', ix === 0 ? 2 : ix === 1 ? 1 : 0);
       const who = document.createElement('div'); who.className = 'who'; who.appendChild(SC.avi(r.tech_id, ix === 0 ? 60 : 50));
       const b = document.createElement('b'); b.textContent = 'Tech ' + r.tech_id;
-      const nm = SC.mkname(r.tech_id); if (nm) { b.append(document.createElement('br')); const ns = document.createElement('span'); ns.className = 'nm'; ns.textContent = nm; b.appendChild(ns); }
+      const nm = SC.mkname(r.tech_id) || r.name; if (nm) { b.append(document.createElement('br')); const ns = document.createElement('span'); ns.className = 'nm'; ns.textContent = nm; b.appendChild(ns); }
       const sc = document.createElement('span'); sc.textContent = d3.format('.1f')(r.score) + ' pts' + (r.sup ? ' · ' + r.sup : '');
       who.append(b, sc);
       const blk = document.createElement('div'); blk.className = 'blk'; blk.textContent = medals[ix];
@@ -3703,7 +3747,8 @@ html[lang="es"] .sc-l-es, html[lang="ht"] .sc-l-ht { display: inline; }
   });
   dash.draw('mktitle', (el) => { el.textContent = SC.mk.market === 'Dade' ? 'Dade market leaders' : 'Broward market leaders'; });
   dash.draw('mknote', (el) => {
-    const m = mkRows(); if (!m) { el.textContent = 'No market data yet.'; return; }
+    const m = mkRows(); if (!m) { el.textContent = SC.mk.err ? 'The ranking didn’t load. Refresh the page to try again.' : SC.itg === undefined ? 'Loading…' : 'No market data yet.'; return; }
+    if (m.date) { el.textContent = `Every tech in the ${SC.mk.market} market. ITG website report from ${itgNice(m.date)}, same as the Market site.`; return; }
     el.textContent = `Every tech in the ${SC.mk.market} market, ${md(m.start)} – ${md(m.end)}. From BP-Ontrac Team Metrics.`;
   });
   dash.draw('mksum', (el) => {
@@ -3724,25 +3769,25 @@ html[lang="es"] .sc-l-es, html[lang="ht"] .sc-l-ht { display: inline; }
     if (ranked) { const rk = cell(tr, 'rk l', (r.rank <= 3 ? medals[r.rank - 1] + ' ' : '') + r.rank);
       const pr = SC.mk.prev && SC.mk.prev.get(r.tech_id);
       if (SC.mk.prev) { const mv = document.createElement('span');
-        if (pr == null) { mv.className = 'sc-mv new'; mv.textContent = 'new'; mv.title = 'Not ranked last month'; }
-        else if (pr !== r.rank) { const up = pr > r.rank; mv.className = 'sc-mv ' + (up ? 'up' : 'down'); mv.textContent = (up ? '▲' : '▼') + Math.abs(pr - r.rank); mv.title = (up ? 'Up ' : 'Down ') + Math.abs(pr - r.rank) + ' since last month (was #' + pr + ')'; }
+        if (pr == null) { mv.className = 'sc-mv new'; mv.textContent = 'new'; mv.title = SC.itg ? 'Not on the last report' : 'Not ranked last month'; }
+        else if (pr !== r.rank) { const up = pr > r.rank; mv.className = 'sc-mv ' + (up ? 'up' : 'down'); mv.textContent = (up ? '▲' : '▼') + Math.abs(pr - r.rank); mv.title = (up ? 'Up ' : 'Down ') + Math.abs(pr - r.rank) + (SC.itg ? ' since the last report' : ' since last month') + ' (was #' + pr + ')'; }
         if (mv.className) rk.appendChild(mv); } }
     const t = cell(tr, 'l tech'); t.append(fbEl('span', 'mkw', 'Tech '), String(r.tech_id));
     if (ours.has(String(r.tech_id))) t.appendChild(fbEl('span', 'chip', 'Our team'));
-    { const nm = SC.mkname(r.tech_id); if (nm) t.appendChild(fbEl('span', 'nm', nm)); }
+    { const nm = SC.mkname(r.tech_id) || r.name; if (nm) t.appendChild(fbEl('span', 'nm', nm)); }
     cell(tr, 'l sup hide-sm', r.sup);
     const st = cell(tr, 'l hide-sm'); st.appendChild(fbEl('span', 'sc-pill ' + (r.misses === 0 ? 'ok' : r.misses === 1 ? 'warn' : 'bad'), r.status));
     if (ranked) cell(tr, 'mkscore hide-sm', d3.format('.1f')(r.score));
     cell(tr, 'hide-sm', d3.format(',')(r.jobs));
-    const mc = cell(tr, 'hide-sm');
+    const mc = cell(tr, 'hide-sm bpo');
     if (r.has_mix) { const bar = fbEl('div', 'sc-mix'); bar.title = r.mix; [r.install_share, r.tc_share, r.sro_share].forEach((v, i) => { const seg = document.createElement('span'); seg.style.width = v + '%'; seg.style.background = mixColors()[i]; bar.appendChild(seg); }); mc.appendChild(bar); }
     else mc.textContent = '—';
     cell(tr, 'grp kpi' + (r.tu_miss ? ' miss' : ''), SC.pct(r.tu));
-    cell(tr, 'hide-sm' + (r.tu_fails > 0 ? ' miss' : ''), String(r.tu_fails));
-    const n = cell(tr, 'kpi' + (r.tnps_miss ? ' miss' : r.surveys && r.low_sample ? ' dim' : ''), r.surveys ? SC.pct(r.tnps) : '—');
+    cell(tr, 'hide-sm bpo' + (r.tu_fails > 0 ? ' miss' : ''), String(r.tu_fails));
+    const n = cell(tr, 'kpi' + (r.tnps_miss ? ' miss' : r.tnps_near ? ' near' : r.surveys && r.low_sample ? ' dim' : ''), r.surveys ? SC.pct(r.tnps) : '—');
     if (r.surveys && r.low_sample) { const lo = fbEl('span', 'sc-low', 'low'); lo.title = r.surveys + ' surveys'; n.appendChild(lo); }
     cell(tr, 'hide-sm' + (r.tnps_fails > 0 ? ' miss' : ''), String(r.tnps_fails));
-    cell(tr, 'kpi' + (r.ftr_miss ? ' miss' : ''), SC.pct(r.ftr));
+    cell(tr, 'kpi' + (r.ftr_miss ? ' miss' : r.ftr_near ? ' near' : ''), SC.pct(r.ftr));
     cell(tr, 'hide-sm' + (r.ftr_fails > 0 ? ' miss' : ''), String(r.ftr_fails));
     return tr;
   };
@@ -3786,27 +3831,22 @@ html[lang="es"] .sc-l-es, html[lang="ht"] .sc-l-ht { display: inline; }
 
   /* Supervisor ranking (Dillon, Dec 27): the Market site's By supervisor table (BP-Ontrac view) for Broward or Dade. Reads the
      same file the Market site reads (data/market.json) with the same math (supRank there), so the two always agree. Opens on
-     Dade and on the newest month that has jobs.
-     One set of rankings (Dillon, Dec 27): once BOTH markets have an ITG website report newer than SUP_FROM, this tab switches by itself
-     to ITG's numbers (data/itg/<Market>.json), the same moment the Market site does. ?src=itg shows it early, to check it. */
-  const SUP_FROM = '2026-12-15', SUP_SRC = new URLSearchParams(location.search).get('src');
+     Dade and on the newest month that has jobs. After the ITG switch (ITG_FROM above) it shows ITG's report instead. */
   SC.sup = { market: 'Dade', month: null, data: null, itg: null, state: 'idle' };
-  const supNice = (iso) => ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][+iso.slice(5, 7) - 1] + ' ' + (+iso.slice(8, 10));
   const supPick = (list, value, label) => {
     const sel = document.getElementById('sc-supmonth'); sel.setAttribute('aria-label', label);
     sel.replaceChildren(...list.map(([v, t]) => { const o = document.createElement('option'); o.value = v; o.textContent = t; return o; })); sel.value = value || '';
   };
-  const supDates = () => { const I = SC.sup.itg[SC.sup.market]; SC.sup.month = I.latest; supPick(Object.keys(I.reports).sort().reverse().map((d) => [d, supNice(d) + ', ' + d.slice(0, 4)]), I.latest, 'Report'); };
+  const supDates = () => { const I = SC.sup.itg[SC.sup.market], sel = document.getElementById('sc-supmonth'); SC.sup.month = I.latest; sel.setAttribute('aria-label', 'Report'); itgOpts(sel, I); };
   const supDraw = () => ['supnote', 'suptable'].forEach((n) => dash.draw(n));
   SC.supLoad = () => {
     if (SC.sup.state === 'loading' || SC.sup.state === 'ok') return;
     SC.sup.state = 'loading';
-    const get = (f) => fetch('https://itg-metrics.github.io/team-metrics/data/' + f + '.json', { cache: 'no-cache' }).then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
-    Promise.all([get('market'), get('itg/Broward'), get('itg/Dade')])
-      .then(([d, B, D]) => {
+    Promise.all([itgGet('market'), SC.itgReady])
+      .then(([d, I]) => {
         SC.sup.data = d; SC.sup.state = 'ok';
-        if (SUP_SRC === 'itg' || (B.latest > SUP_FROM && D.latest > SUP_FROM)) {
-          SC.sup.itg = { Broward: B, Dade: D }; document.querySelector('.sc-sup-table').classList.add('itg'); supDates(); supDraw(); return;
+        if (I) {
+          SC.sup.itg = I; document.querySelector('.sc-sup-table').classList.add('itg'); supDates(); supDraw(); return;
         }
         const all = d.markets.Dade.months.filter((m) => Object.keys(d.markets).some((k) => d.markets[k].months.some((x) => x.label === m.label && Object.keys(x.techs).length)));
         SC.sup.month = all.length ? all[all.length - 1].label : null;
@@ -3819,9 +3859,8 @@ html[lang="es"] .sc-l-es, html[lang="ht"] .sc-l-ht { display: inline; }
     const I = SC.sup.itg[SC.sup.market], rep = I.reports[SC.sup.month]; if (!rep) return null;
     const names = new Map(); for (const t of (SC.sup.data.markets[SC.sup.market] || { roster: [] }).roster) names.set(t.sup.toLowerCase(), t.sup);
     const row = (o) => ({ sup: o.sup, techs: o.techs, jobs: o.jobs || 0, tu: o.tu, tnps: o.tnps, surveys: o.surveys || 0, det: o.det || 0, ftr: o.ftr, ftr_fail: o.fails || 0, tu_fail: 0 });
-    const r1 = (v) => v == null ? 0 : Math.round(v * 10) / 10, score = (x) => r1(x.ftr) * .4 + r1(x.tu) * .35 + Math.max(0, r1(x.tnps)) * .25;
-    const list = rep.sups.map((a) => row(Object.fromEntries(I.sup_cols.map((c, i) => [c, a[i]])))).map((x) => ({ ...x, sup: names.get(String(x.sup).toLowerCase()) || String(x.sup).toLowerCase().replace(/(^|[\s'-])\S/g, (m) => m.toUpperCase()) }))
-      .sort((a, b) => score(b) - score(a) || r1(b.ftr) - r1(a.ftr) || r1(b.tu) - r1(a.tu));
+    const list = rep.sups.map((a) => row(Object.fromEntries(I.sup_cols.map((c, i) => [c, a[i]])))).map((x) => ({ ...x, sup: names.get(String(x.sup).toLowerCase()) || itgCase(x.sup) }))
+      .sort((a, b) => itgScore(b) - itgScore(a) || itgR1(b.ftr) - itgR1(a.ftr) || itgR1(b.tu) - itgR1(a.tu));
     return { m: null, list, all: { ...row(rep.area), techs: rep.area.techs ?? rep.techs.length } };
   };
   const supRank = () => {
@@ -3841,7 +3880,7 @@ html[lang="es"] .sc-l-es, html[lang="ht"] .sc-l-ht { display: inline; }
   };
   dash.draw('supnote', (el) => {
     const R = supRank(); if (!R) { el.textContent = '—'; return; }
-    if (SC.sup.itg) { const d = SC.sup.month; el.textContent = `Every supervisor in the ${SC.sup.market} market. ITG website report from ${supNice(d)}, ${d.slice(0, 4)}, same as the Market site.`; return; }
+    if (SC.sup.itg) { const d = SC.sup.month; el.textContent = `Every supervisor in the ${SC.sup.market} market. ITG website report from ${itgNice(d)}, same as the Market site.`; return; }
     const f = (s) => { const [mo, d] = s.split('/').map(Number); return ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][mo - 1] + ' ' + d; };
     el.textContent = `Every supervisor in the ${SC.sup.market} market, ${f(R.m.start)} – ${f(R.m.end)}. From BP-Ontrac Team Metrics, same as the Market site.`;
   });
@@ -4033,6 +4072,7 @@ html[lang="es"] .sc-l-es, html[lang="ht"] .sc-l-ht { display: inline; }
     'Selected tech': 'Técnico seleccionado', 'Team': 'Equipo', 'Coaching note': 'Nota de coaching', 'Coaching notes': 'Notas de coaching',
     'No coaching notes for this tech yet. Ask Claude to log one, for example: “Log a coaching note for 7189: reviewed drop bonding on 11/6.”': 'Todavía no hay notas de coaching para este técnico.',
     /* Supervisor ranking (Dec 27) */
+    'Same score as the Market site: 40% FTR, 35% tool usage and 25% tNPS, with ties going to the higher FTR, then more jobs. tNPS only counts with 5 or more surveys, so a tech with fewer gets no tNPS points and ranks lower. FTR is fails out of all jobs. Highlighted rows are techs on this team. Select a column heading to sort by it.': 'Mismo puntaje que el sitio Market: 40% FTR, 35% uso de herramientas y 25% tNPS; los empates van al FTR más alto y luego a más trabajos. El tNPS solo cuenta con 5 o más encuestas, así que un técnico con menos no recibe puntos de tNPS y queda más abajo. El FTR son las fallas sobre todos los trabajos. Las filas resaltadas son técnicos de este equipo. Selecciona un encabezado de columna para ordenar.', 'Not on the last report': 'No estaba en el informe anterior',
     'Supervisor ranking': 'Ranking de supervisores', 'Loading…': 'Cargando…', 'The ranking didn’t load. Refresh the page to try again.': 'El ranking no cargó. Actualiza la página para intentar de nuevo.',
     'Broward market, all techs': 'Mercado Broward, todos los técnicos', 'Dade market, all techs': 'Mercado Dade, todos los técnicos',
     'Ranked like the company website’s supervisor leaderboard: 40% FTR, 35% tool usage and 25% tNPS, with ties going to the higher FTR, then tool usage. The small number next to tNPS is the number of surveys. Green meets target, amber is within half a point, red is below.': 'Ordenado como la tabla de supervisores del sitio de la compañía: 40% FTR, 35% uso de herramientas y 25% tNPS; los empates van al FTR más alto y luego al uso de herramientas. El número pequeño junto al tNPS es la cantidad de encuestas. Verde cumple la meta, ámbar está a medio punto o menos, rojo está debajo.',
@@ -4170,6 +4210,7 @@ html[lang="es"] .sc-l-es, html[lang="ht"] .sc-l-ht { display: inline; }
     'Jobs this month': 'Travay mwa sa a', 'Installs / trouble calls': 'Enstalasyon / apèl pou pwoblèm',
     'Selected tech': 'Teknisyen chwazi', 'Team': 'Ekip', 'Coaching note': 'Nòt coaching', 'Coaching notes': 'Nòt coaching',
     'No coaching notes for this tech yet. Ask Claude to log one, for example: “Log a coaching note for 7189: reviewed drop bonding on 11/6.”': 'Poko gen nòt coaching pou teknisyen sa a.',
+    'Same score as the Market site: 40% FTR, 35% tool usage and 25% tNPS, with ties going to the higher FTR, then more jobs. tNPS only counts with 5 or more surveys, so a tech with fewer gets no tNPS points and ranks lower. FTR is fails out of all jobs. Highlighted rows are techs on this team. Select a column heading to sort by it.': 'Menm pwen ak sit Market la: 40% FTR, 35% itilizasyon zouti ak 25% tNPS; si gen egalite, pi gwo FTR la pase devan, answit plis travay. tNPS konte sèlman ak 5 sondaj oswa plis, donk yon teknisyen ki gen mwens pa jwenn pwen tNPS epi li pi ba. FTR se echèk sou tout travay yo. Ranje ki make yo se teknisyen ekip sa a. Chwazi yon tit kolòn pou triye.', 'Not on the last report': 'Pa sou dènye rapò a',
     'Supervisor ranking': 'Klasman sipèvizè', 'Loading…': 'Ap chaje…', 'The ranking didn’t load. Refresh the page to try again.': 'Klasman an pa chaje. Rafrechi paj la pou eseye ankò.',
     'Broward market, all techs': 'Mache Broward, tout teknisyen', 'Dade market, all techs': 'Mache Dade, tout teknisyen',
     'Ranked like the company website’s supervisor leaderboard: 40% FTR, 35% tool usage and 25% tNPS, with ties going to the higher FTR, then tool usage. The small number next to tNPS is the number of surveys. Green meets target, amber is within half a point, red is below.': 'Klase menm jan ak tablo sipèvizè sou sit konpayi an: 40% FTR, 35% itilizasyon zouti ak 25% tNPS; si gen egalite, pi gwo FTR la pase devan, answit itilizasyon zouti. Ti chif akote tNPS la se kantite sondaj. Vèt rive nan objektif, jòn manke mwatye pwen oswa mwens, wouj anba.',
@@ -4245,6 +4286,8 @@ html[lang="es"] .sc-l-es, html[lang="ht"] .sc-l-ht { display: inline; }
   };
   const dateHT = (s) => s.replace(/\b([A-Z][a-z]{2}) (\d{1,2}), (\d{4})\b/g, (_, m, d, y) => `${d} ${moh(m)} ${y}`);
   const RULES_HT = [
+    [/^Every tech in the (Broward|Dade) market\. ITG website report from ([A-Z][a-z]{2}) (\d{1,2}), (\d{4}), same as the Market site\.$/, (m) => `Tout teknisyen nan mache ${m[1]} la. Rapò sit wèb ITG ki soti ${m[3]} ${moh(m[2])} ${m[4]}, menm jan ak sit Market la.`],
+    [/^(Up|Down) (\d+) since the last report \(was #(\d+)\)$/, (m) => `${m[1] === 'Up' ? 'Monte' : 'Desann'} ${m[2]} depi dènye rapò a (te #${m[3]})`],
     [/^Every supervisor in the (Broward|Dade) market\. ITG website report from ([A-Z][a-z]{2}) (\d{1,2}), (\d{4}), same as the Market site\.$/, (m) => `Tout sipèvizè nan mache ${m[1]} la. Rapò sit wèb ITG ki soti ${m[3]} ${moh(m[2])} ${m[4]}, menm jan ak sit Market la.`],
     [/^Every supervisor in the (Broward|Dade) market, ([A-Z][a-z]{2}) (\d{1,2}) – ([A-Z][a-z]{2}) (\d{1,2})\. From BP-Ontrac Team Metrics, same as the Market site\.$/, (m) => `Tout sipèvizè nan mache ${m[1]} la, ${m[3]} ${moh(m[2])} – ${m[5]} ${moh(m[4])}. Soti nan BP-Ontrac Team Metrics, menm jan ak sit Mache a.`],
     /* Daily tab (Dec 27) */
@@ -4399,6 +4442,8 @@ html[lang="es"] .sc-l-es, html[lang="ht"] .sc-l-ht { display: inline; }
     return null;
   };
   const RULES = [
+    [/^Every tech in the (Broward|Dade) market\. ITG website report from ([A-Z][a-z]{2}) (\d{1,2}), (\d{4}), same as the Market site\.$/, (m) => `Todos los técnicos del mercado de ${m[1]}. Informe del sitio web de ITG del ${m[3]} ${mo(m[2])} ${m[4]}, igual que el sitio Market.`],
+    [/^(Up|Down) (\d+) since the last report \(was #(\d+)\)$/, (m) => `${m[1] === 'Up' ? 'Subió' : 'Bajó'} ${m[2]} desde el informe anterior (era #${m[3]})`],
     [/^Every supervisor in the (Broward|Dade) market\. ITG website report from ([A-Z][a-z]{2}) (\d{1,2}), (\d{4}), same as the Market site\.$/, (m) => `Todos los supervisores del mercado de ${m[1]}. Informe del sitio web de ITG del ${m[3]} ${mo(m[2])} ${m[4]}, igual que el sitio Market.`],
     [/^Every supervisor in the (Broward|Dade) market, ([A-Z][a-z]{2}) (\d{1,2}) – ([A-Z][a-z]{2}) (\d{1,2})\. From BP-Ontrac Team Metrics, same as the Market site\.$/, (m) => `Todos los supervisores del mercado de ${m[1]}, ${m[3]} ${mo(m[2])} – ${m[5]} ${mo(m[4])}. De BP-Ontrac Team Metrics, igual que el sitio de Mercado.`],
     [/^(\d+) tool usage fails?$/, (m) => `${m[1]} ${m[1] === '1' ? 'falla' : 'fallas'} de uso de herramienta`],
