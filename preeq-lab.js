@@ -29,7 +29,7 @@ function icSvg(k,lv){var c=icfr(k,lv),pp=Math.max.apply(0,c)-Math.min.apply(0,c)
  s+='<path d="M'+c.map(function(v,i){return(l+i*(r-l)/120).toFixed(1)+' '+Y(Math.max(-3.2,Math.min(3.2,v))).toFixed(1)}).join('L')+'" fill="none" stroke="'+cl+'" stroke-width="3" stroke-linejoin="round"/>';
  s+=T(r,18,'ICFR '+pp.toFixed(1)+' dB'+(pp>3?L(' · fails',' · falla'):''),cl,15,'end',700)+T((l+r)/2,244,L('Across one upstream channel. More waves = farther.','A lo ancho de un canal de subida. Más ondas = más lejos.'),0,13);
  return{svg:'<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="ICFR '+pp.toFixed(1)+' dB">'+s+'</svg>',pp:pp}}
-/* the same echo on the downstream spectrum: 418 / feet = MHz from peak to peak (RG6, as in 7.2) */
+/* the same echo on the downstream spectrum: 418 / feet = MHz from peak to peak (RG6, as in 6.2) */
 function dsSvg(ft,lv){var R0=Math.pow(10,lv/20),g=ft?418/ft:0,W=480,H=250,l=44,r=470,t=26,bt=176,M=30,X=function(m){return l+m/M*(r-l)},Y=function(v){return t+(3-v)/6*(bt-t)},s='',o=[],G=g<3?g.toFixed(2):g.toFixed(1),dp=ft?20*Math.log10((1+R0)/(1-R0)):0;
  [3,2,1,0,-1,-2,-3].forEach(function(v){s+='<path d="M'+l+' '+Y(v)+'H'+r+'" stroke="var(--line)"/>'+T(l-7,Y(v)+5,String(v).replace('-','−'),0,13,'end')});
  for(var i=0;i<=900;i++){var m=i/30;o.push(X(m).toFixed(1)+' '+Y(ft?10*Math.log10(1+R0*R0+2*R0*Math.cos(2*Math.PI*m/g)):0).toFixed(1))}

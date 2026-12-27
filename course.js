@@ -12,7 +12,7 @@ var calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 function to(e){if(e)window.scrollTo({top:e.getBoundingClientRect().top+scrollY-(PHONE||innerWidth<1000?110:90),behavior:calm?'auto':'smooth'})}
 
 /* ---------- structure: meter lessons join the group they belong to; existing numbers don't change ---------- */
-var ADD={1:['xm-jobs','xm-docsis'],2:['xm-drop'],3:['xm-spectrum','lab-xm2','ck-3'],7:['xm-maint']};
+var ADD={1:['xm-jobs','xm-docsis'],2:['xm-drop'],3:['xm-spectrum','lab-xm2','ck-3'],6:['xm-maint']};
 /* Section 0 in Dillon's order (Dec 24): the phone, then the meter; ladder and safety closes it */
 var FIRST=['start','uniform','maps','xm-setup','tools','stock','equip','score','xm-home','ladder'];
 var LAST=['skills','quiz','lab-call'];
@@ -197,7 +197,7 @@ function index(){IX=[];V.groups.forEach(function(g){g.ids.forEach(function(id){v
 var norm=function(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')};
 function find(q){if(!IX)index();var w=norm(q).split(/\s+/).filter(Boolean);if(!w.length)return[];
  return IX.map(function(r){var t=norm(r.t),a=norm(r.h),x=norm(r.x),sc=0;for(var i=0;i<w.length;i++){var re=new RegExp('(^|[^a-z0-9])'+w[i].replace(/[^a-z0-9]/g,'\\$&'));var p=re.test(t)?6:0,b=re.test(a)?8:0,c=re.test(x)?2:0;if(!p&&!b&&!c)return null;sc+=p+b+c+Math.min(3,(x.split(w[i]).length-1)*.4)}if(!r.el&&norm(r.t).indexOf(norm(q))>=0)sc+=6;if(r.id==='glossary')sc-=3;return{r:r,s:sc}}).filter(Boolean).sort(function(a,b){return b.s-a.s}).slice(0,14).map(function(z){return z.r})}
-/* Straight answers at the top of the search. Same numbers as the cheat sheet (6.1): change both together.
+/* Straight answers at the top of the search. Same numbers as the cheat sheet (8.1): change both together.
    [words that find it, title, answer, detail, lesson]. A word matches whole; 3 letters or more also match the start. */
 var ANS=[
  ['tx transmit transmision transmitir 54 25 subida upstream act actual power level nivel',L('TX (upstream transmit)','TX (transmisión de subida)'),'25 – 54 dBmV',L('Fails under 25 or over 54. Act TX has the same window. High is normal on a 23 tap and a warning on an 8.','Falla por debajo de 25 o por encima de 54. Act TX usa la misma ventana. Alto es normal en un tap de 23 y una alerta en uno de 8.'),'windows'],
@@ -353,9 +353,9 @@ function ctl(){var br=D.querySelector('.top .brand'),ls=D.getElementById('langsw
 function scan(){var S=[[0,255,122,60],[.1,250,150,60],[.101,38,196,120],[.45,20,190,140],[.72,16,160,190],[1,74,128,245]];
  $$('.dk-svg rect').forEach(function(r){var f=+r.getAttribute('fill-opacity');if(!r.getAttribute('height')||r.hasAttribute('data-bad'))return;var t=((+r.getAttribute('x')+ +r.getAttribute('width')/2)-40)/1360,i=1;if(+r.getAttribute('width')>120)return;while(i<S.length-1&&t>S[i][0])i++;var a=S[i-1],b=S[i],k=(t-a[0])/(b[0]-a[0]);r.style.fill='rgb('+[1,2,3].map(function(j){return Math.round(a[j]+(b[j]-a[j])*k)}).join(',')+')'})}
 function titles(){$$('.nav a,.nav .ngrp,.mhead h2,section.mod .card>h3,section.mod .card h4,.pnav button,.mbar .mb-mid b,.vo .vot b,.dk-fly,.dk-go,.pclay').forEach(plain)}
-/* Sidebar in two parts: the main course (0 to 5), then a divider and the reference and advanced sections (6 on) (Dillon, Dec 22) */
+/* Sidebar in two parts: the main course (0 to 5), then a divider and Advanced 6, Expert 7, Reference 8 (Dillon, Dec 22; Reference moved to the end Dec 26) */
 function split(){var nav=D.getElementById('nav');if(!nav||nav.querySelector('.npart'))return;var tool=nav.querySelector('.navtool'),g=$$('.ngrp',nav).filter(function(e){return/^\D*6\b/.test(e.textContent)})[0];if(!tool||!g)return;
- var mk=function(t){var e=D.createElement('div');e.className='npart';e.textContent=t;return e},two=mk(L('Reference and advanced','Referencia y avanzado'));two.classList.add('two');
+ var mk=function(t){var e=D.createElement('div');e.className='npart';e.textContent=t;return e},two=mk(L('Advanced and reference','Avanzado y referencia'));two.classList.add('two');
  tool.insertBefore(mk(L('Main course','Curso principal')),tool.firstChild);nav.insertBefore(two,g)}
 function ready(){try{localStorage.removeItem('rf-left')}catch(e){}groups();titles();split();ctl();scan();board();pics();var b=D.getElementById('dk-board');if(b)new MutationObserver(function(){board();pics()}).observe(b,{childList:true,subtree:true});addEventListener('hashchange',pics);addEventListener('rf-synced',pics);
  addEventListener('hashchange',function(){setTimeout(titles,40)});setTimeout(titles,700);window.RFV3.video()}

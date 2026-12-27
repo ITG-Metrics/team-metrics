@@ -55,8 +55,8 @@ html.v3 body{font-family:"Inter V3",Inter,"Segoe UI",system-ui,sans-serif;letter
 html.v3 :is(button,input,select,textarea){font-family:inherit;letter-spacing:inherit}
 html.v3 :is(b,strong){font-weight:600}
 /* one color per group, in band-plan order */
-html.v3{--g0:#0b7a4e;--g1:#0b7a4e;--g2:#b5500f;--g3:#0b7285;--g4:#2b57d0;--g5:#0b7285;--g6:#566874;--g7:#2b57d0;--g8:#2b57d0;--g9:#0b7a4e}
-html.v3[data-mode=dark]{--g0:#3ddc97;--g1:#3ddc97;--g2:#ff9a5c;--g3:#45c4d6;--g4:#86a8ff;--g5:#45c4d6;--g6:#a3b5bf;--g7:#86a8ff;--g8:#86a8ff;--g9:#3ddc97}
+html.v3{--g0:#0b7a4e;--g1:#0b7a4e;--g2:#b5500f;--g3:#0b7285;--g4:#2b57d0;--g5:#0b7285;--g6:#2b57d0;--g7:#2b57d0;--g8:#566874;--g9:#0b7a4e}
+html.v3[data-mode=dark]{--g0:#3ddc97;--g1:#3ddc97;--g2:#ff9a5c;--g3:#45c4d6;--g4:#86a8ff;--g5:#45c4d6;--g6:#86a8ff;--g7:#86a8ff;--g8:#a3b5bf;--g9:#3ddc97}
 html.v3 [data-g3v="0"]{--hue:var(--g0)!important}html.v3 [data-g3v="1"]{--hue:var(--g1)!important}html.v3 [data-g3v="2"]{--hue:var(--g2)!important}html.v3 [data-g3v="3"]{--hue:var(--g3)!important}html.v3 [data-g3v="4"]{--hue:var(--g4)!important}html.v3 [data-g3v="5"]{--hue:var(--g5)!important}html.v3 [data-g3v="6"]{--hue:var(--g6)!important}html.v3 [data-g3v="7"]{--hue:var(--g7)!important}html.v3 [data-g3v="8"]{--hue:var(--g8)!important}html.v3 [data-g3v="9"]{--hue:var(--g9)!important}
 
 /* ---------- sidebar ---------- */
@@ -99,7 +99,7 @@ html.v3 .mhead>button{align-self:flex-start}
  html.v3 .mhead.has-anim>canvas.mh-anim{width:42%!important}
  html.v3 .mhead.has-anim>:is(h2,p,.tag){max-width:53%!important}}
 html.v3 .mhead.has-anim>canvas.mh-anim{background:linear-gradient(150deg,color-mix(in srgb,var(--field) 34%,#0c2230),#0c2230 62%);border-radius:8px;-webkit-mask-image:none!important;mask-image:none!important;--x:0}
-html.v3 .mhead{--field:#16a870}html.v3 [data-g3v="2"] .mhead{--field:#ff8a4a}html.v3 :is([data-g3v="3"],[data-g3v="5"]) .mhead{--field:#1396ad}html.v3 :is([data-g3v="4"],[data-g3v="7"],[data-g3v="8"]) .mhead{--field:#3a6be6}
+html.v3 .mhead{--field:#16a870}html.v3 [data-g3v="2"] .mhead{--field:#ff8a4a}html.v3 :is([data-g3v="3"],[data-g3v="5"]) .mhead{--field:#1396ad}html.v3 :is([data-g3v="4"],[data-g3v="6"],[data-g3v="7"]) .mhead{--field:#3a6be6}
 html.v3 .mhead.has-anim{--hue:color-mix(in srgb,var(--field) 72%,#fff)!important}
 @media(max-width:759px){html.v3 .mhead.has-anim>canvas.mh-anim{position:relative!important;order:9!important;width:100%!important;height:190px!important;opacity:1!important;margin-top:20px}}
 
