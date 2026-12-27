@@ -1863,12 +1863,42 @@ section.mod.xmt .card{grid-column:1/-1 !important}
     #bp-node .leakmark{opacity:0;transition:opacity .3s} #bp-node.leak .leakmark{opacity:1}
   </style>
   <div class="mhead"><span class="tag">Before you start · ~7 minutes</span><h2>🧭 The big picture: how cable works</h2>
-  <p>Everything in this course makes more sense once you can picture the whole trip the signal takes. Here's the short version, the words you'll hear, and then we'll walk it.</p></div>
+  <p>Everything in this course makes more sense once you can picture the whole trip the signal takes. Here are the words you'll hear, then the short version, and then we'll walk it.</p></div>
   <style>
 .vid-card video{width:100%;display:block;border-radius:8px;background:#000;aspect-ratio:16/9}
 .vid-ap{position:relative} .vid-ap button{position:absolute;bottom:12px;font:inherit;font-weight:600;border:0;border-radius:999px;cursor:pointer} .vid-ap .vid-snd{right:12px;padding:8px 14px;background:rgba(15,26,43,.82);color:#fff} .vid-ap .vid-rep{left:12px;padding:6px 12px;font-size:13px;background:rgba(255,255,255,.88);color:#0f1a2b}
 .vid-card .vh{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:8px} .vid-card .vh small{color:var(--mut);font-size:13px}
 </style>
+<div class="card">
+    <style>
+      .wgrp{font-size:13px;letter-spacing:normal;text-transform:none;color:var(--acc);font-weight:600;margin:14px 0 8px}
+      .wgrp:first-of-type{margin-top:4px}
+      .wgrp{display:flex;align-items:center;gap:9px;color:var(--wc,var(--acc));margin:18px 0 9px}
+      .wgrp em{font-style:normal;font-size:15px;width:30px;height:30px;border-radius:8px;display:grid;place-items:center;background:color-mix(in srgb,var(--wc) 18%,transparent);border:1px solid color-mix(in srgb,var(--wc) 40%,transparent)}
+      .wgrp small{margin-left:auto;font-size:13px;letter-spacing:0;padding:2px 9px;border-radius:999px;background:color-mix(in srgb,var(--wc) 14%,transparent);color:var(--wc)}
+      .wgrp::after{content:'';flex:1;height:2px;border-radius:2px;background:linear-gradient(90deg,color-mix(in srgb,var(--wc) 50%,transparent),transparent);order:2}
+      .wgrp small{order:3}
+      .wgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px} @media (max-width:700px){.wgrid{grid-template-columns:repeat(2,minmax(0,1fr))}} @media (max-width:360px){.wgrid{grid-template-columns:1fr}} #bp-words{container-type:inline-size} @container (min-width:900px){.wgrid{grid-template-columns:repeat(6,minmax(0,1fr))}}
+      .wcard{text-align:left;padding:10px 12px;border-radius:8px;display:flex;flex-direction:column;gap:3px;width:100%}
+      .wcard b{font-size:15px;color:var(--ink)}
+      .wcard span{font-size:13px;color:var(--mut);line-height:1.4}
+      .wcard{transition:transform .16s ease-in;transform-style:preserve-3d;align-self:start;min-height:112px}
+      .wcard.turn{transform:rotateY(90deg)}
+      .wcard i{font-style:normal;font-size:13px;color:var(--acc);margin-top:auto;padding-top:4px}
+      .wcard.back{background:color-mix(in srgb,var(--wc,var(--acc)) 14%,var(--panel2));border-color:color-mix(in srgb,var(--wc,var(--acc)) 55%,var(--line))}
+      .wgrid .wcard{position:relative;overflow:hidden;background:linear-gradient(160deg,color-mix(in srgb,var(--wc) 11%,var(--panel2)),var(--panel2) 70%);border:1px solid color-mix(in srgb,var(--wc) 28%,var(--line));border-left:4px solid var(--wc)}
+      .wgrid .wcard:hover{border-color:color-mix(in srgb,var(--wc) 60%,var(--line));box-shadow:0 4px 14px color-mix(in srgb,var(--wc) 22%,transparent)}
+      .wgrid .wcard b{color:color-mix(in srgb,var(--wc) 55%,var(--ink))}
+      .wgrid .wcard i{color:var(--wc)} .wgrid .wcard .wtip{border-left-color:var(--wc)} .wgrid .wcard .wmore{color:var(--wc)}
+      .wcard.back span{color:var(--ink);font-size:13px}
+      .wcard .wtip{font-size:13px;color:var(--mut);border-left:3px solid var(--acc);padding-left:8px;margin-top:4px}
+      .wcard .wmore{font-size:13px;color:var(--dot);text-decoration:underline;margin-top:6px;cursor:pointer;align-self:flex-start}
+    </style>
+    <h3>Words you'll hear in this course</h3>
+    <p>Don't memorize these — just get familiar. Every one comes back later. Tap a card to flip it for the full definition. Tap it again to flip back.</p>
+    <div id="bp-words"></div>
+  </div>
+
 <div class="card vid-card" style="grid-column:1/-1">
     <div class="vh"><h3 style="margin:0">🎬 The big picture, on the plant map</h3><small>The same trip seen from above, the way the plant map draws it: fiber, node, hardline, amps, taps and drops.</small></div>
     <div class="vid-ap"><video class="vid-auto" muted loop playsinline preload="none" poster="training-vid/big-picture-map.jpg?v=d4e29fc6"><source src="training-vid/big-picture-map.mp4?v=cd6a4142" type="video/mp4"></video><button type="button" class="vid-rep">↺ From the start</button><button type="button" class="vid-snd">🔇 Tap for sound</button></div>
@@ -1897,36 +1927,6 @@ section.mod.xmt .card{grid-column:1/-1 !important}
       .op-path span{font-size:17px;text-align:center} .op-path small{color:var(--mut);font-size:13px}
       .op-path i{font-style:normal;font-size:13px;color:var(--mut);text-transform:none;letter-spacing:normal;padding-left:48px}
     </style>
-  </div>
-
-  <div class="card">
-    <style>
-      .wgrp{font-size:13px;letter-spacing:normal;text-transform:none;color:var(--acc);font-weight:600;margin:14px 0 8px}
-      .wgrp:first-of-type{margin-top:4px}
-      .wgrp{display:flex;align-items:center;gap:9px;color:var(--wc,var(--acc));margin:18px 0 9px}
-      .wgrp em{font-style:normal;font-size:15px;width:30px;height:30px;border-radius:8px;display:grid;place-items:center;background:color-mix(in srgb,var(--wc) 18%,transparent);border:1px solid color-mix(in srgb,var(--wc) 40%,transparent)}
-      .wgrp small{margin-left:auto;font-size:13px;letter-spacing:0;padding:2px 9px;border-radius:999px;background:color-mix(in srgb,var(--wc) 14%,transparent);color:var(--wc)}
-      .wgrp::after{content:'';flex:1;height:2px;border-radius:2px;background:linear-gradient(90deg,color-mix(in srgb,var(--wc) 50%,transparent),transparent);order:2}
-      .wgrp small{order:3}
-      .wgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px} @media (max-width:700px){.wgrid{grid-template-columns:repeat(2,minmax(0,1fr))}} @media (max-width:360px){.wgrid{grid-template-columns:1fr}} #bp-words{container-type:inline-size} @container (min-width:900px){.wgrid{grid-template-columns:repeat(6,minmax(0,1fr))}}
-      .wcard{text-align:left;padding:10px 12px;border-radius:8px;display:flex;flex-direction:column;gap:3px;width:100%}
-      .wcard b{font-size:15px;color:var(--ink)}
-      .wcard span{font-size:13px;color:var(--mut);line-height:1.4}
-      .wcard{transition:transform .16s ease-in;transform-style:preserve-3d;align-self:start;min-height:112px}
-      .wcard.turn{transform:rotateY(90deg)}
-      .wcard i{font-style:normal;font-size:13px;color:var(--acc);margin-top:auto;padding-top:4px}
-      .wcard.back{background:color-mix(in srgb,var(--wc,var(--acc)) 14%,var(--panel2));border-color:color-mix(in srgb,var(--wc,var(--acc)) 55%,var(--line))}
-      .wgrid .wcard{position:relative;overflow:hidden;background:linear-gradient(160deg,color-mix(in srgb,var(--wc) 11%,var(--panel2)),var(--panel2) 70%);border:1px solid color-mix(in srgb,var(--wc) 28%,var(--line));border-left:4px solid var(--wc)}
-      .wgrid .wcard:hover{border-color:color-mix(in srgb,var(--wc) 60%,var(--line));box-shadow:0 4px 14px color-mix(in srgb,var(--wc) 22%,transparent)}
-      .wgrid .wcard b{color:color-mix(in srgb,var(--wc) 55%,var(--ink))}
-      .wgrid .wcard i{color:var(--wc)} .wgrid .wcard .wtip{border-left-color:var(--wc)} .wgrid .wcard .wmore{color:var(--wc)}
-      .wcard.back span{color:var(--ink);font-size:13px}
-      .wcard .wtip{font-size:13px;color:var(--mut);border-left:3px solid var(--acc);padding-left:8px;margin-top:4px}
-      .wcard .wmore{font-size:13px;color:var(--dot);text-decoration:underline;margin-top:6px;cursor:pointer;align-self:flex-start}
-    </style>
-    <h3>Words you'll hear in this course</h3>
-    <p>Don't memorize these — just get familiar. Every one comes back later. Tap a card to flip it for the full definition. Tap it again to flip back.</p>
-    <div id="bp-words"></div>
   </div>
 
   <div class="card">

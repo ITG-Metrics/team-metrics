@@ -1861,12 +1861,42 @@ section.mod.xmt .card{grid-column:1/-1 !important}
     #bp-node .leakmark{opacity:0;transition:opacity .3s} #bp-node.leak .leakmark{opacity:1}
   </style>
   <div class="mhead"><span class="tag">Antes de empezar · ~7 minutos</span><h2>🧭 El panorama general: cómo funciona el cable</h2>
-  <p>Todo en este curso tiene más sentido cuando puedes imaginar el viaje completo de la señal. Aquí va la versión corta, las palabras que vas a oír, y luego lo recorremos.</p></div>
+  <p>Todo en este curso tiene más sentido cuando puedes imaginar el viaje completo de la señal. Primero las palabras que vas a oír, luego la versión corta, y después lo recorremos.</p></div>
   <style>
 .vid-card video{width:100%;display:block;border-radius:8px;background:#000;aspect-ratio:16/9}
 .vid-ap{position:relative} .vid-ap button{position:absolute;bottom:12px;font:inherit;font-weight:600;border:0;border-radius:999px;cursor:pointer} .vid-ap .vid-snd{right:12px;padding:8px 14px;background:rgba(15,26,43,.82);color:#fff} .vid-ap .vid-rep{left:12px;padding:6px 12px;font-size:13px;background:rgba(255,255,255,.88);color:#0f1a2b}
 .vid-card .vh{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:8px} .vid-card .vh small{color:var(--mut);font-size:13px}
 </style>
+<div class="card">
+    <style>
+      .wgrp{font-size:13px;letter-spacing:normal;text-transform:none;color:var(--acc);font-weight:600;margin:14px 0 8px}
+      .wgrp:first-of-type{margin-top:4px}
+      .wgrp{display:flex;align-items:center;gap:9px;color:var(--wc,var(--acc));margin:18px 0 9px}
+      .wgrp em{font-style:normal;font-size:15px;width:30px;height:30px;border-radius:8px;display:grid;place-items:center;background:color-mix(in srgb,var(--wc) 18%,transparent);border:1px solid color-mix(in srgb,var(--wc) 40%,transparent)}
+      .wgrp small{margin-left:auto;font-size:13px;letter-spacing:0;padding:2px 9px;border-radius:999px;background:color-mix(in srgb,var(--wc) 14%,transparent);color:var(--wc)}
+      .wgrp::after{content:'';flex:1;height:2px;border-radius:2px;background:linear-gradient(90deg,color-mix(in srgb,var(--wc) 50%,transparent),transparent);order:2}
+      .wgrp small{order:3}
+      .wgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px} @media (max-width:700px){.wgrid{grid-template-columns:repeat(2,minmax(0,1fr))}} @media (max-width:360px){.wgrid{grid-template-columns:1fr}} #bp-words{container-type:inline-size} @container (min-width:900px){.wgrid{grid-template-columns:repeat(6,minmax(0,1fr))}}
+      .wcard{text-align:left;padding:10px 12px;border-radius:8px;display:flex;flex-direction:column;gap:3px;width:100%}
+      .wcard .wen{font-size:13px;color:var(--mut);line-height:1.3} .wcard b{font-size:15px;color:var(--ink)}
+      .wcard span{font-size:13px;color:var(--mut);line-height:1.4}
+      .wcard{transition:transform .16s ease-in;transform-style:preserve-3d;align-self:start;min-height:112px}
+      .wcard.turn{transform:rotateY(90deg)}
+      .wcard i{font-style:normal;font-size:13px;color:var(--acc);margin-top:auto;padding-top:4px}
+      .wcard.back{background:color-mix(in srgb,var(--wc,var(--acc)) 14%,var(--panel2));border-color:color-mix(in srgb,var(--wc,var(--acc)) 55%,var(--line))}
+      .wgrid .wcard{position:relative;overflow:hidden;background:linear-gradient(160deg,color-mix(in srgb,var(--wc) 11%,var(--panel2)),var(--panel2) 70%);border:1px solid color-mix(in srgb,var(--wc) 28%,var(--line));border-left:4px solid var(--wc)}
+      .wgrid .wcard:hover{border-color:color-mix(in srgb,var(--wc) 60%,var(--line));box-shadow:0 4px 14px color-mix(in srgb,var(--wc) 22%,transparent)}
+      .wgrid .wcard b{color:color-mix(in srgb,var(--wc) 55%,var(--ink))}
+      .wgrid .wcard i{color:var(--wc)} .wgrid .wcard .wtip{border-left-color:var(--wc)} .wgrid .wcard .wmore{color:var(--wc)}
+      .wcard.back span{color:var(--ink);font-size:13px}
+      .wcard .wtip{font-size:13px;color:var(--mut);border-left:3px solid var(--acc);padding-left:8px;margin-top:4px}
+      .wcard .wmore{font-size:13px;color:var(--dot);text-decoration:underline;margin-top:6px;cursor:pointer;align-self:flex-start}
+    </style>
+    <h3>Palabras que vas a oír en este curso</h3>
+    <p>No las memorices, solo familiarízate. Todas vuelven más adelante. Toca una tarjeta para voltearla y ver la definición completa. Tócala otra vez para regresarla.</p>
+    <div id="bp-words"></div>
+  </div>
+
 <div class="card vid-card" style="grid-column:1/-1">
     <div class="vh"><h3 style="margin:0">🎬 El panorama general, en el mapa de la planta</h3><small>El mismo recorrido visto desde arriba, como lo dibuja el mapa de la planta: fibra, nodo, hardline, amplificadores, taps y drops. (Texto del video en inglés.)</small></div>
     <div class="vid-ap"><video class="vid-auto" muted loop playsinline preload="none" poster="training-vid/big-picture-map.jpg?v=d4e29fc6"><source src="training-vid/big-picture-map.mp4?v=cd6a4142" type="video/mp4"></video><button type="button" class="vid-rep">↺ Desde el inicio</button><button type="button" class="vid-snd">🔇 Toca para el sonido</button></div>
@@ -1895,36 +1925,6 @@ section.mod.xmt .card{grid-column:1/-1 !important}
       .op-path span{font-size:17px;text-align:center} .op-path small{color:var(--mut);font-size:13px}
       .op-path i{font-style:normal;font-size:13px;color:var(--mut);text-transform:none;letter-spacing:normal;padding-left:48px}
     </style>
-  </div>
-
-  <div class="card">
-    <style>
-      .wgrp{font-size:13px;letter-spacing:normal;text-transform:none;color:var(--acc);font-weight:600;margin:14px 0 8px}
-      .wgrp:first-of-type{margin-top:4px}
-      .wgrp{display:flex;align-items:center;gap:9px;color:var(--wc,var(--acc));margin:18px 0 9px}
-      .wgrp em{font-style:normal;font-size:15px;width:30px;height:30px;border-radius:8px;display:grid;place-items:center;background:color-mix(in srgb,var(--wc) 18%,transparent);border:1px solid color-mix(in srgb,var(--wc) 40%,transparent)}
-      .wgrp small{margin-left:auto;font-size:13px;letter-spacing:0;padding:2px 9px;border-radius:999px;background:color-mix(in srgb,var(--wc) 14%,transparent);color:var(--wc)}
-      .wgrp::after{content:'';flex:1;height:2px;border-radius:2px;background:linear-gradient(90deg,color-mix(in srgb,var(--wc) 50%,transparent),transparent);order:2}
-      .wgrp small{order:3}
-      .wgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px} @media (max-width:700px){.wgrid{grid-template-columns:repeat(2,minmax(0,1fr))}} @media (max-width:360px){.wgrid{grid-template-columns:1fr}} #bp-words{container-type:inline-size} @container (min-width:900px){.wgrid{grid-template-columns:repeat(6,minmax(0,1fr))}}
-      .wcard{text-align:left;padding:10px 12px;border-radius:8px;display:flex;flex-direction:column;gap:3px;width:100%}
-      .wcard b{font-size:15px;color:var(--ink)}
-      .wcard span{font-size:13px;color:var(--mut);line-height:1.4}
-      .wcard{transition:transform .16s ease-in;transform-style:preserve-3d;align-self:start;min-height:112px}
-      .wcard.turn{transform:rotateY(90deg)}
-      .wcard i{font-style:normal;font-size:13px;color:var(--acc);margin-top:auto;padding-top:4px}
-      .wcard.back{background:color-mix(in srgb,var(--wc,var(--acc)) 14%,var(--panel2));border-color:color-mix(in srgb,var(--wc,var(--acc)) 55%,var(--line))}
-      .wgrid .wcard{position:relative;overflow:hidden;background:linear-gradient(160deg,color-mix(in srgb,var(--wc) 11%,var(--panel2)),var(--panel2) 70%);border:1px solid color-mix(in srgb,var(--wc) 28%,var(--line));border-left:4px solid var(--wc)}
-      .wgrid .wcard:hover{border-color:color-mix(in srgb,var(--wc) 60%,var(--line));box-shadow:0 4px 14px color-mix(in srgb,var(--wc) 22%,transparent)}
-      .wgrid .wcard b{color:color-mix(in srgb,var(--wc) 55%,var(--ink))}
-      .wgrid .wcard i{color:var(--wc)} .wgrid .wcard .wtip{border-left-color:var(--wc)} .wgrid .wcard .wmore{color:var(--wc)}
-      .wcard.back span{color:var(--ink);font-size:13px}
-      .wcard .wtip{font-size:13px;color:var(--mut);border-left:3px solid var(--acc);padding-left:8px;margin-top:4px}
-      .wcard .wmore{font-size:13px;color:var(--dot);text-decoration:underline;margin-top:6px;cursor:pointer;align-self:flex-start}
-    </style>
-    <h3>Palabras que vas a oír en este curso</h3>
-    <p>No las memorices, solo familiarízate. Todas vuelven más adelante. Toca una tarjeta para voltearla y ver la definición completa. Tócala otra vez para regresarla.</p>
-    <div id="bp-words"></div>
   </div>
 
   <div class="card">
@@ -6821,7 +6821,8 @@ function grpLabel(g){ return g.n+' · '+g.name; }
 
   /* ================= The big picture ================= */
   (function(){
-    var WES={'Frequency':'Frecuencia','Channel':'Canal','Downstream':'Bajada','Upstream':'Subida','Node':'Nodo','Attenuation':'Atenuación','Noise floor':'Piso de ruido'};
+    /* Spanish names, for the 1.1 cards and the glossary: only words the lessons use in Spanish. The English one shows under it. Everything else stays in English, as on the meter. */
+    var WES=window.__ESN={'Frequency':'Frecuencia','Channel':'Canal','Downstream':'Bajada','Upstream':'Subida','Node':'Nodo','Attenuation':'Atenuación','Noise floor':'Piso de ruido','Gain':'Ganancia','Window':'Ventana','Constellation':'Constelación','Fitting':'Conector','Terminator':'Terminador','Impedance':'Impedancia','Standing waves':'Ondas estacionarias','Ground wire':'Cable de tierra','Echo cancellation':'Cancelación de eco','Partial service':'Servicio parcial'};
     var WORDS=[
       ['La señal',[['Frequency','MHz: en qué parte del cable vive una señal. Más MHz = más arriba en la banda.'],['Channel','Una rebanada de frecuencia que lleva datos. Un módem usa muchas a la vez.'],['Downstream','Headend → casa, en las frecuencias altas.'],['Upstream','Casa → headend, en las frecuencias bajas.'],['SC-QAM','Los canales individuales de siempre: 6 MHz de ancho de bajada, 6.4 MHz de subida.'],['OFDM','Los bloques anchos de DOCSIS 3.1: OFDM de bajada, OFDMA de subida.']]],
       ['Cómo se mide',[['dB','Una proporción. +3 dB ≈ el doble, −3 dB ≈ la mitad, +10 dB = 10×.'],['dBmV','Un nivel real. 0 dBmV = 1 milivoltio.'],['RX','La potencia de bajada que recibe el módem, por canal.'],['TX','Qué tan fuerte tiene que transmitir el módem de subida.'],['MER','Qué tan limpia está la señal. Más alto es mejor.'],['Tilt','La inclinación de los canales bajos a los altos: hacia abajo, plana o hacia arriba.']]],
@@ -6833,12 +6834,12 @@ function grpLabel(g){ return g.n+' · '+g.name; }
     WORDS.forEach(function(g,gi){ var h=document.createElement('div'); h.className='wgrp'; h.style.setProperty('--wc',WC[gi][0]); h.innerHTML='<em>'+WC[gi][1]+'</em><span></span><small>'+g[1].length+'</small>'; h.querySelector('span').textContent=g[0]; wh.appendChild(h);
       var gr=document.createElement('div'); gr.className='wgrid'; gr.style.setProperty('--wc',WC[gi][0]);
       g[1].forEach(function(w){ var b=document.createElement('button'); b.className='wcard';
-        var title='<b>'+(WES[w[0]]||w[0])+(w[0]==='Attenuation'?' <span style="font-size:13px;color:var(--mut);font-weight:400">(pérdida)</span>':'')+'</b>';
+        var title='<b>'+(WES[w[0]]||w[0])+(w[0]==='Attenuation'?' <span style="font-size:13px;color:var(--mut);font-weight:400">(pérdida)</span>':'')+'</b>'+(WES[w[0]]?'<small class="wen">en inglés: '+w[0]+'</small>':'');
         function front(){ b.classList.remove('back'); b.setAttribute('aria-pressed','false'); b.innerHTML=title+'<span>'+w[1]+'</span><i>↻ Toca para voltear</i>'; }
         function back(){ var e=(window.__GL||[]).filter(function(x){ return x.t.toLowerCase()===w[0].toLowerCase(); })[0];
           b.classList.add('back'); b.setAttribute('aria-pressed','true');
           b.innerHTML=title+'<span>'+(e?e.d:w[1])+'</span>'+(e&&e.tip?'<span class="wtip">'+e.tip+'</span>':'')+'<span class="wmore" role="link" tabindex="0">Más en el glosario →</span>';
-          var m=b.querySelector('.wmore'); m.addEventListener('click',function(ev){ ev.stopPropagation(); location.hash='glossary'; setTimeout(function(){ if(window.__glossOpen) window.__glossOpen(w[0]); },0); }); }
+          var m=b.querySelector('.wmore'); m.addEventListener('click',function(ev){ ev.stopPropagation(); location.hash='glossary'; setTimeout(function(){ if(window.__glossOpen) window.__glossOpen(WES[w[0]]||w[0]); },0); }); }
         front();
         b.addEventListener('click',function(){ if(b.classList.contains('turn')) return; var toBack=!b.classList.contains('back'); b.classList.add('turn');
           setTimeout(function(){ if(toBack) back(); else front(); b.classList.remove('turn'); },160); });
@@ -8207,7 +8208,7 @@ function grpLabel(g){ return g.n+' · '+g.name; }
     var G=[
       {t:"dB",a:"decibel",c:"levels",m:"decibel",d:"Una proporción, no una cantidad: cuánto más fuerte o más débil es una señal que otra. Cada 3 dB duplica o reduce a la mitad la potencia; cada 10 dB es diez veces.",tip:"Las pérdidas y ganancias en dB solo se suman y se restan, sin multiplicar."},
       {t:"dBmV",a:"decibel-millivolt",c:"levels",m:"decibel",d:"Un nivel de señal real, medido contra 1 milivoltio (0 dBmV = 1 mV). Es la unidad en la que tu medidor lee RX y TX.",tip:"Un dBmV negativo está bien: solo quiere decir menos de 1 mV."},
-      {t:"Attenuation",a:"loss",c:"levels",m:"decibel",d:"Señal que se pierde en el camino: por el cable, los splitters, los conectores y los ground blocks. El coax pierde más en las frecuencias altas que en las bajas.",tip:"Cada pieza entre el tap y el módem tiene una pérdida. Súmalas."},
+      {t:"Attenuation",a:"pérdida, loss",c:"levels",m:"decibel",d:"Señal que se pierde en el camino: por el cable, los splitters, los conectores y los ground blocks. El coax pierde más en las frecuencias altas que en las bajas.",tip:"Cada pieza entre el tap y el módem tiene una pérdida. Súmalas."},
       {t:"Gain",a:"",c:"levels",m:"decibel",d:"Señal que agrega un amplificador. Lo contrario de la pérdida.",tip:"Un amplificador puede tapar un drop malo en vez de arreglarlo: busca la pérdida primero."},
       {t:"Tilt",a:"slope, uphill, downhill, positive tilt, negative tilt",c:"levels",m:"scan",d:"La pendiente a lo largo de la banda. Cuesta abajo (negativo) quiere decir que los canales altos están más bajos: eso hace un tramo largo de cable. Cuesta arriba (positivo) quiere decir que los canales altos están más altos: común justo después de un amplificador. Plano en el módem es la meta.",tip:"La pérdida hace pendiente; las fallas hacen precipicio. Una rampa suave se puede corregir; una caída de golpe no."},
       {t:"RX",a:"downstream power, receive level",c:"levels",m:"windows",d:"La potencia de cada canal de bajada que llega al módem. El PHT falla cualquier canal SC-QAM pasando ±12 dBmV (12.0 pasa, 12.1 falla): apunta cerca de 0 para tener espacio de los dos lados.",tip:"Muy caliente falla igual que muy bajo: los dos causan errores."},
@@ -8297,14 +8298,15 @@ function grpLabel(g){ return g.n+' · '+g.name; }
       {t:"Ingress scan",a:"ingress graph",c:"field",m:"iscan",d:"La prueba del XM2 que busca ruido de afuera entrando al drop y al cableado de la casa en toda la banda de subida. Se corre en cada trabajo desde el puerto 1, conectado al drop.",tip:"Plana cerca de −50 = bien. Pasando −40 = mira más de cerca. −30 o más = falla, hay que cambiar."},
       {t:"RTM",a:"maintenance referral",c:"field",m:"localize",d:"Manda un problema al equipo de mantenimiento (planta) en vez de arreglarlo en el drop.",tip:"Ábrelo con pruebas: la falla aparece directo en el puerto del tap, aun con conectores nuevos y un jumper que sepas que está bueno."}
     ];
-    G.sort(function(x,y){ return x.t.toLowerCase()<y.t.toLowerCase()?-1:1; });
+    G.forEach(function(g){ g.n=(window.__ESN||{})[g.t]||g.t; });
+    function flat(s){ return String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''); }
+    G.sort(function(x,y){ return flat(x.n)<flat(y.n)?-1:1; });
     var secs=[].slice.call(document.querySelectorAll('section.mod')), modName={};
     secs.forEach(function(s){ var id=s.id.slice(2); modName[id]=(MODCODE[id]&&!NOPROG[id]?'Módulo '+MODCODE[id]+': ':'')+s.getAttribute('data-title'); });
     var cat='all', q='', quiz=false, list=$('g-list'), cats=$('g-cats'), order=G.slice();
     function esc(s){ return String(s).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
     function hl(s){ s=esc(s); if(!q) return s; var re=new RegExp('('+esc(q).replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','ig'); return s.replace(re,'<mark>$1</mark>'); }
-    function match(g){ if(cat!=='all' && g.c!==cat) return false; if(!q) return true; var s=q.toLowerCase();
-      return (g.t+' '+g.a+' '+g.d+' '+g.tip).toLowerCase().indexOf(s)>=0; }
+    function match(g){ if(cat!=='all' && g.c!==cat) return false; if(!q) return true; return flat(g.n+' '+g.t+' '+g.a+' '+g.d+' '+g.tip).indexOf(flat(q))>=0; }
     function chips(){ cats.innerHTML='';
       [['all','Todos']].concat(Object.keys(CAT).map(function(k){ return [k,CAT[k]]; })).forEach(function(p){
         var n=p[0]==='all'?G.length:G.filter(function(g){ return g.c===p[0]; }).length;
@@ -8314,9 +8316,9 @@ function grpLabel(g){ return g.n+' · '+g.name; }
     window.__glossOpen=function(term){ cat='all'; q=term; $('g-q').value=term; chips(); render(); };
     function render(){
       var rows=order.filter(match);
-      if(q){ var ql=q.toLowerCase(); rows.sort(function(x,y){ return (y.t.toLowerCase()===ql)-(x.t.toLowerCase()===ql); }); }
+      if(q){ var ql=flat(q), ex=function(g){ return flat(g.n)===ql||flat(g.t)===ql; }; rows.sort(function(x,y){ return ex(y)-ex(x); }); }
       list.innerHTML=rows.map(function(g){
-        return '<div class="gi" data-c="'+g.c+'"><div class="hd"><div><h3>'+hl(g.t)+'</h3>'+(g.a?'<div class="al">también: '+hl(g.a)+'</div>':'')+'</div><span class="ct">'+esc(CAT[g.c])+'</span></div>'+
+        return '<div class="gi" data-c="'+g.c+'"><div class="hd"><div><h3>'+hl(g.n)+'</h3>'+(g.n!==g.t?'<div class="al gen">en inglés: <b>'+hl(g.t)+'</b></div>':'')+(g.a?'<div class="al">también: '+hl(g.a)+'</div>':'')+'</div><span class="ct">'+esc(CAT[g.c])+'</span></div>'+
           '<p class="gd">'+hl(g.d)+'</p>'+(g.tip?'<p class="tip"><b>En el campo:</b> '+hl(g.tip)+'</p>':'')+
           '<span class="hint">Toca para ver</span>'+
           (g.m&&modName[g.m]?'<button class="go" data-go="'+g.m+'">→ '+esc(modName[g.m])+'</button>':'')+'</div>';
