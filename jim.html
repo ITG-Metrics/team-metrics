@@ -65,7 +65,7 @@ body { margin: 0; background: var(--color-bg); color: var(--color-fg); font-fami
 [hidden] { display: none !important; }
 </style>
 <!-- full addresses on purpose: Homerun shows its own copy of this page -->
-<link rel="stylesheet" href="https://itg-metrics.github.io/team-metrics/scorecard-polish.css?v=9"><script defer src="https://itg-metrics.github.io/team-metrics/scorecard-controls.js?v=8"></script><script defer src="https://itg-metrics.github.io/team-metrics/ribbon.js?v=3"></script>
+<link rel="stylesheet" href="https://itg-metrics.github.io/team-metrics/scorecard-polish.css?v=10"><script defer src="https://itg-metrics.github.io/team-metrics/scorecard-controls.js?v=9"></script><script defer src="https://itg-metrics.github.io/team-metrics/ribbon.js?v=3"></script>
 <script src="https://itg-metrics.github.io/team-metrics/vendor/d3.min.js"></script>
 <script src="https://itg-metrics.github.io/team-metrics/data/market-leaders.js?v=1798298513"></script><script src="https://itg-metrics.github.io/team-metrics/data/jim.js?v=1798298533"></script><script>
 (function () {
@@ -617,6 +617,18 @@ html[lang="es"] .sc-l-es, html[lang="ht"] .sc-l-ht { display: inline; }
   .sc-pills button:hover { color: var(--color-fg); }
   .sc-pills button[aria-pressed="true"] { background: var(--color-fg); color: var(--color-bg); }
   .sc-pills button:focus-visible { outline: 2px solid var(--cds-chart-axis); outline-offset: 2px; }
+  /* Supervisor ranking (Dec 27) */
+  .sc-sup-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .sc-sup-table th { text-align: right; white-space: normal; padding: 8px 12px; line-height: 1.25; } .sc-sup-table td { text-align: right; padding: 8px 12px; font-variant-numeric: tabular-nums; }
+  .sc-sup-table .l { text-align: left; } .sc-sup-table .rk { text-align: center; width: 3.5rem; } .sc-sup-table td.rk { color: var(--color-fg-muted); }
+  .sc-sup-table .w { display: inline-flex; align-items: center; gap: 12px; } .sc-sup-table .nm { font-weight: 500; line-height: 1.25; }
+  .sc-sup-table td.m { font-weight: 600; white-space: nowrap; } .sc-sup-table .good { color: var(--color-ok); } .sc-sup-table .near { color: var(--color-warn); } .sc-sup-table .bad { color: var(--color-bad); }
+  .sc-sup-table .sv { margin-left: 6px; font-size: .85em; font-weight: 500; color: var(--color-fg-muted); }
+  .sc-sup-table tr.first td { background: color-mix(in srgb, #e8b931 14%, transparent); } .sc-sup-table tr.first td:first-child { box-shadow: inset 3px 0 0 #e8b931; }
+  .sc-sup-table tr.total td { background: var(--color-panel); font-weight: 600; } html.pol .sc-sup-table tr.total td { background: var(--soft); }
+  @media (max-width: 66rem) { .sc-sup-table .fl { display: none; } .sc .sc-sup-table th, .sc .sc-sup-table td { padding-left: 8px; padding-right: 8px; } }
+  @media (max-width: 44rem) { .sc .sc-sup-card { padding-left: 10px; padding-right: 10px; } .sc .sc-sup-table { table-layout: fixed; width: 100%; } .sc .sc-sup-table th, .sc .sc-sup-table td { padding: 8px 3px; font-size: 14px; white-space: normal; } .sc .sc-sup-table th { font-size: 12px; overflow-wrap: break-word; hyphens: auto; } .sc .sc-sup-table td.m { white-space: nowrap; }
+    .sc-sup-table .rk { width: 2.1rem; } .sc .sc-sup-table th.rk { font-size: 0; } .sc-sup-table th:nth-child(5) { width: 4.3rem; } .sc-sup-table th:nth-child(7), .sc-sup-table th:nth-child(9) { width: 3.5rem; } .sc-sup-table .sv { display: none; } .sc-sup-table .w { gap: 8px; } .sc-sup-table .sc-av { --av: 28px !important; } }
   /* Dec 27: Daily tab */
   .sc-lag { color: var(--color-fg); font-weight: 500; }
   .sc-lag:empty { display: none; }
@@ -966,6 +978,7 @@ html[lang="es"] .sc-l-es, html[lang="ht"] .sc-l-ht { display: inline; }
         <button class="sc-tab" role="tab" type="button" id="tab-feedback" data-page="feedback" aria-selected="false">TNPS</button>
         <button class="sc-tab" role="tab" type="button" id="tab-qc" data-page="qc" aria-selected="false">QC</button>
         <button class="sc-tab" role="tab" type="button" id="tab-market" data-page="market" aria-selected="false">Market leaders</button>
+        <button class="sc-tab" role="tab" type="button" id="tab-supervisors" data-page="supervisors" aria-selected="false">Supervisor ranking</button>
         <button class="sc-tab" role="tab" type="button" id="tab-repeats" data-page="repeats" aria-selected="false">Repeats</button>
       </div>
     </div>
@@ -1307,6 +1320,43 @@ html[lang="es"] .sc-l-es, html[lang="ht"] .sc-l-ht { display: inline; }
         </div>
       </details>
       <p class="sc-note">Score: 60% FTR, 30% tNPS and 10% tool usage. So a small sample can't jump to the top, the score blends each tech's FTR and tNPS with the market average: FTR as if they had 20 more jobs at the market rate, tNPS as if they had 5 more surveys at the market rate. The blend fades as jobs and surveys add up. The FTR and tNPS columns show each tech's real numbers. Highlighted rows are techs on this team. Select a column heading to sort by it.</p>
+    </article>
+  </section>
+
+  <!-- SUPERVISOR RANKING (Dec 27) -->
+  <section class="sc-page" id="page-supervisors" data-page="supervisors" hidden>
+    <div class="sc-mk-head">
+    <div>
+      <h2 class="sc-h2">Supervisor ranking</h2>
+      <p class="sc-note" data-draw="supnote">—</p>
+    </div>
+    <div class="sc-sup-bar">
+      <select class="dash-select" id="sc-supmonth" aria-label="Fiscal month"></select>
+      <div class="sc-pills" role="group" aria-label="Market">
+        <button type="button" data-supmk="Broward" aria-pressed="false">Broward</button>
+        <button type="button" data-supmk="Dade" aria-pressed="true">Dade</button>
+      </div>
+    </div>
+    </div>
+    <article class="sc-card sc-sup-card">
+      <div class="sc-tablebox" style="max-height:none">
+        <table class="sc-table sc-sup-table">
+          <thead><tr>
+            <th class="rk">Rank</th>
+            <th class="l">Supervisor</th>
+            <th class="hide-sm">Techs</th>
+            <th class="hide-sm">Jobs</th>
+            <th>Tool usage</th>
+            <th class="hide-sm fl">Tool usage fails</th>
+            <th>tNPS</th>
+            <th class="hide-sm fl">tNPS fails</th>
+            <th>FTR</th>
+            <th class="hide-sm fl">FTR fails</th>
+          </tr></thead>
+          <tbody data-draw="suptable"></tbody>
+        </table>
+      </div>
+      <p class="sc-note">Ranked like the company website’s supervisor leaderboard: 40% FTR, 35% tool usage and 25% tNPS for the month, with ties going to the higher FTR, then tool usage. The small number next to tNPS is the number of surveys. Green meets target, amber is within half a point, red is below.</p>
     </article>
   </section>
 
@@ -1853,7 +1903,7 @@ html[lang="es"] .sc-l-es, html[lang="ht"] .sc-l-ht { display: inline; }
 
   /* Tabs */
   const showPage = (name) => {
-    SC.page = name;
+    SC.page = name; if (name === 'supervisors' && SC.supLoad) SC.supLoad();
     for (const s of document.querySelectorAll('.sc-page')) {
       const show = s.dataset.page === name, was = !s.hidden; s.hidden = !show;
       if (show && !was && !SC.still) { s.classList.remove('sc-enter'); void s.offsetWidth; s.classList.add('sc-enter'); }
@@ -1871,7 +1921,7 @@ html[lang="es"] .sc-l-es, html[lang="ht"] .sc-l-ht { display: inline; }
   /* The top tech banner no longer folds on scroll (Dillon, Nov 9); the Hide/Show button on the gold bar still folds it. */
   const named = (location.hash || '').slice(1).replace(/^weekly$/, 'daily');   /* the Weekly tab became Daily (Dec 27) */
   /* Techs is the landing page (Dillon, Dec 15): techs go straight to their numbers; a #hash still opens that tab. */
-  showPage(['overview', 'techs', 'daily', 'feedback', 'qc', 'market', 'repeats'].includes(named) ? named : 'techs');
+  showPage(['overview', 'techs', 'daily', 'feedback', 'qc', 'market', 'supervisors', 'repeats'].includes(named) ? named : 'techs');
   if (named) { try { history.scrollRestoration = 'manual'; } catch (e) {} window.scrollTo(0, 0); }
 
   /* Header and team cards */
@@ -3690,6 +3740,71 @@ html[lang="es"] .sc-l-es, html[lang="ht"] .sc-l-ht { display: inline; }
     });
   }
 
+  /* Supervisor ranking (Dillon, Dec 27): the Market site's By supervisor table (BP-Ontrac view) for Broward or Dade. Reads the
+     same file the Market site reads (data/market.json) with the same math (supRank there), so the two always agree. Opens on
+     Dade and on the newest month that has jobs. */
+  SC.sup = { market: 'Dade', month: null, data: null, state: 'idle' };
+  const supDraw = () => ['supnote', 'suptable'].forEach((n) => dash.draw(n));
+  SC.supLoad = () => {
+    if (SC.sup.state === 'loading' || SC.sup.state === 'ok') return;
+    SC.sup.state = 'loading';
+    fetch('https://itg-metrics.github.io/team-metrics/data/market.json', { cache: 'no-cache' }).then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then((d) => {
+        SC.sup.data = d; SC.sup.state = 'ok';
+        const all = d.markets.Dade.months.filter((m) => Object.keys(d.markets).some((k) => d.markets[k].months.some((x) => x.label === m.label && Object.keys(x.techs).length)));
+        SC.sup.month = all.length ? all[all.length - 1].label : null;
+        const sel = document.getElementById('sc-supmonth'); sel.replaceChildren(...all.slice().reverse().map((m) => { const o = document.createElement('option'); o.value = m.label; o.textContent = m.label; return o; })); sel.value = SC.sup.month || '';
+        supDraw();
+      }).catch(() => { SC.sup.state = 'error'; supDraw(); });
+  };
+  const supRank = () => {
+    const D = SC.sup.data, M = D && D.markets[SC.sup.market], m = M && M.months.find((x) => x.label === SC.sup.month); if (!m) return null;
+    const ix = (c) => D.cols.indexOf(c), K = ['jobs', 'tu_res', 'tu_elig', 'prom', 'det', 'surveys', 'ftr_fail', 'ftr_jobs'], by = new Map();
+    const rates = (a) => ({ ...a, tu: a.tu_elig ? 100 * a.tu_res / a.tu_elig : null, tnps: a.surveys ? 100 * (a.prom - a.det) / a.surveys : null, ftr: a.ftr_jobs ? 100 * (1 - a.ftr_fail / a.ftr_jobs) : null, tu_fail: Math.max(0, a.tu_elig - a.tu_res) });
+    const read = (arr) => Object.fromEntries(K.map((k) => [k, +arr[ix(k)] || 0]));
+    for (const t of M.roster) {
+      const r = m.techs[t.id]; if (!r) continue;
+      const v = read(r), a = by.get(t.sup) || { sup: t.sup, techs: 0, ...Object.fromEntries(K.map((k) => [k, 0])) };
+      a.techs++; K.forEach((k) => { a[k] += v[k]; }); by.set(t.sup, a);
+    }
+    const r1 = (v) => v == null ? 0 : Math.round(v * 10) / 10, score = (x) => r1(x.ftr) * .4 + r1(x.tu) * .35 + Math.max(0, r1(x.tnps)) * .25;
+    const list = [...by.values()].map(rates).sort((a, b) => score(b) - score(a) || r1(b.ftr) - r1(a.ftr) || r1(b.tu) - r1(a.tu));
+    return { m, list, all: rates({ techs: Object.keys(m.techs).length, ...read(m.team) }) };
+  };
+  dash.draw('supnote', (el) => {
+    const R = supRank(); if (!R) { el.textContent = '—'; return; }
+    const f = (s) => { const [mo, d] = s.split('/').map(Number); return ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][mo - 1] + ' ' + d; };
+    el.textContent = `Every supervisor in the ${SC.sup.market} market, ${f(R.m.start)} – ${f(R.m.end)}. From BP-Ontrac Team Metrics, same as the Market site.`;
+  });
+  dash.draw('suptable', (el) => {
+    el.replaceChildren(); const R = supRank();
+    const msg = (t) => { const td = fbEl('td', 'l', t); td.colSpan = 10; const tr = fbEl('tr'); tr.appendChild(td); el.appendChild(tr); };
+    if (SC.sup.state === 'error') { msg('The ranking didn’t load. Refresh the page to try again.'); return; }
+    if (!R) { if (SC.sup.state !== 'idle') msg('Loading…'); return; }
+    if (!R.list.length) { msg('No jobs this month'); return; }
+    const c = (k, v) => { if (v == null) return ''; const r = Math.round(v * 10) / 10; return r >= SC.T[k] ? 'good' : k !== 'tu' && r >= SC.T[k] - .5 ? 'near' : 'bad'; };
+    const n0 = d3.format(',');
+    const line = (r, rank) => {
+      const tr = fbEl('tr', rank === 1 ? 'first' : rank ? '' : 'total'), cell = (cls, t) => { const td = fbEl('td', cls, t); tr.appendChild(td); return td; };
+      cell('rk', rank ? String(rank) : '');
+      const who = cell('l who');
+      if (rank) {
+        const w = fbEl('span', 'w'), av = fbEl('span', 'sc-av ini', r.sup.split(/\s+/).map((x) => x[0]).filter((x, i, a) => !i || i === a.length - 1).join('').toUpperCase()); av.style.setProperty('--av', '36px'); av.setAttribute('aria-hidden', 'true');
+        const im = new Image(); im.alt = ''; im.decoding = 'async'; im.onload = () => { av.classList.remove('ini'); av.replaceChildren(im); }; im.src = 'https://itg-metrics.github.io/team-metrics/avatars/sup/' + r.sup.toLowerCase().replace(/[^a-z]+/g, '-').replace(/^-|-$/g, '') + '.jpg';
+        const nm = fbEl('span', 'nm', r.sup); nm.setAttribute('data-no-tr', ''); av.setAttribute('data-no-tr', ''); w.append(av, nm); who.appendChild(w);
+      } else who.textContent = `${SC.sup.market} market, all techs`;
+      cell('hide-sm', String(r.techs)); cell('hide-sm', n0(r.jobs));
+      cell('m ' + c('tu', r.tu), SC.pct(r.tu)); cell('hide-sm fl', n0(r.tu_fail));
+      const t = cell('m ' + c('tnps', r.tnps), SC.pct(r.tnps)); if (r.surveys) { const s = fbEl('span', 'sv', String(r.surveys)); s.title = r.surveys + ' surveys'; t.appendChild(s); }
+      cell('hide-sm fl', n0(r.det)); cell('m ' + c('ftr', r.ftr), SC.pct(r.ftr)); cell('hide-sm fl', n0(r.ftr_fail));
+      el.appendChild(tr);
+    };
+    R.list.forEach((r, i) => line(r, i + 1)); line(R.all, 0);
+  });
+  for (const b of document.querySelectorAll('[data-supmk]')) b.addEventListener('click', () => { SC.sup.market = b.dataset.supmk; document.querySelectorAll('[data-supmk]').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); supDraw(); });
+  document.getElementById('sc-supmonth').addEventListener('change', (e) => { SC.sup.month = e.target.value; supDraw(); });
+  if (SC.page === 'supervisors') SC.supLoad();
+
   /* QC showcase: photos that show good craftsmanship (no captions). */
   dash.draw('showcase', (el) => {
     const d = dash.data('showcase');
@@ -3845,6 +3960,10 @@ html[lang="es"] .sc-l-es, html[lang="ht"] .sc-l-ht { display: inline; }
     'Jobs this month': 'Trabajos este mes', 'Installs / trouble calls': 'Instalaciones / llamadas de servicio',
     'Selected tech': 'Técnico seleccionado', 'Team': 'Equipo', 'Coaching note': 'Nota de coaching', 'Coaching notes': 'Notas de coaching',
     'No coaching notes for this tech yet. Ask Claude to log one, for example: “Log a coaching note for 7189: reviewed drop bonding on 11/6.”': 'Todavía no hay notas de coaching para este técnico.',
+    /* Supervisor ranking (Dec 27) */
+    'Supervisor ranking': 'Ranking de supervisores', 'Loading…': 'Cargando…', 'The ranking didn’t load. Refresh the page to try again.': 'El ranking no cargó. Actualiza la página para intentar de nuevo.',
+    'Broward market, all techs': 'Mercado Broward, todos los técnicos', 'Dade market, all techs': 'Mercado Dade, todos los técnicos',
+    'Ranked like the company website’s supervisor leaderboard: 40% FTR, 35% tool usage and 25% tNPS for the month, with ties going to the higher FTR, then tool usage. The small number next to tNPS is the number of surveys. Green meets target, amber is within half a point, red is below.': 'Ordenado como la tabla de supervisores del sitio de la compañía: 40% FTR, 35% uso de herramientas y 25% tNPS del mes; los empates van al FTR más alto y luego al uso de herramientas. El número pequeño junto al tNPS es la cantidad de encuestas. Verde cumple la meta, ámbar está a medio punto o menos, rojo está debajo.',
     /* Daily tab (Dec 15, Dec 27) */
     'Daily': 'Diario', 'Day by day': 'Día por día', 'Team or tech': 'Equipo o técnico',
     'Team FTR by day': 'FTR del equipo por día', 'Team tNPS by day': 'tNPS del equipo por día', 'FTR by day': 'FTR por día', 'tNPS by day': 'tNPS por día',
@@ -3976,6 +4095,9 @@ html[lang="es"] .sc-l-es, html[lang="ht"] .sc-l-ht { display: inline; }
     'Jobs this month': 'Travay mwa sa a', 'Installs / trouble calls': 'Enstalasyon / apèl pou pwoblèm',
     'Selected tech': 'Teknisyen chwazi', 'Team': 'Ekip', 'Coaching note': 'Nòt coaching', 'Coaching notes': 'Nòt coaching',
     'No coaching notes for this tech yet. Ask Claude to log one, for example: “Log a coaching note for 7189: reviewed drop bonding on 11/6.”': 'Poko gen nòt coaching pou teknisyen sa a.',
+    'Supervisor ranking': 'Klasman sipèvizè', 'Loading…': 'Ap chaje…', 'The ranking didn’t load. Refresh the page to try again.': 'Klasman an pa chaje. Rafrechi paj la pou eseye ankò.',
+    'Broward market, all techs': 'Mache Broward, tout teknisyen', 'Dade market, all techs': 'Mache Dade, tout teknisyen',
+    'Ranked like the company website’s supervisor leaderboard: 40% FTR, 35% tool usage and 25% tNPS for the month, with ties going to the higher FTR, then tool usage. The small number next to tNPS is the number of surveys. Green meets target, amber is within half a point, red is below.': 'Klase menm jan ak tablo sipèvizè sou sit konpayi an: 40% FTR, 35% itilizasyon zouti ak 25% tNPS pou mwa a; si gen egalite, pi gwo FTR la pase devan, answit itilizasyon zouti. Ti chif akote tNPS la se kantite sondaj. Vèt rive nan objektif, jòn manke mwatye pwen oswa mwens, wouj anba.',
     'Day by day': 'Jou pa jou', 'Team or tech': 'Ekip oswa teknisyen',
     'Team FTR by day': 'FTR ekip la chak jou', 'Team tNPS by day': 'tNPS ekip la chak jou', 'FTR by day': 'FTR chak jou', 'tNPS by day': 'tNPS chak jou',
     'Each day shows the fiscal month so far, the same number as the Techs tab, so you can see if it’s going up or down. The month starts over on the 22nd. A job turns into an FTR fail if a trouble call comes in within 30 days, so the newest days can still drop. Days with no data are skipped.': 'Chak jou montre mwa fiskal la jiska jou sa a, menm chif ak paj Teknisyen an, pou w ka wè si l ap monte oswa desann. Mwa a rekòmanse le 22. Yon travay vin yon echèk FTR si gen yon apèl pou pwoblèm nan 30 jou, kidonk dènye jou yo ka desann toujou. Jou ki pa gen done yo sote.',
@@ -4048,6 +4170,7 @@ html[lang="es"] .sc-l-es, html[lang="ht"] .sc-l-ht { display: inline; }
   };
   const dateHT = (s) => s.replace(/\b([A-Z][a-z]{2}) (\d{1,2}), (\d{4})\b/g, (_, m, d, y) => `${d} ${moh(m)} ${y}`);
   const RULES_HT = [
+    [/^Every supervisor in the (Broward|Dade) market, ([A-Z][a-z]{2}) (\d{1,2}) – ([A-Z][a-z]{2}) (\d{1,2})\. From BP-Ontrac Team Metrics, same as the Market site\.$/, (m) => `Tout sipèvizè nan mache ${m[1]} la, ${m[3]} ${moh(m[2])} – ${m[5]} ${moh(m[4])}. Soti nan BP-Ontrac Team Metrics, menm jan ak sit Mache a.`],
     /* Daily tab (Dec 27) */
     [/^(Mon|Tue|Wed|Thu|Fri|Sat|Sun) (\d{1,2})$/, (m) => `${{ Mon: 'Len', Tue: 'Mad', Wed: 'Mèk', Thu: 'Jed', Fri: 'Van', Sat: 'Sam', Sun: 'Dim' }[m[1]]} ${m[2]}`],
     [/^(Mon|Tue|Wed|Thu|Fri|Sat|Sun) ([A-Z][a-z]{2}) (\d{1,2})$/, (m) => `${{ Mon: 'Len', Tue: 'Mad', Wed: 'Mèk', Thu: 'Jed', Fri: 'Van', Sat: 'Sam', Sun: 'Dim' }[m[1]]} ${m[3]} ${moh(m[2])}`],
@@ -4200,6 +4323,7 @@ html[lang="es"] .sc-l-es, html[lang="ht"] .sc-l-ht { display: inline; }
     return null;
   };
   const RULES = [
+    [/^Every supervisor in the (Broward|Dade) market, ([A-Z][a-z]{2}) (\d{1,2}) – ([A-Z][a-z]{2}) (\d{1,2})\. From BP-Ontrac Team Metrics, same as the Market site\.$/, (m) => `Todos los supervisores del mercado de ${m[1]}, ${m[3]} ${mo(m[2])} – ${m[5]} ${mo(m[4])}. De BP-Ontrac Team Metrics, igual que el sitio de Mercado.`],
     [/^(\d+) tool usage fails?$/, (m) => `${m[1]} ${m[1] === '1' ? 'falla' : 'fallas'} de uso de herramienta`],
     [/^(Tech (\w+)|Whole team) · (\d+) surveys this month$/, (m) => (m[2] ? `Técnico ${m[2]}` : 'Todo el equipo') + ` · ${m[3]} encuestas este mes`],
     [/^At the target\. One detractor now would drop it to ([\d.]+%)\.$/, (m) => `En la meta. Un detractor ahora lo bajaría a ${m[1]}.`],

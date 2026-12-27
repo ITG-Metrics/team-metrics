@@ -84,7 +84,8 @@ def fiscal_end(iso):
 
 def num(v):
     try:
-        return float(str(v or '').replace(',', '').replace('%', '').strip() or 0)
+        x = float(str(v or '').replace(',', '').replace('%', '').strip() or 0)
+        return x if x == x and abs(x) != float('inf') else 0.0   # BP-Ontrac sends NaN for a rate with nothing under it (Dec 27)
     except ValueError:
         return 0.0
 
@@ -304,7 +305,8 @@ def do_ontrac(path, pages, state, log):
                          'team': [num(tot[c]) for c in SRC],
                          'techs': {r['tech_id']: [num(r[c]) for c in SRC] for r in sorted(rs, key=lambda r: r['tech_id'])
                                    if r['tech_id'] in ids}}
-        mm['months'] = [months[k] for k in sorted(months)][-6:]
+        # a month nobody has a job in yet (first days after the 22nd) isn't added: the pages open on the newest month (Dec 27)
+        mm['months'] = [months[k] for k in sorted(months) if months[k]['techs'] and months[k]['team'][0]][-6:]
         log.append(f'- {m} market: through {nice(through)}, {len(mm["months"][-1]["techs"])} techs this month.')
     mj['pulled'] = nice(through)   # last day the BP-Ontrac data covers
     mj['made'] = nice(today())      # day the site was updated (market page: "Data through …, updated …")
@@ -771,7 +773,8 @@ def main(inbox):
         os.unlink(p)
         changed.append('data/market-leaders.js')
     if state.get('market_changed'):
-        json.dump(state['market_json'], open(mpath, 'w', encoding='utf-8'), separators=(',', ':'))
+        txt = json.dumps(state['market_json'], separators=(',', ':'), allow_nan=False)   # NaN isn't JSON: browsers can't read the file at all
+        open(mpath, 'w', encoding='utf-8').write(txt)
         changed.append('data/market.json')
     try:
         import signal_roster

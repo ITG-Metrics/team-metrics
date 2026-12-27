@@ -94,7 +94,7 @@ html.pol .sc-av.ini,html.pol .sc-pod .who .sc-av.ini{background:#0c2230;border-c
 html.pol.scdk .sc-av.ini{background:#1d3f52}
 html.pol .sc-pod .blk{border-radius:8px 8px 0 0;border:0!important}
 html.pol :is(.sc,.sc-head,.sc-page){grid-template-columns:minmax(0,1fr)}
-html.pol .sc-head-top{min-width:0}
+html.pol .sc-head-top{min-width:0}html.pol .sc-tabs{min-width:0;max-width:100%}
 @media(max-width:44rem){
  html.pol .sc-tabs{flex-wrap:wrap;overflow:visible;gap:0 20px;margin-inline:0;padding:0 0 4px}
  html.pol .sc-tab{padding:9px 0 7px;min-height:40px}html.pol .sc-tablink{font-size:0;padding:9px 0 7px}
