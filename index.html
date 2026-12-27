@@ -238,9 +238,11 @@ html[lang="es"] .sc-l-es, html[lang="ht"] .sc-l-ht { display: inline; }
   .sc-legend i.mark { width: 0; height: 0; border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 8px solid var(--color-warn); background: none; }
   .sc-detail-grid { display: grid; gap: var(--cds-gap-md); grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); }
   .sc-detail-grid h4 { margin: 0 0 var(--cds-gap-xs); font-size: var(--cds-font-size-caption); font-weight: var(--cds-font-weight-medium); color: var(--color-fg-muted); }
-  .sc-facts { display: grid; gap: var(--cds-gap-sm); grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  @media (max-width: 52rem) { .sc-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (max-width: 30rem) { .sc-facts { grid-template-columns: 1fr; } }
+  /* jobs and job mix on top, the three main metrics under them */
+  .sc-facts { display: grid; gap: var(--cds-gap-sm); grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .sc-facts > * { grid-column: span 2; } .sc-facts > :nth-child(-n+2) { grid-column: span 3; }
+  @media (max-width: 52rem) { .sc-facts > * { grid-column: span 3; } .sc-facts > :nth-child(5) { grid-column: span 6; } }
+  @media (max-width: 30rem) { .sc-facts > *, .sc-facts > :nth-child(-n+2) { grid-column: span 6; } }
   .sc-tile { border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-sm) var(--cds-pad-sm) var(--cds-pad-xs); display: grid; gap: 4px; min-width: 0; align-content: start; }
   .sc-tile .k { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
   .sc-tile .row { display: flex; align-items: baseline; justify-content: space-between; gap: var(--cds-gap-sm); }
@@ -1571,14 +1573,13 @@ html[lang="es"] .sc-l-es, html[lang="ht"] .sc-l-ht { display: inline; }
       const sum = (arr, k) => arr.reduce((a, r) => a + (r[k] || 0), 0);
       const rate = (a, b) => b > 0 ? Math.round(1000 * a / b) / 10 : null;
       const mix = sum(rows, 'installs') + sum(rows, 'tcs') + sum(rows, 'sros');
-      const avgOf = (k) => { const v = rows.map((r) => r[k]).filter((x) => x != null); return v.length ? Math.round(10 * v.reduce((a, b) => a + b, 0) / v.length) / 10 : null; };
       return [{
         period_label: rows[0] ? rows[0].period_label : '', techs: rows.length,
         avg_jobs: rows.length ? Math.round(sum(rows, 'jobs') / rows.length) : 0, max_jobs: Math.max(0, ...rows.map((r) => r.jobs)),
         install_share: rate(sum(rows, 'installs'), mix), tc_share: rate(sum(rows, 'tcs'), mix), sro_share: rate(sum(rows, 'sros'), mix),
         ftr: rate(sum(rows, 'ftr_total') - sum(rows, 'ftr_fail'), sum(rows, 'ftr_total')),
         tnps_3mo: rate(sum(three, 'promoters') - sum(three, 'detractors'), sum(three, 'tnps_surveys')),
-        repeat: avgOf('repeat'), met: avgOf('met')
+        tu: rate(sum(rows, 'tu_n'), sum(rows, 'tu_e'))
       }];
     }
   });
@@ -2408,7 +2409,7 @@ html[lang="es"] .sc-l-es, html[lang="ht"] .sc-l-ht { display: inline; }
     const avg = (k2) => { const v = roster.map((c) => c[k2]).filter((x) => x != null); return v.length ? Math.round(10 * v.reduce((a, b) => a + b, 0) / v.length) / 10 : null; };
     const r = Object.assign({}, row, me, { away: false, tnps_3mo: rate(me3.promoters - me3.detractors, me3.surveys), tnps_3mo_surveys: me3.surveys });
     const t = { avg_jobs: roster.length ? Math.round(roster.reduce((a, c) => a + c.jobs, 0) / roster.length) : 0, max_jobs: Math.max(0, ...roster.map((c) => c.jobs)),
-      install_share: all.install_share, ftr: all.ftr, tnps_3mo: rate(all3.promoters - all3.detractors, all3.surveys), repeat: avg('repeat'), met: avg('met') };
+      install_share: all.install_share, ftr: all.ftr, tu: all.tu, tnps_3mo: rate(all3.promoters - all3.detractors, all3.surveys) };
     return { r, t, tnpsMonths: Math.max(k, 3), worked: me.months };
   };
   dash.draw('facts', (el) => {
@@ -2444,7 +2445,7 @@ html[lang="es"] .sc-l-es, html[lang="ht"] .sc-l-ht { display: inline; }
       const mine = (w) => tp.data.filter((x) => x.tech_id === r.tech_id && w.includes(x.period_start));
       const sum = (rows, k) => rows.reduce((a, x) => a + (x[k] || 0), 0);
       const w3 = mine(win3);
-      return { fails: sum(mine(win), 'ftr_fail'), ftrJobs: sum(mine(win), 'ftr_total'), det: sum(w3, 'detractors'), pas: sum(w3, 'tnps_surveys') - sum(w3, 'promoters') - sum(w3, 'detractors') }; })();
+      return { tuf: compile(mine(win)).tu_fails, fails: sum(mine(win), 'ftr_fail'), ftrJobs: sum(mine(win), 'ftr_total'), det: sum(w3, 'detractors'), pas: sum(w3, 'tnps_surveys') - sum(w3, 'promoters') - sum(w3, 'detractors') }; })();
 
     // Jobs
     { const d = tile(K > 1 ? 'Jobs, last ' + K + ' months' : 'Jobs this month', r.away ? '—' : d3.format(',')(r.jobs), { tag: r.away ? null : (r.jobs >= t.avg_jobs ? 'Above team avg' : 'Below team avg') });
@@ -2468,16 +2469,11 @@ html[lang="es"] .sc-l-es, html[lang="ht"] .sc-l-ht { display: inline; }
       const d = tile(tnpsMonths > 3 ? 'tNPS, last ' + tnpsMonths + ' months' : 'tNPS, last 3 months', SC.pct(r.tnps_3mo), { bad, tag: r.tnps_3mo_surveys + ' surveys' });
       bullet(d, r.tnps_3mo, { lo: range([r.tnps_3mo, t.tnps_3mo, SC.T.tnps], 15), hi: 100, team: t.tnps_3mo, target: SC.T.tnps, bad });
       cap(d, ['▲ Team ' + SC.pct(t.tnps_3mo), 'Target ' + SC.tgt(SC.T.tnps), counts ? counts.det + (counts.det === 1 ? ' detractor' : ' detractors') + ' · ' + counts.pas + (counts.pas === 1 ? ' passive' : ' passives') : null]); el.appendChild(d); }
-    // Repeat rate (lower is better)
-    { const gap = r.repeat != null && t.repeat != null ? r.repeat - t.repeat : 0, bad = gap > 1, good = gap < -1;
-      const d = tile('Repeat rate', SC.pct(r.repeat), { bad, tag: bad ? 'Worse than team' : good ? 'Better than team' : 'In line with team', tagCls: bad ? 'bad' : good ? 'good' : '' });
-      bullet(d, r.repeat, { lo: 0, hi: Math.max(15, Math.ceil(((r.repeat || 0) + 2) / 5) * 5, Math.ceil(((t.repeat || 0) + 2) / 5) * 5), team: t.repeat, bad });
-      cap(d, ['▲ Team avg ' + SC.pct(t.repeat), 'Lower is better', from]); el.appendChild(d); }
-    // Appointments met
-    { const gap = r.met != null && t.met != null ? r.met - t.met : 0, bad = gap < -1, good = gap > 1;
-      const d = tile('Appointments met', SC.pct(r.met), { bad, tag: bad ? 'Worse than team' : good ? 'Better than team' : 'In line with team', tagCls: bad ? 'bad' : good ? 'good' : '' });
-      bullet(d, r.met, { lo: range([r.met, t.met], 12), hi: 100, team: t.met, bad });
-      cap(d, ['▲ Team avg ' + SC.pct(t.met), from]); el.appendChild(d); }
+    // Tool usage. Repeat rate and appointments met are off this page: only the three main metrics and the jobs (Dillon, Dec 27)
+    { const bad = r.tu != null && r.tu < SC.T.tu;
+      const d = tile('Tool usage', SC.pct(r.tu), { bad, tag: r.tu == null ? null : bad ? 'Below target' : 'On target', tagCls: bad ? 'bad' : 'good' });
+      bullet(d, r.tu, { lo: range([r.tu, t.tu, SC.T.tu], 3), hi: 100, team: t.tu, target: SC.T.tu, bad });
+      cap(d, ['▲ Team ' + SC.pct(t.tu), 'Target ' + SC.tgt(SC.T.tu), counts ? counts.tuf + (counts.tuf === 1 ? ' tool usage fail' : ' tool usage fails') : null, from]); el.appendChild(d); }
   });
   dash.draw('needs', (el) => {
     const r = pickedRow(); if (!r) { el.textContent = '—'; return; }
@@ -4043,6 +4039,7 @@ html[lang="es"] .sc-l-es, html[lang="ht"] .sc-l-ht { display: inline; }
   };
   const dateHT = (s) => s.replace(/\b([A-Z][a-z]{2}) (\d{1,2}), (\d{4})\b/g, (_, m, d, y) => `${d} ${moh(m)} ${y}`);
   const RULES_HT = [
+    [/^(\d+) tool usage fails?$/, (m) => `${m[1]} echèk itilizasyon zouti`],
     [/^Team average ([\d.]+)% \((\d+) repeats on ([\d,]+) jobs\)$/, (m) => `Mwayèn ekip ${m[1]}% (${m[2]} repetisyon sou ${m[3]} travay)`],
     [/^(\d+) repeats? of (\d+) jobs$/, (m) => `${m[1]} sou ${m[2]} travay`],
     [/^Repeats that came back within 0–3 days, with the return visit (\w{3} \d{1,2}) to (\w{3} \d{1,2})\. A red fix code means the next tech closed it with the same code we used\.$/, (m) => `Repetisyon ki tounen nan 0–3 jou, ak vizit retou a soti ${m[1]} rive ${m[2]}. Yon kòd wouj vle di pwochen teknisyen an fèmen l ak menm kòd nou te itilize a.`],
@@ -4185,6 +4182,7 @@ html[lang="es"] .sc-l-es, html[lang="ht"] .sc-l-ht { display: inline; }
     return null;
   };
   const RULES = [
+    [/^(\d+) tool usage fails?$/, (m) => `${m[1]} ${m[1] === '1' ? 'falla' : 'fallas'} de uso de herramienta`],
     [/^(Tech (\w+)|Whole team) · (\d+) surveys this month$/, (m) => (m[2] ? `Técnico ${m[2]}` : 'Todo el equipo') + ` · ${m[3]} encuestas este mes`],
     [/^At the target\. One detractor now would drop it to ([\d.]+%)\.$/, (m) => `En la meta. Un detractor ahora lo bajaría a ${m[1]}.`],
     [/^There is room for (\d+) detractors? before going under\.$/, (m) => `Hay espacio para ${m[1]} detractor${m[1] === '1' ? '' : 'es'} antes de quedar por debajo.`],
