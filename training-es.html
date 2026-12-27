@@ -1468,7 +1468,7 @@ section.mod.xmt .card{grid-column:1/-1 !important}
     html.v2 #m-tools .tl-grid>.tl-card.tl-duo{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;align-items:stretch}
     .tl-opt{display:flex;min-width:0} .tl-opt+.tl-opt{border-left:1px solid var(--line)} .tl-duo .tl-opt .tl-ph{flex:0 0 130px} .tl-o{font-size:13px;font-weight:600;color:var(--mut);margin-bottom:3px}
     @media(max-width:900px){html.v2 #m-tools .tl-grid>.tl-card.tl-duo{grid-template-columns:minmax(0,1fr)!important} .tl-opt+.tl-opt{border-left:0;border-top:1px solid var(--line)} .tl-duo .tl-opt .tl-ph{flex-basis:84px}}
-    html.v2 #m-tools .tl-grid>.tl-card:is(.tl-duo,.tl-full) .tl-tx>p{display:block!important;-webkit-line-clamp:none!important;overflow:visible!important;white-space:normal!important}
+    html.v2 :is(#m-tools,#m-stock) .tl-grid>.tl-card:is(.tl-duo,.tl-full) .tl-tx>p{display:block!important;-webkit-line-clamp:none!important;overflow:visible!important;white-space:normal!important}
   </style>
   <div class="mhead"><span class="tag">Para empezar</span><h2>🧰 Tu kit de herramientas</h2>
   <p>Todo lo que necesitas en el camión antes de tu primer trabajo, con una foto y un enlace para comprar cada cosa. <span class="k">Llega con el kit completo</span>: la mayoría de los conectores mal hechos y los atajos peligrosos empiezan por una herramienta que falta.</p></div>
@@ -1565,7 +1565,7 @@ section.mod.xmt .card{grid-column:1/-1 !important}
   <div class="card st-head" style="grid-column:1/-1">
     <h3>Antes de salir del almacén</h3>
     <p style="font-size:13.5px">Toca <b>Cargado</b> en cada artículo cuando lo subas al camión. Las marcas se borran cada mañana.</p>
-    <div class="st-bar"><div class="st-meter"><i></i></div><span class="st-count">0 de 44 cargados</span><button type="button" class="st-reset">Borrar marcas</button></div>
+    <div class="st-bar"><div class="st-meter"><i></i></div><span class="st-count">0 de 45 cargados</span><button type="button" class="st-reset">Borrar marcas</button></div>
     <div class="st-done">✅ Todo está en el camión. Que tengas buena ruta.</div>
   </div>
 
@@ -1616,6 +1616,7 @@ section.mod.xmt .card{grid-column:1/-1 !important}
       <div class="tl-card st-row" data-st="phone-7"><div class="tl-ph"><img src="training-img/stock-phone-7.jpg?v=39a1dc50" alt="Cable de teléfono de 7 pies" loading="lazy"></div><div class="tl-tx"><b class="tl-n">Cable de teléfono de 7 pies</b><span class="tl-sub">RJ11, ya armado</span><p>Para un teléfono de casa con Xfinity Voice cuando el teléfono está cerca del gateway: del puerto Tel 1 o Tel 2 al teléfono.</p><button type="button" class="st-chk" aria-pressed="false"><span class="st-box"></span><span class="st-lb">Cargado</span></button></div></div>
       <div class="tl-card st-row" data-st="phone-cord"><div class="tl-ph"><img src="training-img/stock-phone-cord.jpg?v=d1758bbe" alt="Cable de teléfono de 25 pies" loading="lazy"></div><div class="tl-tx"><b class="tl-n">Cable de teléfono de 25 pies</b><span class="tl-sub">RJ11, ya armado</span><p>Para un teléfono más lejos del gateway, o para alimentar el jack de teléfono de la casa desde el puerto Tel 1 o Tel 2.</p><button type="button" class="st-chk" aria-pressed="false"><span class="st-box"></span><span class="st-lb">Cargado</span></button></div></div>
       <div class="tl-card st-row" data-st="hdmi-6"><div class="tl-ph"><img src="training-img/stock-hdmi-6.jpg?v=65d4cc91" alt="Cables HDMI de 6 pies" loading="lazy"></div><div class="tl-tx"><b class="tl-n">Cables HDMI de 6 pies</b><span class="tl-sub">Ya armados</span><p>Conectan la caja de TV al televisor.</p><button type="button" class="st-chk" aria-pressed="false"><span class="st-box"></span><span class="st-lb">Cargado</span></button></div></div>
+      <div class="tl-card tl-full st-row" data-st="shoe-covers"><div class="tl-ph"><img src="training-img/stock-shoe-covers.jpg?v=8fffe92a" alt="Cubrezapatos desechables blancos" loading="lazy"></div><div class="tl-tx"><b class="tl-n">Cubrezapatos</b><span class="tl-sub">Gratis en el almacén</span><p>Póntelos en la puerta antes de caminar por la casa del cliente, para que tus botas no dejen sucio. Pueden resbalar en la losa, así que pisa con cuidado. <b>Quítatelos antes de subir a una escalera.</b></p><button type="button" class="st-chk" aria-pressed="false"><span class="st-box"></span><span class="st-lb">Cargado</span></button></div></div>
     </div>
     <div class="st-amp">
       <div class="st-amp-ph"><img src="training-img/stock-amp.jpg?v=ba9acf25" alt="Amplificador CommScope con su fuente de poder" loading="lazy"></div>
