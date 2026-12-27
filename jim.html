@@ -606,7 +606,8 @@ html[lang="es"] .sc-l-es, html[lang="ht"] .sc-l-ht { display: inline; }
   .sc-dmove .up, .sc-heat .d.up { color: color-mix(in srgb, var(--color-ok) 72%, var(--color-fg)); }
   .sc-dmove .dn, .sc-heat .d.dn { color: color-mix(in srgb, var(--color-bad) 72%, var(--color-fg)); }
   .sc .sc-heat table.days { width: 100%; }
-  .sc .sc-heat table.days td { height: auto; padding: 4px 2px 3px; line-height: 1.2; }
+  .sc .sc-heat table.days { border-spacing: 2px; }
+  .sc .sc-heat table.days td { height: auto; min-width: 2.85rem; padding: 4px 1px 3px; line-height: 1.2; }
   .sc .sc-heat td.low { animation: none; opacity: .5; }
   .sc-heat .v { display: block; font-weight: 500; }
   .sc-heat .d { display: block; font-size: 11.5px; white-space: nowrap; color: var(--color-fg-muted); }
@@ -1126,7 +1127,7 @@ html[lang="es"] .sc-l-es, html[lang="ht"] .sc-l-ht { display: inline; }
   <section class="sc-page" id="page-daily" data-page="daily" hidden>
     <div>
       <h2 class="sc-h2">Day by day</h2>
-      <p class="sc-note">Each day shows the fiscal month so far, the same number as the Techs tab, so you can see if it’s going up or down. The month starts over on the 22nd. A job turns into an FTR fail if a trouble call comes in within 30 days, so the newest days can still drop.</p>
+      <p class="sc-note">Each day shows the fiscal month so far, the same number as the Techs tab, so you can see if it’s going up or down. The month starts over on the 22nd. A job turns into an FTR fail if a trouble call comes in within 30 days, so the newest days can still drop. Days with no data are skipped.</p>
       <p class="sc-note" data-draw="wknote" data-source="daily_wtd">—</p>
       <p class="sc-note sc-lag" data-draw="wklag" data-source="daily_wtd"></p>
     </div>
@@ -1141,7 +1142,7 @@ html[lang="es"] .sc-l-es, html[lang="ht"] .sc-l-ht { display: inline; }
       <div class="sc-sec-head">
         <div>
           <h2>Each tech by day</h2>
-          <p class="sc-note">The arrow is the change from the day before. Tap a tech to see their charts above.</p>
+          <p class="sc-note">The arrow is the change from the day shown before it. The last column is the change over the last week. Tap a tech to see their charts above.</p>
           <p class="sc-note">Green meets target, amber is close, red is below. Faded cells had too few jobs or surveys to judge.</p>
         </div>
         <div class="sc-pills small" role="group" aria-label="Metric">
@@ -1679,13 +1680,18 @@ html[lang="es"] .sc-l-es, html[lang="ht"] .sc-l-ht { display: inline; }
       // tNPS runs on to the newest survey (Medallia: at most 3 days past the pull)
       const last = [end, lastS, fbLast && D(fbLast) - D(pulled) <= 3 * 864e5 ? fbLast : ''].sort().pop();
       const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], WD = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
-      for (let d = new Date(D(last).getTime() - 13 * 864e5); d <= D(last); d = new Date(d.getTime() + 864e5)) {
-        const w = WD[(d.getUTCDay() + 6) % 7];
-        out.days.push(iso(d)); out.labels.push(w + ' ' + d.getUTCDate()); out.tips.push(w + ' ' + MON[d.getUTCMonth()] + ' ' + d.getUTCDate());
-      }
+      /* Dec 27 (Dillon): from the start of the fiscal month (or the last 14 days with data, early in a month), leaving out the
+         days nothing came in: not pulled, or no team jobs, fails or surveys added. */
+      const moved = (x, k, prev) => sum[x][k] !== (prev && fstart(prev) === fstart(x) ? sum[prev][k] : 0);
+      const pulls = Object.keys(sum).sort(), fbDays = new Set((feedback || []).map((r) => r.date));
+      let kept = pulls.filter((x, i) => x <= last && (moved(x, 'f', pulls[i - 1]) || moved(x, 's', pulls[i - 1]) || (x >= fbFrom && fbDays.has(x))));
+      kept = kept.concat([...fbDays].filter((x) => x > pulled && x <= last).sort());
+      kept = kept.slice(-Math.max(14, kept.filter((x) => x >= fstart(last)).length));
+      for (const x of kept) { const d = D(x), w = WD[(d.getUTCDay() + 6) % 7]; out.days.push(x); out.labels.push(w + ' ' + d.getUTCDate()); out.tips.push(w + ' ' + MON[d.getUTCMonth()] + ' ' + d.getUTCDate()); }
+      const newFm = (i) => i > 0 && fstart(out.days[i]) !== fstart(out.days[i - 1]);
       const L = out.days.length, idx = new Map(out.days.map((x, i) => [x, i]));
       out.nFtr = idx.has(end) ? idx.get(end) + 1 : 0; out.end = end; out.pulled = pulled; out.fbFrom = fbFrom; out.fbUsed = out.days.some((x) => x >= fbFrom); out.last = last;
-      out.resets = out.days.map((x, i) => i > 0 && x.slice(8) === '22' ? out.labels[i] : null).filter(Boolean);
+      out.resets = out.days.map((x, i) => newFm(i) ? out.labels[i] : null).filter(Boolean);
       const acc = {}, get = (id) => acc[id] || (acc[id] = { has: Array(L).fill(false), ft: Array(L).fill(0), ff: Array(L).fill(0), p: Array(L).fill(0), dt: Array(L).fill(0), s: Array(L).fill(0), fb: Array(L).fill(null) });
       for (const r of rows) {
         const i = idx.get(r.period_end); if (i == null || r.tech_id === '_team') continue;
@@ -1702,7 +1708,7 @@ html[lang="es"] .sc-l-es, html[lang="ht"] .sc-l-ht { display: inline; }
         let c = { ft: 0, ff: 0, p: 0, dt: 0, s: 0 };
         for (let i = 0; i < L; i++) {
           const day = out.days[i];
-          if (i > 0 && day.slice(8) === '22') c = { ft: 0, ff: 0, p: 0, dt: 0, s: 0 };   // new fiscal month
+          if (newFm(i)) c = { ft: 0, ff: 0, p: 0, dt: 0, s: 0 };   // new fiscal month
           if (a.has[i]) c = { ft: a.ft[i], ff: a.ff[i], p: a.p[i], dt: a.dt[i], s: a.s[i] };   // no row = no change
           let p = c.p, dt = c.dt, s = c.s;
           if (day >= fbFrom) { const from = fstart(day); p = dt = s = 0; for (const [d, v] of fbBy[id] || []) if (d >= from && d <= day) { s++; if (v >= 9) p++; else if (v <= 6) dt++; } }
@@ -1747,7 +1753,7 @@ html[lang="es"] .sc-l-es, html[lang="ht"] .sc-l-ht { display: inline; }
     const g = svg.append('g');
     g.selectAll('line.grid').data(ticks).join('line').attr('x1', left).attr('x2', W).attr('y1', y).attr('y2', y).attr('stroke', 'var(--cds-chart-grid)');
     g.selectAll('text.yt').data(ticks).join('text').attr('x', left - 6).attr('y', (d) => y(d) + 4).attr('text-anchor', 'end').attr('font-size', 11).attr('fill', 'var(--color-fg-muted)').text((d) => fmtT(d) + '%');
-    const step = labels.length > 6 ? (W < 420 ? 3 : 2) : (labels.length > 4 && W < 320 ? 2 : 1);
+    const step = labels.length > 6 ? (W < 420 ? (labels.length > 16 ? 4 : 3) : 2) : (labels.length > 4 && W < 320 ? 2 : 1);
     g.selectAll('text.xt').data(labels).join('text').attr('x', (d) => x(d)).attr('y', H - 4).attr('text-anchor', 'middle').attr('font-size', 11).attr('fill', 'var(--color-fg-muted)')
       .text((d, i) => (i % step === 0 || i === labels.length - 1) && !(i !== labels.length - 1 && labels.length - 1 - i < step && i % step === 0 && step > 1) ? window.SC.short(d) : '');
     /* Miss zone: the side of the target line that misses it, lightly shaded. */
@@ -2592,11 +2598,12 @@ html[lang="es"] .sc-l-es, html[lang="ht"] .sc-l-ht { display: inline; }
   const dN = (d, k) => k === 'ftr' ? d.nFtr : d.days.length;
   const dDiff = (a, b) => a == null || b == null ? null : Math.round((b - a) * 10) / 10;
   const dArrow = (v) => (v > 0 ? '▲ ' : '▼ ') + Math.abs(v).toFixed(1);
-  /* how far a line moved: from the day before, and since the first day shown of the fiscal month its last day is in */
+  /* how far a line moved: from the day shown before it, and over the last week (same fiscal month; the month's first days are
+     a handful of jobs, so measuring from there would call nearly everyone a drop) */
   const dMoves = (d, vals, N) => {
-    let first = N - 1; while (first > 0 && dFm(d.days[first - 1]) === dFm(d.days[N - 1])) first--;
+    let first = N - 1; while (first > 0 && dFm(d.days[first - 1]) === dFm(d.days[N - 1]) && new Date(d.days[N - 1]) - new Date(d.days[first]) < 7 * 864e5) first--;
     let from = first; while (from < N - 1 && vals[from] == null) from++;
-    return { last: vals[N - 1], day: N - 1 > first ? dDiff(vals[N - 2], vals[N - 1]) : null, all: from < N - 1 ? dDiff(vals[from], vals[N - 1]) : null, first, from };
+    return { last: vals[N - 1], day: N > 1 && dFm(d.days[N - 2]) === dFm(d.days[N - 1]) ? dDiff(vals[N - 2], vals[N - 1]) : null, all: from < N - 1 ? dDiff(vals[from], vals[N - 1]) : null, first, from };
   };
   const dPick = (id) => { SC.wkWho = id; for (const s of document.querySelectorAll('#sc-wkwho')) s.value = id; dash.draw('wtrend'); dash.draw('dmove'); dash.draw('heat'); };
   for (const sel of document.querySelectorAll('#sc-wkwho')) sel.addEventListener('change', () => dPick(sel.value));
@@ -2622,7 +2629,7 @@ html[lang="es"] .sc-l-es, html[lang="ht"] .sc-l-ht { display: inline; }
     const N = dN(d, k), m = dMoves(d, s[k], N); if (m.last == null) return;
     const add = (tag, cls, t) => { const x = document.createElement(tag); if (cls) x.className = cls; x.textContent = t; el.appendChild(x); };
     add('b', '', SC.pct(m.last));
-    if (m.day != null) add('span', m.day > 0 ? 'up' : m.day < 0 ? 'dn' : '', m.day ? dArrow(m.day) + ' from the day before' : 'No change from the day before');
+    if (m.day != null) add('span', m.day > 0 ? 'up' : m.day < 0 ? 'dn' : '', (m.day ? dArrow(m.day) : 'No change') + ' since ' + dDate(d.days[N - 2]));
     if (m.all != null && m.from < N - 2) add('span', m.all > 0 ? 'up' : m.all < 0 ? 'dn' : '', m.all ? dArrow(m.all) + ' since ' + dDate(d.days[m.from]) : 'No change since ' + dDate(d.days[m.from]));
   });
   dash.draw('wtrend', (el) => {
@@ -3792,10 +3799,9 @@ html[lang="es"] .sc-l-es, html[lang="ht"] .sc-l-ht { display: inline; }
     /* Daily tab (Dec 15, Dec 27) */
     'Daily': 'Diario', 'Day by day': 'Día por día', 'Team or tech': 'Equipo o técnico',
     'Team FTR by day': 'FTR del equipo por día', 'Team tNPS by day': 'tNPS del equipo por día', 'FTR by day': 'FTR por día', 'tNPS by day': 'tNPS por día',
-    'Each day shows the fiscal month so far, the same number as the Techs tab, so you can see if it’s going up or down. The month starts over on the 22nd. A job turns into an FTR fail if a trouble call comes in within 30 days, so the newest days can still drop.': 'Cada día muestra el mes fiscal hasta esa fecha, el mismo número de la pestaña Técnicos, para ver si va subiendo o bajando. El mes empieza de nuevo el día 22. Un trabajo se vuelve falla de FTR si entra una llamada de servicio dentro de 30 días, así que los días más recientes todavía pueden bajar.',
+    'Each day shows the fiscal month so far, the same number as the Techs tab, so you can see if it’s going up or down. The month starts over on the 22nd. A job turns into an FTR fail if a trouble call comes in within 30 days, so the newest days can still drop. Days with no data are skipped.': 'Cada día muestra el mes fiscal hasta esa fecha, el mismo número de la pestaña Técnicos, para ver si va subiendo o bajando. El mes empieza de nuevo el día 22. Un trabajo se vuelve falla de FTR si entra una llamada de servicio dentro de 30 días, así que los días más recientes todavía pueden bajar. Los días sin datos se omiten.',
     'No daily numbers yet. They come with the next BP-Ontrac pull.': 'Todavía no hay números diarios. Llegan con la próxima descarga de BP-Ontrac.',
-    'Each tech by day': 'Cada técnico por día', 'The arrow is the change from the day before. Tap a tech to see their charts above.': 'La flecha es el cambio respecto al día anterior. Toca un técnico para ver sus gráficas arriba.',
-    'No change from the day before': 'Sin cambio respecto al día anterior',
+    'Each tech by day': 'Cada técnico por día', 'The arrow is the change from the day shown before it. The last column is the change over the last week. Tap a tech to see their charts above.': 'La flecha es el cambio respecto al día que aparece antes. La última columna es el cambio en la última semana. Toca un técnico para ver sus gráficas arriba.',
     'Daily view': 'Vista diaria', 'Each day is the fiscal month so far through that day. Fewer than 10 FTR jobs or 3 surveys is too small to judge.': 'Cada día es el mes fiscal hasta ese día. Menos de 10 trabajos de FTR o 3 encuestas es muy poco para evaluar.',
     'Green meets target, amber is close, red is below. Faded cells had too few jobs or surveys to judge.': 'Verde cumple la meta, ámbar está cerca, rojo está debajo. Las celdas tenues tuvieron muy pocos trabajos o encuestas para evaluar.',
     'How these numbers are worked out': 'Cómo se calculan estos números',
@@ -3923,10 +3929,9 @@ html[lang="es"] .sc-l-es, html[lang="ht"] .sc-l-ht { display: inline; }
     'No coaching notes for this tech yet. Ask Claude to log one, for example: “Log a coaching note for 7189: reviewed drop bonding on 11/6.”': 'Poko gen nòt coaching pou teknisyen sa a.',
     'Day by day': 'Jou pa jou', 'Team or tech': 'Ekip oswa teknisyen',
     'Team FTR by day': 'FTR ekip la chak jou', 'Team tNPS by day': 'tNPS ekip la chak jou', 'FTR by day': 'FTR chak jou', 'tNPS by day': 'tNPS chak jou',
-    'Each day shows the fiscal month so far, the same number as the Techs tab, so you can see if it’s going up or down. The month starts over on the 22nd. A job turns into an FTR fail if a trouble call comes in within 30 days, so the newest days can still drop.': 'Chak jou montre mwa fiskal la jiska jou sa a, menm chif ak paj Teknisyen an, pou w ka wè si l ap monte oswa desann. Mwa a rekòmanse le 22. Yon travay vin yon echèk FTR si gen yon apèl pou pwoblèm nan 30 jou, kidonk dènye jou yo ka desann toujou.',
+    'Each day shows the fiscal month so far, the same number as the Techs tab, so you can see if it’s going up or down. The month starts over on the 22nd. A job turns into an FTR fail if a trouble call comes in within 30 days, so the newest days can still drop. Days with no data are skipped.': 'Chak jou montre mwa fiskal la jiska jou sa a, menm chif ak paj Teknisyen an, pou w ka wè si l ap monte oswa desann. Mwa a rekòmanse le 22. Yon travay vin yon echèk FTR si gen yon apèl pou pwoblèm nan 30 jou, kidonk dènye jou yo ka desann toujou. Jou ki pa gen done yo sote.',
     'No daily numbers yet. They come with the next BP-Ontrac pull.': 'Poko gen chif pa jou. Y ap vini ak pwochen mizajou BP-Ontrac la.',
-    'Each tech by day': 'Chak teknisyen pa jou', 'The arrow is the change from the day before. Tap a tech to see their charts above.': 'Flèch la se chanjman depi jou anvan an. Peze yon teknisyen pou w wè grafik li anwo a.',
-    'No change from the day before': 'Pa gen chanjman depi jou anvan an',
+    'Each tech by day': 'Chak teknisyen pa jou', 'The arrow is the change from the day shown before it. The last column is the change over the last week. Tap a tech to see their charts above.': 'Flèch la se chanjman depi jou ki parèt anvan an. Dènye kolòn nan se chanjman nan dènye semèn nan. Peze yon teknisyen pou w wè grafik li anwo a.',
     'Green meets target, amber is close, red is below. Faded cells had too few jobs or surveys to judge.': 'Vèt rive nan objektif, jòn prèske, wouj anba. Selil ki pal yo pa t gen ase travay oswa sondaj pou jije.',
     'How these numbers are worked out': 'Kijan nou kalkile chif sa yo',
     'Source': 'Sous',
@@ -3998,7 +4003,6 @@ html[lang="es"] .sc-l-es, html[lang="ht"] .sc-l-ht { display: inline; }
     [/^(Mon|Tue|Wed|Thu|Fri|Sat|Sun) (\d{1,2})$/, (m) => `${{ Mon: 'Len', Tue: 'Mad', Wed: 'Mèk', Thu: 'Jed', Fri: 'Van', Sat: 'Sam', Sun: 'Dim' }[m[1]]} ${m[2]}`],
     [/^(Mon|Tue|Wed|Thu|Fri|Sat|Sun) ([A-Z][a-z]{2}) (\d{1,2})$/, (m) => `${{ Mon: 'Len', Tue: 'Mad', Wed: 'Mèk', Thu: 'Jed', Fri: 'Van', Sat: 'Sam', Sun: 'Dim' }[m[1]]} ${m[3]} ${moh(m[2])}`],
     [/^(\d+) (jobs?|surveys?) so far this fiscal month$/, (m) => `${m[1]} ${m[2][0] === 'j' ? 'travay' : 'sondaj'} jiska kounye a nan mwa fiskal la`],
-    [/^([▲▼] [\d.]+) from the day before$/, (m) => `${m[1]} depi jou anvan an`],
     [/^([▲▼] [\d.]+) since ([A-Z][a-z]{2}) (\d{1,2})$/, (m) => `${m[1]} depi ${m[3]} ${moh(m[2])}`],
     [/^No change since ([A-Z][a-z]{2}) (\d{1,2})$/, (m) => `Pa gen chanjman depi ${m[2]} ${moh(m[1])}`],
     [/^Since ([A-Z][a-z]{2}) (\d{1,2})$/, (m) => `Depi ${m[2]} ${moh(m[1])}`],
@@ -4267,7 +4271,6 @@ html[lang="es"] .sc-l-es, html[lang="ht"] .sc-l-ht { display: inline; }
     [/^This account came back (\d+) times$/, (m) => `Esta cuenta volvió ${m[1]} veces`],
     [/^Visit (\d+)$/, (m) => `Visita ${m[1]}`],
     /* Daily tab */
-    [/^([▲▼] [\d.]+) from the day before$/, (m) => `${m[1]} respecto al día anterior`],
     [/^([▲▼] [\d.]+) since ([A-Z][a-z]{2}) (\d{1,2})$/, (m) => `${m[1]} desde el ${m[3]} ${mo(m[2])}`],
     [/^No change since ([A-Z][a-z]{2}) (\d{1,2})$/, (m) => `Sin cambio desde el ${m[2]} ${mo(m[1])}`],
     [/^Since ([A-Z][a-z]{2}) (\d{1,2})$/, (m) => `Desde ${m[2]} ${mo(m[1])}`],
