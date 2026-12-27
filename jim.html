@@ -357,6 +357,25 @@ html[lang="es"] .sc-l-es, html[lang="ht"] .sc-l-ht { display: inline; }
   .sc-calc .rules { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px; }
   .sc-calc .rules div { padding: 9px 11px; border-radius: 10px; background: var(--color-panel); border: 1px solid var(--color-border-line); font-size: var(--cds-font-size-caption); line-height: 1.45; }
   .sc-calc .rules b { display: block; font-size: 1.35em; margin-bottom: 2px; }
+  .sc-calc .tiles span.row { display: flex; }
+  .sc-calc button.sc-tile { position: relative; font: inherit; color: inherit; text-align: left; cursor: pointer; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--q) 45%, transparent); }
+  .sc-calc button.sc-tile::after { content: ""; position: absolute; right: 16px; bottom: 20px; width: 8px; height: 8px; border: solid var(--color-fg-muted); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+  .sc-calc button.sc-tile[aria-expanded="true"]::after { transform: rotate(225deg); bottom: 15px; }
+  .sc-calc button.sc-tile:hover, .sc-calc button.sc-tile[aria-expanded="true"] { box-shadow: inset 0 0 0 2px var(--q); }
+  .sc-calc button.sc-tile:focus-visible, .sc-calc .sv summary:focus-visible { outline: 2px solid var(--color-fg); outline-offset: 2px; }
+  .sc-calc .svs { border: 1px solid var(--color-border-line); border-radius: 8px; max-height: 22rem; overflow-y: auto; }
+  .sc-calc .sv + .sv { border-top: 1px solid var(--color-border-line); }
+  .sc-calc .sv .h { display: flex; align-items: center; gap: 14px; padding: 9px 14px; list-style: none; color: var(--color-fg); font-size: var(--cds-font-size-body); }
+  .sc-calc .sv summary { cursor: pointer; } .sc-calc .sv summary::-webkit-details-marker { display: none; }
+  .sc-calc .sv summary:hover { background: color-mix(in srgb, var(--color-fg) 5%, transparent); }
+  .sc-calc .sv summary::after { content: ""; flex: none; width: 7px; height: 7px; margin: -4px 4px 0 auto; border: solid var(--color-fg-muted); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+  .sc-calc .sv[open] summary::after { transform: rotate(225deg); margin-top: 4px; }
+  .sc-calc .sv .s { flex: none; min-width: 2.6em; font-variant-numeric: tabular-nums; }
+  .sc-calc .sv .d, .sc-calc .sv .t { flex: none; white-space: nowrap; } .sc-calc .sv .d { color: var(--color-fg-muted); min-width: 3.4em; }
+  .sc-calc .sv .x { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--color-fg-muted); }
+  .sc-calc .sv .none { font-style: italic; } .sc-calc .sv[open] .x { visibility: hidden; }
+  .sc-calc .sv .q { margin: 0; padding: 2px 14px 13px; color: var(--color-fg); line-height: 1.5; max-width: 75ch; }
+  @media (max-width: 40rem) { .sc-calc .sv .h { gap: 9px; padding-inline: 11px; } .sc-calc .sv .q { padding-inline: 11px; } .sc-calc .sv .none { white-space: normal; line-height: 1.25; } .sc-calc .scale > span:nth-child(2) { visibility: hidden; } }
   .sc-chips { display: flex; flex-wrap: wrap; gap: 6px; }
   .sc-chip { font: inherit; font-size: var(--cds-font-size-caption); padding: 4px 10px; border-radius: 999px; border: 1px solid var(--color-border-line); background: var(--color-panel); color: var(--color-fg); cursor: pointer; display: inline-flex; gap: 6px; align-items: center; }
   .sc-chip b { font-weight: var(--cds-font-weight-medium); color: var(--color-fg-muted); font-variant-numeric: tabular-nums; }
@@ -1174,7 +1193,7 @@ html[lang="es"] .sc-l-es, html[lang="ht"] .sc-l-ht { display: inline; }
       </article>
       <article class="sc-card sc-calc-card" style="grid-column: span 2">
         <h3 class="small">tNPS calculator</h3>
-        <p class="sc-note">See how each survey moves tNPS. Select a tech in Surveys by tech to load their numbers, then add surveys to try it out.</p>
+        <p class="sc-note">See how each survey moves tNPS. Select a tech in Surveys by tech to load their numbers, then add surveys to try it out. Click Passives or Detractors to read those surveys.</p>
         <div class="sc-calc" data-draw="fbcalc" data-source="feedback"></div>
       </article>
     </div>
@@ -2758,6 +2777,27 @@ html[lang="es"] .sc-l-es, html[lang="ht"] .sc-l-ht { display: inline; }
      picked in Surveys by tech (or the whole team), shows how many promoters in a row reach the target, and lets a tech
      add made-up surveys to see what each one does. tNPS = (promoters - detractors) / surveys. */
   SC.fbsim = { key: null, adds: [] };
+  /* Dec 27 (Dillon): the Passives and Detractors tiles open a short list of those surveys right under the tiles, one thin
+     row each; a row opens to the whole comment. The open tile stays open while switching techs. */
+  SC.fbopen = null;
+  const fbSurveys = (rs) => {
+    const box = fbEl('div', 'svs'); box.id = 'sc-svs';
+    const say = rs.filter((r) => r.comment).length;
+    rs.forEach((r) => {
+      const row = fbEl(r.comment ? 'details' : 'div', 'sv'), h = fbEl(r.comment ? 'summary' : 'div', 'h');
+      const sc = fbEl('b', 's', r.score + '/10'); sc.style.color = fbColor[r.kind];
+      h.append(sc, fbEl('span', 'd', fbmd(r.date))); if (!SC.fb.tech) h.appendChild(fbEl('span', 't', 'Tech ' + r.tech));
+      if (!r.comment) h.appendChild(fbEl('span', 'x none', 'No comment left'));
+      row.appendChild(h);
+      if (r.comment) {
+        const text = r.comment.charAt(0).toUpperCase() + r.comment.slice(1);
+        const x = fbEl('span', 'x', text), q = fbEl('p', 'q', '“' + text + '”'); [x, q].forEach((e) => { e.lang = 'en'; e.setAttribute('translate', 'no'); e.dataset.noTr = '1'; });
+        h.appendChild(x); row.appendChild(q); if (say === 1) row.open = true;
+      }
+      box.appendChild(row);
+    });
+    return box;
+  };
   dash.draw('fbcalc', (el) => {
     el.replaceChildren(); const all = fbRows(); if (!all) return;
     const key = SC.fb.tech || '_team'; if (SC.fbsim.key !== key) SC.fbsim = { key, adds: [] };
@@ -2768,9 +2808,18 @@ html[lang="es"] .sc-l-es, html[lang="ht"] .sc-l-ht { display: inline; }
     const t0 = pct(P0, A0, D0), t = pct(P, A, D);
     el.appendChild(fbEl('div', 'who', (SC.fb.tech ? 'Tech ' + SC.fb.tech : 'Whole team') + ' · ' + (P0 + A0 + D0) + ' surveys this month'));
     const tiles = fbEl('div', 'tiles');
-    [['Promoters (9–10)', P, 'var(--color-ok)'], ['Passives (7–8)', A, 'var(--color-warn)'], ['Detractors (0–6)', D, 'var(--color-bad)'], ['tNPS', f1(t), t != null && t < SC.T.tnps ? 'var(--color-bad)' : 'var(--color-ok)']]
-      .forEach(([k, v, c]) => { const d = fbEl('div', 'sc-tile'); d.appendChild(fbEl('span', 'k', k)); const row = fbEl('div', 'row'); const vv = fbEl('span', 'v', String(v)); vv.style.color = c; row.appendChild(vv); d.appendChild(row); tiles.appendChild(d); });
+    const real = { pas: A0, det: D0 }, open = real[SC.fbopen] ? SC.fbopen : null;
+    [['Promoters (9–10)', P, 'var(--color-ok)'], ['Passives (7–8)', A, 'var(--color-warn)', 'pas'], ['Detractors (0–6)', D, 'var(--color-bad)', 'det'], ['tNPS', f1(t), t != null && t < SC.T.tnps ? 'var(--color-bad)' : 'var(--color-ok)']]
+      .forEach(([k, v, c, kind]) => {
+        const can = kind && real[kind] > 0, d = fbEl(can ? 'button' : 'div', 'sc-tile' + (can ? ' go' : '')); d.appendChild(fbEl('span', 'k', k));
+        const row = fbEl('span', 'row'); const vv = fbEl('span', 'v', String(v)); vv.style.color = c; row.appendChild(vv); d.appendChild(row);
+        if (can) {
+          d.type = 'button'; d.dataset.kind = kind; d.setAttribute('aria-expanded', String(open === kind)); d.style.setProperty('--q', c); if (open === kind) d.setAttribute('aria-controls', 'sc-svs');
+          d.onclick = () => { SC.fbopen = open === kind ? null : kind; dash.draw('fbcalc'); const b = el.querySelector('[data-kind="' + kind + '"]'); if (b) b.focus({ preventScroll: true }); };
+        }
+        tiles.appendChild(d); });
     el.appendChild(tiles);
+    if (open) el.appendChild(fbSurveys(rs.filter((r) => r.kind === open)));
     // meter 50..100 with the target line
     const m = fbEl('div', 'meter'), bar = fbEl('i'), lo = 50, w = (v) => Math.max(0, Math.min(100, (v - lo) / (100 - lo) * 100));
     bar.style.width = (t == null ? 0 : w(t)) + '%'; bar.style.background = t != null && t < SC.T.tnps ? 'var(--color-bad)' : 'var(--color-ok)';
@@ -3709,7 +3758,7 @@ html[lang="es"] .sc-l-es, html[lang="ht"] .sc-l-ht { display: inline; }
   const mo = (m) => M[m] || m;
   const ES = {
     /* tNPS calculator (Dec 21) */
-    'tNPS calculator': 'Calculadora de tNPS', 'See how each survey moves tNPS. Select a tech in Surveys by tech to load their numbers, then add surveys to try it out.': 'Mira cómo cada encuesta mueve el tNPS. Selecciona un técnico en Encuestas por técnico para cargar sus números y luego agrega encuestas para probar.',
+    'tNPS calculator': 'Calculadora de tNPS', 'See how each survey moves tNPS. Select a tech in Surveys by tech to load their numbers, then add surveys to try it out. Click Passives or Detractors to read those surveys.': 'Mira cómo cada encuesta mueve el tNPS. Selecciona un técnico en Encuestas por técnico para cargar sus números y luego agrega encuestas para probar. Haz clic en Pasivos o Detractores para leer esas encuestas.',
     'Try it:': 'Pruébalo:', '+ Promoter': '+ Promotor', '+ Passive': '+ Pasivo', '+ Detractor': '+ Detractor', 'Undo': 'Deshacer', 'Reset': 'Reiniciar',
     'more promoters in a row reach the target': 'promotores seguidos más para llegar a la meta', 'more promoter in a row reaches the target': 'promotor más para llegar a la meta',
     'No surveys yet this month. The first promoter puts it at 100%.': 'Todavía no hay encuestas este mes. El primer promotor lo pone en 100%.',
