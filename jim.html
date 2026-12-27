@@ -856,6 +856,9 @@ html[lang="es"] .sc-l-es, html[lang="ht"] .sc-l-ht { display: inline; }
   .sc-rep-qav { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; border: 1px dashed var(--color-fg-muted); color: var(--color-fg-muted); font-weight: 700; }
   .sc-rep-link { text-align: center; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); line-height: 1.4; }
   .sc-rep-link b { color: var(--color-fg); }
+  .sc-rep-lock.ask { display: grid; gap: 8px; padding: 12px 14px; border-radius: 8px; border: 1px solid var(--color-border-line); font-size: var(--cds-font-size-body); } .sc-rep-lock.ask p { margin: 0; }
+  .sc-rep-lock.ask .go { font: inherit; font-weight: 600; cursor: pointer; padding: 7px 16px; border: 0; border-radius: 8px; background: var(--color-fg); color: var(--color-bg); } .sc-rep-lock.ask .go:disabled { opacity: .6; }
+  .sc-rep-step.cur { outline: 2px solid var(--color-fg); outline-offset: -2px; } .sc-rep-mini tbody tr:focus-visible { outline: 2px solid var(--cds-chart-axis); outline-offset: -2px; }
   .sc-rep-dlg .note { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
   .sc-rep-count { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
   /* Orbs (preview, Nov 10): glass sphere, liquid filled toward the target, rolling surface and rising bubbles */
@@ -1403,7 +1406,7 @@ html[lang="es"] .sc-l-es, html[lang="ht"] .sc-l-ht { display: inline; }
         <p class="sc-note">Repeats inside a week usually mean something was missed on the first visit. Later ones are more often a new problem.</p>
         <div class="sc-rep-days" data-draw="repdays" data-source="repeats"></div>
         <div class="sc-rep-lh"><h3 class="small">All repeats</h3><span class="sc-rep-count" data-draw="repcount" data-source="repeats"></span></div>
-        <p class="sc-note">Newest first. Each row is one repeat: our visit on the left, the visit that followed on the right. Select a column name to sort, or a row to see only that tech.</p>
+        <p class="sc-note">Newest first. Each row is one repeat: our visit on the left, the visit that followed on the right. Select a column name to sort, or a row to see the whole chain of visits.</p>
         <div class="sc-rep-box" tabindex="0" role="region" aria-label="All repeats"><table class="sc-table sc-rep-tbl sc-rep-mini" data-draw="replist" data-source="repeats"></table></div>
       </article>
     </div>
@@ -3267,17 +3270,30 @@ html[lang="es"] .sc-l-es, html[lang="ht"] .sc-l-ht { display: inline; }
     f.onsubmit = async (e) => { e.preventDefault(); msg.textContent = 'Checking…'; const ok = await repUnlock(inp.value); if (ok) { SC.repAsk = false; SC.repAskVal = ''; repRefresh(); } else { SC.repAskVal = ''; inp.value = ''; msg.textContent = 'Wrong passcode'; inp.focus(); } };
     f.append(inp, go, cancel, msg); box.appendChild(f); el.appendChild(box); };
   /* Pop-up with every repeat on one account, oldest first, linking each repeat visit to our tech's job when it is one (Dillon, Nov 10). */
-  const repChain = (acct, opener) => {
-    const all = repAll().filter((r) => repAcctOf(r) === acct).sort((a, b) => a.d1 < b.d1 ? -1 : a.d1 > b.d1 ? 1 : a.d2 < b.d2 ? -1 : a.d2 > b.d2 ? 1 : 0); if (!all.length) return;
+  /* Dec 27 (Dillon): any row in All repeats opens this too (pass its repeat as `row`). Locked, the page can't tell which repeats share an
+     account, so it shows that repeat's two visits and a passcode box; the passcode fills in the whole chain right here. */
+  const repChain = (acct, opener, row) => {
     const dlg = fbEl('dialog', 'sc-rep-dlg'); dlg.setAttribute('aria-label', 'Account history');
-    const hd = fbEl('div', 'hd'), tt = fbEl('div'); const h = fbEl('h3'); h.appendChild(fbEl('span', null, 'Account ')); const an = fbEl('span', 'sc-rep-acctnum', acct); an.dataset.noTr = '1'; h.appendChild(an); tt.appendChild(h);
-    tt.appendChild(fbEl('div', 'sub', 'This account came back ' + all.length + ' times')); const x = fbEl('button', 'x', 'Close'); x.type = 'button'; x.onclick = () => dlg.close(); hd.append(tt, x);
-    const bd = fbEl('div', 'bd');
+    const hd = fbEl('div', 'hd'), tt = fbEl('div'), bd = fbEl('div', 'bd'), x = fbEl('button', 'x', 'Close'); x.type = 'button'; x.onclick = () => dlg.close(); hd.append(tt, x);
+    const askBox = () => {
+      const box = fbEl('div', 'sc-rep-lock ask'), f = fbEl('form'), inp = fbEl('input', 'dash-select'); inp.type = 'password'; inp.autocomplete = 'off'; inp.placeholder = 'Passcode'; inp.setAttribute('aria-label', 'Passcode');
+      const go = fbEl('button', 'go', 'Unlock'); go.type = 'submit'; const msg = fbEl('span', 'msg'); msg.setAttribute('aria-live', 'polite');
+      f.onsubmit = async (e) => { e.preventDefault(); if (!inp.value) return; msg.textContent = 'Checking…'; go.disabled = true; const ok = await repUnlock(inp.value); go.disabled = false; inp.value = '';
+        if (ok) { SC.repAsk = false; SC.repAskVal = ''; repRefresh(); fill(); x.focus(); } else { msg.textContent = 'Wrong passcode'; inp.focus(); } };
+      f.append(inp, go, msg); box.append(fbEl('p', null, 'Enter the passcode to see the account number and every other repeat on this account.'), f); return box; };
+    const fill = () => {
+    tt.replaceChildren(); bd.replaceChildren();
+    const locked = !SC.repAcct; if (row && !locked) acct = repAcctOf(row);
+    let all = locked || !acct ? [] : repAll().filter((r) => repAcctOf(r) === acct).sort((a, b) => a.d1 < b.d1 ? -1 : a.d1 > b.d1 ? 1 : a.d2 < b.d2 ? -1 : a.d2 > b.d2 ? 1 : 0); if (!all.length && row) all = [row];
+    const h = fbEl('h3'); if (locked) h.textContent = 'Repeat job'; else { h.appendChild(fbEl('span', null, 'Account ')); const an = fbEl('span', 'sc-rep-acctnum', acct || '—'); an.dataset.noTr = '1'; h.appendChild(an); } tt.appendChild(h);
+    tt.appendChild(fbEl('div', 'sub', locked ? 'The two visits in this repeat' : all.length === 1 ? 'The only repeat on this account in this report' : 'This account came back ' + all.length + ' times'));
+    if (locked && repLockData()) bd.appendChild(askBox());
     let v = 0;
     all.forEach((r, i) => {
       v++; const st = fbEl('div', 'sc-rep-step' + (r.days <= 3 ? '' : r.days <= 10 ? ' mid' : ' ok'));
       const top = fbEl('div', 'top'), who = fbEl('span', 'who'); who.appendChild(SC.av(r.tech, 26)); who.appendChild(fbEl('span', null, 'Tech ' + r.tech)); if (SC.names && SC.names[r.tech]) { const nm = fbEl('span', 'nm', SC.names[r.tech]); nm.dataset.noTr = '1'; who.appendChild(nm); }
       if (r.team) who.appendChild(fbEl('span', 'sc-pill', r.team + '’s team'));
+      if (row && all.length > 1 && r.rid === row.rid) { st.classList.add('cur'); who.appendChild(fbEl('span', 'sc-pill', 'The one you picked')); }
       top.append(fbEl('span', 'n', 'Visit ' + v), who); st.appendChild(top);
       const dl = fbEl('dl', 'sc-rep-kv');
       [['Our visit', fbmd(r.d1), true], ['Type', r.type], ['First visit', r.job], ['Our fix', r.fix1], ['Came back for', r.why], ['Repeat visit', fbmd(r.d2) + ' · ' + r.days + (r.days === 1 ? ' day' : ' days') + ' later', true], ['Next tech’s fix', r.fix2]]
@@ -3288,20 +3304,24 @@ html[lang="es"] .sc-l-es, html[lang="ht"] .sc-l-ht { display: inline; }
       /* The repeat visit isn't one of our jobs in the report: show it as its own card with what that tech closed it with. */
       const last = i === all.length - 1; v++;
       const g = fbEl('div', 'sc-rep-step ghost'), gt = fbEl('div', 'top'), gw = fbEl('span', 'who');
-      const q = fbEl('span', 'sc-rep-qav', '?'); q.setAttribute('aria-hidden', 'true'); gw.append(q, fbEl('span', null, 'Another tech'));
-      gw.appendChild(fbEl('span', 'sc-pill', last ? 'Last known visit' : 'Not in this report'));
+      const q = fbEl('span', 'sc-rep-qav', '?'); q.setAttribute('aria-hidden', 'true'); gw.append(q, fbEl('span', null, locked ? 'The next visit' : 'Another tech'));
+      if (!locked) gw.appendChild(fbEl('span', 'sc-pill', last ? 'Last known visit' : 'Not in this report'));
       gt.append(fbEl('span', 'n', 'Visit ' + v), gw); g.appendChild(gt);
       const gd = fbEl('dl', 'sc-rep-kv');
       [['Visit', fbmd(r.d2) + ' · ' + r.days + (r.days === 1 ? ' day' : ' days') + ' after visit ' + (v - 1), true], ['Job type', r.job2], ['Called in for', r.why], ['Closed with', r.fix2]]
         .forEach(([k, val, tr]) => { const dd = fbEl('dd'); if (tr) dd.textContent = val; else dd.appendChild(repCode(val || '—')); gd.append(fbEl('dt', null, k), dd); });
       g.appendChild(gd);
-      g.appendChild(fbEl('div', 'gnote', last ? 'This tech isn’t on Dillon’s or Jim’s team, or their visit didn’t come back within 30 days, so the report doesn’t name them.' : 'This tech isn’t named in the report: they aren’t on Dillon’s or Jim’s team, or their visit doesn’t count for FTR.'));
+      g.appendChild(fbEl('div', 'gnote', locked ? 'If this visit was one of our jobs and came back too, the passcode shows who ran it.' : last ? 'This tech isn’t on Dillon’s or Jim’s team, or their visit didn’t come back within 30 days, so the report doesn’t name them.' : 'This tech isn’t named in the report: they aren’t on Dillon’s or Jim’s team, or their visit doesn’t count for FTR.'));
       bd.appendChild(g);
     });
-    bd.appendChild(fbEl('p', 'note', 'Repeats on both Dillon’s and Jim’s teams’ jobs are listed. Who ran a repeat visit is only known when that visit was one of those jobs and came back too.'));
+    if (!locked) bd.appendChild(fbEl('p', 'note', 'Repeats on both Dillon’s and Jim’s teams’ jobs are listed. Who ran a repeat visit is only known when that visit was one of those jobs and came back too.'));
+    const cur = bd.querySelector('.cur'); if (cur && dlg.open) requestAnimationFrame(() => cur.scrollIntoView({ block: 'nearest' }));
+    };
+    fill(); if (!bd.childElementCount) return;
     dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
-    dlg.addEventListener('close', () => { dlg.remove(); if (opener) opener.focus(); });
-    dlg.append(hd, bd); document.body.appendChild(dlg); dlg.showModal(); x.focus();
+    /* the list redraws after an unlock, so go back to the same row by its repeat, not by the old element */
+    dlg.addEventListener('close', () => { dlg.remove(); const to = row ? document.querySelector('.sc-rep-mini tr[data-rid="' + row.rid + '"]') : opener; if (to) to.focus({ preventScroll: true }); });
+    dlg.append(hd, bd); document.body.appendChild(dlg); dlg.showModal(); x.focus(); const c0 = bd.querySelector('.cur'); if (c0) c0.scrollIntoView({ block: 'nearest' });
   };
   const repChainBtn = (acct, n) => { const b = fbEl('button', 'sc-rep-chainbtn', '×' + n); b.type = 'button'; b.title = 'This account came back ' + n + ' times'; b.setAttribute('aria-label', 'This account came back ' + n + ' times');
     b.onclick = (e) => { e.stopPropagation(); repChain(acct, b); }; return b; };
@@ -3540,7 +3560,7 @@ html[lang="es"] .sc-l-es, html[lang="ht"] .sc-l-ht { display: inline; }
   });
   dash.draw('repcount', (el) => { const all = repRows(); if (!all) { el.textContent = ''; return; } const n = repFilter(all).length; el.textContent = n + (n === 1 ? ' repeat' : ' repeats'); });
   dash.draw('replist', (el) => {
-    el.replaceChildren(); const all = repRows(); if (!all) return; const rs = repFilter(all).slice();
+    const at = el.parentNode.scrollTop; el.replaceChildren(); const all = repRows(); if (!all) return; const rs = repFilter(all).slice();
     const ac = repAcctCounts(repAll());
     /* Sortable columns (Dillon, Nov 12): click a header to sort, again to reverse; default is newest return visit first, then our visit (Dillon, Dec 10).
        Dec 27: two lines to a row, and the headers stack the same way, so all of it fits beside the tech bars. */
@@ -3564,10 +3584,11 @@ html[lang="es"] .sc-l-es, html[lang="ht"] .sc-l-ht { display: inline; }
         if (a && ac.get(a) > 1) { td.classList.add('multi'); td.appendChild(repChainBtn(a, ac.get(a))); } fv.appendChild(td); }
       cell('l', r.why, r.fix2, true);
       tr.appendChild(fbEl('td', 'd' + (r.days <= 7 ? ' fast' : ''), String(r.days)));
-      tr.onclick = () => { SC.rep.tech = SC.rep.tech === r.tech ? null : r.tech; repRedraw(); }; tb.appendChild(tr); });
+      tr.dataset.rid = r.rid; tr.tabIndex = 0; tr.setAttribute('aria-haspopup', 'dialog'); tr.onclick = () => repChain('', tr, r);
+      tr.onkeydown = (e) => { if (e.target === tr && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); repChain('', tr, r); } }; tb.appendChild(tr); });
     if (!rs.length) { const tr = fbEl('tr'), td = fbEl('td', 'l', 'No repeats with these filters.'); td.colSpan = cols.length; tr.appendChild(td); tb.appendChild(tr); }
     el.append(th, tb);
-    const bx = el.parentNode, key = SC.rep.tech || ''; if (bx.dataset.tech !== key) { bx.dataset.tech = key; bx.scrollTop = 0; }
+    const bx = el.parentNode, key = SC.rep.tech || ''; if (bx.dataset.tech !== key) { bx.dataset.tech = key; bx.scrollTop = 0; } else bx.scrollTop = at;
   });
   /* ?t=<tech id> opens the Techs tab on that tech's card. */
   { const want = new URLSearchParams(location.search).get('t'); const go = () => { const t = dash.data('tech_table'); if (!want || t.status !== 'ok') return false;
@@ -3936,7 +3957,7 @@ html[lang="es"] .sc-l-es, html[lang="ht"] .sc-l-ht { display: inline; }
     'Most common fix pairs': 'Pares de códigos de reparación más comunes', 'The fix code on our visit, then the fix code the next tech used.': 'El código de reparación de nuestra visita y luego el que usó el siguiente técnico.',
     'From first visit to repeat': 'De la primera visita a la repetición', 'The job types that come back most, the fixes we used on them, and what the next tech fixed.': 'Los tipos de trabajo que más se repiten, los códigos que usamos en ellos y lo que reparó el siguiente técnico.',
     'Month over month': 'Mes a mes', 'Repeats per tech in each fiscal month, and the job type they repeated on most. The current month is still in progress.': 'Repeticiones por técnico en cada mes fiscal y el tipo de trabajo que más repitieron. El mes actual todavía está en curso.',
-    'All repeats': 'Todas las repeticiones', 'Newest first by the date of our visit. Select a row to filter to that tech.': 'Las más recientes primero, por la fecha de nuestra visita. Selecciona una fila para filtrar a ese técnico.', 'Newest first. Each row is one repeat: our visit on the left, the visit that followed on the right. Select a column name to sort, or a row to see only that tech.': 'Las más recientes primero. Cada fila es una repetición: a la izquierda nuestra visita, a la derecha la visita que siguió. Selecciona un título de columna para ordenar, o una fila para ver solo a ese técnico.',
+    'All repeats': 'Todas las repeticiones', 'Newest first by the date of our visit. Select a row to filter to that tech.': 'Las más recientes primero, por la fecha de nuestra visita. Selecciona una fila para filtrar a ese técnico.', 'Newest first. Each row is one repeat: our visit on the left, the visit that followed on the right. Select a column name to sort, or a row to see the whole chain of visits.': 'Las más recientes primero. Cada fila es una repetición: a la izquierda nuestra visita, a la derecha la visita que siguió. Selecciona un título de columna para ordenar, o una fila para ver toda la cadena de visitas.',
     '0–3 days': '0–3 días', '4–10 days': '4–10 días', '11–20 days': '11–20 días', '21–30 days': '21–30 días',
     'No fix pair shows up more than once.': 'Ningún par de códigos aparece más de una vez.', 'Repeats started as': 'Repeticiones que empezaron como', 'Our fix on those jobs': 'Nuestro código en esos trabajos',
     'Next tech’s fix': 'Código del siguiente técnico', 'Fix pairs that happened more than once': 'Pares de códigos que pasaron más de una vez', 'Their repeats, newest first': 'Sus repeticiones, las más recientes primero',
@@ -3951,6 +3972,9 @@ html[lang="es"] .sc-l-es, html[lang="ht"] .sc-l-ht { display: inline; }
     'This tech isn’t named in the report: they aren’t on Dillon’s or Jim’s team, or their visit doesn’t count for FTR.': 'El reporte no nombra a este técnico: no está en el equipo de Dillon ni en el de Jim, o su visita no cuenta para el FTR.',
     'Where repeats come from': 'De dónde vienen las repeticiones', 'Each ribbon is a group of repeats: from the job type of our visit to the fix code the next tech closed it with. Thicker means more repeats. Select a job type to filter the page to it.': 'Cada cinta es un grupo de repeticiones: del tipo de trabajo de nuestra visita al código con que lo cerró el siguiente técnico. Más gruesa significa más repeticiones. Selecciona un tipo de trabajo para filtrar la página.',
     'Job type of our visit': 'Tipo de trabajo de nuestra visita', 'repeat': 'repetición', 'repeats': 'repeticiones', 'Under each job type: the next tech’s most common fix code.': 'Debajo de cada tipo de trabajo: el código más común del siguiente técnico.',
+    'Repeat job': 'Trabajo repetido', 'The two visits in this repeat': 'Las dos visitas de esta repetición', 'The only repeat on this account in this report': 'La única repetición de esta cuenta en este reporte', 'The one you picked': 'La que elegiste', 'The next visit': 'La siguiente visita',
+    'Enter the passcode to see the account number and every other repeat on this account.': 'Escribe el código para ver el número de cuenta y todas las demás repeticiones de esta cuenta.',
+    'If this visit was one of our jobs and came back too, the passcode shows who ran it.': 'Si esta visita fue uno de nuestros trabajos y también volvió, el código muestra quién la hizo.',
     'Account history': 'Historial de la cuenta', 'Repeat visit': 'Visita de repetición', 'Repeats on both Dillon’s and Jim’s teams’ jobs are listed. Who ran a repeat visit is only known when that visit was one of those jobs and came back too.': 'Se muestran las repeticiones en trabajos de los equipos de Dillon y de Jim. Quién hizo una visita de repetición solo se sabe cuando esa visita fue uno de esos trabajos y también volvió.', 'Jim’s team': 'Equipo de Jim', 'Dillon’s team': 'Equipo de Dillon',
     'Account': 'Cuenta', '🔒 Show account numbers': '🔒 Mostrar números de cuenta', '🔓 Account numbers shown': '🔓 Números de cuenta visibles', 'Hide account numbers': 'Ocultar números de cuenta',
     'Passcode': 'Código', 'Unlock': 'Desbloquear', 'Checking…': 'Verificando…', 'Wrong passcode': 'Código incorrecto',
@@ -4075,7 +4099,7 @@ html[lang="es"] .sc-l-es, html[lang="ht"] .sc-l-ht { display: inline; }
     'Most common fix pairs': 'Pè kòd reparasyon ki pi komen', 'The fix code on our visit, then the fix code the next tech used.': 'Kòd reparasyon nan vizit nou an, epi kòd lòt teknisyen an te itilize apre.',
     'From first visit to repeat': 'Soti nan premye vizit la rive nan repetisyon an', 'The job types that come back most, the fixes we used on them, and what the next tech fixed.': 'Kalite travay ki tounen pi plis, kòd nou te itilize sou yo, ak sa lòt teknisyen an te repare.',
     'Month over month': 'Mwa apre mwa', 'Repeats per tech in each fiscal month, and the job type they repeated on most. The current month is still in progress.': 'Repetisyon pa teknisyen nan chak mwa fiskal, ak kalite travay ki repete pi plis. Mwa sa a poko fini.',
-    'All repeats': 'Tout repetisyon yo', 'Newest first by the date of our visit. Select a row to filter to that tech.': 'Pi resan an an premye, dapre dat vizit nou an. Chwazi yon liy pou wè teknisyen sa a sèlman.', 'Newest first. Each row is one repeat: our visit on the left, the visit that followed on the right. Select a column name to sort, or a row to see only that tech.': 'Pi resan yo an premye. Chak liy se yon repetisyon: vizit nou an agoch, vizit ki te vini apre a adwat. Chwazi non yon kolòn pou klase, oswa yon liy pou wè teknisyen sa a sèlman.',
+    'All repeats': 'Tout repetisyon yo', 'Newest first by the date of our visit. Select a row to filter to that tech.': 'Pi resan an an premye, dapre dat vizit nou an. Chwazi yon liy pou wè teknisyen sa a sèlman.', 'Newest first. Each row is one repeat: our visit on the left, the visit that followed on the right. Select a column name to sort, or a row to see the whole chain of visits.': 'Pi resan yo an premye. Chak liy se yon repetisyon: vizit nou an agoch, vizit ki te vini apre a adwat. Chwazi non yon kolòn pou klase, oswa yon liy pou wè tout chèn vizit yo.',
     '0–3 days': '0–3 jou', '4–10 days': '4–10 jou', '11–20 days': '11–20 jou', '21–30 days': '21–30 jou',
     'No fix pair shows up more than once.': 'Pa gen okenn pè kòd ki parèt plis pase yon fwa.', 'Repeats started as': 'Repetisyon ki te kòmanse kòm', 'Our fix on those jobs': 'Kòd nou sou travay sa yo',
     'Next tech’s fix': 'Kòd lòt teknisyen an', 'Fix pairs that happened more than once': 'Pè kòd ki rive plis pase yon fwa', 'Their repeats, newest first': 'Repetisyon li yo, pi resan an an premye',
@@ -4090,6 +4114,9 @@ html[lang="es"] .sc-l-es, html[lang="ht"] .sc-l-ht { display: inline; }
     'This tech isn’t named in the report: they aren’t on Dillon’s or Jim’s team, or their visit doesn’t count for FTR.': 'Rapò a pa nonmen teknisyen sa a: li pa nan ekip Dillon oswa ekip Jim, oswa vizit li pa konte pou FTR.',
     'Where repeats come from': 'Kote repetisyon yo soti', 'Each ribbon is a group of repeats: from the job type of our visit to the fix code the next tech closed it with. Thicker means more repeats. Select a job type to filter the page to it.': 'Chak riban se yon gwoup repetisyon: soti nan kalite travay vizit nou an rive nan kòd lòt teknisyen an te fèmen l ak li. Pi epè vle di plis repetisyon. Chwazi yon kalite travay pou filtre paj la.',
     'Job type of our visit': 'Kalite travay vizit nou an', 'repeat': 'repetisyon', 'repeats': 'repetisyon', 'Under each job type: the next tech’s most common fix code.': 'Anba chak kalite travay: kòd lòt teknisyen an itilize pi souvan an.',
+    'Repeat job': 'Travay ki repete', 'The two visits in this repeat': 'De vizit nan repetisyon sa a', 'The only repeat on this account in this report': 'Sèl repetisyon sou kont sa a nan rapò sa a', 'The one you picked': 'Sa ou chwazi a', 'The next visit': 'Pwochen vizit la',
+    'Enter the passcode to see the account number and every other repeat on this account.': 'Antre kòd la pou wè nimewo kont lan ak tout lòt repetisyon sou kont sa a.',
+    'If this visit was one of our jobs and came back too, the passcode shows who ran it.': 'Si vizit sa a te youn nan travay nou yo epi li te tounen tou, kòd la montre kiyès ki te fè l.',
     'Account history': 'Istwa kont lan', 'Repeat visit': 'Vizit repetisyon', 'Repeats on both Dillon’s and Jim’s teams’ jobs are listed. Who ran a repeat visit is only known when that visit was one of those jobs and came back too.': 'Repetisyon sou travay ekip Dillon ak ekip Jim parèt isit la. Nou konnen kiyès ki te fè yon vizit repetisyon sèlman lè vizit sa a te youn nan travay sa yo epi li te tounen tou.', 'Jim’s team': 'Ekip Jim', 'Dillon’s team': 'Ekip Dillon',
     'Account': 'Kont', '🔒 Show account numbers': '🔒 Montre nimewo kont yo', '🔓 Account numbers shown': '🔓 Nimewo kont yo parèt', 'Hide account numbers': 'Kache nimewo kont yo',
     'Passcode': 'Kòd', 'Unlock': 'Debloke', 'Checking…': 'N ap verifye…', 'Wrong passcode': 'Kòd la pa bon',
