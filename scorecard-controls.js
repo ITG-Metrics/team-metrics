@@ -28,7 +28,7 @@ function run(){
  if(a){var jim=/jim/i.test(location.pathname)||!/jim\.html/.test(a.getAttribute('href')||''),face=function(f){return'<img src="'+B+'avatars/'+f+'.jpg" alt="" width="22" height="22">'};
   var t=mk('div','sx-seg sx-team'+(jim?' r':''),'<i></i><button type="button">'+face('dillon-switch')+'<span>Dillon</span></button><button type="button">'+face('jim')+'<span>Jim</span></button>');
   t.setAttribute('role','group');t.setAttribute('aria-label','Team');t.setAttribute('data-no-tr','');
-  [].forEach.call(t.querySelectorAll('button'),function(b,i){var cur=!!i===jim;b.setAttribute('aria-pressed',cur);b.onclick=function(){if(cur)return;t.classList.toggle('r',!!i);setTimeout(function(){a.click()},still?0:230)}});
+  [].forEach.call(t.querySelectorAll('button'),function(b,i){var cur=!!i===jim;b.setAttribute('aria-pressed',cur);b.onclick=function(){if(cur)return;t.classList.toggle('r',!!i);setTimeout(function(){/* stay on the same tab on the other team's page (Dillon, Dec 27) */var on=D.querySelector('.sc-tab[aria-selected=true]');if(on)a.href=a.href.split('#')[0]+'#'+on.dataset.page;a.click()},still?0:230)}});
   addEventListener('pageshow',function(){t.classList.toggle('r',jim)});nav.parentNode.insertBefore(t,nav)}
 }
 /* Phones (Dec 24, Dillon: the tabs were too dense): the pages sit in a bar along the bottom, like Homerun. The rest and Field tools are under More.
