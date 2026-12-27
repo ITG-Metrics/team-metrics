@@ -1458,6 +1458,9 @@ section.mod.xmt .card{grid-column:1/-1 !important}
     .tl-rec .tl-tx{min-width:0} .tl-alt-ph{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:8px} .tl-alt-ph figure{margin:0;background:#fff;border-radius:8px;padding:6px;text-align:center} .tl-alt-ph img{width:100%;height:84px;object-fit:contain} .tl-alt-ph figcaption{font-size:13px;font-weight:600;color:#333;margin-top:2px}
     @media(max-width:600px){.tl-rec{flex-wrap:wrap} .tl-rec .tl-tx{flex-basis:100%} .tl-rec .tl-ph{flex:1 1 100%;min-height:150px;max-height:190px} .tl-alt-ph{grid-template-columns:repeat(2,minmax(0,1fr))}}
     @media(max-width:600px){.tl-ph{flex-basis:128px;min-height:128px} .tl-tx{padding:9px 10px 10px} .tl-n{font-size:15px} .tl-tx p{font-size:13px} .tl-buy a{font-size:13px;padding:6px 10px}}
+    .tl-ord{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px} .tl-ord>div{border:1px solid var(--line);border-radius:8px;background:var(--panel2);padding:12px 14px;display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+    .tl-ord p{margin:4px 0 0;font-size:15px} .tl-ord ol{margin:8px 0 0;padding-left:20px;font-size:15px} .tl-ord li{margin:0 0 12px} .tl-ord li:last-child{margin-bottom:0} .tl-ord .tl-buy{margin-top:8px;justify-content:flex-start}
+    @media(max-width:900px){.tl-ord{grid-template-columns:minmax(0,1fr)}}
     html.v2 #m-tools .tl-grid>.tl-card.tl-duo{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;align-items:stretch}
     .tl-opt{display:flex;min-width:0} .tl-opt+.tl-opt{border-left:1px solid var(--line)} .tl-duo .tl-opt .tl-ph{flex:0 0 130px} .tl-o{font-size:13px;font-weight:600;color:var(--mut);margin-bottom:3px}
     @media(max-width:900px){html.v2 #m-tools .tl-grid>.tl-card.tl-duo{grid-template-columns:minmax(0,1fr)!important} .tl-opt+.tl-opt{border-left:0;border-top:1px solid var(--line)} .tl-duo .tl-opt .tl-ph{flex-basis:84px}}
@@ -1468,8 +1471,11 @@ section.mod.xmt .card{grid-column:1/-1 !important}
 
   <div class="card" style="grid-column:1/-1">
     <h3>The kit at a glance</h3>
-    <div class="tl-sum"><div><b>21</b>tools</div><div><b>about $677</b>for the whole kit</div><div><b>1</b>wish list to order it all</div></div>
-    <div class="tl-buy" style="justify-content:flex-start;margin-top:12px"><a href="https://a.co/0anXZ7Bl" target="_blank" rel="noopener">🛒 Get the whole kit: Amazon wish list ↗</a></div>
+    <div class="tl-sum"><div><b>21</b>tools</div><div><b>about $677</b>with the full coax kit</div><div><b>about $80 less</b>with the lower-cost coax tools</div></div>
+    <div class="tl-ord">
+      <div><span class="tl-o">Option 1 · Full kit</span><b class="tl-n">Everything, with the Jonard TK-83 coax kit</b><p>About $677. One list: add everything to your cart and check out.</p><div class="tl-buy"><a href="https://a.co/0anXZ7Bl" target="_blank" rel="noopener">Order with the full coax kit ↗</a></div></div>
+      <div><span class="tl-o">Option 2 · Lower cost</span><b class="tl-n">Everything, with the lower-cost coax tools</b><p>About $80 less. No pouch, flashlight or torque wrench. It takes two lists:</p><ol><li>Add everything on the main list to your cart.<div class="tl-buy"><a href="https://a.co/0anXZ7Bl" target="_blank" rel="noopener">Open the main list ↗</a></div></li><li>In your cart, <b>delete the Jonard TK-83 coax kit and the 7/16&quot; wrench</b>. The next list replaces both.</li><li>Add everything on the lower-cost coax list, then check out.<div class="tl-buy"><a href="https://a.co/0b1SXWzN" target="_blank" rel="noopener">Open the lower-cost coax list ↗</a></div></li></ol></div>
+    </div>
     <p style="font-size:12.5px;margin-top:10px">Prices are what Amazon showed in December 2026 and change often. Links open Amazon in a new tab.</p>
   </div>
 
@@ -1516,8 +1522,11 @@ section.mod.xmt .card{grid-column:1/-1 !important}
 
   <div class="card" style="grid-column:1/-1">
     <h3>🛒 Order the whole kit</h3>
-    <p style="font-size:13.5px">Every tool in the list above is on one Amazon wish list, so you can add them all to your cart at once.</p>
-    <div class="tl-buy" style="justify-content:flex-start;margin-top:12px"><a href="https://a.co/0anXZ7Bl" target="_blank" rel="noopener">🛒 Get the whole kit: Amazon wish list ↗</a></div>
+    <p style="font-size:13.5px">Pick one option so you don't buy anything twice or leave anything out.</p>
+    <div class="tl-ord">
+      <div><span class="tl-o">Option 1 · Full kit</span><b class="tl-n">Everything, with the Jonard TK-83 coax kit</b><p>About $677. One list: add everything to your cart and check out.</p><div class="tl-buy"><a href="https://a.co/0anXZ7Bl" target="_blank" rel="noopener">Order with the full coax kit ↗</a></div></div>
+      <div><span class="tl-o">Option 2 · Lower cost</span><b class="tl-n">Everything, with the lower-cost coax tools</b><p>About $80 less. No pouch, flashlight or torque wrench. It takes two lists:</p><ol><li>Add everything on the main list to your cart.<div class="tl-buy"><a href="https://a.co/0anXZ7Bl" target="_blank" rel="noopener">Open the main list ↗</a></div></li><li>In your cart, <b>delete the Jonard TK-83 coax kit and the 7/16&quot; wrench</b>. The next list replaces both.</li><li>Add everything on the lower-cost coax list, then check out.<div class="tl-buy"><a href="https://a.co/0b1SXWzN" target="_blank" rel="noopener">Open the lower-cost coax list ↗</a></div></li></ol></div>
+    </div>
   </div>
 
   <div class="take">Check your kit before every shift. <span class="k">The right tool is the difference between a fitting that holds and a repeat.</span></div>
