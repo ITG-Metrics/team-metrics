@@ -3506,9 +3506,6 @@ new MutationObserver(draw2).observe(document.documentElement,{attributes:true,at
     .md-svg{width:100%;height:auto;display:block}
     .md-svg text{font:600 12.5px system-ui,sans-serif;fill:var(--ink)} .md-svg .s{font-size:11px;font-weight:500;fill:var(--mut)}
     .tn-wrap{margin-top:12px;border-radius:8px;background:var(--panel2);border:1px solid var(--line);padding:10px}
-    .tn-bars{display:flex;gap:3px;align-items:flex-end;height:34px}
-    .tn-bars i{width:9px;border-radius:2px;background:var(--line);transition:background .2s}
-    .tn-bars i.on{background:#10a86a} .tn-bars i.on.hi{background:#f59e0b}
     .tn-row{display:flex;align-items:center;gap:12px;margin-top:6px;flex-wrap:wrap}
     .tn-msg>span{display:none;font-size:13px;font-weight:600} .tn-msg>span.on{display:inline}
     .tn-row button{font-size:13px;padding:6px 10px;border-radius:8px}
@@ -3596,40 +3593,41 @@ new MutationObserver(draw2).observe(document.documentElement,{attributes:true,at
 
   <div class="card" style="grid-column:1/-1">
     <h3>Encuentra la línea de la unidad en la caja</h3>
-    <p style="margin:0 0 6px"><b>¿Tiene la etiqueta con el número de unidad?</b> Confírmalo y listo. <b>¿No tiene etiqueta?</b> Búscala con el toner. Nunca adivines, y nunca desconectes una línea para "ver qué se cae".</p>
+    <p style="margin:0 0 6px"><b>¿Tiene la etiqueta con el número de unidad?</b> Confírmalo y listo. <b>¿No tiene etiqueta?</b> Sigue este orden, para que desconectar a un vecino sea lo último que intentes. Nunca adivines, y nunca desconectes líneas solo para ver quién se queda sin servicio.</p>
     <div class="md-steps">
-      <div><span><b>En la unidad,</b> desconecta el equipo del cliente y conecta el <b>generador de tono</b> al coaxial en la placa de pared donde entra la línea. Si tiene pinzas, pon una en el conductor central y otra en el conector, sin que se toquen.</span></div>
-      <div><span><b>En la caja,</b> toca cada conector con la <b>sonda</b>, no solo el forro: la malla deja casi todo el tono dentro del cable. La línea de la unidad es la que tiene el tono más fuerte y claro.</span></div>
-      <div><span><b>Confírmalo.</b> Si la línea está suelta, toca el pin central, donde el tono es más fuerte. Si está conectada, déjala puesta y toca el conector. Compáralo con las líneas de al lado, para no seguir el tono que se pasa al cable de un vecino.</span></div>
+      <div><span><b>Revisa si hay señal en la placa de pared</b> con tu medidor. <b>Sin señal:</b> la línea probablemente está suelta en la caja, o dañada. <b>Con señal:</b> ya está conectada, y en la mayoría de los trabajos no hace falta buscarla.</span></div>
+      <div><span><b>Pon la punta remota del probador de bolsillo en la línea</b> en la placa de pared, con el equipo del cliente desconectado.</span></div>
+      <div><span><b>En la caja, prueba primero las líneas sueltas,</b> una por una, hasta que una suene. Así nadie pierde el servicio.</span></div>
+      <div><span><b>¿Todavía tienes que encontrarla y está conectada?</b> Sáltate todas las que tienen etiqueta. Desconecta <b>una línea sin etiqueta a la vez</b>, prueba el cable, y vuelve a ponerla en el mismo puerto, apretada con llave, antes de tocar la siguiente. Hazlo rápido: cada una es el internet, la TV y el teléfono de un vecino.</span></div>
       <div><span><b>Ponle la etiqueta</b> con el número de unidad antes de hacer cualquier otra cosa, para que el próximo técnico no tenga que buscarla otra vez.</span></div>
     </div>
-    <p style="margin:10px 0 0"><b>¿Solo tienes un probador de bolsillo?</b> Prueba las líneas sueltas una por una hasta que suene. Es más lento, pero funciona. No desconectes una línea que está conectada para probarla: probablemente es el servicio de un vecino.</p>
     <div class="tn-wrap" id="tn">
-      <svg class="md-svg" viewBox="0 0 760 210" role="img" aria-label="Animación: una sonda pasa por seis drops en el lockbox; el drop de la unidad tiene el tono más fuerte">
+      <svg class="md-svg" viewBox="0 0 760 214" role="img" aria-label="Animación: un probador de bolsillo revisa las tres líneas sueltas del lockbox una por una; la tercera suena. Las tres líneas con etiqueta en el tap no se tocan">
         <rect x="10" y="40" width="150" height="120" rx="12" fill="color-mix(in srgb,#2f8fd6 12%,transparent)" stroke="#2f6fd6"/>
-        <rect x="55" y="70" width="60" height="60" rx="6" fill="#fff" stroke="#9aa4ad"/><circle cx="85" cy="100" r="7" fill="#b9c0c7"/>
-        <rect x="70" y="140" width="34" height="18" rx="4" fill="#f5b301" stroke="#9a6f00"/>
-        <text x="85" y="30" text-anchor="middle">Placa de la unidad 204</text><text x="85" y="182" text-anchor="middle" class="s">generador de tono encendido</text>
-        <path id="tn-wire" d="M160 100 C 240 100 250 60 330 60 L 520 60" fill="none" stroke="#f5b301" stroke-width="2" stroke-dasharray="5 7"/>
+        <rect x="55" y="64" width="60" height="60" rx="6" fill="#fff" stroke="#9aa4ad"/><circle cx="85" cy="94" r="7" fill="#b9c0c7"/>
+        <rect x="72" y="132" width="26" height="18" rx="4" fill="#f5b301" stroke="#9a6f00"/>
+        <text x="85" y="30" text-anchor="middle">Placa de la unidad 204</text><text x="85" y="182" text-anchor="middle" class="s">punta remota del probador</text>
         <rect x="320" y="20" width="430" height="180" rx="14" fill="color-mix(in srgb,#e9e3d3 45%,transparent)" stroke="#b9ae93"/>
         <text x="535" y="14" text-anchor="middle">Lockbox</text>
-        <g id="tn-drops" stroke="#2b2b2b" stroke-width="5"><path d="M370 60 V190"/><path d="M430 60 V190"/><path d="M490 60 V190"/><path d="M550 60 V190"/><path d="M610 60 V190"/><path d="M670 60 V190"/></g>
-        <path d="M520 60 L550 60" stroke="#f5b301" stroke-width="2" stroke-dasharray="5 7"/>
-        <g id="tn-probe"><path d="M0 0 L-6 -40 L6 -40 Z" fill="#e0583e"/><rect x="-7" y="-80" width="14" height="42" rx="5" fill="#333"/></g>
+        <path d="M98 141 H205 V208 H550 V196" fill="none" stroke="#f5b301" stroke-width="2" stroke-dasharray="5 7"/>
+        <rect x="340" y="28" width="390" height="20" rx="5" fill="#c9ced3" stroke="#6b737b"/><text x="535" y="42" text-anchor="middle" class="s" style="fill:#22303a">Tap</text>
+        <g stroke="#2b2b2b" stroke-width="5"><path d="M370 48 V194"/><path d="M610 48 V194"/><path d="M670 48 V194"/><path d="M430 128 V194"/><path d="M490 128 V194"/><path d="M550 128 V194"/></g>
+        <g fill="#c7ccd1" stroke="#6b737b"><rect x="423" y="118" width="14" height="13" rx="2"/><rect x="483" y="118" width="14" height="13" rx="2"/><rect x="543" y="118" width="14" height="13" rx="2"/></g>
+        <g fill="#7c3aed"><rect x="358" y="146" width="24" height="14" rx="3"/><rect x="598" y="146" width="24" height="14" rx="3"/><rect x="658" y="146" width="24" height="14" rx="3"/></g>
+        <g id="tn-probe"><rect x="-3" y="-12" width="6" height="12" fill="#8b949c"/><rect x="-10" y="-54" width="20" height="43" rx="5" fill="#333"/><circle id="tn-led" cx="0" cy="-42" r="5" fill="#6b7a90"/></g>
       </svg>
-      <div class="tn-row"><div class="tn-bars" id="tn-bars"><i style="height:20%"></i><i style="height:35%"></i><i style="height:50%"></i><i style="height:65%"></i><i style="height:80%"></i><i style="height:100%"></i></div>
-        <div class="tn-msg" id="tn-msg"><span data-m="0">Tono débil. No es este.</span><span data-m="1">Tono débil. Sigue buscando.</span><span data-m="2">Un poco de tono: es el que se pasa del cable de al lado.</span><span data-m="3">✅ El tono más fuerte: este es el drop de la unidad 204. Ponle la etiqueta.</span><span data-m="4">Algo de tono: se pasa del drop de al lado. No es este.</span><span data-m="5">Tono débil. No es este.</span></div>
+      <div class="tn-row"><div class="tn-msg" id="tn-msg"><span data-m="0">Línea suelta. No suena: no es esta.</span><span data-m="1">Línea suelta. No suena: no es esta.</span><span data-m="2">✅ ¡Suena! Esta es la línea de la unidad 204. Ponle la etiqueta. Las líneas con etiqueta en el tap no se tocaron.</span></div>
         <button type="button" id="tn-btn">⏸ Pausa</button></div>
     </div>
   </div>
 
   <div class="card" style="grid-column:1/-1" data-tool="mdu">
     <h3>Antes de cerrar el lockbox</h3>
-    <p style="margin:0">La caja se comparte, así que <b>toca solo la línea de tu unidad</b>. Revisa esta lista antes de cerrarla con llave:</p>
+    <p style="margin:0">La caja se comparte, así que <b>deja las demás líneas como las encontraste</b>. Revisa esta lista antes de cerrarla con llave:</p>
     <div class="md-chk">
       <label><input type="checkbox"><span><b>Tu drop tiene etiqueta</b> con el número de unidad.</span></label>
       <label><input type="checkbox"><span><b>Todos los puertos abiertos están terminados,</b> incluidos los que abriste.</span></label>
-      <label><input type="checkbox"><span><b>Cables de otras unidades sin tocar:</b> nada movido, nada flojo.</span></label>
+      <label><input type="checkbox"><span><b>Cables de otras unidades en su lugar:</b> cada línea que desconectaste está en su mismo puerto, apretada con llave, y nada quedó flojo.</span></label>
       <label><input type="checkbox"><span><b>Conectores apretados</b> en tu drop en el tap.</span></label>
       <label><input type="checkbox"><span><b>Lockbox cerrado con llave,</b> puerta cerrada como la encontraste.</span></label>
       <label><input type="checkbox"><span><b>Llaves o códigos devueltos</b> a la oficina o a la administración.</span></label>
@@ -3643,7 +3641,7 @@ new MutationObserver(draw2).observe(document.documentElement,{attributes:true,at
         <div class="collist plain">
           <div><b>Busca la placa de pared que tiene más de un coaxial detrás.</b> Casi siempre es donde entra la línea de la caja: un cable es el <b>drop</b> y los demás son <b>jumps</b> a los otros cuartos (a veces en cadena de un cuarto a otro).</div>
           <div><b>Las unidades pequeñas pueden ser más sencillas.</b> Un apartamento de una habitación puede tener una sola línea, o la sala y la habitación comparten una pared y la línea solo pasa a la placa del otro lado.</div>
-          <div><b>¿No sabes cuál es cuál?</b> Usa el toner. Con el tono en la línea de la caja, el cable de la placa que suena es el drop.</div>
+          <div><b>¿No sabes cuál es cuál?</b> Pruébalo. Con la punta remota del probador en tu línea en la caja, el cable de la placa que suena es el drop.</div>
         </div>
       </div>
       <figure class="md-fig" style="max-width:300px;justify-self:center"><img src="training-img/mdu-wall-plate.jpg?v=1c63f85a" alt="Caja de pared abierta con dos coaxiales unidos por un barrel detrás de la placa" loading="lazy" width="600" height="800"><figcaption>Dos coaxiales detrás de una placa, unidos con un barrel: el drop de la caja y el jump a otro cuarto.</figcaption></figure>
@@ -3656,12 +3654,12 @@ new MutationObserver(draw2).observe(document.documentElement,{attributes:true,at
         <g font-weight="800"><text x="95" y="60" text-anchor="middle">A</text><text x="115" y="60" text-anchor="middle">B</text><text x="135" y="60" text-anchor="middle">C</text></g>
       </svg>
       <div>
-        <b>Pruébalo: tres cables detrás de la placa.</b> El generador de tono está en la línea de esta unidad, abajo en el lockbox. Toca cada cable con la sonda. ¿Cuál es el drop?
-        <div class="df-btns" id="df-btns"><button type="button" data-c="A">Sonda A</button><button type="button" data-c="B">Sonda B</button><button type="button" data-c="C">Sonda C</button></div>
+        <b>Pruébalo: tres cables detrás de la placa.</b> La punta remota del probador está en la línea de esta unidad, abajo en el lockbox. Prueba cada cable. ¿Cuál es el drop?
+        <div class="df-btns" id="df-btns"><button type="button" data-c="A">Probar A</button><button type="button" data-c="B">Probar B</button><button type="button" data-c="C">Probar C</button></div>
         <div class="df-out" id="df-out">
-          <div class="q" data-c="A">🔈 Silencio. A va a la habitación: es un jump.</div>
-          <div class="g" data-c="B">🔊 ¡Tono fuerte! B es el drop que viene del lockbox. Todo lo demás en esta placa son jumps.</div>
-          <div class="q" data-c="C">🔈 Silencio. C va a la segunda habitación: otro jump.</div>
+          <div class="q" data-c="A">🔈 No suena. A va a la habitación: es un jump.</div>
+          <div class="g" data-c="B">🔊 ¡Suena! B es el drop que viene del lockbox. Todo lo demás en esta placa son jumps.</div>
+          <div class="q" data-c="C">🔈 No suena. C va a la segunda habitación: otro jump.</div>
         </div>
       </div>
     </div>
@@ -3669,7 +3667,7 @@ new MutationObserver(draw2).observe(document.documentElement,{attributes:true,at
 
   <div class="card" style="grid-column:1/-1">
     <h3>¿El módem va en otro cuarto? Prueba toda la cadena</h3>
-    <p style="margin:0">Si el módem va en un cuarto distinto al que entra el drop, <b>busca con el toner el jump</b> a ese cuarto para saber que estás en el cable correcto, revisa los conectores en los dos extremos y cambia lo que esté dañado. Luego haz el <span class="k">ingress scan en cada tramo</span> de la ruta, no solo en la caja:</p>
+    <p style="margin:0">Si el módem va en un cuarto distinto al que entra el drop, <b>prueba el jump</b> a ese cuarto con el probador de bolsillo para saber que estás en el cable correcto, revisa los conectores en los dos extremos y cambia lo que esté dañado. Luego haz el <span class="k">ingress scan en cada tramo</span> de la ruta, no solo en la caja:</p>
     <svg class="md-path" viewBox="0 0 760 150" role="img" aria-label="Ruta del tap del lockbox por el drop hasta la placa central, y luego el jump hasta la salida que alimenta el módem, con tres puntos de escaneo">
       <rect x="10" y="40" width="120" height="60" rx="10" fill="color-mix(in srgb,#f59e0b 18%,transparent)" stroke="#d48806"/><text x="70" y="68" text-anchor="middle">Tap del lockbox</text><text x="70" y="86" text-anchor="middle" class="s">en el cuarto de medidores</text>
       <line x1="130" y1="70" x2="290" y2="70" stroke="#2b2b2b" stroke-width="5"/><text x="215" y="58" text-anchor="middle" class="s">drop</text>
@@ -3688,24 +3686,24 @@ new MutationObserver(draw2).observe(document.documentElement,{attributes:true,at
   <div class="card" style="grid-column:1/-1">
     <h3>Problemas comunes en MDU</h3>
     <div class="md-prob">
-      <div><b>Drop sin etiqueta, o con la etiqueta equivocada</b>Las etiquetas viejas se borran y las unidades cambian de número. <em>Solución:</em> búscalo con el toner siempre que tengas duda, y ponle etiqueta nueva.</div>
-      <div><b>Se aflojó la línea de un vecino</b>Es fácil que pase en una caja apretada. <em>Solución:</em> toca solo tu línea, y revisa que todos los drops de alrededor sigan bien conectados antes de cerrar.</div>
+      <div><b>Drop sin etiqueta, o con la etiqueta equivocada</b>Las etiquetas viejas se borran y las unidades cambian de número. <em>Solución:</em> pruébalo siempre que tengas duda, y ponle etiqueta nueva.</div>
+      <div><b>Se aflojó la línea de un vecino</b>Es fácil que pase en una caja apretada. <em>Solución:</em> mueve lo menos posible, y revisa que todos los drops de alrededor sigan bien conectados antes de cerrar.</div>
       <div><b>Pata de splitter abierta dentro de la unidad</b>Un puerto abierto detrás de una placa deja entrar ingress. <em>Solución:</em> termínalo, o quita el splitter si ese cuarto no necesita servicio.</div>
       <div><b>Jumps viejos de RG59 entre cuartos</b>El cable más delgado y viejo pierde más y deja entrar ruido. <em>Solución:</em> escanéalo, y cámbialo por RG6 si el módem va en ese tramo.</div>
       <div><b>No hay puerto libre en el tap</b>Todos los puertos están en uso. <em>Solución:</em> no desconectes a otro para hacer espacio. Llama a tu sup.</div>
       <div><b>No puedes entrar al cuarto de medidores</b>La oficina está cerrada y nadie contesta. <em>Solución:</em> llama a la administración, luego a tu sup, y anótalo en el trabajo. Nunca lo fuerces.</div>
     </div>
   </div>
-  <div class="take">En un MDU la caja se comparte. <span class="k">Entra de la forma correcta, busca y etiqueta tu línea, toca solo la tuya y escanea toda la ruta hasta el módem.</span></div>
+  <div class="take">En un MDU la caja se comparte. <span class="k">Entra de la forma correcta, busca y etiqueta tu línea, vuelve a conectar lo que desconectes y escanea toda la ruta hasta el módem.</span></div>
   <button class="scriptbtn" data-script="s-mdu" style="margin-top:14px">🎙 Guion de la narración</button>
-  <div class="script" id="s-mdu"><span class="lbl">Módulo 2.5 · ~1:30</span><p>Los apartamentos y condominios comparten cableado, así que un error en la caja puede dejar sin servicio a un vecino. Hazlo en orden.</p><p>Primero, entra de la forma correcta. Empieza en la oficina de alquiler. Si está cerrada, llama al número de administración o de mantenimiento, que normalmente está en la entrada o en la puerta del cuarto de medidores. Nunca fuerces una cerradura, y deja todo como lo encontraste.</p><p>Luego, encuentra la caja. En el sur de Florida normalmente está en un cuarto de medidores en la planta baja, en un clóset al final de cada pasillo, en un clóset de servicios al lado de la puerta de la unidad, o en una pared exterior junto a los medidores eléctricos.</p><p>Después, encuentra tu línea. Si tiene la etiqueta con el número de unidad, confírmalo. Si no, pon el generador de tono en la línea en la placa de pared de la unidad, y pasa la sonda por los drops de la caja hasta encontrar el tono más fuerte. Ponle la etiqueta antes de hacer cualquier otra cosa.</p><p>Dentro de la unidad, la placa de pared que tiene más de un coaxial detrás normalmente es donde entra el drop. Los demás son jumps a los otros cuartos. Si el módem va en otro cuarto, busca el jump con el generador de tono, y haz tu escaneo de ingress en el tap, al final del drop, y en la salida que alimenta el módem.</p><p>Antes de cerrar la caja, revisa tu etiqueta, termina los puertos abiertos, y toca solo tu línea.</p></div>
+  <div class="script" id="s-mdu"><span class="lbl">Módulo 2.5 · ~1:30</span><p>Los apartamentos y condominios comparten cableado, así que un error en la caja puede dejar sin servicio a un vecino. Hazlo en orden.</p><p>Primero, entra de la forma correcta. Empieza en la oficina de alquiler. Si está cerrada, llama al número de administración o de mantenimiento, que normalmente está en la entrada o en la puerta del cuarto de medidores. Nunca fuerces una cerradura, y deja todo como lo encontraste.</p><p>Luego, encuentra la caja. En el sur de Florida normalmente está en un cuarto de medidores en la planta baja, en un clóset al final de cada pasillo, en un clóset de servicios al lado de la puerta de la unidad, o en una pared exterior junto a los medidores eléctricos.</p><p>Después, encuentra tu línea. Si tiene la etiqueta con el número de unidad, confírmalo. Si no, primero revisa si hay señal en la placa de pared. Si no hay señal, normalmente la línea está suelta en la caja. Pon la punta remota del probador en la línea en la placa de pared, y prueba las líneas sueltas de la caja, una por una, hasta que una suene. Si tu línea está conectada y todavía tienes que encontrarla, sáltate las que tienen etiqueta, desconecta una línea sin etiqueta a la vez, y vuelve a apretarla antes de la siguiente. Luego ponle la etiqueta a la tuya antes de hacer cualquier otra cosa.</p><p>Dentro de la unidad, la placa de pared que tiene más de un coaxial detrás normalmente es donde entra el drop. Los demás son jumps a los otros cuartos. Si el módem va en otro cuarto, prueba el jump, y haz tu escaneo de ingress en el tap, al final del drop, y en la salida que alimenta el módem.</p><p>Antes de cerrar la caja, revisa tu etiqueta, termina los puertos abiertos, y asegúrate de que cada línea que desconectaste quedó puesta y apretada.</p></div>
   <script>(function(){
     var root=document.getElementById('tn'); if(root){
-      var X=[370,430,490,550,610,670],LV=[1,1,2,6,3,1],i=0,run=!matchMedia('(prefers-reduced-motion: reduce)').matches,t;
-      var pr=document.getElementById('tn-probe'),bars=document.querySelectorAll('#tn-bars i'),msg=document.querySelectorAll('#tn-msg span'),btn=document.getElementById('tn-btn');
-      function show(){pr.setAttribute('transform','translate('+X[i]+',118)');bars.forEach(function(b,k){b.className=k<LV[i]?('on'+(LV[i]>=6?' hi':'')):'';});msg.forEach(function(m){m.classList.toggle('on',+m.dataset.m===i);});}
+      var X=[430,490,550],i=0,run=!matchMedia('(prefers-reduced-motion: reduce)').matches,t;
+      var pr=document.getElementById('tn-probe'),led=document.getElementById('tn-led'),msg=document.querySelectorAll('#tn-msg span'),btn=document.getElementById('tn-btn');
+      function show(){pr.setAttribute('transform','translate('+X[i]+',118)');led.setAttribute('fill',i===2?'#22c55e':'#6b7a90');msg.forEach(function(m){m.classList.toggle('on',+m.dataset.m===i);});}
       function step(){i=(i+1)%X.length;show();}
-      function go(){clearInterval(t);if(run)t=setInterval(step,1500);var es=document.documentElement.lang==='es';btn.textContent=run?(es?'⏸ Pausa':'⏸ Pausa'):(es?'▶ Ver':'▶ Play');}
+      function go(){clearInterval(t);if(run)t=setInterval(step,2600);var es=document.documentElement.lang==='es';btn.textContent=run?(es?'⏸ Pausa':'⏸ Pausa'):(es?'▶ Ver':'▶ Play');}
       btn.addEventListener('click',function(){run=!run;go();});show();go();
     }
     var df=document.getElementById('df-btns'); if(df){df.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var c=b.dataset.c;
@@ -8953,7 +8951,7 @@ function grpLabel(g){ return g.n+' · '+g.name; }
       "equip":[["¿Por qué un XB3 no puede usar los bloques OFDM?", ["Es solo DOCSIS 3.0", "Su Wi-Fi es muy viejo", "Solo funciona en nodos FDX"], "El XB3 es DOCSIS 3.0. El XB6 fue el primer gateway DOCSIS 3.1 que puede usar OFDM."], ["Un cliente X-500 en un nodo FDX. ¿Qué gateway le toca?", ["XB10", "XB8", "XB6"], "Del X-500 para arriba llevan el XB10, hecho para DOCSIS 4.0 FDX y los planes X-Class."]],
       "qcx":[["¿Dónde va el ground block?", ["Montado dentro de la caja", "Colgando en la pared al lado de la caja", "Dentro de la casa"], "En los ejemplos de QC siempre está montado dentro de la caja, no suelto en la pared."], ["¿Qué hace antes de cerrar la caja?", ["Toma la foto que tomaría un QC y arregla lo que no se vea igual", "La cierra y sigue", "Le pide al cliente que la revise"], "Si no se ve como los ejemplos, arréglelo primero."]],
       "ug":[["Antes de dejar un drop temporal o crear un ticket de OneDrop, ¿qué va primero?", ["Mandarle a su supervisor fotos del camino del drop y esperar el visto bueno", "Enterrarlo usted mismo", "Nada, solo mandar el ticket"], "Sin aprobación no hay temporal ni ticket."], ["¿Qué lugar está bien para un drop temporal?", ["A lo largo de la cerca del cliente, fuera de donde se corta la grama y se camina", "Cruzando la entrada de carros de un vecino", "Cruzando una acera pública, bajo una cubierta"], "Nunca cruzando la entrada de un vecino ni una acera pública, y nunca donde alguien se pueda tropezar o cortarlo."]],
-      "mdu":[["La oficina está cerrada y el cuarto de medidores con llave. ¿Qué hace?", ["Llama al número de administración o mantenimiento, y a su supervisor si nadie puede abrir", "Fuerza la cerradura con cuidado", "Tira una línea nueva por fuera"], "Nunca fuerce una cerradura, puerta o panel. Si no puede entrar, llame a su supervisor."], ["El drop de la unidad no está etiquetado en el lockbox. ¿Cómo lo encuentra?", ["Con el generador de tono en la toma de la unidad, pasando la sonda por los drops hasta el tono más fuerte, y lo etiqueta", "Desconectando drops uno por uno hasta que el cliente pierda el servicio", "Escogiendo el que está en la posición de la unidad"], "Encuéntrelo con el tono y etiquételo antes de hacer cualquier otra cosa. Quitar drops puede dejar sin servicio a un vecino."]],
+      "mdu":[["La oficina está cerrada y el cuarto de medidores con llave. ¿Qué hace?", ["Llama al número de administración o mantenimiento, y a su supervisor si nadie puede abrir", "Fuerza la cerradura con cuidado", "Tira una línea nueva por fuera"], "Nunca fuerce una cerradura, puerta o panel. Si no puede entrar, llame a su supervisor."], ["El drop de la unidad no está etiquetado en el lockbox. ¿Cómo lo encuentra?", ["Revisa si hay señal en la toma, prueba primero las líneas sueltas con el probador de bolsillo, y la etiqueta", "Desconecta todos los drops sin etiqueta a la vez para ver qué unidad pierde el servicio", "Escogiendo el que está en la posición de la unidad"], "Empiece por las líneas sueltas para que nadie pierda el servicio. Si tiene que revisar una conectada, desconecte una línea sin etiqueta a la vez y vuelva a apretarla antes de la siguiente."]],
       "moca":[["El PHT muestra equipos MoCA que no están en la cuenta. ¿Lo más probable?", ["Falta el POE: entra el MoCA del vecino", "PHY rates bajos", "Una caja de TV mala"], "Sin filtro en el ground block, el PHT ve el MoCA del vecino y falla."],["¿Dónde va el filtro POE?", ["En el ground block, antes del primer splitter", "En cada caja de TV", "Después del último splitter"], "Un filtro en el punto de entrada mantiene MoCA dentro de la casa y el de los vecinos afuera."], ["El gateway funciona pero ninguna caja de TV conecta, y la casa tiene un splitter viejo de 5–1000 MHz. ¿Lo más probable?", ["El splitter está bloqueando MoCA", "El tap está malo", "El gateway está en Wi-Fi"], "La señal del cable pasa por un splitter viejo, pero MoCA no lo puede cruzar. Usa un splitter para MoCA."], ["El gateway y el cuarto se ven entre sí. La sala y la oficina se ven entre sí, pero no ven el gateway. ¿Qué es?", ["Una red dividida: algo entre los dos grupos bloquea MoCA", "Dos cajas de TV malas", "El tap está malo"], "Son dos redes MoCA en una casa. Busca dónde se juntan los cables de los dos grupos: un amplificador viejo, un splitter viejo, un filtro de más o una segunda línea."]],
       "tap":[["La misma línea troncal, un tap 23 y un tap 8. ¿Cuál le da menos señal a la casa?", ["El tap 23", "El tap 8", "Dan lo mismo"], "El valor del tap es cuánto quita. El 23 le da a la casa 15 dB menos que el 8."], ["Justo después de un amplificador, ¿qué valor de tap espera?", ["Un número grande, como 23", "Un número pequeño, como 8", "No importa"], "Después de un amplificador la línea está fuerte, así que ese tap quita más. Los valores bajan de 3 en 3 por la calle."]],
       "calls":[["¿Cuál es el orden en cada llamada?", ["Lo que dice el cliente, probar en la casa, probar en el tap, y luego arreglar o RTM", "Probar en el tap y luego preguntarle al cliente", "Primero RTM y luego probar"], "El mismo orden siempre."], ["Está mal en el tap en todos los puertos. ¿Qué es?", ["La planta: haga RTM", "El cableado de la casa", "El gateway"], "Mal en el tap en todos los puertos es planta. Limpio en el tap quiere decir que es suyo."]],

@@ -339,11 +339,11 @@ First, get in the right way. Start at the leasing office. If it's closed, call t
 [pause]
 Next, find the box. In South Florida it's usually in a ground-floor meter room, a closet at the end of each hallway, a utility closet next to the unit's front door, or on an outside wall by the electric meters.
 [pause]
-Then find your line. If it's tagged with the unit number, confirm it. If not, put the tone generator on the line at the unit's wall plate, and run the probe across the drops in the box until you find the loudest tone. Tag it before you do anything else.
+Then find your line. If it's tagged with the unit number, confirm it. If not, check for signal at the wall plate first. No signal usually means the line is loose in the box. Put the tester's remote end on the line at the wall plate, then test the loose lines in the box, one at a time, until one beeps. If your line is connected and you still have to find it, skip the tagged ones, unhook one untagged line at a time, and put it back tight before the next. Then tag yours before you do anything else.
 [pause]
-Inside the unit, the wall plate with more than one coax behind it is usually where the drop comes in. The others are jumps to the other rooms. If the modem goes in another room, tone the jump, and run your ingress scan at the tap, at the end of the drop, and at the outlet that feeds the modem.
+Inside the unit, the wall plate with more than one coax behind it is usually where the drop comes in. The others are jumps to the other rooms. If the modem goes in another room, test the jump, and run your ingress scan at the tap, at the end of the drop, and at the outlet that feeds the modem.
 [pause]
-Before you close the box, check your tag, terminate open ports, and touch only your line.
+Before you close the box, check your tag, terminate open ports, and make sure every line you unhooked is back on tight.
 === END ===
 
 # MoCA in the home

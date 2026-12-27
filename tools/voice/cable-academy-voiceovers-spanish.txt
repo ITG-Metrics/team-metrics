@@ -339,11 +339,11 @@ Primero, entra de la forma correcta. Empieza en la oficina de alquiler. Si está
 [pause]
 Luego, encuentra la caja. En el sur de Florida normalmente está en un cuarto de medidores en la planta baja, en un clóset al final de cada pasillo, en un clóset de servicios al lado de la puerta de la unidad, o en una pared exterior junto a los medidores eléctricos.
 [pause]
-Después, encuentra tu línea. Si tiene la etiqueta con el número de unidad, confírmalo. Si no, pon el generador de tono en la línea en la placa de pared de la unidad, y pasa la sonda por los drops de la caja hasta encontrar el tono más fuerte. Ponle la etiqueta antes de hacer cualquier otra cosa.
+Después, encuentra tu línea. Si tiene la etiqueta con el número de unidad, confírmalo. Si no, primero revisa si hay señal en la placa de pared. Si no hay señal, normalmente la línea está suelta en la caja. Pon la punta remota del probador en la línea en la placa de pared, y prueba las líneas sueltas de la caja, una por una, hasta que una suene. Si tu línea está conectada y todavía tienes que encontrarla, sáltate las que tienen etiqueta, desconecta una línea sin etiqueta a la vez, y vuelve a apretarla antes de la siguiente. Luego ponle la etiqueta a la tuya antes de hacer cualquier otra cosa.
 [pause]
-Dentro de la unidad, la placa de pared que tiene más de un coaxial detrás normalmente es donde entra el drop. Los demás son jumps a los otros cuartos. Si el módem va en otro cuarto, busca el jump con el generador de tono, y haz tu escaneo de ingress en el tap, al final del drop, y en la salida que alimenta el módem.
+Dentro de la unidad, la placa de pared que tiene más de un coaxial detrás normalmente es donde entra el drop. Los demás son jumps a los otros cuartos. Si el módem va en otro cuarto, prueba el jump, y haz tu escaneo de ingress en el tap, al final del drop, y en la salida que alimenta el módem.
 [pause]
-Antes de cerrar la caja, revisa tu etiqueta, termina los puertos abiertos, y toca solo tu línea.
+Antes de cerrar la caja, revisa tu etiqueta, termina los puertos abiertos, y asegúrate de que cada línea que desconectaste quedó puesta y apretada.
 === END ===
 
 # MoCA en la casa

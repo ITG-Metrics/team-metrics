@@ -3508,9 +3508,6 @@ new MutationObserver(draw2).observe(document.documentElement,{attributes:true,at
     .md-svg{width:100%;height:auto;display:block}
     .md-svg text{font:600 12.5px system-ui,sans-serif;fill:var(--ink)} .md-svg .s{font-size:11px;font-weight:500;fill:var(--mut)}
     .tn-wrap{margin-top:12px;border-radius:8px;background:var(--panel2);border:1px solid var(--line);padding:10px}
-    .tn-bars{display:flex;gap:3px;align-items:flex-end;height:34px}
-    .tn-bars i{width:9px;border-radius:2px;background:var(--line);transition:background .2s}
-    .tn-bars i.on{background:#10a86a} .tn-bars i.on.hi{background:#f59e0b}
     .tn-row{display:flex;align-items:center;gap:12px;margin-top:6px;flex-wrap:wrap}
     .tn-msg>span{display:none;font-size:13px;font-weight:600} .tn-msg>span.on{display:inline}
     .tn-row button{font-size:13px;padding:6px 10px;border-radius:8px}
@@ -3598,40 +3595,41 @@ new MutationObserver(draw2).observe(document.documentElement,{attributes:true,at
 
   <div class="card" style="grid-column:1/-1">
     <h3>Find the unit's line in the box</h3>
-    <p style="margin:0 0 6px"><b>Tagged with the unit number?</b> Confirm it, and you're set. <b>Not tagged?</b> Tone it out. Never guess, and never pull a line to "see what drops."</p>
+    <p style="margin:0 0 6px"><b>Tagged with the unit number?</b> Confirm it, and you're set. <b>Not tagged?</b> Work in this order, so unhooking a neighbor is the last thing you try. Never guess, and never pull lines just to see who loses service.</p>
     <div class="md-steps">
-      <div><span><b>At the unit,</b> disconnect the customer's equipment and connect the <b>tone generator</b> to the coax at the wall plate where the line comes in. If it has clips, put one on the center conductor and one on the connector, without letting them touch.</span></div>
-      <div><span><b>At the box,</b> touch the <b>probe</b> to each connector, not just the jacket: the shield keeps most of the tone inside the cable. The unit's line is the one with the loudest, clearest tone.</span></div>
-      <div><span><b>Confirm it.</b> If the line is loose, touch the center pin, where the tone is strongest. If it's connected, leave it on and touch the connector. Compare it with the lines next to it so you don't follow tone bleeding from a neighbor's cable.</span></div>
-      <div><span><b>Tag it</b> with the unit number before you do anything else, so the next tech doesn't have to tone it again.</span></div>
+      <div><span><b>Check for signal at the wall plate</b> with your meter. <b>No signal:</b> the line is probably loose in the box, or damaged. <b>Signal:</b> it's already connected, and most jobs don't need you to find it.</span></div>
+      <div><span><b>Put the pocket tester's remote end on the line</b> at the wall plate, with the customer's equipment disconnected.</span></div>
+      <div><span><b>At the box, test the loose lines first,</b> one at a time, until one beeps. Nobody loses service this way.</span></div>
+      <div><span><b>Still need to find it, and it's connected?</b> Skip every tagged line. Unhook <b>one untagged line at a time</b>, test the cable, and put it back on the same port, wrench-tight, before you touch the next. Be quick: each one is a neighbor's internet, TV and phone.</span></div>
+      <div><span><b>Tag it</b> with the unit number before you do anything else, so the next tech doesn't have to search again.</span></div>
     </div>
-    <p style="margin:10px 0 0"><b>Only have a pocket tester?</b> Check the loose lines one at a time until it beeps. It's slower, but it works. Don't unhook a line that's connected to test it: that's probably a neighbor's service.</p>
     <div class="tn-wrap" id="tn">
-      <svg class="md-svg" viewBox="0 0 760 210" role="img" aria-label="Animation: a probe moves across six drops in the lockbox; the unit's drop has the loudest tone">
+      <svg class="md-svg" viewBox="0 0 760 214" role="img" aria-label="Animation: a pocket tester checks the three loose lines in the lockbox one at a time; the third one beeps. The three tagged lines on the tap are left alone">
         <rect x="10" y="40" width="150" height="120" rx="12" fill="color-mix(in srgb,#2f8fd6 12%,transparent)" stroke="#2f6fd6"/>
-        <rect x="55" y="70" width="60" height="60" rx="6" fill="#fff" stroke="#9aa4ad"/><circle cx="85" cy="100" r="7" fill="#b9c0c7"/>
-        <rect x="70" y="140" width="34" height="18" rx="4" fill="#f5b301" stroke="#9a6f00"/>
-        <text x="85" y="30" text-anchor="middle">Unit 204 wall plate</text><text x="85" y="182" text-anchor="middle" class="s">tone generator on</text>
-        <path id="tn-wire" d="M160 100 C 240 100 250 60 330 60 L 520 60" fill="none" stroke="#f5b301" stroke-width="2" stroke-dasharray="5 7"/>
+        <rect x="55" y="64" width="60" height="60" rx="6" fill="#fff" stroke="#9aa4ad"/><circle cx="85" cy="94" r="7" fill="#b9c0c7"/>
+        <rect x="72" y="132" width="26" height="18" rx="4" fill="#f5b301" stroke="#9a6f00"/>
+        <text x="85" y="30" text-anchor="middle">Unit 204 wall plate</text><text x="85" y="182" text-anchor="middle" class="s">tester's remote end</text>
         <rect x="320" y="20" width="430" height="180" rx="14" fill="color-mix(in srgb,#e9e3d3 45%,transparent)" stroke="#b9ae93"/>
         <text x="535" y="14" text-anchor="middle">Lockbox</text>
-        <g id="tn-drops" stroke="#2b2b2b" stroke-width="5"><path d="M370 60 V190"/><path d="M430 60 V190"/><path d="M490 60 V190"/><path d="M550 60 V190"/><path d="M610 60 V190"/><path d="M670 60 V190"/></g>
-        <path d="M520 60 L550 60" stroke="#f5b301" stroke-width="2" stroke-dasharray="5 7"/>
-        <g id="tn-probe"><path d="M0 0 L-6 -40 L6 -40 Z" fill="#e0583e"/><rect x="-7" y="-80" width="14" height="42" rx="5" fill="#333"/></g>
+        <path d="M98 141 H205 V208 H550 V196" fill="none" stroke="#f5b301" stroke-width="2" stroke-dasharray="5 7"/>
+        <rect x="340" y="28" width="390" height="20" rx="5" fill="#c9ced3" stroke="#6b737b"/><text x="535" y="42" text-anchor="middle" class="s" style="fill:#22303a">Tap</text>
+        <g stroke="#2b2b2b" stroke-width="5"><path d="M370 48 V194"/><path d="M610 48 V194"/><path d="M670 48 V194"/><path d="M430 128 V194"/><path d="M490 128 V194"/><path d="M550 128 V194"/></g>
+        <g fill="#c7ccd1" stroke="#6b737b"><rect x="423" y="118" width="14" height="13" rx="2"/><rect x="483" y="118" width="14" height="13" rx="2"/><rect x="543" y="118" width="14" height="13" rx="2"/></g>
+        <g fill="#7c3aed"><rect x="358" y="146" width="24" height="14" rx="3"/><rect x="598" y="146" width="24" height="14" rx="3"/><rect x="658" y="146" width="24" height="14" rx="3"/></g>
+        <g id="tn-probe"><rect x="-3" y="-12" width="6" height="12" fill="#8b949c"/><rect x="-10" y="-54" width="20" height="43" rx="5" fill="#333"/><circle id="tn-led" cx="0" cy="-42" r="5" fill="#6b7a90"/></g>
       </svg>
-      <div class="tn-row"><div class="tn-bars" id="tn-bars"><i style="height:20%"></i><i style="height:35%"></i><i style="height:50%"></i><i style="height:65%"></i><i style="height:80%"></i><i style="height:100%"></i></div>
-        <div class="tn-msg" id="tn-msg"><span data-m="0">Faint tone. Not this one.</span><span data-m="1">Faint tone. Keep going.</span><span data-m="2">A little tone: that's bleed from the next cable.</span><span data-m="3">✅ Loudest tone: this is unit 204's drop. Tag it.</span><span data-m="4">Some tone: bleed from the drop next to it. Not this one.</span><span data-m="5">Faint tone. Not this one.</span></div>
+      <div class="tn-row"><div class="tn-msg" id="tn-msg"><span data-m="0">Loose line. No beep: not this one.</span><span data-m="1">Loose line. No beep: not this one.</span><span data-m="2">✅ Beep! This is unit 204's line. Tag it. The tagged lines on the tap were never touched.</span></div>
         <button type="button" id="tn-btn">⏸ Pause</button></div>
     </div>
   </div>
 
   <div class="card" style="grid-column:1/-1" data-tool="mdu">
     <h3>Before you close the lockbox</h3>
-    <p style="margin:0">The box is shared, so <b>touch only your unit's line</b>. Run down this list before you lock it up:</p>
+    <p style="margin:0">The box is shared, so <b>leave every other line the way you found it</b>. Run down this list before you lock it up:</p>
     <div class="md-chk">
       <label><input type="checkbox"><span><b>Your drop is tagged</b> with the unit number.</span></label>
       <label><input type="checkbox"><span><b>Every open port is terminated,</b> including any you opened.</span></label>
-      <label><input type="checkbox"><span><b>Other units' cables untouched:</b> nothing moved, nothing left loose.</span></label>
+      <label><input type="checkbox"><span><b>Other units' cables are back:</b> any line you unhooked is on its same port, wrench-tight, and nothing is left loose.</span></label>
       <label><input type="checkbox"><span><b>Fittings tight</b> on your drop at the tap.</span></label>
       <label><input type="checkbox"><span><b>Lockbox closed and locked,</b> door shut the way you found it.</span></label>
       <label><input type="checkbox"><span><b>Keys or codes returned</b> to the office or management.</span></label>
@@ -3645,7 +3643,7 @@ new MutationObserver(draw2).observe(document.documentElement,{attributes:true,at
         <div class="collist plain">
           <div><b>Look for the wall plate with more than one coax behind it.</b> That's almost always where the line from the box comes in: one cable is the <b>drop</b>, the others are <b>jumps</b> to the other rooms (sometimes daisy-chained room to room).</div>
           <div><b>Small units can be simpler.</b> A one-bedroom may have a single run, or the living room and bedroom share a wall and the line just passes across to the plate on the other side.</div>
-          <div><b>Not sure which is which?</b> Tone it. With the tone on the line at the box, the cable at the plate that sings is the drop.</div>
+          <div><b>Not sure which is which?</b> Test it. With the tester's remote end on your line at the box, the cable at the plate that beeps is the drop.</div>
         </div>
       </div>
       <figure class="md-fig" style="max-width:300px;justify-self:center"><img src="training-img/mdu-wall-plate.jpg?v=1c63f85a" alt="Open wall box with two coax cables joined by a barrel behind the wall plate" loading="lazy" width="600" height="800"><figcaption>Two coax cables behind one plate, joined by a barrel: the drop from the box and the jump to another room.</figcaption></figure>
@@ -3658,12 +3656,12 @@ new MutationObserver(draw2).observe(document.documentElement,{attributes:true,at
         <g font-weight="800"><text x="95" y="60" text-anchor="middle">A</text><text x="115" y="60" text-anchor="middle">B</text><text x="135" y="60" text-anchor="middle">C</text></g>
       </svg>
       <div>
-        <b>Try it: three cables behind the plate.</b> The tone generator is on this unit's line down in the lockbox. Touch the probe to each one. Which is the drop?
-        <div class="df-btns" id="df-btns"><button type="button" data-c="A">Probe A</button><button type="button" data-c="B">Probe B</button><button type="button" data-c="C">Probe C</button></div>
+        <b>Try it: three cables behind the plate.</b> The pocket tester's remote end is on this unit's line down in the lockbox. Test each one. Which is the drop?
+        <div class="df-btns" id="df-btns"><button type="button" data-c="A">Test A</button><button type="button" data-c="B">Test B</button><button type="button" data-c="C">Test C</button></div>
         <div class="df-out" id="df-out">
-          <div class="q" data-c="A">🔈 Quiet. A runs to the bedroom: it's a jump.</div>
-          <div class="g" data-c="B">🔊 Loud tone! B is the drop from the lockbox. Everything else in this plate is a jump.</div>
-          <div class="q" data-c="C">🔈 Quiet. C runs to the second bedroom: another jump.</div>
+          <div class="q" data-c="A">🔈 No beep. A runs to the bedroom: it's a jump.</div>
+          <div class="g" data-c="B">🔊 Beep! B is the drop from the lockbox. Everything else in this plate is a jump.</div>
+          <div class="q" data-c="C">🔈 No beep. C runs to the second bedroom: another jump.</div>
         </div>
       </div>
     </div>
@@ -3671,7 +3669,7 @@ new MutationObserver(draw2).observe(document.documentElement,{attributes:true,at
 
   <div class="card" style="grid-column:1/-1">
     <h3>Modem in another room? Test the whole chain</h3>
-    <p style="margin:0">If the modem goes in a different room than where the drop comes in, <b>tone the jump</b> to that room so you know you're on the right cable, check the fittings at both ends, and replace anything damaged. Then run the <span class="k">ingress scan on every piece</span> of the path, not just at the box:</p>
+    <p style="margin:0">If the modem goes in a different room than where the drop comes in, <b>test the jump</b> to that room with the pocket tester so you know you're on the right cable, check the fittings at both ends, and replace anything damaged. Then run the <span class="k">ingress scan on every piece</span> of the path, not just at the box:</p>
     <svg class="md-path" viewBox="0 0 760 150" role="img" aria-label="Path from the lockbox tap through the drop to the central wall plate, then the jump to the outlet that feeds the modem, with three scan points">
       <rect x="10" y="40" width="120" height="60" rx="10" fill="color-mix(in srgb,#f59e0b 18%,transparent)" stroke="#d48806"/><text x="70" y="68" text-anchor="middle">Lockbox tap</text><text x="70" y="86" text-anchor="middle" class="s">in the meter room</text>
       <line x1="130" y1="70" x2="290" y2="70" stroke="#2b2b2b" stroke-width="5"/><text x="215" y="58" text-anchor="middle" class="s">drop</text>
@@ -3690,24 +3688,24 @@ new MutationObserver(draw2).observe(document.documentElement,{attributes:true,at
   <div class="card" style="grid-column:1/-1">
     <h3>Common MDU problems</h3>
     <div class="md-prob">
-      <div><b>Drop not tagged, or tagged wrong</b>Old tags fade, and units get renumbered. <em>Fix:</em> tone it every time you're not sure, and re-tag it.</div>
-      <div><b>A neighbor's line got knocked loose</b>Easy to do in a tight box. <em>Fix:</em> touch only your line, and check that every drop around it is still seated before you close up.</div>
+      <div><b>Drop not tagged, or tagged wrong</b>Old tags fade, and units get renumbered. <em>Fix:</em> test it every time you're not sure, and re-tag it.</div>
+      <div><b>A neighbor's line got knocked loose</b>Easy to do in a tight box. <em>Fix:</em> move as little as you can, and check that every drop around yours is still seated before you close up.</div>
       <div><b>Open splitter leg inside the unit</b>A port left open behind a wall plate lets ingress in. <em>Fix:</em> terminate it, or remove the splitter if that room doesn't need service.</div>
       <div><b>Old RG59 jumps between rooms</b>Thin, older cable loses more and lets noise in. <em>Fix:</em> scan it, and replace it with RG6 if the modem goes on that leg.</div>
       <div><b>No free port at the tap</b>Every port is in use. <em>Fix:</em> don't unplug someone else to make room. Call your sup.</div>
       <div><b>Can't get into the meter room</b>Office closed, no one answers. <em>Fix:</em> call management, then your sup, and note it on the job. Never force it.</div>
     </div>
   </div>
-  <div class="take">In an MDU the box is shared. <span class="k">Get in the right way, tone and tag your line, touch only yours, and scan the whole path to the modem.</span></div>
+  <div class="take">In an MDU the box is shared. <span class="k">Get in the right way, find and tag your line, put back anything you unhook, and scan the whole path to the modem.</span></div>
   <button class="scriptbtn" data-script="s-mdu" style="margin-top:14px">🎙 Voiceover script</button>
-  <div class="script" id="s-mdu"><span class="lbl">Module 2.5 · ~1:20</span><p>Apartments and condos share wiring, so one wrong move in the box can take down a neighbor. Work it in order.</p><p>First, get in the right way. Start at the leasing office. If it's closed, call the management or maintenance number, usually posted at the entrance or on the meter room door. Never force a lock, and leave everything the way you found it.</p><p>Next, find the box. In South Florida it's usually in a ground-floor meter room, a closet at the end of each hallway, a utility closet next to the unit's front door, or on an outside wall by the electric meters.</p><p>Then find your line. If it's tagged with the unit number, confirm it. If not, put the tone generator on the line at the unit's wall plate, and run the probe across the drops in the box until you find the loudest tone. Tag it before you do anything else.</p><p>Inside the unit, the wall plate with more than one coax behind it is usually where the drop comes in. The others are jumps to the other rooms. If the modem goes in another room, tone the jump, and run your ingress scan at the tap, at the end of the drop, and at the outlet that feeds the modem.</p><p>Before you close the box, check your tag, terminate open ports, and touch only your line.</p></div>
+  <div class="script" id="s-mdu"><span class="lbl">Module 2.5 · ~1:20</span><p>Apartments and condos share wiring, so one wrong move in the box can take down a neighbor. Work it in order.</p><p>First, get in the right way. Start at the leasing office. If it's closed, call the management or maintenance number, usually posted at the entrance or on the meter room door. Never force a lock, and leave everything the way you found it.</p><p>Next, find the box. In South Florida it's usually in a ground-floor meter room, a closet at the end of each hallway, a utility closet next to the unit's front door, or on an outside wall by the electric meters.</p><p>Then find your line. If it's tagged with the unit number, confirm it. If not, check for signal at the wall plate first. No signal usually means the line is loose in the box. Put the tester's remote end on the line at the wall plate, then test the loose lines in the box, one at a time, until one beeps. If your line is connected and you still have to find it, skip the tagged ones, unhook one untagged line at a time, and put it back tight before the next. Then tag yours before you do anything else.</p><p>Inside the unit, the wall plate with more than one coax behind it is usually where the drop comes in. The others are jumps to the other rooms. If the modem goes in another room, test the jump, and run your ingress scan at the tap, at the end of the drop, and at the outlet that feeds the modem.</p><p>Before you close the box, check your tag, terminate open ports, and make sure every line you unhooked is back on tight.</p></div>
   <script>(function(){
     var root=document.getElementById('tn'); if(root){
-      var X=[370,430,490,550,610,670],LV=[1,1,2,6,3,1],i=0,run=!matchMedia('(prefers-reduced-motion: reduce)').matches,t;
-      var pr=document.getElementById('tn-probe'),bars=document.querySelectorAll('#tn-bars i'),msg=document.querySelectorAll('#tn-msg span'),btn=document.getElementById('tn-btn');
-      function show(){pr.setAttribute('transform','translate('+X[i]+',118)');bars.forEach(function(b,k){b.className=k<LV[i]?('on'+(LV[i]>=6?' hi':'')):'';});msg.forEach(function(m){m.classList.toggle('on',+m.dataset.m===i);});}
+      var X=[430,490,550],i=0,run=!matchMedia('(prefers-reduced-motion: reduce)').matches,t;
+      var pr=document.getElementById('tn-probe'),led=document.getElementById('tn-led'),msg=document.querySelectorAll('#tn-msg span'),btn=document.getElementById('tn-btn');
+      function show(){pr.setAttribute('transform','translate('+X[i]+',118)');led.setAttribute('fill',i===2?'#22c55e':'#6b7a90');msg.forEach(function(m){m.classList.toggle('on',+m.dataset.m===i);});}
       function step(){i=(i+1)%X.length;show();}
-      function go(){clearInterval(t);if(run)t=setInterval(step,1500);var es=document.documentElement.lang==='es';btn.textContent=run?(es?'⏸ Pausa':'⏸ Pause'):(es?'▶ Ver':'▶ Play');}
+      function go(){clearInterval(t);if(run)t=setInterval(step,2600);var es=document.documentElement.lang==='es';btn.textContent=run?(es?'⏸ Pausa':'⏸ Pause'):(es?'▶ Ver':'▶ Play');}
       btn.addEventListener('click',function(){run=!run;go();});show();go();
     }
     var df=document.getElementById('df-btns'); if(df){df.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var c=b.dataset.c;
@@ -8983,7 +8981,7 @@ function grpLabel(g){ return g.n+' · '+g.name; }
       "equip":[["Why can't an XB3 use the OFDM blocks?", ["It's DOCSIS 3.0 only", "Its Wi-Fi is too old", "It only works on FDX nodes"], "The XB3 is DOCSIS 3.0. The XB6 was the first DOCSIS 3.1 gateway that can use OFDM."], ["An X-500 customer on an FDX node. Which gateway do they get?", ["XB10", "XB8", "XB6"], "X-500 and up get the XB10, built for DOCSIS 4.0 FDX and X-Class plans."]],
       "qcx":[["Where does the ground block go?", ["Mounted inside the box", "Hanging on the wall next to the box", "Inside the house"], "In the QC examples it's always mounted inside the enclosure, not hanging loose on the wall."], ["What do you do before you close the box?", ["Take the photo a QC would take, and fix anything that doesn't match", "Close it and move on", "Ask the customer to check it"], "If it doesn't look like the examples, fix it first."]],
       "ug":[["Before you leave a temp drop or create a OneDrop ticket, what comes first?", ["Send your supervisor photos of the drop path and wait for the OK", "Bury it yourself", "Nothing, just submit the ticket"], "No approval, no temp and no ticket."], ["Which spot is OK for a temp drop?", ["Along the customer's fence, out of mowing and walking paths", "Across a neighbor's driveway", "Across a public sidewalk, under a cover"], "Never across a neighbor's driveway or a public sidewalk, and never anywhere someone could trip on it or cut it."]],
-      "mdu":[["The office is closed and the meter room is locked. What do you do?", ["Call the management or maintenance number, and your sup if nobody can open it", "Force the lock carefully", "Run a new line from outside"], "Never force a lock, a door or a panel. If you can't get in, call your sup."], ["The unit's drop isn't tagged in the lockbox. How do you find it?", ["Tone generator at the unit's wall plate, probe the drops for the loudest tone, then tag it", "Disconnect drops one by one until the customer loses service", "Pick the one in the unit's position"], "Find it with the toner and tag it before you do anything else. Pulling drops can take down a neighbor."]],
+      "mdu":[["The office is closed and the meter room is locked. What do you do?", ["Call the management or maintenance number, and your sup if nobody can open it", "Force the lock carefully", "Run a new line from outside"], "Never force a lock, a door or a panel. If you can't get in, call your sup."], ["The unit's drop isn't tagged in the lockbox. How do you find it?", ["Check for signal at the wall plate, test the loose lines first with the pocket tester, then tag it", "Pull all the untagged drops at once and see which unit loses service", "Pick the one in the unit's position"], "Start with the loose lines so nobody loses service. If you have to check a connected one, unhook one untagged line at a time and put it back tight before the next."]],
       "moca":[["The PHT shows MoCA devices that aren't on the account. Most likely?", ["Missing POE: the neighbors' MoCA is getting in", "Low PHY rates", "A bad TV box"], "Without a filter at the ground block, the PHT sees the neighbors' MoCA and fails."],["Where does the POE filter go?", ["At the ground block, before the first splitter", "On every TV box", "After the last splitter"], "One filter at the point of entry keeps MoCA in the house and the neighbors' out."], ["The gateway works but no TV box can connect, and the house has an old 5–1000 MHz splitter. Most likely?", ["The splitter is blocking MoCA", "The tap is bad", "The gateway is on Wi-Fi"], "Cable signal passes an old splitter, but MoCA can't cross it. Use a MoCA-rated splitter."], ["The gateway and bedroom can see each other. The living room and office can see each other, but not the gateway. What is it?", ["A split network: something between the two groups blocks MoCA", "Two bad TV boxes", "The tap is bad"], "That's two MoCA networks in one house. Go to where the two groups' cables meet and look for an old amp, an old splitter, an extra filter or a second line."]],
       "tap":[["Same hardline, a 23 tap and an 8 tap. Which one gives the house less signal?", ["The 23 tap", "The 8 tap", "They're the same"], "The tap value is how much it takes away. The 23 gives the house 15 dB less than the 8."], ["Right after an amp, what tap value do you expect?", ["A big number, like 23", "A small number, like 8", "It doesn't matter"], "The hardline is hot after an amp, so the tap there takes more off. Values step down by 3 along the street."]],
       "calls":[["What's the order on every call?", ["What the customer says, test at the house, test at the tap, then fix or RTM", "Test at the tap, then ask the customer", "RTM first, then test"], "Same order every time."], ["It's bad at the tap on every port. What is it?", ["The plant: RTM it", "The house wiring", "The gateway"], "Bad at the tap on every port is plant. Clean at the tap means it's yours."]],
