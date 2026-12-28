@@ -11,7 +11,7 @@ const C=[
 ['R.K.1','i','2 Play: TV and internet','The same two services as R.J.1, listed the other way around. Use one or the other, never both.','2 Play: TV e internet','Los mismos dos servicios que R.J.1, en otro orden. Usa uno o el otro, nunca los dos.',{a:1}],
 ['R.L.1','i','2 Play: phone and internet','Installing phone and internet on one order.','2 Play: teléfono e internet','Instalar teléfono e internet en una orden.'],
 ['R.M.1','i','TV','Installing TV only.','TV','Instalar solo TV.'],
-['R.N.1','i','Internet','Installing internet only.','Internet','Instalar solo internet.'],
+['R.N.1','i','Internet','Installing internet only. Add the modem you install too (E.C.5).','Internet','Instalar solo internet. Agrega también el módem que instales (E.C.5).'],
 ['R.O.1','i','Phone','Installing phone only.','Teléfono','Instalar solo teléfono.'],
 ['R.Q.3','i','Self install plus recovery','A self install that needed a tech to go out and finish it.','Recuperación de autoinstalación','Una autoinstalación que necesitó que un técnico fuera a terminarla.',{a:1}],
 ['R.Q.4','i','Self install RC','A self install visit.','Autoinstalación RC','Una visita por autoinstalación.',{a:1}],
@@ -23,7 +23,7 @@ const C=[
 ['R.T.12','v','Survey, home or business','Checking a home or business before the work gets done.','Inspección, casa o negocio','Revisar una casa o negocio antes de hacer el trabajo.'],
 ['R.T.17','v','Miscellaneous SRO','A special request order that doesn’t have its own code.','SRO misceláneo','Una orden especial (SRO) que no tiene su propio código.'],
 ['C.T.17','v','Miscellaneous SRO (C code)','Same name as R.T.17, from the C list.','SRO misceláneo (código C)','Mismo nombre que R.T.17, de la lista C.',{a:1}],
-['R.A.1','v','Travel time','The trip itself.','Tiempo de viaje','El viaje en sí.',{a:1}],
+['R.A.1','v','Travel time','The base code for an upgrade. Add a code for each box or modem you install or swap, and for each drop you replace. If nothing was installed or replaced, bill it alone.','Tiempo de viaje','El código base de un upgrade. Agrega un código por cada caja o módem que instales o cambies, y por cada drop que reemplaces. Si no instalaste ni cambiaste nada, va solo.',{j:['Upgrade','Upgrade']}],
 ['C.A.1','v','Travel time and common tasks','The trip and the basic tasks that go with it, from the C list.','Tiempo de viaje y tareas comunes','El viaje y las tareas básicas que lo acompañan, de la lista C.',{a:1}],
 ['R.R.1','d','Aerial drop','Running a drop overhead, from the pole or strand to the house.','Drop aéreo','Pasar un drop por el aire, del poste o strand a la casa.'],
 ['R.R.1.NB','d','Aerial drop on a tech recovery','Only on tech recovery jobs, instead of R.R.1. It isn’t in Tech 360, so add it in FUSE yourself.','Drop aéreo en una recuperación','Solo en trabajos de recuperación por técnico (tech recovery), en lugar de R.R.1. No está en Tech 360, así que agrégalo tú en FUSE.',{f:1}],
@@ -65,8 +65,8 @@ const C=[
 ['D.C.2','h','Targeted motion detector','One for each detector.','Detector de movimiento dirigido','Uno por cada detector.']];
 /* the "Most common" filter, in this order. Claude's pick (Dec 26), not counted from real jobs yet: check it against "Most billed codes" in Homerun, Billing Check */
 const TOP=['R.T.8','R.N.1','R.J.1','R.M.1','R.Q.2','E.C.5','E.B.6','E.B.5','R.R.1','R.R.4','R.S.1','R.S.3'];
-const by=c=>C.find(x=>x[0]===c),nm=x=>x[lang==='es'?4:2],ds=x=>x[lang==='es'?5:3];
-const JOB=['R.N.1','R.M.1','R.O.1','R.J.1','R.L.1','R.F.1','R.T.8','R.T.8a','R.Q.2','R.T.6','R.T.12','R.T.17'],EX={d:['R.R.1','R.R.4','R.R.3','R.R.5','R.R.6'],w:['R.S.1','R.S.2','R.S.3','R.T.16'],e:['E.C.5','E.B.5','E.B.6','E.A.1']};
+const by=c=>C.find(x=>x[0]===c),nm=x=>x[lang==='es'?4:2],ds=x=>x[lang==='es'?5:3],jn=x=>x[6]&&x[6].j?x[6].j[lang==='es'?1:0]:nm(x);
+const JOB=['R.N.1','R.M.1','R.O.1','R.J.1','R.L.1','R.F.1','R.A.1','R.T.8','R.T.8a','R.Q.2','R.T.6','R.T.12','R.T.17'],EX={d:['R.R.1','R.R.4','R.R.3','R.R.5','R.R.6'],w:['R.S.1','R.S.2','R.S.3','R.T.16'],e:['E.C.5','E.B.5','E.B.6','E.A.1']};
 const T={en:{t:'Billing help',h:'If you did it, bill it',s:'Close the job with the right codes in Tech 360. Then go into FUSE and bill the same work. If it isn’t billed, you don’t get paid for it.',open:'Open FUSE',build:'Which codes do I need?',backT:'All tools',
  J:[['two','Tech 360 and FUSE'],['fuse','Steps in FUSE'],['build','Find your codes'],['codes','Every code'],['miss','Common mistakes']],
  two:'One job, two places',twoS:'Doing one doesn’t do the other. A job is finished when both are right.',
@@ -116,7 +116,7 @@ function paint(){const X=T[lang];root.lang=lang;$('ttl').textContent=document.ti
  $('app').innerHTML=`<div class="hero"><h2>${X.h}</h2><p>${X.s}</p><div class="cta"><a class="p" href="${FUSE}" target="_blank" rel="noopener">${X.open} ${OUT}</a><a href="#build">${X.build}</a></div></div><nav class="jump">${X.J.map(j=>`<a href="#${j[0]}">${j[1]}</a>`).join('')}</nav>`
  +sec('two',X.two,X.twoS,`<div class="two">${box(X.a)}<i>${ic('<path d="M4 12h16M14 6l6 6-6 6"/>')}</i>${box(X.b)}</div><p class="why">${X.why}</p>`)
  +sec('fuse',X.fuse,X.fuseS,`<div class="cols"><ol>${X.st.map(s=>`<li><span><b>${s[0]}</b><span>${s[1]}</span></span></li>`).join('')}</ol><div class="day"><h4>${X.day}</h4>${X.dayL.map((d,i)=>`<label><input type="checkbox" data-c="${i}"${S.dc.includes(i)?' checked':''}><span>${d}</span></label>`).join('')}<p class="dn" id="dd" role="status" hidden>${X.dayD}</p></div></div>`)
- +sec('build',X.build,X.buildS,`<div class="bl"><div><h4 class="q">${X.q1}</h4><div class="ch" role="group">${JOB.map(c=>`<button type="button" data-j="${c}" aria-pressed="${job===c}">${nm(by(c))}</button>`).join('')}</div>${Object.keys(EX).map(g=>`<h4 class="q">${X.q[g]}</h4><div class="ex" id="ex-${g}">${EX[g].map(step).join('')}</div>`).join('')}<p id="neq" class="neq" hidden>${X.neq}</p><a id="obar" href="#out" hidden></a></div><div class="out" id="out" aria-live="polite"></div></div>`)
+ +sec('build',X.build,X.buildS,`<div class="bl"><div><h4 class="q">${X.q1}</h4><div class="ch" role="group">${JOB.map(c=>`<button type="button" data-j="${c}" aria-pressed="${job===c}">${jn(by(c))}</button>`).join('')}</div>${Object.keys(EX).map(g=>`<h4 class="q">${X.q[g]}</h4><div class="ex" id="ex-${g}">${EX[g].map(step).join('')}</div>`).join('')}<p id="neq" class="neq" hidden>${X.neq}</p><a id="obar" href="#out" hidden></a></div><div class="out" id="out" aria-live="polite"></div></div>`)
  +sec('codes',X.codes,X.codesS,`<div class="fl"><input class="inp" id="q" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${X.ph}" aria-label="${X.ph}"><div class="ch" role="group">${[['',X.all],['top',X.top],...Object.entries(X.G)].map(g=>`<button type="button" data-g="${g[0]}" aria-pressed="${grp===g[0]}">${g[1]}</button>`).join('')}</div></div><button type="button" class="pb" id="pb">${X.print}</button><div class="lst" id="lst"></div>`)
  +sec('miss',X.miss,'',`<div class="ms">${X.ms.map(m=>`<div><b>${m[0]}</b><p>${m[1]}</p></div>`).join('')}</div>`)
  +`<p class="fine">${X.fine}</p>`;$('q').value=q;drawOut();drawList();drawDay()}
