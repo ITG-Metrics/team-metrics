@@ -3,10 +3,10 @@
 (function(){
 if(!/[?&]tools\b/.test(location.search))return;
 var D=document,sec=D.getElementById('m-equip');if(!sec)return;var ES=D.documentElement.lang==='es',L=function(e,s){return ES?s:e},K='rf-eqstock';
-var JOB=['eq-xb3','eq-dta','eq-legacy'];
+var JOB=['eq-xb3','eq-dta'],GONE=['eq-legacy'];/* the warehouse no longer carries the legacy box (Dillon, Dec 27) */
 var list=[].map.call(sec.querySelectorAll('.eq-card,.pwx-wrap'),function(c){var i=c.querySelector('.eq-ph img'),src=i.getAttribute('src'),n=c.querySelector('.eq-n'),t=c.querySelector('.eq-tag');
  return{k:src.replace(/^.*\/|\.\w+(\?.*)?$/g,''),src:src,n:n?n.textContent:i.alt.replace('Xfinity ',''),t:t?t.textContent:L('Wi-Fi coverage','Cobertura de Wi-Fi')}});
-var day=list.filter(function(x){return JOB.indexOf(x.k)<0}),job=list.filter(function(x){return JOB.indexOf(x.k)>=0});
+list=list.filter(function(x){return GONE.indexOf(x.k)<0});var day=list.filter(function(x){return JOB.indexOf(x.k)<0}),job=list.filter(function(x){return JOB.indexOf(x.k)>=0});
 function esc(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function card(x){return'<div class="tl-card st-row" data-st="'+x.k+'"><div class="tl-ph"><img src="'+x.src+'" alt="'+esc(x.n)+'" loading="lazy"></div><div class="tl-tx"><b class="tl-n">'+esc(x.n)+'</b><span class="tl-sub">'+esc(x.t)+'</span><button type="button" class="st-chk" aria-pressed="false"><span class="st-box"></span><span class="st-lb">'+L('Loaded','Cargado')+'</span></button></div></div>'}
 var box=D.createElement('div');box.id='eq-stock';box.style.gridColumn='1/-1';
