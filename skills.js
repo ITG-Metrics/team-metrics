@@ -185,7 +185,7 @@ function draw(){
   +`<div class="lgh" aria-hidden="true"><span>${L('Each line','Cada línea')}</span>${h.split?`<span>${h.amp?L('At the amp','En el amplificador'):L('At the splitter','En el splitter')}</span>`:''}<span>${L('At the outlet','En la salida')}</span></div>`
   +h.legs.map((l,i)=>`<div class="lg${h.split?'':' one'}"><span class="who"><i>${num('o'+i)}</i><span><b>${T(ROOM[l.r])}</b> <span class="u">${T(DEV[l.d])}</span></span></span>`+(h.split?['p','o']:['o']).map(a=>{const s=a+i,c=cell(s),w=c.on?[c.f?FAIL:'',c.r.noise?NOISE:''].filter(Boolean).join(' + '):'';
    return`<button class="pt2" data-k="${s}" aria-pressed="${S.cur===s}" aria-label="${nm(s)}" title="${c.on&&c.f?FAIL+': '+c.r.bad.map(x=>x.n).join(', '):nm(s)}">${c.on?`<span class="n">${lv(c.r.m,c.r.dark)}</span><span class="${w?'err':'good'}">${w||PASS}</span>`:`<span class="u">${L('Test','Probar')}</span>`}</button>`}).join('')+'</div>').join('');
- $('note').textContent=S.done?L('Job closed. Hook up anywhere to look around.','Trabajo cerrado. Conéctate donde quieras para mirar.'):S.fixed.length?(S.seen.length?'':L('Your old scans don’t count anymore. Hook up again to prove the fix.','Tus escaneos de antes ya no cuentan. Conéctate otra vez para demostrar el arreglo.')):S.seen.length?'':L('Work your way from the tap to the outlets and get a reading at every spot.','Ve del tap a las salidas y toma una lectura en cada punto.');
+ $('note').textContent=S.done?L('Job closed. Hook up anywhere to look around.','Trabajo cerrado. Conéctate donde quieras para mirar.'):S.fixed.length?(S.seen.length?'':L('Your old scans don’t count anymore. Scan every outlet to prove the fix.','Tus escaneos de antes ya no cuentan. Escanea cada salida para demostrar el arreglo.')):S.seen.length?'':L('Work your way from the tap to the outlets until you find where it goes bad.','Ve del tap a las salidas hasta encontrar dónde se pone mal.');
  fit();
  const nums=`<div class="nums" role="group" aria-label="${L('Move the meter to','Mueve el medidor a')}">`+h.spots.map(k=>`<button data-k="${k}" aria-pressed="${S.cur===k}" aria-label="${nm(k)}">${num(k)}${k[0]==='p'?`<small>${L('port','puerto')}</small>`:k[0]==='o'?`<small>${L('outlet','salida')}</small>`:''}</button>`).join('')+'</div>';
  if(S.cur==null)$('meter').innerHTML=`<div class="mh"><h2>${L('Your meter','Tu medidor')}</h2></div><div class="scr empty">${L('Not connected. ','Sin conectar. ')}${S.done?L('Hook up again to see what it looked like.','Conéctate otra vez para ver cómo se veía.'):S.fixed.length?L('The repair is done. Is the line clean now?','La reparación está hecha. ¿Ya está limpia la línea?'):L('Hook up at the spot you’d test first.','Conéctate en el punto que probarías primero.')}</div>`;
@@ -230,10 +230,10 @@ function proof(h,x,at){const g=k=>S.seen.includes(k),n=k=>low(nm(k)),both=(a,b)=
  if(at==='split'){const p=x&&x.ports?x.ports.map(i=>'p'+i):h.legs.map((l,i)=>'p'+i);return[L(`Test the ${h.amp?'amp':'splitter'} going in and coming out${x&&x.ports&&x.ports.length===1?' on the bad port':''}`,`Prueba el ${h.amp?'amplificador':'splitter'} al entrar y al salir${x&&x.ports&&x.ports.length===1?' en el puerto malo':''}`),g(2)&&p.some(g)]}
  if(!h.split)return both(1,'o0');
  const p='p'+at,o='o'+at;return[L(`Test this line at both ends: ${n(p)} and ${n(o)}`,`Prueba esta línea en los dos extremos: ${n(p)} y ${n(o)}`),g(p)&&(g(o)||x&&/loose/.test(x.t)&&g(2))]}
-// score lines: [label, points, out of]. Checking the whole line earns points; how many scans it takes doesn't matter (Dillon, Dec 25). The splitter ports are optional there
+// score lines: [label, points, out of]. No points for checking every spot, and how many scans it takes doesn't matter; what counts at the end is a scan at every outlet after the fix (Dillon, Dec 28)
 function firstGrade(){
- const h=H(),w=S.where,hit=S.c.find(x=>x.at===w),at=hit?hit.at:S.at,place=!!hit||S.at==='none'&&w==='none',cause=place&&(S.at==='none'||S.cause===hit.t),kin=place&&!cause&&near(S.cause,hit.t),pr=proof(h,hit||S.c[0],at),miss=h.spots.filter(k=>k[0]!=='p'&&!S.seen.includes(k));
- return{hit,at,place,cause,kin,pick:S.cause,lines:[[L('Right spot','Lugar correcto'),place?45:0,45],[kin?L('Right cause: close, same repair','Causa: cerca, mismo arreglo'):L('Right cause','Causa correcta'),cause?20:kin?10:0,20],[L('Proof. ','Prueba. ')+pr[0],pr[1]?15:0,15]].concat(at==='tap'?[]:[[L('Checked the whole line','Revisaste toda la línea')+(miss.length?L('. Missed: ','. Te faltó: ')+miss.map(k=>low(nm(k))).join(', '):''),miss.length?miss.length===1?5:0:10,10]])}}
+ const h=H(),w=S.where,hit=S.c.find(x=>x.at===w),at=hit?hit.at:S.at,place=!!hit||S.at==='none'&&w==='none',cause=place&&(S.at==='none'||S.cause===hit.t),kin=place&&!cause&&near(S.cause,hit.t),pr=proof(h,hit||S.c[0],at);
+ return{hit,at,place,cause,kin,pick:S.cause,lines:[[L('Right spot','Lugar correcto'),place?45:0,45],[kin?L('Right cause: close, same repair','Causa: cerca, mismo arreglo'):L('Right cause','Causa correcta'),cause?20:kin?10:0,20],[L('Proof. ','Prueba. ')+pr[0],pr[1]?15:0,15]]}}
 function submit(){
  if(!S.fixed.length){S.snap={where:S.where,cause:S.cause,seen:S.seen.slice()};S.first=firstGrade();
   if(S.first.place&&(S.first.cause||S.first.kin)&&S.where!=='tap'&&S.where!=='none'){fix(S.first.hit);return}
@@ -244,9 +244,11 @@ function fix(x){S.fixed.push(x);S.seen=[];S.cur=null;S.iso=false;S.where=S.cause
  if(S.fixed.length>1)return finish();
  draw();$('call').scrollIntoView({block:'nearest'})}
 function finish(){
- S.rescan=S.rescan||(S.fixed.length===1&&S.seen.length>0);S.done=true;
+ // fixing a second problem closes the job by itself, so the scans that led to it count as the final ones
+ const outs=H().spots.filter(k=>String(k)[0]==='o'),left=S.fixed.length>1?S.rescan?[]:outs:outs.filter(k=>!S.seen.includes(k)),end=Math.round(20*(outs.length-left.length)/outs.length);
+ if(S.fixed.length===1)S.rescan=end>0;S.done=true;
  const A=S.first.lines.slice(),two=S.c.length>1,inside=S.first.at!=='tap'&&S.at!=='none',good=S.first.place&&(S.first.cause||S.first.kin);
- if(inside&&good){A.push([L('Rescan after the fix','Escaneo después del arreglo'),S.rescan?10:0,10]);if(two)A.push([L('Second problem found and fixed','Segundo problema encontrado y arreglado'),S.fixed.length>1?S.pick2?15:20:0,20])}
+ if(inside&&good){A.push([L('Final scan at the outlets','Escaneo final en las salidas')+(left.length?L('. Missed: ','. Te faltó: ')+left.map(k=>low(nm(k))).join(', '):''),end,20]);if(two)A.push([L('Second problem found and fixed','Segundo problema encontrado y arreglado'),S.fixed.length>1?S.pick2?15:20:0,20])}
  if(S.wrong2)A.push([L('Replaced something that wasn’t bad','Cambiaste algo que no estaba malo'),0,15]);
  S.lines=A;S.total=Math.round(A.reduce((a,x)=>a+x[1],0)/A.reduce((a,x)=>a+x[2],0)*100);S.missed=S.c.filter(x=>!S.fixed.includes(x));S.inside=inside;S.was=S.fixed;S.fixed=[];S.cur=null;S.iso=false;
  S.full=good&&(!inside||!S.missed.length)&&!S.wrong2;
@@ -276,5 +278,5 @@ window.__S=()=>S;window.__next=next;window.__mark=mark;next(DEMO?'attic-outlet':
 if(GAME){window.__keep=()=>S.done?null:{seen:S.seen,noted:S.noted,known:S.known,iso:S.iso,cur:S.cur,where:S.where,cause:S.cause,pick2:S.pick2,rescan:S.rescan,wrong2:S.wrong2,snap:S.snap,fixed:S.fixed.map(x=>S.c.indexOf(x)),y:scrollY};
  window.__take=o=>{const{fixed,snap,y,...k}=JSON.parse(JSON.stringify(o));if(snap){Object.assign(S,snap);S.first=firstGrade();S.snap=snap}Object.assign(S,k);S.fixed=fixed.map(i=>S.c[i]);draw();scrollTo(0,y)}}
 if(GAME){const d=document.documentElement,k=()=>{d.dataset.mode='dark'};d.classList.add('game');k();addEventListener('storage',k)} // always dark, also after the page around it saves something
-if(DEMO){document.documentElement.classList.add('demo');const j=document.createElement('script');j.src='skills-demo.js?v=1';document.body.append(j)}
+if(DEMO){document.documentElement.classList.add('demo');const j=document.createElement('script');j.src='skills-demo.js?v=2';document.body.append(j)}
 }
