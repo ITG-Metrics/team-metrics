@@ -433,3 +433,5 @@ html.v3.v3.v3.v3[data-theme] section.mod .st-amp.st-amp{border:2px solid var(--v
 html.v3.v3.v3.v3[data-theme] section.mod .st-amp .st-amp-h{color:var(--v3o)!important}
 html.v3 .st-amp .st-amp-sub{border-top-color:color-mix(in srgb,var(--v3ot) 45%,transparent)}
 html.v3 .st-amp .st-amp-ps{margin-top:12px;padding:10px 14px;border-radius:8px;background:color-mix(in srgb,var(--v3ot) 16%,transparent);color:var(--ink)}
+/* Level up: its section titles take the same orange as sections 6 to 8 in the menu (Dillon, Dec 27) */
+html.v3[data-path="up"] #dk-board .dk-gh h3,html.v3[data-path="up"] .v2-x h3,html.v3[data-path="up"] #mgrid .mgrp,html.v3[data-path="up"] #mgrid .mgrp b{color:var(--v3o)!important}
