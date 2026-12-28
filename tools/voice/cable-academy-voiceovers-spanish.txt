@@ -517,11 +517,15 @@ Luego compruébalo: conecta el módem en el ground block y corre el PHT otra vez
 
 # Nodos FDX
 === FILE: es/fdx.mp4 ===
-FDX es la forma en que Comcast usa DOCSIS cuatro punto cero. En un nodo normal, cada frecuencia lleva datos en una sola dirección. En FDX, una gran parte de la banda lleva subida y bajada al mismo tiempo, y el nodo usa cancelación de eco para separarlas. Eso significa subidas mucho más rápidas en el mismo coaxial.
+FDX es la forma en que Comcast usa DOCSIS cuatro punto cero. En un nodo normal, cada frecuencia lleva datos en una sola dirección. En FDX, una gran parte de la banda puede llevar subida y bajada al mismo tiempo, y el nodo usa cancelación de eco para separarlas. Eso significa subidas mucho más rápidas en el mismo coaxial.
 [pause]
-Para saber si estás en uno, revisa la Plant Information de la cuenta: el Node State dice FDX. El PHT va a mostrar una tabla D cuatro punto cero OFDMA Upstream. Lee tres filas. El Actual TX Power tiene que estar entre veinticinco y cincuenta y cuatro. El ICFR tiene que estar debajo de tres. El Ranging Status tiene que ser cuatro punto cero.
+Para saber si estás en uno, revisa la Plant Information de la cuenta. El Node State dice FDX. En algunas pantallas se llama Configuration.
 [pause]
-En el medidor, pon el diplexer en doscientos cuatro y la frecuencia máxima en uno punto dos gigahertz. En el escaneo, la banda compartida se ve más baja que la bajada que está encima, y eso es normal. Lo que no es normal es que el MER baje de treinta y tres en cualquier parte de la banda.
+Con un XB diez, el PHT muestra una tabla que se llama D cuatro punto cero OFDMA Upstream. Con un XB ocho, esa tabla sale en gris, y es normal.
+[pause]
+Dos filas de esa tabla tienen que pasar. El Actual TX Power tiene que estar entre veinticinco y cincuenta y cuatro. El Ranging Status tiene que ser cuatro punto cero. Después mira el ICFR. Un número alto es señal de un posible reflejo, como un conector malo o un puerto abierto, pero por sí solo no hace fallar el PHT.
+[pause]
+En el medidor, pon el diplexer en doscientos cuatro y la frecuencia máxima en uno punto dos gigahertz. En el escaneo, el rango FDX puede verse vacío, o más bajo que la bajada que está encima. Las dos cosas son normales. Lo que no es normal es un canal con el MER por debajo de treinta y tres.
 === END ===
 
 # Wi-Fi lento: ¿línea, gateway o equipo?

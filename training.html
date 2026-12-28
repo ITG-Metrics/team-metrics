@@ -4955,7 +4955,8 @@ new MutationObserver(draw2).observe(document.documentElement,{attributes:true,at
     #fx-spec text,#fx-scan text,.fx-pipe text{font:12px -apple-system,Segoe UI,Roboto,sans-serif;fill:var(--mut)} #fx-spec .lb,#fx-scan .lb,.fx-pipe .lb{fill:var(--ink);font-weight:600}
     .fx-tbl{width:100%;border-collapse:collapse;font-size:15px;margin-top:8px} .fx-tbl th,.fx-tbl td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:center;font-variant-numeric:tabular-nums}
     .fx-tbl th:first-child,.fx-tbl td:first-child{text-align:left;color:var(--ink);font-weight:600} .fx-tbl thead th{color:var(--mut);font-size:13px}
-    .fx-tbl td.bad{background:color-mix(in srgb,var(--bad) 18%,transparent);color:var(--ink);font-weight:600;border-radius:4px}
+    .fx-tbl#fx-tbl td.bad{background:color-mix(in srgb,var(--bad) 22%,transparent)!important;color:var(--ink);font-weight:600;border-radius:4px}
+    .fx-tbl#fx-tbl td.wn{background:color-mix(in srgb,var(--warn) 24%,transparent)!important;color:var(--ink);font-weight:600;border-radius:4px}
     .fx-tbl tr.key td:first-child::after{content:" ★";color:var(--warn)}
     .fx-led{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:15px;align-items:center}
     .fx-led i{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-2px;margin-right:8px}
@@ -5033,9 +5034,9 @@ new MutationObserver(draw2).observe(document.documentElement,{attributes:true,at
     <div style="overflow-x:auto"><table class="fx-tbl" id="fx-tbl"></table></div>
     <p id="fx-tbl-read" style="margin-top:10px;color:var(--ink)"></p>
     <div class="collist plain" style="margin-top:12px">
-      <div><b>Actual Tx Power ★</b> — what the modem is really sending. Must be <b>25–54 dBmV</b>. That's a different window from the SC-QAM upstream carriers.</div>
+      <div><b>Actual Tx Power ★</b> — what the modem is really sending. Must be <b>25–54 dBmV</b>. Same limits as the regular upstream channels.</div>
       <div><b>Tx Power</b> — what the modem is expected to send. Compare it with Actual: they should match.</div>
-      <div><b>ICFR ★</b> — reflections on the path. Must be <b>under 3 dB</b>. High on one block points to a fitting, splitter or cable problem.</div>
+      <div><b>ICFR</b> — reflections on the path. Lower is better. Over 3 dB points to a fitting, splitter or cable problem, but <b>it doesn't fail the PHT by itself</b> on this table: we've seen 4.1 pass. The 3 dB limit is for the regular upstream channels.</div>
       <div><b>Ranging Status ★</b> — must be <b>4.0</b>, meaning the modem is ranged and talking on that block.</div>
       <div><b>Reg State</b> — 4.0 means the block is registered and carrying data.</div>
       <div><b>T3 / T4</b> — missed replies and missed check-ins. Counts climbing between tests point to upstream trouble.</div>
@@ -5064,7 +5065,7 @@ new MutationObserver(draw2).observe(document.documentElement,{attributes:true,at
     <p style="font-size:12px;margin:4px 0 0">This one is drawn to show the pattern. Blue bars = channel levels, purple line = MER, dashed orange = the 33 dB MER limit.</p>
   </div>
 
-  <div class="take">FDX shares the band both ways. Check that the node is FDX, read the <span class="k">D4.0 OFDMA table (TX 25–54, ICFR under 3, Ranging 4.0)</span>, and keep MER above 33 across the whole scan.</div>
+  <div class="take">FDX shares the band both ways. Check that the node is FDX, read the <span class="k">D4.0 OFDMA table (TX 25–54, Ranging 4.0)</span>, and keep MER above 33 across the whole scan.</div>
   <button class="scriptbtn" data-script="s-fdx" style="margin-top:14px">🎙 Voiceover script</button>
   <div class="script" id="s-fdx"><span class="lbl">Module 4.5 · ~1:00</span><p>FDX is how Comcast does DOCSIS four point oh. On a normal node, each frequency carries data one way. On FDX, a big part of the band carries upstream and downstream at the same time, and the node uses echo cancellation to tell them apart. That means much faster uploads on the same coax.</p><p>To know you're on one, check the account's Plant Information: Node State says FDX. The PHT will show a D four point oh OFDMA Upstream table. Read three rows. Actual TX Power has to be between twenty five and fifty four. ICFR has to be under three. Ranging Status has to be four point oh.</p><p>On the meter, set the diplexer to two oh four and the max frequency to one point two gigahertz. On the scan, the shared band reads lower than the downstream above it, and that's normal. What isn't normal is MER dropping under thirty three anywhere across the band.</p></div>
 </section>
@@ -8034,7 +8035,7 @@ function grpLabel(g){ return g.n+' · '+g.name; }
       ['drop','Scenario','The modem is at the end of a 4-way feeding a 2-way, and one 4-way port is open. What do you do?',['Move the modem to the first splitter, terminate the open port, remove what isn’t used','Add a drop amp','Leave it, the PHT passed'],0,'The modem pays for every splitter before it, and an open port lets noise in. Put it on the lowest-loss leg and clean up the rest.'],
       ["qcx", "Good QC examples", "Which of these fails a QC photo?", ["The ground block hanging loose on the wall next to the box", "A short, straight bonding wire with a green tag on both ends", "Every unused port terminated"], 0, "The ground block is mounted inside the box. Everything else listed is what a passing QC looks like."],
       ['localize','It’s not always RF','The customer says the internet is slow. A wired speed test at the gateway is fast, but Wi-Fi in the back bedroom is slow. What is it?',['Wi-Fi: placement, walls, interference or the device','The drop','The plant'],0,'A fast wired test proves the RF is delivering the speed. The problem is getting it through the air.'],
-      ['fdx','FDX nodes','On an FDX node’s PHT, the D4.0 OFDMA Upstream table shows ICFR 4.2 on the 301–396 block. What does it mean?',['Fails: ICFR must be under 3 dB; look for a reflection in the path','Passes: ICFR only matters on SC-QAM','The node is not FDX'],0,'ICFR over 3 dB means something is reflecting: a bad fitting, an open port, a damaged cable or a bad splitter.'],
+      ['fdx','FDX nodes','On an FDX node’s PHT, the D4.0 OFDMA Upstream table shows ICFR 4.2 on the 301–396 block. What does it mean?',['It hints at a reflection, but doesn’t fail the PHT by itself','It fails the PHT, so replace the gateway and run it again','The node is not FDX'],0,'On the D4.0 OFDMA table, high ICFR points to a reflection (bad fitting, open port, damaged cable or bad splitter), but the PHT can still pass. The 3 dB limit is for the regular upstream channels.'],
       ['fdx','FDX nodes','How can you confirm a customer is on an FDX node?',['Node State reads FDX in the account’s Plant Information','The TX is over 50','The modem has a white light'],0,'Plant Information shows Node State FDX on FDX-enabled nodes. The PHT will also show a D4.0 OFDMA Upstream table.'],
       ['iscan','Ingress scan','A tech connects the meter to the tap port and runs the ingress scan. What’s wrong?',['It should be on the drop going to the house, so it tests the drop and house wiring','Nothing, that’s the right way','It should be run at the modem'],0,'On the tap port you’re testing the plant. On the drop, you test everything you’re responsible for.'],
       ['iscan','Ingress scan','The ingress scan fails. You disconnect the house side at the ground block, terminate it, and scan again from the tap: now it’s clean. Where’s the problem?',['Inside the house','The drop','The plant'],0,'Taking the house off cleaned it up, so the noise was coming from inside.'],
@@ -8741,16 +8742,16 @@ function grpLabel(g){ return g.n+' · '+g.name; }
     $('fx-led').innerHTML=LED.map(function(l){ return '<span><i class="'+l[1]+'" style="'+(l[0]?'background:'+l[0]+';':'')+'box-shadow:0 0 0 1px var(--line)"></i><b>'+l[2]+'</b></span><span>'+l[3]+'</span>'; }).join(''); var eqL=$('eq-led'); if(eqL) eqL.innerHTML=$('fx-led').innerHTML;
     // --- OFDMA table
     var COLS=['109–204','204–300','301–396'];
-    var SAMP=[['Healthy',{tx:[38.5,40.0,41.5],ic:[1.2,1.6,1.9],rp:[2.0,1.75,2.0],at:[38.5,40.0,41.5],rs:[4,4,4],rg:[4,4,4],t3:[0,0,1],t4:[0,0,0]},'Everything passes: Actual TX 38–42, ICFR under 3, ranged on all three blocks.'],
-      ['ICFR high',{tx:[36.0,38.5,40.25],ic:[2.1,1.4,4.2],rp:[3.0,2.25,1.75],at:[36.0,38.5,40.25],rs:[4,4,4],rg:[4,4,4],t3:[0,0,0],t4:[0,0,0]},'ICFR is 4.2 on the top block, over the 3 dB limit. Something in the path is reflecting: re-make fittings, check splitters and terminators, look for kinked or damaged cable.'],
+    var SAMP=[['Healthy',{tx:[38.5,40.0,41.5],ic:[1.2,1.6,1.9],rp:[2.0,1.75,2.0],at:[38.5,40.0,41.5],rs:[4,4,4],rg:[4,4,4],t3:[0,0,1],t4:[0,0,0]},'Everything passes: Actual TX 38–42, low ICFR, ranged on all three blocks.'],
+      ['ICFR high',{tx:[36.0,38.5,40.25],ic:[2.1,1.4,4.2],rp:[3.0,2.25,1.75],at:[36.0,38.5,40.25],rs:[4,4,4],rg:[4,4,4],t3:[0,0,0],t4:[0,0,0]},'ICFR is 4.2 on the top block. The PHT still passes, because ICFR doesn’t fail this table by itself. It does hint at a reflection. If the customer has problems, or something else looks off, check the fittings, splitters and terminators, and look for kinked or damaged cable.'],
       ['TX too high',{tx:[52.0,54.5,56.0],ic:[1.5,1.8,2.0],rp:[1.5,1.0,0.5],at:[52.0,54.5,56.0],rs:[4,4,4],rg:[4,4,4],t3:[2,4,7],t4:[0,0,1]},'Actual TX is over 54 on the upper blocks, and T3s are piling up. The modem is shouting: too much loss between it and the tap. Hunt the loss: splitters, long runs, bad fittings.'],
       ['Not ranged',{tx:[40.0,41.5,43.0],ic:[1.6,2.0,null],rp:[2.0,1.75,null],at:[40.0,41.5,null],rs:[4,4,2],rg:[4,4,2],t3:[0,1,12],t4:[0,0,3]},'The top block shows Ranging Status 2, not 4.0. The modem can’t range there, so it’s running on two of three blocks. Check for something in the house blocking the upper frequencies (old amp, filter, under-rated splitter) and for noise in that block.']];
     var sCur=0;
-    function chk(k,v){ if(v==null) return k==='at'||k==='rs'; if(k==='at') return v<25||v>54; if(k==='ic') return v>=3; if(k==='rs') return v!==4; if(k==='rg') return v!==4; return false; }
+    function chk(k,v){ if(v==null) return k==='at'||k==='rs'; if(k==='at') return v<25||v>54; if(k==='rs') return v!==4; if(k==='rg') return v!==4; return false; }
     function f1(v){ return v==null?'—':(Math.round(v*100)/100).toString(); }
     function drawTbl(){ var s=SAMP[sCur][1], rows=[['Tx Power','tx'],['ICFR','ic'],['Return Power','rp'],['Actual Tx Power','at'],['Ranging Status','rs'],['Reg State','rg'],['T3','t3'],['T4','t4']], bad=0;
       var h='<thead><tr><th>MHz</th>'+COLS.map(function(c){return '<th>'+c+'</th>';}).join('')+'</tr></thead><tbody>';
-      rows.forEach(function(r){ h+='<tr'+(r[1]==='at'||r[1]==='ic'||r[1]==='rs'?' class="key"':'')+'><td>'+r[0]+'</td>'+s[r[1]].map(function(v){ var b=chk(r[1],v); if(b) bad++; return '<td'+(b?' class="bad"':'')+'>'+(r[1]==='rs'||r[1]==='rg'?(v==null?'—':v.toFixed(1)):f1(v))+'</td>'; }).join('')+'</tr>'; });
+      rows.forEach(function(r){ h+='<tr'+(r[1]==='at'||r[1]==='rs'?' class="key"':'')+'><td>'+r[0]+'</td>'+s[r[1]].map(function(v){ var b=chk(r[1],v); if(b) bad++; return '<td'+(b?' class="bad"':r[1]==='ic'&&v>=3?' class="wn"':'')+'>'+(r[1]==='rs'||r[1]==='rg'?(v==null?'—':v.toFixed(1)):f1(v))+'</td>'; }).join('')+'</tr>'; });
       $('fx-tbl').innerHTML=h+'</tbody>';
       $('fx-tbl-read').innerHTML='<span class="pill '+(bad?'st-r':'st-g')+'">'+(bad?'Fails':'Passes')+'</span> '+SAMP[sCur][2];
       [].forEach.call($('fx-samp').children,function(b,i){ b.classList.toggle('on',i===sCur); }); }

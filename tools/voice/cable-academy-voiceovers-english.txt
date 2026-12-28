@@ -517,11 +517,15 @@ Then prove it: connect the modem at the ground block and run the PHT again. Clea
 
 # FDX nodes
 === FILE: fdx.mp4 ===
-FDX is how Comcast does DOCSIS four point oh. On a normal node, each frequency carries data one way. On FDX, a big part of the band carries upstream and downstream at the same time, and the node uses echo cancellation to tell them apart. That means much faster uploads on the same coax.
+FDX is how Comcast does DOCSIS four point oh. On a normal node, each frequency carries data one way. On FDX, a big part of the band can carry upstream and downstream at the same time, and the node uses echo cancellation to tell them apart. That means much faster uploads on the same coax.
 [pause]
-To know you're on one, check the account's Plant Information: Node State says FDX. The PHT will show a D four point oh OFDMA Upstream table. Read three rows. Actual TX Power has to be between twenty five and fifty four. ICFR has to be under three. Ranging Status has to be four point oh.
+To know you're on one, check the account's Plant Information. Node State says FDX. Some screens call it Configuration.
 [pause]
-On the meter, set the diplexer to two oh four and the max frequency to one point two gigahertz. On the scan, the shared band reads lower than the downstream above it, and that's normal. What isn't normal is MER dropping under thirty three anywhere across the band.
+With an XB ten, the PHT shows a D four point oh OFDMA Upstream table. With an XB eight, that table is grayed out, and that's normal.
+[pause]
+Two rows on that table have to pass. Actual TX Power has to be between twenty five and fifty four. Ranging Status has to be four point oh. Then look at ICFR. A high number hints at a reflection, like a bad fitting or an open port, but it doesn't fail the PHT by itself.
+[pause]
+On the meter, set the diplexer to two oh four and the max frequency to one point two gigahertz. On the scan, the FDX range can look empty, or read lower than the downstream above it. Both are normal. What isn't normal is a channel with MER under thirty three.
 === END ===
 
 # Slow Wi-Fi: line, gateway or device?
