@@ -36,8 +36,6 @@ También tienes la lista del camión, configuraciones de caja que pasan QC, ayud
 Cuando abres la app XM en tu teléfono, lo primero que ves es la pantalla principal del XM. Ahí están todos los widgets que tu medidor puede usar, y la barra de control de arriba tiene los atajos: tu trabajo, el Wi-Fi, la batería, el estado de DOCSIS, el modo de prueba de velocidad, las subidas, el tema, el apagado y los ajustes.
 
 Toca Online para volver a registrar el medidor rápido. Toca Speed para cambiar el XM2 entre modo medidor y modo prueba de velocidad.
-
-Y fíjate en el número TP de arriba. La compensación del punto de prueba le suma la pérdida de un punto de prueba de amplificador o tap. En el puerto del tap de un cliente, tiene que estar en cero.
 @@skills
 Este es tu examen práctico. Te tocan cinco llamadas, escogidas al azar. Unas son casas y otras son apartamentos. En cada una, tu trabajo es encontrar qué está mal, arreglarlo y demostrar que quedó arreglado.
 
