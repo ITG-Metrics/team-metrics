@@ -444,6 +444,6 @@ html.v3.v3.v3[data-theme] #m-start :is(.rf-go,.dk-go){background:rgba(232,112,38
 html.v3.v3.v3[data-theme] #m-start .dk-go.dk-go{background:rgba(255,118,36,.56)!important;border-color:rgba(255,164,108,.75)!important;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
 @media(hover:hover){html.v3.v3.v3[data-theme] #m-start .dk-go.dk-go:hover{background:rgba(255,118,36,.74)!important}}
 
-/* 0.7: orange box around the XB10, the only FDX modem on the trucks (Dillon, Dec 28) */
+/* 0.7: orange box around the XB10, the one to install on FDX accounts (Dillon, Dec 28) */
 html.v3.v3.v3.v3[data-theme] section.mod .eq-card.eq-only{border-color:var(--v3ot)!important;box-shadow:0 0 0 2px var(--v3ot)!important}
 html.v3 .eq-card .eq-fx{color:var(--v3o)}
