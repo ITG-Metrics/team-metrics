@@ -9088,7 +9088,7 @@ function grpLabel(g){ return g.n+' · '+g.name; }
       var fl=box.querySelector('.rf-flow'), sv=document.querySelector('#m-start .st-flow'); if(fl&&sv){ var cl=sv.cloneNode(true); cl.removeAttribute('class'); fl.appendChild(cl); }
       dkPaint(n0,t0,resume,rm,ex);
       var g=box.querySelector('.rf-go'); if(g) g.addEventListener('click',function(){ location.hash=resume; });
-      var r=box.querySelector('.rf-reset'); if(r) r.addEventListener('click',function(){ P={done:{},last:''}; save(); paint(); if(window.__mbarUpd) window.__mbarUpd(); push(); });
+      var r=box.querySelector('.rf-reset'); if(r) r.addEventListener('click',function(){ window.__rfReset(); });/* same question first as on a computer (Dec 28) */
     }
     // Dec 17 (Dillon): progress follows the person, not the device. Candidates (rf-cand, from their onboarding link) and techs
     // (rf-tech, from the Cable Academy card on their Index Home) keep it in Firestore trainingProgress/{token}, which staff
