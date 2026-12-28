@@ -258,7 +258,7 @@ function paths(){
   $$('#mgrid .mlane').forEach(function(l){var n=+(l.querySelector('.mgrp')||l).getAttribute('data-g');l.classList.toggle('v2-off',!show(n,p))});
   var vis=$$('#mgrid .mlane').map(function(l){return!l.classList.contains('v2-off')});$$('.laydots button').forEach(function(b,i){b.classList.toggle('v2-off',!vis[i])});
   var g=$('mgrid');if(g){g.scrollLeft=0;g.style.height=''}dispatchEvent(new Event('resize'))}
- function show(n,p){return p==='up'?n>=7:n>=0&&n<=5}
+ function show(n,p){return p==="up"?n>=6:n>=0&&n<=5}
  set(cur)}
 
 /* ---------- phone charts: text people can read ---------- */
