@@ -645,7 +645,7 @@ section.mod.xmt .card{grid-column:1/-1 !important}
 @container (max-width:480px){#m-ladder .lad-g.park-g{grid-template-columns:1fr}#m-ladder .lad-g.park-g>div:nth-child(5){grid-column:span 1}}
 </style>
 <style id="wonder-css">.wonder{grid-column:1/-1;display:flex;gap:12px;align-items:flex-start;padding:12px 16px;border-radius:8px;border:1px solid color-mix(in srgb,#56c8d6 45%,var(--line));background:color-mix(in srgb,#56c8d6 9%,var(--panel2));font-size:15px;line-height:1.5}.wonder .wq{font-size:20px;line-height:1.2}.wonder b{display:block;margin-bottom:2px}.wonder .wl{font-size:13px;letter-spacing:normal;text-transform:none;color:var(--mut);font-weight:600}</style>
-<link rel="stylesheet" href="course.css?v=27"><script src="course.js?v=43"></script><script src="banners.js?v=2"></script><script defer src="ribbon.js?v=2"></script><script defer src="qot-wheel.js?v=1"></script>
+<link rel="stylesheet" href="course.css?v=27"><script src="course.js?v=44"></script><script src="banners.js?v=2"></script><script defer src="ribbon.js?v=2"></script><script defer src="qot-wheel.js?v=1"></script>
 </head>
 <body>
 
@@ -1434,7 +1434,8 @@ section.mod.xmt .card{grid-column:1/-1 !important}
       <img src="training-img/t360-profile.jpg?v=177c2754" alt="Tech 360 Profile screen with the tech ID and fulfillment center number filled in" loading="lazy" width="640" height="629" style="width:100%;max-width:320px;height:auto;border-radius:8px;border:1px solid var(--line);display:block;margin-top:12px">
       <p>When it's saved, it looks like this, with <b>your</b> tech ID in front of the number.</p>
       <h3 style="margin-top:18px"><span class="n">13</span>Check your route</h3>
-      <p>Make sure you can see your route. If you can't, let your supervisor know.</p></div>
+      <p>Make sure you can see your route. If you can't, let your supervisor know.</p>
+      <p>The button to call <b>TSC</b> (Technician Support Center) is in this app too. <a href="#equip" style="color:var(--dot)">0.7 Know the equipment →</a> shows when to call and how.</p></div>
   </div>
   <div class="take"><b>Three apps, ready to go:</b> F5 Access, XM and Tech 360. For the map, connect F5 first, then open <span class="k">XM → Design Map</span>. No VPN, no map.</div>
   <button class="scriptbtn" data-script="s-maps" style="margin-top:14px">🎙 Voiceover script</button>
@@ -2687,6 +2688,8 @@ new MutationObserver(draw2).observe(document.documentElement,{attributes:true,at
     .pwx-ph{background:#fff;border-radius:8px;border:1px solid var(--line);padding:12px;aspect-ratio:auto}.pwx-ph img{width:100%;height:auto;max-height:260px;object-fit:contain}
     .pwx-tx p{margin:0 0 10px}.pwx-stock{display:inline-block;font-size:13px;font-weight:600;color:#7a4b00;background:#ffd84d;border-radius:999px;padding:2px 10px;margin:0 4px}
     .pwx-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 10px}.pwx-cols>div{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:10px 12px}.pwx-cols ul{margin:6px 0 0;padding-left:18px}.pwx-cols li{margin:3px 0}
+    #tsc-call{scroll-margin-top:110px}#tsc-call .pwx-cols{margin:12px 0 16px}.tsc-steps{list-style:none;margin:12px 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.tsc-steps li{display:flex;flex-direction:column;gap:10px;align-items:center}.tsc-steps .eq-ph{width:100%;max-width:230px;padding:0;aspect-ratio:auto;height:auto;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#111}.tsc-steps img{display:block;width:100%;height:auto;max-height:none;object-fit:contain}.tsc-steps li>div{width:100%;max-width:230px}.tsc-steps p{margin:4px 0 0}
+    @media(max-width:600px){.tsc-steps{grid-template-columns:1fr}.tsc-steps li{display:grid;grid-template-columns:130px minmax(0,1fr);gap:14px;align-items:start}}
     @media(max-width:700px){.pwx-wrap{grid-template-columns:1fr}.pwx-ph{max-width:220px;margin:0 auto}.pwx-cols{grid-template-columns:1fr}}
     .collist.gb-grid{grid-template-columns:repeat(4,minmax(0,1fr))} .gb-grid .gb-wide{grid-column:span 2} .gb-grid .gb-never{border-color:color-mix(in srgb,var(--bad) 45%,var(--line));background:color-mix(in srgb,var(--bad) 8%,var(--panel2))}
     @media(max-width:900px){.collist.gb-grid{grid-template-columns:repeat(2,minmax(0,1fr))}} @media(max-width:520px){.collist.gb-grid{grid-template-columns:1fr} .gb-grid .gb-wide{grid-column:auto}}
@@ -2758,7 +2761,7 @@ new MutationObserver(draw2).observe(document.documentElement,{attributes:true,at
       <div class="eq-card"><button class="eq-ph" type="button" aria-label="See the Xi6 full size"><img src="training-img/eq-xi6.jpg?v=1dc6c733" alt="Xi6" loading="lazy"></button><div class="eq-tx"><b class="eq-n">Xi6</b><span class="eq-tag">X1 add-on box · no coax</span><span class="eq-osd no">OSD ✗</span><p>No coax port: it runs over the home network (Wi-Fi or Ethernet). No OSD diagnostics.</p></div></div>
       <div class="eq-card"><button class="eq-ph" type="button" aria-label="See the Xumo Stream Box full size"><img src="training-img/eq-xumo.jpg?v=9babf2ff" alt="Xumo Stream Box" loading="lazy"></button><div class="eq-tx"><b class="eq-n">Xumo Stream Box</b><span class="eq-tag">Streaming box · no coax</span><span class="eq-osd no">OSD ✗</span><p>Live TV and apps come in over the internet through the home's Wi-Fi, so there's no coax port. No OSD diagnostics: if it buffers, check the Wi-Fi and internet speed, not the RF.</p></div></div>
       <div class="eq-card"><button class="eq-ph" type="button" aria-label="See the DTA full size"><img src="training-img/eq-dta.jpg?v=039c1485" alt="DTA" loading="lazy"></button><div class="eq-tx"><b class="eq-n">DTA</b><span class="eq-tag">Basic box</span><span class="eq-osd no">OSD ✗</span><p>Digital transport adapter: a small box for basic channels on an extra TV.</p><p class="eq-leg"><b>⚠️ Legacy equipment.</b> Not stocked in regular quantities, but the warehouse carries it if a job needs one.</p></div></div>
-      <div class="eq-card"><button class="eq-ph" type="button" aria-label="See the Legacy box full size"><img src="training-img/eq-legacy.jpg?v=8428e85f" alt="Legacy box" loading="lazy"></button><div class="eq-tx"><b class="eq-n">Legacy box</b><span class="eq-tag">Older cable box</span><span class="eq-osd no">OSD ✗</span><p>An older, pre-X1 cable box you may still find in some homes.</p><p class="eq-leg"><b>⚠️ The warehouse no longer carries these.</b> If one is defective, it will likely need to be changed to a newer X1 box, or possibly a DTA. Call TSC to make the change.</p></div></div>
+      <div class="eq-card"><button class="eq-ph" type="button" aria-label="See the Legacy box full size"><img src="training-img/eq-legacy.jpg?v=8428e85f" alt="Legacy box" loading="lazy"></button><div class="eq-tx"><b class="eq-n">Legacy box</b><span class="eq-tag">Older cable box</span><span class="eq-osd no">OSD ✗</span><p>An older, pre-X1 cable box you may still find in some homes.</p><p class="eq-leg"><b>⚠️ The warehouse no longer carries these.</b> If one is defective, it will likely need to be changed to a newer X1 box, or possibly a DTA. <a href="#equip" onclick="document.getElementById('tsc-call').scrollIntoView({block:'start'});return false" style="color:var(--dot)">Call TSC</a> to make the change.</p></div></div>
     </div>
   </div>
 
@@ -2790,6 +2793,20 @@ new MutationObserver(draw2).observe(document.documentElement,{attributes:true,at
         <p><b>Setup:</b> plug it into an outlet (not a power strip) and add it to the gateway in the Xfinity app. Then test the speed in the weak room.</p>
       </div>
     </div>
+  </div>
+  <div class="card" id="tsc-call" style="grid-column:1/-1">
+    <h3>📞 When to call TSC</h3>
+    <p><b>TSC</b> is the <b>Technician Support Center</b>. The call button is inside <b>Tech 360</b>, so there's no number to save.</p>
+    <div class="pwx-cols">
+      <div><b>Call when you have trouble with</b><ul><li>Account changes</li><li>Activations</li><li>Job status</li><li>A defective legacy box that has to be swapped for an X1 box or a DTA</li></ul></div>
+      <div><b>Have ready before you call</b><ul><li>The customer's <span class="k">account number</span></li><li>The customer's <span class="k">address</span></li></ul></div>
+    </div>
+    <b>How to call</b>
+    <ol class="tsc-steps">
+      <li><button class="eq-ph" type="button" aria-label="See step 1 full size"><img src="training-img/tsc-1.jpg?v=24b1add6" alt="Tech 360 home screen with the three dots at the top right circled" width="600" height="1299" loading="lazy"></button><div><b class="eq-n">1. Tap the three dots</b><p>Open <b>Tech 360</b> and tap <b>•••</b> in the <b>top-right corner</b>.</p></div></li>
+      <li><button class="eq-ph" type="button" aria-label="See step 2 full size"><img src="training-img/tsc-2.jpg?v=0419639f" alt="Tech 360 side menu with Call TSC circled" width="600" height="1299" loading="lazy"></button><div><b class="eq-n">2. Tap Call TSC</b><p>A menu slides in. <b>Call TSC</b> is at the <b>bottom</b>.</p></div></li>
+      <li><button class="eq-ph" type="button" aria-label="See step 3 full size"><img src="training-img/tsc-3.jpg?v=4232b5a2" alt="Call button with the phone number blurred" width="600" height="1299" loading="lazy"></button><div><b class="eq-n">3. Tap the blue Call button</b><p>Your phone shows the TSC number. Tap it and the call starts.</p></div></li>
+    </ol>
   </div>
   <div class="take">Spot the gateway and the TV boxes as soon as you walk in. <span class="k">It tells you what to test and which tools will work.</span></div>
   <p style="font-size:12px;margin:10px 0 0">Plans and speeds as of December 2026. Xfinity changes them often and they vary by address.</p>
@@ -8262,6 +8279,7 @@ function grpLabel(g){ return g.n+' · '+g.name; }
       {t:"PWO",a:"pass with overrides, Pass w Overrides, orange diamond",c:"modem",m:"pht",d:"The PHT result when the only fail is a known network impairment maintenance already has, most often USSNR (Port SNR under 27); ICFR or LC noise can be overridden too. Premise Health shows an orange diamond.",tip:"Strictly PWO, nothing else failing, scan done: it doesn't fail tool usage. Anything else failing, or a fail on Premise Health at close: it counts as a failed PHT."},
       {t:"CM SNR",a:"modem SNR",c:"quality",m:"pht",d:"How clean one modem's upstream signal is when it reaches the CMTS.",tip:""},
       {t:"Reg State",a:"Reg St",c:"modem",m:"pht",d:"Whether an upstream channel is registered. 4 means fully registered; anything else means that channel isn't carrying data (\u201cPartial, Reg State <> 4\u201d).",tip:""},
+      {t:"TSC",a:"technician support center",c:"field",m:"equip",d:"The Technician Support Center. Call when you have trouble with account changes, activations or job status. Have the customer's account number and address ready. The call button is in Tech 360: tap the three dots, then Call TSC.",tip:""},
       {t:"USREG",a:"",c:"field",m:"pht",d:"PHT message: some upstream channels didn't register, so the modem is online on fewer upstream channels than it should be.",tip:""},
       {t:"DSSNR",a:"",c:"field",m:"pht",d:"PHT message: downstream SNR or MER is too low \u2014 an SC-QAM channel under 33 dB, or an OFDM block with mean MER under 33.",tip:""},
       {t:"DSRX",a:"",c:"field",m:"pht",d:"PHT message: downstream level is out of window \u2014 SC-QAM past \u00b112, or OFDM slices past \u00b115.",tip:""},

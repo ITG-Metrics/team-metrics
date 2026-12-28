@@ -79,7 +79,7 @@ var PARTS={
  windows:[[3,L('RX, TX and MER','RX, TX y MER')],[9,L('OFDM and too hot','OFDM y nivel alto')]],
  wifi:[[5,L('Test it','Pruébalo')],[9,L('Fix it','Arréglalo')]],
  'xm-spectrum':[[5,L('Spectrum and channel scan','Espectro y channel scan')],[9,L('OFDM and OFDMA','OFDM y OFDMA')]],
- equip:[[2,L('Plans and gateways','Planes y gateways')],[9,L('Lights, TV and pods','Luces, TV y pods')]],
+ equip:[[2,L('Plans and gateways','Planes y gateways')],[9,L('Lights, TV, pods and TSC','Luces, TV, pods y TSC')]],
  moca:[[4,L('How it works','Cómo funciona')],[9,L('Fix it','Arréglalo')]],
  ladder:[[2,L('Look up, 4 to 1','Mira arriba, 4 por 1')],[3,L('Pole and strand','Poste y strand')],[9,L('Truck and street','Camioneta y calle')]]};
 
@@ -216,6 +216,7 @@ var ANS=[
  ['usreg partial parcial reg state',L('USREG','USREG'),L('Partial upstream','Subida parcial'),L('The modem isn’t using all its upstream channels: Reg State isn’t 4.','El módem no usa todos sus canales de subida: Reg State no es 4.'),'pht'],
  ['errors errores codewords pre post pre-errors post-errors pixel pixelation pixelacion fec',L('Errors on the QAM tool','Errores en la herramienta QAM'),L('Post-errors: 0','Post-errores: 0'),L('Any post-error is a red flag. A few pre-errors are fine, but climbing means trouble is building.','Cualquier post-error es una alerta roja. Unos pocos pre-errores están bien, pero si suben se está formando un problema.'),'pixel'],
  ['profile profiles perfil perfiles qam 4096 2048 1024 256 modulation modulacion ofdm',L('OFDM profile by MER','Perfil de OFDM según el MER'),'41+ → 4096-QAM',L('A rough guide: about 38 holds 2048, 35 holds 1024 and 31 holds 256. The CMTS picks it for each modem.','Una guía: unos 38 aguantan 2048, 35 aguantan 1024 y 31 aguantan 256. El CMTS lo escoge para cada módem.'),'exp-ofdm'],
+ ['tsc call llamar support soporte technician center account cuenta activation activations activacion activaciones activate activar job status estado',L('Technician Support Center (TSC)','Technician Support Center (TSC)'),L('Tech 360 → ••• → Call TSC','Tech 360 → ••• → Call TSC'),L('For trouble with account changes, activations or job status. Have the customer’s account number and address ready.','Para problemas con cambios en la cuenta, activaciones o el estado del trabajo. Ten listos el número de cuenta y la dirección del cliente.'),'equip'],
  ['scorecard score metas target targets goal goals tnps ftr tool usage tu',L('Scorecard targets','Metas del scorecard'),'TU 99.5 · tNPS 95 · FTR 93',L('Tool usage needs an ingress scan after you go on the job and a passing PHT at close.','Tool usage necesita un escaneo de ingress después de ponerte en el trabajo y un PHT que pase al cerrar.'),'score']];
 var STOP=/^(the|a|an|is|what|whats|que|cual|el|la|los|las|un|una|de|del|for|of|on|in|my|high|low|bad|good|alto|alta|bajo|baja|limit|limits|limite|limites|max|min|spec|window|ventana|fail|falla|pass|to|should|be|debe|ser|es|por|en|mi)$/;
 function answers(q){var w=norm(q).replace(/[?¿!.,]+(\s|$)/g,' ').split(/\s+/).filter(function(x){return x&&!STOP.test(x)});if(!w.length||w.length>5)return[];
