@@ -645,7 +645,7 @@ section.mod.xmt .card{grid-column:1/-1 !important}
 @container (max-width:480px){#m-ladder .lad-g.park-g{grid-template-columns:1fr}#m-ladder .lad-g.park-g>div:nth-child(5){grid-column:span 1}}
 </style>
 <style id="wonder-css">.wonder{grid-column:1/-1;display:flex;gap:12px;align-items:flex-start;padding:12px 16px;border-radius:8px;border:1px solid color-mix(in srgb,#56c8d6 45%,var(--line));background:color-mix(in srgb,#56c8d6 9%,var(--panel2));font-size:15px;line-height:1.5}.wonder .wq{font-size:20px;line-height:1.2}.wonder b{display:block;margin-bottom:2px}.wonder .wl{font-size:13px;letter-spacing:normal;text-transform:none;color:var(--mut);font-weight:600}</style>
-<link rel="stylesheet" href="course.css?v=25"><script src="course.js?v=42"></script><script defer src="ribbon.js?v=2"></script><script defer src="qot-wheel.js?v=1"></script>
+<link rel="stylesheet" href="course.css?v=26"><script src="course.js?v=42"></script><script defer src="ribbon.js?v=2"></script><script defer src="qot-wheel.js?v=1"></script>
 </head>
 <body>
 
@@ -9112,7 +9112,7 @@ function grpLabel(g){ return g.n+' · '+g.name; }
       var rm=MODS.filter(function(m){ return m.id===resume; })[0];
       box.innerHTML='<div class="rf-prog-top"><div class="fq-bar"><i style="width:'+(n0/t0*100)+'%"></i></div><span class="fq-meta">'+n0+' of '+t0+''+(ex?' essentials done':' modules done')+'</span></div>'+
         (rm&&n0<t0?'<button class="rf-go">'+(n0||P.last?'▶ Continue: ':'▶ Start: ')+(rm.code?'Module '+rm.code+' · ':'')+rm.title+'</button>':(n0===t0?'<p style="margin:8px 0 0">All'+(ex?' essentials done':' modules done')+'. 🎉 <a href="#quiz" style="color:var(--dot)">Take the final quiz →</a></p>':''))+
-        '<div class="rf-foot">'+(n?' <button class="rf-reset">↺ Reset progress</button>':'')+'<span class="rf-flow"></span></div>';
+        '<div class="rf-foot">'+(n||P.last?' <button class="rf-reset">↺ Reset progress</button>':'')+'<span class="rf-flow"></span></div>';
       var fl=box.querySelector('.rf-flow'), sv=document.querySelector('#m-start .st-flow'); if(fl&&sv){ var cl=sv.cloneNode(true); cl.removeAttribute('class'); fl.appendChild(cl); }
       dkPaint(n0,t0,resume,rm,ex);
       var g=box.querySelector('.rf-go'); if(g) g.addEventListener('click',function(){ location.hash=resume; });

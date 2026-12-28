@@ -437,3 +437,6 @@ html.v3 .st-amp .st-amp-ps{margin-top:12px;padding:10px 14px;border-radius:8px;b
 html.v3[data-path="up"] #dk-board .dk-gh h3,html.v3[data-path="up"] .v2-x h3,html.v3[data-path="up"] #mgrid .mgrp,html.v3[data-path="up"] #mgrid .mgrp b{color:var(--v3o)!important}
 /* 0.7: the only two boxes with a hard drive inside (Dillon, Dec 27) */
 html.v3 .eq-n .eq-dvr{display:inline-block;margin-left:4px;padding:3px 8px;border-radius:6px;background:color-mix(in srgb,var(--v3ot) 18%,transparent);color:var(--v3o);font-size:13px;font-weight:700;line-height:1.2;letter-spacing:.03em;vertical-align:2px}
+/* Start / Continue on the banner: see-through orange (Dillon, Dec 28) */
+html.v3.v3.v3[data-theme] #m-start :is(.rf-go,.dk-go){background:rgba(232,112,38,.72)!important;color:#fff!important;border:1px solid rgba(255,164,108,.75)!important;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:none!important;text-shadow:0 1px 2px rgba(0,0,0,.35)}
+@media(hover:hover){html.v3.v3.v3[data-theme] #m-start :is(.rf-go,.dk-go):hover{background:rgba(232,112,38,.88)!important}}
