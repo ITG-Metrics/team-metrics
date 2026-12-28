@@ -4235,7 +4235,7 @@ new MutationObserver(draw2).observe(document.documentElement,{attributes:true,at
       <div><b>Diplexer on 85 at a sub-split node</b> — the meter filters out the low downstream channels (about 54–108 MHz), so they look missing. That's the meter, not the plant.</div>
       <div><b>Calling the 85–108 gap a suck-out</b> — on mid-split, nothing is supposed to be there. A suck-out is a dip in the middle of channels that are there.</div>
       <div><b>An old 42 MHz drop amp or filter on a mid-split home</b> — it blocks the OFDMA block. Watch for high TX or the block not ranging. Take it out.</div>
-      <div><b>Judging the FDX shared band by its level</b> — 108–396 MHz reads lower than the downstream above it on an FDX node. That's normal. Judge it by MER and the D4.0 OFDMA table.</div>
+      <div><b>Judging the FDX shared band by its level</b> — 108–396 MHz can look empty or read lower than the downstream above it on an FDX node. That's normal. Judge it by the D4.0 OFDMA table, and by MER on the channels that are there.</div>
     </div>
   </div>
 
@@ -4290,7 +4290,7 @@ new MutationObserver(draw2).observe(document.documentElement,{attributes:true,at
   var SC=[
     {a:'mid',meta:'Meter diplexer: 85 MHz',why:'Mid-split. The upstream OFDMA block runs up to about 84 MHz, nothing sits from 85 to 108, and the first downstream channel is at 108.'},
     {a:'sub',meta:'Meter diplexer: 42 MHz',why:'Sub-split. Every upstream carrier is under 42 MHz with no OFDMA block above it, and the downstream starts down at about 54 MHz.'},
-    {a:'fdx',meta:'Meter diplexer: 204 MHz',why:'FDX. Upstream blocks sit above 108 MHz, underneath downstream channels that read lower than the rest. Confirm with Node State = FDX and the D4.0 OFDMA table.'},
+    {a:'fdx',meta:'Meter diplexer: 204 MHz',why:'FDX. Upstream blocks sit above 108 MHz, and the downstream in that range is empty or reads lower than the rest. Confirm with Node State = FDX and the D4.0 OFDMA table.'},
     {a:'mid',meta:'Meter diplexer: 42 MHz',why:'Mid-split: the OFDMA block runs up to about 84 MHz and the downstream starts at 108. But the meter is set wrong for this node. With the Diplexer on 42, the ingress scan on the drop only checks up to 42 MHz. Switch it to 85 before you run it.'},
     {a:'high',meta:'Meter diplexer: 204 MHz',why:'High-split. The upstream runs past 85 all the way to about 204 MHz, and the downstream doesn\'t start until about 258.'}];
   var si=0, right=0, tried=0;
@@ -4304,7 +4304,7 @@ new MutationObserver(draw2).observe(document.documentElement,{attributes:true,at
     if(s.a==='sub'){ upc(US); bars(54,1000,4); }
     else if(s.a==='mid'){ upc(US); if(!s.hide) block(39.9,84.3,8,C.up,.75); bars(108,633,3); block(633,807,5,C.dn,.65); block(813,999,6,C.dn,.65); }
     else if(s.a==='high'){ upc(US); block(40,200,8,C.up,.75); bars(258,1000,4); }
-    else { upc(US); block(39.9,84.3,8,C.up,.75); block(109,204,6,C.up,.55); block(204,300,6,C.up,.55); block(301,396,6,C.up,.55); bars(108,396,-3,{c:C.fdx,o:.75}); bars(396,1000,4); }
+    else { upc(US); block(39.9,84.3,8,C.up,.75); block(109,204,6,C.up,.55); block(204,300,6,C.up,.55); block(301,396,6,C.up,.55); bars(108,384,-12,{c:C.fdx,o:.75}); bars(396,1000,4); }
     ticks(scan,NAR?[42,108,204,396,1002]:[5,42,85,108,204,258,396,600,1002],base+4);
     $('sp-meta').textContent='Scan '+(si+1)+' of '+SC.length+' · '+s.meta;
     $('sp-why').style.display='none';
@@ -5010,7 +5010,7 @@ new MutationObserver(draw2).observe(document.documentElement,{attributes:true,at
   <div class="card">
     <h3>How to tell you're on an FDX node</h3>
     <div class="collist plain">
-      <div><b>The account</b> — in the account's <b>Plant Information</b>, <b>Node State</b> reads <b>FDX</b> when the node is FDX-enabled.</div>
+      <div><b>The account</b> — in the account's <b>Plant Information</b>, <b>Node State</b> reads <b>FDX</b> when the node is FDX-enabled. Some screens call it <b>Configuration</b>.</div>
       <div><b>The PHT</b> — a <b>D4.0 OFDMA Upstream</b> section shows up, with upstream blocks above 108 MHz (for example 109–204, 204–300 and 301–396 MHz).</div>
       <div><b>The gateway</b> — the customer needs a DOCSIS 4.0 gateway like the <b>XB10</b> to use it. An XB8 can still run 300/300 and 500/500, but install the XB10.</div>
     </div>
@@ -5054,10 +5054,14 @@ new MutationObserver(draw2).observe(document.documentElement,{attributes:true,at
 
   <div class="card">
     <h3>What an FDX scan looks like</h3>
+    <figure class="xm-fig" style="max-width:none"><img class="xm-shot" src="training-img/fdx-scan.jpg?v=1" alt="Real scan from an FDX node: empty from 108 to 384 MHz" loading="lazy" width="1744" height="736" style="width:100%;height:auto"><figcaption>Real scan: ground block on one of our FDX nodes, Dec 28, 2026</figcaption></figure>
+    <p><b>It's normal for 108 to 384 to be empty here.</b> The node isn't sending downstream in that range, so the meter shows it empty. If a node does send downstream there, you'll see channels, so not every FDX scan looks the same.</p>
+    <ul><li><b>Straight wall at 384</b>, with good levels and MER right after it: that's how the node is set up. A bad fitting or cable usually slopes or leaves a notch.</li><li><b>Not sure?</b> Scan the tap. Same gap at the tap means it's not the drop or the house.</li></ul>
+    <p>Now compare a normal one with a problem:</p>
     <div class="seg" id="fx-scn"></div>
     <svg id="fx-scan" role="img" aria-label="Example FDX scan"></svg>
     <p id="fx-scan-txt" style="margin-top:10px"></p>
-    <p style="font-size:12px;margin:4px 0 0">Drawn to show the pattern, not copied from a real scan. Blue bars = channel levels, purple line = MER, dashed orange = the 33 dB MER limit.</p>
+    <p style="font-size:12px;margin:4px 0 0">This one is drawn to show the pattern. Blue bars = channel levels, purple line = MER, dashed orange = the 33 dB MER limit.</p>
   </div>
 
   <div class="take">FDX shares the band both ways. Check that the node is FDX, read the <span class="k">D4.0 OFDMA table (TX 25–54, ICFR under 3, Ranging 4.0)</span>, and keep MER above 33 across the whole scan.</div>
@@ -8755,17 +8759,17 @@ function grpLabel(g){ return g.n+' · '+g.name; }
     // --- scan
     var sc=$('fx-scan'), SW=NAR?380:700, SH=NAR?230:220; sc.setAttribute('viewBox','0 0 '+SW+' '+SH);
     var L=34,R=34,T=16,B=28; function sx(f){ return L+(f-50)/(1200-50)*(SW-L-R); } function yl(v){ return T+(50-v)/(70)*(SH-T-B); } function ym(v){ return T+(50-v)/(30)*(SH-T-B); }
-    var SCN=[['Normal FDX scan','On a typical FDX scan the shared band reads well below the downstream above it. That’s the FDX band, <b>not a suck-out</b>. MER stays above 33 the whole way.','ok'],
+    var SCN=[['Normal FDX scan','The FDX range can look empty, or read well below the downstream above it. That’s how the node is set up, <b>not a suck-out</b>. MER stays above 33 on every channel that’s there.','ok'],
       ['MER steps down','The levels look fine, but MER steps down and sits under 33 across part of the band. That fails, even though nothing looks wrong on the level bars. Look for noise or ingress getting in.','step'],
       ['MER dip','A narrow MER dip under 33 in one spot. Levels don’t show it; only the MER line does. Ingress or a reflection is landing right there.','dip']];
     var scur=0;
-    function lvl(f){ if(f<108) return -20; if(f<396) return -12+((f*7)%5)-2; if(f<1002) return 28+(f-396)/606*14+((f*13)%4)-2; return -14; }
+    function lvl(f){ if(f<108) return -20; if(f<384) return -17+((f*7)%3); if(f<1002) return 28+(f-384)/618*14+((f*13)%4)-2; return -14; }
     function mer(f,k){ var m=40+((f*3)%3)-1; if(k==='step'&&f>420&&f<640) m=31.5+((f*5)%2); if(k==='dip'&&f>520&&f<560) m=40-9*Math.sin((f-520)/40*Math.PI); return m; }
     function drawScan(){ sc.innerHTML=''; var k=SCN[scur][2];
       [-20,0,20,40].forEach(function(v){ var y=yl(v); mk(sc,'line',{x1:L,x2:SW-R,y1:y,y2:y,stroke:'var(--line)','stroke-width':.7}); mk(sc,'text',{x:L-4,y:y+4,'text-anchor':'end'},v); });
       [20,33,44].forEach(function(v){ mk(sc,'text',{x:SW-R+4,y:ym(v)+4,style:'fill:#a855f7'},v); });
       for(var f=60;f<1190;f+=NAR?8:5){ var v=lvl(f), y=yl(v); mk(sc,'rect',{x:sx(f),y:y,width:NAR?3:2.4,height:yl(-25)-y,fill:'#7cc4ff',opacity:.9}); }
-      var p=''; for(var f=120;f<1000;f+=3){ p+=(p?'L':'M')+sx(f).toFixed(1)+' '+ym(mer(f,k)).toFixed(1); } mk(sc,'path',{d:p,fill:'none',stroke:'#a855f7','stroke-width':2.4});
+      var p=''; for(var f=387;f<1000;f+=3){ p+=(p?'L':'M')+sx(f).toFixed(1)+' '+ym(mer(f,k)).toFixed(1); } mk(sc,'path',{d:p,fill:'none',stroke:'#a855f7','stroke-width':2.4});
       var y33=ym(33); mk(sc,'line',{x1:L,x2:SW-R,y1:y33,y2:y33,stroke:'#ff8c1a','stroke-width':1.6,'stroke-dasharray':'6 4'}); mk(sc,'text',{x:SW-R-4,y:y33+14,'text-anchor':'end',style:'fill:#ff8c1a;font-weight:700'},'33 dB MER limit');
       mk(sc,'rect',{x:sx(111),y:T,width:sx(396)-sx(111),height:SH-T-B,fill:'#a855f7',opacity:.07}); mk(sc,'text',{x:(sx(111)+sx(396))/2,y:T+14,'text-anchor':'middle','class':'lb'},'FDX band');
       (NAR?[100,400,800,1200]:[100,200,400,600,800,1000,1200]).forEach(function(f){ mk(sc,'text',{x:sx(f),y:SH-8,'text-anchor':f===1200?'end':'middle'},f===1200?'1200 MHz':f); });
