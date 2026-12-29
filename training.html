@@ -862,8 +862,14 @@ section.mod.xmt .card{grid-column:1/-1 !important}
           return '<div class="dk-rows">'+r+'</div>'+(notes.length?'<div class="dk-note">'+notes.join('<br>')+'</div>':''); }
         /* the readout beside the line */
         var mode='auto', cur=null, lockW=null, lastKey='';
+        /* Dec 29 (Dillon): the line sits on the center of the bar it reads. The drawing is narrower than its box (padding), so the padding counts;
+           on a downstream or upstream channel the center comes from the bar itself. The free sweep still glides. */
+        var pad=null; window.addEventListener('resize',function(){ pad=null; });
+        function put(w){ if(!pad||!pad[2]){ var q=getComputedStyle(scan); pad=[parseFloat(q.paddingLeft)||0,parseFloat(q.paddingRight)||0,scan.offsetWidth]; }
+          var o=w.o, x=40+w.f*1.3573; if(o&&o.el&&(w.k==='qam'||w.k==='uq')&&w.f===o.c) x=+o.el.getAttribute('x')+o.el.getAttribute('width')/2;
+          sw.style.left='calc('+pad[0]+'px + (100% - '+(pad[0]+pad[1])+'px) * '+(x/1440).toFixed(6)+' - 1px)'; }
         function at(f,w){ w=w||which(f); var b=B[w.i];
-          sw.style.left=((40+w.f*1.3573)/1440*100).toFixed(3)+'%'; sw.classList.toggle('flip',w.f>780); sw.classList.toggle('lock',mode==='lock');
+          put(w); sw.classList.toggle('flip',w.f>780); sw.classList.toggle('lock',mode==='lock');
           var key=mode+'|'+(w.o?w.k+(w.o.c||w.o.n):b[2]);
           if(key===lastKey){ var fbe=lab.querySelector('b'); if(fbe&&mode!=='lock') fbe.textContent=w.f.toFixed(1); return; } lastKey=key;
           var name=w.k==='uq'?T.upq:b[2], q=quick(w), bd=bad(w);
