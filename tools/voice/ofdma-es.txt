@@ -1,0 +1,13 @@
+OFDMA es el bloque ancho en la parte alta del upstream, y hace casi todo el trabajo de subida. Si está mal, la subida del cliente es lenta, aunque los cuatro canales normales se vean bien.
+
+La primera pantalla es tu potencia de transmisión. Tiene que estar entre veinticinco y cincuenta y cuatro, igual que los demás canales de subida.
+
+Toca Next para ver el ICFR. Hay dos números. Uno cuenta la inclinación, y el otro la quita. Si el número baja mucho sin la inclinación, es casi todo inclinación, y eso normalmente está bien. Si sigue grande, la línea tiene ondas, y eso es un eco.
+
+No uses aquí el límite de tres dB. Ese es para los canales normales.
+
+El eTDR te dice a qué distancia está el eco, en pies. Empieza por el pico más cercano. Las líneas buenas también tienen picos, así que búscalos solo cuando algo más esté fallando.
+
+Las otras pantallas son extra. No las necesitas para tomar la decisión.
+
+Así que recuerda: potencia de transmisión, luego inclinación u ondulación, luego a qué distancia. Y toca la nube, porque OFDMA no se sube solo.

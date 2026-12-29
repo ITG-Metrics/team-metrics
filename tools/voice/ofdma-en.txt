@@ -1,0 +1,13 @@
+OFDMA is the wide block at the top of the upstream, and it does most of the upload work. If it's hurting, the customer's upload is slow, even when the four regular channels look fine.
+
+The first screen is your transmit power. It has to be between twenty five and fifty four, just like the other upstream channels.
+
+Tap Next for the ICFR. There are two numbers. One counts the tilt, and the other one takes it out. If the number drops a lot without the tilt, it's mostly a slope, and that's usually fine. If it's still big, the line is bumpy, and that's an echo.
+
+Don't use the three dB limit here. That one is for the regular channels.
+
+The eTDR tells you how far the echo is, in feet. Start with the closest spike. Good lines have spikes too, so only chase them when something else is failing.
+
+The other screens are extra. You don't need them to make the call.
+
+So remember: transmit power, then slope or ripple, then how far. And tap the cloud, because OFDMA doesn't upload by itself.

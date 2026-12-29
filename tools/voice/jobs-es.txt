@@ -1,0 +1,11 @@
+Elige el trabajo antes de escanear. Toca la llave de arriba y escoge el trabajo en el que estás, para que cada escaneo quede con ese cliente. Si dice No Job, detente y elige uno.
+
+Cuando haces un escaneo, la app pregunta dónde estás. Pon la verdad: tap, ground block, media box o el cuarto. Si pides un RTM, así es como tu supervisor encuentra dónde empieza el problema.
+
+Los channel scans, los outlet checks y las pruebas de velocidad se suben solos. Para todo lo demás, si ves una nube arriba en la pantalla, tócala. Antes de irte, revisa que Uploads esté en verde y sin número.
+
+Si algo está dañado, usa Upload Photo. Mantenimiento lo ve al lado de tus escaneos. Toma la foto desde la servidumbre pública, hacia el equipo.
+
+¿Se te olvidó lo que tenías en el tap? Abre Team Viewer, toca Me y elige el día. Ahí están todos tus escaneos.
+
+Y para verlos completos, abre el XM Dashboard en una laptop o en el navegador de tu teléfono.

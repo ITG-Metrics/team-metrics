@@ -1,0 +1,11 @@
+Pick the job before you scan. Tap the wrench at the top and choose the job you're on, so every scan lands on that customer. If it says No Job, stop and pick one.
+
+When you run a scan, the app asks where you are. Tell it the truth: tap, ground block, media box or the room. If you call for an RTM, that's how your supervisor finds where the problem starts.
+
+Channel scans, outlet checks and speed tests upload by themselves. For everything else, if you see a cloud at the top of the screen, tap it. Before you leave, make sure Uploads is green with no number.
+
+If something is damaged, use Upload Photo. Maintenance sees it right next to your scans. Shoot from the public easement, toward the equipment.
+
+Forgot what you had at the tap? Open Team Viewer, tap Me, and pick the day. All your scans are there.
+
+And to see them in full, open the XM Dashboard on a laptop or your phone's browser.
