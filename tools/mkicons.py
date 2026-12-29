@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Draw the logos (logo/*.svg, used in the page headers) and the tab and phone icons. Same family as Homerun: one bold shape, one dot.
-   Team = shield with two rank chevrons, blue. Cable Academy = graduation cap whose tassel is a cable, orange.
+   Team = shield with two rank chevrons, blue. Cable Academy = graduation cap whose tassel is a cable, white on graphite with the cable in orange.
    Market = South Florida sun on the water, green; its files go to the market-metrics clone next to this one. (Dillon picked all three Dec 22.)
    Each site keeps its own shape and color so the tabs are easy to tell apart. Needs Playwright and Pillow. After a change bump ?v= in the pages."""
 import asyncio, os
@@ -12,17 +12,20 @@ SHIELD = 'M32 5C38 9.5 46 11.5 55 11.5V30C55 44.5 45.5 54 32 59.5 18.5 54 9 44.5
 # f = main color, m = quiet color, o = dot
 def shield(f, m, o): return P(SHIELD, f) + P('M21.5 45 32 36.5 42.5 45', m, 5.2) + P('M21.5 34.5 32 26 42.5 34.5', f, 5.2) + dot(32, 18, 3.9, o)
 def shield_tab(f, m, o): return P(SHIELD, f, 6.4) + P('M22 42 32 33 42 42', f, 7) + dot(32, 22, 5.2, o)   # one chevron, so it reads at 16 px
-def cap(f, m, o, t=3.6, r=4.3, w=5):
-    return (P('M15.5 32.5V45C15.5 51.5 48.5 51.5 48.5 45V32.5', f, w) + f'<path d="M32 10 60 24 32 38 4 24Z" fill="{f}" stroke="{f}" stroke-width="3" stroke-linejoin="round"/>'
-            + P('M57.5 25.5V43', m, t) + dot(57.5, 48.5, r, o))
-def cap_tab(f, m, o): return cap(f, f, o, 4.6, 6, 6)
+# Dec 29: solid base with a gap under the board, thin cable tassel. f = board, m = base, o = cable (Dillon picked "white cap, orange cable" on graphite)
+def cap(f, m, o, t=2.6, r=3.9):
+    return (f'<path d="M32 11.5 60 25 32 38.5 4 25Z" fill="{f}" stroke="{f}" stroke-width="2" stroke-linejoin="round"/><path d="M16 35.6 32 43.3 48 35.6V45.5C48 52.5 16 52.5 16 45.5Z" fill="{m}"/>'
+            + P('M57.5 26.5V43', o, t) + dot(57.5, 46.5, r, o))
+def cap_tab(f, m, o):   # a bit bolder, so it reads at 16 px
+    return (f'<path d="M32 10.5 61 24.5 32 38.5 3 24.5Z" fill="{f}" stroke="{f}" stroke-width="2" stroke-linejoin="round"/><path d="M15 36.2 32 44.4 49 36.2V46C49 53.5 15 53.5 15 46Z" fill="{m}"/>'
+            + P('M58.5 26V43', o, 4) + dot(58.5, 47.5, 5, o))
 def sun(f, m, o, w=5):
     return (f'<path d="M19 35A13 13 0 0 1 45 35Z" fill="{o}"/><circle cx="32" cy="32" r="26.5" fill="none" stroke="{f}" stroke-width="{w}"/>' + P('M14.5 39.5H49.5', f, 4.4) + P('M21 48H43', m, 4.4))
 def sun_tab(f, m, o): return f'<path d="M17 35A15 15 0 0 1 47 35Z" fill="{o}"/><circle cx="32" cy="32" r="26.5" fill="none" stroke="{f}" stroke-width="6.4"/>' + P('M13 41.5H51', f, 6)
 def wrap(b): return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">{b}</svg>'
 def tile(fn, bg, c, k, rx): t = 32 * (1 - k); return wrap(f'<rect width="64" height="64" rx="{rx}" fill="{bg}"/><g transform="translate({t:.2f} {t:.2f}) scale({k})">{fn(*c)}</g>')
 ICONS = {'team': (shield, shield_tab, '#2b57d0', ('#fff', '#a9bdf2', '#ff8a45'), 'team-icon-32.png', 'team-icon-192.png', 'team-apple-touch-icon.png'),
-         'training': (cap, cap_tab, '#d9611c', ('#fff', '#ffd3b8', '#0c2230'), 'training-favicon-32.png', 'training-favicon-192.png', 'training-apple-touch-icon.png'),
+         'training': (cap, cap_tab, '#1b1c20', ('#fff', '#d5d2cd', '#ff7a2f'), 'training-favicon-32.png', 'training-favicon-192.png', 'training-apple-touch-icon.png'),
          'market': (sun, sun_tab, '#0b7a63', ('#fff', '#93cfc0', '#ff8a45'), 'favicon-32.png', 'favicon.png', 'apple-touch-icon.png')}
 MARKET = '../market-metrics/'
 async def main():
