@@ -2480,7 +2480,7 @@ html[lang="es"] .sc-l-es, html[lang="ht"] .sc-l-ht { display: inline; }
   };
   const spanView = (row, k) => {
     const tp = dash.data('tech_periods'), tt = dash.data('tech_table'); if (tp.status !== 'ok' || tt.status !== 'ok') return null;
-    const ps = [...new Set(tp.data.map((r) => r.period_start))].sort(), win = ps.slice(-k), win3 = ps.slice(-Math.max(k, 3));
+    const ps = [...new Set(tp.data.map((r) => r.period_start))].sort(), win = ps.slice(-k), win3 = win; /* tNPS follows the slider like the rest (Dillon, Dec 28; it used to be at least 3 months) */
     const rate = (a, b) => b > 0 ? Math.round(1000 * a / b) / 10 : null;
     const of = (id, w) => tp.data.filter((r) => r.tech_id === id && w.includes(r.period_start));
     const me = compile(of(row.tech_id, win)), me3 = compile(of(row.tech_id, win3));
@@ -2491,14 +2491,16 @@ html[lang="es"] .sc-l-es, html[lang="ht"] .sc-l-ht { display: inline; }
     const r = Object.assign({}, row, me, { away: false, tnps_3mo: rate(me3.promoters - me3.detractors, me3.surveys), tnps_3mo_surveys: me3.surveys });
     const t = { avg_jobs: roster.length ? Math.round(roster.reduce((a, c) => a + c.jobs, 0) / roster.length) : 0, max_jobs: Math.max(0, ...roster.map((c) => c.jobs)),
       install_share: all.install_share, ftr: all.ftr, tu: all.tu, tnps_3mo: rate(all3.promoters - all3.detractors, all3.surveys) };
-    return { r, t, tnpsMonths: Math.max(k, 3), worked: me.months };
+    return { r, t, tnpsMonths: k, worked: me.months };
   };
   dash.draw('facts', (el) => {
     el.replaceChildren();
     let r = pickedRow(); const tn = dash.data('team_now');
     if (!r || tn.status !== 'ok' || !tn.data[0]) return;
     let t = tn.data[0]; const C = dash.colors[0], BAD = 'var(--cds-chart-status-critical)';
-    const K = SC.span || 1; let tnpsMonths = 3, worked = 1;
+    const K = SC.span || 1; let tnpsMonths = 1, worked = 1;
+    r = Object.assign({}, r); t = Object.assign({}, t);
+    if (K === 1) { const v = spanView(r, 1); r.tnps_3mo = r.tnps; r.tnps_3mo_surveys = r.tnps_surveys || 0; if (v) t.tnps_3mo = v.t.tnps_3mo; }
     if (K > 1) { const v = spanView(r, K); if (v) { r = v.r; t = v.t; tnpsMonths = v.tnpsMonths; worked = v.worked; } }
     const mk = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
     const svgEl = (name, attrs, parent) => { const e = document.createElementNS('http://www.w3.org/2000/svg', name); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
@@ -2520,9 +2522,9 @@ html[lang="es"] .sc-l-es, html[lang="ht"] .sc-l-ht { display: inline; }
     const cap = (d, parts) => { const c = mk('div', 'cap'); parts.filter(Boolean).forEach((p) => c.appendChild(typeof p === 'string' ? mk('span', null, p) : p)); d.appendChild(c); };
     const from = r.away ? 'From ' + r.last_label : null;
     const range = (vals, floorTo) => { const ok = vals.filter((v) => v != null); return Math.max(0, Math.floor(Math.min(...ok) - floorTo)); };
-    /* Counts behind the FTR and tNPS tiles: FTR fails over the selected timeframe, detractors over the tNPS window. */
+    /* Counts behind the FTR and tNPS tiles: FTR fails and detractors over the selected timeframe. */
     const counts = (() => { const tp = dash.data('tech_periods'); if (r.away || tp.status !== 'ok') return null;
-      const ps = [...new Set(tp.data.map((x) => x.period_start))].sort(), win = ps.slice(-K), win3 = ps.slice(-Math.max(K, 3));
+      const ps = [...new Set(tp.data.map((x) => x.period_start))].sort(), win = ps.slice(-K), win3 = win;
       const mine = (w) => tp.data.filter((x) => x.tech_id === r.tech_id && w.includes(x.period_start));
       const sum = (rows, k) => rows.reduce((a, x) => a + (x[k] || 0), 0);
       const w3 = mine(win3);
@@ -2545,11 +2547,11 @@ html[lang="es"] .sc-l-es, html[lang="ht"] .sc-l-ht { display: inline; }
       const d = tile('FTR', SC.pct(r.ftr), { bad, tag: bad ? 'Below target' : 'On target', tagCls: bad ? 'bad' : 'good' });
       bullet(d, r.ftr, { lo: range([r.ftr, t.ftr, SC.T.ftr], 12), hi: 100, team: t.ftr, target: SC.T.ftr, bad });
       cap(d, ['▲ Team ' + SC.pct(t.ftr), 'Target ' + SC.tgt(SC.T.ftr), counts ? counts.fails + (counts.fails === 1 ? ' FTR fail' : ' FTR fails') + ' of ' + counts.ftrJobs + ' jobs' : null, from]); el.appendChild(d); }
-    // tNPS 3 months
+    // tNPS over the slider's months
     { const bad = r.tnps_3mo != null && r.tnps_3mo < SC.T.tnps;
-      const d = tile(tnpsMonths > 3 ? 'tNPS, last ' + tnpsMonths + ' months' : 'tNPS, last 3 months', SC.pct(r.tnps_3mo), { bad, tag: r.tnps_3mo_surveys + ' surveys' });
+      const d = tile(tnpsMonths > 1 ? 'tNPS, last ' + tnpsMonths + ' months' : 'tNPS this month', SC.pct(r.tnps_3mo), { bad, tag: r.tnps_3mo_surveys + (r.tnps_3mo_surveys === 1 ? ' survey' : ' surveys') });
       bullet(d, r.tnps_3mo, { lo: range([r.tnps_3mo, t.tnps_3mo, SC.T.tnps], 15), hi: 100, team: t.tnps_3mo, target: SC.T.tnps, bad });
-      cap(d, ['▲ Team ' + SC.pct(t.tnps_3mo), 'Target ' + SC.tgt(SC.T.tnps), counts ? counts.det + (counts.det === 1 ? ' detractor' : ' detractors') + ' · ' + counts.pas + (counts.pas === 1 ? ' passive' : ' passives') : null]); el.appendChild(d); }
+      cap(d, ['▲ Team ' + SC.pct(t.tnps_3mo), 'Target ' + SC.tgt(SC.T.tnps), counts ? counts.det + (counts.det === 1 ? ' detractor' : ' detractors') + ' · ' + counts.pas + (counts.pas === 1 ? ' passive' : ' passives') : null, from]); el.appendChild(d); }
     // Tool usage. Repeat rate and appointments met are off this page: only the three main metrics and the jobs (Dillon, Dec 27)
     { const bad = r.tu != null && r.tu < SC.T.tu;
       const d = tile('Tool usage', SC.pct(r.tu), { bad, tag: r.tu == null ? null : bad ? 'Below target' : 'On target', tagCls: bad ? 'bad' : 'good' });
@@ -4134,7 +4136,7 @@ html[lang="es"] .sc-l-es, html[lang="ht"] .sc-l-ht { display: inline; }
     'QCs': 'QC', 'Techs with a QC': 'Técnicos con QC', 'Out of 100': 'De 100', 'TQI alerts': 'Alertas TQI', 'Completed': 'Completado',
     'Job': 'Trabajo', 'Observer': 'Observador', 'Open QC': 'Abrir QC', 'No QCs by other observers in the last 30 days.': 'No hay QC de otros observadores en los últimos 30 días.',
     'No tech met all three targets with at least 40 jobs over the last 3 months.': 'Ningún técnico cumplió las tres metas con al menos 40 trabajos en los últimos 3 meses.',
-    'Lines mark where a new fiscal month starts. A week that crosses the 22nd goes with the month that has most of its days.': 'Las líneas marcan dónde empieza un nuevo mes fiscal. Una semana que cruza el día 22 va con el mes que tiene la mayoría de sus días.', 'tNPS, last 3 months': 'tNPS, últimos 3 meses', 'Timeframe': 'Período', 'Weeks are grouped under their fiscal month. A week that crosses the 22nd goes with the month that has most of its days.': 'Las semanas se agrupan bajo su mes fiscal. Una semana que cruza el día 22 va con el mes que tiene la mayoría de sus días.', 'Feedback': 'Comentarios', 'Surveys by tech': 'Encuestas por técnico', 'Number of surveys and tNPS for each tech. Select a tech to see only theirs.': 'Número de encuestas y tNPS de cada técnico. Selecciona un técnico para ver solo las suyas.', 'Newest first, as customers wrote them. Passives and detractors always show, with or without a comment.': 'Las más recientes primero, tal como las escribieron los clientes. Los pasivos y detractores siempre aparecen, con o sin comentario.', 'Surveys': 'Encuestas', 'Passives (7–8)': 'Pasivos (7–8)', 'Detractors (0–6)': 'Detractores (0–6)', 'No comment left': 'Sin comentario', 'Hide promoter surveys with no comment': 'Ocultar encuestas de promotores sin comentario', 'All surveys': 'Todas las encuestas', 'No surveys yet.': 'Aún no hay encuestas.', 'All time': 'Todo', '1 day': '1 día', '3 days': '3 días', 'Time range': 'Período', 'Customer feedback': 'Comentarios de clientes', 'Comments by tech': 'Comentarios por técnico', 'Select a tech to see only their comments.': 'Selecciona un técnico para ver solo sus comentarios.', 'What customers mention': 'Lo que mencionan los clientes', 'How many comments bring up each theme. Select one to filter; matching words are highlighted.': 'Cuántos comentarios mencionan cada tema. Selecciona uno para filtrar; las palabras que coinciden se resaltan.', 'All comments': 'Todos los comentarios', 'Newest first, as customers wrote them.': 'Los más recientes primero, tal como los escribieron los clientes.', 'Comments': 'Comentarios', 'Average score': 'Puntuación promedio', 'Out of 10': 'De 10', 'Promoters (9–10)': 'Promotores (9–10)', 'Passives and detractors (0–8)': 'Pasivos y detractores (0–8)', 'All': 'Todos', 'Promoters': 'Promotores', 'Passives': 'Pasivos', 'Detractors': 'Detractores', 'No comments match.': 'Ningún comentario coincide.', 'No survey comments yet.': 'Aún no hay comentarios de encuestas.', 'Knowledgeable': 'Conocedor', 'Professional': 'Profesional', 'Friendly and pleasant': 'Amable y agradable', 'Helpful': 'Servicial', 'Quick and on time': 'Rápido y puntual', 'Explained things': 'Explicó todo', 'Fixed the problem': 'Resolvió el problema', 'Score': 'Puntuación', 'Slide left to look further back.': 'Desliza a la izquierda para ver más atrás.', '1 month': '1 mes',
+    'Lines mark where a new fiscal month starts. A week that crosses the 22nd goes with the month that has most of its days.': 'Las líneas marcan dónde empieza un nuevo mes fiscal. Una semana que cruza el día 22 va con el mes que tiene la mayoría de sus días.', 'tNPS this month': 'tNPS este mes', 'tNPS, last 3 months': 'tNPS, últimos 3 meses', 'Timeframe': 'Período', 'Weeks are grouped under their fiscal month. A week that crosses the 22nd goes with the month that has most of its days.': 'Las semanas se agrupan bajo su mes fiscal. Una semana que cruza el día 22 va con el mes que tiene la mayoría de sus días.', 'Feedback': 'Comentarios', 'Surveys by tech': 'Encuestas por técnico', 'Number of surveys and tNPS for each tech. Select a tech to see only theirs.': 'Número de encuestas y tNPS de cada técnico. Selecciona un técnico para ver solo las suyas.', 'Newest first, as customers wrote them. Passives and detractors always show, with or without a comment.': 'Las más recientes primero, tal como las escribieron los clientes. Los pasivos y detractores siempre aparecen, con o sin comentario.', 'Surveys': 'Encuestas', 'Passives (7–8)': 'Pasivos (7–8)', 'Detractors (0–6)': 'Detractores (0–6)', 'No comment left': 'Sin comentario', 'Hide promoter surveys with no comment': 'Ocultar encuestas de promotores sin comentario', 'All surveys': 'Todas las encuestas', 'No surveys yet.': 'Aún no hay encuestas.', 'All time': 'Todo', '1 day': '1 día', '3 days': '3 días', 'Time range': 'Período', 'Customer feedback': 'Comentarios de clientes', 'Comments by tech': 'Comentarios por técnico', 'Select a tech to see only their comments.': 'Selecciona un técnico para ver solo sus comentarios.', 'What customers mention': 'Lo que mencionan los clientes', 'How many comments bring up each theme. Select one to filter; matching words are highlighted.': 'Cuántos comentarios mencionan cada tema. Selecciona uno para filtrar; las palabras que coinciden se resaltan.', 'All comments': 'Todos los comentarios', 'Newest first, as customers wrote them.': 'Los más recientes primero, tal como los escribieron los clientes.', 'Comments': 'Comentarios', 'Average score': 'Puntuación promedio', 'Out of 10': 'De 10', 'Promoters (9–10)': 'Promotores (9–10)', 'Passives and detractors (0–8)': 'Pasivos y detractores (0–8)', 'All': 'Todos', 'Promoters': 'Promotores', 'Passives': 'Pasivos', 'Detractors': 'Detractores', 'No comments match.': 'Ningún comentario coincide.', 'No survey comments yet.': 'Aún no hay comentarios de encuestas.', 'Knowledgeable': 'Conocedor', 'Professional': 'Profesional', 'Friendly and pleasant': 'Amable y agradable', 'Helpful': 'Servicial', 'Quick and on time': 'Rápido y puntual', 'Explained things': 'Explicó todo', 'Fixed the problem': 'Resolvió el problema', 'Score': 'Puntuación', 'Slide left to look further back.': 'Desliza a la izquierda para ver más atrás.', '1 month': '1 mes',
     'Color theme': 'Tema de color', '⭐ QC showcase': '⭐ Vitrina de QC', "Comcast Field QC's": 'QC de campo de Comcast', 'Photos from Comcast field QCs on our techs in the last 30 days.': 'Fotos de los QC de campo de Comcast a nuestros técnicos en los últimos 30 días.', 'Jobs from our techs that show good craftsmanship and the right standards.': 'Trabajos de nuestros técnicos que muestran buena mano de obra y los estándares correctos.', '🏁 Race for first place': '🏁 Carrera por el primer lugar', 'Last 3 fiscal months ·': 'Últimos 3 meses fiscales ·', 'Not enough techs qualify yet.': 'Todavía no hay suficientes técnicos que califiquen.', 'Race score: 60% FTR, 30% tNPS and 10% tool usage over the last 3 fiscal months. A tech needs at least 40 jobs and 5 surveys to race. It moves with every scorecard update.': 'Puntaje de la carrera: 60% FTR, 30% tNPS y 10% uso de herramienta en los últimos 3 meses fiscales. Un técnico necesita al menos 40 trabajos y 5 encuestas para competir. Se mueve con cada actualización del tablero.', 'BP-Ontrac Team Metrics for Jim’s team, pulled one fiscal month at a time and one week at a time.': 'Métricas de equipo de BP-Ontrac para el equipo de Jim, descargadas por mes fiscal y por semana.', 'Language': 'Idioma', 'Scorecard pages': 'Páginas del tablero', 'no data': 'sin datos'
   };
   const MH = { Jan: 'jan', Feb: 'fev', Mar: 'mas', Apr: 'avr', May: 'me', Jun: 'jen', Jul: 'jiy', Aug: 'out', Sep: 'sep', Oct: 'okt', Nov: 'nov', Dec: 'des' };
@@ -4265,7 +4267,7 @@ html[lang="es"] .sc-l-es, html[lang="ht"] .sc-l-ht { display: inline; }
     'Top tech': 'Pi bon teknisyen', 'Top tech, last 3 months': 'Pi bon teknisyen, 3 dènye mwa', 'Race leader': 'Premye nan kous la', 'Show': 'Montre', 'Hide': 'Kache',
     'No tech met all three targets with at least 40 jobs over the last 3 months.': 'Pa gen teknisyen ki rive nan twa objektif yo ak omwen 40 travay nan 3 dènye mwa yo.',
     'Lines mark where a new fiscal month starts. A week that crosses the 22nd goes with the month that has most of its days.': 'Liy yo montre kote yon nouvo mwa fiskal kòmanse. Yon semèn ki travèse 22 a ale ak mwa ki gen plis nan jou li yo.',
-    'tNPS, last 3 months': 'tNPS, 3 dènye mwa', 'Timeframe': 'Peryòd', 'Weeks are grouped under their fiscal month. A week that crosses the 22nd goes with the month that has most of its days.': 'Semèn yo gwoupe anba mwa fiskal yo. Yon semèn ki travèse 22 a ale ak mwa ki gen plis nan jou li yo.',
+    'tNPS this month': 'tNPS mwa sa a', 'tNPS, last 3 months': 'tNPS, 3 dènye mwa', 'Timeframe': 'Peryòd', 'Weeks are grouped under their fiscal month. A week that crosses the 22nd goes with the month that has most of its days.': 'Semèn yo gwoupe anba mwa fiskal yo. Yon semèn ki travèse 22 a ale ak mwa ki gen plis nan jou li yo.',
     'Slide left to look further back.': 'Glise sou bò goch pou gade pi lwen dèyè.', 'Slide or tap a month to see that fiscal month.': 'Glise oswa peze yon mwa pou wè mwa fiskal sa a.', 'latest': 'dènye a', '1 month back': '1 mwa anvan', '1 month': '1 mwa',
     'Customer feedback': 'Kòmantè kliyan yo', 'Surveys by tech': 'Sondaj pa teknisyen',
     'Number of surveys and tNPS for each tech. Select a tech to see only theirs.': 'Kantite sondaj ak tNPS pou chak teknisyen. Chwazi yon teknisyen pou wè sèlman pa l yo.',
@@ -4384,7 +4386,7 @@ html[lang="es"] .sc-l-es, html[lang="ht"] .sc-l-ht { display: inline; }
     [/^≈ (\d+) a month$/, (m) => `≈ ${m[1]} pa mwa`],
     [/^Worked (\d+) of (\d+) months$/, (m) => `Te travay ${m[1]} sou ${m[2]} mwa`],
     [/^(.+ FM(?: \(to date\))?) – (.+ FM(?: \(to date\))?)$/, (m) => labelHT(m[1]) && labelHT(m[2]) ? `${labelHT(m[1])} – ${labelHT(m[2])}` : null],
-    [/^(\d+) surveys$/, (m) => `${m[1]} sondaj`],
+    [/^(\d+) surveys?$/, (m) => `${m[1]} sondaj`],
     [/^▲ Team avg (.+)$/, (m) => `▲ Mwayèn ekip la ${m[1]}`],
     [/^▲ Team installs (.+)$/, (m) => `▲ Enstalasyon ekip la ${m[1]}`],
     [/^▲ Team (.+)$/, (m) => `▲ Ekip ${m[1]}`],
@@ -4539,7 +4541,7 @@ html[lang="es"] .sc-l-es, html[lang="ht"] .sc-l-ht { display: inline; }
     [/^≈ (\d+) a month$/, (m) => `≈ ${m[1]} al mes`],
     [/^Worked (\d+) of (\d+) months$/, (m) => `Trabajó ${m[1]} de ${m[2]} meses`],
     [/^(.+ FM(?: \(to date\))?) – (.+ FM(?: \(to date\))?)$/, (m) => label(m[1]) && label(m[2]) ? `${label(m[1])} – ${label(m[2])}` : null],
-    [/^(\d+) surveys$/, (m) => `${m[1]} encuestas`],
+    [/^(\d+) surveys?$/, (m) => `${m[1]} encuestas`],
     [/^▲ Team avg (.+)$/, (m) => `▲ Promedio del equipo ${m[1]}`],
     [/^▲ Team installs (.+)$/, (m) => `▲ Instalaciones del equipo ${m[1]}`],
     [/^▲ Team (.+)$/, (m) => `▲ Equipo ${m[1]}`],
