@@ -1639,7 +1639,7 @@ section.mod.xmt .card{grid-column:1/-1 !important}
         <b class="st-amp-h">📡 Save every amplifier you can.</b>
         <p>Comcast no longer supplies amps. When you work in a home with an amp it doesn't need (levels are fine without it), take it out and keep it on your truck. Build a small reserve for the homes that really need one.</p>
         <p class="st-amp-sub"><b>Subscriber amplifier</b> · CommScope CSAPDU9VP + 15V power supply</p>
-        <p>Unity gain (0 dB): it feeds 8 outlets with no splitter loss. Put the modem on the <b>VoIP port</b>, which keeps working if the amp loses power. Its upstream only goes to 42 MHz, so it can cut off upstream on mid-split or high-split nodes.</p>
+        <p>Unity gain (0 dB): it feeds 8 outlets with no splitter loss. Put the modem on the <b>passive (VoIP) port</b>. It keeps working if the amp loses power, and it goes around the amp, whose upstream stops at 42 MHz. On any other port, OFDMA can fail.</p><p><b>Check your downstream first.</b> The passive port usually takes about <span class="k">9 dB</span>, which is a lot. The exact loss is printed next to the port. Make sure the modem still has enough downstream after it.</p>
         <p class="st-amp-ps"><b>Need only the power supply?</b> Ask the warehouse attendant for a <b class="k">Fiber Power Supply</b>. They have them on request, because the RFoG (fiber) units use the same one. Ask for it by that name, not as an “amp power supply”: amps aren't installed or given out anymore.</p>
       </div>
     </div>
@@ -2830,7 +2830,8 @@ new MutationObserver(draw2).observe(document.documentElement,{attributes:true,at
   </script>
 </section>
 <script src="equip-stock.js?v=3"></script>
-<script src="dayone.js?v=2"></script>
+<script src="dayone-names.js?v=1"></script>
+<script src="dayone.js?v=4"></script>
 
 <!-- ===================== CLEAN DROP ===================== -->
 <section class="mod" id="m-drop" data-title="Building a clean drop">

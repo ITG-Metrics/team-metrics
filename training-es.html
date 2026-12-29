@@ -1637,7 +1637,7 @@ section.mod.xmt .card{grid-column:1/-1 !important}
         <b class="st-amp-h">📡 Guarda todos los amplificadores que puedas.</b>
         <p>Comcast ya no suministra amplificadores. Cuando trabajes en una casa con un amplificador que no necesita (los niveles están bien sin él), quítalo y guárdalo en tu camión. Haz una pequeña reserva para las casas que de verdad lo necesitan.</p>
         <p class="st-amp-sub"><b>Amplificador de suscriptor</b> · CommScope CSAPDU9VP + fuente de poder de 15V</p>
-        <p>Ganancia unitaria (0 dB): alimenta 8 salidas sin pérdida de splitter. Pon el módem en el <b>puerto VoIP</b>, que sigue funcionando si el amplificador se queda sin corriente. Su upstream solo llega a 42 MHz, así que puede cortar parte del upstream en nodos mid-split o high-split.</p>
+        <p>Ganancia unitaria (0 dB): alimenta 8 salidas sin pérdida de splitter. Pon el módem en el <b>puerto pasivo (VoIP)</b>. Sigue funcionando si el amplificador se queda sin corriente, y no pasa por el amplificador, que solo deja subir hasta 42 MHz. En cualquier otro puerto, el OFDMA puede fallar.</p><p><b>Primero revisa tu downstream.</b> El puerto pasivo normalmente quita unos <span class="k">9 dB</span>, que es bastante. La pérdida exacta está impresa al lado del puerto. Asegúrate de que al módem todavía le llegue suficiente downstream.</p>
         <p class="st-amp-ps"><b>¿Solo necesitas la fuente de poder?</b> Pídele al encargado del almacén una <b class="k">“Fiber Power Supply”</b> (fuente de poder de fibra). Las tienen si las pides, porque las unidades RFoG (fibra) usan la misma. Pídela con ese nombre, no como fuente “para amplificador”: los amplificadores ya no se instalan ni se entregan.</p>
       </div>
     </div>
@@ -2828,7 +2828,8 @@ new MutationObserver(draw2).observe(document.documentElement,{attributes:true,at
   </script>
 </section>
 <script src="equip-stock.js?v=3"></script>
-<script src="dayone.js?v=2"></script>
+<script src="dayone-names.js?v=1"></script>
+<script src="dayone.js?v=4"></script>
 
 <!-- ===================== CLEAN DROP ===================== -->
 <section class="mod" id="m-drop" data-title="Cómo hacer un drop limpio">
