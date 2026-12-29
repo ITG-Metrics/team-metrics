@@ -815,10 +815,10 @@ section.mod.xmt .card{grid-column:1/-1 !important}
           :{on:'Sound on',off:'Sound',ton:'Turn on the scan sound',toff:'Turn off the scan sound',hint:'Hover to tune · click a channel to read it',
             ch:'Channel',tx:'TX',rx:'RX',mer:'MER',cm:'CM SNR',port:'Port SNR',icfr:'ICFR (flux)',wid:'Width',cen:'Center',merm:'Mean MER',avg:'avg per 6 MHz',mod:'Modulation',
             pre:'Pre-errors',post:'Post-errors',qam:'QAM analysis',close:'Close',pass:'Pass',fail:'Fail',
-            nTx:'TX over 54 fails: the modem is shouting to be heard, so something between it and the tap is eating the upstream.',nRx:'RX and MER both fail here. With the level this low there\'s less room above the noise, so MER drops and the dots smear into their neighbors: the modem misreads symbols. Pre-errors climb fast, and post-errors (the ones error correction can\'t fix) show up as pixelation on TV and slow speeds, retries or a modem that drops channels. This channel sits at the bottom of a suckout: look for a bad fitting or splitter.',nIcfr:'Flux over 3 dB: the signal isn\'t flat across the channel. Something in the home is distorting it (loose fitting, bad splitter, damaged cable).',
+            nTx:'TX over 54 fails: something between the modem and the tap is eating the upstream.',nRx:'RX and MER both fail. The level is so low that the dots smear and errors climb: pixelation and slow speeds. Bottom of a suck-out: look for a bad fitting or splitter.',nRxOnly:'RX fails. MER barely passes (33 is the limit) and errors are starting. Side of a suck-out: look for a bad fitting or splitter.',nLteEdge:'Next to LTE (cell) ingress. MER still passes, but pre-errors are up. Check fittings and open ports.',nIcfr:'Flux over 3 dB: something in the home is distorting the signal (loose fitting, bad splitter, damaged cable).',
             nSnr:function(d){ return 'CM SNR is '+d+' dB under the Port SNR: the noise is getting in near this house, not out in the plant.'; },
-            nLte:'LTE (cell) ingress on this channel: MER drops and post-errors show up. The customer sees it as pixelation. Check fittings and open ports.',
-            nNotch:'This channel sits in a suckout: the level drops in a notch and MER sags with it. Look for a bad fitting or splitter.',
+            nLte:'LTE (cell) ingress: MER fails and post-errors show up as pixelation. Check fittings and open ports.',
+            nNotch:'Edge of a suck-out: the level dips and MER drops with it. Look for a bad fitting or splitter.',
             ok:'Clean channel: tight dots, zero post-errors.',okb:'Everything passes. This is what a clean reading looks like.',upq:'Upstream SC-QAM',click:'click to read',sh16:'16 shown'};
         var B=[[5,13.2,'Upstream','#7f8ea3'],[13.2,38.8,'Upstream SC-QAM','#ff8f5a'],[38.8,40,'Upstream','#7f8ea3'],[40,84.3,'Upstream OFDMA','#ffb48a'],[84.3,108,'Split gap','#7f8ea3'],[108,630,'Downstream SC-QAM','#37e29a'],[630,633,'Gap','#7f8ea3'],[633,807,'OFDM block 1','#9ff3e2'],[807,813,'Gap','#7f8ea3'],[813,999,'OFDM block 2','#9ff3e2'],[999,1003,'Top of the band','#7f8ea3']], KIND=['gap','uq','gap','ofdma','gap','qam','gap','ofdm','gap','ofdm','gap'], UQ=[16.4,22.8,29.2,35.6], F0=5, F1=1002;
         function bi(f){ for(var i=0;i<B.length;i++) if(f<B[i][1]) return i; return B.length-1; }
@@ -857,7 +857,7 @@ section.mod.xmt .card{grid-column:1/-1 !important}
             if(o.tx>54||o.tx<25) notes.push(T.nTx); if(o.icfr>3) notes.push(T.nIcfr); if(gp>=5) notes.push(T.nSnr(gp.toFixed(1))); }
           else if(w.k==='ofdma'){ r+=row(T.tx,o.tx.toFixed(1)+' dBmV',o.tx>=25&&o.tx<=54?'ok':'bad')+row(T.cen,o.c+' MHz','')+row(T.wid,o.w+' MHz','')+row(T.merm,o.mer.toFixed(1)+' dB',''); }
           else if(w.k==='qam'){ r+=row(T.rx,sgn(o.rx)+' dBmV',Math.abs(o.rx)<=12?'ok':'bad')+row(T.mer,o.mer.toFixed(1)+' dB',o.mer>=33?'ok':'bad')+row(T.mod,'256-QAM','');
-            if(Math.abs(o.rx)>12) notes.push(T.nRx); else if(o.why==='lte') notes.push(T.nLte); else if(o.why==='notch') notes.push(T.nNotch); }
+            if(Math.abs(o.rx)>12) notes.push(o.mer<33?T.nRx:T.nRxOnly); else if(o.why==='lte') notes.push(o.post>0?T.nLte:T.nLteEdge); else if(o.why==='notch') notes.push(T.nNotch); }
           else if(w.k==='ofdm'){ r+=row(T.rx+' <small>('+T.avg+')</small>',sgn(o.rx)+' dBmV',Math.abs(o.rx)<=15?'ok':'bad')+row(T.merm,o.mer.toFixed(1)+' dB',o.mer>=33?'ok':'bad'); }
           return '<div class="dk-rows">'+r+'</div>'+(notes.length?'<div class="dk-note">'+notes.join('<br>')+'</div>':''); }
         /* the readout beside the line */
@@ -923,7 +923,7 @@ section.mod.xmt .card{grid-column:1/-1 !important}
           qd=d; qerr={pre:Math.round(d.pre*8),post:Math.round(d.post*3)};
           qp.innerHTML='<div class="h"><span>'+T.qam+'</span><button type="button" class="dk-x" aria-label="'+T.close+'">×</button></div><div class="dk-qf">'+d.c.toFixed(1)+' MHz · 256-QAM <small>('+T.sh16+')</small></div>'+
             '<div class="dk-qb"><canvas width="240" height="240"></canvas><div class="dk-qs"><span>'+T.rx+'</span><b class="'+(Math.abs(d.rx)>12?'bad':'ok')+'">'+sgn(d.rx)+'</b><span>'+T.mer+'</span><b class="'+(d.mer<33?'bad':'ok')+'">'+d.mer.toFixed(1)+'</b><span>'+T.pre+'</span><b class="q-pre">0</b><span>'+T.post+'</span><b class="q-post '+(d.post?'bad':'ok')+'">0</b></div></div>'+
-            '<div class="dk-qn'+(bad({k:'qam',o:d})?' bad':'')+'">'+(Math.abs(d.rx)>12?T.nRx:d.why==='lte'?T.nLte:d.why==='notch'?T.nNotch:T.ok)+'</div>';
+            '<div class="dk-qn'+(bad({k:'qam',o:d})?' bad':'')+'">'+(Math.abs(d.rx)>12?(d.mer<33?T.nRx:T.nRxOnly):d.why==='lte'?(d.post>0?T.nLte:T.nLteEdge):d.why==='notch'?T.nNotch:T.ok)+'</div>';
           qp.querySelector('.dk-x').addEventListener('click',function(e){ e.stopPropagation(); unlock(); });
           qc=qp.querySelector('canvas'); qx=qc.getContext('2d'); qx.fillStyle='#0f1520'; qx.fillRect(0,0,240,240); sig.classList.add('qam'); }
         function closeQam(){ if(sig) sig.classList.remove('qam'); qd=null; }
