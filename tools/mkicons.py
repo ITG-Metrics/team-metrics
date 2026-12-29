@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Draw the logos (logo/*.svg, used in the page headers) and the tab and phone icons. Same family as Homerun: one bold shape, one dot.
-   Team = shield with two rank chevrons, blue. Cable Academy = graduation cap whose tassel is a cable, white on graphite with the cable in orange.
+   Team = shield with two rank chevrons, navy. Cable Academy = graduation cap whose tassel is a cable, white on graphite with the cable in orange.
    Market = South Florida sun on the water, green; its files go to the market-metrics clone next to this one. (Dillon picked all three Dec 22.)
    Each site keeps its own shape and color so the tabs are easy to tell apart. Needs Playwright and Pillow. After a change bump ?v= in the pages."""
 import asyncio, os
@@ -11,7 +11,13 @@ def dot(x, y, r, c): return f'<circle cx="{x}" cy="{y}" r="{r}" fill="{c}"/>'
 SHIELD = 'M32 5C38 9.5 46 11.5 55 11.5V30C55 44.5 45.5 54 32 59.5 18.5 54 9 44.5 9 30V11.5C18 11.5 26 9.5 32 5Z'
 # f = main color, m = quiet color, o = dot
 def shield(f, m, o): return P(SHIELD, f) + P('M21.5 45 32 36.5 42.5 45', m, 5.2) + P('M21.5 34.5 32 26 42.5 34.5', f, 5.2) + dot(32, 18, 3.9, o)
-def shield_tab(f, m, o): return P(SHIELD, f, 6.4) + P('M22 42 32 33 42 42', f, 7) + dot(32, 22, 5.2, o)   # one chevron, so it reads at 16 px
+# Dec 29: tab and phone icons only, the page header keeps shield() above. Two-tone crest in the site's own navy and slate on a light tile (Dillon: the bright blue wasn't the site's color)
+CREST = 'M32 4C38.5 8.7 47 11 56.5 11V30C56.5 45.2 46.5 55 32 61 17.5 55 7.5 45.2 7.5 30V11C17 11 25.5 8.7 32 4Z'
+def crest(f, m, o, tab=False):
+    b = f'<path d="{CREST}" fill="#0c2230"/><path d="M32 4C38.5 8.7 47 11 56.5 11V30C56.5 45.2 46.5 55 32 61Z" fill="#1d3f52"/>'
+    if tab: return b + P('M20 45.5 32 35.5 44 45.5', f, 7) + dot(32, 22, 5.6, o)   # one chevron, so it reads at 16 px
+    return b + P('M21 47 32 38 43 47', m) + P('M21 36.5 32 27.5 43 36.5', f) + dot(32, 18.5, 4, o)
+def crest_tab(f, m, o): return crest(f, m, o, True)
 # Dec 29: solid base with a gap under the board, thin cable tassel. f = board, m = base, o = cable (Dillon picked "white cap, orange cable" on graphite)
 def cap(f, m, o, t=2.6, r=3.9):
     return (f'<path d="M32 11.5 60 25 32 38.5 4 25Z" fill="{f}" stroke="{f}" stroke-width="2" stroke-linejoin="round"/><path d="M16 35.6 32 43.3 48 35.6V45.5C48 52.5 16 52.5 16 45.5Z" fill="{m}"/>'
@@ -24,7 +30,7 @@ def sun(f, m, o, w=5):
 def sun_tab(f, m, o): return f'<path d="M17 35A15 15 0 0 1 47 35Z" fill="{o}"/><circle cx="32" cy="32" r="26.5" fill="none" stroke="{f}" stroke-width="6.4"/>' + P('M13 41.5H51', f, 6)
 def wrap(b): return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">{b}</svg>'
 def tile(fn, bg, c, k, rx): t = 32 * (1 - k); return wrap(f'<rect width="64" height="64" rx="{rx}" fill="{bg}"/><g transform="translate({t:.2f} {t:.2f}) scale({k})">{fn(*c)}</g>')
-ICONS = {'team': (shield, shield_tab, '#2b57d0', ('#fff', '#a9bdf2', '#ff8a45'), 'team-icon-32.png', 'team-icon-192.png', 'team-apple-touch-icon.png'),
+ICONS = {'team': (crest, crest_tab, '#e4ebee', ('#fff', '#9fb0ba', '#ff9a5c'), 'team-icon-32.png', 'team-icon-192.png', 'team-apple-touch-icon.png'),
          'training': (cap, cap_tab, '#1b1c20', ('#fff', '#d5d2cd', '#ff7a2f'), 'training-favicon-32.png', 'training-favicon-192.png', 'training-apple-touch-icon.png'),
          'market': (sun, sun_tab, '#0b7a63', ('#fff', '#93cfc0', '#ff8a45'), 'favicon-32.png', 'favicon.png', 'apple-touch-icon.png')}
 MARKET = '../market-metrics/'
@@ -35,8 +41,9 @@ async def main():
             d = MARKET if name == 'market' else ''
             if d and not os.path.isdir(d): print('no market-metrics clone, skipped'); continue
             os.makedirs(d + 'logo', exist_ok=True)
-            open(f'{d}logo/{name}-light.svg', 'w').write(wrap(fn('#0c2230', '#9fb0ba', '#e2702a')))
-            open(f'{d}logo/{name}-dark.svg', 'w').write(wrap(fn('#eef4f6', '#5f7987', '#ff9a5c')))
+            head = shield if name == 'team' else fn
+            open(f'{d}logo/{name}-light.svg', 'w').write(wrap(head('#0c2230', '#9fb0ba', '#e2702a')))
+            open(f'{d}logo/{name}-dark.svg', 'w').write(wrap(head('#eef4f6', '#5f7987', '#ff9a5c')))
             open(d + ('favicon.svg' if d else f'{name}-icon.svg'), 'w').write(tile(fn, bg, c, .72, 14))
             # iPhone rounds the corners itself, so its icon is a full square
             for out, src, px in ((f32, tile(small, bg, c, .84, 14), 32), (f192, tile(fn, bg, c, .72, 14), 192), (touch, tile(fn, bg, c, .66, 0), 180)):
