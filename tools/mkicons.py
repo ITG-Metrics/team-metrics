@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Draw the logos (logo/*.svg, used in the page headers) and the tab and phone icons. Same family as Homerun: one bold shape, one dot.
    Team = shield with two rank chevrons, navy. Cable Academy = graduation cap whose tassel is a cable, white on graphite with the cable in orange.
-   Market = South Florida sun on the water, green; its files go to the market-metrics clone next to this one. (Dillon picked all three Dec 22.)
+   Market = an M inside an M (was South Florida sun on the water, see MARKET_LOGO), green; its files go to the market-metrics clone next to this one. (Dillon picked all three Dec 22.)
    Each site keeps its own shape and color so the tabs are easy to tell apart. Needs Playwright and Pillow. After a change bump ?v= in the pages."""
 import asyncio, os
 from PIL import Image
@@ -28,11 +28,14 @@ def cap_tab(f, m, o):   # a bit bolder, so it reads at 16 px
 def sun(f, m, o, w=5):
     return (f'<path d="M19 35A13 13 0 0 1 45 35Z" fill="{o}"/><circle cx="32" cy="32" r="26.5" fill="none" stroke="{f}" stroke-width="{w}"/>' + P('M14.5 39.5H49.5', f, 4.4) + P('M21 48H43', m, 4.4))
 def sun_tab(f, m, o): return f'<path d="M17 35A15 15 0 0 1 47 35Z" fill="{o}"/><circle cx="32" cy="32" r="26.5" fill="none" stroke="{f}" stroke-width="6.4"/>' + P('M13 41.5H51', f, 6)
+def mm(f, m, o, w=6.4): return P('M7 52V13L32 34 57 13V52', f, w) + P('M20.5 52V40.5L32 50 43.5 40.5V52', o, w - .4)   # M inside an M
+def mm_tab(f, m, o): return mm(f, m, o, 7.4)
+MARKET_LOGO = 'mm'   # 'mm' since Dec 29; 'sun' brings back the South Florida sun (its files are also kept in market-metrics/logo/sun)
 def wrap(b): return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">{b}</svg>'
 def tile(fn, bg, c, k, rx): t = 32 * (1 - k); return wrap(f'<rect width="64" height="64" rx="{rx}" fill="{bg}"/><g transform="translate({t:.2f} {t:.2f}) scale({k})">{fn(*c)}</g>')
 ICONS = {'team': (crest, crest_tab, '#e4ebee', ('#fff', '#9fb0ba', '#ff9a5c'), 'team-icon-32.png', 'team-icon-192.png', 'team-apple-touch-icon.png'),
          'training': (cap, cap_tab, '#1b1c20', ('#fff', '#d5d2cd', '#ff7a2f'), 'training-favicon-32.png', 'training-favicon-192.png', 'training-apple-touch-icon.png'),
-         'market': (sun, sun_tab, '#0b7a63', ('#fff', '#93cfc0', '#ff8a45'), 'favicon-32.png', 'favicon.png', 'apple-touch-icon.png')}
+         'market': (*((mm, mm_tab) if MARKET_LOGO == 'mm' else (sun, sun_tab)), '#0b7a63', ('#fff', '#93cfc0', '#ff8a45'), 'favicon-32.png', 'favicon.png', 'apple-touch-icon.png')}
 MARKET = '../market-metrics/'
 async def main():
     async with async_playwright() as p:
