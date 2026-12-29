@@ -906,6 +906,8 @@ Signal Path adds up every loss from the tap to the modem, so you know what level
 [pause]
 And the limits cheat sheet has every PHT limit on one page.
 [pause]
+First day on the job? Open the day one checklist with your supervisor before you leave the warehouse. It has your uniform, meter, tools, equipment and materials on one list.
+[pause]
 You'll also find the truck stock checklist, box setups that pass QC, pixelation help, remote pairing steps, and WiFiman for mapping the Wi-Fi in a home. Tap any card to open it.
 === END ===
 
