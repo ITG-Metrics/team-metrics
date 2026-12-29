@@ -9362,8 +9362,10 @@ function grpLabel(g){ return g.n+' · '+g.name; }
       cx.strokeStyle=rgba(k.ink,.12); cx.lineWidth=9; cx.beginPath(); cx.arc(x,y,R,0,7); cx.stroke();
       cx.strokeStyle=hit?ok:k.c; cx.lineCap='round'; cx.beginPath(); cx.arc(x,y,R,a0,a0+Math.PI*2*Math.min(1,frac)); cx.stroke(); cx.lineCap='butt';
       var ta=a0+Math.PI*2*(v[2]-80)/20; cx.strokeStyle=k.ink; cx.lineWidth=2.5; ln(cx,x+Math.cos(ta)*(R-9),y+Math.sin(ta)*(R-9),x+Math.cos(ta)*(R+9),y+Math.sin(ta)*(R+9));
-      lab(cx,val.toFixed(v[2]%1?1:0)+'%',x,y+5,hit?ok:k.ink,'800 14px Inter,system-ui,sans-serif','center');
-      lab(cx,v[0],x,y+R+24,rgba(k.ink,.75),'700 11.5px Inter,system-ui,sans-serif','center'); lab(cx,L.r[3]+' '+v[2]+'%',x,y+R+39,rgba(k.ink,.5),'600 10.5px Inter,system-ui,sans-serif','center'); }); }
+      /* Dec 29 (Dillon): the name inside the ring, its number right under it; both sized to the ring */
+      var F='Inter,system-ui,sans-serif',ns=Math.min(17,R*.27),ps=Math.min(24,R*.38); cx.font='600 '+ns+'px '+F; var tw=cx.measureText(v[0]).width,mx=(R-7)*1.72; if(tw>mx) ns*=mx/tw;
+      lab(cx,v[0],x,y-R*.05,rgba(k.ink,.92),'600 '+ns.toFixed(1)+'px '+F,'center'); lab(cx,val.toFixed(v[2]%1?1:0)+'%',x,y+R*.05+ps*.86,hit?ok:k.ink,'700 '+ps.toFixed(1)+'px '+F,'center');
+      lab(cx,L.r[3]+' '+v[2]+'%',x,y+R+26,rgba(k.ink,.65),'600 '+Math.max(10.5,Math.min(14,R*.21)).toFixed(1)+'px '+F,'center'); }); }
   var OK='#37c77f';
   function rr(cx,x,y,w,h,r){ cx.beginPath(); cx.moveTo(x+r,y); cx.arcTo(x+w,y,x+w,y+h,r); cx.arcTo(x+w,y+h,x,y+h,r); cx.arcTo(x,y+h,x,y,r); cx.arcTo(x,y,x+w,y,r); cx.closePath(); }
   /* 3.6 a PHT fills in, pass or fail */
