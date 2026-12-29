@@ -228,13 +228,17 @@ A velocidad real, son unos cinco millones de puntos por segundo en cada canal. E
 
 # Trabajos, subidas y el dashboard
 === FILE: es/xm-jobs.mp4 ===
-Elige el trabajo antes de escanear, para que cada prueba quede en esa cuenta. Not on job se sube igual con tu ubicación, y el trabajo queda seleccionado hasta que te alejes un cuarto de milla.
+Elige el trabajo antes de escanear. Toca la llave de arriba y escoge el trabajo en el que estás, para que cada escaneo quede con ese cliente. Si dice No Job, detente y elige uno.
 [pause]
-Las fotos de trabajo se toman desde la servidumbre pública, hacia el equipo. Si tienes dudas, no la subas.
+Cuando haces un escaneo, la app pregunta dónde estás. Pon la verdad: tap, ground block, media box o el cuarto. Si pides un RTM, así es como tu supervisor encuentra dónde empieza el problema.
 [pause]
-Y Team Viewer y el XM Dashboard te dejan a ti y a tu supervisor encontrar cualquier escaneo después, y compartirlo en un RTM.
+Los channel scans, los outlet checks y las pruebas de velocidad se suben solos. Para todo lo demás, si ves una nube arriba en la pantalla, tócala. Antes de irte, revisa que Uploads esté en verde y sin número.
 [pause]
-Y para ver tus escaneos completos, abre el XM Dashboard en una laptop o en el navegador de tu teléfono. Inicia sesión con tu BP y contraseña la primera vez cada día.
+Si algo está dañado, usa Upload Photo. Mantenimiento lo ve al lado de tus escaneos. Toma la foto desde la servidumbre pública, hacia el equipo.
+[pause]
+¿Se te olvidó lo que tenías en el tap? Abre Team Viewer, toca Me y elige el día. Ahí están todos tus escaneos.
+[pause]
+Y para verlos completos, abre el XM Dashboard en una laptop o en el navegador de tu teléfono.
 === END ===
 
 # DOCSIS, Flux y QAM Analysis
@@ -736,6 +740,22 @@ Entonces, en FDX: usa el X-B-diez y el ground block sin MoCA. Mantén las reflex
 === END ===
 
 # La llamada del avión
+=== FILE: es/adv-ofdma.mp4 ===
+OFDMA es el bloque ancho en la parte alta del upstream, y hace casi todo el trabajo de subida. Si está mal, la subida del cliente es lenta, aunque los cuatro canales normales se vean bien.
+[pause]
+La primera pantalla es tu potencia de transmisión. Tiene que estar entre veinticinco y cincuenta y cuatro, igual que los demás canales de subida.
+[pause]
+Toca Next para ver el ICFR. Hay dos números. Uno cuenta la inclinación, y el otro la quita. Si el número baja mucho sin la inclinación, es casi todo inclinación, y eso normalmente está bien. Si sigue grande, la línea tiene ondas, y eso es un eco.
+[pause]
+No uses aquí el límite de tres dB. Ese es para los canales normales.
+[pause]
+El eTDR te dice a qué distancia está el eco, en pies. Empieza por el pico más cercano. Las líneas buenas también tienen picos, así que búscalos solo cuando algo más esté fallando.
+[pause]
+Las otras pantallas son extra. No las necesitas para tomar la decisión.
+[pause]
+Así que recuerda: potencia de transmisión, luego inclinación u ondulación, luego a qué distancia. Y toca la nube, porque OFDMA no se sube solo.
+=== END ===
+
 === FILE: es/adv-air.mp4 ===
 Se va cada vez que pasa un avión. Suena a cuento, pero bajo las rutas de vuelo del aeropuerto es una llamada real.
 [pause]

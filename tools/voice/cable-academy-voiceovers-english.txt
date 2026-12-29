@@ -228,13 +228,17 @@ At real speed, that's about five million dots every second, on every channel. No
 
 # Jobs, uploads & the dashboard
 === FILE: xm-jobs.mp4 ===
-Pick the job before you scan, so every test lands on that account. Not on job still uploads with your location, and the job stays selected until you're a quarter mile away.
+Pick the job before you scan. Tap the wrench at the top and choose the job you're on, so every scan lands on that customer. If it says No Job, stop and pick one.
 [pause]
-Job photos are from the public easement, toward the equipment. If you're in doubt, don't upload it.
+When you run a scan, the app asks where you are. Tell it the truth: tap, ground block, media box or the room. If you call for an RTM, that's how your supervisor finds where the problem starts.
 [pause]
-And Team Viewer and the XM Dashboard let you and your sup find any scan later, and share it for an RTM.
+Channel scans, outlet checks and speed tests upload by themselves. For everything else, if you see a cloud at the top of the screen, tap it. Before you leave, make sure Uploads is green with no number.
 [pause]
-And to see your scans in full, open the XM Dashboard on a laptop or your phone's browser. Sign in with your BP and password the first time each day.
+If something is damaged, use Upload Photo. Maintenance sees it right next to your scans. Shoot from the public easement, toward the equipment.
+[pause]
+Forgot what you had at the tap? Open Team Viewer, tap Me, and pick the day. All your scans are there.
+[pause]
+And to see them in full, open the XM Dashboard on a laptop or your phone's browser.
 === END ===
 
 # DOCSIS, Flux & QAM Analysis
@@ -736,6 +740,22 @@ So on FDX: use the X-B-ten and the non-MoCA ground block. Keep reflections low w
 === END ===
 
 # The airplane call
+=== FILE: adv-ofdma.mp4 ===
+OFDMA is the wide block at the top of the upstream, and it does most of the upload work. If it's hurting, the customer's upload is slow, even when the four regular channels look fine.
+[pause]
+The first screen is your transmit power. It has to be between twenty five and fifty four, just like the other upstream channels.
+[pause]
+Tap Next for the ICFR. There are two numbers. One counts the tilt, and the other one takes it out. If the number drops a lot without the tilt, it's mostly a slope, and that's usually fine. If it's still big, the line is bumpy, and that's an echo.
+[pause]
+Don't use the three dB limit here. That one is for the regular channels.
+[pause]
+The eTDR tells you how far the echo is, in feet. Start with the closest spike. Good lines have spikes too, so only chase them when something else is failing.
+[pause]
+The other screens are extra. You don't need them to make the call.
+[pause]
+So remember: transmit power, then slope or ripple, then how far. And tap the cloud, because OFDMA doesn't upload by itself.
+=== END ===
+
 === FILE: adv-air.mp4 ===
 It goes out every time a plane flies over. It sounds like a tall tale, but under the airport flight paths it's a real call.
 [pause]
