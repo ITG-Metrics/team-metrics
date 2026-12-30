@@ -340,6 +340,10 @@ function ctl(){var br=D.querySelector('.top .brand'),ls=D.getElementById('langsw
  var tools=mk('a','v3-tools','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12.2h17V19a1 1 0 0 1-1 1h-15a1 1 0 0 1-1-1z"/><path d="M10.2 12.2v2.4h3.6v-2.4"/><g class="lid"><path d="M3.5 12.2V9.4a1.4 1.4 0 0 1 1.4-1.4h14.2a1.4 1.4 0 0 1 1.4 1.4v2.8"/><path d="M8.6 8V6a1.4 1.4 0 0 1 1.4-1.4h4A1.4 1.4 0 0 1 15.4 6v2"/></g></svg><span>'+L('Field tools','Herramientas')+'</span>');
  tools.href=tp&&tp.getAttribute('href')||(ES?'training-es.html':'training.html')+'?tools';tools.setAttribute('aria-label',L('Field tools','Herramientas'));
  br.appendChild(mode);br.appendChild(tools);br.appendChild(lang)
+ /* the cap in front of the name, drawn here so its tassel can swing on the way home (Dillon, Dec 29). Same drawing as cap() in tools/mkicons.py */
+ var hm=br.querySelector('.homelink');if(hm){var cs=mk('span','','<svg class="v3-cap" viewBox="0 0 64 64" aria-hidden="true"><path class="bd" d="M32 11.5 60 25 32 38.5 4 25Z"/><path class="bs" d="M16 35.6 32 43.3 48 35.6V45.5C48 52.5 16 52.5 16 45.5Z"/><g class="ts"><path d="M57.5 26.5V43"/><circle cx="57.5" cy="46.5" r="3.9"/></g></svg>').firstChild,ts=cs.querySelector('.ts');
+  hm.parentNode.insertBefore(cs,hm);hm.parentNode.classList.add('hascap');
+  hm.addEventListener('click',function(){cs.classList.remove('swing');ts.getBoundingClientRect();cs.classList.add('swing')});ts.addEventListener('animationend',function(){cs.classList.remove('swing')})}
  /* inside Homerun (html.infr): follow its dark mode and language, and keep the person's account when the language changes */
  if(!D.documentElement.classList.contains('infr'))return;
  var dk=function(){return D.documentElement.getAttribute('data-mode')==='dark'};
