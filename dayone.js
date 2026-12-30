@@ -51,17 +51,24 @@ function copy(t){var ok=function(){msg.textContent=L('Copied. Paste it in a mess
  function old(){var a=D.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';D.body.appendChild(a);a.select();var y=false;try{y=D.execCommand('copy')}catch(e){}a.remove();if(y)ok();else msg.textContent=L('Couldn\'t copy. Take a screenshot instead.','No se pudo copiar. Toma una captura de pantalla.')}
  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,old);else old()}
 q('.do-s').onclick=function(){var t=report();if(navigator.share&&matchMedia('(pointer:coarse)').matches)navigator.share({text:t}).catch(function(e){if(e&&e.name!=='AbortError')copy(t)});else copy(t)};
-q('.do-p').onclick=function(){var o=D.getElementById('do-sheet');if(o)o.remove();var h=D.createElement('div');h.id='do-sheet';
+/* The sheets print in the language on screen (Dillon, Dec 30). Chrome's own translate changes the words but not the page, so the sheet still came out in the
+   page's language: then go to the real page in that language and print from there. */
+function other(w){var c=D.documentElement,l=(c.lang||'').slice(0,2).toLowerCase();if((l!=='en'&&l!=='es')||(l==='es')===ES)return false;
+ try{localStorage.setItem('rf-page-lang',l)}catch(e){}var p=new URLSearchParams(location.search),x=['tools'];['m','t'].forEach(function(k){if(p.get(k))x.push(k+'='+encodeURIComponent(p.get(k)))});if(l==='en')x.push('lang=en');x.push('sheet='+w);
+ location.href=(l==='es'?'training-es.html?':'training.html?')+x.join('&')+'#t-dayone';return true}
+q('.do-p').onclick=function(){if(other('p'))return;var o=D.getElementById('do-sheet');if(o)o.remove();var h=D.createElement('div');h.id='do-sheet';
  h.innerHTML='<h1>'+L('Day one checklist','Lista del primer día')+'</h1><div class="n"><span>'+L('Tech: ','Técnico: ')+esc(st.tech||'')+'</span><span>'+L('Supervisor: ','Supervisor: ')+esc(st.sup||'')+'</span></div><div class="c">'+G.map(function(g){return'<h2>'+esc(g[0])+'</h2>'+g[1].map(function(x){return'<div><i>'+(st.on[x.k]?'✓':'')+'</i><span>'+(x.note?'<b>'+esc(x.n)+'</b><br>'+esc(x.s)+' '+esc(x.note):esc(x.n))+'</span></div>'}).join('')}).join('')+'</div><p>'+L('Everything checked above is with the tech or on the truck before the first job.','Todo lo marcado arriba lo tiene el técnico o está en el camión antes del primer trabajo.')+'</p><div class="sg"><span>'+L('Tech signature','Firma del técnico')+'</span><span>'+L('Supervisor signature','Firma del supervisor')+'</span><span>'+L('Date','Fecha')+'</span></div>';
  D.body.appendChild(h);D.body.classList.add('do-pr');window.print()};
 /* warehouse sheet (Dillon, Dec 29): only what the attendant hands out, a photo on every row and both languages, so nobody has to explain what a part is */
-q('.do-w').onclick=function(){var o=D.getElementById('do-sheet');if(o)o.remove();var h=D.createElement('div'),N=window.RF_DON||{};h.id='do-sheet';h.className='ph';
+q('.do-w').onclick=function(){if(other('w'))return;var o=D.getElementById('do-sheet');if(o)o.remove();var h=D.createElement('div'),N=window.RF_DON||{};h.id='do-sheet';h.className='ph';
  function tb(a){var t='';for(var i=0;i<a.length;i+=3){t+='<tr>';for(var j=i;j<i+3;j++){var x=a[j];if(!x){t+='<td></td>';continue}var n=N[x.k]||[x.n,x.n],p=n[ES?1:0],z=n[ES?0:1];t+='<td><div><i>'+(st.on[x.k]?'✓':'')+'</i><img src="'+esc(x.i)+'" alt=""><span><b>'+esc(p)+'</b>'+(z!==p?'<small>'+esc(z)+'</small>':'')+'</span></div></td>'}t+='</tr>'}return'<table>'+t+'</table>'}
  h.innerHTML='<h1>'+L('Warehouse sheet / Hoja del almacén','Hoja del almacén / Warehouse sheet')+'</h1><div class="n"><span>'+L('Tech / Técnico: ','Técnico / Tech: ')+esc(st.tech||'')+'</span><span>'+L('Date / Fecha: ','Fecha / Date: ')+'</span></div><h2>'+L('Xfinity boxes / Cajas Xfinity','Cajas Xfinity / Xfinity boxes')+'</h2>'+tb(eq)+'<h2>'+L('Materials / Materiales','Materiales / Materials')+'</h2>'+tb(mats);
  D.body.appendChild(h);msg.textContent=L('Getting the photos ready…','Preparando las fotos…');var done=0;
  function go(){if(done)return;done=1;msg.textContent='';D.body.classList.add('do-pr');window.print()}
  setTimeout(go,8000);Promise.all([].map.call(h.querySelectorAll('img'),function(i){return i.complete?1:new Promise(function(y){i.onload=i.onerror=y})})).then(go)};
 window.addEventListener('afterprint',function(){D.body.classList.remove('do-pr')});
+(function(){var m=/[?&]sheet=([pw])\b/.exec(location.search);if(!m)return;try{history.replaceState(null,'',location.pathname+location.search.replace(/&sheet=[pw]/,'')+location.hash)}catch(e){}
+ var go=function(){setTimeout(function(){q('.do-'+m[1]).click()},700)};if(D.readyState==='complete')go();else window.addEventListener('load',go)})();
 q('.do-x').onclick=function(){var b=this,l=L('Clear for a new tech','Borrar para otro técnico');if(!arm){b.textContent=L('Tap again to clear everything','Toca otra vez para borrar todo');arm=setTimeout(function(){arm=0;b.textContent=l},4000);return}
  clearTimeout(arm);arm=0;b.textContent=l;st={on:{},tech:'',sup:st.sup};D.getElementById('do-tech').value='';box.classList.remove('miss');q('.do-m').setAttribute('aria-pressed','false');msg.textContent='';save();paint()};
 paint();

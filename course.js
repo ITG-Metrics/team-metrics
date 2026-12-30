@@ -371,7 +371,7 @@ function ctl(){var br=D.querySelector('.top .brand'),ls=D.getElementById('langsw
  /* inside Homerun (html.infr): follow its dark mode and language, and keep the person's account when the language changes */
  if(!D.documentElement.classList.contains('infr'))return;
  var dk=function(){return D.documentElement.getAttribute('data-mode')==='dark'};
- ls.addEventListener('click',function(){var t=new URLSearchParams(location.search).get('t');ls.setAttribute('href',ls.getAttribute('href').split(/[?#]/)[0]+'?m='+(dk()?'dark':'light')+(ES?'&lang=en':'')+(t?'&t='+encodeURIComponent(t):''))},true);
+ ls.addEventListener('click',function(){var t=new URLSearchParams(location.search).get('t');ls.setAttribute('href',ls.getAttribute('href').split(/[?#]/)[0]+'?'+(TM?'tools&':'')+'m='+(dk()?'dark':'light')+(ES?'&lang=en':'')+(t?'&t='+encodeURIComponent(t):''))},true);
  /* leaving the Cable Academy page only hides this frame (Dillon, Dec 25): stop anything with sound, and don't let auto-play start while hidden. Playing again is up to the tech. */
  (function(){var all=[],away=false,p0=HTMLMediaElement.prototype.play;
  HTMLMediaElement.prototype.play=function(){if(all.indexOf(this)<0)all.push(this);if(away&&!this.muted)return Promise.reject(new DOMException('hidden','AbortError'));return p0.apply(this,arguments)};
