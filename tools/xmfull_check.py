@@ -28,7 +28,7 @@ async def main():
         await c('home'); await c('go:spd'); await c('spgo'); await pg.wait_for_timeout(1500); await shot('sp_reg'); await pg.wait_for_timeout(4200); await c('loc:Living Room'); await c('locok:spd'); await shot('sp_res'); print('after speed:',await say()); await c('home'); await shot('speedmode'); print('off tiles:',await pg.evaluate("[...document.querySelectorAll('.app button[disabled]')].map(e=>e.textContent)")); await c('speed'); await pg.wait_for_timeout(1700)
         await c('go:ping'); await c('dns'); await c('pgo'); await pg.wait_for_timeout(3000); await c('pgo'); await shot('ping'); await c('cloud'); await c('home'); await c('go:trace'); await c('pgo'); await pg.wait_for_timeout(3700); await shot('trace')
         await c('home'); await c('go:noise'); await pg.wait_for_timeout(1500); await shot('noise_sat'); await c('tg:lpf'); await pg.wait_for_timeout(3000); await shot('noise')
-        for t in ('dsa','usa','sig','calc','photo','maps','set','pend','help'):
+        for t in ('calc','photo','maps','set','pend','help'):
             await c('home'); await c('go:'+t); await pg.wait_for_timeout(150); await shot(t)
         await c('home'); await c('go:dmap'); await c('vpn'); await c('ruler'); await pg.locator('#mp').click(position={'x':60,'y':110}); await pg.locator('#mp').click(position={'x':200,'y':110}); await shot('dmap'); await c('home'); await c('go:team'); await c('tv:me'); await shot('team'); await c('tv:0'); await shot('team1')
         await c('fresh'); await shot('fresh'); await c('wifi'); await c('join'); await c('do:login'); await c('go:set'); await c('sp:own'); await shot('own'); await c('con:drop'); await c('own:1'); print('own with no data:',await say()); await c('sp:conf') if False else None
