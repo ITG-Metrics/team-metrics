@@ -20,9 +20,13 @@ function run(){
  say();/* watch only the original buttons: watching these new ones too would loop forever */
  [].forEach.call(box.querySelectorAll('[data-lang-choice],[data-theme-choice]'),function(b){new MutationObserver(say).observe(b,{attributes:true,attributeFilter:['aria-pressed']})});
  box.appendChild(tools);box.appendChild(lang);box.appendChild(mode);
- /* Cable Academy isn't linked here anymore (Dillon, Dec 25): techs open it from Homerun, where they're signed in and it counts. Three quick clicks on the page title still open it */
  var old=D.getElementById('tab-training');if(old)old.remove();/* Homerun's saved copy of the page may still have the tab */
- var h1=D.querySelector('.sc-title,h1'),n=0,last=0;if(h1){h1.style.userSelect=h1.style.webkitUserSelect='none';h1.style.touchAction='manipulation';h1.addEventListener('click',function(e){n=e.timeStamp-last<700?n+1:1;last=e.timeStamp;if(n===3){n=0;location.href=B+(isEs()?'training-es.html':'training.html')}})}
+ /* Three quick clicks on the crest (not the words) open the month replay, on Dillon's page only: it shows his team (Dillon, Dec 30). The hidden Cable Academy link that was here is gone: techs open the course from Homerun */
+ var ta=D.querySelector('.snap-bar .team-toggle a'),h1=D.querySelector('.sc-title'),n=0,last=0;
+ if(h1&&!/jim/i.test(location.pathname)&&!(ta&&!/jim\.html/.test(ta.getAttribute('href')||''))){h1.style.touchAction='manipulation';
+  var on=function(e){var r=h1.getBoundingClientRect();return e.clientX-r.left<=(parseFloat(getComputedStyle(h1,'::before').width)||60)+6};
+  h1.addEventListener('mousedown',function(e){if(e.detail>1&&on(e))e.preventDefault()});/* no selected title */
+  h1.addEventListener('click',function(e){if(!on(e)){n=0;return}e.stopImmediatePropagation();/* the words keep their own three clicks: the signal check (index.html) */n=e.timeStamp-last<700?n+1:1;last=e.timeStamp;if(n===3){n=0;location.href=B+'month-replay.html'}},true)}
  /* team: Dillon | Jim */
  var nav=D.querySelector('.snap-bar .team-toggle'),a=nav&&nav.querySelector('a');
  if(a){var jim=/jim/i.test(location.pathname)||!/jim\.html/.test(a.getAttribute('href')||''),face=function(f){return'<img src="'+B+'avatars/'+f+'.jpg" alt="" width="22" height="22">'};

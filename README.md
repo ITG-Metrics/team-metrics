@@ -44,3 +44,6 @@ One look since Dec 22, 2026; the older looks, the phone trial and `?version=` / 
 - `trouble-call.html` + `trouble-cases.js` + `rf-sim.js`: trouble calls, checkpoints (`?set=ck-1`..`ck-4`) and skills test (`?set=skills`).
   After changing `trouble-call.html`, run `python3 tools/build_trouble_es.py`. Spanish case text is in `trouble-es.js`.
 - Bump the `?v=` numbers in `training.html` and `training-es.html` when these files change.
+
+## Month replay (hidden page)
+`month-replay.html`: Dillon's team's December fiscal month as an animation. Three quick clicks on the crest of his scorecard open it (`scorecard-controls.js`); three on the words still open the signal check. Built from warrior-site `tools/replay/` (`mkdata.py`, then `build2.py site`); don't edit it by hand. It does not update by itself.
