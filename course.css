@@ -475,3 +475,5 @@ html.v3 .sig i{display:block;width:min(250px,64vw);aspect-ratio:900/181;backgrou
 @keyframes dnup{from{transform:translateY(18px);opacity:0}}@keyframes dnin{from{opacity:0}}
 @media(max-width:859px){.dn-t{left:12px;right:12px;bottom:calc(88px + env(safe-area-inset-bottom));max-width:none}.dn-t div{flex:1}}
 @media(prefers-reduced-motion:reduce){.dn-t,.dn-m,.dn-c{animation:none}}@media print{.dn-t,.dn-m{display:none}}
+
+/* 1.7: modem MER against Port MER on a good scan (Dillon, Dec 29) */.pmx table{width:100%;max-width:520px;margin:12px 0;border-collapse:collapse;font-size:16px;font-variant-numeric:tabular-nums}.pmx :is(th,td){padding:9px 10px 9px 0;border-bottom:1px solid var(--line);text-align:left;color:var(--ink)}.pmx th{font-size:14px;font-weight:500;color:var(--mut)}
