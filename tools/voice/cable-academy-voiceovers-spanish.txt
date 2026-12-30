@@ -908,7 +908,7 @@ Y la hoja de límites tiene todos los límites del PHT en una sola página.
 [pause]
 ¿Es tu primer día? Abre la lista de equipos y materiales con tu supervisor antes de salir del almacén. Tiene tu uniforme, medidor, herramientas, equipos y materiales en una sola lista.
 [pause]
-También tienes la lista del camión, configuraciones de caja que pasan QC, ayuda con la pixelación, los pasos para emparejar el control, y WiFiman para mapear el Wi-Fi de la casa. Toca cualquier tarjeta para abrirla.
+También tienes configuraciones de caja que pasan QC, ayuda con la pixelación, los pasos para emparejar el control, y WiFiman para mapear el Wi-Fi de la casa. Toca cualquier tarjeta para abrirla.
 === END ===
 
 # Las llamadas más comunes
