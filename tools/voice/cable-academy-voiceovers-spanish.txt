@@ -932,3 +932,41 @@ Después, explícale todo al cliente. Muéstrale cada servicio funcionando. Dale
 [pause]
 Márcalos, en cada trabajo.
 === END ===
+
+=== FILE: es/billing-help.mp4 ===
+Vamos a hablar de billing, porque este es tu dinero.
+
+Muchos trabajos pagan una tarifa fija. Pero todo lo que agregas, como un drop o más cajas, solo se paga si lo facturas. Y aunque sea un trabajo de tarifa fija, si no te lo pagan y nunca lo facturaste, no tienes cómo reclamarlo. Así que factura todos los trabajos, siempre.
+
+[pause]
+
+Puedes facturar después de cada trabajo, o al final del día. Pero hazlo el mismo día. A veces un trabajo tarda en aparecer en FUSE. Si todavía no está, vuelve a revisar más tarde.
+
+[pause]
+
+Empieza con el código principal. Las llamadas de servicio son lo más fácil. Siempre es R T ocho, solo. Sin drops y sin cajas.
+
+Las recuperaciones, o tech recovery, siempre son R Q dos. La diferencia es que, si pasaste un drop, lo puedes facturar.
+
+[pause]
+
+Las instalaciones nuevas dependen de cuántos servicios tiene el cliente. Solo internet es single play. Internet y TV es double play. Si agregas teléfono, es triple play. Cada una tiene su propio código, y todos están en esta página.
+
+Después agrega tu equipo. Un módem es E C cinco. Una caja de TV con cable es E B cinco. Una inalámbrica es E B seis. Cuenta todas las cajas. Y después agrega el drop, si pasaste uno.
+
+[pause]
+
+Los upgrades siempre empiezan con R A uno. Después agrega el módem y cada caja que instalaste o cambiaste, y cualquier drop que pasaste. Si reemplazaste la toma en lugar de la caja, factura la toma. Esa es R S uno. Factura lo que reemplazaste, una o la otra, no las dos.
+
+[pause]
+
+Ahora, los drops. Un drop aéreo es R R uno. Un drop en un M D U es R R tres. Un drop temporal es R R cuatro.
+
+Este es el error que más veo. En un tech recovery, esos códigos normales no se pagan. Necesitas el que termina en N B, como Nebraska Bravo. Entonces, un drop aéreo en un tech recovery es R R uno N B.
+
+Y cuando Tech tres sesenta te pida un código de drop, escoge el correcto. Tres cero dos es aéreo. Dos sesenta y dos es un M D U. U cuarenta y cuatro es un drop temporal.
+
+[pause]
+
+¿No estás seguro de qué código usar? Pregúntale a tu supervisor antes de enviarlo. Si hiciste el trabajo, factúralo.
+=== END ===

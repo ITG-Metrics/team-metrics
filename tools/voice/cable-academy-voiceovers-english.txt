@@ -932,3 +932,41 @@ Then, walk the customer through it. Show them every service working. Give them t
 [pause]
 Tick them off, every job.
 === END ===
+
+=== FILE: billing-help.mp4 ===
+Let's talk about billing, because this is your money.
+
+A lot of jobs pay a flat rate. But everything you add on top, like a drop or extra boxes, only gets paid if you bill for it. And even on a flat rate job, if it doesn't get paid and you never billed it, you have nothing to stand on. So bill every job, every time.
+
+[pause]
+
+You can bill after each job, or at the end of the day. Just do it the same day. Sometimes a job takes a while to show up in FUSE, so if it isn't there yet, check again later.
+
+[pause]
+
+Start with the main code. Trouble calls are the easy one. It's always R T eight, by itself. No drops, no boxes.
+
+Tech recoveries are always R Q two. The difference is, if you ran a drop, you can bill it.
+
+[pause]
+
+New installs go by how many services the customer has. Internet only is a single play. Internet and TV is a double play. Add phone, and it's a triple play. Each one has its own code, and they're all on this page.
+
+Then add your equipment. A modem is E C five. A wired TV box is E B five. A wireless one is E B six. Count every box. Then add the drop, if you ran one.
+
+[pause]
+
+Upgrades always start with R A one. Then add the modem and every box you installed or swapped, and any drop you ran. If you replaced the outlet instead of the box, bill the outlet. That's R S one. Bill what you replaced, one or the other, not both.
+
+[pause]
+
+Now, drops. An aerial drop is R R one. An M D U drop is R R three. A temp drop is R R four.
+
+Here's the mistake I see the most. On a tech recovery, those regular codes won't get paid. You need the one that ends in N B, like Nebraska Bravo. So an aerial drop on a tech recovery is R R one N B.
+
+And when Tech three sixty asks for a drop code, pick the right one. Three oh two is aerial. Two sixty two is an M D U. U forty four is a temp drop.
+
+[pause]
+
+Not sure which code to use? Ask your supervisor before you send it. If you did the work, bill it.
+=== END ===
