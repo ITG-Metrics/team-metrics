@@ -1,4 +1,4 @@
-/* Shared signal model for the trial tools: trouble-call.html, drop-sandbox.html, xm2-practice.html.
+/* Shared signal model for the trial tools: trouble-call.html, xm2-practice.html.
    Simplified teaching math. Limits match the course cheat sheet. */
 var RF=(function(){
   // places a fault can sit, in signal order; test point k sees everything at place <= k

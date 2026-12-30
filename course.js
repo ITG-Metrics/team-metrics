@@ -17,9 +17,8 @@ var ADD={1:['xm-jobs','xm-docsis'],2:['xm-drop'],3:['xm-spectrum','lab-xm2','ck-
 var FIRST=['start','uniform','maps','xm-setup','tools','stock','equip','score','xm-home','ladder'];
 var LAST=['skills','quiz','lab-call','lab-xmfull'];
 var COUNT=['xm-setup','xm-home','xm-docsis','xm-drop','xm-spectrum','xm-jobs'];
-/* Dec 22 (Dillon): section 4's checkpoint and the break-the-drop sandbox are out to cut repetition.
+/* Dec 22 (Dillon): section 4's checkpoint and the break-the-drop sandbox are out to cut repetition (sandbox deleted for good Dec 30).
    Skills practice (was the virtual trouble call) sits after the final quiz: the whole library of calls, optional, nothing graded. The skills test uses the same library and asks for five.
-   drop-sandbox.html is still in the folder, so it can come back later under Field tools.
    The checkpoints in sections 1 and 2 are out too (Dillon, Dec 22 evening): too early, techs haven't learned enough by then. */
 /* 'Jobs, uploads & the dashboard' sits right before the first lesson that uses the meter: you pick the job before you scan (Dillon, Dec 22) */
 var CK=['ck-3'];
@@ -114,11 +113,11 @@ V.setup=function(G,NOPROG){
  var by={};G.forEach(function(g){by[g.n]=g});
  Object.keys(ADD).forEach(function(n){if(by[n])by[n].ids=by[n].ids.concat(ADD[n])});by[0].ids=FIRST.slice();by[5].ids=LAST.slice();
  for(var i=G.length-1;i>=0;i--)if(G[i].n>8)G.splice(i,1);
- COUNT.concat(CK,['skills']).forEach(function(id){delete NOPROG[id]});['lab-drop','lab-call','lab-xmfull'].forEach(function(id){NOPROG[id]=1});delete NOPROG['lab-xm2'];/* counts and is required since Dec 25 (Dillon) */
+ COUNT.concat(CK,['skills']).forEach(function(id){delete NOPROG[id]});['lab-call','lab-xmfull'].forEach(function(id){NOPROG[id]=1});delete NOPROG['lab-xm2'];/* counts and is required since Dec 25 (Dillon) */
  // someone who was already partway through keeps the exam rules they started with
  var p=get('rf-progress',{});if(!localStorage.getItem('rf-v2')){put('rf-v2',{legacy:Object.keys(p.done||{}).length>0?1:0})}
  V.legacy=!!get('rf-v2',{}).legacy;V.isNew=function(id){return COUNT.concat(CK,['skills']).indexOf(id)>=0};
- ['lab-drop','ck-4'].forEach(function(id){var s=$('m-'+id);if(s)s.remove()});
+ ['ck-4'].forEach(function(id){var s=$('m-'+id);if(s)s.remove()});
  // create what's missing, then put the sections in course order
  var pn=$('pnav');
  Object.keys(NEW).forEach(function(id){var s=$('m-'+id),n=NEW[id];if(!s){s=h('section','mod adv xmt');s.id='m-'+id;pn.parentNode.insertBefore(s,pn)}

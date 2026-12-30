@@ -42,7 +42,7 @@ html.v2 :is(#m-stock,#m-tools,#eq-stock) .tl-grid>.tl-card .tl-tx{padding:8px 12
 html.v2 .v2-more:not(.open){display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
 html.v2 .top .in{position:relative}html.v2 .v2-find{position:absolute;right:16px;top:3px;width:auto;min-height:34px;padding:4px 13px;margin:0;border-radius:999px;font-size:13px}}
 @media(prefers-reduced-motion:reduce){html.v2 .v2-flash{animation:none;outline:4px solid var(--hue)}}
-html.v2 :is(#m-ck-1,#m-ck-2,#m-ck-3,#m-ck-4,#m-lab-call,.mcard[data-id^="ck-"],.mcard[data-id="lab-call"]){--hue:#ef4444}html.v2 :is(#m-skills,.mcard[data-id="skills"]){--hue:#f0b000}html.v2 :is(#m-lab-drop,.mcard[data-id="lab-drop"]){--hue:#3b82f6}html.v2 :is(#m-lab-xm2,.mcard[data-id="lab-xm2"]){--hue:#0ea5e9}
+html.v2 :is(#m-ck-1,#m-ck-2,#m-ck-3,#m-ck-4,#m-lab-call,.mcard[data-id^="ck-"],.mcard[data-id="lab-call"]){--hue:#ef4444}html.v2 :is(#m-skills,.mcard[data-id="skills"]){--hue:#f0b000}html.v2 :is(#m-lab-xm2,.mcard[data-id="lab-xm2"]){--hue:#0ea5e9}
 
 /* ---- the look ----
    Color comes from the band plan: orange for upstream, then green, teal and blue as frequency climbs. */
