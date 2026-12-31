@@ -894,6 +894,8 @@ html[lang="es"] .sc-l-es, html[lang="ht"] .sc-l-ht { display: inline; }
   /* Monthly QCs (Dillon's own, 2 RA + 2 ATF per tech each fiscal month), Nov 10 */
   /* Monthly QCs (Dillon, Dec 22, option A): one bar on the color panel, then one line per tech. A block per QC, outlined while it's still needed. */
   .sc-qm { display: grid; gap: 18px; margin-top: 8px; }
+  .sc-qm-two { display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr); gap: 18px 28px; align-items: start; } .sc-qm-two .sc-fb-bar { grid-template-columns: 4rem 1fr 2rem; } .sc-qm-two .sc-fb-bars { gap: 9px; } #qc-all { scroll-margin-top: 16px; } .sc-qc-every { flex: none; }
+  @media (max-width: 62rem) { .sc-qm-two { grid-template-columns: minmax(0, 1fr); } }
   .sc-q2 { padding: clamp(10px, 2vw, 26px); border-radius: 8px; background: linear-gradient(115deg, #d6f0ea 0%, #4cb6c0 42%, #2b62d6 100%); }
   .sc-q2:empty { display: none; }
   html.scdk .sc-q2 { background: linear-gradient(115deg, #0f4a4c 0%, #125d78 45%, #1d3f94 100%); }
@@ -1261,36 +1263,38 @@ html[lang="es"] .sc-l-es, html[lang="ht"] .sc-l-ht { display: inline; }
   </section>
 
   <!-- QC -->
+  <!-- Monthly QCs first, QCs by tech beside its table, every QC with pictures last (Dillon, Dec 30) -->
   <section class="sc-page" id="page-qc" data-page="qc" hidden>
-    <div>
-      <h2 class="sc-h2">QC observations by other observers</h2>
-      <p class="sc-note" data-draw="qcnote" data-source="qc">—</p>
-    </div>
-    <div class="sc-qc-sum" data-draw="qcsum" data-source="qc tech_table"></div>
-    <div class="sc-grid">
-      <article class="sc-card">
-        <h3 class="small">QCs by tech</h3>
-        <p class="sc-note">Select a tech to see only theirs.</p>
-        <div class="sc-fb-bars" data-draw="qcbars" data-source="qc tech_table"></div>
-      </article>
-      <article class="sc-card" style="grid-column: span 2">
-        <div class="sc-sec-head">
-          <div>
-            <h3 class="small" data-draw="qctitle" data-source="qc">All QCs</h3>
-            <p class="sc-note">Newest first. Select Photos to see the pictures from each QC. Photos that show a house number or other customer details are left out.</p>
-          </div>
-        </div>
-        <div class="sc-qc-wrap" data-draw="qclist" data-source="qc"></div>
-      </article>
-    </div>
     <div class="sc-qm" id="qc-month">
       <div>
         <h2 class="sc-h2">Monthly QCs</h2>
         <p class="sc-note" data-draw="qmnote" data-source="qc_month qc_month_period">—</p>
       </div>
       <div class="sc-q2" data-draw="qmbar" data-source="qc_month qc_month_period metrics"></div>
-      <div data-draw="qmcards" data-source="qc_month qc_month_period metrics"></div>
+      <div class="sc-qm-two">
+        <div data-draw="qmcards" data-source="qc_month qc_month_period metrics"></div>
+        <article class="sc-card">
+          <h3 class="small">QCs by other observers</h3>
+          <p class="sc-note">Select a tech to see only theirs.</p>
+          <div class="sc-fb-bars" data-draw="qcbars" data-source="qc tech_table"></div>
+        </article>
+      </div>
     </div>
+    <div>
+      <h2 class="sc-h2">QC observations by other observers</h2>
+      <p class="sc-note" data-draw="qcnote" data-source="qc">—</p>
+    </div>
+    <div class="sc-qc-sum" data-draw="qcsum" data-source="qc tech_table"></div>
+    <article class="sc-card" id="qc-all">
+      <div class="sc-sec-head">
+        <div>
+          <h3 class="small" data-draw="qctitle" data-source="qc">All QCs</h3>
+          <p class="sc-note">Newest first. Select Photos to see the pictures from each QC. Photos that show a house number or other customer details are left out.</p>
+        </div>
+        <button type="button" class="sc-qc-pbtn sc-qc-every" id="qc-every" hidden>Show all techs</button>
+      </div>
+      <div class="sc-qc-wrap" data-draw="qclist" data-source="qc"></div>
+    </article>
   </section>
 
   <!-- MARKET LEADERS -->
@@ -3135,7 +3139,8 @@ html[lang="es"] .sc-l-es, html[lang="ht"] .sc-l-ht { display: inline; }
       b.appendChild(fbEl('span', 't', t)); const tr = fbEl('span', 'track');
       if (n) { const i = fbEl('i'); i.style.width = (n / max * 100) + '%'; tr.appendChild(i); }
       b.appendChild(tr); b.appendChild(fbEl('span', 'n', String(n)));
-      if (n) b.onclick = () => { SC.qc.tech = SC.qc.tech === t ? null : t; qcRedraw(); };
+      if (n) b.onclick = () => { SC.qc.tech = SC.qc.tech === t ? null : t; qcRedraw();
+        if (SC.qc.tech) document.getElementById('qc-all').scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); };   /* the list is farther down the page */
       el.appendChild(b);
     });
   });
@@ -3939,7 +3944,7 @@ html[lang="es"] .sc-l-es, html[lang="ht"] .sc-l-ht { display: inline; }
     for (const r of rows) r.photos.forEach((src, k) => slides.push({ src, tech: r.tech, open: (b) => qcGallery(Object.assign({}, r, { photos: r.photos.slice(k).concat(r.photos.slice(0, k)) }), b) }));
     carousel(el, "Comcast Field QC's", 'Photos from Comcast field QCs on our techs in the last 30 days.', slides);
   });
-  dash.draw('qctitle', (el) => { el.textContent = SC.qc.tech ? 'QCs for Tech ' + SC.qc.tech : 'All QCs'; });
+  dash.draw('qctitle', (el) => { const ev = document.getElementById('qc-every'); if (ev) { ev.hidden = !SC.qc.tech; ev.onclick = () => { SC.qc.tech = null; qcRedraw(); }; } el.textContent = SC.qc.tech ? 'QCs for Tech ' + SC.qc.tech : 'All QCs'; });
   dash.draw('qclist', (el) => {
     el.replaceChildren(); const all = qcRows(); if (!all) return;
     const rs = all.filter((r) => !SC.qc.tech || r.tech === SC.qc.tech);
@@ -4130,7 +4135,7 @@ html[lang="es"] .sc-l-es, html[lang="ht"] .sc-l-ht { display: inline; }
     'Top tech': 'Mejor técnico', 'Top tech, last 3 months': 'Mejor técnico, últimos 3 meses', 'Race leader': 'Líder de la carrera', 'Show': 'Mostrar', 'Hide': 'Ocultar',
     'Repeat rate by tech': 'Tasa de repeticiones por técnico', 'Per 100 jobs. Red is above the team average. Select a tech to see only theirs.': 'Por cada 100 trabajos. En rojo, por encima del promedio del equipo. Selecciona un técnico para ver solo los suyos.', 'Select a row to see the whole chain of visits, or a column name to sort.': 'Selecciona una fila para ver toda la cadena de visitas, o el nombre de una columna para ordenar.', "Repeats per 100 jobs this fiscal month, so a tech who ran more jobs isn't judged on raw count. Red means above the team average (dashed line). Select a tech to see only theirs.": 'Repeticiones por cada 100 trabajos este mes fiscal, para no juzgar por el total a quien hizo más trabajos. Rojo: por encima del promedio del equipo (línea discontinua). Selecciona un técnico para ver solo las suyas.', 'Came back fast: this week': 'Volvieron rápido: esta semana', 'Repeat calendar': 'Calendario de repeticiones', 'Each day shows how many of our visits that day turned into repeats. Darker means more. Select a day to see them. Dashed outline: the current fiscal month. Visits from before this fiscal month only count repeats that came back this month.': 'Cada día muestra cuántas de nuestras visitas de ese día terminaron en repetición. Más oscuro es más. Selecciona un día para verlas. Borde discontinuo: el mes fiscal actual. Las visitas de antes de este mes fiscal solo cuentan repeticiones que volvieron este mes.', 'Our fix': 'Nuestra reparación', 'Came back for': 'Volvió por', 'Next fix': 'Siguiente reparación', 'None this week.': 'Ninguna esta semana.', 'day': 'día', 'days': 'días', 'Fewer': 'Menos', 'More': 'Más', 'Mon': 'Lun', 'Tue': 'Mar', 'Wed': 'Mié', 'Thu': 'Jue', 'Fri': 'Vie', 'Sat': 'Sáb', 'Sun': 'Dom',
     'Monthly QCs': 'QC del mes', 'On pace': 'Al día', 'Behind pace': 'Atrasado', 'Ride Along': 'Acompañamiento', 'After the Fact': 'Después del trabajo', 'Done': 'Listo',
-    'QC observations by other observers': 'Observaciones de QC hechas por otros observadores', 'QCs by tech': 'QC por técnico',
+    'QC observations by other observers': 'Observaciones de QC hechas por otros observadores', 'QCs by tech': 'QC por técnico', 'QCs by other observers': 'QC de otros observadores', 'Show all techs': 'Ver todos los técnicos',
     'Select a tech to see only theirs.': 'Selecciona un técnico para ver solo los suyos.', 'All QCs': 'Todos los QC',
     'Newest first. Select Photos to see the pictures from each QC. Photos that show a house number or other customer details are left out.': 'Los más recientes primero. Selecciona Fotos para ver las fotos de cada QC. No se incluyen las fotos que muestran un número de casa u otros datos del cliente.', 'Photos': 'Fotos', 'Close': 'Cerrar', 'Previous photo': 'Foto anterior', 'Next photo': 'Foto siguiente',
     'QCs': 'QC', 'Techs with a QC': 'Técnicos con QC', 'Out of 100': 'De 100', 'TQI alerts': 'Alertas TQI', 'Completed': 'Completado',
@@ -4283,7 +4288,7 @@ html[lang="es"] .sc-l-es, html[lang="ht"] .sc-l-ht { display: inline; }
     'Comments': 'Kòmantè', 'Average score': 'Nòt mwayèn', 'Out of 10': 'Sou 10',
     'Repeat rate by tech': 'To repetisyon pa teknisyen', 'Per 100 jobs. Red is above the team average. Select a tech to see only theirs.': 'Pou chak 100 travay. Wouj vle di pi wo pase mwayèn ekip la. Chwazi yon teknisyen pou wè pa li sèlman.', 'Select a row to see the whole chain of visits, or a column name to sort.': 'Chwazi yon ranje pou wè tout chèn vizit yo, oswa non yon kolòn pou klase.', "Repeats per 100 jobs this fiscal month, so a tech who ran more jobs isn't judged on raw count. Red means above the team average (dashed line). Select a tech to see only theirs.": 'Repetisyon pou chak 100 travay mwa fiskal sa a, pou yo pa jije yon teknisyen ki fè plis travay sou total la. Wouj: pi wo pase mwayèn ekip la (liy pwentiye). Chwazi yon teknisyen pou wè sa pa l yo sèlman.', 'Came back fast: this week': 'Tounen vit: semèn sa a', 'Repeat calendar': 'Kalandriye repetisyon', 'Each day shows how many of our visits that day turned into repeats. Darker means more. Select a day to see them. Dashed outline: the current fiscal month. Visits from before this fiscal month only count repeats that came back this month.': 'Chak jou montre konbyen nan vizit nou jou sa a ki tounen repetisyon. Pi fonse vle di plis. Chwazi yon jou pou wè yo. Kad pwentiye: mwa fiskal kounye a. Vizit anvan mwa fiskal sa a konte sèlman repetisyon ki tounen mwa sa a.', 'Our fix': 'Reparasyon nou', 'Came back for': 'Tounen pou', 'Next fix': 'Pwochen reparasyon', 'None this week.': 'Pa gen semèn sa a.', 'day': 'jou', 'days': 'jou', 'Fewer': 'Mwens', 'More': 'Plis', 'Mon': 'Len', 'Tue': 'Mad', 'Wed': 'Mèk', 'Thu': 'Jed', 'Fri': 'Van', 'Sat': 'Sam', 'Sun': 'Dim',
     'Monthly QCs': 'QC chak mwa', 'On pace': 'Nan ritm', 'Behind pace': 'An reta', 'Ride Along': 'Akonpayman', 'After the Fact': 'Apre travay la', 'Done': 'Fini',
-    'QC observations by other observers': 'Obsèvasyon QC lòt obsèvatè fè', 'QCs by tech': 'QC pa teknisyen',
+    'QC observations by other observers': 'Obsèvasyon QC lòt obsèvatè fè', 'QCs by tech': 'QC pa teknisyen', 'QCs by other observers': 'QC lòt obsèvatè yo', 'Show all techs': 'Montre tout teknisyen yo',
     'Select a tech to see only theirs.': 'Chwazi yon teknisyen pou wè sèlman pa l yo.', 'All QCs': 'Tout QC',
     'Newest first. Select Photos to see the pictures from each QC. Photos that show a house number or other customer details are left out.': 'Sa ki pi resan yo an premye. Chwazi Foto pou wè foto chak QC. Foto ki montre nimewo kay la oswa lòt enfòmasyon kliyan an pa ladan yo.', 'Photos': 'Foto', 'Close': 'Fèmen', 'Previous photo': 'Foto anvan', 'Next photo': 'Pwochen foto',
     'QCs': 'QC', 'Techs with a QC': 'Teknisyen ki gen QC', 'Out of 100': 'Sou 100', 'TQI alerts': 'Alèt TQI', 'Completed': 'Fini',
