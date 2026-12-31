@@ -8,7 +8,7 @@ let lang=qs.get('l')||S.lang||((navigator.language||'').startsWith('es')?'es':'e
 const C=[
 ['R.F.1','i','3 Play: TV, internet and phone','Installing all three services on one order.','3 Play: TV, internet y teléfono','Instalar los tres servicios en una orden.'],
 ['R.J.1','i','2 Play: internet and TV','Installing internet and TV on one order.','2 Play: internet y TV','Instalar internet y TV en una orden.'],
-['R.K.1','i','2 Play: TV and internet','The same two services as R.J.1, listed the other way around. Use one or the other, never both.','2 Play: TV e internet','Los mismos dos servicios que R.J.1, en otro orden. Usa uno o el otro, nunca los dos.',{a:1}],
+['R.K.1','i','2 Play: phone and TV','Installing phone and TV on one order.','2 Play: teléfono y TV','Instalar teléfono y TV en una orden.'],
 ['R.L.1','i','2 Play: phone and internet','Installing phone and internet on one order.','2 Play: teléfono e internet','Instalar teléfono e internet en una orden.'],
 ['R.M.1','i','TV','Installing TV only.','TV','Instalar solo TV.'],
 ['R.N.1','i','Internet','Installing internet only. Add the modem you install too (E.C.5).','Internet','Instalar solo internet. Agrega también el módem que instales (E.C.5).'],
@@ -33,7 +33,7 @@ const C=[
 ['R.R.7','d','Replace a drop in conduit','Pulling out the old drop and running a new one through the conduit. Add it in FUSE yourself.','Cambiar un drop en conduit','Sacar el drop viejo y pasar uno nuevo por el conduit. Agrégalo tú en FUSE.',{f:1,a:1}],
 ['R.R.3','d','MDU drop','A drop in an apartment or condo building.','Drop en MDU','Un drop en un edificio de apartamentos o condominios.',{t:'262'}],
 ['R.R.3.NB','d','MDU drop on a tech recovery','Only on tech recovery jobs, instead of R.R.3.','Drop en MDU en una recuperación','Solo en trabajos de recuperación por técnico (tech recovery), en lugar de R.R.3.'],
-['R.R.5','d','Wraparound','Running cable around the outside of the home to reach a room.','Wraparound','Pasar cable por fuera de la casa para llegar a un cuarto.',{t:'F09'}],
+['R.R.5','d','Wrap for grounding','Wrapping the structure so the drop can be grounded.','Wrap para grounding','Rodear la estructura para poder hacer el grounding del drop.',{t:'F09'}],
 ['R.R.6','d','Amp','Not paid anymore, so there’s no need to bill it.','Amplificador','Ya no se paga, así que no hace falta facturarlo.',{t:'H09'}],
 ['R.R.8','d','EPON aerial','An aerial fiber drop on an EPON job.','EPON aéreo','Un drop aéreo de fibra en un trabajo de EPON.'],
 ['R.T.4','d','Remove an aerial drop, all day','Taking down an aerial drop.','Quitar un drop aéreo, all day','Bajar un drop aéreo.',{a:1}],
