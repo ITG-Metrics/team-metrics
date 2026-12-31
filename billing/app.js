@@ -41,7 +41,7 @@ const C=[
 ['R.S.2','w','Existing outlet','Using or fixing an outlet that was already there.','Toma existente','Usar o arreglar una toma que ya estaba.'],
 ['C.S.2','w','Existing outlet (C code)','Same name as R.S.2, from the C list.','Toma existente (código C)','Mismo nombre que R.S.2, de la lista C.',{a:1}],
 ['R.S.3','w','Wall fish','Only for fiber techs right now. Fishing cable down inside a wall. The outlet is already included.','Wall fish','Por ahora, solo para técnicos de fibra. Pasar cable por dentro de la pared. La toma ya está incluida.'],
-['R.T.16','w','MDU rewire','Rewiring a unit in an apartment or condo building.','Recableado en MDU','Recablear una unidad en un edificio de apartamentos o condominios.'],
+['R.T.16','w','MDU rewire','Done by a different team, not us. If you ran a drop in an apartment or condo, bill the MDU drop (R.R.3).','Recableado en MDU','Lo hace otro equipo, no nosotros. Si pasaste un drop en un apartamento o condominio, factura el drop en MDU (R.R.3).'],
 ['R.T.1','w','Wi-Fi ready','Getting the home ready for Wi-Fi.','Wi-Fi ready','Dejar la casa lista para Wi-Fi.',{a:1}],
 ['R.T.2','w','Make hot, all day','Making a line live.','Make hot, all day','Activar una línea.',{a:1}],
 ['R.T.5','w','POE filter, all day','Installing the point-of-entry (MoCA) filter.','Filtro POE, all day','Instalar el filtro del punto de entrada (MoCA).',{a:1}],
@@ -66,7 +66,7 @@ const C=[
 /* the "Most common" filter, in this order. Claude's pick (Dec 26), not counted from real jobs yet: check it against "Most billed codes" in Homerun, Billing Check */
 const TOP=['R.T.8','R.N.1','R.J.1','R.M.1','R.Q.2','E.C.5','E.B.6','E.B.5','R.R.1','R.R.4'];
 const by=c=>C.find(x=>x[0]===c),nm=x=>x[lang==='es'?4:2],ds=x=>x[lang==='es'?5:3],jn=x=>x[6]&&x[6].j?x[6].j[lang==='es'?1:0]:nm(x);
-const JOB=['R.N.1','R.M.1','R.O.1','R.J.1','R.L.1','R.F.1','R.A.1','R.T.8','R.T.8a','R.Q.2','R.T.6','R.T.12','R.T.17'],EX={d:['R.R.1','R.R.4','R.R.3','R.R.5','R.R.6'],w:['R.S.1','R.T.16'],e:['E.C.5','E.B.5','E.B.6','E.A.1']};
+const JOB=['R.N.1','R.M.1','R.O.1','R.J.1','R.L.1','R.F.1','R.A.1','R.T.8','R.T.8a','R.Q.2','R.T.6','R.T.12','R.T.17'],EX={d:['R.R.1','R.R.4','R.R.3','R.R.5','R.R.6'],w:['R.S.1'],e:['E.C.5','E.B.5','E.B.6','E.A.1']};
 /* heights of fuse/1.webp to 7.webp at 548 wide */
 const PH=[562,455,440,475,515,422,231];
 const T={en:{t:'Billing help',vo:'How billing works',vp:'Play voiceover',vq:'Pause voiceover',h:'If you did it, bill it',s:'Close the job with the right codes in Tech 360. Then go into FUSE and bill the same work. If it isn’t billed, you don’t get paid for it.',open:'Open FUSE',build:'Which codes do I need?',backT:'All tools',
@@ -122,11 +122,11 @@ const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify({lang,mode,day:S.day
 const NB={'R.R.1':'R.R.1.NB','R.R.4':'R.R.4.NB','R.R.3':'R.R.3.NB'},swap=c=>job==='R.Q.2'&&NB[c]||c;
 /* a trouble call is one code by itself: no modems, boxes (Dillon, Dec 25), drops or anything else (Dec 30) */
 const noEq=()=>job==='R.T.8'||job==='R.T.8a';
-/* outlets are only picked on upgrades (Dillon, Dec 30); wall fishes are fiber only, so they're not in the picker */
+/* outlets are only picked on upgrades (Dillon, Dec 30); wall fishes are fiber only, so they're not in the picker. MDU rewires are another squad's work, so not in it either (Dillon, Dec 30) */
 const off=c=>c==='R.S.1'&&job!=='R.A.1';
 const picks=()=>[...(job?[[job,1]]:[]),...Object.values(EX).flat().filter(c=>n[c]&&!noEq()&&!off(c)).map(c=>[swap(c),n[c]])];
 const li=([c,k])=>`<li><b>${c}</b><span>${nm(by(c))}</span><em>${k>1?'×'+k:''}</em></li>`;
-function drawOut(){const X=T[lang],p=picks(),o=$('obar');document.querySelectorAll('.ex').forEach(x=>{x.hidden=x.previousElementSibling.hidden=noEq()});$('n-R.S.1').closest('.ex>div').hidden=off('R.S.1');$('neq').hidden=!noEq();o.hidden=!p.length;o.innerHTML=`<span>${p.map(([c,k])=>c+(k>1?' ×'+k:'')).join(', ')}</span>${ic('<path d="M12 5v14M6 13l6 6 6-6"/>')}`;$('out').innerHTML=`<h4>${X.out}</h4>${p.length?`<ul>${p.map(li).join('')}</ul>${job==='R.A.1'&&n['R.S.1']?`<p class="nt">${X.fish}</p>`:''}${p.some(x=>/NB$/.test(x[0]))?`<p class="nt">${X.nb}</p>`:''}<div class="ob"><button type="button" class="p" data-cp>${X.copy}</button><button type="button" data-cl>${X.clear}</button></div><p>${X.dup}</p>`:`<p>${X.empty}</p>`}`}
+function drawOut(){const X=T[lang],p=picks(),o=$('obar');document.querySelectorAll('.ex').forEach(x=>{x.hidden=x.previousElementSibling.hidden=noEq()||(x.id==='ex-w'&&off('R.S.1'))});$('neq').hidden=!noEq();o.hidden=!p.length;o.innerHTML=`<span>${p.map(([c,k])=>c+(k>1?' ×'+k:'')).join(', ')}</span>${ic('<path d="M12 5v14M6 13l6 6 6-6"/>')}`;$('out').innerHTML=`<h4>${X.out}</h4>${p.length?`<ul>${p.map(li).join('')}</ul>${job==='R.A.1'&&n['R.S.1']?`<p class="nt">${X.fish}</p>`:''}${p.some(x=>/NB$/.test(x[0]))?`<p class="nt">${X.nb}</p>`:''}<div class="ob"><button type="button" class="p" data-cp>${X.copy}</button><button type="button" data-cl>${X.clear}</button></div><p>${X.dup}</p>`:`<p>${X.empty}</p>`}`}
 function drawList(){const X=T[lang],w=flat(q).split(/\s+/).filter(Boolean),hit=x=>(!grp||x[1]===grp)&&w.every(k=>flat([x[0],x[2],x[3],x[4],x[5],(x[6]||{}).t||''].join(' ')).includes(k)||x[0].replace(/\./g,'').toLowerCase().includes(k.replace(/\./g,'')));const row=x=>{const f=x[6]||{};return`<div class="row"><b>${x[0]}</b><div><strong>${nm(x)}</strong><p>${ds(x)}</p>${f.t?`<span class="tg">${X.tg(f.t)}</span>`:''}${f.f?`<span class="tg f">${X.fo}</span>`:''}${f.a?`<span class="tg a">${X.ask}</span>`:''}</div></div>`},group=(t,l)=>l.length?`<div class="g"><h4>${t}</h4>${l.map(row).join('')}</div>`:'';
  const h=grp==='top'?group(X.top,TOP.map(by)):Object.keys(X.G).map(g=>group(X.G[g],C.filter(x=>x[1]===g&&hit(x)))).join('');
  $('lst').innerHTML=h||`<p class="none">${X.none}</p>`}
