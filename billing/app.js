@@ -67,7 +67,7 @@ const C=[
 const TOP=['R.T.8','R.N.1','R.J.1','R.M.1','R.Q.2','E.C.5','E.B.6','E.B.5','R.R.1','R.R.4'];
 const by=c=>C.find(x=>x[0]===c),nm=x=>x[lang==='es'?4:2],ds=x=>x[lang==='es'?5:3],jn=x=>x[6]&&x[6].j?x[6].j[lang==='es'?1:0]:nm(x);
 /* the jobs in the picker, in groups (Dillon, Dec 30); their names are jg */
-const JOB=[['R.N.1','R.M.1','R.O.1','R.J.1','R.L.1','R.F.1'],['R.A.1','R.Q.2'],['R.T.8','R.T.8a'],['R.T.6','R.T.12','R.T.17']],EX={d:['R.R.1','R.R.4','R.R.3','R.R.5'],w:['R.S.1'],e:['E.C.5','E.B.5','E.B.6','E.A.1']};
+const JOB=[['R.N.1','R.M.1','R.O.1','R.J.1','R.L.1','R.F.1'],['R.A.1','R.Q.2'],['R.T.8','R.T.8a'],['R.T.6','R.T.12','R.T.17']],EX={d:['R.R.1','R.R.4','R.R.3'],w:['R.S.1'],e:['E.C.5','E.B.5','E.B.6','E.A.1']};
 /* heights of fuse/1.webp to 7.webp at 548 wide */
 const PH=[562,455,440,475,515,422,231];
 const T={en:{t:'Billing help',vo:'How billing works',vp:'Play voiceover',vq:'Pause voiceover',h:'If you did it, bill it',s:'Close the job with the right codes in Tech 360. Then go into FUSE and bill the same work. If it isn’t billed, you don’t get paid for it.',open:'Open FUSE',build:'Which codes do I need?',backT:'All tools',
@@ -123,7 +123,7 @@ const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify({lang,mode,day:S.day
 const NB={'R.R.1':'R.R.1.NB','R.R.4':'R.R.4.NB','R.R.3':'R.R.3.NB'},swap=c=>job==='R.Q.2'&&NB[c]||c;
 /* a trouble call is one code by itself: no modems, boxes (Dillon, Dec 25), drops or anything else (Dec 30) */
 const noEq=()=>job==='R.T.8'||job==='R.T.8a';
-/* outlets are only picked on upgrades (Dillon, Dec 30); wall fishes are fiber only, so they're not in the picker. MDU rewires are another squad's work, so not in it either (Dillon, Dec 30). Amps aren't paid anymore: out too (Dillon, Dec 30) */
+/* outlets are only picked on upgrades (Dillon, Dec 30); wall fishes are fiber only, so they're not in the picker. MDU rewires are another squad's work, so not in it either (Dillon, Dec 30). Amps aren't paid anymore: out too, and so are wraparounds (Dillon, Dec 30) */
 const off=c=>c==='R.S.1'&&job!=='R.A.1';
 const picks=()=>[...(job?[[job,1]]:[]),...Object.values(EX).flat().filter(c=>n[c]&&!noEq()&&!off(c)).map(c=>[swap(c),n[c]])];
 const li=([c,k])=>`<li><b>${c}</b><span>${nm(by(c))}${c==='R.A.1'?`<small>${T[lang].base}</small>`:''}</span><em>${k>1?'×'+k:''}</em></li>`;
