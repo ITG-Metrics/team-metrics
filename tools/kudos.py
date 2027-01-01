@@ -17,8 +17,10 @@ KEEP = 6      # per tech; Homerun shows 3
 GOOD = re.compile(r"profes|polite|knowledg|\bkind\b|friendly|courte|explain|helpful|respect|patient|caring|attentive|thorough|efficient|\bon time\b|punctual|prompt|quick|\bfast\b|"
                   r"excel|excep|great|amazing|wonderful|phenomenal|\bbest\b|above and beyond|went beyond|impress|pleasant|gracious|competent|personable|diligent|precis|worked (really|extra) hard|"
                   r"\bnice\b|identif|amable|r[aá]pid|puntual|resolvi|recomi|buen trat|muy buen|cuidado|encant", re.I)
+# says something specific about how he works, so it counts even when it's short or doesn't say "technician"
+STRONG = re.compile(r"profes|polite|knowledg|courte|friendly|respect|patient|attentive|thorough|efficient|punctual|puntual|\bon time\b|explain|diligent|precis|proficient|amable|concerned about", re.I)
 WHO = re.compile(r"\btech|technic|technit|t[eé]cnic|\b(he|him|his)\b|install|gentlem|worker|young man|\bguy\b|muchacho|mec[aá]nico|\b(su|el) trabajo|fue (muy|un)|mr\.? ", re.I)
-BAD = re.compile(r"\bbut\b|however|disappoint|unfortunat|\bwait(ed|ing)?\b|\bslow\b|\bworst\b|terribl|horribl|\bbad\b|\bwish\b|sorry|\bnever\b|\blate\b|at&t|complain|frustrat|hard times|telephone|\breps?\b|"
+BAD = re.compile(r"\bbut\b|however|disappoint|unfortunat|\bwait(ed|ing)?\b|\bslow\b|\bworst\b|terribl|horribl|\bbad\b|\bwish\b|sorry (for|about|to)|\bnever\b|\blate\b|at&t|complain|frustrat|telephone rep|"
                  r"\bpero\b|lament|\bmalo?\b|demor|revise to", re.I)
 
 # Picked by hand (Dillon, Jan 1): kept although the filter says no. Newer good comments push them down like any other.
@@ -37,7 +39,11 @@ def good(score, comment):
             return False
     except (TypeError, ValueError):
         return False
-    return len(c) >= 35 and len(c.split()) >= 6 and bool(GOOD.search(c)) and bool(WHO.search(c)) and not BAD.search(c)
+    if BAD.search(c):
+        return False
+    if len(c) >= 24 and len(c.split()) >= 4 and STRONG.search(c):
+        return True
+    return len(c) >= 35 and len(c.split()) >= 6 and bool(GOOD.search(c)) and bool(WHO.search(c))
 
 
 def trim(c, n=240):
