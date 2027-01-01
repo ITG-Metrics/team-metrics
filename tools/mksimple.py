@@ -7,7 +7,7 @@ import re
 from PIL import Image
 # pictures: P('name') / F('name') / shots ['name',...]. One that isn't in training-img/simple yet is made from training-img/xm/p/<name>.jpg or training-img/<name>.jpg, 520 wide
 SRC=''.join(open(f).read() for f in sorted(glob.glob('tools/simple/s*.js')))
-for n in sorted(set(re.findall(r"\b[PF]\('([\w-]+)'",SRC))|set(re.findall(r"\['([\w-]+)',(?:\[\d|null)",SRC))):
+for n in sorted(set(re.findall(r"\b[PF]\('([\w-]+)'",SRC))|{x for g in re.findall(r"\b[PF]\(\[([^\]]+)\]",SRC) for x in re.findall(r"'([\w-]+)'",g)}|set(re.findall(r"\['([\w-]+)',(?:\[\d|null)",SRC))):
     o='training-img/simple/'+n+'.jpg'
     if os.path.exists(o): continue
     q=[x for x in ('training-img/xm/p/'+n+'.jpg','training-img/'+n+'.jpg','training-img/'+n+'.webp') if os.path.exists(x)]
