@@ -10,7 +10,7 @@ SRC=''.join(open(f).read() for f in sorted(glob.glob('tools/simple/s*.js')))
 for n in sorted(set(re.findall(r"\b[PF]\('([\w-]+)'",SRC))|{x for g in re.findall(r"\b[PF]\(\[([^\]]+)\]",SRC) for x in re.findall(r"'([\w-]+)'",g)}|set(re.findall(r"\['([\w-]+)',(?:\[\d|null)",SRC))):
     o='training-img/simple/'+n+'.jpg'
     if os.path.exists(o): continue
-    q=[x for x in ('training-img/xm/p/'+n+'.jpg','training-img/'+n+'.jpg','training-img/'+n+'.webp') if os.path.exists(x)]
+    q=[x for x in ('training-img/xm/p/'+n+'.jpg','training-img/'+n+'.jpg','training-img/'+n+'.png','training-img/'+n+'.webp') if os.path.exists(x)]
     if not q: raise SystemExit('no picture: '+n)
     m=Image.open(q[0]).convert('RGB'); w=min(520,m.width); m.resize((w,round(m.height*w/m.width))).save(o,quality=84); print('made',o)
 SH={os.path.basename(f)[:-4]:list(Image.open(f).size) for f in sorted(glob.glob('training-img/simple/*.jpg'))}
