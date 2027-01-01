@@ -38,6 +38,7 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'tools'))
 import set_data as S  # noqa: E402
+import kudos  # noqa: E402
 
 TEAMS = {'27746': 'dillon', '28717': 'jim'}
 MARKETS = {'28718': 'Broward', '28716': 'Dade'}
@@ -377,6 +378,9 @@ def do_medallia(path, pages, log):
         out = sorted((r for r in by.values() if r['date'] >= frm and r['tech_id'] not in off), key=lambda r: (r['date'], int(re.sub(r'\D', '', r['survey_id']) or 0)), reverse=True)
         pg.sets['feedback'] = (['date', 'tech_id', 'survey_id', 'score', 'comment'], out)
         log.append(f'- {team}: surveys through {nice(newest)} — {added} new, {len(out)} this fiscal month.')
+
+    n = kudos.update(rows, off=EXCLUDE)   # the good comments don't start over on the 22nd (Homerun, "What customers said")
+    log.append(f'- Good customer comments kept for Homerun: {n}.')
 
 
 # ------------------------------------------------------------------ Catalyst QC progress
