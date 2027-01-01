@@ -464,6 +464,8 @@ html.v3 .sig{display:flex;flex-direction:column;align-items:center;gap:6px;margi
 html.v3 .sig span{font-size:13px;color:var(--mut)}
 html.v3 .sig i{display:block;width:min(250px,64vw);aspect-ratio:900/181;background:currentColor;-webkit-mask:url(logo/dillon-signature.png?v=1) center/contain no-repeat;mask:url(logo/dillon-signature.png?v=1) center/contain no-repeat}
 
+/* the cap being built, one piece per section (cap.js) */
+.cap-f{--cb:#0c2230;--cm:#8fa3ae;--co:#e2702a;--cg:#9fb2bc;display:block;width:216px;height:auto;aspect-ratio:92/70;margin:0 auto 6px;overflow:visible}html[data-mode=dark] .cap-f{--cb:#eef4f6;--cm:#5f7987;--co:#ff8a45;--cg:#4b6573}@media(max-height:600px){.cap-f{width:140px}.dn-c{padding-top:16px;padding-bottom:16px}.dn-b,.dn-r{margin-top:12px}}
 /* DONE: a note after each lesson, a window when a section is finished (Dillon, Dec 29). Code: notices() in course.js */
 .dn-t{position:fixed;right:22px;bottom:22px;z-index:70;display:flex;align-items:center;gap:12px;max-width:min(420px,calc(100vw - 24px));padding:12px 16px;border-radius:12px;background:#0c2230;color:#eef4f6;box-shadow:0 14px 34px rgba(4,14,22,.34);font-size:15px;line-height:1.35;animation:dnup .35s cubic-bezier(.34,1.35,.6,1)}
 .dn-t b{display:block;font-weight:600}.dn-t span{color:#a9bcc8;font-size:14px}.dn-t svg{width:30px;height:30px;flex:none;fill:none;stroke:#3ddc97;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.dn-t a{margin-left:4px;padding:9px 13px;border-radius:8px;background:rgba(255,255,255,.12);color:#fff!important;font-weight:600;text-decoration:none!important;white-space:nowrap}

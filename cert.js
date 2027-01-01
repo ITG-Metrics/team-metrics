@@ -84,7 +84,7 @@
     fetch('https://firestore.googleapis.com/v1/projects/tech-info-d/databases/(default)/documents/certificates/'+encodeURIComponent(TECH)+'?key=AIzaSyDf490H0uuzxJ4GOyxT8HGhG0vqmvx6VoM').then(function(r){ return r.ok?r.json():r.status===404?{}:null; })
       .then(function(d){ if(!d) return; var o=d.fields?obj(d.fields):null; set('rf-cert',JSON.stringify({tok:TECH,at:Date.now(),d:o})); use(o); }).catch(function(){}); }
   /* the final exam calls this once the pass is recorded */
-  window.RFCert={passed:function(n,score,total){ set('rf-pass',JSON.stringify({name:n,score:score,total:total,at:new Date().toISOString(),tok:TOK})); var c=null; try{ c=JSON.parse(get('rf-cert')||'null'); }catch(e){} use(c&&c.tok===TECH&&c.d); open_(); }};
+  window.RFCert={passed:function(n,score,total){ set('rf-pass',JSON.stringify({name:n,score:score,total:total,at:new Date().toISOString(),tok:TOK})); var c=null; try{ c=JSON.parse(get('rf-cert')||'null'); }catch(e){} use(c&&c.tok===TECH&&c.d); /* the cap lands on the certificate first (course.js), then it opens from there */ if(window.__rfPassed) window.__rfPassed(n,score,total,open_); else open_(); },open:open_};
   new MutationObserver(function(){ if(REC&&document.querySelector('.ct-b')) put(); }).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',start); else start();
 })();

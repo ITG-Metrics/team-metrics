@@ -30,7 +30,7 @@ async def main():
             cx,pg,hits,er=await ctx(1300,mode); await pg.goto(B+f'training.html?lang=en&t={T}#bond'); await pg.wait_for_timeout(1300); print(mode,await pg.evaluate(say))
             if mode=='award': await pg.click('.ct-b'); print('   opens on',await pg.evaluate("document.querySelector('.ct-c .h').textContent"))
             else:
-                await pg.evaluate("RFCert.passed('Sam Sample',36,40)"); print('   just passed:',await pg.evaluate("[document.querySelector('.ct-c .h').textContent,document.querySelector('.ct-c .n').textContent,document.querySelector('.ct-c .s').textContent]")); await pg.reload(); await pg.wait_for_timeout(1300); print('   after reload',await pg.evaluate(say))
+                await pg.evaluate("RFCert.passed('Sam Sample',36,40)"); await pg.wait_for_timeout(300); print('   cap window',await pg.evaluate("!!document.querySelector('.dn-c .cap-f')")); await pg.click('.dn-r a'); await pg.wait_for_timeout(200); print('   just passed:',await pg.evaluate("[document.querySelector('.ct-c .h').textContent,document.querySelector('.ct-c .n').textContent,document.querySelector('.ct-c .s').textContent]")); await pg.reload(); await pg.wait_for_timeout(1300); print('   after reload',await pg.evaluate(say))
                 await pg.goto('about:blank'); await pg.goto(B+'training.html?lang=en&t=OTHERuser00000000000B#bond'); await pg.wait_for_timeout(1300); print('   someone else on this device',await pg.evaluate(say))
             print('  errors',er); await cx.close()
         cx,pg,hits,er=await ctx(1300,'full'); await pg.goto(B+'training.html?lang=en#bond'); await pg.wait_for_timeout(1300); print('no Homerun login',await pg.evaluate(say),'reads',len(hits)); await cx.close()
