@@ -15,8 +15,10 @@
     if(own===null)own=was; /* first visit since this was added: what's here belongs to whoever was signed in */
     if(tok&&own!==tok&&(own||c)){ /* nobody's progress + a tech signing in: it's his, keep it */
       var o={};KEYS.forEach(function(k){var v=ls.getItem(k);if(v!==null)o[k]=v;ls.removeItem(k)});ls.setItem('rf-aside:'+(own||'nobody'),JSON.stringify(o));
-      var b=JSON.parse(ls.getItem('rf-aside:'+tok)||'null');if(b)KEYS.slice(1).forEach(function(k){if(b[k]!=null)ls.setItem(k,b[k])}); /* not rf-progress: Homerun's copy is the good one */
+      var b=JSON.parse(ls.getItem('rf-aside:'+tok)||'null');if(b)KEYS.slice(1).forEach(function(k){if(b[k]!=null&&k!=='rf-calls'&&k!=='rf-miss')ls.setItem(k,b[k])}); /* not progress, scores or misses: Homerun's copy is the good one */
     }else if(c&&ls.getItem('rf-owner')===null){var p=ls.getItem('rf-progress');if(p){ls.setItem('rf-aside:before',p);ls.setItem('rf-progress',JSON.stringify({done:{},last:(JSON.parse(p)||{}).last||''}))}} /* may already be a mix: start from Homerun's copy, once */
+    /* Scores and misses kept here before who.js can be somebody else's (Dillon's 24 calls and 98 landed on a candidate on Jan 1): once per candidate and browser, drop them and take Homerun's */
+    if(c&&!ls.getItem('rf-scores:'+c)){ls.removeItem('rf-calls');ls.removeItem('rf-miss');ls.setItem('rf-scores:'+c,'1')}
     if(tok)ls.setItem('rf-owner',tok);
   }catch(e){}
   if(!tok)return;
