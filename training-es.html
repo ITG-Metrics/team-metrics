@@ -9687,5 +9687,23 @@ html body.toolmode #tm-hub #tb-vo{display:inline-flex!important;margin:0 0 16px}
   var GC=['#10a86a','#138ea0','#c27a10','#3f6be0','#e0446a','#7c3aed','#e0a106','#ef4444','#6b7a90','#0ea5e9']; groups.forEach(function(g,i){ var c=GC[i%GC.length]; if(g.h) g.h.style.setProperty('--g',c); g.items.forEach(function(x){ x.style.setProperty('--g',c); x.classList.add('ing'); }); });
   sync(); })();</script>
 <script>if(window.RFV2) RFV2.ready();</script>
+<style id="acad-tuck-css">
+/* Cable Academy on phones: the top bar and bottom bar slide away as you scroll down into a lesson, and come back when you scroll up (Dillon, Dec 31). Desktop (body.pcok, the sidebar layout) is untouched. */
+#top,.mbar{transition:transform .26s cubic-bezier(.4,0,.2,1);will-change:transform}
+html.acad-tuck #top{transform:translateY(-101%)}
+html.acad-tuck .mbar{transform:translateY(101%)}
+@media (min-width:1100px){body.pcok #top{transform:none!important}}
+@media (prefers-reduced-motion:reduce){#top,.mbar{transition:none}}
+</style>
+<script>
+(function(){var root=document.documentElement,lastY=scrollY,tucked=false,tick=false;
+ var mobile=function(){var m=document.querySelector('.mbar');return !!(m&&getComputedStyle(m).display!=='none')};
+ var set=function(t){if(t===tucked)return;tucked=t;root.classList.toggle('acad-tuck',t);try{if(parent!==window)parent.postMessage({acadTuck:t},'*')}catch(e){}};
+ var on=function(){var y=scrollY,dy=y-lastY;lastY=y;
+   if(y<=72||!mobile()){set(false);return}
+   if(dy>4)set(true);else if(dy<-4)set(false)};
+ addEventListener('scroll',function(){if(tick)return;tick=true;requestAnimationFrame(function(){on();tick=false})},{passive:true});
+})();
+</script>
 </body>
 </html>
