@@ -21,6 +21,14 @@ WHO = re.compile(r"\btech|technic|technit|t[eé]cnic|\b(he|him|his)\b|install|ge
 BAD = re.compile(r"\bbut\b|however|disappoint|unfortunat|\bwait(ed|ing)?\b|\bslow\b|\bworst\b|terribl|horribl|\bbad\b|\bwish\b|sorry|\bnever\b|\blate\b|at&t|complain|frustrat|hard times|telephone|\breps?\b|"
                  r"\bpero\b|lament|\bmalo?\b|demor|revise to", re.I)
 
+# Picked by hand (Dillon, Jan 1): kept although the filter says no. Newer good comments push them down like any other.
+PICKED = {
+    'I04A': [
+        {'id': '2220664300', 'date': '2026-12-29', 'score': '10', 'text': 'The technician was very courteous and polite. Easy fix.'},   # only the part about him; the rest is about the wait
+        {'id': '2216404261', 'date': '2026-12-04', 'score': '10', 'text': 'Excellent service!'},   # "for now", he has few written comments
+    ],
+}
+
 
 def good(score, comment):
     c = ' '.join(str(comment or '').split())
@@ -50,6 +58,8 @@ def update(rows, off=(), path=PATH):
         t = r['tech_id'].strip().upper()
         if good(r['score'], r['comment']):
             by.setdefault(t, {})[r['survey_id']] = {'id': r['survey_id'], 'date': r['date'], 'score': str(int(float(r['score']))), 'text': trim(r['comment'])}
+    for t, ks in PICKED.items():
+        by.setdefault(t, {}).update({k['id']: k for k in ks})
     out = {t: sorted(ks.values(), key=lambda k: (k['date'], k['id']), reverse=True)[:KEEP] for t, ks in sorted(by.items()) if t not in off}
     with open(path, 'w', encoding='utf-8') as f:
         json.dump({'note': 'Newest good promoter comments per tech. Written by tools/kudos.py.', 'techs': out}, f, ensure_ascii=False, indent=0)
