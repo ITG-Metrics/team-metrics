@@ -159,8 +159,10 @@ function inbox(){var b=get('rf-lab-box',[]);if(!b.length||!window.__rfDone)retur
 var ME=function(){try{return localStorage.getItem('rf-cand')||localStorage.getItem('rf-tech')||''}catch(e){return''}},XK=function(){return'rf-lab-xm2'+(ME()?'-'+ME():'')},CK3=function(){return'rf-ck3'+(ME()?'-'+ME():'')};
 function bits(){var o=get(XK(),{})||{},b=0;for(var i=0;i<9;i++)if(o[i])b|=1<<i;return b}
 V.keep=function(){sync()};
-V.remote=function(f){var mp=function(k){return(((f[k]||{}).mapValue||{}).fields)||{}},c=mp('calls'),m=mp('miss'),num=function(k){return+((c[k]||{}).integerValue||0)},more=false;
- if(num('n')>CALLS.n){var sk=Math.max(CALLS.skill||0,num('skill'));['n','spot','cause','proof','rescan','second'].forEach(function(k){CALLS[k]=num(k)});CALLS.sum=num('avg')*CALLS.n;CALLS.skill=sk;put('rf-calls',CALLS)}else if(num('skill')>(CALLS.skill||0)){CALLS.skill=num('skill');put('rf-calls',CALLS)}else if(CALLS.n>num('n')||(CALLS.skill||0)>num('skill'))more=true;
+V.remote=function(f){var mp=function(k){return(((f[k]||{}).mapValue||{}).fields)||{}},c=mp('calls'),m=mp('miss'),num=function(k){var q=c[k]||{};return+(q.integerValue||q.doubleValue||0)},more=false;
+ /* an admin cleared these scores in Homerun (rz = when): what this browser still has is older, so Homerun's copy replaces it instead of being joined */
+ if(num('rz')>(CALLS.rz||0)){['n','spot','cause','proof','rescan','second','skill','rz'].forEach(function(k){CALLS[k]=num(k)});CALLS.sum=num('avg')*CALLS.n;put('rf-calls',CALLS)}else if((CALLS.rz||0)>num('rz'))more=true;
+ if((CALLS.rz||0)===num('rz')&&num('n')>CALLS.n){var sk=Math.max(CALLS.skill||0,num('skill'));['n','spot','cause','proof','rescan','second'].forEach(function(k){CALLS[k]=num(k)});CALLS.sum=num('avg')*CALLS.n;CALLS.skill=sk;put('rf-calls',CALLS)}else if((CALLS.rz||0)===num('rz')&&num('skill')>(CALLS.skill||0)){CALLS.skill=num('skill');put('rf-calls',CALLS)}else if(CALLS.n>num('n')||(CALLS.skill||0)>num('skill'))more=true;
  Object.keys(m).forEach(function(k){var v=+(m[k].integerValue||0);if(v>(MISS[k]||0))MISS[k]=v});put('rf-miss',MISS);
  var b=bits(),r=num('xm2');if(r&~b){var o=get(XK(),{})||{};for(var i=0;i<9;i++)if(r&(1<<i))o[i]=1;put(XK(),o)}if(b&~r)more=true;
  var k3=get(CK3(),{})||{},r3=num('ck3');if(r3>(k3.ok||0)){k3.ok=r3;put(CK3(),k3)}else if((k3.ok||0)>r3)more=true;
@@ -168,7 +170,7 @@ V.remote=function(f){var mp=function(k){return(((f[k]||{}).mapValue||{}).fields)
 var st=0,off=false;
 function sync(){if(!V.sy||!V.sy.url||!V.sy.got||off)return;clearTimeout(st);st=setTimeout(function(){
  var m={},c={};Object.keys(MISS).slice(0,80).forEach(function(k){m[k]={integerValue:String(MISS[k])}});
- ['n','spot','cause','proof','rescan','second','skill'].forEach(function(k){c[k]={integerValue:String(CALLS[k]||0)}});c.xm2={integerValue:String(bits())};c.ck3={integerValue:String((get(CK3(),{})||{}).ok||0)};c.avg={integerValue:String(CALLS.n?Math.round(CALLS.sum/CALLS.n):0)};
+ ['n','spot','cause','proof','rescan','second','skill'].forEach(function(k){c[k]={integerValue:String(CALLS[k]||0)}});c.rz={integerValue:String(CALLS.rz||0)};c.xm2={integerValue:String(bits())};c.ck3={integerValue:String((get(CK3(),{})||{}).ok||0)};c.avg={integerValue:String(CALLS.n?Math.round(CALLS.sum/CALLS.n):0)};
  fetch(V.sy.url+'&updateMask.fieldPaths=miss&updateMask.fieldPaths=calls',{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields:{miss:{mapValue:{fields:m}},calls:{mapValue:{fields:c}}}})}).then(function(r){if(r.status===403)off=true}).catch(function(){})},2500)}
 
 /* ---------- page parts ---------- */
