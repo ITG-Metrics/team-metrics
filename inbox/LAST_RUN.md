@@ -1,7 +1,8 @@
-# Last inbox run: Dec 30, 2026 07:06 PM (Eastern)
+# Last inbox run: Jan 01, 2027 10:44 AM (Eastern)
 
-## ✅ qc_progress_2026-12-30.csv
-- Dillon: 2 QCs this fiscal month (Dec 22, 2026 – Jan 21, 2027), +2.
-- Jim: 2 QCs this fiscal month (Dec 22, 2026 – Jan 21, 2027), +2.
+## ✅ medallia_surveys_2027-01-01.csv
+- Dillon: surveys through Dec 31, 2026 — 207 new, 12 this fiscal month.
+- Jim: surveys through Dec 30, 2026 — 363 new, 23 this fiscal month.
+- Good customer comments kept for Homerun: 93.
 
 Changed: data/dillon.js, data/jim.js
