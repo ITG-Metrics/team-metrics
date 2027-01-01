@@ -479,3 +479,13 @@ html.v3 .sig i{display:block;width:min(250px,64vw);aspect-ratio:900/181;backgrou
 @media(prefers-reduced-motion:reduce){.dn-t,.dn-m,.dn-c{animation:none}}@media print{.dn-t,.dn-m{display:none}}
 
 /* 1.7: modem MER against Port MER on a good scan (Dillon, Dec 29) */.pmx table{width:100%;max-width:520px;margin:12px 0;border-collapse:collapse;font-size:16px;font-variant-numeric:tabular-nums}.pmx :is(th,td){padding:9px 10px 9px 0;border-bottom:1px solid var(--line);text-align:left;color:var(--ink)}.pmx th{font-size:14px;font-weight:500;color:var(--mut)}
+
+/* Simple and Normal branches (Dillon, Jan 1, 2027): the switch under the search box, the first question, and simple.js's lesson in place of the normal one */
+section.sp-in>:not(.sp-host){display:none!important}body:has(section.sp-in.on) .dn-t{display:none!important}
+.sp-note{display:none;margin:12px 0 14px;padding:10px 14px;border-left:3px solid var(--v3o);background:var(--panel2);font-size:15px;color:var(--v3t,var(--ink))}html.sp-simple .sp-note{display:block}
+.sp-sw{display:flex;gap:2px;padding:3px;border-radius:8px;background:color-mix(in srgb,var(--ink) 9%,transparent)}.sp-sw button{flex:1;min-height:36px;padding:4px 12px;border:0!important;border-radius:6px;background:none!important;color:var(--mut)!important;font:600 14px/1.2 Inter,system-ui,sans-serif;cursor:pointer;box-shadow:none!important}
+.sp-sw button[aria-pressed=true]{background:#b4530f!important;color:#fff!important}
+@media(max-width:1099px){#top .in.sp-row{display:flex;flex-wrap:wrap;gap:0 8px;align-items:center}#top .sp-row>.brand,#top .sp-row>.nav{flex:0 0 100%}#top .sp-row>.v2-find{flex:1 1 0;width:auto;min-width:0}}
+@media(min-width:1100px){#top .sp-sw{margin:10px 0 14px}}
+.sp-dl{width:min(480px,calc(100vw - 32px));border:0;border-radius:14px;padding:24px 20px;background:var(--panel,#fff);color:var(--ink,#0c2230);font:16px/1.5 Inter,system-ui,sans-serif}.sp-dl::backdrop{background:rgba(6,17,24,.72)}
+.sp-dl h2{margin:0 0 16px;font-size:26px;letter-spacing:-.02em;color:var(--ink)}.sp-dl button{display:block;width:100%;text-align:left;margin:0 0 12px;padding:16px;border-radius:10px;border:2px solid var(--line);background:var(--panel2);color:var(--ink);font:inherit;cursor:pointer}.sp-dl button:hover{border-color:#d9822b}.sp-dl button b{display:block;font-size:20px;color:var(--v3o)}.sp-dl button span{display:block;font-weight:400}.sp-dl p{margin:4px 0 0;font-size:15px;color:var(--mut)}

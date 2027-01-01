@@ -190,17 +190,20 @@ function parts(){Object.keys(PARTS).forEach(function(id){var s=$('m-'+id);if(!s)
    arrows (they press those buttons) and the phone's bottom bar. A lesson's quick check is in its last part. */
 var LBL=null,WAY=0;
 function here(){return(location.hash||'').slice(1)}
-function steps(){var P=$('prev'),N=$('next'),p=PT[here()];if(!LBL||!P||!N)return;
+/* in the Simple branch a lesson has no parts to step through (simple.js) */
+function pt(id){return V.simple&&V.simple(id)?null:PT[id]}
+V.steps=function(){if(LBL)steps()};
+function steps(){var P=$('prev'),N=$('next'),p=pt(here());if(!LBL||!P||!N)return;
  var put1=function(b,s){b.textContent=s.replace(/\p{Extended_Pictographic}[\uFE0F\u200D]*\s*/gu,'')};
  put1(N,p&&p.at<p.n-1?L('Next part: ','Parte siguiente: ')+p.names[p.at+1]+' →':LBL[1]);
  put1(P,p&&p.at>0?'← '+L('Part ','Parte ')+p.at+': '+p.names[p.at-1]:LBL[0]);
  [['.fnav.pv',P],['.fnav.nx',N]].forEach(function(x){var b=document.querySelector(x[0]),f=b&&b.querySelector('.fl'),s=x[1].textContent.replace(/[←→]/g,'').trim();if(f){f.textContent=s;b.title=s}});
  var m=document.querySelector('.mbar .mb-mid small');if(m){m.textContent=(p?L('Part ','Parte ')+(p.at+1)+L(' of ',' de ')+p.n+' · ':'')+m.textContent.replace(/^Parte? \d+ (of|de) \d+ · /,'')}}
 function stepping(){var P=$('prev'),N=$('next');if(!P||!N)return;
- document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#next,#prev,.mb-nx,.mb-pv');if(!b)return;var d=b.matches('#next,.mb-nx')?1:-1,id=here(),p=PT[id];
+ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#next,#prev,.mb-nx,.mb-pv');if(!b)return;var d=b.matches('#next,.mb-nx')?1:-1,id=here(),p=pt(id);
   if(p&&p.at+d>=0&&p.at+d<p.n){e.preventDefault();e.stopImmediatePropagation();part(id,p.at+d,true);return}
   WAY=d;setTimeout(function(){WAY=0},400);},true);
- function arrive(){var id=here(),p=PT[id];LBL=[P.textContent,N.textContent];if(p&&WAY)part(id,WAY>0?0:p.n-1);else steps();WAY=0}
+ function arrive(){var id=here(),p=pt(id);LBL=[P.textContent,N.textContent];if(p&&WAY)part(id,WAY>0?0:p.n-1);else steps();WAY=0}
  addEventListener('hashchange',arrive);arrive();
  var u=window.__mbarUpd;if(u)window.__mbarUpd=function(){u();steps()}}
 
