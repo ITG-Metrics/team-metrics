@@ -223,5 +223,5 @@ var CASES=[
  f:[],tip:['The living room box is on coax and the bedroom box is on Wi-Fi, two walls from the gateway. Same picture, different path. Fix the Wi-Fi, not the line.','La caja de la sala usa coax y la del cuarto usa Wi-Fi, a dos paredes del gateway. La misma imagen, otro camino. Arregla el Wi-Fi, no la línea.']}
 ];
 // ck-3 = the checkpoint in section 3 (only faults covered by then). skills = the skills test: five calls, two houses, two apartments and one of either
-var SETS={'ck-3':{need:2,ids:['old-split','suckout','open-port','back-room','drywall','mdu-jump59','mdu-baddrop','mdu-building']},skills:{exam:5}};
+var SETS={'ck-3':{need:2,pass:70,coach:1,easy:['suckout','old-split','back-room','mdu-baddrop'],ids:['old-split','suckout','open-port','back-room','drywall','mdu-jump59','mdu-baddrop','mdu-building']},skills:{exam:5}};
 if(typeof module!=='undefined')module.exports={CASES:CASES,SETS:SETS};
