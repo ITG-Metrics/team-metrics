@@ -34,7 +34,7 @@ run:q=>{const n=st.n||0;return{v:`<div class="ph"><header><span>Ingress</span><b
 seq:q=>{const c=st.c||0,f=c>=q.it.length;return{v:q.v(c),c:f?(st.ok?'':`<p class="ask">${L(q.q)}</p>`)+qa(q,{two:1,fix:1}):`<div class="ops">${q.it.map((t,n)=>`<button type="button" data-seq="${n}" class="${n<c?'d':''}" ${n!==c?'disabled':''}>${n<c?'✓ ':n+1+'. '}${L(t)}</button>`).join('')}</div>`}},
 set:q=>{st.v=st.v||q.rows.map(r=>r[2]);const ok=q.rows.every((r,n)=>st.v[n]===r[3]),left=q.rows.filter((r,n)=>st.v[n]!==r[3]).length;return{v:`<div class="set">${q.rows.map((r,n)=>`<div>${r[0]}<span>${r[1].map((t,m)=>`<button type="button" data-set="${n},${m}" class="${st.v[n]===m?'on':''}" aria-pressed="${st.v[n]===m}">${t}</button>`).join('')}</span></div>`).join('')}</div>`,c:ok?fb(1,q.ok)+nx():`<p class="ask" role="status">${left} ${L(['left to fix','por corregir'])}</p>`}},
 tree:q=>{const F=q.rows.map((r,n)=>r[2]?n:-1).filter(n=>n>=0),c=st.c||0,lim=c>=F.length?3:c?q.rows[F[c-1]][0]+1:0;return{v:`<div class="tree">${q.rows.map((r,n)=>r[0]<=lim?`<button type="button" data-tr="${n}" class="${r[2]?'f':'p'}" style="margin-left:${r[0]*14}px"><span>${F.indexOf(n)>=0&&F.indexOf(n)<c?'−':'+'} ${r[1]}</span><span>${r[2]?'Fail':'Pass'}</span></button>`:'').join('')}${c>=F.length?`<div style="margin-left:42px">${tb(['Freq','DsSnr','Message'],[['627','!27.5','DSSNR']])}</div>`:''}</div>`,c:c>=F.length?fb(1,q.ok)+nx():st.no?fb(0,['That one passed. Skip it.','Esa pasó. Sáltala.']):''}},
-shots:q=>{const c=st.c||0,x=q.it[c];return{v:`<div class="ex" role="status"><span class="cnt">${c+1} / ${q.it.length}</span><br>${L(x[2])}</div>`+shotImg(x[0],x[1]),c:x[1]?'':nx()}},
+shots:q=>{const c=st.c||0,x=q.it[c];return{v:`<div class="ex" role="status"><span class="cnt">${c+1} / ${q.it.length}</span><br>${L(x[2])}</div>`+shotImg(x[0],x[1]),c:x[1]&&c<q.it.length-1?'':nx()}},
 meter:q=>{const g=q.go[Math.min(st.g||0,q.go.length-1)],dn=(st.g||0)>=q.go.length,say=dn?'':!st.loc||st.loc!==g[0]?L(['Where do you hook up?','¿Dónde te conectas?']):L(['Which tool do you open?','¿Qué herramienta abres?']);
  const last=q.go[q.go.length-1];
  return{v:`<div class="spots">${Object.keys(LOC).map(k=>`<button type="button" data-loc="${k}" class="${st.loc===k?'on':''} ${st.miss>1&&!dn&&st.loc!==g[0]&&k===g[0]?'want':''}" aria-pressed="${st.loc===k}" ${dn?'disabled':''}>${L(LOC[k])}</button>`).join('')}</div><div class="ph">${dn||st.show?`<header><span>${(dn?last:st.show)[1]}</span></header>${(dn?last:st.show)[2]()}<div class="rd">${(dn?last:st.show)[3].map(r=>`<span>${L(r[0])} <b>${L(r[1])}</b></span>`).join('')}</div>`:`<div class="tiles">${TILES.map(t=>`<button type="button" data-tile="${t}" class="${st.miss>1&&st.loc===g[0]&&t===g[1]?'want':''}">${t}</button>`).join('')}</div>`}</div>`,
@@ -61,13 +61,13 @@ function ans(x){const q=steps()[i];if(st.ok)return;if(q.k==='call'){if(st.w==nul
 function see(n){st.sel=n;if(!st.seen.includes(n))st.seen.push(n);draw()}
 function act(e){const q=s=>e.target.closest(s);let b;
  if(b=q('[data-go]'))location.hash=b.dataset.go;else if(q('[data-norm]'))setBranch('normal');else if(q('[data-l]'))open(at)
- else if(q('[data-next]')){const s=steps()[i];if(s.k==='rounds'&&(st.q||0)<s.r.length-1){st={q:(st.q||0)+1};draw();scrollTo(0,0)}else step(i+1)}
+ else if(q('[data-next]')){const s=steps()[i];if(s.k==='rounds'&&(st.q||0)<s.r.length-1){st={q:(st.q||0)+1};draw();scrollTo(0,0)}else if(s.k==='shots'&&(st.c||0)<s.it.length-1){st.c=(st.c||0)+1;draw();scrollTo(0,0)}else step(i+1)}
  else if(b=q('[data-a]'))ans(+b.dataset.a)
  else if(b=q('[data-i]'))see(+b.dataset.i)
  else if(b=q('[data-or]')){const x=+b.dataset.or;if(x===(st.c||0)){st.c=x+1;st.no=null}else st.no=x;draw()}
  else if(b=q('[data-mu]')){const x=+b.dataset.mu,s=steps()[i];if(s.it[x][1]){if(!st.g.includes(x))st.g.push(x);st.no=null}else{st.no=x;if(!st.bad.includes(x))st.bad.push(x)}draw()}
  else if(b=q('[data-seq]')){st.c=(st.c||0)+1;draw()}
- else if(q('[data-shot]')){st.c=(st.c||0)+1;draw()}
+ else if(q('[data-shot]')){if((st.c||0)+1>=steps()[i].it.length)step(i+1);else{st.c=(st.c||0)+1;draw();scrollTo(0,0)}}
  else if(b=q('[data-set]')){const[n,m]=b.dataset.set.split(',').map(Number);st.v[n]=m;draw()}
  else if(b=q('[data-tr]')){const s=steps()[i],n=+b.dataset.tr,F=s.rows.map((r,k)=>r[2]?k:-1).filter(k=>k>=0);if(!s.rows[n][2])st.no=1;else if(F[st.c||0]===n){st.c=(st.c||0)+1;st.no=null}draw()}
  else if(q('[data-run]')){st.n=1;draw();tm=setInterval(()=>{st.n++;if(st.n>=20){clearInterval(tm);st.early=0;draw()}else{$('n').textContent=st.n;$('g').innerHTML=ingr('',st.n)}},230)}

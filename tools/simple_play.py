@@ -64,7 +64,7 @@ async def main():
                             if r[2]: await K(f'[data-tr="{j}"]')
                         await snap('end')
                     elif k=='shots':
-                        for j in range(s['n']-1): await K('[data-shot]'); await snap(j)
+                        for j in range(s['n']-1): await K(':is([data-shot],[data-next])'); await snap(j)
                     elif k=='meter':
                         for j,g in enumerate(s['go']):
                             await K(f'[data-loc="{g[0]}"]'); await K(f'[data-tile="{g[1]}"]')

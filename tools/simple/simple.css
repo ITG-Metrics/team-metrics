@@ -40,3 +40,8 @@ input[type=range]{width:100%;height:44px;accent-color:#d9822b;margin:0}
 .g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.g2 figure{margin:0}.g2 figcaption{text-align:center;font-weight:700;padding-top:4px}
 .ex.wait{color:var(--mut);display:grid;place-items:center}.ex .cnt{display:inline-block;margin:0 0 2px}
 .rw{display:grid;gap:8px}.rw figure{margin:0;display:grid;grid-template-columns:28px 1fr;align-items:center}.rw figcaption{font-weight:700;font-size:20px}.rw svg{width:100%;height:auto;display:block;border-radius:10px}.g2 svg{width:100%;height:auto;display:block;border-radius:10px}
+.hl{position:relative;display:inline-block;line-height:0;max-width:100%}.hl i{position:absolute;border:3px solid #ff8a1f;border-radius:8px;box-shadow:0 0 0 2px rgba(0,0,0,.45)}
+.lvz{display:block;width:100%;height:auto;background:var(--card);border-radius:10px}.lvz .ink{fill:var(--ink)}.lvz .mut{fill:var(--mut)}.lvz .sk{stroke:var(--ink)}.lvz text{font:700 12px system-ui,Segoe UI,sans-serif}
+main a{color:var(--or);font-weight:600}
+.lvz{max-height:min(33vh,290px)}@container (min-width:760px){.lvz{max-height:min(50vh,400px)}}
+.zb{overflow:hidden;border-radius:10px;background:#000}.zb .foto{width:200%;max-width:none;margin:0;border:0;border-radius:0;background:#000}.zb .hl{width:100%}.zb .foto img{width:100%;max-height:none}.zb.r .foto{margin-left:-100%}

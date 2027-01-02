@@ -15,9 +15,9 @@ async def main():
             done=lambda: ev("Object.keys((JSON.parse(localStorage.getItem('rf-progress')||'{}').done)||{}).filter(x=>%s.includes(x)).length"%json.dumps(IDS))
             await pg.goto(B+f+'?pick#start'); await pg.wait_for_timeout(1500); await shot('pick'); print(T,'asks:',await ev("!!document.querySelector('dialog[open]')"))
             await pg.click('dialog [data-br=simple]'); await pg.wait_for_timeout(300); await shot('start')
-            await ev("location.hash='drop'"); await pg.wait_for_timeout(700); await shot('notready'); print('  note on a normal-only lesson:',await pg.locator('#m-drop .sp-note').is_visible())
+            await ev("location.hash='cheat'"); await pg.wait_for_timeout(700); await shot('notready'); print('  note on a normal-only lesson:',await pg.locator('#m-cheat .sp-note').is_visible())
             await ev("location.hash='iscan'"); await pg.wait_for_timeout(900); print('  audio silent:',await ev("__voAudio.paused"),'| normal hidden:',await ev("[...document.querySelectorAll('#m-iscan>*:not(.sp-host)')].every(e=>!e.offsetHeight)"))
-            L=json.loads(await ev("""(async()=>{const t=await(await fetch('simple.js')).text();const a=t.slice(t.indexOf("(function(){")+12,t.indexOf('const CSS_TEXT='));return new Function(a+";return JSON.stringify(LESSONS.map(l=>({id:l.id,calls:l.calls,steps:l.steps.map(s=>({k:s.k,a:s.a,r:s.r&&s.r.map(r=>r.a),n:(s.it||[]).length,o:(s.o||[]).length,rows:s.rows,go:s.go,w:s.w,h:s.h}))})))")()})()"""))
+            L=json.loads(await ev("""(async()=>{const t=await(await fetch('simple.js')).text();const a=t.slice(t.indexOf("(function(){")+12,t.indexOf('const CSS_TEXT='));return new Function(a+";return JSON.stringify(LESSONS.filter(l=>'iscan windows tap scan split pht xm-spectrum lab-xm2 ck-3'.split(' ').includes(l.id)).map(l=>({id:l.id,calls:l.calls,steps:l.steps.map(s=>({k:s.k,a:s.a,r:s.r&&s.r.map(r=>r.a),n:(s.it||[]).length,o:(s.o||[]).length,rows:s.rows,go:s.go,w:s.w,h:s.h}))})))")()})()"""))
             K=lambda s: pg.click('.sp-host '+s)
             for li,l in enumerate(L):
                 if li: assert await ev("location.hash")=='#'+l['id'],(await ev("location.hash"),l['id'])
