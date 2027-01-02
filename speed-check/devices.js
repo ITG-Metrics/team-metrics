@@ -1,5 +1,5 @@
 /* Device and gateway lists, copied as they are from Cable Academy lesson 4.7. [name, Wi-Fi generation, speed cap, note] */
-var GW={XB3:[600,5],XB6:[1000,5],XB7:[2500,6],XB8:[2500,6.5],XB10:[10000,7]}, GEN={4:100,5:400,6:750,6.5:1100,7:1500};
+var GW={XB3:[600,5],XB6:[1000,5],XB7:[2500,6],XB8:[2500,6.5],XB9:[2000,7],XB10:[10000,7]}, GEN={4:100,5:400,6:750,6.5:1100,7:1500};
       var PH=[['Apple iPhone','iPhone 18 Pro / 18 Pro Max',7],['Apple iPhone','iPhone Duo (foldable)',7],['Apple iPhone','iPhone 18',7],['Apple iPhone','iPhone 17 Pro / 17 Pro Max',7],['Apple iPhone','iPhone Air',7],['Apple iPhone','iPhone 17',7],['Apple iPhone','iPhone 17e',6],
         ['Apple iPhone','iPhone 16 Pro / 16 Pro Max',7],['Apple iPhone','iPhone 16 / 16 Plus',7],['Apple iPhone','iPhone 16e',6],['Apple iPhone','iPhone 15 Pro / 15 Pro Max',6.5],['Apple iPhone','iPhone 15 / 15 Plus',6],
         ['Apple iPhone','iPhone 14 (all models)',6],['Apple iPhone','iPhone 13 (all models)',6],['Apple iPhone','iPhone 12 (all models)',6],['Apple iPhone','iPhone 11 (all models)',6],['Apple iPhone','iPhone SE (2020 / 2022)',6],['Apple iPhone','iPhone XR / XS',5],
